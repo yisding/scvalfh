@@ -136,7 +136,11 @@ export function assembleTmEdition(
           };
         }),
       }));
+    const unplayed = new Set(config.unplayed?.[td.name] ?? []);
     const games: PastGame[] = page.games.map((g) => {
+      const played = !unplayed.delete(g.number);
+      if (!played && (g.score === null || g.score[0] !== 0 || g.score[1] !== 0)) throw new Error(`${config.id}: ${td.name} ${g.number} is not printed 0-0, so it was played`);
+      const score = played ? g.score : null;
       const sides = g.sides.map((s) => ({
         team: s.teamId ? teamFor(s.teamId, s.name).key : null,
         label: s.name,
@@ -159,7 +163,7 @@ export function assembleTmEdition(
       // The score alone decides: TourneyMachine marks the first side of EVERY level game as its winner, a pool draw's
       // and a bracket game's alike, whichever went on to play the next round. So a level game names no winner here
       // (docs/data-sources/tournaments.md §1.16c).
-      const winner: 0 | 1 | null = g.score === null || g.score[0] === g.score[1] ? null : g.score[0] > g.score[1] ? 0 : 1;
+      const winner: 0 | 1 | null = score === null || score[0] === score[1] ? null : score[0] > score[1] ? 0 : 1;
       return {
         number: g.number,
         date: g.date,
@@ -169,13 +173,16 @@ export function assembleTmEdition(
         label,
         pool,
         sides,
-        score: g.score,
+        score,
         winner,
       };
     });
+    if (unplayed.size > 0) throw new Error(`${config.id}: ${td.name} prints no game ${[...unplayed].join(', ')}`);
     const champion = page.champion ?? td.champion;
     const named = (name: string, what: string) => {
-      const team = [...byId.values()].find((t) => t.name === name);
+      const own = [...byId.values()];
+      // The champion's line can leave off the star some organizers end a team's name with: "Wizards" for "Wizards*".
+      const team = own.find((t) => t.name === name) ?? own.find((t) => t.name === `${name}*`);
       if (!team) throw new Error(`${config.id}: ${what} ${name} of ${td.name} is not one of its teams`);
       return team;
     };
@@ -213,6 +220,8 @@ export function assembleTmEdition(
 
   const unplaced = Object.keys(config.placements ?? {}).filter((n) => !usedPlacements.has(n));
   if (unplaced.length > 0) throw new Error(`${config.id}: placements name divisions the edition does not keep: ${unplaced.join(', ')}`);
+  const unkept = Object.keys(config.unplayed ?? {}).filter((n) => !ordered.some((d) => d.name === n));
+  if (unkept.length > 0) throw new Error(`${config.id}: unplayed games are of divisions the edition does not keep: ${unkept.join(', ')}`);
   const unused = Object.keys(config.clubs).filter((n) => !usedClubNames.has(n));
   if (unused.length > 0) throw new Error(`${config.id}: club map names teams the pages do not print: ${unused.join(', ')}`);
   const unusedJoint = Object.keys(config.joint ?? {}).filter((n) => !usedJointNames.has(n));

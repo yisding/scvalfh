@@ -40,6 +40,7 @@ import { TM_EDITIONS } from '../../src/ingest/tournament-captures/past-results-e
 import { NIF_TM_EDITIONS } from '../../src/domain/club-rating/nif-editions';
 import { NITQ_TM_EDITIONS } from '../../src/domain/club-rating/nitq-editions';
 import { HISTORY_TM_EDITIONS } from '../../src/domain/club-rating/history-editions';
+import { HISTORY_2023_24_TM_EDITIONS } from '../../src/domain/club-rating/history-2023-24-editions';
 import { type TmEditionConfig } from '../../src/domain/club-rating/capture-config';
 import { RANKING_TM_EDITIONS } from '../../src/ingest/tournament-captures/ranking-results-editions';
 import { assembleTmEdition, keptTmDivisions } from '../../src/ingest/tournament-captures/past-results-tm';
@@ -50,7 +51,17 @@ const USAGE =
 /** Each list of editions and the folder, under data/field-hockey/, its files are written to. */
 export const EDITION_SETS = {
   past: { editions: TM_EDITIONS, folder: 'past-results' },
-  ranking: { editions: [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS], folder: 'ranking-results' },
+  ranking: {
+    editions: [
+      ...RANKING_TM_EDITIONS,
+      ...HISTORY_2023_24_TM_EDITIONS,
+      ...HISTORY_TM_EDITIONS,
+      ...NITQ_TM_EDITIONS,
+      ...NIF_TM_EDITIONS,
+      ...CLUB_EVENT_TM_EDITIONS,
+    ],
+    folder: 'ranking-results',
+  },
 } as const satisfies Record<string, { editions: readonly TmEditionConfig[]; folder: string }>;
 type SetName = keyof typeof EDITION_SETS;
 

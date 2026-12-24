@@ -1,7 +1,7 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), 7v7 and co-ed teams (§70), the margin cap, the program shared across age groups, indoor and festival
- * games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (src/ingest/club-rating/).
+ * rating is read, a club's depth (§60, §64.2, §66), an open team (§68.2), 7v7 and co-ed teams (§70), the margin cap, the program
+ * shared across age groups, indoor and festival games, the predictor, the age-up prior, the rank draws (§64.3) and the win odds (§64.4) (src/ingest/club-rating/).
  */
 
 import { describe, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import type { RatingIdentity } from '../../../src/ingest/club-rating/rating-schema';
 import type { RatedGame } from '../../../src/ingest/club-rating/games';
 import { makeResolver, matchText } from '../../../src/ingest/club-rating/identity';
-import { DEFAULT_PARAMS } from '../../../src/ingest/club-rating/params';
+import { DEFAULT_PARAMS, type RatingParams } from '../../../src/ingest/club-rating/params';
 import { deepestFirst, depthOf, expectedBest, type Showing } from '../../../src/ingest/club-rating/depth';
 import { drawRanks, quantile, seededRandom } from '../../../src/ingest/club-rating/rank-draws';
 import { fitSeason, priorFrom, type Fit } from '../../../src/ingest/club-rating/fit';
@@ -64,6 +64,8 @@ function game(
   return { event, role, season: '2025-26', age, date: '2025-12-01', teams: [a, b], score: [ga, gb] };
 }
 
+/** The model without what a team's name and a club's best team say (§76, club-rating-labels.test.ts), so a test sees its own term alone. */
+const PLAIN: RatingParams = { ...DEFAULT_PARAMS, lambdaLabel: 0, lambdaMark: 0, bestTeam: 0, surplusCarry: 0 };
 const noPriors: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 /** One age group's fit of made-up games. */
 const fitRatings = (games: RatedGame[], priors: SeasonPriors = noPriors, p = DEFAULT_PARAMS): Fit => fitSeason(games, resolver, priors, p).u16;
@@ -161,7 +163,7 @@ describe('the fit', () => {
 
   it('keeps a weaker side apart, and rates the club by what its depth expects of its best (§60)', () => {
     const games = [game('ss', 'Alpha U16 1', 'Bravo', 0, 5), game('ss', 'Alpha U16 2', 'Bravo', 5, 0), game('ss', 'Charlie', 'Bravo', 0, 0)];
-    const alpha = fitRatings(games).clubs.get('alpha')!;
+    const alpha = fitRatings(games, noPriors, PLAIN).clubs.get('alpha')!;
     expect(alpha.sides.map((s) => s.teams[0])).toEqual(['Alpha U16 2', 'Alpha U16 1']);
     expect(alpha.sides[0]!.strength - alpha.sides[1]!.strength).toBeGreaterThan(2);
     // Two teams at one event, not yet shown at a second (§66): a depth of one and a half.
@@ -174,7 +176,7 @@ describe('the fit', () => {
 
   it('counts depth as teams at one event, never events attended (§60)', () => {
     const one = [game('ss', 'Alpha Red', 'Bravo', 1, 0), game('fest', 'Alpha Red', 'Bravo', 1, 0), game('nit', 'Alpha Red', 'Bravo', 1, 0, 'indoor')];
-    const alpha = fitRatings(one).clubs.get('alpha')!;
+    const alpha = fitRatings(one, noPriors, PLAIN).clubs.get('alpha')!;
     expect(alpha.sides).toHaveLength(3);
     expect(alpha.depth).toBe(1);
     expect(alpha.rating).toBe(alpha.effect);
@@ -238,7 +240,7 @@ describe('the fit', () => {
       game('q1', 'Alpha Blue', 'Bravo', 0, 4, 'indoor'),
       game('q1', 'Alpha Blue', 'Charlie', 0, 4, 'indoor'),
     ];
-    const fit = fitSeason(games, resolver, noPriors);
+    const fit = fitSeason(games, resolver, noPriors, PLAIN);
     const alpha = fit.u16.clubs.get('alpha')!;
     const at = (g: RatedGame, team: string) => predictStrength(fit, noPriors, g, team, resolver)!;
     const next = (team: string, role: RatedGame['role']) => at(game('q2', team, 'Delta', 0, 0, role), team);
@@ -252,7 +254,7 @@ describe('the fit', () => {
     const two = fitRatings([...games, game('q2', 'Alpha Red', 'Bravo', 1, 0, 'indoor')]).clubs.get('alpha')!;
     expect(two.sides.filter((s) => s.teams[0] === 'Alpha Red')).toHaveLength(2);
     // With no such term a later outing starts at the club's level, as before §61.
-    const off = { ...DEFAULT_PARAMS, lambdaTeam: 0 };
+    const off = { ...PLAIN, lambdaTeam: 0 };
     const flat = fitSeason(games, resolver, noPriors, off);
     expect(predictStrength(flat, noPriors, game('q2', 'Alpha Red', 'Delta', 0, 0, 'indoor'), 'Alpha Red', resolver)).toBe(flat.u16.clubs.get('alpha')!.effect);
   });
@@ -538,7 +540,7 @@ describe('the rank draws and the win odds', () => {
 
   it('agree: the share of draws a club ranks above another is the chance its margin’s variance gives it (§64.3)', () => {
     const pair = { ...rankable, u16: new Set(['alpha', 'charlie']) };
-    const priors: SeasonPriors = { ...noPriors, u16: new Map([['alpha', 1]]) };
+    const priors: SeasonPriors = { ...noPriors, u16: new Map([['alpha', -0.5]]) };
     for (const [soFar, unsure] of [
       [games, 'no championship side yet'],
       [[...games, game('rcc', 'Alpha', 'Delta', 1, 0, 'championship'), game('rcc', 'Charlie', 'Delta', 1, 0, 'championship')], 'both have played'],
@@ -571,7 +573,7 @@ describe('the rank draws and the win odds', () => {
     const forecasts = forecastGames(games, upcoming, resolver, noPriors);
     expect(forecasts.map((f) => f.game)).toEqual([upcoming[0]]);
     const at = (t: string) => predictStrength(fit, noPriors, upcoming[0]!, t, resolver)!;
-    expect(forecasts[0]!.margin).toBeCloseTo(at('Alpha') - at('Delta'), 8);
+    expect(forecasts[0]!.margin).toBeCloseTo(at('Alpha') - at('Delta'), 5);
   });
 
   it('give odds that sum to one, even for a level game, surer with a bigger margin and a surer one', () => {

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { loadNationalClubs, globalMatcher } from '../../domain/tournaments/national-club-registry';
 import type { NationalClubsFile } from '../../domain/tournaments/national-clubs-schema';
 import { REPO_ROOT } from './games';
+import { labelReader, type TeamLabel } from './labels';
 
 export { clubMatchText as matchText } from '../../domain/tournaments/national-club-match';
 
@@ -46,16 +47,20 @@ export interface Resolution {
 
 export interface Resolver {
   resolve(team: string): Resolution;
+  /** What the club calls the team, its own name off (labels.ts). */
+  label(team: string): TeamLabel;
   club(slug: string): RatingClub;
 }
 
 export function makeResolver(identity: NationalClubsFile): Resolver {
   const clubs = new Map(identity.clubs.map((c) => [c.slug, c]));
   const tie = globalMatcher(identity);
+  const label = labelReader(identity.clubs.flatMap((c) => c.match));
   const squadOf = new Map<string, string>();
   for (const c of identity.clubs) if (c.joint?.together) for (const m of c.joint.members) squadOf.set(m, c.slug);
 
   return {
+    label,
     resolve(team) {
       const { club: named, via } = tie(team);
       const parent = named === null ? undefined : clubs.get(named)?.programOf;

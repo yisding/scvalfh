@@ -1,0 +1,909 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Texas Pride, Aim and Windy City qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "texas-pride"
+        },
+        {
+          "place": 2,
+          "team": "aim"
+        },
+        {
+          "place": 3,
+          "team": "windy-city"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Rise",
+              "seed": null,
+              "team": "rise"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Rise",
+              "seed": null,
+              "team": "rise"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Rise",
+              "seed": null,
+              "team": "rise"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "Windy City, Texas Pride and Lone Star qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "windy-city"
+        },
+        {
+          "place": 2,
+          "team": "texas-pride"
+        },
+        {
+          "place": 3,
+          "team": "lone-star"
+        },
+        {
+          "place": 4,
+          "team": "gateway"
+        },
+        {
+          "place": 5,
+          "team": "aim"
+        },
+        {
+          "place": 6,
+          "team": "rise"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "rise",
+          "name": "Rise"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-11",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Texas Pride, Windy City and Aim qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "texas-pride"
+        },
+        {
+          "place": 2,
+          "team": "windy-city"
+        },
+        {
+          "place": 3,
+          "team": "aim"
+        },
+        {
+          "place": 4,
+          "team": "gateway"
+        },
+        {
+          "place": 5,
+          "team": "lone-star"
+        }
+      ],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-12",
+  "id": "rcc-region-10-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 10",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "St. Louis, Mo.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-10",
+  "series": "rcc-region-10",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 10 … U-14 Region 10 … U-16 Region 10 … U-19 Region 10 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-10",
+      "what": "USA Field Hockey’s results for Region 10 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 10 … May 11-12 | U-14 | Sport Port & Villa Duchesne | St. Louis, Mo. | May 11-12 | U-16 | Sport Port & Villa Duchesne | St. Louis, Mo. | May 11-12 | U-19 | Sport Port & Villa Duchesne | St. Louis, Mo.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-11",
+  "venue": "Sport Port & Villa Duchesne"
+}

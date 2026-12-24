@@ -1,0 +1,3099 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Comet - A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Seacoast White",
+              "seed": null,
+              "team": "seacoast-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Comet - A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Comet - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU Pink",
+              "seed": null,
+              "team": "wcu-pink"
+            },
+            {
+              "label": "Seacoast Navy",
+              "seed": null,
+              "team": "seacoast-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Comet - B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Comet - A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Comet - A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast White",
+              "seed": null,
+              "team": "seacoast-white"
+            },
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Comet - B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCU Pink",
+              "seed": null,
+              "team": "wcu-pink"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Comet - B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Navy",
+              "seed": null,
+              "team": "seacoast-navy"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Comet - A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Comet - A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Seacoast White",
+              "seed": null,
+              "team": "seacoast-white"
+            },
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Comet - B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "WCU Pink",
+              "seed": null,
+              "team": "wcu-pink"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Comet - B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Navy",
+              "seed": null,
+              "team": "seacoast-navy"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast White",
+              "seed": 4,
+              "team": "seacoast-white"
+            },
+            {
+              "label": "Seacoast Navy",
+              "seed": 4,
+              "team": "seacoast-navy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:58",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Lincoln",
+              "seed": 3,
+              "team": "summit-lincoln"
+            },
+            {
+              "label": "WCU Pink",
+              "seed": 3,
+              "team": "wcu-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:58",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": 2,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Strikers",
+              "seed": 2,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": 1,
+              "team": "true-grit"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": 1,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Blitzen - A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Premier White Stars",
+              "seed": null,
+              "team": "premier-white-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:34",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Blitzen - A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:34",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Blitzen - B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "WCU Purple",
+              "seed": null,
+              "team": "wcu-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:02",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Blitzen - B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit Lafayette",
+              "seed": null,
+              "team": "summit-lafayette"
+            },
+            {
+              "label": "Premier Blue Stars",
+              "seed": null,
+              "team": "premier-blue-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:02",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Blitzen - A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Blitzen - A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier White Stars",
+              "seed": null,
+              "team": "premier-white-stars"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Blitzen - B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Summit Lafayette",
+              "seed": null,
+              "team": "summit-lafayette"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:58",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Blitzen - B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU Purple",
+              "seed": null,
+              "team": "wcu-purple"
+            },
+            {
+              "label": "Premier Blue Stars",
+              "seed": null,
+              "team": "premier-blue-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:58",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Blitzen - A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Blitzen - A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier White Stars",
+              "seed": null,
+              "team": "premier-white-stars"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:26",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Blitzen - B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Premier Blue Stars",
+              "seed": null,
+              "team": "premier-blue-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Blitzen - B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU Purple",
+              "seed": null,
+              "team": "wcu-purple"
+            },
+            {
+              "label": "Summit Lafayette",
+              "seed": null,
+              "team": "summit-lafayette"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": 4,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Summit Lafayette",
+              "seed": 4,
+              "team": "summit-lafayette"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": 3,
+              "team": "nee-black"
+            },
+            {
+              "label": "Premier Blue Stars",
+              "seed": 3,
+              "team": "premier-blue-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": 1,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": 1,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier White Stars",
+              "seed": 2,
+              "team": "premier-white-stars"
+            },
+            {
+              "label": "WCU Purple",
+              "seed": 2,
+              "team": "wcu-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "nee-silver"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Blitzen - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "cape-ann-black",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 5,
+              "gf": 8,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "premier-white-stars",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "nee-black",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Blitzen - B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee-gold",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "wcu-purple",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "premier-blue-stars",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -16,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-lafayette",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Comet - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "true-grit",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "allegiance-orange",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "summit-lincoln",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -16,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Comet - B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wcu-pink",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-navy",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-orange",
+          "name": "Allegiance Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-black",
+          "name": "Cape Ann Black"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE Gold"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "premier-blue-stars",
+          "name": "Premier Blue Stars"
+        },
+        {
+          "club": null,
+          "key": "premier-white-stars",
+          "name": "Premier White Stars"
+        },
+        {
+          "club": null,
+          "key": "seacoast-navy",
+          "name": "Seacoast Navy"
+        },
+        {
+          "club": null,
+          "key": "seacoast-white",
+          "name": "Seacoast White"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "summit-lafayette",
+          "name": "Summit Lafayette"
+        },
+        {
+          "club": null,
+          "key": "summit-lincoln",
+          "name": "Summit Lincoln"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcu-pink",
+          "name": "WCU Pink"
+        },
+        {
+          "club": null,
+          "key": "wcu-purple",
+          "name": "WCU Purple"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Vixen - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Vixen - A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Vixen - B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Vixen - B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Vixen - A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Vixen - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Vixen - B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Vixen - B",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Vixen - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Vixen - A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Vixen - B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Vixen - B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": 4,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": 4,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": 3,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Wizards",
+              "seed": 3,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:28",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": 1,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": 1,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": 2,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "Hartford Havoc",
+              "seed": 2,
+              "team": "hartford-havoc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Rudolph - A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain",
+              "seed": null,
+              "team": "green-mountain"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:18",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Rudolph - B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:18",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Rudolph - A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain",
+              "seed": null,
+              "team": "green-mountain"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Rudolph - B",
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Rudolph - A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Rudolph - B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": 1,
+              "team": "nee-black"
+            },
+            {
+              "label": "Premier White",
+              "seed": 2,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:06",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain",
+              "seed": 2,
+              "team": "green-mountain"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": 1,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:06",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": 3,
+              "team": "summit-major"
+            },
+            {
+              "label": "Strikers",
+              "seed": 3,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:34",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain",
+              "seed": null,
+              "team": "green-mountain"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:58",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "nee-black"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Rudolph - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "nee-black",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "green-mountain",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-major",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Rudolph - B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "nee-gold",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "premier-white",
+              "w": 0
+            },
+            {
+              "ga": 12,
+              "gd": -8,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "strikers",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Vixen - A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-black",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "seacoast-gold",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "allegiance-orange",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-monroe",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Vixen - B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "true-grit",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "hartford-havoc",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-orange",
+          "name": "Allegiance Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-black",
+          "name": "Cape Ann Black"
+        },
+        {
+          "club": null,
+          "key": "green-mountain",
+          "name": "Green Mountain"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc",
+          "name": "Hartford Havoc"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE Gold"
+        },
+        {
+          "club": null,
+          "key": "premier-white",
+          "name": "Premier White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-gold",
+          "name": "Seacoast Gold"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "summit-major",
+          "name": "Summit Major"
+        },
+        {
+          "club": null,
+          "key": "summit-monroe",
+          "name": "Summit Monroe"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Prancer - A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Prancer - A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:24",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Prancer - B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Prancer - B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Prancer - A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Prancer - A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Prancer - B",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Prancer - B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Prancer - A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": null,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Prancer - A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": null,
+              "team": "premier-white"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Prancer - B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Prancer - B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:44",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Premier White",
+              "seed": 4,
+              "team": "premier-white"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": 4,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:22",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Orange",
+              "seed": 3,
+              "team": "allegiance-orange"
+            },
+            {
+              "label": "Wizards",
+              "seed": 3,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:22",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": 1,
+              "team": "nee-black"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": 1,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": 2,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": 2,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Cupid - A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Havoc U19",
+              "seed": null,
+              "team": "havoc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:46",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Cupid - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:46",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Cupid - A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:42",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Cupid - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:42",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Cupid - A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Havoc U19",
+              "seed": null,
+              "team": "havoc-u19"
+            },
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Cupid - B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Havoc U19",
+              "seed": 3,
+              "team": "havoc-u19"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": 3,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:34",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": 2,
+              "team": "summit-washington"
+            },
+            {
+              "label": "True Grit U19",
+              "seed": 1,
+              "team": "true-grit-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:02",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2",
+              "seed": 1,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": 2,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:02",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:58",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Havoc U19",
+              "seed": null,
+              "team": "havoc-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:26",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:26",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "summit-washington"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Cupid - A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "strikers-2",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "summit-washington",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "havoc-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Cupid - B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 2,
+              "gf": 2,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "true-grit-u19",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-black",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-kearsarge",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Prancer - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "nee-black",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "seacoast-gold",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "allegiance-orange",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "premier-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Prancer - B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "nee-gold",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 0,
+              "gf": 8,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "cape-ann-black",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -8,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers-1",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-orange",
+          "name": "Allegiance Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-black",
+          "name": "Cape Ann Black"
+        },
+        {
+          "club": null,
+          "key": "havoc-u19",
+          "name": "Havoc U19"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE Gold"
+        },
+        {
+          "club": null,
+          "key": "premier-white",
+          "name": "Premier White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-gold",
+          "name": "Seacoast Gold"
+        },
+        {
+          "club": null,
+          "key": "strikers-1",
+          "name": "Strikers 1"
+        },
+        {
+          "club": null,
+          "key": "strikers-2",
+          "name": "Strikers 2"
+        },
+        {
+          "club": null,
+          "key": "summit-kearsarge",
+          "name": "Summit Kearsarge"
+        },
+        {
+          "club": null,
+          "key": "summit-washington",
+          "name": "Summit Washington"
+        },
+        {
+          "club": null,
+          "key": "true-grit-u19",
+          "name": "True Grit U19"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-13",
+  "id": "winter-bash-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 Winter Bash",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its division younger than U-14 is not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026112811100309764bc96d847d649",
+  "series": "winter-bash",
+  "sources": [
+    {
+      "quote": "Winter Bash 2026 Dec 12 - 13, 2026 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026112811100309764bc96d847d649",
+      "what": "TourneyMachine’s results for the Winter Bash 2026"
+    },
+    {
+      "quote": "Guaranteed 4 x 25 minute games – 6v6, indoor rules",
+      "url": "https://performancesportevents.com/tournament/winter-bash-2026/",
+      "what": "Performance Sport Events’ page for the tournament (that it is indoor, six a side, and its ages)"
+    }
+  ],
+  "start": "2026-12-12",
+  "venue": "The Rim Sports Complex"
+}

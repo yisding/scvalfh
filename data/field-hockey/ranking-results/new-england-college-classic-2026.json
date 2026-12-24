@@ -1,0 +1,3647 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Silver Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "NEE (Silver Division - A)",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Silver Division - A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Silver Division - A)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Summit (Silver Division - A)",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Silver Division - B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Silver Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Havoc Blue (Silver Division - B)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Silver Division - B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance (Silver Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Seacoast (Silver Division - B)",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": "Silver Division - A v Black Division",
+          "number": "P5",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)*",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Blackbear Elite (Black Division)*",
+              "seed": null,
+              "team": "blackbear-elite"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Black Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "NE Stars (Black Division)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue (Black Division)",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Evolution (Black Division)",
+              "seed": null,
+              "team": "evolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Silver Division - A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "STYX White (Silver Division - A)",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Silver Division - B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Silver Division - B)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Seacoast (Silver Division - B)",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Silver Division - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Silver Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Allegiance (Silver Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Silver Division - A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE (Silver Division - A)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Summit (Silver Division - A)",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Black Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Black Division)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Evolution (Black Division)",
+              "seed": null,
+              "team": "evolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:45",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Black Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Blackbear Elite (Black Division)",
+              "seed": null,
+              "team": "blackbear-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": "Black Division v Silver Division - B",
+          "number": "P14",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue (Black Division)*",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Allegiance (Silver Division - B)*",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "crossover",
+          "time": "09:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Silver Division - A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Summit (Silver Division - A)",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Silver Division - A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE (Silver Division - A)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "STYX White (Silver Division - A)",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Silver Division - B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Silver Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Seacoast (Silver Division - B)",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Silver Division - B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Silver Division - B)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Allegiance (Silver Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:55",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Black Division",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Black Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Premier Blue (Black Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": "Black Division v Silver Division - A",
+          "number": "P20",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Black Division)*",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "STYX White (Silver Division - A)*",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Black Division)",
+              "seed": null,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "Evolution (Black Division)",
+              "seed": null,
+              "team": "evolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)",
+              "seed": 1,
+              "team": "wizards"
+            },
+            {
+              "label": "Allegiance (Silver Division - B)",
+              "seed": 2,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE (Silver Division - A)",
+              "seed": 2,
+              "team": "nee"
+            },
+            {
+              "label": "Strikers (Silver Division - B)",
+              "seed": 1,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Silver Division - A)",
+              "seed": 3,
+              "team": "styx-white"
+            },
+            {
+              "label": "Seacoast (Silver Division - B)",
+              "seed": 4,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit (Silver Division - A)",
+              "seed": 4,
+              "team": "summit"
+            },
+            {
+              "label": "Havoc Blue (Silver Division - B)",
+              "seed": 3,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Silver Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "NEE (Silver Division - A)",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance (Silver Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Strikers (Silver Division - B)",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Silver Division - A)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Summit (Silver Division - A)",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast (Silver Division - B)",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Havoc Blue (Silver Division - B)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Black Division",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Black Division)",
+              "seed": null,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "NE Stars (Black Division)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": "Silver Division - A v Black Division",
+          "number": "P23",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit (Silver Division - A)*",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Strikers 2 (Black Division)*",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Black Division",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Black Division)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Premier Blue (Black Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": "Silver Division - B v Black Division",
+          "number": "P25",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Silver Division - B)*",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Evolution (Black Division)*",
+              "seed": null,
+              "team": "evolution"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P26",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Black Division)",
+              "seed": null,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "Premier Blue (Black Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P27",
+          "pool": "Black Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Black Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Evolution (Black Division)",
+              "seed": null,
+              "team": "evolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Division",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "wizards"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Black Division",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "strikers-2",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "blackbear-elite",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "premier-blue",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "ne-stars",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -3,
+              "gf": 0,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "evolution",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Silver Division - A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "nee",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "styx-white",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "summit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Silver Division - B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "allegiance",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "havoc-blue",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance*"
+        },
+        {
+          "club": null,
+          "key": "blackbear-elite",
+          "name": "Blackbear Elite*"
+        },
+        {
+          "club": null,
+          "key": "evolution",
+          "name": "Evolution*"
+        },
+        {
+          "club": null,
+          "key": "havoc-blue",
+          "name": "Havoc Blue"
+        },
+        {
+          "club": null,
+          "key": "ne-stars",
+          "name": "NE Stars*"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "premier-blue",
+          "name": "Premier Blue*"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers-2",
+          "name": "Strikers 2*"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers*"
+        },
+        {
+          "club": null,
+          "key": "styx-white",
+          "name": "STYX White*"
+        },
+        {
+          "club": null,
+          "key": "summit",
+          "name": "Summit*"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards*"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Lime Division - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Lime Division - A)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Krossfire (Lime Division - A)",
+              "seed": null,
+              "team": "krossfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Lime Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Lime Division - A)",
+              "seed": null,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "Summit 2 (Lime Division - A)",
+              "seed": null,
+              "team": "summit-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Lime Division - B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Lime Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Allegiance (Lime Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Lime Division - B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Lime Division - B)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Seacoast Black (Lime Division - B)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Carolina Division - A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE (Carolina Division - A)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "STYX U16 (Carolina Division - A)",
+              "seed": null,
+              "team": "styx-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Carolina Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit (Carolina Division - A)",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit 1 (Carolina Division - A)",
+              "seed": null,
+              "team": "summit-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Carolina Division - B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Carolina Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Wizards (Carolina Division - B)",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Carolina Division - B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Coastal (Carolina Division - B)",
+              "seed": null,
+              "team": "coastal"
+            },
+            {
+              "label": "Seacoast Gold (Carolina Division - B)",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Lime Division - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Lime Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "NE Stars (Lime Division - B)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Lime Division - B",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance (Lime Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Seacoast Black (Lime Division - B)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Lime Division - A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Lime Division - A)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Blackbear Elite (Lime Division - A)",
+              "seed": null,
+              "team": "blackbear-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Lime Division - A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire (Lime Division - A)",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "Summit 2 (Lime Division - A)",
+              "seed": null,
+              "team": "summit-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Carolina Division - B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Carolina Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Coastal (Carolina Division - B)",
+              "seed": null,
+              "team": "coastal"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Carolina Division - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Carolina Division - B)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Seacoast Gold (Carolina Division - B)",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P15",
+          "pool": "Carolina Division - A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE (Carolina Division - A)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "True Grit (Carolina Division - A)",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P16",
+          "pool": "Carolina Division - A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "STYX U16 (Carolina Division - A)",
+              "seed": null,
+              "team": "styx-u16"
+            },
+            {
+              "label": "Summit 1 (Carolina Division - A)",
+              "seed": null,
+              "team": "summit-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Lime Division - A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Lime Division - A)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Summit 2 (Lime Division - A)",
+              "seed": null,
+              "team": "summit-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Lime Division - A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire (Lime Division - A)",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "Blackbear Elite (Lime Division - A)",
+              "seed": null,
+              "team": "blackbear-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P19",
+          "pool": "Lime Division - B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Lime Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Seacoast Black (Lime Division - B)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P20",
+          "pool": "Lime Division - B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance (Lime Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "NE Stars (Lime Division - B)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Carolina Division - A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE (Carolina Division - A)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Summit 1 (Carolina Division - A)",
+              "seed": null,
+              "team": "summit-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Carolina Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX U16 (Carolina Division - A)",
+              "seed": null,
+              "team": "styx-u16"
+            },
+            {
+              "label": "True Grit (Carolina Division - A)",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P23",
+          "pool": "Carolina Division - B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Carolina Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Seacoast Gold (Carolina Division - B)",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Carolina Division - B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Carolina Division - B)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Coastal (Carolina Division - B)",
+              "seed": null,
+              "team": "coastal"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire (Lime Division - A)",
+              "seed": 1,
+              "team": "krossfire"
+            },
+            {
+              "label": "STYX White (Lime Division - B)",
+              "seed": 2,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Lime Division - A)",
+              "seed": 2,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Allegiance (Lime Division - B)",
+              "seed": 1,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Lime Division - A)",
+              "seed": 3,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "Seacoast Black (Lime Division - B)",
+              "seed": 4,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit 2 (Lime Division - A)",
+              "seed": 4,
+              "team": "summit-2"
+            },
+            {
+              "label": "NE Stars (Lime Division - B)",
+              "seed": 3,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Krossfire (Lime Division - A)",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "Allegiance (Lime Division - B)",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Lime Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Havoc Blue (Lime Division - A)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit 1 (Carolina Division - A)",
+              "seed": 3,
+              "team": "summit-1"
+            },
+            {
+              "label": "Coastal (Carolina Division - B)",
+              "seed": 4,
+              "team": "coastal"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE (Carolina Division - A)",
+              "seed": 4,
+              "team": "nee"
+            },
+            {
+              "label": "Seacoast Gold (Carolina Division - B)",
+              "seed": 3,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX U16 (Carolina Division - A)",
+              "seed": 1,
+              "team": "styx-u16"
+            },
+            {
+              "label": "Wizards (Carolina Division - B)",
+              "seed": 2,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit (Carolina Division - A)",
+              "seed": 2,
+              "team": "true-grit"
+            },
+            {
+              "label": "Strikers (Carolina Division - B)",
+              "seed": 1,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black (Lime Division - B)",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "NE Stars (Lime Division - B)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blackbear Elite (Lime Division - A)",
+              "seed": null,
+              "team": "blackbear-elite"
+            },
+            {
+              "label": "Summit 2 (Lime Division - A)",
+              "seed": null,
+              "team": "summit-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit 1 (Carolina Division - A)",
+              "seed": null,
+              "team": "summit-1"
+            },
+            {
+              "label": "NEE (Carolina Division - A)",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Coastal (Carolina Division - B)",
+              "seed": null,
+              "team": "coastal"
+            },
+            {
+              "label": "Seacoast Gold (Carolina Division - B)",
+              "seed": null,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX U16 (Carolina Division - A)",
+              "seed": null,
+              "team": "styx-u16"
+            },
+            {
+              "label": "Strikers (Carolina Division - B)",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Carolina Division - B)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "True Grit (Carolina Division - A)",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:40",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Division",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "strikers"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Carolina Division - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "styx-u16",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 2,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "true-grit",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "summit-1",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -8,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nee",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Carolina Division - B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "wizards",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-gold",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "coastal",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Lime Division - A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "krossfire",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "havoc-blue",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "blackbear-elite",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Lime Division - B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "allegiance",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "styx-white",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "ne-stars",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -11,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "seacoast-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance"
+        },
+        {
+          "club": null,
+          "key": "blackbear-elite",
+          "name": "Blackbear Elite"
+        },
+        {
+          "club": null,
+          "key": "coastal",
+          "name": "Coastal"
+        },
+        {
+          "club": null,
+          "key": "havoc-blue",
+          "name": "Havoc Blue"
+        },
+        {
+          "club": null,
+          "key": "krossfire",
+          "name": "Krossfire"
+        },
+        {
+          "club": null,
+          "key": "ne-stars",
+          "name": "NE Stars"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-gold",
+          "name": "Seacoast Gold"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "styx-u16",
+          "name": "STYX U16"
+        },
+        {
+          "club": null,
+          "key": "styx-white",
+          "name": "STYX White"
+        },
+        {
+          "club": null,
+          "key": "summit-1",
+          "name": "Summit 1"
+        },
+        {
+          "club": null,
+          "key": "summit-2",
+          "name": "Summit 2"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pink Division - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Pink Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Coastal U19 (Pink Division - A)",
+              "seed": null,
+              "team": "coastal-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pink Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit U19 (Pink Division - A)",
+              "seed": null,
+              "team": "summit-u19"
+            },
+            {
+              "label": "Seacoast Black (Pink Division - A)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pink Division - B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pink Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE (Pink Division - B)",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pink Division - B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Pink Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "WCU (Pink Division - B)",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm U19 (Orange Division)",
+              "seed": null,
+              "team": "storm-u19"
+            },
+            {
+              "label": "Strikers 2 (Orange Division)",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:35",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Orange Division)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Havoc Blue (Orange Division)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:35",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Orange Division",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue (Orange Division)",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Summit U19 - 2 (Orange Division)",
+              "seed": null,
+              "team": "summit-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pink Division - B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pink Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "STYX White (Pink Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pink Division - B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE (Pink Division - B)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "WCU (Pink Division - B)",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pink Division - A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Pink Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Summit U19 (Pink Division - A)",
+              "seed": null,
+              "team": "summit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pink Division - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Coastal U19 (Pink Division - A)",
+              "seed": null,
+              "team": "coastal-u19"
+            },
+            {
+              "label": "Seacoast Black (Pink Division - A)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Orange Division",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Orange Division)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Summit U19 - 2 (Orange Division)",
+              "seed": null,
+              "team": "summit-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Orange Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm U19 (Orange Division)",
+              "seed": null,
+              "team": "storm-u19"
+            },
+            {
+              "label": "NE Stars (Orange Division)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P14",
+          "pool": "Orange Division",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Orange Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Premier Blue (Orange Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pink Division - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Pink Division - A)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Seacoast Black (Pink Division - A)",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pink Division - A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Coastal U19 (Pink Division - A)",
+              "seed": null,
+              "team": "coastal-u19"
+            },
+            {
+              "label": "Summit U19 (Pink Division - A)",
+              "seed": null,
+              "team": "summit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Pink Division - B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pink Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "WCU (Pink Division - B)",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Pink Division - B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE (Pink Division - B)",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "STYX White (Pink Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Orange Division)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Premier Blue (Orange Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:55",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Orange Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Havoc Blue (Orange Division)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Orange Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm U19 (Orange Division)",
+              "seed": null,
+              "team": "storm-u19"
+            },
+            {
+              "label": "Summit U19 - 2 (Orange Division)",
+              "seed": null,
+              "team": "summit-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm U19 (Orange Division)",
+              "seed": null,
+              "team": "storm-u19"
+            },
+            {
+              "label": "Premier Blue (Orange Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:05",
+          "winner": null
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Orange Division",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Orange Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "NE Stars (Orange Division)",
+              "seed": null,
+              "team": "ne-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue (Orange Division)",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Premier Blue (Orange Division)",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": null
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Orange Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2 (Orange Division)",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Summit U19 - 2 (Orange Division)",
+              "seed": null,
+              "team": "summit-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 3",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black (Pink Division - A)",
+              "seed": 3,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "STYX White (Pink Division - B)",
+              "seed": 4,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 4",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Pink Division - A)",
+              "seed": 4,
+              "team": "wizards"
+            },
+            {
+              "label": "WCU (Pink Division - B)",
+              "seed": 3,
+              "team": "wcu"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Coastal U19 (Pink Division - A)",
+              "seed": 1,
+              "team": "coastal-u19"
+            },
+            {
+              "label": "Strikers (Pink Division - B)",
+              "seed": 2,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit U19 (Pink Division - A)",
+              "seed": 2,
+              "team": "summit-u19"
+            },
+            {
+              "label": "NEE (Pink Division - B)",
+              "seed": 1,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Orange Division",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Storm U19 (Orange Division)",
+              "seed": null,
+              "team": "storm-u19"
+            },
+            {
+              "label": "Havoc Blue (Orange Division)",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Orange Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NE Stars (Orange Division)",
+              "seed": null,
+              "team": "ne-stars"
+            },
+            {
+              "label": "Summit U19 - 2 (Orange Division)",
+              "seed": null,
+              "team": "summit-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:25",
+          "winner": null
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B45",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX White (Pink Division - B)",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "WCU (Pink Division - B)",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B46",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black (Pink Division - A)",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Wizards (Pink Division - A)",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B47",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pink Division - B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE (Pink Division - B)",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Epping Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B48",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Coastal U19 (Pink Division - A)",
+              "seed": null,
+              "team": "coastal-u19"
+            },
+            {
+              "label": "Summit U19 (Pink Division - A)",
+              "seed": null,
+              "team": "summit-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:35",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Division",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "strikers"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Orange Division",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 3,
+              "gf": 3,
+              "l": 0,
+              "pts": 11,
+              "t": 2,
+              "team": "storm-u19",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "strikers-2",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 1,
+              "pts": 8,
+              "t": 2,
+              "team": "havoc-blue",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 3,
+              "team": "premier-blue",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 3,
+              "team": "ne-stars",
+              "w": 0
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "summit-u19-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pink Division - A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 2,
+              "gf": 2,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "coastal-u19",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "summit-u19",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-black",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Pink Division - B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "nee",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "strikers",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "wcu",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "styx-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "coastal-u19",
+          "name": "Coastal U19"
+        },
+        {
+          "club": null,
+          "key": "havoc-blue",
+          "name": "Havoc Blue"
+        },
+        {
+          "club": null,
+          "key": "ne-stars",
+          "name": "NE Stars"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "premier-blue",
+          "name": "Premier Blue"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "storm-u19",
+          "name": "Storm U19"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "strikers-2",
+          "name": "Strikers 2"
+        },
+        {
+          "club": null,
+          "key": "styx-white",
+          "name": "STYX White"
+        },
+        {
+          "club": null,
+          "key": "summit-u19",
+          "name": "Summit U19"
+        },
+        {
+          "club": null,
+          "key": "summit-u19-2",
+          "name": "Summit U19 - 2"
+        },
+        {
+          "club": null,
+          "key": "wcu",
+          "name": "WCU"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2026-04-26",
+  "id": "new-england-college-classic-2026",
+  "kind": "tournament",
+  "name": "2026 New England College Classic",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Games are 30 minutes long.",
+    "Its “Uncommitted Game”, for individual players, is not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Epping, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202603041555033660bd65bed67e346",
+  "series": "new-england-college-classic",
+  "sources": [
+    {
+      "quote": "New England College Classic 2026 Apr 25 - 26, 2026 Epping, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202603041555033660bd65bed67e346",
+      "what": "TourneyMachine’s results for the New England College Classic 2026"
+    },
+    {
+      "quote": "April 25th – 26th, 2026 … 11v11 - 30 minute games (2 x 15 min halves)",
+      "url": "https://performancesportevents.com/wp-content/uploads/2026/04/NECCClub-Packet2026.pdf",
+      "what": "Performance Sport Events’ club packet for the tournament (its dates and format)"
+    }
+  ],
+  "start": "2026-04-25",
+  "venue": "Seacoast United Outdoor Complex"
+}

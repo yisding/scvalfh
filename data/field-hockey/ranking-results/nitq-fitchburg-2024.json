@@ -1,0 +1,3339 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "North East Elite U16 White",
+              "seed": null,
+              "team": "north-east-elite-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "CEFH-2",
+              "seed": null,
+              "team": "cefh-2"
+            },
+            {
+              "label": "Strikers Pink",
+              "seed": null,
+              "team": "strikers-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "True Grit White",
+              "seed": null,
+              "team": "true-grit-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            16
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 White",
+              "seed": null,
+              "team": "north-east-elite-u16-white"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers Pink",
+              "seed": null,
+              "team": "strikers-pink"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit White",
+              "seed": null,
+              "team": "true-grit-white"
+            },
+            {
+              "label": "CEFH-2",
+              "seed": null,
+              "team": "cefh-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            },
+            {
+              "label": "North East Elite U16 White",
+              "seed": null,
+              "team": "north-east-elite-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "True Grit White",
+              "seed": null,
+              "team": "true-grit-white"
+            },
+            {
+              "label": "Strikers Pink",
+              "seed": null,
+              "team": "strikers-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "CEFH-2",
+              "seed": null,
+              "team": "cefh-2"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": 4,
+              "team": "allegiance-field-hockey-orange"
+            },
+            {
+              "label": "CEFH-2",
+              "seed": 4,
+              "team": "cefh-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": 1,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 White",
+              "seed": 3,
+              "team": "north-east-elite-u16-white"
+            },
+            {
+              "label": "Strikers Pink",
+              "seed": 2,
+              "team": "strikers-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "True Grit White",
+              "seed": 3,
+              "team": "true-grit-white"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": 2,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "FHCC U16 Elite",
+              "seed": null,
+              "team": "fhcc-u16-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 Black",
+              "seed": null,
+              "team": "north-east-elite-u16-black"
+            },
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            11
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Elite",
+              "seed": null,
+              "team": "fhcc-u16-elite"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "North East Elite U16 Black",
+              "seed": null,
+              "team": "north-east-elite-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "FHCC U16 Elite",
+              "seed": null,
+              "team": "fhcc-u16-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 Black",
+              "seed": null,
+              "team": "north-east-elite-u16-black"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": 1,
+              "team": "seacoast-field-hockey-u16-gold"
+            },
+            {
+              "label": "North East Elite U16 Black",
+              "seed": 1,
+              "team": "north-east-elite-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Elite",
+              "seed": 4,
+              "team": "fhcc-u16-elite"
+            },
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": 4,
+              "team": "allegiance-field-hockey-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": 3,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": 2,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": 3,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 2,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA Blue",
+              "seed": null,
+              "team": "wcufha-blue"
+            },
+            {
+              "label": "FHCC U16 Select",
+              "seed": null,
+              "team": "fhcc-u16-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            17,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U16 Gold",
+              "seed": null,
+              "team": "northeast-elite-u16-gold"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            },
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Select",
+              "seed": null,
+              "team": "fhcc-u16-select"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "WCUFHA Blue",
+              "seed": null,
+              "team": "wcufha-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            },
+            {
+              "label": "NorthEast Elite U16 Gold",
+              "seed": null,
+              "team": "northeast-elite-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "WCUFHA Blue",
+              "seed": null,
+              "team": "wcufha-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Select",
+              "seed": null,
+              "team": "fhcc-u16-select"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U16 Gold",
+              "seed": null,
+              "team": "northeast-elite-u16-gold"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": 4,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": 4,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "NorthEast Elite U16 Gold",
+              "seed": 1,
+              "team": "northeast-elite-u16-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA Blue",
+              "seed": 3,
+              "team": "wcufha-blue"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": 2,
+              "team": "seacoast-field-hockey-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards White",
+              "seed": 3,
+              "team": "wizards-white"
+            },
+            {
+              "label": "FHCC U16 Select",
+              "seed": 2,
+              "team": "fhcc-u16-select"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 37,
+              "gf": 37,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "texas-pride-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "north-east-elite-u16-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "allegiance-field-hockey-orange",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "seacoast-field-hockey-u16-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 13,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "cape-ann-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 11,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "texas-pride-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -25,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhcc-u16-elite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 8,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fhcc-u16-select",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "wcufha-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "summit-monroe",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 34,
+              "gf": 34,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "northeast-elite-u16-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "seacoast-field-hockey-u16-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -32,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hartford-havoc-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "north-east-elite-u16-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "wizards-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "premier-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "allegiance-field-hockey-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 18,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "wizards-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "strikers-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "true-grit-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -29,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cefh-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-field-hockey-blue",
+          "name": "Allegiance Field Hockey Blue"
+        },
+        {
+          "club": null,
+          "key": "allegiance-field-hockey-orange",
+          "name": "Allegiance Field Hockey Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cefh-2",
+          "name": "CEFH-2"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u16-elite",
+          "name": "FHCC U16 Elite"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u16-select",
+          "name": "FHCC U16 Select"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc-fhc",
+          "name": "Hartford Havoc FHC"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u16-black",
+          "name": "North East Elite U16 Black"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u16-white",
+          "name": "North East Elite U16 White"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite-u16-gold",
+          "name": "NorthEast Elite U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "premier-u16",
+          "name": "Premier U16"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u16-black",
+          "name": "Seacoast Field Hockey U16 Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u16-gold",
+          "name": "Seacoast Field Hockey U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "strikers-pink",
+          "name": "Strikers Pink"
+        },
+        {
+          "club": null,
+          "key": "summit-monroe",
+          "name": "Summit Monroe"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "true-grit-white",
+          "name": "True Grit White"
+        },
+        {
+          "club": null,
+          "key": "wcufha-blue",
+          "name": "WCUFHA Blue"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        },
+        {
+          "club": null,
+          "key": "wizards-purple",
+          "name": "Wizards Purple"
+        },
+        {
+          "club": null,
+          "key": "wizards-white",
+          "name": "Wizards White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "NYHC u19",
+              "seed": null,
+              "team": "nyhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U19 1",
+              "seed": null,
+              "team": "philly-hc-u19-1"
+            },
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Gold",
+              "seed": null,
+              "team": "north-east-elite-u19-gold"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            12
+          ],
+          "sides": [
+            {
+              "label": "NYHC u19",
+              "seed": null,
+              "team": "nyhc-u19"
+            },
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            },
+            {
+              "label": "North East Elite U19 Gold",
+              "seed": null,
+              "team": "north-east-elite-u19-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Philly HC U19 1",
+              "seed": null,
+              "team": "philly-hc-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": null,
+              "team": "allegiance-field-hockey-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            },
+            {
+              "label": "NYHC u19",
+              "seed": null,
+              "team": "nyhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Gold",
+              "seed": null,
+              "team": "north-east-elite-u19-gold"
+            },
+            {
+              "label": "Philly HC U19 1",
+              "seed": null,
+              "team": "philly-hc-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NYHC u19",
+              "seed": 4,
+              "team": "nyhc-u19"
+            },
+            {
+              "label": "FHCC U19 Select",
+              "seed": 4,
+              "team": "fhcc-u19-select"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Orange",
+              "seed": 1,
+              "team": "allegiance-field-hockey-orange"
+            },
+            {
+              "label": "North East Elite U19 Gold",
+              "seed": 1,
+              "team": "north-east-elite-u19-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": 3,
+              "team": "seacoast-field-hockey-u19-black"
+            },
+            {
+              "label": "Philly HC U19 1",
+              "seed": 2,
+              "team": "philly-hc-u19-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 3,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": 2,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            },
+            {
+              "label": "WCUFHA White",
+              "seed": null,
+              "team": "wcufha-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            },
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA White",
+              "seed": null,
+              "team": "wcufha-white"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            },
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            },
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA White",
+              "seed": null,
+              "team": "wcufha-white"
+            },
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": null,
+              "team": "allegiance-field-hockey-blue"
+            },
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": 1,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": 4,
+              "team": "northeast-elite-u19-red"
+            },
+            {
+              "label": "New York H.C. 2",
+              "seed": 4,
+              "team": "new-york-h-c-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA White",
+              "seed": 3,
+              "team": "wcufha-white"
+            },
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": 2,
+              "team": "philly-hockey-club-u19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey Blue",
+              "seed": 3,
+              "team": "allegiance-field-hockey-blue"
+            },
+            {
+              "label": "Strikers White",
+              "seed": 2,
+              "team": "strikers-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "WCUFHA Black",
+              "seed": null,
+              "team": "wcufha-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "U19 Premier",
+              "seed": null,
+              "team": "u19-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Black",
+              "seed": null,
+              "team": "north-east-elite-u19-black"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            12
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA Black",
+              "seed": null,
+              "team": "wcufha-black"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier",
+              "seed": null,
+              "team": "u19-premier"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            },
+            {
+              "label": "North East Elite U19 Black",
+              "seed": null,
+              "team": "north-east-elite-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA Black",
+              "seed": null,
+              "team": "wcufha-black"
+            },
+            {
+              "label": "U19 Premier",
+              "seed": null,
+              "team": "u19-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Black",
+              "seed": null,
+              "team": "north-east-elite-u19-black"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA Black",
+              "seed": 4,
+              "team": "wcufha-black"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": 4,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": 1,
+              "team": "seacoast-field-hockey-u19-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier",
+              "seed": 3,
+              "team": "u19-premier"
+            },
+            {
+              "label": "North East Elite U19 Black",
+              "seed": 2,
+              "team": "north-east-elite-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": 3,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": 2,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "allegiance-field-hockey-orange",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-field-hockey-u19-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nyhc-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 29,
+              "gf": 29,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "texas-pride-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wcufha-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "northeast-elite-u19-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 21,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "wizards-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 6,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "u19-premier",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "wcufha-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "seacoast-field-hockey-u19-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 12,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "north-east-elite-u19-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 12,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "new-york-h-c",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "true-grit-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "philly-hockey-club-u19-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "allegiance-field-hockey-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "new-york-h-c-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 21,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "north-east-elite-u19-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "philly-hc-u19-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhcc-u19-select",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-field-hockey-blue",
+          "name": "Allegiance Field Hockey Blue"
+        },
+        {
+          "club": null,
+          "key": "allegiance-field-hockey-orange",
+          "name": "Allegiance Field Hockey Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u19-select",
+          "name": "FHCC U19 Select"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c-2",
+          "name": "New York H.C. 2"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u19-black",
+          "name": "North East Elite U19 Black"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u19-gold",
+          "name": "North East Elite U19 Gold"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite-u19-red",
+          "name": "NorthEast Elite U19 Red"
+        },
+        {
+          "club": null,
+          "key": "nyhc-u19",
+          "name": "NYHC u19"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-u19-1",
+          "name": "Philly HC U19 1"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u19-2",
+          "name": "Philly Hockey Club U19 2"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-black",
+          "name": "Seacoast Field Hockey U19 Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-gold",
+          "name": "Seacoast Field Hockey U19 Gold"
+        },
+        {
+          "club": null,
+          "key": "strikers-white",
+          "name": "Strikers White"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "true-grit-blue",
+          "name": "True Grit Blue"
+        },
+        {
+          "club": null,
+          "key": "u19-premier",
+          "name": "U19 Premier"
+        },
+        {
+          "club": null,
+          "key": "wcufha-black",
+          "name": "WCUFHA Black"
+        },
+        {
+          "club": null,
+          "key": "wcufha-white",
+          "name": "WCUFHA White"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        },
+        {
+          "club": null,
+          "key": "wizards-purple",
+          "name": "Wizards Purple"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-17",
+  "id": "nitq-fitchburg-2024",
+  "kind": "national-event",
+  "name": "2024 National Indoor Tournament Qualifier, Fitchburg, Mass.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: each site’s top 12 teams in each age group advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Fitchburg, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2023120518002807906e9377385554b",
+  "series": "nitq-fitchburg",
+  "sources": [
+    {
+      "quote": "2023 Game On NITQ Dec 16 - 17, 2023 Fitchburg, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2023120518002807906e9377385554b",
+      "what": "TourneyMachine’s results for the 2023 Game On NITQ"
+    },
+    {
+      "quote": "Below are the 2023-24 NITQ host locations. … December 16 | Game on Fitchburg | 24 | U-16 | Fitchburg, Mass. … December 17 | Game on Fitchburg | 24 | U-19 | Fitchburg, Mass.",
+      "url": "https://www.usafieldhockey.com/events/2023/december/9/2023-nitq",
+      "what": "USA Field Hockey’s page for the 2023-24 indoor qualifiers (each site’s dates, age groups and venue)"
+    }
+  ],
+  "start": "2023-12-16",
+  "venue": "Game On Fitchburg"
+}

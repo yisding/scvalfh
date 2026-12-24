@@ -1,0 +1,834 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Relentless FH",
+              "seed": null,
+              "team": "relentless-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless FH",
+              "seed": null,
+              "team": "relentless-fh"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Relentless FH",
+              "seed": null,
+              "team": "relentless-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Relentless FH",
+              "seed": null,
+              "team": "relentless-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "9th/10th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Relentless FH",
+              "seed": null,
+              "team": "relentless-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "7th/8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "Focus and Metro HC qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "focus"
+        },
+        {
+          "place": 2,
+          "team": "metro-hc"
+        },
+        {
+          "place": 3,
+          "team": "saints"
+        },
+        {
+          "place": 4,
+          "team": "husel"
+        },
+        {
+          "place": 5,
+          "team": "tcoyo"
+        },
+        {
+          "place": 6,
+          "team": "hammers"
+        },
+        {
+          "place": 7,
+          "team": "panthers-united"
+        },
+        {
+          "place": 8,
+          "team": "xtreme"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "hammers",
+          "name": "Hammers"
+        },
+        {
+          "club": null,
+          "key": "high-voltage",
+          "name": "High Voltage"
+        },
+        {
+          "club": null,
+          "key": "husel",
+          "name": "HUSEL"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "panthers-united",
+          "name": "Panthers United"
+        },
+        {
+          "club": null,
+          "key": "relentless-fh",
+          "name": "Relentless FH"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "tcoyo",
+          "name": "TCOYO"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-26",
+  "id": "rcc-region-8n-u16-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 8N (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8N",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 8N … U-16 Region 8N … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8N",
+      "what": "USA Field Hockey’s results for Region 8N of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 8N … May 25-26 | U-16 | Regional Training Center | Virginia Beach, Va.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-25",
+  "venue": "Regional Training Center"
+}

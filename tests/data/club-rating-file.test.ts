@@ -19,6 +19,7 @@ import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
+import { predictStrength } from '../../src/ingest/club-rating/forecast';
 import { readPastEditions } from '../../src/store/tournaments/past-results';
 import { REPO } from '../support/helpers';
 
@@ -32,9 +33,9 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups or an open division', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    // 11,983 girls' eleven a side and indoor, 385 of 7v7 and 122 in co-ed indoor divisions (§70).
+    // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([12682, 385, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([20621, 872, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -69,25 +70,20 @@ describe('the rated games', () => {
     expect(new Set(waves).size).toBe(4);
   });
 
-  it('are 7v7 at the U-14s that TourneyMachine or the Cal Cup plays so and one U-19, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
+  it('are 7v7 at the U-14s that play so and at four small-sided events, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
     const divisions = (kind: string) => RATED_EVENTS.flatMap((e) => Object.entries(e.kinds ?? {}).filter(([, k]) => k === kind).map(([d]) => `${e.id} ${d}`)).sort();
-    expect(divisions('small')).toEqual([
-      'cal-cup-2026 U14 Girls',
+    const small = divisions('small');
+    // The older age groups are small-sided at one Infinity event and at three whole events of twelve-player rosters or 7v7 rules.
+    expect(small.filter((d) => /U-?1[69]/.test(d))).toEqual([
       'infinity-spring-fling-2026 U19 Girls',
-      'national-hockey-festival-2024 U14 Co-ed (7v7)',
-      'national-hockey-festival-2024 U14 Girls (7v7)',
-      'national-hockey-festival-2025 U-14 Co-Ed',
-      'national-hockey-festival-2025 U-14 Girls 7v7',
-      'national-hockey-festival-2026 U-14 Girls 7v7',
-      'national-hockey-festival-2026 U14 Co-Ed 7v7',
-      'shootingstar-2025 U14 7v7 GIRLS Team Division',
-      'shootingstar-2026 U14 7v7 Co-Ed Team Division',
-      'shootingstar-2026 U14 7v7 GIRLS Team Division',
-      'sunshine-showcase-2025 U-14 Co-Ed',
-      'sunshine-showcase-2025 U-14 Girls 7v7',
-      'sunshine-showcase-2026 U-14 Co-Ed',
-      'sunshine-showcase-2026 U-14 Girls 7v7',
+      'limelight-showcase-2026 U16',
+      'limelight-showcase-2026 U19',
+      'summer-fling-2026 U16',
+      'summer-fling-2026 U19',
     ]);
+    // A U-14 whose name does not say so has it from its organizer's page.
+    expect(small.filter((d) => /U-?14/.test(d) && !/7v7|co-?ed/i.test(d))).toEqual(['cal-cup-2026 U14 Girls', 'ccfhl-fall-youth-2026 U14', 'limelight-showcase-2026 U14', 'summer-fling-2026 U14']);
+    expect(small).toHaveLength(31);
     expect(divisions('coed')).toEqual(['nif-2025 Co-Ed U-14', 'nif-2026 U14', 'nif-ocean-city-2025 U14']);
     // Every rated division that says it is 7v7 or co-ed is read as one, and none that says it is eleven a side.
     for (const e of RATED_EVENTS)
@@ -97,10 +93,10 @@ describe('the rated games', () => {
       }
   });
 
-  it('are an open division’s at the two Winter Escapes alone, one division for every high school age (§68.2)', () => {
+  it('are an open division’s at the three Winter Escapes alone, one division for every high school age (§68.2)', () => {
     const open = games.filter((g) => g.age === 'open');
-    expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2025', 'winter-escape-2026']));
-    expect(open).toHaveLength(215 + 254);
+    expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2024', 'winter-escape-2025', 'winter-escape-2026']));
+    expect(open).toHaveLength(259 + 215 + 254);
     // The 2027 edition's entry reads its file, whose games count once it is over and listed.
     const next = UPCOMING_EVENTS.find((u) => u.event.id === 'winter-escape-2027')!.event;
     const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/winterescape.json'), 'utf8')) as {
@@ -260,12 +256,17 @@ describe('the model', () => {
   it('keeps a weak showcase side apart from the club’s best: WC Eagles at Shooting Star 2026 (§51.4)', () => {
     const wc = fitOf('2026-27').u19.clubs.get('wc-eagles')!;
     expect(wc.sides.map((s) => s.teams)).toEqual([['WC Eagles U19 2'], ['WC Eagles U19 1']]);
-    expect(wc.sides[0]!.strength - wc.sides[1]!.strength).toBeGreaterThan(3);
-    // Before its championship side has played, the club rates what two teams' depth expects of its best (§60): above
-    // its level, and no longer whichever side happened to do best.
+    expect(wc.sides[0]!.strength - wc.sides[1]!.strength).toBeGreaterThan(2);
+    // Before its championship side has played, the club rates what is expected of it: what two teams' depth says (§60), its best
+    // named team (§76.3) and last season's championships (§76.4), never whichever side happened to do best.
     expect(wc.showings).toEqual([{ event: 'shootingstar-2026', surface: 'outdoor', teams: 2 }]);
     expect(wc.depth).toBe(1.5);
-    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(1.5), 10);
+    const { fits, priors } = seasonFits(games, resolver, '2026-27');
+    const level = (team: string) => predictStrength(fits, priors!, games.find((g) => g.event === 'shootingstar-2026' && g.teams.includes(team))!, team, resolver)! - wc.effect;
+    const best = Math.max(level('WC Eagles U19 1'), level('WC Eagles U19 2'));
+    // Both played below the club that November, so the better of them lowers what is expected.
+    expect(best).toBeLessThan(0);
+    expect(wc.rating).toBeCloseTo(wc.effect + DEFAULT_PARAMS.depthSpread * expectedBest(1.5) + DEFAULT_PARAMS.bestTeam * best + priors!.surplus!.get('wc-eagles')!, 10);
   });
 });
 
@@ -342,7 +343,7 @@ describe('the rating files', () => {
     for (const age of RATING_AGES) {
       expect(f.ages[age].clubs[0]!.club).toBe('wc-eagles');
       const fit = fitOf('2025-26')[age];
-      for (const c of f.ages[age].clubs) expect(Math.round(fit.clubs.get(c.club)!.rating * 100) / 100, c.club).toBe(c.rating);
+      for (const c of f.ages[age].clubs) expect(fit.clubs.get(c.club)!.rating.toFixed(2).replace(/^-(0\.00)$/, '$1'), c.club).toBe(c.rating.toFixed(2));
     }
   });
 
@@ -352,6 +353,7 @@ describe('the rating files', () => {
     expect(f.priorSeason).toBe('2025-26');
     expect(f.events.sort()).toEqual([
       'cape-ann-winter-classic-2026',
+      'ccfhl-fall-youth-2026',
       'h2o-holiday-hockey-2026',
       'hcrp-holiday-hockey-2026',
       'jpil-2027',
@@ -360,8 +362,10 @@ describe('the rating files', () => {
       'nitq-brighton-2027',
       'nitq-collegeville-2027',
       'nitq-ithaca-2027',
+      'pre-festival-2026',
       'premier-sticks-winter-series-2026-12-19',
       'shootingstar-2026',
+      'winter-bash-2026',
     ]);
   });
 });

@@ -19,7 +19,7 @@ import { makeResolver, type Resolver } from './identity';
 import { DEFAULT_PARAMS, type RatingParams } from './params';
 import { drawRanks, quantile } from './rank-draws';
 import { fitSeason, priorFrom, type ClubResult, type SeasonFit } from './fit';
-import { forecastGames, forecastMargins, type MarginForecast, type Odds } from './forecast';
+import { FORECAST_TOL, forecastGames, forecastMargins, type MarginForecast, type Odds } from './forecast';
 import { lift } from './depth';
 import { type SeasonPriors } from './equations';
 
@@ -254,7 +254,7 @@ export function checkRating(
     const soFar = own.filter((g) => g.date < start);
     const upcoming = own.filter((g) => starts.get(g.event) === start);
     forecasts.push(
-      ...(withOdds ? forecastGames(soFar, upcoming, resolver, priors, p) : forecastMargins(fitSeason(soFar, resolver, priors, p), priors, upcoming, resolver, p)),
+      ...(withOdds ? forecastGames(soFar, upcoming, resolver, priors, p) : forecastMargins(fitSeason(soFar, resolver, priors, p, FORECAST_TOL), priors, upcoming, resolver, p)),
     );
   }
   return scoreForecasts(forecasts, season, p, withOdds);
@@ -356,9 +356,11 @@ export function checkRanges(
   const soFar = own.filter((g) => g.date < day);
   const then = drawRanks(soFar, resolver, priors, names, draws, DEFAULT_BUILD.seed, p);
   // A club is read as it was that day: by its championship side if that had played, else by its level and that day's depth.
-  const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c, age) => {
-    const before = fits[age].clubs.get(c.club)!;
-    return before.sides.some((s) => s.event === null) ? c.rating : c.effect + lift(before.showings, p);
+  const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c) => {
+    const before = fits[c.age].clubs.get(c.club)!;
+    if (before.sides.some((s) => s.event === null)) return c.rating;
+    // Its best named team as the whole season tells it, and the depth it had shown by then.
+    return c.effect + lift(before.showings, p) + p.bestTeam * c.best + c.carried;
   });
   const rows = RATING_AGES.flatMap((age) =>
     rankedThen[age].map((c, i) => {

@@ -1,0 +1,842 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Typhoon Elite Thunder",
+              "seed": null,
+              "team": "typhoon-elite-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite Thunder",
+              "seed": null,
+              "team": "typhoon-elite-thunder"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite Thunder",
+              "seed": null,
+              "team": "typhoon-elite-thunder"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Typhoon Elite Thunder",
+              "seed": null,
+              "team": "typhoon-elite-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "9th/10th",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers",
+              "seed": null,
+              "team": "hammers"
+            },
+            {
+              "label": "Typhoon Elite Thunder",
+              "seed": null,
+              "team": "typhoon-elite-thunder"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "7th/8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Focus, Metro HC and Panthers United qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "focus"
+        },
+        {
+          "place": 2,
+          "team": "metro-hc"
+        },
+        {
+          "place": 3,
+          "team": "panthers-united"
+        },
+        {
+          "place": 4,
+          "team": "saints"
+        },
+        {
+          "place": 5,
+          "team": "tcoyo-yang"
+        },
+        {
+          "place": 6,
+          "team": "husel"
+        },
+        {
+          "place": 7,
+          "team": "xtreme"
+        },
+        {
+          "place": 8,
+          "team": "relentless"
+        },
+        {
+          "place": 9,
+          "team": "hammers"
+        },
+        {
+          "place": 10,
+          "team": "typhoon-elite-thunder"
+        }
+      ],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "hammers",
+          "name": "Hammers"
+        },
+        {
+          "club": null,
+          "key": "husel",
+          "name": "HUSEL"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "panthers-united",
+          "name": "Panthers United"
+        },
+        {
+          "club": null,
+          "key": "relentless",
+          "name": "Relentless"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "tcoyo-yang",
+          "name": "TCOYO Yang"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-thunder",
+          "name": "Typhoon Elite Thunder"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-05",
+  "id": "rcc-region-8n-u19-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 8N (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8N",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 8N … U-19 Region 8N … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8N",
+      "what": "USA Field Hockey’s results for Region 8N of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 8N … May 4-5 | U-19 | Regional Training Center | Virginia Beach, Va.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-04",
+  "venue": "Regional Training Center"
+}

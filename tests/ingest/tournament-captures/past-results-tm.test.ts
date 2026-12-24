@@ -192,6 +192,19 @@ describe('the assembly', () => {
     expect(() => assembleTmEdition({ ...config, clubs, placements: { 'U-99': ['x'] } }, oneDivision, pages, '2026-12-13', url)).toThrow(/U-99/);
   });
 
+  it('keeps a game printed 0-0 that was never played with no score, and refuses one with goals, one not printed or a division not kept', () => {
+    const level = u14.games.find((g) => g.score !== null && g.score[0] === 0 && g.score[1] === 0) ?? { ...u14.games[0]!, score: [0, 0] as [number, number] };
+    const goals = u14.games.find((g) => g.score !== null && g.score[0] !== g.score[1] && g.number !== level.number)!;
+    const printed = new Map<string, TmPageDivision>([[U14_COED, { ...u14, games: u14.games.map((g) => (g.number === level.number ? level : g)) }]]);
+    const make = (unplayed: Record<string, string[]>) => assembleTmEdition({ ...config, clubs, unplayed }, oneDivision, printed, '2026-12-13', url).divisions[0]!;
+    const at = (d: ReturnType<typeof make>, number: string) => d.games.find((g) => g.number === number)!;
+    expect(at(make({}), level.number).score).toEqual([0, 0]);
+    expect(at(make({ 'U-14 Co-Ed': [level.number] }), level.number)).toMatchObject({ score: null, winner: null });
+    expect(() => make({ 'U-14 Co-Ed': [goals.number] })).toThrow(/is not printed 0-0/);
+    expect(() => make({ 'U-14 Co-Ed': ['X99'] })).toThrow(/prints no game X99/);
+    expect(() => make({ 'U-99': ['X99'] })).toThrow(/U-99/);
+  });
+
   it('leaves out the divisions a config skips, and refuses a skip the page does not print', () => {
     const edition = assembleTmEdition({ ...config, clubs: {}, skipDivisions: ['U-14 Co-Ed'] }, oneDivision, pages, '2026-12-13', url);
     expect(edition.divisions).toEqual([]);

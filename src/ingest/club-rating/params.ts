@@ -26,6 +26,16 @@ export interface RatingParams {
   secondEvent: number;
   /** The pull toward 0 of a named team's own level, shared by its sides at every event of a surface (§61); 0 for no such term. */
   lambdaTeam: number;
+  /**
+   * The pull toward last season's value of what a label means at a club (§76.2): a colour, number or word its teams carry at every
+   * age group and surface (labels.ts); 0 for no such term. `lambdaMark` is the same of a number or colour at any club.
+   */
+  lambdaLabel: number;
+  lambdaMark: number;
+  /** How much of what a club's best named team stands above the club its championship side is expected to, beside its depth's lift (§76.3). */
+  bestTeam: number;
+  /** How much of what a club's championship sides stood above expectation last season is expected of them again (§76.4). */
+  surplusCarry: number;
   /** How far below its club's level a 7v7 side is expected to play where the club also has an eleven, in goals (§70.3). */
   reserve: number;
   /** What a forecast margin and its variance are multiplied by where pools were drawn by strength (§72.2); it moves odds, never a rating. */
@@ -38,7 +48,10 @@ export interface RatingParams {
   drawMargin: number;
 }
 
-/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66, §70): each event predicted from the games before it. */
+/**
+ * Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60, §64, §66, §70, §76): each event predicted from the games before
+ * it. The labels', best team's and surplus's were then judged once on 2023-24's games, which had chosen nothing (§76.5).
+ */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,
   lambdaProgram: 3,
@@ -52,8 +65,12 @@ export const DEFAULT_PARAMS: RatingParams = {
   indoorTeam: 0.8,
   secondEvent: 0.5,
   lambdaTeam: 1,
+  lambdaLabel: 2,
+  lambdaMark: 10,
+  bestTeam: 0.4,
+  surplusCarry: 0.4,
   reserve: 1,
-  seededMargin: 0.6,
+  seededMargin: 0.8,
   strengthVar: 1,
   gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27, small: 10 },
   drawMargin: 0.4,

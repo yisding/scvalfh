@@ -1,0 +1,1969 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Tundra Division",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Polar Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Tundra Division",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Polar Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Tundra Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            },
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Polar Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metrowest Storm U16",
+              "seed": null,
+              "team": "metrowest-storm-u16"
+            },
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Tundra Division",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Polar Division",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Tundra Division",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Polar Division",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            },
+            {
+              "label": "Metrowest Storm U16",
+              "seed": null,
+              "team": "metrowest-storm-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Tundra Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Polar Division",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Tundra Division",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Polar Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Metrowest Storm U16",
+              "seed": null,
+              "team": "metrowest-storm-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Tundra Division",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Polar Division",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Tundra Division",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Strikers 1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Polar Division",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Metrowest Storm U16",
+              "seed": null,
+              "team": "metrowest-storm-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Tundra Division",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Polar Division",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers 2",
+              "seed": null,
+              "team": "strikers-2"
+            },
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Glacier Division",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Glacier Division",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Glacier Division",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Grene Mountain Girls",
+              "seed": null,
+              "team": "grene-mountain-girls"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Glacier Division",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Glacier Division",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            },
+            {
+              "label": "Grene Mountain Girls",
+              "seed": null,
+              "team": "grene-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Glacier Division",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Glacier Division",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "Grene Mountain Girls",
+              "seed": null,
+              "team": "grene-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Glacier Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Glacier Division",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Grene Mountain Girls",
+              "seed": null,
+              "team": "grene-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Glacier Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Glacier Division",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "summit-major",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "grene-mountain-girls",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-white",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -5,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "wcufha",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Polar Division",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 13,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-2",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nee-green",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "metrowest-storm-u16",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -12,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-nhs-white",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-ma-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Tundra Division",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 15,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "summit-monadnock",
+              "w": 4
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "strikers-1",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "cape-ann-black",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 3,
+              "team": "premier-u16",
+              "w": 0
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-ann-black",
+          "name": "Cape Ann Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-white",
+          "name": "Cape Ann White"
+        },
+        {
+          "club": null,
+          "key": "grene-mountain-girls",
+          "name": "Grene Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "metrowest-storm-u16",
+          "name": "Metrowest Storm U16"
+        },
+        {
+          "club": null,
+          "key": "nee-green",
+          "name": "NEE Green"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "premier-u16",
+          "name": "Premier U16"
+        },
+        {
+          "club": null,
+          "key": "seacoast-ma-white",
+          "name": "Seacoast MA White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-white",
+          "name": "Seacoast NHS White"
+        },
+        {
+          "club": null,
+          "key": "strikers-1",
+          "name": "Strikers 1"
+        },
+        {
+          "club": null,
+          "key": "strikers-2",
+          "name": "Strikers 2"
+        },
+        {
+          "club": null,
+          "key": "summit-major",
+          "name": "Summit Major"
+        },
+        {
+          "club": null,
+          "key": "summit-monadnock",
+          "name": "Summit Monadnock"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Frost Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Frost Division",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            },
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Frost Division",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHW White",
+              "seed": null,
+              "team": "seacoast-nhw-white"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Frost Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            },
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Frost Division",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            },
+            {
+              "label": "Seacoast NHW White",
+              "seed": null,
+              "team": "seacoast-nhw-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Frost Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Frost Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            },
+            {
+              "label": "Seacoast NHW White",
+              "seed": null,
+              "team": "seacoast-nhw-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Frost Division",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Frost Division",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Green",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Seacoast NHW White",
+              "seed": null,
+              "team": "seacoast-nhw-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Frost Division",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann White",
+              "seed": null,
+              "team": "cape-ann-white"
+            },
+            {
+              "label": "Seacoast MA White",
+              "seed": null,
+              "team": "seacoast-ma-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Igloo - A Division",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Igloo - A Division",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Igloo - B Division",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Igloo - B Division",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars",
+              "seed": null,
+              "team": "striker-stars"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Igloo - A Division",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Igloo - A Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Igloo - B Division",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "Striker Stars",
+              "seed": null,
+              "team": "striker-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Igloo - B Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Igloo - A Division",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Igloo - A Division",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Igloo - B Division",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Striker Stars",
+              "seed": null,
+              "team": "striker-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Igloo - B Division",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann Black",
+              "seed": null,
+              "team": "cape-ann-black"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": 3,
+              "team": "wcufha"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": 3,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": 4,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "True Grit",
+              "seed": 4,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": 1,
+              "team": "premier"
+            },
+            {
+              "label": "Cape Ann Black",
+              "seed": 1,
+              "team": "cape-ann-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": 2,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Striker Stars",
+              "seed": 2,
+              "team": "striker-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 1
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Frost Division",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "nee-green",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "summit-kearsarge",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "cape-ann-white",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -9,
+              "gf": 8,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-ma-white",
+              "w": 1
+            },
+            {
+              "ga": 19,
+              "gd": -15,
+              "gf": 4,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhw-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Igloo - A Division",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "premier",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "summit-washington",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "wcufha",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhs-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Igloo - B Division",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 3,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "cape-ann-black",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "striker-stars",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 0,
+              "pts": null,
+              "t": 3,
+              "team": "nee-silver",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-ann-black",
+          "name": "Cape Ann Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-white",
+          "name": "Cape Ann White"
+        },
+        {
+          "club": null,
+          "key": "nee-green",
+          "name": "NEE Green"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "premier",
+          "name": "Premier"
+        },
+        {
+          "club": null,
+          "key": "seacoast-ma-white",
+          "name": "Seacoast MA White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-white",
+          "name": "Seacoast NHS White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhw-white",
+          "name": "Seacoast NHW White"
+        },
+        {
+          "club": null,
+          "key": "striker-stars",
+          "name": "Striker Stars"
+        },
+        {
+          "club": null,
+          "key": "summit-kearsarge",
+          "name": "Summit Kearsarge"
+        },
+        {
+          "club": null,
+          "key": "summit-washington",
+          "name": "Summit Washington"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        }
+      ]
+    }
+  ],
+  "end": "2024-01-07",
+  "id": "arctic-bash-2024",
+  "kind": "indoor-tournament",
+  "name": "2024 Arctic Bash",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its U-14 division is not kept, for TourneyMachine has no score of it, nor its younger one."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231217173823612c837f905409f4b",
+  "series": "arctic-bash",
+  "sources": [
+    {
+      "quote": "Arctic Bash Jan 6 - 7, 2024 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231217173823612c837f905409f4b",
+      "what": "TourneyMachine’s results for the Arctic Bash"
+    },
+    {
+      "quote": "Guaranteed 4 x 25 minute games – 6v6, indoor rules",
+      "url": "https://performancesportevents.com/tournament/arctic-bash-2027/",
+      "what": "Performance Sport Events’ page for the tournament (that it is indoor, six a side; read for the 2027 one)"
+    }
+  ],
+  "start": "2024-01-06",
+  "venue": "The Rim Sports Complex"
+}

@@ -583,9 +583,8 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   Feb. 14-17, U-19 Richmond Feb. 21-23, U-16 Manheim Feb. 28-Mar. 2), the 2025 NCC (`…/2025/June/24/ncc`, Virginia
   Beach, June 24-July 2) and the 2025 RCC (`…/2025/april/26/rcc/results/r<region>`, 17 tournaments from Apr. 26 to
   June 15).
-- **Not found**: the 2024 Shooting Star Thanksgiving Showcase (no page links a TourneyMachine event, and a search of
-  TourneyMachine's sequential short codes over the likely creation dates did not find it; the 2025 Winter Escape, missed
-  the same way, was captured on 2026-12-22 by the id in §1.16b: §1.16m); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
+- **Found later**: the 2024 Shooting Star Thanksgiving Showcase (on 2026-12-24) and the 2025 Winter Escape (on 2026-12-22): §1.16m.
+- **Not found**: the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
   U-16's tournament) brackets.
 - **On a PDF sheet**: Region 5's 2025 U-19 (Spring City, Apr. 26-27; `…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`,
   "Download Full Results" on `…/rcc/results/r5`), read 2026-12-23 by the qualifiers' sheet reader (`pnpm fetch-nitq-sheets`,
@@ -810,6 +809,24 @@ Read 2026-12-22 for DESIGN §68.
   Dec 19, 2026), Howard County's Holiday Hockey (`h20261212155529006679091ac8b0546`, Ellicott City, Md., Dec 20; no score for its
   three finals) and Premier Sticks' Indoor Winter Series, December 19 (`h20261104173402631ad66e2be53894a`, Downingtown, Pa.). A
   tournament's page links its rules, which say what the page does not: that these are indoor, six a side.
+- **Ten more, read 2026-12-24 for DESIGN §76.1**, each an event the rating did not know:
+
+  | Event | TourneyMachine id | Where and when |
+  |---|---|---|
+  | 2024 Shooting Star Thanksgiving | `h202410161821209431f5c9b5ee19e43` | Midlothian, Va., Nov 29-Dec 1, 2024 |
+  | 2025 Shooting Star Jamboree | `h20250319155658820b2e2b7577c8c49` | Frederica, Del., Apr 26-27, 2025 |
+  | 2026 Shooting Star Easter | `h20260303182848865e3d167dcf8a043` | Frederica, Del., Apr 3-4, 2026 |
+  | 2026 New England College Classic | `h202603041555033660bd65bed67e346` | Epping, N.H., Apr 25-26, 2026 |
+  | 2026 Limelight Showcase | `h20260528125434690e185908ebaa546` | Manheim, Pa., Jun 6-7, 2026; teams of twelve, read as small-sided |
+  | 2026 Cape Ann Summer Fling | `h20260529041401739382daf9ea2b04b` | Fitchburg, Mass., Jun 13, 2026; 7v7 |
+  | 2026 Regional Cup Northeast | `h202605271332595786036cb6d311b40` | Taunton, Mass., Jun 27-28, 2026 |
+  | 2026 CCFHL Fall Youth League | `h20260826122422507a1f71b3970ef49` | Providence, R.I., Sep 20-Oct 4, 2026; its U-14, 7v7 |
+  | 2026 Premier Sticks Pre-Festival | `h20260722151948261853918c6c7554b` | Downingtown, Pa., Nov 14-15, 2026 |
+  | 2026 Winter Bash | `h2026112811100309764bc96d847d649` | Hampton, N.H., Dec 12-13, 2026; indoor |
+
+  Limelight lists a team once for each day it entered: RAM and Stateline are two rows each, one team on the club's page.
+- **A short link leads to a tournament**: `tourneymachine.com/R<number>`, numbered in the order tournaments are made. It is how an event no page
+  links any more is found, by reading the numbers of the weeks it was probably made in, one a second.
 - **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
   plain GET with JSON. It lists current and coming tournaments only, so an id must be saved before its event is over.
 - **What the Winter Escape's open division is.** The NFHCA's page (nfhca.org/events/winter-escape-showcase/): "11v11 games for
@@ -817,11 +834,30 @@ Read 2026-12-22 for DESIGN §68.
   per division."
 - **Junior Premier Hockey** (`src/domain/club-rating/jph-editions.ts`, `pnpm fetch-jph-results`): `jph.altiusrt.com/competitions` lists
   every competition; `/competitions/<id>/matches` and `/teams` are plain HTML, read by `src/ingest/sources/altius.ts` (both leagues,
-  28 competitions from December 2024 on). Earlier seasons are there and not captured, as no season before 2024-25 is rated.
+  28 competitions from December 2024 on; 2024's are §1.16n's). Earlier seasons are there and not captured, as no season before 2023-24 is rated.
 - **Gotchas.** A forfeit is printed with a score and told apart only by its status ("Official Forfeit"); a friendly only by its title; final standings
   exist for the pooled divisions with shared places, so no placement is kept. The leagues' "Coed" and "Womens" settings differ
   between competitions of one league and do not say who plays: the Boys' Participation Policy does
   (juniorpremierhockey.com, `RULES-JPH-Boys-Policy-20250401.pdf`: "A maximum of one boy per team will be permitted on the field
   of play" indoors, two outdoors, "no boys are permitted to participate in any age division of a JPOL Elite competition").
-- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Regional Cup, the
+- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Midwest's Regional Cup, the
   spring United Club League and last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
+
+### 1.16n FIELD HOCKEY'S 2023-24 SEASON — for the club rating
+
+Read 2026-12-24 for DESIGN §76, so that 2024-25 is rated with a season before it. Kept in `data/field-hockey/ranking-results/` as 49 files, listed with
+their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
+
+- **TourneyMachine** (25 tournaments, `pnpm fetch-past-results --set ranking`): the 2023 Festival and Shooting Star, the 2024 Winter Escape, Sunshine
+  Showcase, National Indoor Tournament and Festival, National Club Championship and Shooting Star Jamboree, five indoor qualifiers, and the winter days of
+  Premier Sticks, Nook Sports, the Winter Bash and the Arctic Bash. USA Field Hockey's event pages link the national ones; the rest were
+  found by TourneyMachine's short links (§1.16m), R136486 to R136757, R138300 to R139457 and R164161 to R164260.
+- **USA Field Hockey's results pages** (22 files): the 2024 Regional Club Championships have no TourneyMachine link. Each region's page
+  (`usafieldhockey.com/events/2024/may/04/rcc/result-<region>`) prints its games and final standings in tables. They were read once by hand and no reader is kept.
+- **Junior Premier Hockey** (`pnpm fetch-jph-results`, `jpil-2024` and `jpol-2024`): AltiusLive's competitions 195-197 and 201-214.
+- **A game nobody played can be printed 0-0.** The last placing games of the U-19 National Club Championship were rained off in 2024 (B38, B41, B44) and
+  2025 (B37, B38, B41, B44). TourneyMachine prints each 0-0, as it prints a draw. USA Field Hockey's report of July 3, 2025 says "several placement
+  games were not able to be played, leading to several co-finishes", and its rankings of October 18, 2024 share the places. The editions' `unplayed` leaves them unscored.
+- **Not found**: eight of the season's thirteen indoor qualifiers (State College, Ellicott City, Charlotte, Downingtown, Louisville, Lock Haven, Hampton and
+  Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep Freeze, Lucky 7s, Showdown and Regional Cup of 2024.
+- **Unscored at the source**: 14 forfeits of the outdoor league, 26 placing games of Nook Sports' pools and one of Shooting Star's.

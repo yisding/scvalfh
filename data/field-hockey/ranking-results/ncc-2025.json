@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-24",
   "clubNote": null,
   "divisions": [
     {
@@ -6048,10 +6048,7 @@
           "label": null,
           "number": "B38",
           "pool": null,
-          "score": [
-            0,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Spirit of USA",
@@ -6074,10 +6071,7 @@
           "label": null,
           "number": "B41",
           "pool": null,
-          "score": [
-            0,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "AGH",
@@ -6100,10 +6094,7 @@
           "label": null,
           "number": "B37",
           "pool": null,
-          "score": [
-            0,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Washington Wolves",
@@ -6126,10 +6117,7 @@
           "label": null,
           "number": "B44",
           "pool": null,
-          "score": [
-            0,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "HTC CA",
@@ -6148,7 +6136,7 @@
         }
       ],
       "name": "U19 Girls",
-      "note": null,
+      "note": "Weather stopped the last four placing games. TourneyMachine prints them 0-0; USA Field Hockey says they were not played, and shares each place.",
       "placements": [
         {
           "place": 1,
@@ -6581,6 +6569,11 @@
       "quote": "2025 National Club Championships Jun 24 - Jul 2, 2025 Virginia Beach, VA",
       "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250602174908718e824fa91b96545",
       "what": "TourneyMachine’s results for the 2025 National Club Championships"
+    },
+    {
+      "quote": "Due to the weather delays, several placement games were not able to be played, leading to several co-finishes. … T-9. AGH T-9. Freedom HKY T-11. IFHCK T-11. Spirit of USA T-13. Pinnacle T-13. Washington Wolves T-15. HTC CA T-15. FHL",
+      "url": "https://www.usafieldhockey.com/news/2025/july/03/2025-ncc-concludes-wc-eagles-garner-clean-sweep-with-u-19-gold",
+      "what": "USA Field Hockey’s report of the U-19 championship (the placing games the weather stopped, and the places they left shared)"
     }
   ],
   "start": "2025-06-24",

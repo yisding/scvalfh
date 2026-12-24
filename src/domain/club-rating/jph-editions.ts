@@ -21,8 +21,8 @@
  * **A season under way** is captured with its scheduled games unscored; run the capture again after each playing day
  * (`pnpm fetch-jph-results --edition jpil-2027`), then `pnpm build-club-rating`.
  *
- * To add a season: its competitions are listed at jph.altiusrt.com/competitions. The 2024 leagues and earlier are there
- * too, but no season before 2024-25 is rated.
+ * To add a season: its competitions are listed at jph.altiusrt.com/competitions. The 2024 leagues are in
+ * history-2023-24-editions.ts; earlier ones are there too, but no season before 2023-24 is rated.
  */
 
 import type { RatedEvent, RatingAge } from './rated-event';

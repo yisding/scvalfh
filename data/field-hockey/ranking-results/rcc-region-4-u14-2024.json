@@ -1,0 +1,355 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "CEFH",
+              "seed": null,
+              "team": "cefh"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CEFH",
+              "seed": null,
+              "team": "cefh"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            15
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "CEFH",
+              "seed": null,
+              "team": "cefh"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CEFH",
+              "seed": null,
+              "team": "cefh"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "AGH and CT Elite qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "agh"
+        },
+        {
+          "place": 2,
+          "team": "ct-elite"
+        },
+        {
+          "place": 3,
+          "team": "cefh"
+        },
+        {
+          "place": 4,
+          "team": "fhcc-premier"
+        },
+        {
+          "place": 5,
+          "team": "htc"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "cefh",
+          "name": "CEFH"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "fhcc-premier",
+          "name": "FHCC Premier"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-02",
+  "id": "rcc-region-4-u14-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 4 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Greenwich, Conn.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-4",
+  "series": "rcc-region-4",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 4 … U-14 Region 4 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-4",
+      "what": "USA Field Hockey’s results for Region 4 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 4 … June 1-2 | U-14 | Sacred Heart Greenwich | Greenwich, Conn.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-06-01",
+  "venue": "Sacred Heart Greenwich"
+}

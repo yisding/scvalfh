@@ -1,0 +1,691 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "SJ Edge",
+              "seed": null,
+              "team": "sj-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "Omega",
+              "seed": null,
+              "team": "omega"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge",
+              "seed": null,
+              "team": "sj-edge"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Omega",
+              "seed": null,
+              "team": "omega"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Omega",
+              "seed": null,
+              "team": "omega"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge",
+              "seed": null,
+              "team": "sj-edge"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "5th-8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "SJ Edge",
+              "seed": null,
+              "team": "sj-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "5th-8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "7th/8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge",
+              "seed": null,
+              "team": "sj-edge"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "SJ Edge, NJ GRIT and UPRISE qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "sj-edge"
+        },
+        {
+          "place": 2,
+          "team": "nj-grit"
+        },
+        {
+          "place": 3,
+          "team": "uprise"
+        },
+        {
+          "place": 4,
+          "team": "blue-star-fhc"
+        },
+        {
+          "place": 7,
+          "team": "spirit-of-usa"
+        },
+        {
+          "place": 8,
+          "team": "elite-fhc"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-fhc",
+          "name": "Blue Star FHC"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc",
+          "name": "ELITE FHC"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ GRIT"
+        },
+        {
+          "club": null,
+          "key": "omega",
+          "name": "Omega"
+        },
+        {
+          "club": null,
+          "key": "sj-edge",
+          "name": "SJ Edge"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "uprise",
+          "name": "UPRISE"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-09",
+  "id": "rcc-region-6-u14-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 6 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Easton, Pa.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-6",
+  "series": "rcc-region-6",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 6 … U-14 Region 6 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-6",
+      "what": "USA Field Hockey’s results for Region 6 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 6 … June 8-9 | U-14 | Lafayette College | Easton, Pa.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-06-08",
+  "venue": "Lafayette College"
+}

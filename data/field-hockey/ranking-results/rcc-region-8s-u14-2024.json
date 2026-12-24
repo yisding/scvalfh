@@ -1,0 +1,355 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "NC Fusion",
+              "seed": null,
+              "team": "nc-fusion"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "NC Fusion",
+              "seed": null,
+              "team": "nc-fusion"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "NC Fusion",
+              "seed": null,
+              "team": "nc-fusion"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "NC Fusion",
+              "seed": null,
+              "team": "nc-fusion"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": null
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Key Biscayne and Bull City qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "key-biscayne"
+        },
+        {
+          "place": 2,
+          "team": "bull-city"
+        },
+        {
+          "place": 3,
+          "team": "florida-united"
+        },
+        {
+          "place": 4,
+          "team": "charlotte-ambush"
+        },
+        {
+          "place": 5,
+          "team": "nc-fusion"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "Bull City"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne",
+          "name": "Key Biscayne"
+        },
+        {
+          "club": null,
+          "key": "nc-fusion",
+          "name": "NC Fusion"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-09",
+  "id": "rcc-region-8s-u14-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 8S (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8s",
+  "series": "rcc-region-8s",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 8S … U-14 Region 8S … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-8s",
+      "what": "USA Field Hockey’s results for Region 8S of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 8S … June 8-9 | U-14 | Queens University | Charlotte, N.C.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-06-08",
+  "venue": "Queens University"
+}

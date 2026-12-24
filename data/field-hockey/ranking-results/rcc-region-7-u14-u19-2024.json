@@ -1,0 +1,1422 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "BAYS",
+              "seed": null,
+              "team": "bays"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "BAYS",
+              "seed": null,
+              "team": "bays"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "BAYS",
+              "seed": null,
+              "team": "bays"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "BAYS",
+              "seed": null,
+              "team": "bays"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Next Level, Freedom HKY and H2O qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "next-level"
+        },
+        {
+          "place": 2,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 3,
+          "team": "h2o"
+        },
+        {
+          "place": 4,
+          "team": "warhawks"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bays",
+          "name": "BAYS"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy",
+          "name": "Maryland Legacy"
+        },
+        {
+          "club": null,
+          "key": "next-level",
+          "name": "Next Level"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SoMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-18",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-19",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Freedom HKY, Warhawks and Delaware Sharks qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 2,
+          "team": "warhawks"
+        },
+        {
+          "place": 3,
+          "team": "delaware-sharks"
+        },
+        {
+          "place": 4,
+          "team": "washington-wolves"
+        }
+      ],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "next-level",
+          "name": "Next Level"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds",
+          "name": "Shore Byrds"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SoMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-19",
+  "id": "rcc-region-7-u14-u19-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 7 (U-14 and U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Newark, Del.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-7",
+  "series": "rcc-region-7",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 7 … U-14 Region 7 … U-19 Region 7 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-7",
+      "what": "USA Field Hockey’s results for Region 7 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 7 … May 17-19 | U-14 | University of Delaware | Newark, Del. | May 17-19 | U-19 | University of Delaware | Newark, Del.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-18",
+  "venue": "University of Delaware"
+}

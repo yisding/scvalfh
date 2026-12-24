@@ -386,7 +386,7 @@ describe('a team’s row', () => {
     }
   });
 
-  it('has a record of every game with a score, a level one as a tie, tier play at the NIT with the pools before it', () => {
+  it('has a record of every game with a score, a level one as a tie, tier play at the NIT with the pools before it, and both days of a team listed for each', () => {
     let records = 0;
     for (const p of pages) {
       const v = views.get(p.club.slug)!;
@@ -399,13 +399,13 @@ describe('a team’s row', () => {
       for (const { edition, division, teamKey } of archivedOf(p)) {
         const row = [...rows.values()].find((r) => r.key === `${edition.id}/${division.slug}/${teamKey}`);
         const name = division.teams.find((x) => x.key === teamKey)!.name;
-        const tiers = edition.divisions.find((d) => d.name === `${division.name} Tiers`);
-        const twin = tiers?.teams.find((x) => x.name === name);
-        const games = [...archivedGames(division, teamKey), ...(twin ? archivedGames(tiers!, twin.key) : [])];
+        const again = edition.divisions.find((d) => d.name === `${division.name} Tiers`) ?? division;
+        const twin = again.teams.find((x) => x.name === name && (again !== division || x.key !== teamKey));
+        const games = [...archivedGames(division, teamKey), ...(twin ? archivedGames(again, twin.key) : [])];
         if (row) {
           expect(row.record, `${v.slug} ${row.key}`).toBe(tally(games));
           records += 1;
-        } else expect(firstStage(division.name), `${v.slug} ${edition.id} ${name}`).not.toBe(division.name);
+        } else expect(firstStage(division.name) !== division.name || twin !== undefined, `${v.slug} ${edition.id} ${name}`).toBe(true);
       }
       // What the row says is what the page prints.
       const text = textOf(html.get(v.slug)!);

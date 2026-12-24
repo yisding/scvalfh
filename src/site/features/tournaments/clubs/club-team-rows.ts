@@ -20,32 +20,36 @@ type Archived = Extract<NationalTeam['team'], { kind: 'archive' }>;
 
 const TIERS = / Tiers$/;
 
-/** The same team in the edition's tier division ('U-16 Girls Tiers'), which its source lists apart from the pools. */
-function tierTeam({ edition, division, teamKey }: Archived): Archived | null {
+/**
+ * The same team where its source lists it again: in the edition's tier division ('U-16 Girls Tiers'), apart from the pools,
+ * or, at an event a team enters by the day (Limelight), lower in its own division.
+ */
+function listedAgain({ edition, division, teamKey }: Archived): Archived | null {
   const tiers = edition.divisions.find((d) => d.name === `${division.name} Tiers`);
-  const name = division.teams.find((t) => t.key === teamKey)!.name;
-  const twin = tiers?.teams.find((t) => t.name === name);
-  return tiers && twin ? { kind: 'archive', edition, division: tiers, teamKey: twin.key } : null;
+  const first = division.teams.findIndex((t) => t.key === teamKey);
+  const { name } = division.teams[first]!;
+  const twin = tiers ? tiers.teams.find((t) => t.name === name) : division.teams.find((t, i) => i > first && t.name === name);
+  return twin ? { kind: 'archive', edition, division: tiers ?? division, teamKey: twin.key } : null;
 }
 
 function archivedRow(t: Archived): OwnRow {
   const { edition, division, teamKey } = t;
   const team = division.teams.find((x) => x.key === teamKey)!;
-  const tier = tierTeam(t);
-  const pools = teamRecord(division, teamKey);
-  const tiers = tier ? teamRecord(tier.division, tier.teamKey) : { w: 0, l: 0, t: 0, games: 0 };
+  const again = listedAgain(t);
+  const here = teamRecord(division, teamKey);
+  const there = again ? teamRecord(again.division, again.teamKey) : { w: 0, l: 0, t: 0, games: 0 };
   const finish = teamFinish(edition, division, teamKey);
-  const second = tier ? teamFinish(edition, tier.division, tier.teamKey).words : null;
+  const second = again ? teamFinish(edition, again.division, again.teamKey).words : null;
   return {
     key: `${edition.id}/${division.slug}/${teamKey}`,
     name: team.name,
     href: teamHref(edition, division, team),
     age: ageBeside(team.name, ageWords(division.name.replace(TIERS, ''))),
-    record: pools.games + tiers.games > 0 ? recordWords({ w: pools.w + tiers.w, l: pools.l + tiers.l, t: pools.t + tiers.t }) : null,
+    record: here.games + there.games > 0 ? recordWords({ w: here.w + there.w, l: here.l + there.l, t: here.t + there.t }) : null,
     outcome: finish.words,
     champion: finish.place === 1 && finish.stated,
     status: null,
-    then: tier && second ? { href: teamHref(edition, tier.division, { key: tier.teamKey }), words: second } : null,
+    then: again && second ? { href: teamHref(edition, again.division, { key: again.teamKey }), words: second } : null,
     slug: null,
   };
 }
@@ -60,8 +64,8 @@ function order(t: NationalTeam['team']): [division: number, name: string] {
 
 /** `teams`: the club's teams at one edition, a joint squad's with the squad; `club`: whose page it is. */
 export function clubTeamRows(teams: readonly Entry[], club: string, nameOf: (slug: string) => string, hasPage: (slug: string) => boolean): ClubTeamRow[] {
-  // A team's tier games are on its own line, not a line of their own.
-  const joined = new Set(teams.flatMap(({ t }) => (t.team.kind === 'archive' ? [tierTeam(t.team)] : [])).flatMap((x) => (x ? [`${x.division.slug}/${x.teamKey}`] : [])));
+  // A team's games where it is listed again are on its own line, not a line of their own.
+  const joined = new Set(teams.flatMap(({ t }) => (t.team.kind === 'archive' ? [listedAgain(t.team)] : [])).flatMap((x) => (x ? [`${x.division.slug}/${x.teamKey}`] : [])));
   return teams
     .filter(({ t }) => t.team.kind === 'live' || !joined.has(`${t.team.division.slug}/${t.team.teamKey}`))
     .map((e) => ({ ...e, at: order(e.t.team) }))

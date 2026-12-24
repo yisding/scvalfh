@@ -28,14 +28,17 @@ export interface JphPages {
   teams: AltiusTeam[];
 }
 
-/** What a game is, from the words AltiusLive gives it. Its spellings vary ("Classfication 1/2nd"). */
-export function jphStage(detail: string): Pick<PastGame, 'stage' | 'label' | 'pool'> {
-  const label = detail.replace(/^class\w*ation\b/i, 'Classification');
+/** What a game is, from the words AltiusLive gives it. Its spellings vary ("Classfication 1/2nd", 2024's "Corssover"). */
+export function jphStage(printed: string): Pick<PastGame, 'stage' | 'label' | 'pool'> {
+  const detail = printed.replace(/^corssover\b/i, 'Crossover');
+  // 2024 put the places first: "9-11th Classification A".
+  const label = detail.replace(/^(\d\S*) Classification\b/, 'Classification $1').replace(/^class\w*ation\b/i, 'Classification');
   if (/^pool [A-Z]$/i.test(detail) || /^U\d+[A-Z]$/.test(detail)) return { stage: 'pool', label: null, pool: detail };
-  if (/^U\d+s?(?: elite| combo)?$/i.test(detail)) return { stage: 'league', label: null, pool: null };
+  if (/^U\d+s?(?: elite| combo)?$|^round robin$/i.test(detail)) return { stage: 'league', label: null, pool: null };
   if (/^friendly$/i.test(detail)) return { stage: 'other', label: 'Friendly', pool: null };
   if (/semi[- ]?finals?\b|^crossovers?\b/i.test(detail)) return { stage: 'bracket', label, pool: null };
-  if (/\bfinals?$|^championship$|\b1(?:st)?[/-]2nd\b/i.test(detail)) return { stage: 'final', label, pool: null };
+  if (/^championships?$/i.test(detail)) return { stage: 'final', label: 'Championship', pool: null };
+  if (/\bfinals?$|\b1(?:st)?[/-]2nd\b/i.test(detail)) return { stage: 'final', label, pool: null };
   if (/^Classification\b/.test(label)) return { stage: 'placement', label, pool: null };
   throw new Error(`Junior Premier Hockey: no stage for a game labelled ${detail}`);
 }
@@ -79,6 +82,14 @@ function division(config: JphEditionConfig, c: JphCompetition, pages: JphPages):
   for (const t of pages.teams) if (t.standing !== null) places.set(t.standing, [...(places.get(t.standing) ?? []), t]);
   const ordered = [...places.entries()].sort(([a], [b]) => a - b);
   const shared = ordered.filter(([, teams]) => teams.length > 1);
+  const given = ordered.filter(([, teams]) => teams.length === 1).map(([place, [t]]) => ({ place, team: byCode.get(t!.code)!.key }));
+  const { placements, note } = upheld(given, games);
+  const notes = [
+    ...(shared.length > 0
+      ? [`Junior Premier Hockey’s final standing shares places: ${shared.map(([place, teams]) => `${teams.map((t) => t.name).join(' and ')} ${ordinal(place)}`).join('; ')}.`]
+      : []),
+    ...note,
+  ];
   return {
     slug: pastDivisionSlug(c.division),
     name: c.division,
@@ -86,12 +97,30 @@ function division(config: JphEditionConfig, c: JphCompetition, pages: JphPages):
     teams: pages.teams.map((t) => ({ key: byCode.get(t.code)!.key, name: t.name, club: null })),
     pools: [],
     games,
-    placements: ordered.filter(([, teams]) => teams.length === 1).map(([place, [t]]) => ({ place, team: byCode.get(t!.code)!.key })),
-    note:
-      shared.length > 0
-        ? `Junior Premier Hockey’s final standing shares places: ${shared.map(([place, teams]) => `${teams.map((t) => t.name).join(' and ')} ${ordinal(place)}`).join('; ')}.`
-        : null,
+    placements,
+    note: notes.length > 0 ? notes.join(' ') : null,
   };
+}
+
+type Placements = PastDivision['placements'];
+
+/** The final standing without two places it gives the other way round from the game played for them, and a note of each. */
+function upheld(given: Placements, games: readonly PastGame[]): { placements: Placements; note: string[] } {
+  let placements = given;
+  const note: string[] = [];
+  for (const g of games) {
+    const played = /^Classification (\d+)(?:st|nd|rd|th)?\/(\d+)/.exec(g.label ?? '');
+    if (!played || g.winner === null || !g.score) continue;
+    const [won, lost] = [g.sides[g.winner], g.sides[g.winner === 0 ? 1 : 0]];
+    const placeOf = (team: string | null) => placements.find((p) => p.team === team)?.place;
+    const [first, second] = [placeOf(won.team), placeOf(lost.team)];
+    if (first === undefined || second === undefined || first < second) continue;
+    placements = placements.filter((p) => p.place !== first && p.place !== second);
+    note.push(
+      `Junior Premier Hockey’s final standing puts ${lost.label} ${ordinal(second)} and ${won.label} ${ordinal(first)}, though ${won.label} won the game for ${ordinal(Number(played[1]))}, ${Math.max(...g.score)}–${Math.min(...g.score)}; neither place is given here.`,
+    );
+  }
+  return { placements, note };
 }
 
 export function assembleJphEdition(config: JphEditionConfig, pages: ReadonlyMap<number, JphPages>, capturedOn: string): PastEdition {

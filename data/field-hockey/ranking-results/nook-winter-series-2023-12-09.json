@@ -1,0 +1,4945 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool F",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy (Pool F)",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "SB Cardinals (Pool F)",
+              "seed": null,
+              "team": "sb-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool F)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "Krossfire (Pool F)",
+              "seed": null,
+              "team": "krossfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool F",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy (Pool F)",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Krossfire (Pool F)",
+              "seed": null,
+              "team": "krossfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Cardinals (Pool F)",
+              "seed": null,
+              "team": "sb-cardinals"
+            },
+            {
+              "label": "Nook Hockey Black (Pool F)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Krossfire (Pool F)",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "SB Cardinals (Pool F)",
+              "seed": null,
+              "team": "sb-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy (Pool F)",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Nook Hockey Black (Pool F)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool F 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:48",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool F 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:48",
+          "winner": null
+        }
+      ],
+      "name": "U14 - F",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 6,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 7,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "sb-cardinals",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "nook-hockey-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-f",
+      "teams": [
+        {
+          "club": null,
+          "key": "krossfire",
+          "name": "Krossfire"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-black",
+          "name": "Nook Hockey Black"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "sb-cardinals",
+          "name": "SB Cardinals"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool H",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink (Pool H)",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Nook Hockey White (Pool H)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool H",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White (Pool H)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "H20 U14 White (Pool H)",
+              "seed": null,
+              "team": "h20-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool H",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H20 U14 White (Pool H)",
+              "seed": null,
+              "team": "h20-u14-white"
+            },
+            {
+              "label": "PA United Pink (Pool H)",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool H",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level U14 Blue (Pool H)",
+              "seed": null,
+              "team": "next-level-u14-blue"
+            },
+            {
+              "label": "SB Orioles (Pool H)",
+              "seed": null,
+              "team": "sb-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool H",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool H)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "Souderton Strikers White (Pool H)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H20 U14 White (Pool H)",
+              "seed": null,
+              "team": "h20-u14-white"
+            },
+            {
+              "label": "SB Orioles (Pool H)",
+              "seed": null,
+              "team": "sb-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool H",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level U14 Blue (Pool H)",
+              "seed": null,
+              "team": "next-level-u14-blue"
+            },
+            {
+              "label": "Nook Hockey White (Pool H)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool H",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White (Pool H)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "PA United Pink (Pool H)",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink (Pool H)",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Next Level U14 Blue (Pool H)",
+              "seed": null,
+              "team": "next-level-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool H",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool H)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "SB Orioles (Pool H)",
+              "seed": null,
+              "team": "sb-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool H",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Orioles (Pool H)",
+              "seed": null,
+              "team": "sb-orioles"
+            },
+            {
+              "label": "Souderton Strikers White (Pool H)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool H",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level U14 Blue (Pool H)",
+              "seed": null,
+              "team": "next-level-u14-blue"
+            },
+            {
+              "label": "H20 U14 White (Pool H)",
+              "seed": null,
+              "team": "h20-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - H",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool H",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 23,
+              "gf": 23,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "next-level-u14-blue",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 13,
+              "gf": 16,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "sb-orioles",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 3
+            },
+            {
+              "ga": 14,
+              "gd": -10,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "h20-u14-white",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-white",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "nook-hockey-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-h",
+      "teams": [
+        {
+          "club": null,
+          "key": "h20-u14-white",
+          "name": "H20 U14 White"
+        },
+        {
+          "club": null,
+          "key": "next-level-u14-blue",
+          "name": "Next Level U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-white",
+          "name": "Nook Hockey White"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "sb-orioles",
+          "name": "SB Orioles"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool S",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Tigers (Pool S)",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "PA United White (Pool S)",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool S",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold (Pool S)",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "SB Crows (Pool S)",
+              "seed": null,
+              "team": "sb-crows"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool S",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White (Pool S)",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Pittsburgh Venom 1 (Pool S)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool S",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Tigers (Pool S)",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "Pittsburgh Venom 1 (Pool S)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool S",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA United White (Pool S)",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "PA United Gold (Pool S)",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool S",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SB Crows (Pool S)",
+              "seed": null,
+              "team": "sb-crows"
+            },
+            {
+              "label": "Tigers (Pool S)",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool S",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool S)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "PA United Gold (Pool S)",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool S",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool S)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "SB Crows (Pool S)",
+              "seed": null,
+              "team": "sb-crows"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool S",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold (Pool S)",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Tigers (Pool S)",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool S",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United White (Pool S)",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "SB Crows (Pool S)",
+              "seed": null,
+              "team": "sb-crows"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        }
+      ],
+      "name": "U14 - S",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool S",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "tigers",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 10,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "pa-united-gold",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "sb-crows",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "pittsburgh-venom-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-s",
+      "teams": [
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-1",
+          "name": "Pittsburgh Venom 1"
+        },
+        {
+          "club": null,
+          "key": "sb-crows",
+          "name": "SB Crows"
+        },
+        {
+          "club": null,
+          "key": "tigers",
+          "name": "Tigers"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AC Lions (Pool B)",
+              "seed": null,
+              "team": "ac-lions"
+            },
+            {
+              "label": "High Styx Tornado (Pool B)",
+              "seed": null,
+              "team": "high-styx-tornado"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16 (Pool B)",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "SB Blue Jays (Pool B)",
+              "seed": null,
+              "team": "sb-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Tornado (Pool B)",
+              "seed": null,
+              "team": "high-styx-tornado"
+            },
+            {
+              "label": "Krossfire U16 (Pool B)",
+              "seed": null,
+              "team": "krossfire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AC Lions (Pool B)",
+              "seed": null,
+              "team": "ac-lions"
+            },
+            {
+              "label": "SB Blue Jays (Pool B)",
+              "seed": null,
+              "team": "sb-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Blue Jays (Pool B)",
+              "seed": null,
+              "team": "sb-blue-jays"
+            },
+            {
+              "label": "High Styx Tornado (Pool B)",
+              "seed": null,
+              "team": "high-styx-tornado"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AC Lions (Pool B)",
+              "seed": null,
+              "team": "ac-lions"
+            },
+            {
+              "label": "Krossfire U16 (Pool B)",
+              "seed": null,
+              "team": "krossfire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool B 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool B 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        }
+      ],
+      "name": "U16 - B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "sb-blue-jays",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-tornado",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -7,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-u16",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "ac-lions",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-b",
+      "teams": [
+        {
+          "club": null,
+          "key": "ac-lions",
+          "name": "AC Lions"
+        },
+        {
+          "club": null,
+          "key": "high-styx-tornado",
+          "name": "High Styx Tornado"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u16",
+          "name": "Krossfire U16"
+        },
+        {
+          "club": null,
+          "key": "sb-blue-jays",
+          "name": "SB Blue Jays"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool K",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Cyclone (Pool K)",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            },
+            {
+              "label": "Souderton Strikers Blue (Pool K)",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool K",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool K)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "Alleycats (Pool K)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool K",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Jaguars (Pool K)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "High Styx Cyclone (Pool K)",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool K",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Blue (Pool K)",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            },
+            {
+              "label": "Alleycats (Pool K)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool K",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Jaguars (Pool K)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "Alleycats (Pool K)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool K",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Cyclone (Pool K)",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            },
+            {
+              "label": "Pittsburgh Venom 1 (Pool K)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool K",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats (Pool K)",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "High Styx Cyclone (Pool K)",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool K",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool K)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "Souderton Strikers Blue (Pool K)",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool K)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "Alleycats Jaguars (Pool K)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool K",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Blue (Pool K)",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            },
+            {
+              "label": "Alleycats Jaguars (Pool K)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        }
+      ],
+      "name": "U16 - K",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool K",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 38,
+              "gf": 39,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "alleycats",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": 12,
+              "gf": 22,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "alleycats-jaguars",
+              "w": 3
+            },
+            {
+              "ga": 20,
+              "gd": -19,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-cyclone",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "pittsburgh-venom-1",
+              "w": 1
+            },
+            {
+              "ga": 26,
+              "gd": -26,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-k",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats",
+          "name": "Alleycats"
+        },
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "Alleycats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "high-styx-cyclone",
+          "name": "High Styx Cyclone"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-1",
+          "name": "Pittsburgh Venom 1"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-blue",
+          "name": "Souderton Strikers Blue"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool M",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blizzard (Pool M)",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            },
+            {
+              "label": "Alleycats Pumas (Pool M)",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool M",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 2 (Pool M)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            },
+            {
+              "label": "SB Owls (Pool M)",
+              "seed": null,
+              "team": "sb-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool M",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Cheetahs (Pool M)",
+              "seed": null,
+              "team": "alleycats-cheetahs"
+            },
+            {
+              "label": "High Styx Blizzard (Pool M)",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool M",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Pumas (Pool M)",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "SB Owls (Pool M)",
+              "seed": null,
+              "team": "sb-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool M",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 2 (Pool M)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            },
+            {
+              "label": "Alleycats Cheetahs (Pool M)",
+              "seed": null,
+              "team": "alleycats-cheetahs"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool M",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Owls (Pool M)",
+              "seed": null,
+              "team": "sb-owls"
+            },
+            {
+              "label": "High Styx Blizzard (Pool M)",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Pumas (Pool M)",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "Alleycats Cheetahs (Pool M)",
+              "seed": null,
+              "team": "alleycats-cheetahs"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool M",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blizzard (Pool M)",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            },
+            {
+              "label": "Pittsburgh Venom 2 (Pool M)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool M",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Cheetahs (Pool M)",
+              "seed": null,
+              "team": "alleycats-cheetahs"
+            },
+            {
+              "label": "SB Owls (Pool M)",
+              "seed": null,
+              "team": "sb-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool M",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 2 (Pool M)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            },
+            {
+              "label": "Alleycats Pumas (Pool M)",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        }
+      ],
+      "name": "U16 - M",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool M",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "alleycats-pumas",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "alleycats-cheetahs",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "sb-owls",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -3,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-blizzard",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -8,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "pittsburgh-venom-2",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16-m",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-cheetahs",
+          "name": "Alleycats Cheetahs"
+        },
+        {
+          "club": null,
+          "key": "alleycats-pumas",
+          "name": "Alleycats Pumas"
+        },
+        {
+          "club": null,
+          "key": "high-styx-blizzard",
+          "name": "High Styx Blizzard"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-2",
+          "name": "Pittsburgh Venom 2"
+        },
+        {
+          "club": null,
+          "key": "sb-owls",
+          "name": "SB Owls"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool O",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level Maize (Pool O)",
+              "seed": null,
+              "team": "next-level-maize"
+            },
+            {
+              "label": "Warhawks U16 (Pool O)",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool O",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Ravens (Pool O)",
+              "seed": null,
+              "team": "sb-ravens"
+            },
+            {
+              "label": "High Styx Hurricane (Pool O)",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool O",
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            },
+            {
+              "label": "Next Level Maize (Pool O)",
+              "seed": null,
+              "team": "next-level-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool O",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Black (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            },
+            {
+              "label": "Nook Hockey Black (Pool O)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool O",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hurricane (Pool O)",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            },
+            {
+              "label": "Warhawks U16 (Pool O)",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool O",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hurricane (Pool O)",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool O",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool O)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "SB Ravens (Pool O)",
+              "seed": null,
+              "team": "sb-ravens"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool O",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level Maize (Pool O)",
+              "seed": null,
+              "team": "next-level-maize"
+            },
+            {
+              "label": "Mid-Jersey Knights Black (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool O",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 (Pool O)",
+              "seed": null,
+              "team": "warhawks-u16"
+            },
+            {
+              "label": "SB Ravens (Pool O)",
+              "seed": null,
+              "team": "sb-ravens"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool O",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Black (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            },
+            {
+              "label": "High Styx Hurricane (Pool O)",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool O",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            },
+            {
+              "label": "Nook Hockey Black (Pool O)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool O",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 (Pool O)",
+              "seed": null,
+              "team": "warhawks-u16"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool O",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool O)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "Next Level Maize (Pool O)",
+              "seed": null,
+              "team": "next-level-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool O",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Black (Pool O)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            },
+            {
+              "label": "SB Ravens (Pool O)",
+              "seed": null,
+              "team": "sb-ravens"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": null
+        }
+      ],
+      "name": "U16 - O",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool O",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "next-level-maize",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-u16",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "mid-jersey-knights-black",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "sb-ravens",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 1,
+              "gf": 6,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-hurricane",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -11,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "nook-hockey-black",
+              "w": 1
+            },
+            {
+              "ga": 20,
+              "gd": -19,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "mid-jersey-knights-scarlet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-o",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-hurricane",
+          "name": "High Styx Hurricane"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-black",
+          "name": "Mid-Jersey Knights Black"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-scarlet",
+          "name": "Mid-Jersey Knights Scarlet"
+        },
+        {
+          "club": null,
+          "key": "next-level-maize",
+          "name": "Next Level Maize"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-black",
+          "name": "Nook Hockey Black"
+        },
+        {
+          "club": null,
+          "key": "sb-ravens",
+          "name": "SB Ravens"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16",
+          "name": "Warhawks U16"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool Z)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "High Styx Earthquake (Pool Z)",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool Z",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White (Pool Z)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "SB Cranes (Pool Z)",
+              "seed": null,
+              "team": "sb-cranes"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool Z",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Earthquake (Pool Z)",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            },
+            {
+              "label": "SB Cranes (Pool Z)",
+              "seed": null,
+              "team": "sb-cranes"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool Z",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White (Pool Z)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Venom 3 (Pool Z)",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool Z",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Cranes (Pool Z)",
+              "seed": null,
+              "team": "sb-cranes"
+            },
+            {
+              "label": "Venom 3 (Pool Z)",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool Z",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White (Pool Z)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Nook Hockey White (Pool Z)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Cranes (Pool Z)",
+              "seed": null,
+              "team": "sb-cranes"
+            },
+            {
+              "label": "Nook Hockey White (Pool Z)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool Z",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Earthquake (Pool Z)",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            },
+            {
+              "label": "Souderton Strikers White (Pool Z)",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Venom 3 (Pool Z)",
+              "seed": null,
+              "team": "venom-3"
+            },
+            {
+              "label": "High Styx Earthquake (Pool Z)",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool Z",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool Z)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "Venom 3 (Pool Z)",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        }
+      ],
+      "name": "U16 - Z",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool Z",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 10,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "souderton-strikers-white",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-earthquake",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "sb-cranes",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "nook-hockey-white",
+              "w": 1
+            },
+            {
+              "ga": 25,
+              "gd": -23,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "venom-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-z",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-earthquake",
+          "name": "High Styx Earthquake"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-white",
+          "name": "Nook Hockey White"
+        },
+        {
+          "club": null,
+          "key": "sb-cranes",
+          "name": "SB Cranes"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        },
+        {
+          "club": null,
+          "key": "venom-3",
+          "name": "Venom 3"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mid Jersey Knights Black (Pool A)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            },
+            {
+              "label": "Nook Hockey Black (Pool A)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black (Pool A)",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "Mid Jersey Knights Black (Pool A)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool A)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "Warhawks U19 (Pool A)",
+              "seed": null,
+              "team": "warhawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black (Pool A)",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "PA Revs Graphite (Pool A)",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid Jersey Knights Black (Pool A)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            },
+            {
+              "label": "Warhawks U19 (Pool A)",
+              "seed": null,
+              "team": "warhawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool A)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "PA Revs Graphite (Pool A)",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 (Pool A)",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "CPFH Black (Pool A)",
+              "seed": null,
+              "team": "cpfh-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Graphite (Pool A)",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            },
+            {
+              "label": "Mid Jersey Knights Black (Pool A)",
+              "seed": null,
+              "team": "mid-jersey-knights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 (Pool A)",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "PA Revs Graphite (Pool A)",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey Black (Pool A)",
+              "seed": null,
+              "team": "nook-hockey-black"
+            },
+            {
+              "label": "CPFH Black (Pool A)",
+              "seed": null,
+              "team": "cpfh-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - A",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 16,
+              "gf": 20,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-u19",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "mid-jersey-knights-black",
+              "w": 3
+            },
+            {
+              "ga": 10,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-graphite",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-black",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -17,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "nook-hockey-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-a",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-black",
+          "name": "CPFH Black"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-black",
+          "name": "Mid Jersey Knights Black"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-black",
+          "name": "Nook Hockey Black"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-graphite",
+          "name": "PA Revs Graphite"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19",
+          "name": "Warhawks U19"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool G",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet (Pool G)",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "High Styx Stampede (Pool G)",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool G",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool G)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            },
+            {
+              "label": "SB Woodpeckers (Pool G)",
+              "seed": null,
+              "team": "sb-woodpeckers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool G",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet (Pool G)",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Alleycats (Pool G)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool G",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SB Woodpeckers (Pool G)",
+              "seed": null,
+              "team": "sb-woodpeckers"
+            },
+            {
+              "label": "Alleycats (Pool G)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool G",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede (Pool G)",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool G)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool G",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats (Pool G)",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool G)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool G",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Woodpeckers (Pool G)",
+              "seed": null,
+              "team": "sb-woodpeckers"
+            },
+            {
+              "label": "CPFH Violet (Pool G)",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool G",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SB Woodpeckers (Pool G)",
+              "seed": null,
+              "team": "sb-woodpeckers"
+            },
+            {
+              "label": "High Styx Stampede (Pool G)",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool G",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Scarlet (Pool G)",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            },
+            {
+              "label": "CPFH Violet (Pool G)",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool G",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede (Pool G)",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Alleycats (Pool G)",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - G",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool G",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 10,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "sb-woodpeckers",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "alleycats",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-stampede",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -5,
+              "gf": 8,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-violet",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -17,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "mid-jersey-knights-scarlet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-g",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats",
+          "name": "Alleycats"
+        },
+        {
+          "club": null,
+          "key": "cpfh-violet",
+          "name": "CPFH Violet"
+        },
+        {
+          "club": null,
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-scarlet",
+          "name": "Mid-Jersey Knights Scarlet"
+        },
+        {
+          "club": null,
+          "key": "sb-woodpeckers",
+          "name": "SB Woodpeckers"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool L",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid (Pool L)",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "Pittsburgh Venom 1 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool L",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19 (Pool L)",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "Pittsburgh Venom 2 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool L",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SB Parrots (Pool L)",
+              "seed": null,
+              "team": "sb-parrots"
+            },
+            {
+              "label": "United FHC Triumph (Pool L)",
+              "seed": null,
+              "team": "united-fhc-triumph"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool L",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool L)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "CPFH Orchid (Pool L)",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool L",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "SB Parrots (Pool L)",
+              "seed": null,
+              "team": "sb-parrots"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool L",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 2 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            },
+            {
+              "label": "United FHC Triumph (Pool L)",
+              "seed": null,
+              "team": "united-fhc-triumph"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool L",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19 (Pool L)",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "Nook Hockey White (Pool L)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool L",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Parrots (Pool L)",
+              "seed": null,
+              "team": "sb-parrots"
+            },
+            {
+              "label": "CPFH Orchid (Pool L)",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool L",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 2 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            },
+            {
+              "label": "Pittsburgh Venom 1 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool L",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Nook Hockey White (Pool L)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            },
+            {
+              "label": "SB Parrots (Pool L)",
+              "seed": null,
+              "team": "sb-parrots"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool L",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19 (Pool L)",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "United FHC Triumph (Pool L)",
+              "seed": null,
+              "team": "united-fhc-triumph"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool L",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid (Pool L)",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "Pittsburgh Venom 2 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool L",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "United FHC Triumph (Pool L)",
+              "seed": null,
+              "team": "united-fhc-triumph"
+            },
+            {
+              "label": "Nook Hockey White (Pool L)",
+              "seed": null,
+              "team": "nook-hockey-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool L",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 1 (Pool L)",
+              "seed": null,
+              "team": "pittsburgh-venom-1"
+            },
+            {
+              "label": "Krossfire U19 (Pool L)",
+              "seed": null,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - L",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool L",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 17,
+              "gf": 20,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "sb-parrots",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-orchid",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 6,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "united-fhc-triumph",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "krossfire-u19",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "nook-hockey-white",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "pittsburgh-venom-1",
+              "w": 0
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "pittsburgh-venom-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-l",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-orchid",
+          "name": "CPFH Orchid"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u19",
+          "name": "Krossfire U19"
+        },
+        {
+          "club": null,
+          "key": "nook-hockey-white",
+          "name": "Nook Hockey White"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-1",
+          "name": "Pittsburgh Venom 1"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-2",
+          "name": "Pittsburgh Venom 2"
+        },
+        {
+          "club": null,
+          "key": "sb-parrots",
+          "name": "SB Parrots"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-triumph",
+          "name": "United FHC Triumph"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool R",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Jaguars (Pool R)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "Alleycats Tigers (Pool R)",
+              "seed": null,
+              "team": "alleycats-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool R",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac (Pool R)",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "High Styx Pride (Pool R)",
+              "seed": null,
+              "team": "high-styx-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool R",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Tigers (Pool R)",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "Alleycats Jaguars (Pool R)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool R",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac (Pool R)",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "Alleycats Tigers (Pool R)",
+              "seed": null,
+              "team": "alleycats-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool R",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride (Pool R)",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "Alleycats Jaguars (Pool R)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool R",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Tigers (Pool R)",
+              "seed": null,
+              "team": "alleycats-tigers"
+            },
+            {
+              "label": "High Styx Pride (Pool R)",
+              "seed": null,
+              "team": "high-styx-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool R",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac (Pool R)",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "Tigers (Pool R)",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool R",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Tigers (Pool R)",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "High Styx Pride (Pool R)",
+              "seed": null,
+              "team": "high-styx-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool R",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Jaguars (Pool R)",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "CPFH Lilac (Pool R)",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool R",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alleycats Tigers (Pool R)",
+              "seed": null,
+              "team": "alleycats-tigers"
+            },
+            {
+              "label": "Tigers (Pool R)",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": null
+        }
+      ],
+      "name": "U19 - R",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool R",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 18,
+              "gf": 21,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "alleycats-jaguars",
+              "w": 4
+            },
+            {
+              "ga": 12,
+              "gd": 3,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "tigers",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 3,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "alleycats-tigers",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-pride",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -21,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-lilac",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-r",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "Alleycats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "alleycats-tigers",
+          "name": "Alleycats Tigers"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac",
+          "name": "CPFH Lilac"
+        },
+        {
+          "club": null,
+          "key": "high-styx-pride",
+          "name": "High Styx Pride"
+        },
+        {
+          "club": null,
+          "key": "tigers",
+          "name": "Tigers"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool T",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 FSC Purple (Pool T)",
+              "seed": null,
+              "team": "u19-fsc-purple"
+            },
+            {
+              "label": "PA Revs Mercury (Pool T)",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool T",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack (Pool T)",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "SB Pelicans (Pool T)",
+              "seed": null,
+              "team": "sb-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool T",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "United FHC Liberty (Pool T)",
+              "seed": null,
+              "team": "united-fhc-liberty"
+            },
+            {
+              "label": "High Styx Wolfpack (Pool T)",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool T",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Pelicans (Pool T)",
+              "seed": null,
+              "team": "sb-pelicans"
+            },
+            {
+              "label": "CPFH Wisteria (Pool T)",
+              "seed": null,
+              "team": "cpfh-wisteria"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool T",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Venom 3 (Pool T)",
+              "seed": null,
+              "team": "venom-3"
+            },
+            {
+              "label": "United FHC Liberty (Pool T)",
+              "seed": null,
+              "team": "united-fhc-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool T",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Wisteria (Pool T)",
+              "seed": null,
+              "team": "cpfh-wisteria"
+            },
+            {
+              "label": "Venom 3 (Pool T)",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool T",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Mercury (Pool T)",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            },
+            {
+              "label": "High Styx Wolfpack (Pool T)",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool T",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SB Pelicans (Pool T)",
+              "seed": null,
+              "team": "sb-pelicans"
+            },
+            {
+              "label": "United FHC Liberty (Pool T)",
+              "seed": null,
+              "team": "united-fhc-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool T",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 FSC Purple (Pool T)",
+              "seed": null,
+              "team": "u19-fsc-purple"
+            },
+            {
+              "label": "SB Pelicans (Pool T)",
+              "seed": null,
+              "team": "sb-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool T",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Mercury (Pool T)",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            },
+            {
+              "label": "Venom 3 (Pool T)",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool T",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "United FHC Liberty (Pool T)",
+              "seed": null,
+              "team": "united-fhc-liberty"
+            },
+            {
+              "label": "CPFH Wisteria (Pool T)",
+              "seed": null,
+              "team": "cpfh-wisteria"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool T",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 FSC Purple (Pool T)",
+              "seed": null,
+              "team": "u19-fsc-purple"
+            },
+            {
+              "label": "High Styx Wolfpack (Pool T)",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool T",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CPFH Wisteria (Pool T)",
+              "seed": null,
+              "team": "cpfh-wisteria"
+            },
+            {
+              "label": "PA Revs Mercury (Pool T)",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool T",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Venom 3 (Pool T)",
+              "seed": null,
+              "team": "venom-3"
+            },
+            {
+              "label": "U19 FSC Purple (Pool T)",
+              "seed": null,
+              "team": "u19-fsc-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - T",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool T",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 15,
+              "gf": 17,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-mercury",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "sb-pelicans",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 5,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-wolfpack",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": 4,
+              "gf": 13,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-wisteria",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "u19-fsc-purple",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -6,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "united-fhc-liberty",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -21,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "venom-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-t",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-wisteria",
+          "name": "CPFH Wisteria"
+        },
+        {
+          "club": null,
+          "key": "high-styx-wolfpack",
+          "name": "High Styx Wolfpack"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-mercury",
+          "name": "PA Revs Mercury"
+        },
+        {
+          "club": null,
+          "key": "sb-pelicans",
+          "name": "SB Pelicans"
+        },
+        {
+          "club": null,
+          "key": "u19-fsc-purple",
+          "name": "U19 FSC Purple"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-liberty",
+          "name": "United FHC Liberty"
+        },
+        {
+          "club": null,
+          "key": "venom-3",
+          "name": "Venom 3"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-09",
+  "id": "nook-winter-series-2023-12-09",
+  "kind": "indoor-tournament",
+  "name": "Nook Sports Winter Field Hockey Series, December 9, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Each pool is a division of its own here, as TourneyMachine lists it; a pool’s placing games, where it has any, have no score there.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231202132305913e06fae956a744c",
+  "series": "nook-winter-series",
+  "sources": [
+    {
+      "quote": "2023-2024 Winter Field Hockey Tournament Series 12/9 Dec 9, 2023 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231202132305913e06fae956a744c",
+      "what": "TourneyMachine’s results for the 2023-2024 Winter Field Hockey Tournament Series 12/9"
+    }
+  ],
+  "start": "2023-12-09",
+  "venue": "Spooky Nook Sports"
+}

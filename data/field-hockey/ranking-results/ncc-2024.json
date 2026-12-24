@@ -1,0 +1,6407 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Bravery",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": null
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Dream",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Patriot",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Justice",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Bravery",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Dream",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Patriot",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": null
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Justice",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Bravery",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Dream",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Patriot",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Justice",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Honor",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Liberty",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Independence",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Honor",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Unity",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Liberty",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Independence",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": null
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Unity",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Honor",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Independence",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-22",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Liberty",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": 3,
+              "team": "strikers"
+            },
+            {
+              "label": "Key Biscayne",
+              "seed": 3,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": 2,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": 1,
+              "team": "aim"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": 2,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": 3,
+              "team": "husel"
+            },
+            {
+              "label": "Focus",
+              "seed": 3,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": 2,
+              "team": "ifhck"
+            },
+            {
+              "label": "UPRISE",
+              "seed": 1,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": 2,
+              "team": "cpfh"
+            },
+            {
+              "label": "NEE",
+              "seed": 1,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": 3,
+              "team": "ct-elite"
+            },
+            {
+              "label": "H2O",
+              "seed": 3,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": 1,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Next Level PA",
+              "seed": 2,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": 1,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Bull City",
+              "seed": 2,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 3,
+              "team": "wizards"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": 3,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": 2,
+              "team": "fdl"
+            },
+            {
+              "label": "AGH",
+              "seed": 1,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": 2,
+              "team": "windy-city"
+            },
+            {
+              "label": "Stealth",
+              "seed": 1,
+              "team": "stealth"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-23",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HUSEL",
+              "seed": null,
+              "team": "husel"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:50",
+          "winner": null
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-24",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:40",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "next-level-md",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "windy-city",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "wizards",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "stealth",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "bull-city",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "nee",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "focus",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "uprise",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "key-biscayne",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "agh",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-pa",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "h2o",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -12,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Patriot",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "fdl",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "ct-elite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "aim",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "cpfh",
+              "w": 0
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "husel",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "Bull City"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "husel",
+          "name": "HUSEL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne",
+          "name": "Key Biscayne"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "next-level-md",
+          "name": "Next Level MD"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa",
+          "name": "Next Level PA"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ GRIT"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "stealth",
+          "name": "Stealth"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "uprise",
+          "name": "UPRISE"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Justice",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": null
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Patriot",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Dream",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Bravery",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Patriot",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Justice",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Dream",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Bravery",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Justice",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Patriot",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Bravery",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": null
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Dream",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Honor",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Independence",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Liberty",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Honor",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Unity",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Independence",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Liberty",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Honor",
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Unity",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Independence",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": null
+        },
+        {
+          "date": "2024-06-25",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Liberty",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": 3,
+              "team": "florida-united"
+            },
+            {
+              "label": "HTC",
+              "seed": 3,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": 1,
+              "team": "cpfh"
+            },
+            {
+              "label": "Warhawks",
+              "seed": 2,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": 1,
+              "team": "focus"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": 2,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": 3,
+              "team": "htc-ca"
+            },
+            {
+              "label": "New Heights",
+              "seed": 3,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": 2,
+              "team": "nee"
+            },
+            {
+              "label": "IFHCK",
+              "seed": 1,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": 2,
+              "team": "texas-pride"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": 1,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": 3,
+              "team": "lone-star"
+            },
+            {
+              "label": "FDL",
+              "seed": 3,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "AGH",
+              "seed": 2,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": 1,
+              "team": "centercourt"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": 2,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": 3,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Bull City",
+              "seed": 3,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 2,
+              "team": "wizards"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": 1,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": 2,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Windy City",
+              "seed": 1,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-26",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "Bull City",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B37",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-27",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:15",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "centercourt",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "de-sharks",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "metro-hc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "windy-city",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "x-calibur",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bull-city",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 23,
+              "gf": 24,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "ifhck",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "warhawks",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "htc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "spirit-of-usa",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "agh",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "cpfh",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "nee",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "florida-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Patriot",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 4,
+              "gf": 4,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "lone-star",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "focus",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "texas-pride",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-ca",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "Bull City"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "pinnacle",
+          "name": "Pinnacle"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        },
+        {
+          "club": null,
+          "key": "x-calibur",
+          "name": "X-Calibur"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Bravery",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Dream",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ Grit",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Justice",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Patriot",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": null
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Bravery",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Dream",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "NJ Grit",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Justice",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Patriot",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Dream",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Bravery",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Unity",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Patriot",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Honor",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Justice",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Independence",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": null
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Liberty",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Honor",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Unity",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Independence",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Liberty",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Honor",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Unity",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Liberty",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-28",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Independence",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": 3,
+              "team": "metro-hc"
+            },
+            {
+              "label": "New Heights",
+              "seed": 3,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": 1,
+              "team": "mayhem"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": 2,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": 1,
+              "team": "focus"
+            },
+            {
+              "label": "Aim",
+              "seed": 2,
+              "team": "aim"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": 3,
+              "team": "htc"
+            },
+            {
+              "label": "IFHCK",
+              "seed": 3,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": 2,
+              "team": "windy-city"
+            },
+            {
+              "label": "AGH",
+              "seed": 1,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 2,
+              "team": "wizards"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": 3,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Panthers United",
+              "seed": 3,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": 1,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "NEE",
+              "seed": 2,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "NJ Grit",
+              "seed": 2,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": 3,
+              "team": "fhl"
+            },
+            {
+              "label": "HTC CA",
+              "seed": 3,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": 2,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": 1,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": 2,
+              "team": "warhawks"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": 1,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Princess Anne Athletic Complex",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "NJ Grit",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-29",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "NJ Grit",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-06-30",
+          "field": "Regional Training Center - Field 1",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pinnacle",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": null
+        }
+      ],
+      "name": "U19 Girls",
+      "note": "TourneyMachine prints the last three placing games 0-0. They are read as not played: USA Field Hockey shares each place they would have settled.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "warhawks",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pinnacle",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "nj-grit",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-ca",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "aim",
+              "w": 0
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "ifhck",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "agh",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "de-sharks",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 5,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "nee",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "panthers-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "windy-city",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "metro-hc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Patriot",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "spirit-of-usa",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revolution",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "charlotte-ambush",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "htc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ Grit"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution",
+          "name": "PA Revolution"
+        },
+        {
+          "club": null,
+          "key": "panthers-united",
+          "name": "Panthers United"
+        },
+        {
+          "club": null,
+          "key": "pinnacle",
+          "name": "Pinnacle"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-30",
+  "id": "ncc-2024",
+  "kind": "national-event",
+  "name": "2024 National Club Championships",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20240501204035227b26f236effb048",
+  "series": "ncc",
+  "sources": [
+    {
+      "quote": "2024 National Club Championships Jun 22 - 30, 2024 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20240501204035227b26f236effb048",
+      "what": "TourneyMachine’s results for the 2024 National Club Championships"
+    },
+    {
+      "quote": "Jun 22, 2024 - Jun 30, 2024 | National | Virginia Beach, VA, USA … U-14 Girls June 22-24, 2024 U-16 Girls June 25-27, 2024 U-19 Girls June 28-30, 2024",
+      "url": "https://www.usafieldhockey.com/events/2024/june/22/ncc",
+      "what": "USA Field Hockey’s page for the 2024 National Club Championship (each age group’s days)"
+    },
+    {
+      "quote": "T-9th: North East Elite … T-9th: Wizards FHC … T-11th: Aim FH … T-11th: PA Revolution … T-15th: Pinnacle FH … T-15th: Delaware Sharks",
+      "url": "https://www.usafieldhockey.com/news/2024/october/18/usa-field-hockey-releases-updated-national-club-rankings-2024",
+      "what": "USA Field Hockey’s October 2024 ranking (the U-19 places that three placing games would have settled, each shared)"
+    }
+  ],
+  "start": "2024-06-22",
+  "venue": null
+}

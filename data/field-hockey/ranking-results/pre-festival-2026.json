@@ -1,0 +1,2809 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Autumn",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            },
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Autumn",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            },
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Autumn",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Autumn",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            },
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Autumn",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            },
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Autumn",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U14",
+              "seed": null,
+              "team": "delaware-sharks-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Autumn",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Autumn",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-black-u14",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-orange-u14",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u14",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "delaware-sharks-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-autumn",
+      "teams": [
+        {
+          "club": null,
+          "key": "delaware-sharks-u14",
+          "name": "Delaware Sharks U14"
+        },
+        {
+          "club": null,
+          "key": "horizon-orange-u14",
+          "name": "Horizon Orange U14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-black-u14",
+          "name": "Mayhem Black U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u14",
+          "name": "PowerHouse Lightning U14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Harvest",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            },
+            {
+              "label": "Blue Star Pink U14",
+              "seed": null,
+              "team": "blue-star-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Harvest",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black U14",
+              "seed": null,
+              "team": "beastie-black-u14"
+            },
+            {
+              "label": "Phoenix Elite U14",
+              "seed": null,
+              "team": "phoenix-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Harvest",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink U14",
+              "seed": null,
+              "team": "blue-star-pink-u14"
+            },
+            {
+              "label": "Beastie Black U14",
+              "seed": null,
+              "team": "beastie-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Harvest",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            },
+            {
+              "label": "Phoenix Elite U14",
+              "seed": null,
+              "team": "phoenix-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Harvest",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Phoenix Elite U14",
+              "seed": null,
+              "team": "phoenix-elite-u14"
+            },
+            {
+              "label": "Blue Star Pink U14",
+              "seed": null,
+              "team": "blue-star-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Harvest",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            },
+            {
+              "label": "Beastie Black U14",
+              "seed": null,
+              "team": "beastie-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Harvest",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Harvest",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-pink-u14",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "beastie-black-u14",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-white-u14",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -8,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "phoenix-elite-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-harvest",
+      "teams": [
+        {
+          "club": null,
+          "key": "beastie-black-u14",
+          "name": "Beastie Black U14"
+        },
+        {
+          "club": null,
+          "key": "blue-star-pink-u14",
+          "name": "Blue Star Pink U14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-white-u14",
+          "name": "Mayhem White U14"
+        },
+        {
+          "club": null,
+          "key": "phoenix-elite-u14",
+          "name": "Phoenix Elite U14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Haystack",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx U14",
+              "seed": null,
+              "team": "high-styx-u14"
+            },
+            {
+              "label": "PowerHouse Storm U14",
+              "seed": null,
+              "team": "powerhouse-storm-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Haystack",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "PPA Flare U14",
+              "seed": null,
+              "team": "ppa-flare-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Haystack",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm U14",
+              "seed": null,
+              "team": "powerhouse-storm-u14"
+            },
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Haystack",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx U14",
+              "seed": null,
+              "team": "high-styx-u14"
+            },
+            {
+              "label": "PPA Flare U14",
+              "seed": null,
+              "team": "ppa-flare-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Haystack",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Flare U14",
+              "seed": null,
+              "team": "ppa-flare-u14"
+            },
+            {
+              "label": "PowerHouse Storm U14",
+              "seed": null,
+              "team": "powerhouse-storm-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Haystack",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx U14",
+              "seed": null,
+              "team": "high-styx-u14"
+            },
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Haystack",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Haystack",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-thunder-u14",
+              "w": 2
+            },
+            {
+              "ga": 0,
+              "gd": 1,
+              "gf": 1,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "ppa-flare-u14",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-u14",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-storm-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-haystack",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-u14",
+          "name": "High Styx U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-storm-u14",
+          "name": "PowerHouse Storm U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u14",
+          "name": "PowerHouse Thunder U14"
+        },
+        {
+          "club": null,
+          "key": "ppa-flare-u14",
+          "name": "PPA Flare U14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Bonfire",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Next Level - PA Maize U16",
+              "seed": null,
+              "team": "next-level-pa-maize-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Bonfire",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            },
+            {
+              "label": "Electric Surge U16",
+              "seed": null,
+              "team": "electric-surge-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Bonfire",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level - PA Maize U16",
+              "seed": null,
+              "team": "next-level-pa-maize-u16"
+            },
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Bonfire",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Electric Surge U16",
+              "seed": null,
+              "team": "electric-surge-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Bonfire",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge U16",
+              "seed": null,
+              "team": "electric-surge-u16"
+            },
+            {
+              "label": "Next Level - PA Maize U16",
+              "seed": null,
+              "team": "next-level-pa-maize-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Bonfire",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Bonfire",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Bonfire",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 5,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "next-level-pa-maize-u16",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u16",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "delaware-sharks-u16",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-bonfire",
+      "teams": [
+        {
+          "club": null,
+          "key": "delaware-sharks-u16",
+          "name": "Delaware Sharks U16"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-u16",
+          "name": "Electric Surge U16"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-maize-u16",
+          "name": "Next Level - PA Maize U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u16",
+          "name": "PowerHouse Lightning U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Cider",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The Strokes U16",
+              "seed": null,
+              "team": "the-strokes-u16"
+            },
+            {
+              "label": "Next Level - PA Blue U16",
+              "seed": null,
+              "team": "next-level-pa-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Cider",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U16",
+              "seed": null,
+              "team": "mayhem-black-u16"
+            },
+            {
+              "label": "High Styx U16",
+              "seed": null,
+              "team": "high-styx-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Cider",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple U16",
+              "seed": null,
+              "team": "cpfh-purple-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Cider",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level - PA Blue U16",
+              "seed": null,
+              "team": "next-level-pa-blue-u16"
+            },
+            {
+              "label": "Mayhem Black U16",
+              "seed": null,
+              "team": "mayhem-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Cider",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple U16",
+              "seed": null,
+              "team": "cpfh-purple-u16"
+            },
+            {
+              "label": "The Strokes U16",
+              "seed": null,
+              "team": "the-strokes-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Cider",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx U16",
+              "seed": null,
+              "team": "high-styx-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Cider",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx U16",
+              "seed": null,
+              "team": "high-styx-u16"
+            },
+            {
+              "label": "The Strokes U16",
+              "seed": null,
+              "team": "the-strokes-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Cider",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple U16",
+              "seed": null,
+              "team": "cpfh-purple-u16"
+            },
+            {
+              "label": "Next Level - PA Blue U16",
+              "seed": null,
+              "team": "next-level-pa-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Cider",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            },
+            {
+              "label": "Mayhem Black U16",
+              "seed": null,
+              "team": "mayhem-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Cider",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Cider",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-black-u16",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "the-strokes-u16",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-flash-u16",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "next-level-pa-blue-u16",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-purple-u16",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-cider",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-purple-u16",
+          "name": "CPFH Purple U16"
+        },
+        {
+          "club": null,
+          "key": "high-styx-u16",
+          "name": "High Styx U16"
+        },
+        {
+          "club": null,
+          "key": "horizon-flash-u16",
+          "name": "Horizon Flash U16"
+        },
+        {
+          "club": null,
+          "key": "mayhem-black-u16",
+          "name": "Mayhem Black U16"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-blue-u16",
+          "name": "Next Level - PA Blue U16"
+        },
+        {
+          "club": null,
+          "key": "the-strokes-u16",
+          "name": "The Strokes U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Maple",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U16",
+              "seed": null,
+              "team": "philly-hockey-club-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Maple",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC U16",
+              "seed": null,
+              "team": "elite-fhc-u16"
+            },
+            {
+              "label": "DE Reef Sharks U16",
+              "seed": null,
+              "team": "de-reef-sharks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Maple",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire U16",
+              "seed": null,
+              "team": "horizon-fire-u16"
+            },
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Maple",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            },
+            {
+              "label": "ELITE FHC U16",
+              "seed": null,
+              "team": "elite-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Maple",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U16",
+              "seed": null,
+              "team": "philly-hockey-club-u16"
+            },
+            {
+              "label": "Horizon Fire U16",
+              "seed": null,
+              "team": "horizon-fire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Maple",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Reef Sharks U16",
+              "seed": null,
+              "team": "de-reef-sharks-u16"
+            },
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Maple",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire U16",
+              "seed": null,
+              "team": "horizon-fire-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Maple",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "ELITE FHC U16",
+              "seed": null,
+              "team": "elite-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Maple",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "DE Reef Sharks U16",
+              "seed": null,
+              "team": "de-reef-sharks-u16"
+            },
+            {
+              "label": "Philly Hockey Club U16",
+              "seed": null,
+              "team": "philly-hockey-club-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Maple",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Maple",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "philly-hockey-club-u16",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-strikers-u16",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "elite-fhc-u16",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "total-dutch-light-blue-u16",
+              "w": 0
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-fire-u16",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -11,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "de-reef-sharks-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-maple",
+      "teams": [
+        {
+          "club": null,
+          "key": "de-reef-sharks-u16",
+          "name": "DE Reef Sharks U16"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-u16",
+          "name": "ELITE FHC U16"
+        },
+        {
+          "club": null,
+          "key": "horizon-fire-u16",
+          "name": "Horizon Fire U16"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u16",
+          "name": "Philly Hockey Club U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u16",
+          "name": "PowerHouse Strikers U16"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-light-blue-u16",
+          "name": "Total Dutch Light Blue U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Pumpkin",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore U16",
+              "seed": null,
+              "team": "tc-shore-u16"
+            },
+            {
+              "label": "PowerHouse Storm U16",
+              "seed": null,
+              "team": "powerhouse-storm-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Pumpkin",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Red Knots U16",
+              "seed": null,
+              "team": "red-knots-u16"
+            },
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Pumpkin",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            },
+            {
+              "label": "TC Shore U16",
+              "seed": null,
+              "team": "tc-shore-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Pumpkin",
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Red Knots U16",
+              "seed": null,
+              "team": "red-knots-u16"
+            },
+            {
+              "label": "PowerHouse Storm U16",
+              "seed": null,
+              "team": "powerhouse-storm-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Pumpkin",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Red Knots U16",
+              "seed": null,
+              "team": "red-knots-u16"
+            },
+            {
+              "label": "TC Shore U16",
+              "seed": null,
+              "team": "tc-shore-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm U16",
+              "seed": null,
+              "team": "powerhouse-storm-u16"
+            },
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Pumpkin",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Pumpkin",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 10,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "red-knots-u16",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "sws-u16",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore-u16",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-storm-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-pumpkin",
+      "teams": [
+        {
+          "club": null,
+          "key": "powerhouse-storm-u16",
+          "name": "PowerHouse Storm U16"
+        },
+        {
+          "club": null,
+          "key": "red-knots-u16",
+          "name": "Red Knots U16"
+        },
+        {
+          "club": null,
+          "key": "sws-u16",
+          "name": "SWS U16"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-u16",
+          "name": "TC Shore U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Acorns",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U19",
+              "seed": null,
+              "team": "mayhem-black-u19"
+            },
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Acorns",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink South U19",
+              "seed": null,
+              "team": "blue-star-pink-south-u19"
+            },
+            {
+              "label": "Next Level - PA U19",
+              "seed": null,
+              "team": "next-level-pa-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Acorns",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "Blue Star Pink South U19",
+              "seed": null,
+              "team": "blue-star-pink-south-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Acorns",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U19",
+              "seed": null,
+              "team": "mayhem-black-u19"
+            },
+            {
+              "label": "Next Level - PA U19",
+              "seed": null,
+              "team": "next-level-pa-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Acorns",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level - PA U19",
+              "seed": null,
+              "team": "next-level-pa-u19"
+            },
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Acorns",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U19",
+              "seed": null,
+              "team": "mayhem-black-u19"
+            },
+            {
+              "label": "Blue Star Pink South U19",
+              "seed": null,
+              "team": "blue-star-pink-south-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Acorns",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Acorns",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-black-u19",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "next-level-pa-u19",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-pink-south-u19",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-acorns",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-pink-south-u19",
+          "name": "Blue Star Pink South U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-black-u19",
+          "name": "Mayhem Black U19"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-u19",
+          "name": "Next Level - PA U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u19",
+          "name": "PowerHouse Lightning U19"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Flannel",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Blue Star North U19",
+              "seed": null,
+              "team": "blue-star-north-u19"
+            },
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Flannel",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge U19",
+              "seed": null,
+              "team": "electric-surge-u19"
+            },
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Flannel",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "Delaware Sharks U19",
+              "seed": null,
+              "team": "delaware-sharks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Flannel",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            },
+            {
+              "label": "Electric Surge U19",
+              "seed": null,
+              "team": "electric-surge-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Flannel",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star North U19",
+              "seed": null,
+              "team": "blue-star-north-u19"
+            },
+            {
+              "label": "PowerHouse Strikers U19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Flannel",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Delaware Sharks U19",
+              "seed": null,
+              "team": "delaware-sharks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Dome",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Flannel",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Flannel",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U19",
+              "seed": null,
+              "team": "delaware-sharks-u19"
+            },
+            {
+              "label": "Electric Surge U19",
+              "seed": null,
+              "team": "electric-surge-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Flannel",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Blue Star North U19",
+              "seed": null,
+              "team": "blue-star-north-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        }
+      ],
+      "name": "U19 Flannel",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Flannel",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "total-dutch-orange-u19",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "delaware-sharks-u19",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "blue-star-north-u19",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "electric-surge-u19",
+              "w": 0
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "elite-fhc-black-u19",
+              "w": 0
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-strikers-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-flannel",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-north-u19",
+          "name": "Blue Star North U19"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks-u19",
+          "name": "Delaware Sharks U19"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-u19",
+          "name": "Electric Surge U19"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black-u19",
+          "name": "Elite FHC Black U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u19",
+          "name": "PowerHouse Strikers U19"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-orange-u19",
+          "name": "Total Dutch Orange U19"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Orchard",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            },
+            {
+              "label": "Phoenix Elite U19",
+              "seed": null,
+              "team": "phoenix-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Orchard",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19",
+              "seed": null,
+              "team": "philly-hockey-club-u19"
+            },
+            {
+              "label": "High Styx U19",
+              "seed": null,
+              "team": "high-styx-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Orchard",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm U19",
+              "seed": null,
+              "team": "horizon-storm-u19"
+            },
+            {
+              "label": "Marajoka U19",
+              "seed": null,
+              "team": "marajoka-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Orchard",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Phoenix Elite U19",
+              "seed": null,
+              "team": "phoenix-elite-u19"
+            },
+            {
+              "label": "Philly Hockey Club U19",
+              "seed": null,
+              "team": "philly-hockey-club-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Orchard",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            },
+            {
+              "label": "Horizon Storm U19",
+              "seed": null,
+              "team": "horizon-storm-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Orchard",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx U19",
+              "seed": null,
+              "team": "high-styx-u19"
+            },
+            {
+              "label": "Marajoka U19",
+              "seed": null,
+              "team": "marajoka-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Orchard",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm U19",
+              "seed": null,
+              "team": "horizon-storm-u19"
+            },
+            {
+              "label": "Phoenix Elite U19",
+              "seed": null,
+              "team": "phoenix-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Orchard",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marajoka U19",
+              "seed": null,
+              "team": "marajoka-u19"
+            },
+            {
+              "label": "Philly Hockey Club U19",
+              "seed": null,
+              "team": "philly-hockey-club-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "United Sports - Turf 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Orchard",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx U19",
+              "seed": null,
+              "team": "high-styx-u19"
+            },
+            {
+              "label": "Elite FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Orchard",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Orchard",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 19,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-storm-u19",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "philly-hockey-club-u19",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-u19",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -9,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "phoenix-elite-u19",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -7,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-blue-u19",
+              "w": 0
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "marajoka-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-orchard",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-blue-u19",
+          "name": "Elite FHC Blue U19"
+        },
+        {
+          "club": null,
+          "key": "high-styx-u19",
+          "name": "High Styx U19"
+        },
+        {
+          "club": null,
+          "key": "horizon-storm-u19",
+          "name": "Horizon Storm U19"
+        },
+        {
+          "club": null,
+          "key": "marajoka-u19",
+          "name": "Marajoka U19"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u19",
+          "name": "Philly Hockey Club U19"
+        },
+        {
+          "club": null,
+          "key": "phoenix-elite-u19",
+          "name": "Phoenix Elite U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-15",
+  "id": "pre-festival-2026",
+  "kind": "tournament",
+  "name": "2026 Premier Sticks Pre-Festival",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Two weeks before the National Hockey Festival. Each division is one pool; TourneyMachine names no champion."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260722151948261853918c6c7554b",
+  "series": "pre-festival",
+  "sources": [
+    {
+      "quote": "Pre-Fest 11v11 Nov 14 - 15, 2026 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260722151948261853918c6c7554b",
+      "what": "TourneyMachine’s results for the Pre-Fest 11v11"
+    },
+    {
+      "quote": "11v11 format (includes GK) … Divisions : U16, U19 Games all on ONE day Guaranteed 3 x 50 minute games … Registration Open to Club and Independent Teams",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/pre-festival/",
+      "what": "Premier Sticks’ page for the tournament (its format and ages, and who may play)"
+    }
+  ],
+  "start": "2026-11-14",
+  "venue": "United Sports"
+}

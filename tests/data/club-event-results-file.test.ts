@@ -11,7 +11,7 @@ import { readRankingEditions } from '../../src/store/tournaments/ranking-results
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { REPO } from '../support/helpers';
 
-const UNSCORED: Readonly<Record<string, number>> = { 'winter-escape-2025': 1, 'hcrp-holiday-hockey-2026': 3 };
+const UNSCORED: Readonly<Record<string, number>> = { 'winter-escape-2025': 1, 'hcrp-holiday-hockey-2026': 3, 'shooting-star-easter-2026': 1 };
 
 const files = CLUB_EVENT_TM_EDITIONS.map((c) => readRankingEditions(REPO).find((e) => e.id === c.id)!);
 

@@ -1,0 +1,3220 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Amber",
+              "seed": null,
+              "team": "freedom-hky-amber"
+            },
+            {
+              "label": "Next level U16 Green",
+              "seed": null,
+              "team": "next-level-u16-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Metro HC Jaguars",
+              "seed": null,
+              "team": "metro-hc-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Blaze",
+              "seed": null,
+              "team": "warhawks-u16-blaze"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next level U16 Green",
+              "seed": null,
+              "team": "next-level-u16-green"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Jaguars",
+              "seed": null,
+              "team": "metro-hc-jaguars"
+            },
+            {
+              "label": "Freedom HKY Amber",
+              "seed": null,
+              "team": "freedom-hky-amber"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Warhawks U16 Blaze",
+              "seed": null,
+              "team": "warhawks-u16-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Jaguars",
+              "seed": null,
+              "team": "metro-hc-jaguars"
+            },
+            {
+              "label": "Next level U16 Green",
+              "seed": null,
+              "team": "next-level-u16-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Amber",
+              "seed": null,
+              "team": "freedom-hky-amber"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            },
+            {
+              "label": "Warhawks U16 Blaze",
+              "seed": null,
+              "team": "warhawks-u16-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC",
+              "seed": null,
+              "team": "princeton-fhc"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next level U16 Green",
+              "seed": 4,
+              "team": "next-level-u16-green"
+            },
+            {
+              "label": "Princeton FHC",
+              "seed": 4,
+              "team": "princeton-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Amber",
+              "seed": 1,
+              "team": "freedom-hky-amber"
+            },
+            {
+              "label": "U16 WC Eagles K",
+              "seed": 1,
+              "team": "u16-wc-eagles-k"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": 3,
+              "team": "fsc"
+            },
+            {
+              "label": "Warhawks U16 Blaze",
+              "seed": 2,
+              "team": "warhawks-u16-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": 3,
+              "team": "majestx"
+            },
+            {
+              "label": "Metro HC Jaguars",
+              "seed": 2,
+              "team": "metro-hc-jaguars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Garnet",
+              "seed": null,
+              "team": "freedom-hky-garnet"
+            },
+            {
+              "label": "High Styx Cyclone",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            },
+            {
+              "label": "Washington Wolves Arctic",
+              "seed": null,
+              "team": "washington-wolves-arctic"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge Black",
+              "seed": null,
+              "team": "south-jersey-edge-black"
+            },
+            {
+              "label": "Blue Star Pink - North",
+              "seed": null,
+              "team": "blue-star-pink-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "Freedom HKY Garnet",
+              "seed": null,
+              "team": "freedom-hky-garnet"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx Cyclone",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            },
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Arctic",
+              "seed": null,
+              "team": "washington-wolves-arctic"
+            },
+            {
+              "label": "South Jersey Edge Black",
+              "seed": null,
+              "team": "south-jersey-edge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink - North",
+              "seed": null,
+              "team": "blue-star-pink-north"
+            },
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Garnet",
+              "seed": null,
+              "team": "freedom-hky-garnet"
+            },
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "High Styx Cyclone",
+              "seed": null,
+              "team": "high-styx-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink - North",
+              "seed": null,
+              "team": "blue-star-pink-north"
+            },
+            {
+              "label": "Washington Wolves Arctic",
+              "seed": null,
+              "team": "washington-wolves-arctic"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            },
+            {
+              "label": "South Jersey Edge Black",
+              "seed": null,
+              "team": "south-jersey-edge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Garnet",
+              "seed": 1,
+              "team": "freedom-hky-garnet"
+            },
+            {
+              "label": "U16 WC Eagles H",
+              "seed": 1,
+              "team": "u16-wc-eagles-h"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Cyclone",
+              "seed": 4,
+              "team": "high-styx-cyclone"
+            },
+            {
+              "label": "Washington Wolves Arctic",
+              "seed": 4,
+              "team": "washington-wolves-arctic"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Nook Black",
+              "seed": 3,
+              "team": "nook-black"
+            },
+            {
+              "label": "South Jersey Edge Black",
+              "seed": 2,
+              "team": "south-jersey-edge-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink - North",
+              "seed": 3,
+              "team": "blue-star-pink-north"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": 2,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles D",
+              "seed": null,
+              "team": "u16-wc-eagles-d"
+            },
+            {
+              "label": "Nook Silver",
+              "seed": null,
+              "team": "nook-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            },
+            {
+              "label": "Krossfire FHC U16",
+              "seed": null,
+              "team": "krossfire-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U16",
+              "seed": null,
+              "team": "krossfire-fhc-u16"
+            },
+            {
+              "label": "U16 WC Eagles D",
+              "seed": null,
+              "team": "u16-wc-eagles-d"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Nook Silver",
+              "seed": null,
+              "team": "nook-silver"
+            },
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles D",
+              "seed": null,
+              "team": "u16-wc-eagles-d"
+            },
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U16",
+              "seed": null,
+              "team": "krossfire-fhc-u16"
+            },
+            {
+              "label": "Nook Silver",
+              "seed": null,
+              "team": "nook-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": 4,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "Nook Silver",
+              "seed": 4,
+              "team": "nook-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 1,
+              "team": "electric-surge"
+            },
+            {
+              "label": "U16 WC Eagles D",
+              "seed": 1,
+              "team": "u16-wc-eagles-d"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": 3,
+              "team": "elite-h"
+            },
+            {
+              "label": "Next Level u16 Blue",
+              "seed": 2,
+              "team": "next-level-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U16",
+              "seed": 3,
+              "team": "krossfire-fhc-u16"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": 2,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 27,
+              "gf": 27,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky-amber",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc-jaguars",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "fsc",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "next-level-u16-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky-garnet",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "next-level-u16-grey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "nook-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "high-styx-cyclone",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "elite-h",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "uprise-purple",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-d",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "next-level-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "krossfire-fhc-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nook-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-h",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-star-pink-north",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "washington-wolves-arctic",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "u16-wc-eagles-k",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u16-blaze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "majestx",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "princeton-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-pink-north",
+          "name": "Blue Star Pink - North"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "elite-h",
+          "name": "Elite H"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-amber",
+          "name": "Freedom HKY Amber"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-garnet",
+          "name": "Freedom HKY Garnet"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "high-styx-cyclone",
+          "name": "High Styx Cyclone"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc-u16",
+          "name": "Krossfire FHC U16"
+        },
+        {
+          "club": null,
+          "key": "majestx",
+          "name": "Majestx"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-jaguars",
+          "name": "Metro HC Jaguars"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-blue",
+          "name": "Next Level u16 Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-green",
+          "name": "Next level U16 Green"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-grey",
+          "name": "Next Level u16 Grey"
+        },
+        {
+          "club": null,
+          "key": "nook-black",
+          "name": "Nook Black"
+        },
+        {
+          "club": null,
+          "key": "nook-silver",
+          "name": "Nook Silver"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc",
+          "name": "Princeton FHC"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-black",
+          "name": "South Jersey Edge Black"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-d",
+          "name": "U16 WC Eagles D"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-h",
+          "name": "U16 WC Eagles H"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-k",
+          "name": "U16 WC Eagles K"
+        },
+        {
+          "club": null,
+          "key": "uprise-purple",
+          "name": "UPRISE Purple"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16-blaze",
+          "name": "Warhawks U16 Blaze"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-arctic",
+          "name": "Washington Wolves Arctic"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            },
+            {
+              "label": "MD Rebels",
+              "seed": null,
+              "team": "md-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Nook Gold",
+              "seed": null,
+              "team": "nook-gold"
+            },
+            {
+              "label": "Team Chesapeake",
+              "seed": null,
+              "team": "team-chesapeake"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Firestorm",
+              "seed": null,
+              "team": "warhawks-u19-firestorm"
+            },
+            {
+              "label": "Next level u19 grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake",
+              "seed": null,
+              "team": "team-chesapeake"
+            },
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MD Rebels",
+              "seed": null,
+              "team": "md-rebels"
+            },
+            {
+              "label": "Nook Gold",
+              "seed": null,
+              "team": "nook-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights Scarlet",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            },
+            {
+              "label": "Warhawks U19 Firestorm",
+              "seed": null,
+              "team": "warhawks-u19-firestorm"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next level u19 grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            },
+            {
+              "label": "Nook Gold",
+              "seed": null,
+              "team": "nook-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake",
+              "seed": null,
+              "team": "team-chesapeake"
+            },
+            {
+              "label": "MD Rebels",
+              "seed": null,
+              "team": "md-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Warhawks U19 Firestorm",
+              "seed": null,
+              "team": "warhawks-u19-firestorm"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next level u19 grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet",
+              "seed": null,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MD Rebels",
+              "seed": 4,
+              "team": "md-rebels"
+            },
+            {
+              "label": "Mid-Jersey Knights Scarlet",
+              "seed": 4,
+              "team": "mid-jersey-knights-scarlet"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles A",
+              "seed": 1,
+              "team": "u19-wc-eagles-a"
+            },
+            {
+              "label": "Warhawks U19 Firestorm",
+              "seed": 1,
+              "team": "warhawks-u19-firestorm"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Nook Gold",
+              "seed": 3,
+              "team": "nook-gold"
+            },
+            {
+              "label": "Next level u19 grey",
+              "seed": 2,
+              "team": "next-level-u19-grey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": 3,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Team Chesapeake",
+              "seed": 2,
+              "team": "team-chesapeake"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles B",
+              "seed": null,
+              "team": "u19-wc-eagles-b"
+            },
+            {
+              "label": "Nook Green",
+              "seed": null,
+              "team": "nook-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS MERCURY",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            },
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Bloodstone",
+              "seed": null,
+              "team": "freedom-hky-bloodstone"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            18
+          ],
+          "sides": [
+            {
+              "label": "Nook Green",
+              "seed": null,
+              "team": "nook-green"
+            },
+            {
+              "label": "Metro HC Ocelots",
+              "seed": null,
+              "team": "metro-hc-ocelots"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            },
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA REVS MERCURY",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            },
+            {
+              "label": "Freedom HKY Bloodstone",
+              "seed": null,
+              "team": "freedom-hky-bloodstone"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles B",
+              "seed": null,
+              "team": "u19-wc-eagles-b"
+            },
+            {
+              "label": "Metro HC Ocelots",
+              "seed": null,
+              "team": "metro-hc-ocelots"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Bloodstone",
+              "seed": null,
+              "team": "freedom-hky-bloodstone"
+            },
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA REVS MERCURY",
+              "seed": null,
+              "team": "pa-revs-mercury"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Ocelots",
+              "seed": 1,
+              "team": "metro-hc-ocelots"
+            },
+            {
+              "label": "Freedom HKY Bloodstone",
+              "seed": 1,
+              "team": "freedom-hky-bloodstone"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Nook Green",
+              "seed": 3,
+              "team": "nook-green"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": 2,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Blue",
+              "seed": 3,
+              "team": "next-level-u19-blue"
+            },
+            {
+              "label": "U19 WC Eagles B",
+              "seed": 2,
+              "team": "u19-wc-eagles-b"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            },
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Krossfire FHC U19",
+              "seed": null,
+              "team": "krossfire-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Amethyst",
+              "seed": null,
+              "team": "freedom-hky-amethyst"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U19",
+              "seed": null,
+              "team": "krossfire-fhc-u19"
+            },
+            {
+              "label": "Freedom HKY Amethyst",
+              "seed": null,
+              "team": "freedom-hky-amethyst"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Amethyst",
+              "seed": null,
+              "team": "freedom-hky-amethyst"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U19",
+              "seed": null,
+              "team": "krossfire-fhc-u19"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": 4,
+              "team": "fsc"
+            },
+            {
+              "label": "Krossfire FHC U19",
+              "seed": 4,
+              "team": "krossfire-fhc-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles C",
+              "seed": 1,
+              "team": "u19-wc-eagles-c"
+            },
+            {
+              "label": "Freedom HKY Amethyst",
+              "seed": 1,
+              "team": "freedom-hky-amethyst"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 3",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": 3,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": 2,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Sports - Court 4",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC Black",
+              "seed": 3,
+              "team": "princeton-fhc-black"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": 2,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-a",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "team-chesapeake",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "nook-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "md-rebels",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 21,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc-ocelots",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-wc-eagles-b",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -31,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nook-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-c",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hymax-tigers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-u19-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fsc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky-amethyst",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 10,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "princeton-fhc-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -33,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "krossfire-fhc-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky-bloodstone",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mid-jersey-knights",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-mercury",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u19-firestorm",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "next-level-u19-grey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "south-jersey-edge",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "mid-jersey-knights-scarlet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-amethyst",
+          "name": "Freedom HKY Amethyst"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-bloodstone",
+          "name": "Freedom HKY Bloodstone"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "hymax-tigers",
+          "name": "Hymax Tigers"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc-u19",
+          "name": "Krossfire FHC U19"
+        },
+        {
+          "club": null,
+          "key": "md-rebels",
+          "name": "MD Rebels"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-ocelots",
+          "name": "Metro HC Ocelots"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights",
+          "name": "Mid-Jersey Knights"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-scarlet",
+          "name": "Mid-Jersey Knights Scarlet"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-black",
+          "name": "Next Level u19 Black"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-blue",
+          "name": "Next Level u19 Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-grey",
+          "name": "Next level u19 grey"
+        },
+        {
+          "club": null,
+          "key": "nook-gold",
+          "name": "Nook Gold"
+        },
+        {
+          "club": null,
+          "key": "nook-green",
+          "name": "Nook Green"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-mercury",
+          "name": "PA REVS MERCURY"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc-black",
+          "name": "Princeton FHC Black"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake",
+          "name": "Team Chesapeake"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-a",
+          "name": "U19 WC Eagles A"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-b",
+          "name": "U19 WC Eagles B"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-c",
+          "name": "U19 WC Eagles C"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-firestorm",
+          "name": "Warhawks U19 Firestorm"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-16",
+  "id": "nitq-spooky-nook-2024",
+  "kind": "national-event",
+  "name": "2024 National Indoor Tournament Qualifier, Manheim, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: each site’s top 12 teams in each age group advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231205201724926b8c9decd8e1846",
+  "series": "nitq-spooky-nook",
+  "sources": [
+    {
+      "quote": "2023 Spooky Nook Sports NITQ Dec 16, 2023 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231205201724926b8c9decd8e1846",
+      "what": "TourneyMachine’s results for the 2023 Spooky Nook Sports NITQ"
+    },
+    {
+      "quote": "Below are the 2023-24 NITQ host locations. … December 16 | Spooky Nook Sports | 24 | U-16 | Lancaster, Pa. … December 16 | Spooky Nook Sports | 24 | U-19 | Lancaster, Pa.",
+      "url": "https://www.usafieldhockey.com/events/2023/december/9/2023-nitq",
+      "what": "USA Field Hockey’s page for the 2023-24 indoor qualifiers (each site’s dates, age groups and venue)"
+    }
+  ],
+  "start": "2023-12-16",
+  "venue": "Spooky Nook Sports"
+}
