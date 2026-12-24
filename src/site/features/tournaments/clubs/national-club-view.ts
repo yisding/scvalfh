@@ -23,6 +23,7 @@ import { teamAnchor } from '../archive/archive-links';
 import { type ClubLink } from '../archive/club-ties';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
 import { eventPlace } from '../../../words/event-place';
+import { compareNames } from '../../../../core/name-order';
 import { plural } from '../../../../core/words';
 import { archiveDivisionPath, archiveEditionPath } from '../../../../domain/tournaments/archive-editions';
 import { teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
@@ -87,7 +88,7 @@ function squadNote(club: NationalClub, nameOf: (slug: string) => string): string
  * group A to Z by club name.
  */
 export function buildNationalIndex(pages: readonly NationalClubPage[], nameOf: (slug: string) => string): NationalIndexView {
-  const byName = (a: NationalClubRow, b: NationalClubRow) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug);
+  const byName = (a: NationalClubRow, b: NationalClubRow) => compareNames(a.name, b.name) || a.slug.localeCompare(b.slug);
   const groups = new Map<string, NationalClubGroup>();
   for (const p of pages) {
     const c = p.club;

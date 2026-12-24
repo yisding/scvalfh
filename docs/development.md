@@ -71,6 +71,21 @@ and three times the time (measured 2026-11-14: 2.13 GB and 54 s without, 1.07 GB
 (`data/volleyball/ncva-<key>-<season>.json`) are read from disk while pages are prerendered, so that no Worker carries
 them.
 
+## Build memory
+
+A build is one main process and up to three that render pages, and each of them loads the season's data, so whatever
+loading it leaves behind counts four times. Two rules keep that small, and `tests/architecture/build-memory.test.ts` and
+`eslint.config.mjs` hold them:
+
+- **An `Intl` formatter or collator is made once and shared.** Each holds some 30 KB outside the JavaScript heap, where
+  the garbage collector does not count it, and one per call came to 200 MB a process.
+- **`next.config.ts` imports no data**, because every one of those processes loads it. The redirects, which need the
+  games and the teams, are printed by a short process of their own (`scripts/bundler/print-redirects.ts`).
+
+Measured on 2026-12-24 with volleyball, the largest site, on four cores, all processes together at the highest moment:
+`next build` went from 5.6 GB to 4.2 GB and the Worker build from 6.9 GB to 4.5 GB, with the same output. Cloudflare's
+build machines have [8 GB](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/).
+
 ## Imports
 
 Relative everywhere, never the `@/` alias that `tsconfig.json` declares: Vitest has no alias, and tests import pages and
