@@ -22,8 +22,8 @@ import {
   festivalTeamSlugs,
   getFestival,
   getFestivalClubsFile,
-  resolveFestivalClubs,
 } from '../../../../src/store/tournaments/live-event-files';
+import { resolveFestivalClubs } from '../../../../src/domain/tournaments/event-clubs';
 import { REPO } from '../../../support/helpers';
 import { stripTags } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';

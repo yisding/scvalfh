@@ -14,11 +14,8 @@ import TeamTieLinks from '../../archive/TeamTieLinks';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { FESTIVAL_EVENTS, placementNouns } from '../../../../../domain/tournaments/live-events';
-import {
-  festivalInfo,
-  festivalTeamSlugs,
-  type FestivalKey,
-} from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo, festivalTeamSlugs } from '../../../../../store/tournaments/live-event-files';
+import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { editionOfFestivalKey } from '../../../../../domain/tournaments/editions';
 import { lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';

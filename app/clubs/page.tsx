@@ -12,7 +12,7 @@ import SectionHeader from '../../src/site/ui/SectionHeader';
 import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
 import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../src/site/features/club-season/follow/follow-script';
-import { NATIONAL_CLUBS_PATH } from '../../src/store/tournaments/national-club-directory';
+import { NATIONAL_CLUBS_PATH } from '../../src/domain/club-rating/national-club-teams';
 import { SPORT } from '../../src/catalog/sports/current';
 import {
   HAS_CLUB_CALENDAR,

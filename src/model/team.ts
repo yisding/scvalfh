@@ -43,7 +43,7 @@ export interface Team {
    * abbreviation; enforced at load (src/catalog/teams/teams.ts). Display only: resolution never keys on it.
    */
   shortName: string;
-  /** 2 letters, unique across the whole registry (102 teams). */
+  /** 2 letters, unique across the whole registry. */
   abbr: string;
   /** MaxPreps `schoolNameAcronym`. Display only: NOT unique; indexed for resolution only when unique. */
   acronym: string;

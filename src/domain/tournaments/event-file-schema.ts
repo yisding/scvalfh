@@ -30,6 +30,7 @@ import { z } from 'zod';
 import { contentKey } from '../../core/stable-json';
 import { calendarDateKey, httpsUrl, slugId } from '../../core/schema-primitives';
 import { FESTIVAL_RESERVED_SLUGS } from './event-names';
+import { validateData } from '../../core/schema-primitives';
 
 const text = z.string().min(1);
 const int = z.number().int();
@@ -364,3 +365,8 @@ export type FestivalSide = z.infer<typeof FestivalSideSchema>;
 export type FestivalGame = z.infer<typeof FestivalGameSchema>;
 export type FestivalGameStatus = FestivalGame['status'];
 export type FestivalFile = z.infer<typeof FestivalFileSchema>;
+
+/** Parse `raw` against the festival contract (src/domain/tournaments/event-file-schema.ts). Tests call it on files built in memory. */
+export function loadFestival(raw: unknown): FestivalFile {
+  return validateData('festival', FestivalFileSchema, raw);
+}

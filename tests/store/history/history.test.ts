@@ -698,7 +698,7 @@ describe('history: the league-aware read API', () => {
   });
 
   it('names every school by its registry name, whatever the source wrote', async () => {
-    const h = await import('../../../src/store/history/history');
+    const h = await import('../../../src/domain/history/history-rows');
     expect(h.historySchoolName('mitty', 'MItty')).toBe('Archbishop Mitty');
     expect(h.historySchoolName('presentation', 'Presentation HS')).toBe('Presentation');
     expect(h.historySchoolName('saint-francis', 'St. Francis')).toBe('Saint Francis');

@@ -24,7 +24,7 @@ export interface Snapshot {
   /** ISO UTC, when the run started. 'today' everywhere is derived from this. */
   fetchedAt: string;
   season: Season;
-  /** EXACTLY the registry (102), in registry order, left-joined against the feeds. */
+  /** EXACTLY the registry, in registry order, left-joined against the feeds. */
   teams: Team[];
   /** Deduped on contestId. */
   games: Game[];

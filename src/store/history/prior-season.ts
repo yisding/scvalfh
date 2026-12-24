@@ -1,7 +1,6 @@
 /**
- * The read API for data/field-hockey/prior-season.json — last season's results (DESIGN §20.1). Bundled, because
- * a Worker has no project filesystem (src/store/players/rosters.ts explains), and validated once at module scope
- * against src/domain/history/prior-season-schema.ts, so a bad file fails at import time rather than half-way
+ * The read API for data/<sport>/prior-season.json — last season's results (DESIGN §20.1). Validated once at module
+ * scope against src/domain/history/prior-season-schema.ts, so a bad file fails at import time rather than half-way
  * through a render. Kept apart from src/domain/history/prior-season-schema.ts so scripts/season/fetch-prior-season.ts,
  * which writes the file, never needs a valid one to run.
  */
@@ -16,7 +15,7 @@ function load(): PriorSeason {
 
 const priorSeason = load();
 
-/** Last season's results, as data/field-hockey/prior-season.json holds them. */
+/** Last season's results, as data/<sport>/prior-season.json holds them. */
 export function getPriorSeason(): PriorSeason {
   return priorSeason;
 }

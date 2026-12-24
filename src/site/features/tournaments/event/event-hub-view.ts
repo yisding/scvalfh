@@ -1,5 +1,5 @@
 import { plural } from '../../../../core/words';
-import { type FestivalClub } from '../../../../store/tournaments/live-event-files';
+import { type FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { FESTIVAL_EVENTS } from '../../../../domain/tournaments/live-events';
 import { festivalResultsStamp } from '../../../../domain/tournaments/results-stamp';
 import {

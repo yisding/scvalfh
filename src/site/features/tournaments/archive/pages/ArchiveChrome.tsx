@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import PageHeader from '../../../../layout/PageHeader';
-import type { ArchiveEdition } from '../../../../../store/tournaments/archive';
+import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
 import { divisionHref } from '../past-results-view';
 
 /**

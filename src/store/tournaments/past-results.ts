@@ -9,10 +9,9 @@
  * one). Adding an edition is adding its file: the folder is read whole. The small missing-events file is imported as
  * the other data files are.
  *
- * Each file is validated against the schema, then the joins it cannot see are checked: every team's `club` and each of
- * a joint squad's `joint` clubs a club of data/field-hockey/clubs.json, every `calendarId` and `next.calendarId` an
- * event of data/field-hockey/club-events.json, ids unique and each the file's name. A bad file throws on the first read,
- * and so `pnpm test` and the build fail.
+ * Each file is validated against the schema, then the editions against each other and the site's clubs and calendar
+ * (src/domain/tournaments/past-editions.ts), and each id is its file's name. A bad file throws on the first read, and so
+ * `pnpm test` and the build fail.
  *
  * Field hockey's alone (src/catalog/sports/features.ts HAS_CLUB_RESULTS): the test is the literal
  * `process.env.SCVAL_SPORT`, which the bundler folds, so no other sport's build reads or carries anything.
@@ -20,49 +19,24 @@
 
 import missingRaw from '../../../data/field-hockey/past-results-missing.json';
 import { validateData } from '../../core/schema-primitives';
+import type { PastJoins } from '../../domain/tournaments/past-editions';
+import { checkPastEditions } from '../../domain/tournaments/past-editions';
+import type {
+  PastDivision,
+  PastEdition,
+  PastMissingFile,
+  PastTeam,
+} from '../../domain/tournaments/past-results-schema';
+import { PastMissingFileSchema, loadPastEdition, teamClubSlugs } from '../../domain/tournaments/past-results-schema';
 import { cannotRead, jsonNamesIn, readBuildJson, readOnFirstCall } from '../build-file';
-import { getClub } from '../clubs/clubs';
 import { getClubEvents } from '../clubs/club-events';
-import { PastEditionSchema, PastMissingFileSchema, teamClubSlugs, type PastDivision, type PastEdition, type PastMissingFile, type PastTeam } from '../../domain/tournaments/past-results-schema';
+import { getClub } from '../clubs/clubs';
 
-/** One file, validated against the schema. Tests call it on files built in memory. */
-export function loadPastEdition(raw: unknown): PastEdition {
-  return validateData('past-results', PastEditionSchema, raw);
-}
-
-export interface PastJoins {
-  hasClub: (slug: string) => boolean;
-  hasCalendarEvent: (id: string) => boolean;
-}
-
-const SITE_JOINS: PastJoins = {
+/** This build's clubs and club calendar. */
+export const SITE_JOINS: PastJoins = {
   hasClub: (s) => getClub(s) !== undefined,
   hasCalendarEvent: (id) => getClubEvents().some((e) => e.id === id),
 };
-
-/** The editions, checked against each other and the site's clubs and calendar, oldest first. Throws on a failure. */
-export function checkPastEditions(editions: readonly PastEdition[], joins: PastJoins = SITE_JOINS): PastEdition[] {
-  const ids = new Set<string>();
-  for (const e of editions) {
-    if (ids.has(e.id)) throw new Error(`past-results: two editions are ${e.id}`);
-    ids.add(e.id);
-    for (const id of [e.calendarId, e.next.calendarId]) {
-      if (id !== null && !joins.hasCalendarEvent(id)) {
-        throw new Error(`past-results: ${e.id} names calendar event ${id}, which is not in data/field-hockey/club-events.json`);
-      }
-    }
-    for (const d of e.divisions) {
-      for (const t of d.teams) {
-        for (const club of [...(t.club !== null ? [t.club] : []), ...(t.joint ?? [])]) {
-          if (!joins.hasClub(club)) {
-            throw new Error(`past-results: ${e.id} ${d.slug} ${t.key} names club ${club}, which is not in data/field-hockey/clubs.json`);
-          }
-        }
-      }
-    }
-  }
-  return [...editions].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
-}
 
 /** The folder of edition files, relative to the project root. */
 export const PAST_RESULTS_DIR = 'data/field-hockey/past-results';
@@ -96,6 +70,7 @@ export function readPastEditionKeys(root: string): Array<{ id: string; series: s
 }
 
 const NO_EDITIONS: readonly PastEdition[] = [];
+
 const kept = /* @__PURE__ */ readOnFirstCall<readonly PastEdition[]>(readPastEditions, NO_EDITIONS);
 
 /** Every edition, oldest first: [] in another sport's build and on the Worker. */

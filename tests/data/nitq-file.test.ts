@@ -22,16 +22,21 @@ import {
   festivalTeamSlugs,
   getFestival,
   getNitqOfficial,
-  loadNitqOfficial,
-  loadNitqSeason,
-  nitqSiteKey,
   nitqSites,
   nitqTeamSlugs,
 } from '../../src/store/tournaments/live-event-files';
+import { nitqSiteKey } from '../../src/domain/tournaments/event-keys';
 import { festivalSlots } from '../../src/domain/tournaments/event-slots';
 import type { FestivalFile } from '../../src/domain/tournaments/event-file-schema';
 import { NITQ_SEASON, nitqSite } from '../../src/domain/tournaments/nitq-season';
-import { NitqOfficialFileSchema, NitqSeasonFileSchema, type NitqOfficialFile, type NitqSeasonFile } from '../../src/domain/tournaments/nitq-schema';
+import {
+  NitqOfficialFileSchema,
+  NitqSeasonFileSchema,
+  type NitqOfficialFile,
+  type NitqSeasonFile,
+  loadNitqOfficial,
+  loadNitqSeason,
+} from '../../src/domain/tournaments/nitq-schema';
 import { stableStringify } from '../../src/core/stable-json';
 import { REPO } from '../support/helpers';
 

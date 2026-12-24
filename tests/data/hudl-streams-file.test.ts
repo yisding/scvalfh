@@ -12,7 +12,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { getGames } from '../../src/store/season/games';
-import { getHudlStreamsFile, loadHudlStreams, withHudlStreams, type HudlStreamsFile } from '../../src/store/season/hudl-streams';
+import { getHudlStreamsFile } from '../../src/store/season/hudl-streams';
+import { loadHudlStreams, withHudlStreams, type HudlStreamsFile } from '../../src/domain/links/hudl-streams';
 import type { Game } from '../../src/model/game';
 import { REPO } from '../support/helpers';
 

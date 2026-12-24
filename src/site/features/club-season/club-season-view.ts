@@ -15,8 +15,13 @@ import { buildClubCalendarView, type ClubCalendarView } from '../club-calendar/c
 import { REGION_WORDS } from '../clubs/club-view';
 import { NAV_LABELS } from '../../metadata/site';
 import { getSitePhase } from '../../../store/season/phase';
-import { clubDisplayName, getClubs } from '../../../store/clubs/clubs';
-import { CLUB_REGIONS, LOCAL_REGIONS, type ClubRegion } from '../../../domain/clubs/clubs-schema';
+import { getClubs } from '../../../store/clubs/clubs';
+import {
+  CLUB_REGIONS,
+  LOCAL_REGIONS,
+  type ClubRegion,
+  clubDisplayName,
+} from '../../../domain/clubs/clubs-schema';
 import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';
 import { SPORT_ID } from '../../../catalog/sports/current';
 import { seasonSpan } from '../../../catalog/sports/all-seasons';

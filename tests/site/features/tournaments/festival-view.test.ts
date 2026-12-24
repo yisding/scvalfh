@@ -38,11 +38,8 @@ import { buildHubView, californiaGroups, eventDates, statusLine } from '../../..
 import { buildScheduleView } from '../../../../src/site/features/tournaments/event/schedule-view';
 import { buildTeamView } from '../../../../src/site/features/tournaments/event/event-team-view';
 import type { SiteClubLookup } from '../../../../src/site/features/tournaments/event/site-clubs';
-import {
-  getFestival,
-  getFestivalClubsFile,
-  resolveFestivalClubs,
-} from '../../../../src/store/tournaments/live-event-files';
+import { getFestival, getFestivalClubsFile } from '../../../../src/store/tournaments/live-event-files';
+import { resolveFestivalClubs } from '../../../../src/domain/tournaments/event-clubs';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
 import { type FestivalFile, type FestivalGame } from '../../../../src/domain/tournaments/event-file-schema';
 

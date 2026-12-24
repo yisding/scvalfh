@@ -6,7 +6,7 @@ import { sideOutcome } from '../../domain/games/score';
 import type { ContestId, TeamSlug } from '../../model/ids';
 import type { Game, GameStatus, Outcome } from '../../model/game';
 import { getGames } from './games';
-import { resolveTeamRef } from './teams';
+import { resolveTeamRef } from '../../catalog/teams/teams';
 
 export interface FormGame {
   contestId: ContestId;

@@ -6,7 +6,7 @@
  *
  * This is the one place that maps the keys the rest of the site uses to an address and back:
  *
- * - a live-family event's `FestivalKey` (src/store/tournaments/live-event-files.ts): 'festival', 'shootingstar', 'winterescape', and
+ * - a live-family event's `FestivalKey` (src/domain/tournaments/event-keys.ts): 'festival', 'shootingstar', 'winterescape', and
  *   each NITQ site's 'nitq/<site>';
  * - an upcoming event's id (src/domain/tournaments/upcoming-events.ts): 'sunshine';
  * - the NITQ season hub (src/domain/tournaments/nitq-season.ts);

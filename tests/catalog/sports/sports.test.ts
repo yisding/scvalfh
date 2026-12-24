@@ -1,5 +1,5 @@
 /**
- * The sport seam (lib/sports/, docs/MULTI-SPORT.md): the season ids, source addresses and stat lines that moved out
+ * The sport seam (src/catalog/sports/, docs/MULTI-SPORT.md): the season ids, source addresses and stat lines that moved out
  * of a literal into the field hockey definition, pinned to the literal each replaced, so a change to the definition
  * (a new season's ids, scripts/season/discover-season.ts) is one a person confirms here. The other sports' pins are in
  * tests/<sport>.test.ts. A tuning constant or a site name is not pinned: the code is its one statement.

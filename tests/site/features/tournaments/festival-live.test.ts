@@ -32,9 +32,9 @@ import {
   getFestival,
   getFestivalClubsFile,
   nitqSites,
-  resolveFestivalClubs,
-  type FestivalKey,
 } from '../../../../src/store/tournaments/live-event-files';
+import { resolveFestivalClubs } from '../../../../src/domain/tournaments/event-clubs';
+import { type FestivalKey } from '../../../../src/domain/tournaments/event-keys';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
 import { type FestivalFile } from '../../../../src/domain/tournaments/event-file-schema';
 import { festivalSlots } from '../../../../src/domain/tournaments/event-slots';

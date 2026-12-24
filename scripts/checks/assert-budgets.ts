@@ -162,7 +162,7 @@ import { HOME_IS_SCORES } from '../../src/catalog/sports/home';
 import { FESTIVAL_EVENTS } from '../../src/domain/tournaments/live-events';
 import { readPastEditions } from '../../src/store/tournaments/past-results';
 import { readRankingEditions } from '../../src/store/tournaments/ranking-results';
-import { archiveEditionsOf } from '../../src/store/tournaments/archive';
+import { archiveEditionsOf } from '../../src/domain/tournaments/archive-editions';
 import { TOURNAMENT_EDITIONS } from '../../src/domain/tournaments/editions';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';

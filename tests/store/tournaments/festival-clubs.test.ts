@@ -1,5 +1,5 @@
 /**
- * The festival's clubs in data/field-hockey/national-clubs.json and src/store/tournaments/live-event-files.ts resolveFestivalClubs
+ * The festival's clubs in data/field-hockey/national-clubs.json and src/domain/tournaments/event-clubs.ts resolveFestivalClubs
  * (DESIGN §35, §56, DATA-SOURCES §1.16): which club each National Hockey Festival team plays for. Every claim beyond a
  * name cites its evidence, every siteClub is a club on this site, and the teams of 2026-11-26 resolve to the clubs
  * researched for them; the resolution rules (an event's own tie, the longest prefix at a word boundary, the automatic
@@ -21,10 +21,12 @@ import {
   festivalClubSlugs,
   festivalClubs,
   getFestivalClubsFile,
+} from '../../../src/store/tournaments/live-event-files';
+import {
   resolveFestivalClubs,
   type FestivalClubsFile,
   type FestivalCuratedClub,
-} from '../../../src/store/tournaments/live-event-files';
+} from '../../../src/domain/tournaments/event-clubs';
 import { type FestivalFile } from '../../../src/domain/tournaments/event-file-schema';
 import { clubMatchText, matchesPrefix } from '../../../src/domain/tournaments/national-club-match';
 import { getNationalClubs } from '../../../src/store/tournaments/national-clubs';

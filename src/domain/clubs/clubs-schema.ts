@@ -538,3 +538,8 @@ export type AffiliationSource = z.infer<typeof AffiliationSourceSchema>;
 export type ClubAffiliation = z.infer<typeof ClubAffiliationSchema>;
 export type Membership = z.infer<typeof MembershipSchema>;
 export type ClubsFile = z.infer<typeof ClubsFileSchema>;
+
+/** The name a club goes by on this site: its short name when it has one ("SF Hawks"), else its name. */
+export function clubDisplayName(club: Pick<Club, 'name' | 'shortName'>): string {
+  return club.shortName ?? club.name;
+}

@@ -22,22 +22,24 @@ import { buildNationalClubView, buildNationalIndex } from '../../../../src/site/
 import { TournamentsIndexPage } from '../../../../src/site/features/tournaments/index/TournamentsPages';
 import { nationalArchive } from '../../../../src/store/tournaments/national-club-archive';
 import {
-  archivedTies,
   getNationalClubPage,
   getNationalClubPages,
   hasNationalClubPage,
-  liveTies,
-  nationalClubPages,
   nationalPagesOfSiteClub,
   nationalSquadsOfSiteClub,
   siteClubsOfSquad,
-  type NationalTeam,
 } from '../../../../src/store/tournaments/national-club-directory';
+import {
+  archivedTies,
+  liveTies,
+  nationalClubPages,
+  type NationalTeam,
+} from '../../../../src/domain/club-rating/national-club-teams';
 import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { rootClub, tieTeam } from '../../../../src/domain/tournaments/national-club-registry';
 import { isRatedArchiveDivision } from '../../../../src/domain/club-rating/rated-events';
 import type { PastEdition } from '../../../../src/domain/tournaments/past-results-schema';
-import type { LiveEdition } from '../../../../src/store/tournaments/tournaments';
+import type { LiveEdition } from '../../../../src/domain/tournaments/event-keys';
 import { REPO } from '../../../support/helpers';
 import { stripTags } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';

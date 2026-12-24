@@ -26,7 +26,7 @@
  * refreshed while it is played, and the rating's own files are not (§68.2 has its line). Cal Cup 2025 (May 2025), left out
  * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
  *
- * Pure, with no filesystem, so the scripts (src/ingest/club-rating/, which re-exports it) and the site read one
+ * Pure, with no filesystem, so the scripts (src/ingest/club-rating/) and the site read one
  * definition: the national club pages tie an archived team to a club only in a division named here (DESIGN §59.3).
  */
 

@@ -7,7 +7,7 @@ import { sideOutcome } from '../../domain/games/score';
 import type { Game, Record3 } from '../../model/game';
 import type { Team } from '../../model/team';
 import { snapshot } from './snapshot';
-import { resolveTeamRef } from './teams';
+import { resolveTeamRef } from '../../catalog/teams/teams';
 
 export interface HeadToHead {
   a: Team;

@@ -1,7 +1,7 @@
 /**
  * The five sport sites this codebase builds, one per sport (docs/MULTI-SPORT.md, "one sport per build"), and where
- * each is served, so a page of one can link to the others: the footer's "Other sports" row (components/layout/
- * Attribution.tsx) and a team page's "Other sports" block (src/site/features/teams/TeamOtherSports.tsx).
+ * each is served, so a page of one can link to the others: the footer's "Other sports" row
+ * (src/site/shell/Attribution.tsx) and a team page's "Other sports" block (src/site/features/teams/TeamOtherSports.tsx).
  *
  * The origins are the production domains, checked live on 2026-11-16 (each answered 200 with its own site's title;
  * the VAL's middle school soccer on 2026-11-21, the day its Worker and domain were made).

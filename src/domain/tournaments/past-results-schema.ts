@@ -36,6 +36,7 @@
 import { z } from 'zod';
 
 import { calendarDateKey, httpsUrl, slugId } from '../../core/schema-primitives';
+import { validateData } from '../../core/schema-primitives';
 
 export const PAST_REGIONS = ['norcal', 'socal', 'national'] as const;
 export type PastRegion = (typeof PAST_REGIONS)[number];
@@ -312,3 +313,8 @@ export type PastMissingFile = z.infer<typeof PastMissingFileSchema>;
 
 /** The folder, relative to the project root. */
 export const RANKING_RESULTS_DIR = 'data/field-hockey/ranking-results';
+
+/** One file, validated against the schema. Tests call it on files built in memory. */
+export function loadPastEdition(raw: unknown): PastEdition {
+  return validateData('past-results', PastEditionSchema, raw);
+}

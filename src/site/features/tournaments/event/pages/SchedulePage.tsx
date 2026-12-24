@@ -9,12 +9,8 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import {
-  festivalEventOf,
-  festivalInfo,
-  getFestival,
-  type FestivalKey,
-} from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalEventOf, type FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 

@@ -11,15 +11,13 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
-  InstagramFileSchema,
   getClubInstagram,
   getInstagramFile,
   getTeamInstagram,
-  instagramUrl,
   loadInstagram,
   nationalClubInstagramUrl,
-  type InstagramFile,
 } from '../../src/store/links/instagram';
+import { InstagramFileSchema, instagramUrl, type InstagramFile } from '../../src/domain/links/instagram';
 import { REPO } from '../support/helpers';
 
 const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'instagram.json'), 'utf8')) as InstagramFile;

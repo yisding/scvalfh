@@ -87,8 +87,8 @@ export interface ShortRefreshWindow {
  * first run's scheduled minute to SHORT_REFRESH_GRACE_MINUTES after its last. Runs further apart than that grace
  * (the night between two days) end one window and start the next; a day's catch-up run is not a short refresh.
  *
- * The pages mark a game "Live" only while the reader's clock is inside one of these (components/festival/
- * live-window.ts): outside them nothing re-reads the feed for hours, and a game it had in progress at the last read
+ * The pages mark a game "Live" only while the reader's clock is inside one of these
+ * (src/site/features/tournaments/event/live-window.ts): outside them nothing re-reads the feed for hours, and a game it had in progress at the last read
  * would be called live long after it ended.
  */
 export function shortRefreshWindows(slots: readonly SlotTimes[]): ShortRefreshWindow[] {

@@ -392,8 +392,8 @@ export interface Game {
      */
     shootoutSource?: { source: 'sblive' | 'cifss'; score: { home: number; away: number } };
     /**
-     * What each team's own box score on MaxPreps says of the game, where it bears on the result (lib/results/
-     * box-evidence.ts): the goals its scorers total, the goals its goalkeepers conceded and their overtime minutes,
+     * What each team's own box score on MaxPreps says of the game, where it bears on the result
+     * (src/domain/results/box-evidence.ts): the goals its scorers total, the goals its goalkeepers conceded and their overtime minutes,
      * as its coach entered them. A separate entry from the score, so it can confirm it or contradict it.
      */
     boxScore?: { home?: BoxSide; away?: BoxSide };

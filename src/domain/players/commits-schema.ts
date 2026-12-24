@@ -439,3 +439,8 @@ export type CommitSource = z.infer<typeof CommitSourceSchema>;
 export type Commitment = z.infer<typeof CommitmentSchema>;
 export type PersonCommitment = z.infer<typeof PersonCommitmentSchema>;
 export type CommitsFile = z.infer<typeof CommitsFileSchema>;
+
+/** The name a college goes by on this site: its short name when it has one ("Stanford"), else its name. */
+export function collegeDisplayName(college: Pick<College, 'name' | 'shortName'>): string {
+  return college.shortName ?? college.name;
+}

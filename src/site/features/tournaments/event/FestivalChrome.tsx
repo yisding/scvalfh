@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import PageHeader from '../../../layout/PageHeader';
 import ExternalLink from '../../../ui/ExternalLink';
-import type { FestivalKey } from '../../../../store/tournaments/live-event-files';
+import type { FestivalKey } from '../../../../domain/tournaments/event-keys';
 import FestivalFreshness from './FestivalFreshness';
 import { festivalModel } from './event-model';
 import { freshnessUrl } from './freshness-poll';

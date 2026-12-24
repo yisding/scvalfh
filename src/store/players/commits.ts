@@ -8,10 +8,9 @@
  * It is one file for every build: a commitment is filed under its person's registry id, and this module serves the
  * commitments of the people on this build's varsity rows this season, each of which names its person
  * (src/store/players/rosters.ts), named as those rows are. A person on no varsity row of this build (she graduated,
- * or plays another sport) is kept in the file and shown nowhere here. It is imported so the build bundles it, for
- * the reason src/store/players/rosters.ts gives: a Worker has no project filesystem. It is validated once at module
- * scope — the schema, then the join to the rosters the schema cannot see — so a bad file fails at import time
- * rather than half-way through a render. There is no env override, for src/store/clubs/clubs.ts' reason: nothing
+ * or plays another sport) is kept in the file and shown nowhere here. It is validated
+ * once at module scope — the schema, then the join to the rosters the schema cannot see — so a bad file fails at
+ * import time rather than half-way through a render. There is no env override, for src/store/clubs/clubs.ts' reason: nothing
  * else writes the file, and the tests that need a bad one build it in memory and pass it to `loadCommits`.
  *
  * The join, on team slug + the person's registry id, is against the rosters the pages show
@@ -31,26 +30,27 @@
  * refresh's run page), and the file keeps it. Re-check that commitment's sources, then edit or drop it by hand.
  * Never prune it automatically.
  */
-import bundled from '../../../data/commitments.json';
-import { validateData } from '../../core/schema-primitives';
-import {
-  CommitsFileSchema,
-  type College,
-  type CollegeProgram,
-  type Commitment,
-  type CommitsFile,
-  type CommitsView,
-} from '../../domain/players/commits-schema';
-import { goneFrom } from './player-index';
-import { SPORT_ID } from '../../catalog/sports/current';
-import { reportDrift } from '../../domain/players/roster-drift';
-import { joinToRoster, playerKey, type JoinTeam } from '../../domain/players/roster-join';
-import { getAllEnrichedRosters, getRosterSeason } from './rosters';
-import { classOf, effectiveClassOf } from '../../domain/players/class-years';
-import { type MergedPlayer } from '../../domain/players/roster-row';
-import { getTeamBySlug } from '../../catalog/teams/teams';
-import type { TeamSlug } from '../../model/ids';
 
+import bundled from '../../../data/commitments.json';
+import { SPORT_ID } from '../../catalog/sports/current';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { validateData } from '../../core/schema-primitives';
+import { classOf, effectiveClassOf } from '../../domain/players/class-years';
+import type {
+  College,
+  CollegeProgram,
+  Commitment,
+  CommitsFile,
+  CommitsView,
+} from '../../domain/players/commits-schema';
+import { CommitsFileSchema, collegeDisplayName } from '../../domain/players/commits-schema';
+import { reportDrift } from '../../domain/players/roster-drift';
+import type { JoinTeam } from '../../domain/players/roster-join';
+import { joinToRoster, playerKey } from '../../domain/players/roster-join';
+import type { MergedPlayer } from '../../domain/players/roster-row';
+import type { TeamSlug } from '../../model/ids';
+import { goneFrom } from './player-index';
+import { getAllEnrichedRosters, getRosterSeason } from './rosters';
 
 /**
  * Parse `raw` against the contract, then check the join the schema cannot see (see the header).
@@ -127,6 +127,7 @@ function loadAndJoin(
 }
 
 const SEASON = getRosterSeason();
+
 /** The file, and the merged roster row each committed player joined to at load time, by `playerKey`. */
 const { file, rows: ROW_BY_PLAYER } = loadAndJoin(bundled, getAllEnrichedRosters(), SEASON);
 
@@ -156,20 +157,19 @@ export function commitClassOf(
   return c.sources.find((s) => s.statedClassYear !== null)?.statedClassYear ?? null;
 }
 
-/** The name a college goes by on this site: its short name when it has one ("Stanford"), else its name. */
-export function collegeDisplayName(college: Pick<College, 'name' | 'shortName'>): string {
-  return college.shortName ?? college.name;
-}
-
 const BY_SLUG = new Map<string, College>(file.colleges.map((c) => [c.slug, c]));
+
 const BY_COLLEGE = new Map<string, Commitment[]>(file.colleges.map((c) => [c.slug, []]));
+
 const BY_PLAYER = new Map<string, Commitment>();
+
 for (const c of file.commitments) {
   BY_COLLEGE.get(c.college)!.push(c);
   BY_PLAYER.set(playerKey(c.teamSlug, c.playerId), c);
 }
 
 const schoolName = (slug: string) => getTeamBySlug(slug)?.name ?? slug;
+
 const sortName = (p: MergedPlayer) => p.lastName ?? p.fullName;
 
 /**

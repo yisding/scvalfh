@@ -3,7 +3,7 @@
  * is recorded and not applied, and the merged view (src/store/players/rosters.ts) says where each value came from. What
  * the build makes of a record (a fill, a disagreement, a stand-in's name, a record whose row is gone) is tested on
  * made-up rows in tests/ingest/player-registry/team-rosters-build.test.ts and tests/ingest/player-registry/overlay-join.test.ts, and which of a person's pages
- * her row shows in tests/store/players/roster-pages.test.ts.
+ * her row shows in tests/domain/players/row-profiles.test.ts.
  */
 
 import { readFileSync } from 'node:fs';

@@ -19,15 +19,14 @@ import { editionWhen, finishWords, recordWords, teamAnchor, teamRecord, type Clu
 import { getFestival } from '../../../../store/tournaments/live-event-files';
 import { eventPlace } from '../event/event-hub-view';
 import { plural } from '../../../../core/words';
-import { archiveDivisionPath, archiveEditionPath } from '../../../../store/tournaments/national-club-archive';
+import { archiveDivisionPath, archiveEditionPath } from '../../../../domain/tournaments/archive-editions';
+import { teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
 import {
   nationalClubPath,
   teamEditionKey,
-  teamEditionStart,
-  teamSeason,
   type NationalClubPage,
   type NationalTeam,
-} from '../../../../store/tournaments/national-club-directory';
+} from '../../../../domain/club-rating/national-club-teams';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
 import { nationalClubInstagramUrl } from '../../../../store/links/instagram';
 import { stateName } from './states';

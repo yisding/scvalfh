@@ -1,6 +1,6 @@
 /**
  * The league config's shape (SPEC §2.1): the types every region, section, league and division entry in
- * lib/league-config/ satisfies. Types only, but for SHOOTOUT_INFERENCES, the one value a type here is read
+ * src/catalog/leagues/config/ satisfies. Types only, but for SHOOTOUT_INFERENCES, the one value a type here is read
  * from (ShootoutInference); assertLeagues() in src/catalog/leagues/assert-leagues.ts checks every section's shootout against it.
  */
 

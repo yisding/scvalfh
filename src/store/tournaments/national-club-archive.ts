@@ -10,11 +10,11 @@
  * the two readers beside this module (src/store/build-file.ts has the rules: read at build time, never imported).
  */
 
+import { archiveEditionsOf } from '../../domain/tournaments/archive-editions';
+import type { PastEdition } from '../../domain/tournaments/past-results-schema';
+import { archiveEditions } from './archive';
 import { readPastEditions } from './past-results';
 import { readRankingEditions } from './ranking-results';
-import type { PastDivision, PastEdition } from '../../domain/tournaments/past-results-schema';
-import { archiveEditions, archiveEditionsOf } from './archive';
-import { archiveAddress } from '../../domain/tournaments/editions';
 
 /** The archived editions with pages under `root` (a script's or test's repository root), oldest first. */
 export function readNationalArchive(root: string): PastEdition[] {
@@ -29,14 +29,4 @@ export function nationalArchive(): readonly PastEdition[] {
   if (editions.length === 0) return [];
   cached ??= editions.map((e) => e.file);
   return cached;
-}
-
-/** An archived edition's address: /tournaments/<series>/<edition>, where src/domain/tournaments/editions.ts puts its file. */
-export function archiveEditionPath(e: Pick<PastEdition, 'id' | 'series'>): string {
-  return archiveAddress(e).path;
-}
-
-/** An archived division's address; a team's row on it is `#t-<team key>`. */
-export function archiveDivisionPath(e: Pick<PastEdition, 'id' | 'series'>, d: Pick<PastDivision, 'slug'>): string {
-  return `${archiveEditionPath(e)}/${d.slug}`;
 }

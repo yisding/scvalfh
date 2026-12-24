@@ -3,8 +3,8 @@ import {
   festivalTeamSlugs,
   getFestival,
   hasFestival,
-  type FestivalKey,
 } from '../../../../../store/tournaments/live-event-files';
+import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { festivalSlots } from '../../../../../domain/tournaments/event-slots';
 import { shortRefreshWindows } from '../../../../../domain/tournaments/event-crons';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';

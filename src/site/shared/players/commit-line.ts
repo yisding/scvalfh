@@ -5,7 +5,8 @@
 import { SPORT_ID } from '../../../catalog/sports/current';
 import type { CommitSport, CommitStatus, Commitment } from '../../../domain/players/commits-schema';
 import type { TeamSlug } from '../../../model/ids';
-import { collegeDisplayName, commitProgram, getPlayerCommitment } from '../../../store/players/commits';
+import { commitProgram, getPlayerCommitment } from '../../../store/players/commits';
+import { collegeDisplayName } from '../../../domain/players/commits-schema';
 import { capitalized } from '../../words/capitalized';
 
 /**

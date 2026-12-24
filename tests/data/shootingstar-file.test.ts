@@ -19,11 +19,14 @@ import {
   festivalDivisionSlugs,
   festivalTeamSlugs,
   getFestival,
-  loadFestival,
 } from '../../src/store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../src/domain/tournaments/live-events';
 import { festivalSlots } from '../../src/domain/tournaments/event-slots';
-import { FestivalFileSchema, type FestivalFile } from '../../src/domain/tournaments/event-file-schema';
+import {
+  FestivalFileSchema,
+  type FestivalFile,
+  loadFestival,
+} from '../../src/domain/tournaments/event-file-schema';
 import { stableStringify } from '../../src/core/stable-json';
 import { REPO } from '../support/helpers';
 

@@ -20,13 +20,13 @@
  * one says whose address it is. Server-only: step 2 reads the tournament through src/store/season/postseason.
  */
 
-import { getLeagueTournament } from './postseason';
 import { getLeague } from '../../catalog/leagues/leagues';
 import { schoolAddress } from '../../catalog/schools/schools';
-import { getTeamBySlug, teamOfSide } from '../../catalog/teams/teams';
 import { resolveTeam } from '../../catalog/teams/resolve-team';
+import { getTeamBySlug, teamOfSide } from '../../catalog/teams/teams';
 import type { Game, StreetAddress } from '../../model/game';
 import type { Team } from '../../model/team';
+import { getLeagueTournament } from './postseason';
 
 export interface GameAddress {
   address: StreetAddress;
@@ -57,9 +57,4 @@ export function gameAddress(game: Game): GameAddress | null {
   if (game.site === 'neutral' || game.provenance.hostConflict) return null;
   const host = teamOfSide(game.home);
   return host ? { address: schoolAddress(host.slug), source: 'host-school', school: host } : null;
-}
-
-/** The one-line form the pages print: "575 W. Fremont Avenue, Sunnyvale, CA 94087". */
-export function addressLine(a: StreetAddress): string {
-  return `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
 }

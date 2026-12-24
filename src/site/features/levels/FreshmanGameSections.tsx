@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
 import { mapsSearchHref } from '../../words/maps-search-href';
-import { addressLine, gameAddress } from '../../../store/season/venue';
+import { gameAddress } from '../../../store/season/venue';
+import { addressLine } from '../../../domain/games/address-line';
 import { GameLogRowBody, gameLogRowClass } from '../../shared/games/GameLogRow';
 import { DATA_CORRECTIONS_URL } from '../../metadata/site';
 import ExternalLink from '../../ui/ExternalLink';

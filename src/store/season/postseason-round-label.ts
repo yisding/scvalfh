@@ -1,5 +1,5 @@
 /**
- * A CCS league's crossover or play-in game, named for what it is (2026-10-31, postseason consistency pass).
+ * A CCS league's crossover or play-in game, named for what it is.
  *
  * src/domain/games/classify.ts tags every SCVAL crossover-day game 'scval-crossover', the 4th-place play-in included: the tag
  * says which league's postseason a game is, not which of its games. The pairings say which (src/store/season/postseason.ts

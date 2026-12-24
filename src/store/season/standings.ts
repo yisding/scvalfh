@@ -4,7 +4,7 @@
  */
 
 import { ALL_DIVISIONS, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
-import { getTeamById, getTeamBySlug } from '../../catalog/teams/teams';
+import { getTeamById, getTeamBySlug, resolveTeamRef } from '../../catalog/teams/teams';
 import { localDateKey } from '../../core/dates';
 import { divisionGames, sortStandings } from '../../domain/standings/engine';
 import type { MissingOfficialRow } from '../../domain/standings/missing';
@@ -16,7 +16,6 @@ import type { Standing } from '../../model/standings';
 import type { Team } from '../../model/team';
 import { getSeasonPhase } from './phase';
 import { snapshot, stored } from './snapshot';
-import { resolveTeamRef } from './teams';
 
 export function getStandings(division: DivisionId): Standing[] {
   return sortStandings(snapshot.standings.filter((s) => s.division === division));

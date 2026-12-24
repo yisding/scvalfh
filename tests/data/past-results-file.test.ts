@@ -11,15 +11,19 @@ import { describe, expect, it } from 'vitest';
 
 import {
   PAST_RESULTS_DIR,
-  checkPastEditions,
+  SITE_JOINS,
   getPastEditions,
   getPastMissing,
-  loadPastEdition,
   pastEditionForCalendarEvent,
   readPastEditions,
   pastTeamsForClub,
 } from '../../src/store/tournaments/past-results';
-import { ROSTER_AGES, type PastEdition } from '../../src/domain/tournaments/past-results-schema';
+import { checkPastEditions } from '../../src/domain/tournaments/past-editions';
+import {
+  ROSTER_AGES,
+  type PastEdition,
+  loadPastEdition,
+} from '../../src/domain/tournaments/past-results-schema';
 import { getClubEvents } from '../../src/store/clubs/club-events';
 import { TM_EDITIONS } from '../../src/ingest/tournament-captures/past-results-editions';
 import { REPO } from '../support/helpers';
@@ -152,18 +156,18 @@ describe('the joins', () => {
   it('refuse a team tied to a club the site does not have, a joint squad’s clubs included', () => {
     const bad = structuredClone(base);
     bad.divisions[0].teams[0].club = 'no-such-club';
-    expect(() => checkPastEditions([bad])).toThrow(/no-such-club/);
+    expect(() => checkPastEditions([bad], SITE_JOINS)).toThrow(/no-such-club/);
     const joint = structuredClone(base);
     joint.divisions[0].teams[0].club = null;
     joint.divisions[0].teams[0].joint = ['rush', 'no-such-club'];
-    expect(() => checkPastEditions([joint])).toThrow(/names club no-such-club/);
+    expect(() => checkPastEditions([joint], SITE_JOINS)).toThrow(/names club no-such-club/);
   });
 
   it('refuse a calendar entry the club calendar does not have, and a repeated id', () => {
     const bad = structuredClone(base);
     bad.next.calendarId = 'no-such-event';
-    expect(() => checkPastEditions([bad])).toThrow(/no-such-event/);
-    expect(() => checkPastEditions([base, base])).toThrow(/two editions/);
+    expect(() => checkPastEditions([bad], SITE_JOINS)).toThrow(/no-such-event/);
+    expect(() => checkPastEditions([base, base], SITE_JOINS)).toThrow(/two editions/);
   });
 
   it('lead from a calendar entry to its own results or last year’s', () => {

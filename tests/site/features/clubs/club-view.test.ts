@@ -38,7 +38,6 @@ import {
   type ClubPageView,
 } from '../../../../src/site/features/clubs/club-view';
 import {
-  clubDisplayName,
   getAffiliatedPlayer,
   getClub,
   getClubAffiliations,
@@ -52,6 +51,7 @@ import {
   clubSiteKey,
   type Club,
   type ClubAffiliation,
+  clubDisplayName,
 } from '../../../../src/domain/clubs/clubs-schema';
 import { getEnrichedTeamRoster, getRosters } from '../../../../src/store/players/rosters';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';

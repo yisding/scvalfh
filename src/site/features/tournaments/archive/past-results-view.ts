@@ -12,8 +12,8 @@
  *     else nothing.
  */
 
-import { clubDisplayName, getClub } from '../../../../store/clubs/clubs';
-import { CLUB_REGION_SITE_REGION } from '../../../../domain/clubs/clubs-schema';
+import { getClub } from '../../../../store/clubs/clubs';
+import { CLUB_REGION_SITE_REGION, clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { dateSpan, dateWithYear, shortDate } from '../../../../core/dates';
 import { ordinal } from '../../../../core/words';
 import type {

@@ -3,8 +3,7 @@
  * people on this sport's rosters, by person, and the people something is filed under whom no roster lists any more.
  * Which row a person is on is src/store/players/rosters.ts' to say: every roster line names its person.
  *
- * Imported so the build bundles it, for the reason src/store/players/rosters.ts gives: a Worker has no project
- * filesystem. Validated once at module scope. `SCVAL_PLAYER_INDEX` swaps in another file through node:fs
+ * Validated once at module scope. `SCVAL_PLAYER_INDEX` swaps in another file through node:fs
  * (Node only).
  *
  * The file is rewritten by `pnpm build-players` with the registry and the rosters.

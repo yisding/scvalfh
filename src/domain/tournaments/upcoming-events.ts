@@ -16,6 +16,7 @@
  */
 
 import { editionOfUpcoming } from './editions';
+import type { TournamentEdition } from './editions';
 
 export const UPCOMING_EVENT_IDS = ['sunshine'] as const;
 export type UpcomingEventId = (typeof UPCOMING_EVENT_IDS)[number];
@@ -156,3 +157,8 @@ export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo
   },
 };
 
+/** The id of an announced edition's facts, from its route params. */
+export function upcomingIdOf(e: TournamentEdition): UpcomingEventId {
+  if (e.upcomingId === null) throw new Error(`tournaments: ${e.path} is not an announced event`);
+  return e.upcomingId as UpcomingEventId;
+}

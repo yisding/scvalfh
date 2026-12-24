@@ -1,5 +1,5 @@
 import { shortDate } from '../../../core/dates';
-import { bracketSides, historySchoolName } from '../../../store/history/history';
+import { bracketSides, historySchoolName } from '../../../domain/history/history-rows';
 import {
   type HistoryBracketDivision,
   type HistoryBracketGame,

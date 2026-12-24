@@ -1,6 +1,6 @@
 /**
  * The one routine every bundled data file goes through: the JSON the module imports (so every toolchain
- * bundles it; a Worker has no project filesystem, src/store/season/snapshot.ts explains), optionally swapped for another
+ * bundles it; a Worker has no project filesystem), optionally swapped for another
  * file named by an environment variable, then validated by its Zod schema.
  *
  * Server-only: the override is read with node:fs, which needs a real filesystem (next start, vinext

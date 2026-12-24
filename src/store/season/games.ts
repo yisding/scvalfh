@@ -3,14 +3,13 @@
  */
 
 import { getLeague } from '../../catalog/leagues/leagues';
-import { teamOfSide } from '../../catalog/teams/teams';
+import { teamOfSide, resolveTeamRef } from '../../catalog/teams/teams';
 import { localDateKey } from '../../core/dates';
 import { gameSlug } from '../../domain/games/game-slug';
 import type { ContestId, DivisionId, LeagueId } from '../../model/ids';
 import type { Game, GameStatus, OfficialFixture } from '../../model/game';
 import type { Team } from '../../model/team';
 import { getToday, snapshot } from './snapshot';
-import { resolveTeamRef } from './teams';
 
 export interface GameFilter {
   /** A MaxPreps GUID or one of our slugs. */

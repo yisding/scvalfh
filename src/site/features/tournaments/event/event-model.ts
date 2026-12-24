@@ -3,9 +3,9 @@ import {
   festivalClubs,
   festivalInfo,
   getFestival,
-  type FestivalKey,
-  type FestivalClub,
 } from '../../../../store/tournaments/live-event-files';
+import { type FestivalKey } from '../../../../domain/tournaments/event-keys';
+import { type FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import {
   FESTIVAL_EVENTS,
   placementNouns,

@@ -14,10 +14,9 @@ import {
   getNationalClubPage,
   getNationalClubPages,
   hasNationalClubPage,
-  NATIONAL_CLUBS_PATH,
-  nationalClubPath,
   siteClubsOfSquad,
 } from '../../../../store/tournaments/national-club-directory';
+import { NATIONAL_CLUBS_PATH, nationalClubPath } from '../../../../domain/club-rating/national-club-teams';
 import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
 import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { buildNationalClubView, buildNationalIndex, type NationalClubView, type NationalTeamRow } from './national-club-view';

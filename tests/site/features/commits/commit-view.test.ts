@@ -47,9 +47,9 @@ import {
   COLLEGE_DIVISIONS,
   COMMIT_SPORTS,
   type College,
+  collegeDisplayName,
 } from '../../../../src/domain/players/commits-schema';
 import {
-  collegeDisplayName,
   commitClassOf,
   commitProgram,
   getCollege,

@@ -13,16 +13,22 @@
  * default; the prerender gate passes them read from the repository.
  */
 
-import { festivalClubs, hasFestival, type FestivalKey } from './live-event-files';
-import { getNationalClubs } from './national-clubs';
-import { UPCOMING_EVENT_IDS, type UpcomingEventId } from '../../domain/tournaments/upcoming-events';
 import { HAS_FESTIVAL } from '../../catalog/sports/features';
-import { archiveEditionAt, archiveEditions, archiveSeriesOf, isArchiveEdition, type ArchiveEdition } from './archive';
+import type { ArchiveEdition } from '../../domain/tournaments/archive-editions';
+import { archiveSeriesOf, isArchiveEdition } from '../../domain/tournaments/archive-editions';
+import type { TournamentEdition, TournamentSeries } from '../../domain/tournaments/editions';
+import {
+  TOURNAMENT_EDITIONS,
+  TOURNAMENT_SERIES,
+  editionByParams,
+  tournamentSeries,
+} from '../../domain/tournaments/editions';
+import type { FestivalKey, LiveEdition } from '../../domain/tournaments/event-keys';
 import type { ClubSlugRename } from '../../domain/tournaments/redirects';
-import { TOURNAMENT_EDITIONS, TOURNAMENT_SERIES, editionByParams, tournamentSeries, type TournamentEdition, type TournamentSeries } from '../../domain/tournaments/editions';
-
-/** An edition with the festival family's pages (hub, schedule, clubs, teams, divisions) and its file's key. */
-export type LiveEdition = TournamentEdition & { festivalKey: FestivalKey };
+import { UPCOMING_EVENT_IDS } from '../../domain/tournaments/upcoming-events';
+import { archiveEditionAt, archiveEditions } from './archive';
+import { festivalClubs, hasFestival } from './live-event-files';
+import { getNationalClubs } from './national-clubs';
 
 /** Whether a registry edition has pages in this build (an archive edition always does: it is its file's). */
 export function editionHasPages(e: TournamentEdition): boolean {
@@ -50,7 +56,7 @@ export function liveEditions(): LiveEdition[] {
 
 /**
  * Every series with an edition that has pages: the registry's, in its order, then the archive's own (named from their
- * editions, src/store/tournaments/archive.ts archiveSeriesOf), in name order.
+ * editions, src/domain/tournaments/archive-editions.ts archiveSeriesOf), in name order.
  */
 export function builtSeries(archive: readonly ArchiveEdition[] = archiveEditions()): TournamentSeries[] {
   const built = new Set(builtEditions(archive).map((e) => e.series));
@@ -103,12 +109,6 @@ export function festivalKeyOfParams(series: string, edition: string): FestivalKe
   const e = liveEdition(series, edition);
   if (!e) throw new Error(`tournaments: no live edition /tournaments/${series}/${edition}`);
   return e.festivalKey;
-}
-
-/** The id of an announced edition's facts, from its route params. */
-export function upcomingIdOf(e: TournamentEdition): UpcomingEventId {
-  if (e.upcomingId === null) throw new Error(`tournaments: ${e.path} is not an announced event`);
-  return e.upcomingId as UpcomingEventId;
 }
 
 /**

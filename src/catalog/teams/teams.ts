@@ -49,3 +49,8 @@ export function teamsInDivision(division: DivisionId): readonly Team[] {
 export function teamsInLeague(leagueId: LeagueId): readonly Team[] {
   return TEAMS.filter((t) => t.league === leagueId);
 }
+
+/** A team by its slug or its MaxPreps GUID. */
+export function resolveTeamRef(ref: string): Team | undefined {
+  return getTeamBySlug(ref) ?? getTeamById(ref);
+}

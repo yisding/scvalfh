@@ -49,7 +49,7 @@ function leagueSchema(leagueId: LeagueId) {
       place: z.number().int().min(1),
       /**
        * Verbatim source spelling, e.g. "St. Francis" where the registry says "Saint Francis". Kept
-       * as provenance; the page prints the registry name (src/store/history/history.ts historySchoolName).
+       * as provenance; the page prints the registry name (src/domain/history/history-rows.ts historySchoolName).
        */
       name: z.string().min(1),
       slug: rowSlug.nullable(),

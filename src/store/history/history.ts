@@ -1,6 +1,6 @@
 /**
- * The read API for data/field-hockey/history-2025-26.json — the prior-season archive (DESIGN §3.9), validated
- * against src/domain/history/history-schema.ts.
+ * The read API for data/<sport>/history-2025-26.json — the prior-season archive (DESIGN §3.9), validated against
+ * src/domain/history/history-schema.ts, and of that season's playoff brackets, history-brackets-2025-26.json.
  *
  * Why this is a separate file and not part of the snapshot: the 2025-26 standings exist ONLY in each
  * league's own end-of-season documents (SCVAL's two PDFs, BVAL's Google Sheet and all-league
@@ -9,51 +9,49 @@
  * a league URL is cosmetic and always returns the CURRENT table (SPEC §1.1h) — so the daily cron has
  * nothing to fetch and this file is committed, built once by `scripts/season/build-history.ts`.
  *
- * Loaded and validated once at module scope, like src/store/season/snapshot.ts (and bundled at build time the same
- * way), so a bad file fails at import time rather than half-way through a render.
+ * Validated once at module scope, so a bad file fails at import time rather than half-way through a render.
  */
 
-import { bundledHistoryBrackets } from '../bundled/history-brackets';
-import { bundledHistory } from '../bundled/history';
+import { LEAGUE_IDS, getDivision, getLeague, getSection, isIndependentLeague } from '../../catalog/leagues/leagues';
+import { IS_FIELD_HOCKEY } from '../../catalog/sports/current';
+import { ARCHIVE_SEASON } from '../../catalog/sports/current-season';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { validateData } from '../../core/schema-primitives';
+import { listWords } from '../../core/words';
 import {
   BRACKET_SECTION_IDS,
   BRACKET_TOURNAMENT_IDS,
   HistoryBracketsSchema,
   OtherHistoryBracketsSchema,
-  type BracketSectionId,
-  type BracketTournamentId,
-  type HistoryBracketGame,
-  type HistoryBracketSide,
-  type PublishedBrackets,
-  type SectionBracket,
-  type TournamentBracket,
 } from '../../domain/history/history-brackets-schema';
-import {
-  HistorySchema,
-  type AvailableLeagueHistory,
-  type History,
-  type HistoryAwards,
-  type HistoryDivision,
-  type HistoryLevel,
-  type HistoryRow,
-  type LeagueHistory,
-  type UnavailableLeagueHistory,
+import type {
+  BracketSectionId,
+  BracketTournamentId,
+  PublishedBrackets,
+  SectionBracket,
+  TournamentBracket,
+} from '../../domain/history/history-brackets-schema';
+import type {
+  AvailableLeagueHistory,
+  History,
+  HistoryAwards,
+  HistoryDivision,
+  HistoryLevel,
+  HistoryRow,
+  LeagueHistory,
+  UnavailableLeagueHistory,
 } from '../../domain/history/history-schema';
-import { readOverride } from '../data-file';
-import { validateData } from '../../core/schema-primitives';
-import { listWords } from '../../core/words';
-import { LEAGUE_IDS, getDivision, getLeague, getSection, isIndependentLeague } from '../../catalog/leagues/leagues';
-import { ARCHIVE_SEASON } from '../../catalog/sports/current-season';
-import { getTeamBySlug } from '../../catalog/teams/teams';
+import { HistorySchema } from '../../domain/history/history-schema';
 import type { DivisionId, LeagueId, SectionId, TeamSlug } from '../../model/ids';
-import { IS_FIELD_HOCKEY } from '../../catalog/sports/current';
+import { bundledHistory } from '../bundled/history';
+import { bundledHistoryBrackets } from '../bundled/history-brackets';
+import { readOverride } from '../data-file';
 
 /**
- * data/field-hockey/history-2025-26.json is imported, so the build bundles it, for the reason given in
- * src/store/season/snapshot.ts: a Worker has no project filesystem, and this module loads on the first
- * /history/2025-26 request in every Worker instance, cached page or not (the route's modules load
- * before the cache read). A missing file is a build error: run `pnpm build-history`. SCVAL_HISTORY
- * still swaps in another file through node:fs (Node only; never set it on a Worker).
+ * The file is imported, so the build bundles it: a Worker has no project filesystem, and this module loads on the
+ * first /history/2025-26 request in every Worker instance, cached page or not (the route's modules load before the
+ * cache read). A missing file is a build error: run `pnpm build-history`. SCVAL_HISTORY swaps in another file through
+ * node:fs (Node only; never set it on a Worker).
  */
 function load(): History {
   return validateData(
@@ -66,6 +64,7 @@ function load(): History {
 // Every build has the 2025-26 archive: field hockey's nine leagues and its independents, and SCVAL alone in the
 // soccer and basketball builds (data/<sport>/history-2025-26.json, from SCVAL's own PDFs).
 const history = load();
+
 // The page's address and every link to it are the season object's `archive` (src/catalog/sports/current-season.ts ARCHIVE_PATH), so a file
 // for another season would be served under the wrong year.
 if (history.season !== ARCHIVE_SEASON) {
@@ -76,7 +75,7 @@ export function getHistorySeason(): string {
   return history.season;
 }
 
-/** Every league's entry, in src/catalog/leagues/leagues.ts order (SCVAL, BVAL, PCAL, MCAL, EAL). */
+/** Every league's entry, in config order. */
 export function getHistoryLeagues(): Array<{ id: LeagueId; entry: LeagueHistory }> {
   // The schema gives every league of the build an entry.
   return LEAGUE_IDS.map((leagueId) => ({ id: leagueId, entry: history.leagues[leagueId] }));
@@ -142,16 +141,6 @@ export function getHistoryLastChecked(): string {
 export function getHistoryProvenance(leagueId: LeagueId): AvailableLeagueHistory['provenance'] | null {
   const entry = history.leagues[leagueId];
   return entry?.status === 'available' ? entry.provenance : null;
-}
-
-/**
- * The name the page prints for a school in the archive: the registry's canonical `name`, the one
- * every other page uses. The file keeps each source's own spelling ("Saint Ignatius" in the team
- * table, "St Ignatius" in the awards block, "MItty", "Presentation HS"), and `slug` is the join
- * key; only a school with no slug prints as the source wrote it.
- */
-export function historySchoolName(slug: TeamSlug | null, sourceName: string): string {
-  return (slug ? getTeamBySlug(slug)?.name : undefined) ?? sourceName;
 }
 
 function divisionEntry(division: DivisionId): HistoryDivision | undefined {
@@ -257,19 +246,12 @@ export function getHistoryDivisionChanges(leagueId: LeagueId): Array<{
   return out;
 }
 
-/** Whether another row of the same table shares this row's place (BVAL's sheets print "2, 2, 4"; the WBAL's tables rank level teams alike). */
-export function historyPlaceShared(rows: readonly HistoryRow[], row: HistoryRow): boolean {
-  return rows.some((r) => r !== row && r.place === row.place);
-}
-
 /** Varsity rows whose source record has no ties field (`t` is null), by division. */
 export function getHistoryUnpublishedTies(leagueId: LeagueId): HistoryRow[] {
   const entry = history.leagues[leagueId];
   if (entry?.status !== 'available') return [];
   return entry.divisions.flatMap((d) => d.standings.varsity.filter((r) => r.t === null));
 }
-
-// ---------------------------------------------------------------- section playoff brackets
 
 /**
  * data/field-hockey/history-brackets-2025-26.json: the 2025 CCS and San Diego Section brackets, transcribed by
@@ -343,14 +325,4 @@ export function getHistoryTournaments(): Array<{
 /** The 2025 tournament bracket a league's teams played in (the Sunset's and the LA independents'), or null. */
 export function getHistoryTournamentFor(leagueId: LeagueId): ReturnType<typeof getHistoryTournaments>[number] | null {
   return getHistoryTournaments().find((t) => t.leagues.includes(leagueId)) ?? null;
-}
-
-/** The section's name for a bracket block ("Central Coast Section"). */
-export function bracketSectionName(id: BracketSectionId): string {
-  return getSection(id).name;
-}
-
-/** A game's winning and losing sides. */
-export function bracketSides(game: HistoryBracketGame): { winner: HistoryBracketSide; loser: HistoryBracketSide } {
-  return game.winner === 'top' ? { winner: game.top, loser: game.bottom } : { winner: game.bottom, loser: game.top };
 }

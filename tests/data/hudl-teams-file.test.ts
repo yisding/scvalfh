@@ -14,13 +14,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { TeamElsewhere } from '../../src/site/features/teams/TeamElsewhere';
-import {
-  HudlTeamsFileSchema,
-  getHudlTeamsFile,
-  getTeamHudl,
-  loadHudlTeams,
-  type HudlTeamsFile,
-} from '../../src/store/links/hudl-teams';
+import { getHudlTeamsFile, getTeamHudl } from '../../src/store/links/hudl-teams';
+import { HudlTeamsFileSchema, loadHudlTeams, type HudlTeamsFile } from '../../src/domain/links/hudl-teams';
 import { getTeamBySlug } from '../../src/catalog/teams/teams';
 import { REPO } from '../support/helpers';
 

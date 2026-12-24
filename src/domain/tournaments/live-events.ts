@@ -4,25 +4,22 @@
  *
  * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), short address /festival.
  * - `shootingstar`: Performance Sport Events' Shooting Star Thanksgiving 2026 (Glen Allen and Midlothian, Va.,
- *   Nov 27-29), short address /shootingstar (owner ask, 2026-11-28: "do the same things we did for the Festival").
+ *   Nov 27-29), short address /shootingstar.
  * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifiers, 2026-27: fourteen regional sites, Dec 12 to Jan
  *   18, each its own tournament (src/domain/tournaments/nitq-season.ts). The season hub's short address is /nitq; each site's
  *   pages are the family's, at its own edition's address, with this entry's facts and the site's own base, place and tournament (nitqSiteEvent).
- *   Owner asks, 2026-12-18: "add a tournament page for the national indoor qualifier" (Brighton, DESIGN §49), and
- *   2026-12-20: "continue to track the qualifiers through each weekend" (DESIGN §49.8). Read from TourneyMachine's
- *   HTML pages: its JSON feed is closed (`source`).
+ *   DESIGN §49. Read from TourneyMachine's HTML pages: its JSON feed is closed (`source`).
  * - `winterescape`: the NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027),
- *   run by the NFHCA with Performance Sport Events, short address /winterescape. It had a pre-event page (DESIGN §38) until its
- *   schedule went up on TourneyMachine (found 2026-12-20; owner ask that day: "Create a PR for the Winter Escape
- *   update"; DESIGN §54). Read from the HTML pages, as the NITQ is.
+ *   run by the NFHCA with Performance Sport Events, short address /winterescape (DESIGN §54). Read from the
+ *   HTML pages, as the NITQ is.
  *
  * Each event's `base`, the address of its pages, is its edition's in src/domain/tournaments/editions.ts (DESIGN §57):
  * /tournaments/festival/2026, /tournaments/shootingstar/2026, /tournaments/winter-escape/2027, the NITQ season hub's
  * /tournaments/nitq/2026-27 and each site's /tournaments/nitq-<site>/2027. The short addresses above (/festival and
  * the rest) redirect there.
  *
- * Pure and import-free apart from that registry (itself pure), so lib/sources (the normalizer), lib/festival (the
- * loader), the scripts and the pages all read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
+ * Pure and import-free apart from that registry (itself pure), so the normalizer (src/ingest/sources/), the loader
+ * (src/store/tournaments/), the scripts and the pages all read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
  * data/field-hockey/<dataName>.json.
  */
 
@@ -102,8 +99,8 @@ export interface FestivalEventInfo {
    */
   siteNames: Readonly<Record<string, string>>;
   /**
-   * How a pool table's level teams are told apart where the pages decide what is still tied (components/festival/
-   * festival-model.ts tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
+   * How a pool table's level teams are told apart where the pages decide what is still tied
+   * (src/site/features/tournaments/event/): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
    * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
    * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
    * against the next team, repeated down the pool, then co-champions); 'points', points alone, for an event whose

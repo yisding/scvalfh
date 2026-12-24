@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { type HistoryRow } from '../../../domain/history/history-schema';
-import { historySchoolName } from '../../../store/history/history';
+import { historySchoolName } from '../../../domain/history/history-rows';
 import MissingValue from '../../ui/MissingValue';
 import TeamMonogram from '../../ui/TeamMonogram';
 

@@ -13,13 +13,15 @@ import type { PastEdition } from '../../../src/domain/tournaments/past-results-s
 import {
   archiveDivisionParams,
   archiveEditionAt,
-  archiveEditionLabel,
   archiveEditionOfId,
   archiveEditions,
+} from '../../../src/store/tournaments/archive';
+import {
+  archiveEditionLabel,
   archiveEditionsOf,
   archiveSeriesOf,
   seriesNameOf,
-} from '../../../src/store/tournaments/archive';
+} from '../../../src/domain/tournaments/archive-editions';
 import { EDITION_STATIC_SEGMENTS, TOURNAMENT_EDITIONS, archiveAddress, editionByParams, editionOfFestivalKey } from '../../../src/domain/tournaments/editions';
 import { builtEdition, builtEditions, builtSeries, editionHasPages, lastArchiveEdition, registryEditions } from '../../../src/store/tournaments/tournaments';
 import { REPO } from '../../support/helpers';

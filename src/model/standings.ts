@@ -5,7 +5,7 @@
 import type { Outcome, Record3 } from './game';
 import type { DivisionId, TeamId, TeamSlug } from './ids';
 
-/** Each member is code in src/domain/standings/engine.ts. The ORDER of a chain is config (lib/league-config/). */
+/** Each member is code in src/domain/standings/engine.ts. The ORDER of a chain is config (src/catalog/leagues/config/). */
 export type TiebreakStage =
   | 'points'                   // placed on points alone
   | 'head-to-head'             // SCVAL §3, BVAL §6b, PCAL §23.3 — SCVAL's original stage

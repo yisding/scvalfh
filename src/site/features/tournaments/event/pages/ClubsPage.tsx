@@ -9,8 +9,9 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import TeamTieLinks from '../../archive/TeamTieLinks';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
-import { festivalInfo, getFestival, type FestivalKey } from '../../../../../store/tournaments/live-event-files';
-import { NATIONAL_CLUBS_PATH } from '../../../../../store/tournaments/national-club-directory';
+import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { NATIONAL_CLUBS_PATH } from '../../../../../domain/club-rating/national-club-teams';
 import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 

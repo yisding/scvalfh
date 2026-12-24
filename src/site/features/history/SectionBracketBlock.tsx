@@ -3,7 +3,7 @@ import SectionHeader from '../../ui/SectionHeader';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { type BracketSectionId, type SectionBracket } from '../../../domain/history/history-brackets-schema';
 import { dateWithYear } from '../../../core/dates';
-import { bracketSectionName } from '../../../store/history/history';
+import { bracketSectionName } from '../../../domain/history/history-rows';
 import { getSection } from '../../../catalog/leagues/leagues';
 
 import ChampionRow from './ChampionRow';

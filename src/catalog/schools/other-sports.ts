@@ -1,7 +1,7 @@
 /**
  * Which of the other sport sites cover a school, so its team page can link to its pages there
  * (src/site/features/teams/TeamOtherSports.tsx). A school is covered by a sport when that sport's registry
- * (lib/registry/, lib/registry/<sport>/) holds a seed with its MaxPreps id: a team id is the school's id in every
+ * (src/catalog/teams/registry/) holds a seed with its MaxPreps id: a team id is the school's id in every
  * sport (docs/MULTI-SPORT.md, "Schools"), and every registry team has a team page in its sport's build. The link
  * uses the other registry's own slug, so it is right even if a school's slug ever differs between sports.
  *

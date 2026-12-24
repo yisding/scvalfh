@@ -23,10 +23,10 @@ import {
   clubSiteKey,
   type ClubsFile,
   type Membership,
+  clubDisplayName,
 } from '../../src/domain/clubs/clubs-schema';
 import { goneFrom } from '../../src/store/players/player-index';
 import {
-  clubDisplayName,
   getAffiliatedPlayer,
   getClub,
   getClubAffiliations,

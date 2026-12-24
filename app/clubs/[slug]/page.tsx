@@ -17,13 +17,25 @@ import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import RecruitingTabs from '../../../src/site/features/recruiting/RecruitingTabs';
 import SectionHeader from '../../../src/site/ui/SectionHeader';
 import { festivalClubs, festivalInfo, nitqSites } from '../../../src/store/tournaments/live-event-files';
-import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../src/store/clubs/clubs';
+import {
+  getClub,
+  getClubAffiliations,
+  getClubJvAffiliations,
+  getClubSlugs,
+} from '../../../src/store/clubs/clubs';
+import { clubDisplayName } from '../../../src/domain/clubs/clubs-schema';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/features';
-import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../src/store/tournaments/national-club-directory';
+import {
+  nationalPagesOfSiteClub,
+  nationalSquadsOfSiteClub,
+  siteClubsOfSquad,
+} from '../../../src/store/tournaments/national-club-directory';
+import { nationalClubPath } from '../../../src/domain/club-rating/national-club-teams';
 import { buildClubResults } from '../../../src/site/features/tournaments/archive/past-results-view';
 import TeamTieLinks from '../../../src/site/features/tournaments/archive/TeamTieLinks';
 import { pastTeamsForClub } from '../../../src/store/tournaments/past-results';
-import { getClubInstagram, instagramUrl } from '../../../src/store/links/instagram';
+import { getClubInstagram } from '../../../src/store/links/instagram';
+import { instagramUrl } from '../../../src/domain/links/instagram';
 
 /**
  * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, SPEC §1.1j2).

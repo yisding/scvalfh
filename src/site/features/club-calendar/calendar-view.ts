@@ -16,7 +16,8 @@
 
 import { EN_DASH, listWords } from '../../../core/words';
 import { dateWithYear, shortDate } from '../../../core/dates';
-import { clubDisplayName, getClub } from '../../../store/clubs/clubs';
+import { getClub } from '../../../store/clubs/clubs';
+import { clubDisplayName } from '../../../domain/clubs/clubs-schema';
 import { getClubEvents, getClubEventsFile, getClubEventsFor } from '../../../store/clubs/club-events';
 import { lastDay, type ClubEvent, type ClubEventKind } from '../../../domain/clubs/club-events-schema';
 import { pastEditionForCalendarEvent } from '../../../store/tournaments/past-results';

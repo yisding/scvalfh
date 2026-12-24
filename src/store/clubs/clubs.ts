@@ -4,10 +4,8 @@
  *
  * The file is research, written by hand and checked twice; no script rebuilds it (see src/domain/clubs/clubs-schema.ts),
  * and `pnpm build-players` only keeps its `memberships` keyed (a retired id rewritten to the one that stayed, `name`
- * to the official one). It is imported so the build bundles it, for the reason src/store/players/rosters.ts
- * gives: a Worker has no project filesystem. It is validated once at module scope — the schema,
- * then the join to the rosters the schema cannot see — so a bad file fails at import time rather
- * than half-way through a render.
+ * to the official one). It is validated once at module scope — the schema, then the join to the
+ * rosters the schema cannot see — so a bad file fails at import time rather than half-way through a render.
  *
  * There is no env override. src/store/players/rosters.ts has one because a script rewrites those files and a
  * child-process test swaps them; nothing else writes clubs.json, and the tests that need a bad file
@@ -31,25 +29,19 @@
  * automatically. A player index of another season (a rollover nobody rebuilt the registry for) throws at import.
  */
 
-import {
-  CLUB_REGIONS,
-  ClubsFileSchema,
-  type Club,
-  type ClubAffiliation,
-  type ClubRegion,
-  type ClubsFile,
-  type ClubsView,
-} from '../../domain/clubs/clubs-schema';
-import { bundledClubs } from '../bundled/clubs';
-import { goneFrom } from '../players/player-index';
-import { reportDrift } from '../../domain/players/roster-drift';
-import { joinToRoster, playerKey, type JoinTeam } from '../../domain/players/roster-join';
-import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason } from '../players/rosters';
-import { type MergedPlayer } from '../../domain/players/roster-row';
-import type { TeamSlug } from '../../model/ids';
 import { bySport } from '../../catalog/sports/current';
 import { HAS_RECRUITING } from '../../catalog/sports/features';
 import { isResearched, validateData } from '../../core/schema-primitives';
+import type { Club, ClubAffiliation, ClubRegion, ClubsFile, ClubsView } from '../../domain/clubs/clubs-schema';
+import { CLUB_REGIONS, ClubsFileSchema, clubDisplayName } from '../../domain/clubs/clubs-schema';
+import { reportDrift } from '../../domain/players/roster-drift';
+import type { JoinTeam } from '../../domain/players/roster-join';
+import { joinToRoster, playerKey } from '../../domain/players/roster-join';
+import type { MergedPlayer } from '../../domain/players/roster-row';
+import type { TeamSlug } from '../../model/ids';
+import { bundledClubs } from '../bundled/clubs';
+import { goneFrom } from '../players/player-index';
+import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason } from '../players/rosters';
 
 /** The rows a tie may join: every team's varsity squad, and every team's JV squad. */
 export interface ClubJoinRows {
@@ -159,10 +151,14 @@ function push<V>(map: Map<string, V[]>, key: string, value: V): void {
 }
 
 const BY_SLUG = new Map<string, Club>(file.clubs.map((c) => [c.slug, c]));
+
 /** Every club has an entry, an empty one when no tracked player is tied to it. File order. */
 const BY_CLUB = new Map<string, ClubAffiliation[]>(file.clubs.map((c) => [c.slug, []]));
+
 const BY_TEAM = new Map<string, ClubAffiliation[]>();
+
 const BY_PLAYER = new Map<string, ClubAffiliation[]>();
+
 for (const a of VARSITY) {
   push(BY_CLUB, a.club, a);
   push(BY_TEAM, a.teamSlug, a);
@@ -174,12 +170,8 @@ for (const a of VARSITY) {
  * meets what is true now before what was only listed, or what was.
  */
 const STATUS_RANK: Record<ClubAffiliation['status'], number> = { current: 0, unknown: 1, past: 2 };
-for (const list of BY_PLAYER.values()) list.sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
 
-/** The name a club goes by on this site: its short name when it has one ("SF Hawks"), else its name. */
-export function clubDisplayName(club: Pick<Club, 'name' | 'shortName'>): string {
-  return club.shortName ?? club.name;
-}
+for (const list of BY_PLAYER.values()) list.sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
 
 /**
  * Display order (DESIGN §17.5): region in CLUB_REGIONS order, then the most tied players

@@ -1,38 +1,28 @@
 /**
- * The read API for data/field-hockey/player-stats.json — each team's MaxPreps season player stats (SPEC §1.1k).
+ * The read API for data/<sport>/player-stats.json — each team's MaxPreps season player stats (SPEC §1.1k).
  *
  * Built by `scripts/refresh/fetch-player-stats.ts`; see src/domain/players/player-stats-schema.ts for what a number means
- * (a tracked 0 is a real zero, an untracked stat is null). Imported so the build bundles it, for
- * the reason src/store/players/rosters.ts gives: a Worker has no project filesystem. Validated once at module
- * scope, so a bad file fails at import time rather than half-way through a render.
+ * (a tracked 0 is a real zero, an untracked stat is null). Validated once at module scope, so a bad file
+ * fails at import time rather than half-way through a render.
  * `SCVAL_PLAYER_STATS` swaps in another file through node:fs (Node only; never set it on a Worker).
  *
- * The file holds one entry per registry team (102: all nine leagues and the five independents), so getTeamPlayerStats
+ * The file holds one entry per registry team, the independents included, so getTeamPlayerStats
  * returns undefined only for a string that is not a registry slug. A team no run has covered yet is
  * status 'pending'; one whose coach entered nothing is status 'none'.
  */
 
-import { bundledPlayerStats } from '../bundled/player-stats';
-import { getSnapshot } from '../season/snapshot';
-import { readOverride } from '../data-file';
 import { validateData } from '../../core/schema-primitives';
-import {
-  noteStatsFor,
-  withNoteStats,
-  type NoteCredit,
-  type NoteSources,
-  type NotedTeamPlayerStats,
-} from '../../domain/players/note-stats';
-import {
-  PlayerStatsFileSchema,
-  type BoxScore,
-  type PlayerStatsFile,
-  type TeamPlayerStats,
-} from '../../domain/players/player-stats-schema';
-import { fold, nameKey } from '../../domain/names/name-compare';
-import { getEnrichedTeamRoster } from './rosters';
-import { type MergedPlayer } from '../../domain/players/roster-row';
+import type { NoteCredit, NoteSources, NotedTeamPlayerStats } from '../../domain/players/note-stats';
+import { noteStatsFor, withNoteStats } from '../../domain/players/note-stats';
+import type { BoxScore, PlayerStatsFile, TeamPlayerStats } from '../../domain/players/player-stats-schema';
+import { PlayerStatsFileSchema } from '../../domain/players/player-stats-schema';
+import type { MergedPlayer } from '../../domain/players/roster-row';
+import { rosterPlayerOf } from '../../domain/players/short-lines';
 import type { TeamSlug } from '../../model/ids';
+import { bundledPlayerStats } from '../bundled/player-stats';
+import { readOverride } from '../data-file';
+import { getSnapshot } from '../season/snapshot';
+import { getEnrichedTeamRoster } from './rosters';
 
 function load(): PlayerStatsFile {
   return validateData(
@@ -40,30 +30,6 @@ function load(): PlayerStatsFile {
     PlayerStatsFileSchema,
     readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundledPlayerStats),
   );
-}
-
-/** "M. Meza": a stats sheet's first initial and last name, which a box-score line keeps when the stats run's join missed. */
-const SHORT_LINE = /^(\p{L})\.\s*(\S.*)$/u;
-
-/**
- * The one varsity roster player a box-score line's short form ("M. Meza", #7) names: the same last name and
- * first initial under the roster's name or the list's own spelling of it, on the same number where both give
- * one. null when the line is not a short form, or when no player or two answer to it.
- */
-export function rosterPlayerOf<P extends Pick<MergedPlayer, 'fullName' | 'listedAs' | 'jersey'>>(line: { name: string; jersey: string | null }, roster: readonly P[]): P | null {
-  const m = SHORT_LINE.exec(line.name.trim());
-  if (!m) return null;
-  const initial = fold(m[1]);
-  const last = nameKey(m[2]);
-  const k = m[2].trim().split(/\s+/).length;
-  const answers = (name: string) => {
-    const words = name.trim().split(/\s+/);
-    return words.length > k && fold(words[0]).startsWith(initial) && nameKey(words.slice(-k).join(' ')) === last;
-  };
-  const hits = roster.filter(
-    (p) => (line.jersey === null || p.jersey === null || p.jersey === line.jersey) && [p.fullName, p.listedAs].some((n) => n !== null && answers(n)),
-  );
-  return hits.length === 1 ? hits[0] : null;
 }
 
 /**
@@ -116,9 +82,12 @@ function withRosterNames(f: PlayerStatsFile): PlayerStatsFile {
 }
 
 const file = withRosterNames(load());
+
 const BY_SLUG = new Map<string, TeamPlayerStats>(file.teams.map((t) => [t.slug, t]));
+
 /** contest id → team slug → that team's box score for the game. */
 const BOX_SCORES = new Map<string, Map<string, BoxScore>>();
+
 for (const t of file.teams) {
   for (const box of t.games ?? []) {
     const bySlug = BOX_SCORES.get(box.contestId) ?? new Map<string, BoxScore>();

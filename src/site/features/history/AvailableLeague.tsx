@@ -6,9 +6,8 @@ import {
   getHistoryDivisionChanges,
   getHistoryPastDivisions,
   getHistoryUnpublishedTies,
-  historyPlaceShared,
-  historySchoolName,
 } from '../../../store/history/history';
+import { historyPlaceShared, historySchoolName } from '../../../domain/history/history-rows';
 import { type AvailableLeagueHistory } from '../../../domain/history/history-schema';
 import { getLeague, regionOf } from '../../../catalog/leagues/leagues';
 import { divisionHeading } from '../../../catalog/leagues/league-names';

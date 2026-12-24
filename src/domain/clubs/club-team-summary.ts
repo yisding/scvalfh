@@ -2,8 +2,8 @@
  * The summary above a school's roster footnote: its players by club and team (docs/MULTI-SPORT.md, "Club volleyball on
  * the volleyball build", "The same grouping from the school's side", "Ready to build", item 7; DESIGN §17.8).
  *
- * A pure function of the roster's rows as the page draws them: each row's club line (`RosterClubGroup`, components/clubs/
- * club-view.ts) with the team links the join gave it. Counting the rows' own links, not the join again, is what makes
+ * A pure function of the roster's rows as the page draws them: each row's club line (`RosterClubGroup`,
+ * src/site/features/clubs/) with the team links the join gave it. Counting the rows' own links, not the join again, is what makes
  * "the summary's counts equal the rows' links" true by construction; tests/domain/clubs/club-team-summary.test.ts holds the rule and
  * tests/site/shared/players/school-club-teams.test.ts holds the pages to the join.
  *

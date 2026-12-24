@@ -108,8 +108,7 @@ export const RosterLineSchema = z
     name: text,
     /**
      * The name the roster shows: the official name with the player's nickname in quotes before her last name,
-     * 'Samantha "Sam" Alvarado-Castillo' (lib/players/nickname.ts; the owner's format, 2026-12-14). Null when she has
-     * no nickname, and on a line that shows another name than the official one.
+     * 'Ann "Annie" Smith' (src/domain/names/name-parts.ts). Null when she has no nickname, and on a line that shows another name than the official one.
      */
     shownName: text.nullable(),
     firstName: text.nullable(),

@@ -8,7 +8,8 @@
  */
 
 import { getToday } from '../../../store/season/snapshot';
-import { getHistoryFor, getHistoryStandings, historyPlaceShared } from '../../../store/history/history';
+import { getHistoryFor, getHistoryStandings } from '../../../store/history/history';
+import { historyPlaceShared } from '../../../domain/history/history-rows';
 import { type HistoryRow } from '../../../domain/history/history-schema';
 import { getLeague, isSingleDivision } from '../../../catalog/leagues/leagues';
 import type { DivisionId, LeagueId } from '../../../model/ids';

@@ -1,10 +1,10 @@
 /**
- * src/store/players/player-stats.ts rosterPlayerOf: which roster player a stats sheet's short form ("M. Meza") names,
+ * src/domain/players/short-lines.ts rosterPlayerOf: which roster player a stats sheet's short form ("A. Smith") names,
  * so a box-score or season line the stats run could not join shows the roster's name.
  */
 import { describe, expect, it } from 'vitest';
 
-import { rosterPlayerOf } from '../../../src/store/players/player-stats';
+import { rosterPlayerOf } from '../../../src/domain/players/short-lines';
 
 const p = (fullName: string, jersey: string | null, listedAs: string | null = null) => ({ fullName, jersey, listedAs });
 const name = (line: string, jersey: string | null, roster: ReturnType<typeof p>[]) => rosterPlayerOf({ name: line, jersey }, roster)?.fullName ?? null;

@@ -1,17 +1,16 @@
 /**
- * The Zod contract for data/field-hockey/player-stats.json — each team's MaxPreps season player stats, joined
- * to data/field-hockey/rosters.json on the career id (SPEC §1.1k).
+ * The Zod contract for data/<sport>/player-stats.json — each team's MaxPreps season player stats, joined
+ * to data/<sport>/rosters.json on the career id (SPEC §1.1k).
  *
  * Separate from src/store/players/player-stats.ts (the read API, which imports the file) so
  * scripts/refresh/fetch-player-stats.ts can validate what it is about to write without importing what it
  * is about to overwrite.
  *
- * Player stats cover every registry team, all nine leagues and the five independents, like the rosters they join to: slugs
- * and team ids are checked against the 102-team registry, and the file holds exactly one entry per
- * team.
+ * Player stats cover every registry team, the independents included, like the rosters they join to: slugs and team ids are
+ * checked against the registry, and the file holds exactly one entry per team.
  *
  * Invariants:
- *   1. exactly one team per registry team (102), unique slugs, each with its registry id
+ *   1. exactly one team per registry team, unique slugs, each with its registry id
  *   2. a stat the team does not track is null for every player; a tracked one is a number or null
  *      (null only when the player is missing from the table that carries it)
  *   3. a team's status says what its players[] are: read this run, published nothing, carried
@@ -28,9 +27,9 @@ import { SPORT } from '../../catalog/sports/current';
 import { contentKey } from '../../core/stable-json';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
 
-/** Player stats cover every registry team, all nine leagues and the five independents: one entry per team of TEAMS. */
+/** Player stats cover every registry team, the independents included: one entry per team of TEAMS. */
 const STATS_SLUGS: ReadonlySet<string> = new Set(TEAMS.map((t) => t.slug));
-/** How many teams a player-stats file holds: TEAMS.length (102). */
+/** How many teams a player-stats file holds: TEAMS.length. */
 export const PLAYER_STATS_TEAM_COUNT = STATS_SLUGS.size;
 
 /** What a field player's line can hold, in display order. */

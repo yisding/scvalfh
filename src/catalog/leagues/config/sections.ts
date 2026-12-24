@@ -1,8 +1,9 @@
 /**
  * The regions and sections (SPEC §2.2; DESIGN-socal §2.1): REGIONS, the sections' official documents, the
  * Tournament of Champions, SECTIONS, the citations every 'site' league shares and the CCS section block.
- * Each league has a file of its own beside this one (named as its lib/registry/*.ts seeds); src/catalog/leagues/leagues.ts
- * assembles them into LEAGUES and asserts the whole config at import (SPEC §2.4).
+ * Each league has a file of its own beside this one (named as its seeds in src/catalog/teams/registry/);
+ * src/catalog/leagues/table.ts assembles them, and src/catalog/leagues/leagues.ts asserts the whole config at import
+ * (SPEC §2.4).
  */
 
 import { CCS_BRACKET_URL } from '../../sports/current-season';

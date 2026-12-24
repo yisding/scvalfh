@@ -1,12 +1,10 @@
 /**
  * One school, written down once (src/catalog/schools/table/): what is the school's whatever sport it plays. Every sport's
- * registry (lib/registry/**) lists its teams as short entries that name a school here by slug, and
+ * registry (src/catalog/teams/registry/) lists its teams as short entries that name a school here by slug, and
  * src/catalog/teams/registry/seed.ts `teamSeeds` puts the two together, so a school in four sports is one record and four lines.
  *
- * Until 2026-12-06 each sport's registry wrote the whole school out again (429 seeds for 220 schools) and each
- * sport's data/<sport>/schools.json held its own copy of the address. The records here are those values, moved
- * unchanged; a registry file's header still says where its league's values were read (MaxPreps' standings and
- * team-context payloads, si.com's pages), field by field.
+ * A registry file's header says where its league's values were read (MaxPreps' standings and team-context payloads,
+ * si.com's pages), field by field.
  *
  * Where the addresses came from (the five files' own accounts, in the order the files were made):
  * - Field hockey's 102 schools: harvested on 2026-11-03 from the school fields (address, city, state, zipCode)

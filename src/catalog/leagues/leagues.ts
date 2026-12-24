@@ -59,8 +59,8 @@ export const SECTION_PLAYOFFS_LEAGUE_IDS: readonly LeagueId[] = LEAGUES.filter(
 
 /**
  * The leagues proper, config order: every entry of LEAGUES but a group of independents. Copy that counts
- * leagues ("all nine leagues") counts these, and names the independents separately where it matters
- * ("and the Southern Section’s five independents"); it never prints "ten leagues".
+ * leagues counts these, and names the independents separately where it matters ("and the Southern Section’s five
+ * independents"): a group of independents is never counted as a league.
  */
 export const LEAGUES_PROPER: readonly LeagueConfig[] = LEAGUES.filter((l) => l.independents !== true);
 

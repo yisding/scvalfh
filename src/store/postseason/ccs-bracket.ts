@@ -1,22 +1,7 @@
 /**
- * The CCS bracket's data: which games are the bracket, and the seeds beside them (plan final-05, 2026-10-29).
- *
- * `ccsBracketGames` is the one derivation of `playoffs.games` (src/model/postseason.ts CcsPlayoffs): every game tagged
- * 'ccs' (src/domain/games/classify.ts rules 1c, 2 and 2b) that is dated on or after the quarterfinals (CCS.keyDates), or
- * that MaxPreps' own feed marks as a published bracket game (`Game.bracket.published`, src/ingest/sources/maxpreps-games.ts) —
- * the committee enters the bracket on Mon Nov 2 and the games appear on the team feeds that evening, five
- * days before the first round, so the date alone would leave the bracket empty until Nov 7. The result holds
- * the SAME `Game` objects as `snapshot.games`, in `byDateThenId` order, so every `gameHref` resolves and a
- * score is written once. src/ingest/pipeline/steps/assemble-step.ts calls it when the snapshot is built;
- * src/domain/snapshot/snapshot-migrate.ts rebuilds a committed file's `playoffs.games` on load when it no longer matches
- * (needsPlayoffGames), the way stale tags are reclassified, so a file written before this derivation
- * existed heals itself.
- *
- * `getCcsSeeds` is the seed switch: the owner file data/field-hockey/ccs-bracket-2026.json when it is filled
- * (src/domain/postseason/ccs-bracket-schema.ts says what it guards and why it is hand-entered), else null — a bracket with no
- * seeds prints no seed, never a guessed one (DESIGN §7.11). `seedsFromHistory` turns a 2025 bracket from
- * data/field-hockey/history-brackets-2025-26.json into the same file shape, which is how the schema is proved against a
- * real sixteen-seed field before the 2026 file exists.
+ * The CCS seeds printed beside the bracket's games: the owner file data/field-hockey/ccs-bracket-2026.json when it is filled
+ * (src/domain/postseason/ccs-bracket-schema.ts says what it guards and why it is hand-entered), else none. A bracket with no
+ * seeds prints no seed, never a guessed one (DESIGN §7.11). Which games are the bracket is src/domain/postseason/ccs-bracket-games.ts.
  */
 
 import { bundledCcsBracket } from '../bundled/ccs-bracket';

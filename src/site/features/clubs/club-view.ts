@@ -29,11 +29,15 @@ import type {
   ClubAffiliation,
   ClubRegion,
 } from '../../../domain/clubs/clubs-schema';
-import { CLUB_REGIONS, CLUB_REGION_SITE_REGION, clubSiteKey } from '../../../domain/clubs/clubs-schema';
+import {
+  CLUB_REGIONS,
+  CLUB_REGION_SITE_REGION,
+  clubSiteKey,
+  clubDisplayName,
+} from '../../../domain/clubs/clubs-schema';
 import type { RegionId } from '../../../model/ids';
 import {
   SEARCHED_REGIONS,
-  clubDisplayName,
   clubsResearched,
   getAffiliatedPlayer,
   getClub,

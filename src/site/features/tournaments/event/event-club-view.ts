@@ -1,4 +1,4 @@
-import type { FestivalClub } from '../../../../store/tournaments/live-event-files';
+import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import type { FestivalGame } from '../../../../domain/tournaments/event-file-schema';
 import { listWords, plural } from '../../../../core/words';
 import {

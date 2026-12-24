@@ -20,7 +20,8 @@ import { countsOf } from '../../domain/snapshot/snapshot-migrate';
 import type { Snapshot } from '../../model/snapshot';
 import { readOverride } from '../data-file';
 import { SDS_BRACKETS_FILE } from '../postseason/sds-brackets-file';
-import { getHudlStreamsFile, withHudlStreams } from './hudl-streams';
+import { getHudlStreamsFile } from './hudl-streams';
+import { withHudlStreams } from '../../domain/links/hudl-streams';
 
 /**
  * data/field-hockey/snapshot.json is IMPORTED, so every toolchain bundles it into the server code at build time:

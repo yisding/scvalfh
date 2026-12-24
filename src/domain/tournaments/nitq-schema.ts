@@ -15,6 +15,9 @@ import { z } from 'zod';
 
 import { FestivalFileSchema } from './event-file-schema';
 import { nitqSite } from './nitq-season';
+import { validateData } from '../../core/schema-primitives';
+import type { FestivalFile } from './event-file-schema';
+import { NITQ_SEASON } from './nitq-season';
 
 const text = z.string().min(1);
 const utcTime = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/, 'expected an ISO UTC time');
@@ -71,3 +74,31 @@ export const NitqOfficialFileSchema = z
 
 export type NitqOfficialList = z.infer<typeof NitqOfficialListSchema>;
 export type NitqOfficialFile = z.infer<typeof NitqOfficialFileSchema>;
+
+/**
+ * The NITQ season file (data/field-hockey/nitq.json) validated, then each site's team slugs made unique across the
+ * season: the season's one follow list (`scvalfh.nitqTeams`) and its stylesheet key off a slug alone, and a club's
+ * second team at a later site could otherwise share a slug with its first. A later site's colliding slug takes the
+ * site's slug after it ('u16-hawks-ithaca'); none collide today. Pure: tests feed files built in memory.
+ */
+export function loadNitqSeason(raw: unknown): NitqSeasonFile {
+  const file = validateData('nitq', NitqSeasonFileSchema, raw);
+  const taken = new Set<string>();
+  const sites: Record<string, FestivalFile> = {};
+  // In the host table's order: an earlier site keeps its slugs.
+  for (const slug of NITQ_SEASON.sites.map((s) => s.slug).filter((s) => file.sites[s])) {
+    const site = file.sites[slug]!;
+    const teams = site.teams.map((t) => {
+      const unique = taken.has(t.slug) ? `${t.slug}-${slug}` : t.slug;
+      taken.add(unique);
+      return unique === t.slug ? t : { ...t, slug: unique };
+    });
+    sites[slug] = { ...site, teams };
+  }
+  return { sites };
+}
+
+/** USA Field Hockey's qualified-team lists (data/field-hockey/nitq-qualified.json), validated. */
+export function loadNitqOfficial(raw: unknown): NitqOfficialFile {
+  return validateData('nitq-qualified', NitqOfficialFileSchema, raw);
+}

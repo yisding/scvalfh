@@ -1,10 +1,9 @@
 /**
  * One registry seed: the source of a Team (src/catalog/teams/teams.ts `toTeam`), and how a registry file writes one.
  *
- * A registry file (lib/registry/**) lists its league's teams as `TeamEntry`s: the school, by its slug in the school
+ * A registry file (beside this one) lists its league's teams as `TeamEntry`s: the school, by its slug in the school
  * table (src/catalog/schools/table/), and what is this sport's team's alone. `teamSeeds` joins each entry to its school and
- * returns the full `Seed`, which is what everything downstream reads, as it did when the registry files wrote every
- * seed out in full (until 2026-12-06).
+ * returns the full `Seed`, which is what everything downstream reads.
  *
  * The values were transcribed from the verified registry seeds (tests/fixtures/seeds/*.json:
  * registry-seed.json, registry-seed-ncs.json, registry-seed-ns.json, and for Southern California

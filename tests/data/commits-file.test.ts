@@ -25,9 +25,9 @@ import {
   type Commitment,
   type CommitsFile,
   type PersonCommitment,
+  collegeDisplayName,
 } from '../../src/domain/players/commits-schema';
 import {
-  collegeDisplayName,
   commitClassOf,
   commitProgram,
   getCollege,

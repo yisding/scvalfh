@@ -7,7 +7,7 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
-import type { ArchiveEdition } from '../../../../../store/tournaments/archive';
+import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
 import { buildDivisionView, divisionHref, underWay } from '../past-results-view';
 import LocalTeamList from '../LocalTeamList';
 import PastGameList from '../PastGameList';

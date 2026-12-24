@@ -1,5 +1,5 @@
 /**
- * The Zod contract for data/field-hockey/prior-season.json — last season's results (DESIGN §20.1): every final
+ * The Zod contract for data/<sport>/prior-season.json — last season's results (DESIGN §20.1): every final
  * between two registry teams in the season before this one, read once from MaxPreps by
  * scripts/season/fetch-prior-season.ts. Their only use is the Elo rating's starting point
  * (src/domain/ratings/ratings.ts): each team starts a season from the rating these games give it. Nothing on the
@@ -11,7 +11,7 @@
  * listed twice or against itself, and every date inside the season the file names.
  *
  * `priorGamesFromFeeds` is the script's normalization, kept here so tests can run it on synthetic
- * rows: one game per contest id from all 102 teams' feeds, finals only, both sides registry teams,
+ * rows: one game per contest id from every registry team's feed, finals only, both sides registry teams,
  * no forfeit (a forfeit has no goals, as in the standings), and the site from MaxPreps'
  * homeAwayType (2 on either side is neutral). A contest whose two feeds disagree on the score or
  * the host is reported, never guessed. A contest named in `PRIOR_EXCLUDED_CONTEST_IDS` (a MaxPreps

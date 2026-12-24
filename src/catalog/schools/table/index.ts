@@ -1,7 +1,7 @@
 /**
  * Every school, by slug: the seven tables put together and checked once at module load (a bad record fails at import,
- * as a bad data file does). Imports types only besides the tables, so lib/registry and src/catalog/teams/teams can read it without
- * a cycle.
+ * as a bad data file does). Imports types only besides the tables, so src/catalog/teams/ can read it
+ * without a cycle.
  */
 
 import { SLUG_PATTERN } from '../../../core/schema-primitives';

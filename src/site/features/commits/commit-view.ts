@@ -27,7 +27,7 @@ import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { dateWithYear, partialDate } from '../../../core/dates';
 import { isResearched } from '../../../core/schema-primitives';
 import { listWords, plural } from '../../../core/words';
-import { clubSiteKey } from '../../../domain/clubs/clubs-schema';
+import { clubSiteKey, clubDisplayName } from '../../../domain/clubs/clubs-schema';
 import type {
   College,
   CollegeDivision,
@@ -38,11 +38,10 @@ import type {
   Commitment,
   SocialPlatform,
 } from '../../../domain/players/commits-schema';
-import { COLLEGE_DIVISIONS, COMMIT_SPORTS } from '../../../domain/players/commits-schema';
+import { COLLEGE_DIVISIONS, COMMIT_SPORTS, collegeDisplayName } from '../../../domain/players/commits-schema';
 import type { RegionId } from '../../../model/ids';
-import { clubDisplayName, getClubs } from '../../../store/clubs/clubs';
+import { getClubs } from '../../../store/clubs/clubs';
 import {
-  collegeDisplayName,
   commitClassOf,
   commitProgram,
   getColleges,

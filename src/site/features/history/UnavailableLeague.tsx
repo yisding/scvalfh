@@ -3,11 +3,8 @@ import Link from 'next/link';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { listWords } from '../../../core/words';
-import {
-  bracketSectionName,
-  getHistoryBracketFor,
-  getHistoryTournamentFor,
-} from '../../../store/history/history';
+import { getHistoryBracketFor, getHistoryTournamentFor } from '../../../store/history/history';
+import { bracketSectionName } from '../../../domain/history/history-rows';
 import { type UnavailableLeagueHistory } from '../../../domain/history/history-schema';
 import { TOC } from '../../../catalog/leagues/config/sections';
 import { getLeague, getSection, isIndependentLeague, regionOf } from '../../../catalog/leagues/leagues';

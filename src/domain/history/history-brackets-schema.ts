@@ -48,7 +48,7 @@ function bracketParts<Seed extends typeof SEED | typeof NO_SEED>(slugs: Readonly
     seed,
     /** The source's own spelling ("Mt. Carmel HS", "St. Ignatius College Preparatory"). */
     name: z.string().min(1),
-    /** The join key: the page prints the registry name (src/store/history/history.ts historySchoolName). */
+    /** The join key: the page prints the registry name (src/domain/history/history-rows.ts historySchoolName). */
     slug: teamSlug,
   });
 

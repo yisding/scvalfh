@@ -16,13 +16,13 @@ import ExternalLink from '../../../../ui/ExternalLink';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
 import {
-  festivalEventOf,
   festivalInfo,
   festivalClubSlugs,
   getFestival,
-  type FestivalKey,
 } from '../../../../../store/tournaments/live-event-files';
-import { getNationalClubPage, nationalClubPath } from '../../../../../store/tournaments/national-club-directory';
+import { festivalEventOf, type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { getNationalClubPage } from '../../../../../store/tournaments/national-club-directory';
+import { nationalClubPath } from '../../../../../domain/club-rating/national-club-teams';
 import { getNationalClubs } from '../../../../../store/tournaments/national-clubs';
 import { rootClub } from '../../../../../domain/tournaments/national-club-registry';
 import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';

@@ -16,6 +16,7 @@ import { REPO } from '../../support/helpers';
 
 type Modules = {
   history: typeof import('../../../src/store/history/history');
+  rows: typeof import('../../../src/domain/history/history-rows');
   documents: typeof import('../../../src/ingest/history/league-documents');
 };
 
@@ -26,6 +27,7 @@ beforeAll(async () => {
   vi.resetModules();
   m = {
     history: await import('../../../src/store/history/history'),
+    rows: await import('../../../src/domain/history/history-rows'),
     documents: await import('../../../src/ingest/history/league-documents'),
   };
 });
@@ -99,7 +101,7 @@ describe('data/<sport>/history-2025-26.json: the leagues read from their own doc
       if (sport !== 'soccer') continue;
       const rows = m.history.getHistoryStandings(d.division);
       const shared = rows.filter((r) => rows.some((x) => x !== r && x.place === r.place)).map((r) => r.slug);
-      expect(rows.filter((r) => m.history.historyPlaceShared(rows, r)).map((r) => r.slug), d.division).toEqual(shared);
+      expect(rows.filter((r) => m.rows.historyPlaceShared(rows, r)).map((r) => r.slug), d.division).toEqual(shared);
     }
   });
 

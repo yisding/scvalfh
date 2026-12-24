@@ -23,12 +23,11 @@
  */
 import {
   getClub,
-  clubDisplayName,
   getAffiliatedPlayer,
   getJvClubAffiliations,
   getVarsityClubAffiliations,
 } from '../../../store/clubs/clubs';
-import { type ClubAffiliation } from '../../../domain/clubs/clubs-schema';
+import { type ClubAffiliation, clubDisplayName } from '../../../domain/clubs/clubs-schema';
 import {
   pacificDay,
   type NcvaMatch,

@@ -17,8 +17,8 @@ import {
   festivalInfo,
   festivalDivisionSlugs,
   getFestival,
-  type FestivalKey,
 } from '../../../../../store/tournaments/live-event-files';
+import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 import { qualifiedByDivision } from '../qualify-view';

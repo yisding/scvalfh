@@ -10,7 +10,8 @@ import { SCHOOL_ADDRESSES, schoolAddress } from '../../src/catalog/schools/schoo
 import { SCHOOLS, schoolTableProblems } from '../../src/catalog/schools/table';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { Game } from '../../src/model/game';
-import { addressLine, gameAddress } from '../../src/store/season/venue';
+import { gameAddress } from '../../src/store/season/venue';
+import { addressLine } from '../../src/domain/games/address-line';
 import { game } from '../support/game-builder';
 
 describe('a school’s address', () => {

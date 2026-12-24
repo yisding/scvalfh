@@ -5,9 +5,10 @@ import { HubPage, hubMetadata } from '../../../../src/site/features/tournaments/
 import { NitqSeasonPage, nitqSeasonMetadata } from '../../../../src/site/features/tournaments/event/pages/NitqSeasonPage';
 import { UpcomingEventPage, upcomingEventMetadata } from '../../../../src/site/features/tournaments/event/pages/UpcomingEventPage';
 import { ArchiveEditionPage, archiveEditionMetadata } from '../../../../src/site/features/tournaments/archive/pages/ArchiveEditionPage';
-import type { FestivalKey } from '../../../../src/store/tournaments/live-event-files';
-import { isArchiveEdition } from '../../../../src/store/tournaments/archive';
-import { builtEdition, builtEditions, upcomingIdOf } from '../../../../src/store/tournaments/tournaments';
+import type { FestivalKey } from '../../../../src/domain/tournaments/event-keys';
+import { isArchiveEdition } from '../../../../src/domain/tournaments/archive-editions';
+import { builtEdition, builtEditions } from '../../../../src/store/tournaments/tournaments';
+import { upcomingIdOf } from '../../../../src/domain/tournaments/upcoming-events';
 import { otherEditions } from '../../../../src/site/features/tournaments/index/tournaments-view';
 
 /**

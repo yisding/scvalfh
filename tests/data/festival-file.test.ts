@@ -17,11 +17,14 @@ import {
   festivalDivisionSlugs,
   festivalTeamSlugs,
   getFestival,
-  loadFestival,
 } from '../../src/store/tournaments/live-event-files';
 import { FESTIVAL_GAME_MINUTES, festivalSlots } from '../../src/domain/tournaments/event-slots';
 import { FESTIVAL_RESERVED_SLUGS, displayTeamName } from '../../src/domain/tournaments/event-names';
-import { FestivalFileSchema, type FestivalFile } from '../../src/domain/tournaments/event-file-schema';
+import {
+  FestivalFileSchema,
+  type FestivalFile,
+  loadFestival,
+} from '../../src/domain/tournaments/event-file-schema';
 import { stableStringify } from '../../src/core/stable-json';
 import { REPO } from '../support/helpers';
 
