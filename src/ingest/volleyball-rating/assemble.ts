@@ -16,6 +16,8 @@ export interface SourceMatch {
   b: number | string;
   /** Each set that was played, the first team's points first. */
   sets: [number, number][];
+  /** Who the source says won, where it says so apart from the sets. */
+  winner?: 'a' | 'b' | null;
 }
 
 export interface SourceEvent {
@@ -35,12 +37,15 @@ const NOT_GIRLS = /\b(boys?|mens?|men|co-?ed|adults?|coaches)\b/i;
 /** A boys' team's code, which a few enter in a girls' division. */
 const BOYS_CODE = /^B\d\d/i;
 
+/** Whether the sets name the other side the winner: one of the two was typed wrong, and nothing says which. */
+const contradicted = ({ sets, winner }: SourceMatch) => winner != null && sets.reduce((n, [x, y]) => n + Math.sign(x - y), 0) * (winner === 'a' ? 1 : -1) < 0;
+
 const tidy = (s: string | null) => s?.replace(/\s+/g, ' ').trim() || null;
 
 export function assembleResults(e: SourceEvent): VolleyballResults {
   const divisions = new Map(e.divisions.filter((d) => !NOT_GIRLS.test(d.name)).map((d) => [d.id, tidy(d.name)!]));
   const teams = new Map(e.teams.filter((t) => !BOYS_CODE.test(t.code?.trim() ?? '')).map((t) => [t.id, t]));
-  const matches = e.matches.filter((m) => m.sets.length > 0 && m.a !== m.b && divisions.has(m.division) && teams.has(m.a) && teams.has(m.b));
+  const matches = e.matches.filter((m) => m.sets.length > 0 && !contradicted(m) && m.a !== m.b && divisions.has(m.division) && teams.has(m.a) && teams.has(m.b));
   if (matches.length === 0) throw new Error(`${e.source}: ${e.id} (${e.name}) holds no scored girls' match`);
 
   const usedDivisions = [...divisions.keys()].filter((id) => matches.some((m) => m.division === id));

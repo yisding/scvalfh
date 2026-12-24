@@ -77,7 +77,8 @@ the first pull request ("The home page and the high school season" below).
 - *Events: the Power League first*; then the Premier League (2587), the one-off tournaments (Golden State
   Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579), the Girls 18s
   Sierra National Qualifier (2584; added by the owner on 2026-12-06, after the review below) and the Far Western
-  qualifier (2580 to 2582). Events on AES stay links (its robots.txt disallows the crawler). The
+  qualifier (2580 to 2582). Events on AES stay links (its robots.txt disallows the crawler; since 2026-12-24 it is
+  read for the club rating's results alone, DATA-SOURCES §1.19). The
   NCVA's boys' events are out: the build is the girls' season. The tournaments add days to a Power League team's
   season (half of Presidents Day's teams last season were league teams, under the same USAV code). The Premier
   League does not: its teams are other teams, half with no USAV code (§1.18, "What identifies a team"), so it is

@@ -1,0 +1,35 @@
+{
+  "id": "tm2sign-1652",
+  "name": "2024 NCVA Non League #4 - April 6 - Capital Sports Center",
+  "source": "tm2sign",
+  "url": "https://tm2sign.com/api/public/events/1652",
+  "season": "2023-24",
+  "capturedOn": "2026-12-24",
+  "partial": false,
+  "divisions": [
+    "Girls 16/15"
+  ],
+  "teams": [
+    ["G14PULSE1NC","Pulse 14 Black","Pulse Volleyball Club"],
+    ["G15AFTES1NC","Aftershock 15-1 Rob","Aftershock Volleyball"],
+    ["G15RAMVB1NC","Ram 15-16","Club Ram"],
+    ["G15SPVCV1NC","SPVC 15 Adidas","Sac Performance Volleyball Club"],
+    ["G16WESCV1NC","West County 16-1","West County Volleyball"]
+  ],
+  "matches": [
+    ["2024-04-06",0,0,2,"25-11 25-12"],
+    ["2024-04-06",0,1,0,"25-14 25-11"],
+    ["2024-04-06",0,1,0,"25-17 27-25"],
+    ["2024-04-06",0,1,3,"14-25 13-25"],
+    ["2024-04-06",0,2,0,"12-25 9-25"],
+    ["2024-04-06",0,2,1,"21-25 12-25"],
+    ["2024-04-06",0,3,0,"25-16 24-26 15-13"],
+    ["2024-04-06",0,3,1,"25-13 21-25 8-15"],
+    ["2024-04-06",0,3,2,"25-5 25-9"],
+    ["2024-04-06",0,3,4,"23-25 25-16 15-10"],
+    ["2024-04-06",0,4,0,"25-11 25-23"],
+    ["2024-04-06",0,4,1,"20-25 25-14 10-15"],
+    ["2024-04-06",0,4,2,"25-6 25-9"],
+    ["2024-04-06",0,4,3,"24-26 23-25"]
+  ]
+}

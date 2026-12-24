@@ -1,0 +1,35 @@
+{
+  "id": "aes-45334",
+  "name": "2026 SynergyForce In House League",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDUzMzQ90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "In House League"
+  ],
+  "teams": [
+    ["G14FORCE12NC","SynergyForce 14 Hearts","SynergyForce Volleyball Club"],
+    ["G14FORCE13NC","SynergyForce 14 Royals","SynergyForce Volleyball Club"],
+    ["G14FORCE14NC","SynergyForce 14 Aces","SynergyForce Volleyball Club"],
+    ["G14FORCE15NC","SynergyForce 14 Spades","SynergyForce Volleyball Club"]
+  ],
+  "matches": [
+    ["2026-01-24",0,0,1,"17-25 21-25"],
+    ["2026-01-24",0,0,2,"27-29 20-25"],
+    ["2026-01-24",0,0,3,"11-25 8-25"],
+    ["2026-01-24",0,1,2,"25-9 25-9"],
+    ["2026-01-24",0,1,3,"25-15 11-25 8-15"],
+    ["2026-02-21",0,1,0,"25-14 25-13"],
+    ["2026-02-21",0,1,2,"17-25 25-21 11-15"],
+    ["2026-02-21",0,2,0,"25-5 25-19"],
+    ["2026-02-21",0,3,0,"22-25 17-25"],
+    ["2026-02-21",0,3,1,"19-25 13-25"],
+    ["2026-03-14",0,0,3,"19-25 10-25"],
+    ["2026-03-14",0,1,0,"25-17 25-21"],
+    ["2026-03-14",0,1,3,"14-25 12-25"],
+    ["2026-03-14",0,2,0,"19-25 25-20 15-10"],
+    ["2026-03-14",0,2,1,"6-25 25-9 9-15"]
+  ]
+}

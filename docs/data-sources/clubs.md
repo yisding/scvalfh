@@ -1,4 +1,4 @@
-# Data sources: the club calendar, club rosters and club league play (§1.9, §1.17, §1.18)
+# Data sources: the club calendar, club rosters, club league play and club volleyball's results (§1.9, §1.17-§1.19)
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages
 
@@ -256,7 +256,9 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
 - **AES** (Advanced Event Systems, `results.advancedeventsystems.com`), volleyball's national events: an OData event
   list and a roster per team (`api/event/<key>/division/<id>/team/<id>/roster`, "Last, First" and jersey, coaches
   mixed in), NorCal teams told by a team code ending "nc" (30 at the 2026 18s Junior Nationals, 76 at the Girls West
-  Coast Qualifier). **Not read**: its robots.txt names ClaudeBot under `Disallow: /`. NCVA league play is not on AES.
+  Coast Qualifier). **No roster is read there.** Its robots.txt names Anthropic's agents under `Disallow: /`; since the
+  owner's decision of 2026-12-24 its results are read for the club rating (§1.19, [legal.md](../legal.md)). NCVA league
+  play is not on AES.
 - **The Passport** (basketball; `pnpm fetch-club-rosters:basketball`). Open Gym Premier's platform for G365, adidas
   3SSB, The Stage, the Breakthrough Circuit, Strictly Hoops and For the Love of the Game; `sportspassports.com`
   redirects there. Its JSON API answers a plain request: `api.the-passport.com/api/events/cards?startDateFrom=…&
@@ -477,9 +479,8 @@ which settled the bullets marked "2026-12-12".
   round's flags are the ones to honour. Not yet done: one look by a person at the NCVA's public results view for
   event 2136, to see that it shows the same set scores (the app's `/app/event/` pages are disallowed to a crawler).
 - **What it does not give.** No player statistics: a club roster is a name and a jersey (§1.17), so a club tracker
-  has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES, whose
-  robots.txt names ClaudeBot under `Disallow: /` (§1.17), and are out of reach. No call gives a pool's table (the
-  next bullets).
+  has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES and
+  SportWrench, read for the club rating alone (§1.19). No call gives a pool's table (the next bullets).
 - **A bracket can be drawn (2026-12-06).** A bracket match names where each side comes from in
   `position_one_tracking_label` and `position_two_tracking_label`: `16R3G1P1-1st` is the first-place finisher of
   round 3, group 1, pool 1, and `16R3G1B1M1*W` (or `*L`) the winner (or loser) of that bracket's match 1. The
@@ -672,3 +673,49 @@ which settled the bullets marked "2026-12-12".
   high school seasons are, and every 10 to 15 minutes only on a one-off tournament's days, like the festival
   workflows (owner, 2026-12-06). The plan, with its requirements and
   the owner's decisions (all taken on 2026-12-06), is [Club volleyball on the volleyball build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06).
+
+### 1.19 CLUB VOLLEYBALL'S RESULTS — for the club rating
+
+Read 2026-12-24 for the volleyball club rating ([DESIGN §75](../design/volleyball-rating.md)): every set score of 191 events, 167,005 finished
+girls' matches, December 2022 to December 2026, one file an event in `data/volleyball/ranking-results/`. No login anywhere, one
+request a second, and no player, coach or official asked for or kept. No page prints any of it.
+
+`pnpm fetch-volleyball-results` reads the first three sources by hand; nothing is scheduled. It carries the contact address of the
+other fetches (`SCVAL_CONTACT`). The files of 2026-12-24 were built by the same readers from answers saved beforehand.
+
+| Source | Events | Matches | What it holds |
+|---|---|---|---|
+| **TM2Sign** (§1.18's API) | 66 | 84,516 | the NCVA's leagues and tournaments (companies 11 and 35), the JVA West Coast Cup of 2024 and 2025 (54), northern Nevada's (10), Hawaii's (8) |
+| **SportWrench** (`eventslegacy.ottoevent.ai/api/esw`) | 24 | 53,279 | the Las Vegas Classic, Red Rock Rave, the Pacific Northwest Qualifier, whole |
+| **AES** (`results.advancedeventsystems.com`) | 94 | 27,819 | USA Volleyball's and AAU's nationals, the other qualifiers, and the WCVBA's leagues and jamborees |
+| **vbschedule.com** | 7 | 1,391 | Lake Tahoe, Silver State and "In it to Win it"; no team codes; read once by hand, no reader kept |
+
+- **The WCVBA is a second Northern California circuit.** Its leagues, jamborees and finals are on AES and not at the NCVA: 1,186 of the
+  region's team codes played at AES in 2025-26, and 437 of the 627 in the NCVA's Power League were among them.
+- **TM2Sign.** A company is an organizer, and the NCVA is two: the California Kickoff, Kickstart and Bay View Classic of 2024 and 2025
+  are company 35's, so a list of company 11 misses them. An event or a round whose results are switched off is left
+  out: the two January 2026 non-league days (2415, 2416), the 2026 Bay View Classic (2156), and all but the last weekend of the northern Nevada
+  league's 2024 and 2025 seasons.
+- **SportWrench.** `/api/esw/<key>` is the event, then `/divisions`, `/<key>/divisions/<id>/standings` (teams, with codes) and each day's
+  matches. A match's `scores` print **the winner's points first** (one match of 2025 does not, and its tally in front, `0-1`, says so). Against the site's own standings, 23 of the 24 events agree for all but a
+  few teams; the third week of 2024's Pacific Northwest Qualifier has 17 first-round scores missing at the source.
+- **AES.** `/odata/<key>/standings(dId=null,cId=null,tIds=[])` is every team of an event with its code in one answer. A division's
+  `/playdays`, `/brackets/<day>`, `/pools/<day>` and `/poolsheet/<id>` give its matches, and
+  `/team/<id>/schedule/past` one team's. Traps:
+  - The event list (`/odata/events/scheduler`) is answered from a cache that ignores the query: a filter or a page can return
+    another query's rows. Ask once for the whole list and check its count.
+  - A code there is a place in a club, and its team id follows the code from year to year.
+  - A December jamboree's match is two sets and can end level; it is kept as level.
+  - A division with three or more of the region's teams is read by its brackets and the pools they played in; one with fewer by those teams'
+    schedules (`partial` in the file). 25 local tournaments of 2025-26 were read by their brackets and only the
+    pool sheets that decided something.
+- **Not captured, and at AES**: the WCVBA's 2023-24 and 2024-25 seasons (some 40 events; the largest are the 2025 Power League, Winter Classic and
+  Presidents Day Showdown), the 2024 Junior Nationals, and the smaller shares of out-of-region events with one to five of the region's teams.
+- **Looked at and left**: Volleyball Life, Exposure and whichcourt.com, whose robots.txt names Claude's agents; TourneyMachine, which has no girls'
+  club volleyball here; and the team rankings of AES, OTTO and USA Volleyball, which were read to compare ours with and are not kept.
+
+**Coming, by its number at the source.** TM2Sign: Redwood Rumble 2634 (Jan 2, 2027), Power League 2585 (Jan 9), Golden State Challenge 2578
+(Jan 16), Premier League 2587 (Jan 23), northern Nevada's league 2746 (Jan 30), Presidents Day 2589 (Feb 13), March Madness 2588 (Mar 6),
+Capital City Clash 2633 (Apr 3), Bid Tournament 2586 (May 8), Sunset Cup 2579 (May 29). SportWrench: Las Vegas Classic 27232 (Feb 26),
+Red Rock Rave 27235 to 27237 (Mar 5, Apr 16, Apr 23), Pacific Northwest Qualifier 270685 to 270687 (Mar 5, Mar 27, Apr 2), West Coast Cup 27514
+(May 29). The WCVBA's are on AES.

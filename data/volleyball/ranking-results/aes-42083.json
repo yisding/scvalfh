@@ -1,0 +1,31 @@
+{
+  "id": "aes-42083",
+  "name": "2026 adidas LSC 3: 14ULAP (OKLAHOMA CITY)",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDIwODM90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "14 American Red"
+  ],
+  "teams": [
+    ["G14ACAVB1HA",null,"Air Capital Aces"],
+    ["G14DAVBC2NT",null,"Dallas Arsenal"],
+    ["G14DVGVC2NC","Diablo Green 14-2","Diablo Valley Volleyball Club"],
+    ["G14FRFLY4NT",null,"Frisco Flyers Volleyball Club"],
+    ["G14FROGS5NT",null,"MAD FROG"],
+    ["G14MUSVB1NT",null,"Muscle Volleyball"],
+    ["G14TX5121LS",null,"Texas 512 Volleyball Club"],
+    ["G14UNVBA3LS",null,"United Volleyball Association"]
+  ],
+  "matches": [
+    ["2026-04-17",0,2,4,"14-25 15-25"],
+    ["2026-04-17",0,2,5,"25-17 20-25 15-7"],
+    ["2026-04-17",0,7,2,"25-7 25-17"],
+    ["2026-04-18",0,0,2,"25-18 25-20"],
+    ["2026-04-18",0,2,3,"25-11 25-18"],
+    ["2026-04-18",0,2,6,"20-25 25-18 15-12"],
+    ["2026-04-19",0,1,2,"25-21 25-22"]
+  ]
+}

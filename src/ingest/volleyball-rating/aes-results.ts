@@ -101,7 +101,7 @@ export async function readAesResults(get: Get, key: string, capturedOn: string, 
       const sets = (m.Sets ?? []).flatMap(({ FirstTeamScore: x, SecondTeamScore: y }): [number, number][] => (x == null || y == null || x + y === 0 ? [] : [[x, y]]));
       const date = m.ScheduledStartDateTime?.slice(0, 10) ?? '';
       // A forfeit has no time: `0001-01-01`.
-      if (date > '2000') matches.set(m.MatchId, { date, division, a, b, sets });
+      if (date > '2000') matches.set(m.MatchId, { date, division, a, b, sets, winner: m.FirstTeamWon ? 'a' : m.SecondTeamWon ? 'b' : null });
     };
     /** The region's teams' own schedules, for those with matches not met yet: a crossover is in no pool and no bracket. */
     const readSchedules = async () => {

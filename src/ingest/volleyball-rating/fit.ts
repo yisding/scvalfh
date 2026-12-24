@@ -288,10 +288,11 @@ export class SeasonFit {
     return i === undefined ? 0 : this.expected.values[i]! + this.moved.values[i]!;
   }
 
-  /** What next season expects of this one. */
+  /** What next season expects of this one. Of two teams with one number, the one that played more speaks for it. */
   carried(): Carried {
     const out: Carried = { club: new Map(), clubAge: new Map(), team: new Map() };
-    for (const t of this.teams.values()) {
+    const played = (t: RatedTeam) => this.played.get(t.key) ?? 0;
+    for (const t of [...this.teams.values()].sort((x, y) => played(x) - played(y) || (x.key < y.key ? -1 : 1))) {
       if (t.club === null) continue;
       out.club.set(t.club, this.levelOf(`club ${t.club}`));
       out.clubAge.set(`${t.club}|${t.age}`, this.levelOf(`club ${t.club} at ${t.age}`));

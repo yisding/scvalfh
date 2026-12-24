@@ -71,23 +71,52 @@ describe('the rated matches', () => {
     expect([...teams.keys()].sort()).toEqual(['2025-26|G15ALPHA1NC', '2025-26|G15BRAVO1NC']);
   });
 
-  it('but not when two teams share the name, nor from another season', () => {
-    const second: Team = ['G15ALPHA2NC', 'Alpha 15-1', 'Alpha Volleyball Club'];
-    const none: Team = [null, 'Alpha 15-1', 'Alpha Volleyball Club'];
-    const { teams } = rateableMatches([
-      event('a', [ONE, second], [['2026-01-10', 0, 0, 1, '25-20']]),
-      event('b', [none, TWO], [['2026-02-10', 0, 0, 1, '25-20']]),
-      event('c', [none, TWO], [['2026-03-10', 0, 0, 1, '25-20']]),
-      event('d', [none, ['G15BRAVO1NC', 'Bravo', null]], [['2027-01-10', 0, 0, 1, '25-20']]),
+  it('tell the teams that share a code by their names, and give its number to the one that plays under it more', () => {
+    const other: Team = ['G15ALPHA1NC', 'Alpha 15 Blue', 'Alpha Volleyball Club'];
+    const { teams, matches } = rateableMatches([
+      event('a', [ONE, other, TWO], [['2026-01-10', 0, 0, 1, '25-20'], ['2026-01-10', 0, 0, 2, '25-20']]),
+      event('b', [other, TWO], [['2026-02-10', 0, 0, 1, '25-20']]),
+      event('c', [ONE, TWO], [['2026-03-10', 0, 0, 1, '25-20']]),
     ]);
-    // Its club, age and name make it one team over the season's events, and another the next season.
-    expect([...teams.values()].filter((t) => t.code === null).map((t) => [t.key, t.club, t.age, t.home])).toEqual([
-      ['2025-26|ALPHA-NC|15|alpha 15 1', 'ALPHA-NC', 15, true],
-      ['2026-27|ALPHA-NC|15|alpha 15 1', 'ALPHA-NC', 15, true],
+    // Their match against each other counts: a code alone would make it a team against itself.
+    expect(matches).toHaveLength(4);
+    expect([...teams.values()].filter((t) => t.club === 'ALPHA-NC').map((t) => [t.key, t.name, t.number])).toEqual([
+      ['2025-26|G15ALPHA1NC', 'Alpha 15-1', 1],
+      ['2025-26|G15ALPHA1NC|15 alpha blue', 'Alpha 15 Blue', null],
     ]);
   });
 
-  it('keep a team of no known club to its event, its age its name’s or its division’s', () => {
+  it('know a team by the code of its own age and club, and by the age its name and division both print', () => {
+    const teamOf = (...rows: [Team, string][]) => {
+      const { teams } = rateableMatches(rows.map(([t, division], i) => event(`e${i}`, [t, TWO], [[`2026-0${i + 1}-10`, 0, 0, 1, '25-20']], [division])));
+      return [...teams.values()].filter((t) => t.name !== TWO[1]).map((t) => [t.code, t.club, t.age]);
+    };
+    const wrongAge: Team = ['G17ALPHA1NC', 'Alpha 15-1', 'Alpha Volleyball Club'];
+    expect(teamOf([wrongAge, '15 Club'], [wrongAge, '15 Club'], [ONE, '15 Open'])).toEqual([['G15ALPHA1NC', 'ALPHA-NC', 15]]);
+    expect(teamOf([wrongAge, '15 Club'])).toEqual([['G17ALPHA1NC', 'ALPHA-NC', 15]]);
+    // A team that plays up is still of its own age.
+    expect(teamOf([ONE, '16 Open'])).toEqual([['G15ALPHA1NC', 'ALPHA-NC', 15]]);
+    const wrongClub: Team = ['G15OTHER1NC', 'Alpha 15-1', 'Alpha Volleyball Club'];
+    const others: Team = ['G15OTHER1NC', 'Other 15 Red', 'Other VBC'];
+    const second: Team = ['G15ALPHA2NC', 'Alpha 15-2', 'Alpha Volleyball Club'];
+    expect(teamOf([wrongClub, '15'], [wrongClub, '15'], [ONE, '15'], [others, '15'], [second, '15'], [second, '15'])).toEqual([['G15ALPHA1NC', 'ALPHA-NC', 15], ['G15OTHER1NC', 'OTHER-NC', 15], ['G15ALPHA2NC', 'ALPHA-NC', 15]]);
+  });
+
+  it('keep a team with no code to its season, its club known by name', () => {
+    const none: Team = [null, 'Alpha 15 Gold', 'Alpha Volleyball Club'];
+    const { teams } = rateableMatches([
+      event('a', [ONE, TWO], [['2026-01-10', 0, 0, 1, '25-20']]),
+      event('b', [none, TWO], [['2026-02-10', 0, 0, 1, '25-20']]),
+      event('c', [none, TWO], [['2026-03-10', 0, 0, 1, '25-20']]),
+      event('d', [none, TWO], [['2027-01-10', 0, 0, 1, '25-20']]),
+    ]);
+    expect([...teams.values()].filter((t) => t.code === null).map((t) => [t.key, t.club, t.age, t.home])).toEqual([
+      ['2025-26|ALPHA-NC|15|15 alpha gold', 'ALPHA-NC', 15, true],
+      ['2026-27|ALPHA-NC|15|15 alpha gold', 'ALPHA-NC', 15, true],
+    ]);
+  });
+
+  it('keep a team of no known club and no age in its name to its event, its age its division’s', () => {
     const unknown: Team = [null, 'Zephyr', null];
     const { teams } = rateableMatches([event('a', [ONE, unknown], [['2026-01-10', 0, 0, 1, '25-20']]), event('b', [ONE, unknown], [['2026-02-10', 0, 0, 1, '25-20']], ['U14'])]);
     expect([...teams.values()].filter((t) => t.club === null).map((t) => [t.key, t.age])).toEqual([['2025-26|a#1', 15], ['2025-26|b#1', 14]]);

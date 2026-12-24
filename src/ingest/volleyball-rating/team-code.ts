@@ -1,9 +1,9 @@
 /**
  * A USA Volleyball team code, `G16RROCK2NC`: a girls' 16s team, club RROCK's second, of the Northern California region.
  *
- * It is what identifies a team here. The code stays with a team all season, at every event and at every company that
- * runs one, while its printed name is written differently at each. The next season's code has the next age, so a club's
- * 15s number 1 is followed into its 16s number 1.
+ * It says which club, age group and place in the club a team has, and most teams keep one all season, at every event and at
+ * every company that runs one. Not all do: a club can hand a code on, or print two for one team, so ./same-team.ts reads the
+ * name with it. The next season's code has the next age, so a club's 15s number 1 is followed into its 16s number 1.
  */
 
 export interface TeamCode {

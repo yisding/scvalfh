@@ -33,6 +33,7 @@ export const SAME_CLUB: Readonly<Record<string, string>> = {
   'TWIST-NC': 'TWSTR-NC', // Twisters Volleyball Club
   'U7SGA-NC': 'STAOA-NC', // THE Oakland Volleyball Program
   'WVBN4-NC': 'STAVB-NC', // Stockton Aces Volleyball Club
+  'WYBBT-NC': 'VLSDK-NC', // B.A.S. Volleyball Club, the Storm teams
   // Printed with no club name, or another year's, but with the same team names.
   '96729-NC': 'PLUMA-NC', // PVC Sarah, plumas volleyball club
   'BAEG1-NC': 'BAEAG-NC', // Bay Area Eagles 10U

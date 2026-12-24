@@ -3,7 +3,8 @@
  * Qualifier: DATA-SOURCES §1.19) as the rating keeps it: the event, its girls' divisions, each division's
  * standings for its teams and their codes, and each day's matches. No roster is asked for.
  *
- * - A match's `scores` are printed the winner's points first, so they are turned round when the second team won.
+ * - A match's `scores` print the winner's points first, `2-1 (25-20, 23-25, 15-10)`, but not always: `0-1 (8-15)` prints the
+ *   loser's. So the sets won in front say whose come first.
  * - A match with no winner was not finished, and is left out.
  */
 
@@ -35,10 +36,12 @@ function having(key: string, value: unknown): unknown[] {
   return Object.values(value).flatMap((v) => having(key, v));
 }
 
-/** `2-1 (25-20, 23-25, 15-10)` as its sets. */
-function setsOf(scores: string): [number, number][] {
-  const printed = /\(([^)]*)\)/.exec(scores)?.[1] ?? '';
-  return [...printed.matchAll(/(\d+)\s*-\s*(\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+/** `2-1 (25-20, 23-25, 15-10)` as its sets, the first team's points first. */
+function setsOf(scores: string, winner: '1' | '2'): [number, number][] {
+  const [, x, y, printed] = /(\d+)\s*-\s*(\d+)\s*\(([^)]*)\)/.exec(scores) ?? [];
+  const winnerFirst = x === undefined || Number(x) >= Number(y);
+  const turned = winnerFirst === (winner === '2');
+  return [...(printed ?? '').matchAll(/(\d+)\s*-\s*(\d+)/g)].map((m) => (turned ? [Number(m[2]), Number(m[1])] : [Number(m[1]), Number(m[2])]));
 }
 
 export async function readSportWrenchResults(get: Get, key: string, capturedOn: string): Promise<VolleyballResults> {
@@ -64,9 +67,7 @@ export async function readSportWrenchResults(get: Get, key: string, capturedOn: 
         unfinished += 1;
         continue;
       }
-      const sets = setsOf(m.scores ?? '');
-      const second = m.res_winner === '2';
-      matches.set(m.match_id, { date: day, division: m.division_id, a: m.team1_roster_id, b: m.team2_roster_id, sets: second ? sets.map(([x, y]) => [y, x]) : sets });
+      matches.set(m.match_id, { date: day, division: m.division_id, a: m.team1_roster_id, b: m.team2_roster_id, sets: setsOf(m.scores ?? '', m.res_winner), winner: m.res_winner === '1' ? 'a' : 'b' });
     }
   }
   return assembleResults({

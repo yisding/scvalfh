@@ -1,0 +1,48 @@
+{
+  "id": "aes-40902",
+  "name": "26 Nike Mideast Qualifier Indy (16O/U/S, 17-18s)",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDA5MDI90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "17 Liberty",
+    "18 Open"
+  ],
+  "teams": [
+    ["G17BKEYE1OV",null,"Buckeye Volleyball Club"],
+    ["G17CHICI2GL",null,"Chi City Volleyball Club"],
+    ["G17MMJVB1DE",null,"Memphis Metro Volleyball"],
+    ["G17NNEJR1NC","NNJ 17 Jason","Northern Nevada Juniors"],
+    ["G17NOCOS1GW",null,"No Coast Volleyball Club"],
+    ["G17ROOTS1LS",null,"Roots Volleyball"],
+    ["G17RWDTH2GW",null,"Rockwood Thunder"],
+    ["G17VITAL1NO",null,"Vital Volleyball Club"],
+    ["G18ALPFM1SO",null,"Alabama Performance"],
+    ["G18FCELI1BG",null,"Fox Cities Elite"],
+    ["G18MIEVA1LK",null,"Michigan Elite Volleyball Academy"],
+    ["G18MLWST1BG",null,"Milwaukee Sting"],
+    ["G18MLWST2BG",null,"Milwaukee Sting"],
+    ["G18POHAK1HA",null,"Pohaku Volleyball Club"],
+    ["G18TOLVC1OV",null,"Toledo Volleyball Club"],
+    ["G18VSION1NC","Vision 18 Gold","Vision Volleyball Club"]
+  ],
+  "matches": [
+    ["2026-03-20",0,0,3,"19-25 19-25"],
+    ["2026-03-20",0,3,1,"25-10 23-25 15-10"],
+    ["2026-03-20",0,6,3,"25-7 17-25 15-12"],
+    ["2026-03-20",1,15,8,"25-18 17-25 18-16"],
+    ["2026-03-20",1,15,12,"25-18 25-20"],
+    ["2026-03-20",1,15,13,"25-18 25-19"],
+    ["2026-03-21",0,2,3,"24-26 25-18 15-10"],
+    ["2026-03-21",0,4,3,"25-17 25-17"],
+    ["2026-03-21",0,7,3,"21-25 21-25"],
+    ["2026-03-21",1,14,15,"25-19 16-25 11-15"],
+    ["2026-03-21",1,15,10,"23-25 21-25"],
+    ["2026-03-21",1,15,11,"25-20 23-25 9-15"],
+    ["2026-03-22",0,3,5,"12-25 25-23 15-17"],
+    ["2026-03-22",1,15,9,"22-25 25-22 15-8"],
+    ["2026-03-22",1,15,13,"21-25 23-25"]
+  ]
+}

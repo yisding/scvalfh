@@ -1,0 +1,7124 @@
+{
+  "season": "2026-27",
+  "asOf": "2026-12-20",
+  "topSize": 10,
+  "priorSeason": "2025-26",
+  "events": [
+    "aes-45488",
+    "aes-45489",
+    "aes-45490",
+    "aes-46530"
+  ],
+  "method": {
+    "cap": 18,
+    "pull": {
+      "team": 0.8,
+      "club": 0.4,
+      "clubAge": 8
+    },
+    "sharedPull": 0.05,
+    "carry": {
+      "club": 0.9,
+      "clubAge": 0.6,
+      "team": 0.5
+    },
+    "nextTeam": 1.2,
+    "noClub": 1,
+    "steepness": 0.4,
+    "doubt": 2,
+    "matchVar": 33,
+    "minMatches": 6,
+    "draws": 200,
+    "seed": 20261224
+  },
+  "ages": {
+    "u12": {
+      "matches": 162,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": 9.84,
+          "range": [
+            1,
+            5
+          ],
+          "pTop": 1,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12LTSEU1NC",
+              "name": "SF Elite G 12 Gold",
+              "rating": 9.84,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G12LTSEU2NC",
+              "name": "SF Elite G 12 Navy",
+              "rating": -1.13,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "XTEAM-NC",
+          "name": "XTEAM",
+          "slug": "x-team-volleyball",
+          "rating": 8.69,
+          "range": [
+            1,
+            7
+          ],
+          "pTop": 0.99,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12XTEAM1NC",
+              "name": "12 - Gladiators",
+              "rating": 8.69,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 8.25,
+          "range": [
+            1,
+            6
+          ],
+          "pTop": 0.98,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12ABSOL1NC",
+              "name": "Absolute 12 Black",
+              "rating": 8.25,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G12ABSOL2NC",
+              "name": "Absolute 12 Pink",
+              "rating": -1.33,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G12ABSOL3NC",
+              "name": "Absolute 12 White",
+              "rating": -6.54,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "VSION-NC",
+          "name": "Vision Volleyball Club",
+          "slug": "vision-volleyball-club",
+          "rating": 7.25,
+          "range": [
+            2,
+            8
+          ],
+          "pTop": 0.96,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12VSION2NC",
+              "name": "Vision 12 Blue",
+              "rating": 7.25,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": 4.92,
+          "range": [
+            3,
+            13
+          ],
+          "pTop": 0.82,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12BAEAG1NC",
+              "name": "Bay Area Eagles 12-1 Gold",
+              "rating": 4.92,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G12BAEAG2NC",
+              "name": "Bay Area Eagles 12-2 Red",
+              "rating": -4.64,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": 4.34,
+          "range": [
+            3,
+            13
+          ],
+          "pTop": 0.77,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12MPIRE1NC",
+              "name": "Empire 12 National",
+              "rating": 4.34,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "DELTA-NC",
+          "name": "Delta Valley Volleyball Club",
+          "slug": null,
+          "rating": 3.92,
+          "range": [
+            2,
+            18
+          ],
+          "pTop": 0.67,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12DELTA1NC",
+              "name": "Delta Valley 12-1",
+              "rating": 3.92,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": 3.74,
+          "range": [
+            4,
+            14
+          ],
+          "pTop": 0.72,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12FOLSO1NC",
+              "name": "Aspire 12-1 Black",
+              "rating": 3.74,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 1.96,
+          "range": [
+            6,
+            16
+          ],
+          "pTop": 0.51,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12OMNIV2NC",
+              "name": "OMNI 12 Elite",
+              "rating": 1.96,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G12OMNIV1NC",
+              "name": "OMNI 12 National",
+              "rating": -1.26,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G12OMNIV3NC",
+              "name": "OMNI 12 Power",
+              "rating": -6.18,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": 1.36,
+          "range": [
+            6,
+            19
+          ],
+          "pTop": 0.48,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12SLANB1NC",
+              "name": "Slainte 12-Black",
+              "rating": 1.36,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 1.34,
+          "range": [
+            6,
+            18
+          ],
+          "pTop": 0.42,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12MOUVI1NC",
+              "name": "MVVC G 12 Red",
+              "rating": 1.34,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G12MOUVI2NC",
+              "name": "MVVC G 12 Black",
+              "rating": -3.12,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": 0.52,
+          "range": [
+            8,
+            20
+          ],
+          "pTop": 0.3,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12BEACH1NC",
+              "name": "City Beach 12-Black",
+              "rating": 0.52,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 0.14,
+          "range": [
+            8,
+            21
+          ],
+          "pTop": 0.19,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12FIVES1NC",
+              "name": "FSVC 12 Black",
+              "rating": 0.14,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "SEVBC-NC",
+          "name": "Shasta Elite Volleyball Club",
+          "slug": null,
+          "rating": -0.65,
+          "range": [
+            9,
+            22
+          ],
+          "pTop": 0.15,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12JVAHG1NC",
+              "name": "Shasta Elite 12 - Chai",
+              "rating": -0.65,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": -1.17,
+          "range": [
+            7,
+            24
+          ],
+          "pTop": 0.24,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12VAVBC1NC",
+              "name": "VVA 12-Meikle",
+              "rating": -1.17,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": -1.34,
+          "range": [
+            9,
+            20
+          ],
+          "pTop": 0.14,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12MARIN1NC",
+              "name": "MARIN 12 Black",
+              "rating": -1.34,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G12MARIN2NC",
+              "name": "MARIN 12 Green",
+              "rating": -2.61,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": -1.37,
+          "range": [
+            10,
+            21
+          ],
+          "pTop": 0.11,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12FORCE1NC",
+              "name": "SynergyForce G 12-1 Natl",
+              "rating": -1.37,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G12FORCE2NC",
+              "name": "SynergyForce 12 Gold",
+              "rating": -3.13,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": -1.42,
+          "range": [
+            11,
+            22
+          ],
+          "pTop": 0.09,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12415CB1NC",
+              "name": "Club 415 12 National",
+              "rating": -1.42,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G12415CB3NC",
+              "name": "Club 415 12 Premier",
+              "rating": -9.92,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -1.53,
+          "range": [
+            10,
+            22
+          ],
+          "pTop": 0.13,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12FUVBC1NC",
+              "name": "Fusion 12 Titanium",
+              "rating": -1.53,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G12FUVBC2NC",
+              "name": "Fusion 12 Steel",
+              "rating": -13.62,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "STRAY-NC",
+          "name": "Stingray Volleyball Club",
+          "slug": "stingray-volleyball-club",
+          "rating": -1.66,
+          "range": [
+            9,
+            23
+          ],
+          "pTop": 0.14,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12STRAY1NC",
+              "name": "Stingray Black 12-1",
+              "rating": -1.66,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G12STRAY2NC",
+              "name": "Stingray Blue 12-2",
+              "rating": -12.24,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": -2,
+          "range": [
+            12,
+            23
+          ],
+          "pTop": 0.06,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12FPVCV1NC",
+              "name": "FPVC 12 REN",
+              "rating": -2,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "rating": -2.3,
+          "range": [
+            10,
+            23
+          ],
+          "pTop": 0.12,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12AURAV1NC",
+              "name": "Aura 12 Purple",
+              "rating": -2.3,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "NPSTM-NC",
+          "name": "Napa Storm",
+          "slug": "napa-storm-volleyball-club",
+          "rating": -2.53,
+          "range": [
+            13,
+            24
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12NPSTM1NC",
+              "name": "Napa Storm 12-Black",
+              "rating": -2.53,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": -8.86,
+          "range": [
+            23,
+            26
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12COREV1NC",
+              "name": "Core 12 National",
+              "rating": -8.86,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "VVIBE-NC",
+          "name": "Vibe VBC",
+          "slug": "vibe-volleyball-club",
+          "rating": -9.24,
+          "range": [
+            23,
+            26
+          ],
+          "pTop": 0,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G12VVIBE1NC",
+              "name": "Vibe 12's-Chaos",
+              "rating": -9.24,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G12VVIBE2NC",
+              "name": "Vibe 12's-Thunder",
+              "rating": -11.87,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "GBEAR-NC",
+          "name": "Golden Bear Volleyball Club",
+          "slug": null,
+          "rating": -9.8,
+          "range": [
+            22,
+            26
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12GBEAR2NC",
+              "name": "GBVC Blue 12-2",
+              "rating": -9.8,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G12GBEAR1NC",
+              "name": "GBVC Nike 12-1",
+              "rating": -10.24,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -12.39,
+          "range": [
+            26,
+            27
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G12AUACE1NC",
+              "name": "AAVC 12-Black",
+              "rating": -12.39,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "CVALJ-NC",
+          "name": "Central Volleyball Club",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "TWSTR-NC",
+          "name": "Twisters Volleyball Club",
+          "slug": null,
+          "matches": 10
+        }
+      ]
+    },
+    "u13": {
+      "matches": 268,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 13.52,
+          "range": [
+            1,
+            4
+          ],
+          "pTop": 1,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13ABSOL1NC",
+              "name": "Absolute 13 Black",
+              "rating": 13.52,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13ABSOL4NC",
+              "name": "Absolute North 13 Black",
+              "rating": 3.46,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13ABSOL3NC",
+              "name": "Absolute 13 White",
+              "rating": 2.7,
+              "won": 5,
+              "lost": 0,
+              "matches": 5
+            },
+            {
+              "code": "G13ABSOL2NC",
+              "name": "Absolute 13 Pink",
+              "rating": 2.25,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "XTEAM-NC",
+          "name": "XTEAM",
+          "slug": "x-team-volleyball",
+          "rating": 11.61,
+          "range": [
+            1,
+            6
+          ],
+          "pTop": 0.99,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13XTEAM1NC",
+              "name": "13 - Warriors",
+              "rating": 11.61,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13XTEAM2NC",
+              "name": "13 - Soldiers",
+              "rating": 2.91,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "VSION-NC",
+          "name": "Vision Volleyball Club",
+          "slug": "vision-volleyball-club",
+          "rating": 10.58,
+          "range": [
+            1,
+            6
+          ],
+          "pTop": 0.98,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13VSION1NC",
+              "name": "Vision 13 Gold",
+              "rating": 10.58,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G13VSION2NC",
+              "name": "Vision 13 Blue",
+              "rating": 5.82,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "DELTA-NC",
+          "name": "Delta Valley Volleyball Club",
+          "slug": null,
+          "rating": 9.51,
+          "range": [
+            1,
+            8
+          ],
+          "pTop": 0.96,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13DELTA1NC",
+              "name": "Delta Valley 13-1",
+              "rating": 9.51,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 8.48,
+          "range": [
+            2,
+            9
+          ],
+          "pTop": 0.95,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13FORCE1NC",
+              "name": "SynergyForce G 13-1 Natl",
+              "rating": 8.48,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13FORCE2NC",
+              "name": "SynergyForce G 13-2 Natl",
+              "rating": -1.05,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13FORCE4NC",
+              "name": "SynergyForce 13 Black",
+              "rating": -4.24,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13FORCE3NC",
+              "name": "SynergyForce 13 Gold",
+              "rating": -8.19,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 5.58,
+          "range": [
+            4,
+            15
+          ],
+          "pTop": 0.69,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13VAVBC1NC",
+              "name": "VVA 13-Speas",
+              "rating": 5.58,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13VAVBC2NC",
+              "name": "VVA 13-Shaver",
+              "rating": -2.53,
+              "won": 2,
+              "lost": 3,
+              "matches": 5
+            },
+            {
+              "code": "G13VAVBC3NC",
+              "name": "VVA 13-Boone",
+              "rating": -5.41,
+              "won": 3,
+              "lost": 2,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": 5.19,
+          "range": [
+            5,
+            14
+          ],
+          "pTop": 0.76,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13SLANB1NC",
+              "name": "Slainte 13-Nationals",
+              "rating": 5.19,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13SLANB3NC",
+              "name": "Slainte 13-Forest",
+              "rating": -1.97,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13SLANB2NC",
+              "name": "Slainte 13-Black",
+              "rating": -4.97,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 4.37,
+          "range": [
+            5,
+            16
+          ],
+          "pTop": 0.6,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13MOUVI1NC",
+              "name": "MVVC G 13 Red",
+              "rating": 4.37,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G13MOUVI2NC",
+              "name": "MVVC G 13 Black",
+              "rating": 0.19,
+              "won": 1,
+              "lost": 2,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "VVIBE-NC",
+          "name": "Vibe VBC",
+          "slug": "vibe-volleyball-club",
+          "rating": 3.04,
+          "range": [
+            6,
+            17
+          ],
+          "pTop": 0.51,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13VVIBE1NC",
+              "name": "Vibe 13's-Black",
+              "rating": 3.04,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13VVIBE2NC",
+              "name": "Vibe 13's-Mosiac",
+              "rating": -0.52,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13VVIBE3NC",
+              "name": "Vibe 13's-Xavier",
+              "rating": -4.52,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 2.92,
+          "range": [
+            5,
+            17
+          ],
+          "pTop": 0.47,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13FIVES1NC",
+              "name": "FSVC 13 Black Suji",
+              "rating": 2.92,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 2.68,
+          "range": [
+            6,
+            19
+          ],
+          "pTop": 0.41,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13OMNIV1NC",
+              "name": "OMNI 13 National",
+              "rating": 2.68,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13OMNIV2NC",
+              "name": "OMNI 13 Elite",
+              "rating": -7.03,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G13OMNIV3NC",
+              "name": "OMNI 13 Power",
+              "rating": -8.22,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": 2.18,
+          "range": [
+            7,
+            19
+          ],
+          "pTop": 0.31,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13COREV1NC",
+              "name": "Core 13 National",
+              "rating": 2.18,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13COREV2NC",
+              "name": "Core 13 Elite",
+              "rating": -2.7,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 2.15,
+          "range": [
+            7,
+            20
+          ],
+          "pTop": 0.3,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13UCELT1NC",
+              "name": "UVA 13 Conan",
+              "rating": 2.15,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13UCELT5NC",
+              "name": "UVA 13 National",
+              "rating": -12.55,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "rating": 1.84,
+          "range": [
+            6,
+            21
+          ],
+          "pTop": 0.36,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13NXLKD2NC",
+              "name": "HEAT U13 National Ryan - SLUNKS",
+              "rating": 1.84,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G13NXLKD3NC",
+              "name": "HEAT U13 Travel Ayla",
+              "rating": -11.49,
+              "won": 0,
+              "lost": 4,
+              "matches": 4
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "SFTRM-NC",
+          "name": "SF Tremors",
+          "slug": "sf-tremors",
+          "rating": 1.36,
+          "range": [
+            8,
+            21
+          ],
+          "pTop": 0.24,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13SFTRM1NC",
+              "name": "SF TREMORS 13 WOLVERINES",
+              "rating": 1.36,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": 0.02,
+          "range": [
+            9,
+            22
+          ],
+          "pTop": 0.13,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13415CB1NC",
+              "name": "Club 415 13 National",
+              "rating": 0.02,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            },
+            {
+              "code": "G13415CB2NC",
+              "name": "Club 415 13 Elite",
+              "rating": -7.03,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "EPICV-NC",
+          "name": "EPIC Volleyball Club",
+          "slug": null,
+          "rating": -0.36,
+          "range": [
+            9,
+            24
+          ],
+          "pTop": 0.14,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13EPICV1NC",
+              "name": "Epic 13's National Gold",
+              "rating": -0.36,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": -1.46,
+          "range": [
+            11,
+            22
+          ],
+          "pTop": 0.07,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13MARIN1NC",
+              "name": "MARIN 13 Black",
+              "rating": -1.46,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G13MARIN2NC",
+              "name": "MARIN 13 Green",
+              "rating": -2.34,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13MARIN3NC",
+              "name": "MARIN 13 Slate",
+              "rating": -5.5,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": -1.87,
+          "range": [
+            13,
+            24
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13FPVCV1NC",
+              "name": "FPVC 13 REN National",
+              "rating": -1.87,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13FPVCV2NC",
+              "name": "FPVC 13 REN 2",
+              "rating": -7.78,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": -1.91,
+          "range": [
+            13,
+            24
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13FOLSO1NC",
+              "name": "Aspire 13-1 Black",
+              "rating": -1.91,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -2.63,
+          "range": [
+            13,
+            25
+          ],
+          "pTop": 0.05,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13FUVBC1NC",
+              "name": "Fusion 13 Titanium",
+              "rating": -2.63,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G13FUVBC2NC",
+              "name": "Fusion 13 Steel",
+              "rating": -10.56,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": -3.64,
+          "range": [
+            16,
+            26
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13NNEJR1NC",
+              "name": "NNJ 13 Hannah",
+              "rating": -3.64,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": -4.31,
+          "range": [
+            16,
+            25
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13MPIRE1NC",
+              "name": "Empire 13 National",
+              "rating": -4.31,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G13MPIRE2NC",
+              "name": "Empire 13 Bear",
+              "rating": -4.9,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": -4.76,
+          "range": [
+            16,
+            27
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13BEACH1NC",
+              "name": "City Beach 13-Black",
+              "rating": -4.76,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": -4.89,
+          "range": [
+            16,
+            25
+          ],
+          "pTop": 0.01,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G13BAEAG1NC",
+              "name": "Bay Area Eagles 13-1 Gold",
+              "rating": -4.89,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            },
+            {
+              "code": "G13BAEAG2NC",
+              "name": "Bay Area Eagles 13-2 Red",
+              "rating": -4.97,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -7.67,
+          "range": [
+            22,
+            28
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13AUACE1NC",
+              "name": "AAVC 13-Black",
+              "rating": -7.67,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "GBEAR-NC",
+          "name": "Golden Bear Volleyball Club",
+          "slug": null,
+          "rating": -9.06,
+          "range": [
+            24,
+            29
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13GBEAR1NC",
+              "name": "GBVC Nike 13-1",
+              "rating": -9.06,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G13GBEAR2NC",
+              "name": "GBVC Blue 13-2",
+              "rating": -13.56,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "TUCVB-NC",
+          "name": "TuoCo Elite",
+          "slug": null,
+          "rating": -11.36,
+          "range": [
+            25,
+            29
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13TUCVB1NC",
+              "name": "TuoCo Elite 13s",
+              "rating": -11.36,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 29,
+          "club": "ACVBC-NC",
+          "name": "ACVC - Amador County Volleyball Club",
+          "slug": null,
+          "rating": -13.55,
+          "range": [
+            27,
+            29
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13ACVBC1NC",
+              "name": "ACVC 13",
+              "rating": -13.55,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 30,
+          "club": "ALLST-NC",
+          "name": "All Set Volleyball",
+          "slug": null,
+          "rating": -17.56,
+          "range": [
+            29,
+            30
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G13ALLST1NC",
+              "name": "All Set 13 Sentry",
+              "rating": -17.56,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "matches": 5
+        },
+        {
+          "club": "CVALJ-NC",
+          "name": "Central Volleyball Club",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "matches": 5
+        },
+        {
+          "club": "TWSTR-NC",
+          "name": "Twisters Volleyball Club",
+          "slug": null,
+          "matches": 9
+        },
+        {
+          "club": "UVBAC-NC",
+          "name": "Urban Volleyball Athletic Club",
+          "slug": "urban-volleyball-athletic-club",
+          "matches": 5
+        }
+      ]
+    },
+    "u14": {
+      "matches": 370,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "PNADV-NC",
+          "name": "Panda Volleyball Club",
+          "slug": "panda-volleyball-club",
+          "rating": 15.21,
+          "range": [
+            1,
+            3
+          ],
+          "pTop": 1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14PNADV1NC",
+              "name": "Panda 14-1",
+              "rating": 15.21,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": 10.72,
+          "range": [
+            2,
+            7
+          ],
+          "pTop": 0.98,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14MARIN1NC",
+              "name": "MARIN 14 Black",
+              "rating": 10.72,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14MARIN2NC",
+              "name": "MARIN 14 Green",
+              "rating": 5.95,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14MARIN3NC",
+              "name": "MARIN 14 Slate",
+              "rating": 2.83,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 9.71,
+          "range": [
+            2,
+            10
+          ],
+          "pTop": 0.91,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14FORCE1NC",
+              "name": "SynergyForce G 14-1 Natl",
+              "rating": 9.71,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14FORCE2NC",
+              "name": "SynergyForce G 14-2 Natl",
+              "rating": 0.77,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14FORCE3NC",
+              "name": "SynergyForce 14 Gold",
+              "rating": -2.06,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14FORCE4NC",
+              "name": "SynergyForce 14 Black",
+              "rating": -2.17,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14FORCE5NC",
+              "name": "SynergyForce 14 Silver",
+              "rating": -4.55,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 9.1,
+          "range": [
+            2,
+            9
+          ],
+          "pTop": 0.95,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14ABSOL1NC",
+              "name": "Absolute 14 Black",
+              "rating": 9.1,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14ABSOL2NC",
+              "name": "Absolute 14 Pink",
+              "rating": 5.76,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14ABSOL4NC",
+              "name": "Absolute North 14 Black",
+              "rating": 2.16,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14ABSOL3NC",
+              "name": "Absolute 14 White",
+              "rating": -0.32,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14ABSOL5NC",
+              "name": "Absolute North 14 Pink",
+              "rating": -7.57,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14ABSOL6NC",
+              "name": "Absolute North 14 White",
+              "rating": -11.43,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "VSION-NC",
+          "name": "Vision Volleyball Club",
+          "slug": "vision-volleyball-club",
+          "rating": 8.18,
+          "range": [
+            2,
+            14
+          ],
+          "pTop": 0.76,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14VSION2NC",
+              "name": "Vision 14 Blue",
+              "rating": 8.18,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": 7.72,
+          "range": [
+            3,
+            15
+          ],
+          "pTop": 0.7,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14LTSEU1NC",
+              "name": "SF Elite G 14 Gold",
+              "rating": 7.72,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14LTSEU2NC",
+              "name": "SF Elite G 14 Navy",
+              "rating": -2.93,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 6.62,
+          "range": [
+            3,
+            16
+          ],
+          "pTop": 0.63,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14OMNIV1NC",
+              "name": "OMNI 14 National",
+              "rating": 6.62,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14OMNIV2NC",
+              "name": "OMNI 14 Elite",
+              "rating": -3.22,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G14OMNIV3NC",
+              "name": "OMNI 14 Power",
+              "rating": -4.15,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14OMNIV4NC",
+              "name": "OMNI 14 Prime",
+              "rating": -6.21,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "EPICV-NC",
+          "name": "EPIC Volleyball Club",
+          "slug": null,
+          "rating": 6.33,
+          "range": [
+            3,
+            17
+          ],
+          "pTop": 0.54,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14EPICV1NC",
+              "name": "Epic 14's National Gold",
+              "rating": 6.33,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14EPICV2NC",
+              "name": "Epic 14 National Purple",
+              "rating": -3.82,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 5.82,
+          "range": [
+            5,
+            15
+          ],
+          "pTop": 0.68,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14MOUVI1NC",
+              "name": "MVVC G 14 Red",
+              "rating": 5.82,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14MOUVI2NC",
+              "name": "MVVC G 14 Black",
+              "rating": 3.62,
+              "won": 0,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 5.75,
+          "range": [
+            4,
+            18
+          ],
+          "pTop": 0.56,
+          "events": 3,
+          "teams": [
+            {
+              "code": "G14VAVBC2NC",
+              "name": "VVA 14-Lauer",
+              "rating": 5.75,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14VAVBC1NC",
+              "name": "VVA 14-Oliveira",
+              "rating": 0.97,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G14VAVBC3NC",
+              "name": "VVA 14-Heinrichs",
+              "rating": -2.82,
+              "won": 4,
+              "lost": 1,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": 4.89,
+          "range": [
+            5,
+            17
+          ],
+          "pTop": 0.49,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14SLANB1NC",
+              "name": "Slainte14-Nationals",
+              "rating": 4.89,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14SLANB2NC",
+              "name": "Slainte 14-Black",
+              "rating": 3.22,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14SLANB3NC",
+              "name": "Slainte 14-Forest",
+              "rating": -1.35,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": 3.85,
+          "range": [
+            6,
+            23
+          ],
+          "pTop": 0.35,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14BAEAG1NC",
+              "name": "Bay Area Eagles 14-1 Gold",
+              "rating": 3.85,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14BAEAG2NC",
+              "name": "Bay Area Eagles 14-2 Red",
+              "rating": -0.16,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14BAEAG3NC",
+              "name": "Bay Area Eagles 14-3 Black",
+              "rating": -5.81,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 3.54,
+          "range": [
+            8,
+            24
+          ],
+          "pTop": 0.28,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14UCELT1NC",
+              "name": "UVA 14 Randell",
+              "rating": 3.54,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14UCELT2NC",
+              "name": "UVA 14 National",
+              "rating": -6.45,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "VVIBE-NC",
+          "name": "Vibe VBC",
+          "slug": "vibe-volleyball-club",
+          "rating": 2.35,
+          "range": [
+            11,
+            27
+          ],
+          "pTop": 0.09,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14VVIBE1NC",
+              "name": "Vibe 14's-Black",
+              "rating": 2.35,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14VVIBE2NC",
+              "name": "Vibe 14's-Riot",
+              "rating": -3.3,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14VVIBE3NC",
+              "name": "Vibe 14's-Voltage",
+              "rating": -3.66,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": 1.69,
+          "range": [
+            9,
+            26
+          ],
+          "pTop": 0.16,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14COREV2NC",
+              "name": "Core 14 Elite",
+              "rating": 1.69,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14COREV1NC",
+              "name": "Core 14 F National",
+              "rating": -0.8,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": 1.55,
+          "range": [
+            9,
+            27
+          ],
+          "pTop": 0.14,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G14MPIRE2NC",
+              "name": "Empire 14 Zoe",
+              "rating": 1.55,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14MPIRE1NC",
+              "name": "Empire 14 National",
+              "rating": -1.35,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14MPIRE3NC",
+              "name": "Empire 14 Faith",
+              "rating": -6.01,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": 1.15,
+          "range": [
+            12,
+            30
+          ],
+          "pTop": 0.05,
+          "events": 3,
+          "teams": [
+            {
+              "code": "G14BEACH1NC",
+              "name": "City Beach 14-Black",
+              "rating": 1.15,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14BEACH2NC",
+              "name": "City Beach 14-Green",
+              "rating": -5.35,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14BEACH3NC",
+              "name": "City Beach 14-White",
+              "rating": -6.78,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": 1.14,
+          "range": [
+            11,
+            31
+          ],
+          "pTop": 0.08,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14NNEJR1NC",
+              "name": "NNJ 14 Alix",
+              "rating": 1.14,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "TWSTR-NC",
+          "name": "Twisters Volleyball Club",
+          "slug": null,
+          "rating": 1.05,
+          "range": [
+            10,
+            31
+          ],
+          "pTop": 0.1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14TWSTR1NC",
+              "name": "27Twisters14-Teri",
+              "rating": 1.05,
+              "won": 6,
+              "lost": 1,
+              "matches": 7
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 1.01,
+          "range": [
+            9,
+            32
+          ],
+          "pTop": 0.13,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14FIVES1NC",
+              "name": "FSVC 14 Black",
+              "rating": 1.01,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "SPARK-NC",
+          "name": "Spark Volleyball Club",
+          "slug": null,
+          "rating": 0.87,
+          "range": [
+            12,
+            32
+          ],
+          "pTop": 0.09,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14SPARK1NC",
+              "name": "Spark 14 National",
+              "rating": 0.87,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": 0.51,
+          "range": [
+            13,
+            31
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14FOLSO1NC",
+              "name": "Aspire 14-1 Black",
+              "rating": 0.51,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "rating": 0.36,
+          "range": [
+            11,
+            28
+          ],
+          "pTop": 0.09,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14AURAV2NC",
+              "name": "Aura 14 Blue",
+              "rating": 0.36,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14AURAV1NC",
+              "name": "Aura 14 Purple",
+              "rating": -0.44,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "GBEAR-NC",
+          "name": "Golden Bear Volleyball Club",
+          "slug": null,
+          "rating": 0.18,
+          "range": [
+            14,
+            31
+          ],
+          "pTop": 0.03,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14GBEAR1NC",
+              "name": "GBVC Nike 14-1",
+              "rating": 0.18,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G14GBEAR2NC",
+              "name": "GBVC Blue 14-2",
+              "rating": -4.63,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": 0,
+          "range": [
+            11,
+            29
+          ],
+          "pTop": 0.1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14FPVCV1NC",
+              "name": "FPVC 14 REN National",
+              "rating": 0,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14FPVCV2NC",
+              "name": "FPVC 14 REN 2",
+              "rating": -1.21,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "SPVCV-NC",
+          "name": "Sac Performance Volleyball Club",
+          "slug": null,
+          "rating": -0.67,
+          "range": [
+            14,
+            34
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14SPVCV1NC",
+              "name": "SPVC 14 National",
+              "rating": -0.67,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": -1.09,
+          "range": [
+            15,
+            35
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14415CB2NC",
+              "name": "Club 415 14 Elite",
+              "rating": -1.09,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14415CB3NC",
+              "name": "Club 415 14 Premier",
+              "rating": -9.78,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "SEVBC-NC",
+          "name": "Shasta Elite Volleyball Club",
+          "slug": null,
+          "rating": -1.44,
+          "range": [
+            16,
+            36
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14JVAHG1NC",
+              "name": "Shasta Elite 14 - Chai",
+              "rating": -1.44,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 29,
+          "club": "STRAY-NC",
+          "name": "Stingray Volleyball Club",
+          "slug": "stingray-volleyball-club",
+          "rating": -1.61,
+          "range": [
+            15,
+            31
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14STRAY1NC",
+              "name": "Stingray Black 14-1",
+              "rating": -1.61,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14STRAY2NC",
+              "name": "Stingray Blue 14-2",
+              "rating": -3.25,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14STRAY3NC",
+              "name": "Stingray White 14-3",
+              "rating": -9.44,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 30,
+          "club": "NPSTM-NC",
+          "name": "Napa Storm",
+          "slug": "napa-storm-volleyball-club",
+          "rating": -2.32,
+          "range": [
+            19,
+            36
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14NPSTM1NC",
+              "name": "Napa Storm 14-Black",
+              "rating": -2.32,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G13NPSTM1NC",
+              "name": "Napa Storm 14 Green",
+              "rating": -9.5,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 31,
+          "club": "ACVBC-NC",
+          "name": "ACVC - Amador County Volleyball Club",
+          "slug": null,
+          "rating": -2.87,
+          "range": [
+            20,
+            37
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14ACVBC1NC",
+              "name": "ACVC 14",
+              "rating": -2.87,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 32,
+          "club": "TUCVB-NC",
+          "name": "TuoCo Elite",
+          "slug": null,
+          "rating": -3.49,
+          "range": [
+            22,
+            38
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14TUCVB1NC",
+              "name": "TuoCo Elite 14s",
+              "rating": -3.49,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 33,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -3.97,
+          "range": [
+            23,
+            37
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14FUVBC1NC",
+              "name": "Fusion 14 Titanium",
+              "rating": -3.97,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14FUVBC2NC",
+              "name": "Fusion 14 Steel",
+              "rating": -11.55,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14FUVBC3NC",
+              "name": "Fusion 14 Iron",
+              "rating": -15.47,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G14FUVBC4NC",
+              "name": "Fusion 14 Aluminum",
+              "rating": -18.47,
+              "won": 0,
+              "lost": 5,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 34,
+          "club": "INFTV-NC",
+          "name": "Infinity Volleyball Club",
+          "slug": null,
+          "rating": -4.9,
+          "range": [
+            25,
+            39
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14INFTV1NC",
+              "name": "Infinity 14 National",
+              "rating": -4.9,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 35,
+          "club": "UVBAC-NC",
+          "name": "Urban Volleyball Athletic Club",
+          "slug": "urban-volleyball-athletic-club",
+          "rating": -5.65,
+          "range": [
+            26,
+            37
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14UVBAC1NC",
+              "name": "Urban Volleyball 14-1",
+              "rating": -5.65,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14UVBAC3NC",
+              "name": "Urban Volleyball 14-1 Regional",
+              "rating": -6.89,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14UVBAC2NC",
+              "name": "Urban Volleyball 14-2",
+              "rating": -8.21,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14UVBAC4NC",
+              "name": "Urban Volleyball 14-2 Regional",
+              "rating": -15.33,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 36,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -6.81,
+          "range": [
+            30,
+            39
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14AUACE1NC",
+              "name": "AAVC 14-Black",
+              "rating": -6.81,
+              "won": 0,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G14AUACE2NC",
+              "name": "AAVC 14-Silver",
+              "rating": -11.64,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 37,
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "rating": -6.89,
+          "range": [
+            27,
+            39
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14NXLKD1NC",
+              "name": "HEAT U14 National Khanh - SLUNKS",
+              "rating": -3.27,
+              "won": 3,
+              "lost": 2,
+              "matches": 5
+            },
+            {
+              "code": "G14NXLKD3NC",
+              "name": "HEAT U14 Travel Danny",
+              "rating": -4.26,
+              "won": 4,
+              "lost": 1,
+              "matches": 5
+            },
+            {
+              "code": "G14NXLKD2NC",
+              "name": "HEAT U14 National Paris - SLUNKS",
+              "rating": -6.89,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G14NXLKD4NC",
+              "name": "HEAT U14 Travel Boo",
+              "rating": -7.64,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G14NXLKD6NC",
+              "name": "HEAT U14 Travel Tou",
+              "rating": -8.1,
+              "won": 2,
+              "lost": 3,
+              "matches": 5
+            },
+            {
+              "code": "G14NXLKD8NC",
+              "name": "HEAT U14 Travel Tina",
+              "rating": -8.95,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 38,
+          "club": "LMTAD-NC",
+          "name": "Motherlode Volleyball Club",
+          "slug": null,
+          "rating": -7.36,
+          "range": [
+            31,
+            40
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14LMTAD1NC",
+              "name": "MVC 14-1",
+              "rating": -7.36,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 39,
+          "club": "TITAV-NC",
+          "name": "Titan Volleyball",
+          "slug": null,
+          "rating": -7.46,
+          "range": [
+            30,
+            41
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14TITAV1NC",
+              "name": "Titan Travel 14 Hanah",
+              "rating": -7.46,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 40,
+          "club": "MANGO-NC",
+          "name": "MANGO TIDE",
+          "slug": null,
+          "rating": -7.9,
+          "range": [
+            31,
+            41
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14MANGO1NC",
+              "name": "MANGO TIDE 14 COAST",
+              "rating": -7.9,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 41,
+          "club": "ALLST-NC",
+          "name": "All Set Volleyball",
+          "slug": null,
+          "rating": -12.96,
+          "range": [
+            39,
+            42
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14ALLST1NC",
+              "name": "All Set 14 Vanquish",
+              "rating": -12.96,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G14ALLST2NC",
+              "name": "All Set 14 Sentry",
+              "rating": -16.72,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 42,
+          "club": "ELMNT-NC",
+          "name": "Element Volleyball Club",
+          "slug": "element-volleyball-club",
+          "rating": -14.33,
+          "range": [
+            40,
+            43
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G14ELMNT1NC",
+              "name": "EVC 14-1",
+              "rating": -14.33,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 43,
+          "club": "lumos",
+          "name": "Lumos Volleyball Club",
+          "slug": null,
+          "rating": -17.59,
+          "range": [
+            41,
+            43
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "name": "Lumos VBC - Nox",
+              "rating": -17.59,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "CVALJ-NC",
+          "name": "Central Volleyball Club",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "SRTCH-NC",
+          "name": "StarTouch",
+          "slug": "startouch-sports",
+          "matches": 5
+        },
+        {
+          "club": "TRIMH-NC",
+          "name": "Triumph Volleyball Academy",
+          "slug": null,
+          "matches": 5
+        }
+      ]
+    },
+    "u15": {
+      "matches": 324,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 9.93,
+          "range": [
+            1,
+            8
+          ],
+          "pTop": 0.97,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15OMNIV1NC",
+              "name": "OMNI 15 National",
+              "rating": 9.93,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G15OMNIV2NC",
+              "name": "OMNI 15 Elite",
+              "rating": 1.94,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15OMNIV3NC",
+              "name": "OMNI 15 Power",
+              "rating": -2.12,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15OMNIV4NC",
+              "name": "OMNI 15 Prime",
+              "rating": -9.63,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": 8.64,
+          "range": [
+            1,
+            7
+          ],
+          "pTop": 0.98,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15LTSEU1NC",
+              "name": "SF Elite G 15 Gold",
+              "rating": 8.64,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15LTSEU2NC",
+              "name": "SF Elite G 15 Navy",
+              "rating": 5.55,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 7.99,
+          "range": [
+            2,
+            12
+          ],
+          "pTop": 0.88,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15ABSOL1NC",
+              "name": "Absolute 15 Black",
+              "rating": 7.99,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15ABSOL2NC",
+              "name": "Absolute 15 Pink",
+              "rating": 6.92,
+              "won": 2,
+              "lost": 1,
+              "matches": 5
+            },
+            {
+              "code": "G15ABSOL3NC",
+              "name": "Absolute 15 White",
+              "rating": -1.3,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15ABSOL4NC",
+              "name": "Absolute North 15 Black",
+              "rating": -4.73,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "RIPOR-NC",
+          "name": "RAGE VBC",
+          "slug": "rage-volleyball-club",
+          "rating": 6.8,
+          "range": [
+            2,
+            14
+          ],
+          "pTop": 0.73,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15RIPOR1NC",
+              "name": "RAGE 15 ARI",
+              "rating": 6.8,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 6.78,
+          "range": [
+            2,
+            13
+          ],
+          "pTop": 0.77,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15MOUVI1NC",
+              "name": "MVVC G 15 Red",
+              "rating": 6.78,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15MOUVI2NC",
+              "name": "MVVC G 15 Black",
+              "rating": 1.95,
+              "won": 0,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": 6.65,
+          "range": [
+            2,
+            14
+          ],
+          "pTop": 0.79,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15MARIN1NC",
+              "name": "MARIN 15 Black",
+              "rating": 6.65,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G15MARIN3NC",
+              "name": "MARIN 15 Slate",
+              "rating": 1.32,
+              "won": 4,
+              "lost": 0,
+              "matches": 5
+            },
+            {
+              "code": "G15MARIN2NC",
+              "name": "MARIN 15 Green",
+              "rating": -5.05,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": 5.31,
+          "range": [
+            3,
+            18
+          ],
+          "pTop": 0.56,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15NNEJR1NC",
+              "name": "NNJ 15 Kuna",
+              "rating": 5.31,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 5.31,
+          "range": [
+            3,
+            15
+          ],
+          "pTop": 0.63,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15FORCE1NC",
+              "name": "SynergyForce G 15-1 Natl",
+              "rating": 5.31,
+              "won": 1,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G15FORCE2NC",
+              "name": "SynergyForce G 15-2 Natl",
+              "rating": -1.77,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15FORCE5NC",
+              "name": "SynergyForce 15 Silver",
+              "rating": -2.79,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G15FORCE4NC",
+              "name": "SynergyForce 15 Black",
+              "rating": -7.52,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G15FORCE3NC",
+              "name": "SynergyForce 15 Gold",
+              "rating": -7.72,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": 4.76,
+          "range": [
+            3,
+            14
+          ],
+          "pTop": 0.76,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15415CB2NC",
+              "name": "Club 415 15 Elite",
+              "rating": 4.76,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G15415CB1NC",
+              "name": "Club 415 15 National",
+              "rating": 3.92,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "RROCK-NC",
+          "name": "Red Rock Volleyball Club",
+          "slug": "red-rock-volleyball",
+          "rating": 4.62,
+          "range": [
+            3,
+            18
+          ],
+          "pTop": 0.55,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15RROCK2NC",
+              "name": "Red Rock 15 Jamie- WC",
+              "rating": 4.62,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 4.09,
+          "range": [
+            6,
+            19
+          ],
+          "pTop": 0.43,
+          "events": 3,
+          "teams": [
+            {
+              "code": "G15VAVBC1NC",
+              "name": "VVA 15-Catalan",
+              "rating": 4.09,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G15VAVBC2NC",
+              "name": "VVA 15-Dilley",
+              "rating": -1.61,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15VAVBC3NC",
+              "name": "VVA 15-Talavera",
+              "rating": -5.22,
+              "won": 1,
+              "lost": 3,
+              "matches": 4
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "XTEAM-NC",
+          "name": "XTEAM",
+          "slug": "x-team-volleyball",
+          "rating": 2.53,
+          "range": [
+            6,
+            23
+          ],
+          "pTop": 0.28,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15XTEAM1NC",
+              "name": "XTEAM 15 ASSASSINS",
+              "rating": 2.53,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "VVIBE-NC",
+          "name": "Vibe VBC",
+          "slug": "vibe-volleyball-club",
+          "rating": 2.38,
+          "range": [
+            8,
+            20
+          ],
+          "pTop": 0.25,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15VVIBE1NC",
+              "name": "Vibe 15's-Black",
+              "rating": 2.38,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G15VVIBE2NC",
+              "name": "Vibe 15's-Havoc",
+              "rating": -2.79,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G15VVIBE4NC",
+              "name": "Vibe 15's-Elevate",
+              "rating": -5.04,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15VVIBE5NC",
+              "name": "Vibe 15's-Nova",
+              "rating": -8.21,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": 2.02,
+          "range": [
+            5,
+            20
+          ],
+          "pTop": 0.33,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15BEACH1NC",
+              "name": "City Beach 15-Black",
+              "rating": 2.02,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15BEACH2NC",
+              "name": "City Beach 15-Green",
+              "rating": 0.83,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "STRAY-NC",
+          "name": "Stingray Volleyball Club",
+          "slug": "stingray-volleyball-club",
+          "rating": 1.87,
+          "range": [
+            7,
+            24
+          ],
+          "pTop": 0.21,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15STRAY1NC",
+              "name": "Stingray Black 15-1",
+              "rating": 1.87,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15STRAY2NC",
+              "name": "Stingray Blue 15-2",
+              "rating": -6.32,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": 1.33,
+          "range": [
+            9,
+            27
+          ],
+          "pTop": 0.14,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15BAEAG1NC",
+              "name": "BAY AREA EAGLES 15 Gold",
+              "rating": 1.33,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 0.93,
+          "range": [
+            9,
+            27
+          ],
+          "pTop": 0.16,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15FIVES1NC",
+              "name": "FSVC 15 Black",
+              "rating": 0.93,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "DVGVC-NC",
+          "name": "Diablo Valley Volleyball Club",
+          "slug": "diablo-valley-volleyball-club",
+          "rating": 0.72,
+          "range": [
+            9,
+            27
+          ],
+          "pTop": 0.13,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15DVGVC1NC",
+              "name": "Diablo Black 15-1",
+              "rating": 0.72,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "NPSTM-NC",
+          "name": "Napa Storm",
+          "slug": "napa-storm-volleyball-club",
+          "rating": 0.23,
+          "range": [
+            10,
+            28
+          ],
+          "pTop": 0.12,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15NPSTM1NC",
+              "name": "Napa Storm 15-Black",
+              "rating": 0.23,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 0.04,
+          "range": [
+            10,
+            26
+          ],
+          "pTop": 0.1,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15UCELT1NC",
+              "name": "UVA 15 Lynda",
+              "rating": 0.04,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15UCELT2NC",
+              "name": "UVA 15 National",
+              "rating": -3.01,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": -0.98,
+          "range": [
+            13,
+            29
+          ],
+          "pTop": 0.06,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15FOLSO1NC",
+              "name": "Aspire 15-1 Black",
+              "rating": -0.98,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": -1.26,
+          "range": [
+            12,
+            29
+          ],
+          "pTop": 0.05,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15MPIRE1NC",
+              "name": "Empire 15 National",
+              "rating": -1.26,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": -1.28,
+          "range": [
+            14,
+            30
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15COREV2NC",
+              "name": "Core 15F National",
+              "rating": -1.28,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": -1.49,
+          "range": [
+            15,
+            29
+          ],
+          "pTop": 0.03,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G15SLANB1NC",
+              "name": "Slainte 15-Nationals",
+              "rating": -1.49,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15SLANB2NC",
+              "name": "Slainte 15-Black",
+              "rating": -5.57,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G15SLANB3NC",
+              "name": "Slainte 15-Forest",
+              "rating": -6.84,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "INFTV-NC",
+          "name": "Infinity Volleyball Club",
+          "slug": null,
+          "rating": -2.54,
+          "range": [
+            16,
+            32
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15INFTV1NC",
+              "name": "Infinity 15 National",
+              "rating": -2.54,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -2.89,
+          "range": [
+            17,
+            31
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15FUVBC1NC",
+              "name": "Fusion 15 Titanium",
+              "rating": -2.89,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15FUVBC2NC",
+              "name": "Fusion 15 Steel",
+              "rating": -7.95,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G15FUVBC3NC",
+              "name": "Fusion 15 Iron",
+              "rating": -13.21,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": -3.29,
+          "range": [
+            16,
+            30
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15FPVCV1NC",
+              "name": "FPVC 15 REN National",
+              "rating": -3.29,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15FPVCV2NC",
+              "name": "FPVC 15 REN 2",
+              "rating": -5.95,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "GBEAR-NC",
+          "name": "Golden Bear Volleyball Club",
+          "slug": null,
+          "rating": -4.07,
+          "range": [
+            18,
+            33
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15GBEAR1NC",
+              "name": "GBVC Nike 15-1",
+              "rating": -4.07,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G15GBEAR2NC",
+              "name": "GBVC Blue 15-2",
+              "rating": -11.86,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 29,
+          "club": "UVBAC-NC",
+          "name": "Urban Volleyball Athletic Club",
+          "slug": "urban-volleyball-athletic-club",
+          "rating": -4.1,
+          "range": [
+            18,
+            33
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15UVBAC1NC",
+              "name": "Urban Volleyball 15-1",
+              "rating": -4.1,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15UVBAC2NC",
+              "name": "Urban Volleyball 15-2",
+              "rating": -8.79,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 30,
+          "club": "EPICV-NC",
+          "name": "EPIC Volleyball Club",
+          "slug": null,
+          "rating": -4.68,
+          "range": [
+            21,
+            33
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15EPICV1NC",
+              "name": "Epic 15's National Gold",
+              "rating": -4.68,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 31,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -5.23,
+          "range": [
+            21,
+            32
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15AUACE1NC",
+              "name": "AAVC 15-Black",
+              "rating": -5.23,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G15AUACE2NC",
+              "name": "AAVC 15-Silver",
+              "rating": -8.65,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 32,
+          "club": "ARBKL-NC",
+          "name": "Arbuckle VBC",
+          "slug": null,
+          "rating": -6.41,
+          "range": [
+            22,
+            34
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15ARBKL2NC",
+              "name": "Arbuckle 15 Joci",
+              "rating": -6.41,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 33,
+          "club": "GLDCL-NC",
+          "name": "Gold Cal Jrs VBC",
+          "slug": null,
+          "rating": -7.99,
+          "range": [
+            27,
+            35
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15GLDCL1NC",
+              "name": "Gold Cal Jrs Air 15-1",
+              "rating": -7.99,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 34,
+          "club": "TUCVB-NC",
+          "name": "TuoCo Elite",
+          "slug": null,
+          "rating": -10.21,
+          "range": [
+            31,
+            35
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15TUCVB1NC",
+              "name": "TuoCo Elite 15s",
+              "rating": -10.21,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 35,
+          "club": "TITAV-NC",
+          "name": "Titan Volleyball",
+          "slug": null,
+          "rating": -11.28,
+          "range": [
+            31,
+            36
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15TITAV2NC",
+              "name": "Titan Travel 15 Tori",
+              "rating": -11.28,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 36,
+          "club": "ELMNT-NC",
+          "name": "Element Volleyball Club",
+          "slug": "element-volleyball-club",
+          "rating": -15.27,
+          "range": [
+            34,
+            36
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G15ELMNT1NC",
+              "name": "EVC 15-1",
+              "rating": -15.27,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "matches": 5
+        },
+        {
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "matches": 30
+        },
+        {
+          "club": "TWSTR-NC",
+          "name": "Twisters Volleyball Club",
+          "slug": null,
+          "matches": 5
+        }
+      ]
+    },
+    "u16": {
+      "matches": 363,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 9.28,
+          "range": [
+            1,
+            11
+          ],
+          "pTop": 0.89,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16FORCE1NC",
+              "name": "SynergyForce G 16-1 Natl",
+              "rating": 9.28,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G16FORCE2NC",
+              "name": "SynergyForce G 16-2 Natl",
+              "rating": 2.19,
+              "won": 1,
+              "lost": 1,
+              "matches": 5
+            },
+            {
+              "code": "G16FORCE3NC",
+              "name": "SynergyForce 16 Gold",
+              "rating": 0.73,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G16FORCE4NC",
+              "name": "SynergyForce 16 Black",
+              "rating": -2.78,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16FORCE5NC",
+              "name": "SynergyForce 16 Silver",
+              "rating": -3.48,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": 7.96,
+          "range": [
+            1,
+            14
+          ],
+          "pTop": 0.81,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16MARIN1NC",
+              "name": "MARIN 16 Black",
+              "rating": 7.96,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16MARIN2NC",
+              "name": "MARIN 16 Green",
+              "rating": 2.16,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16MARIN3NC",
+              "name": "MARIN 16 Slate",
+              "rating": -1.73,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 7.71,
+          "range": [
+            1,
+            10
+          ],
+          "pTop": 0.94,
+          "events": 3,
+          "teams": [
+            {
+              "code": "G16VAVBC1NC",
+              "name": "VVA 16-DeRuiter",
+              "rating": 7.71,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G16VAVBC2NC",
+              "name": "VVA 16-Adams",
+              "rating": 6.35,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16VAVBC3NC",
+              "name": "VVA 16-Harper",
+              "rating": 1.01,
+              "won": 3,
+              "lost": 2,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 7.54,
+          "range": [
+            1,
+            8
+          ],
+          "pTop": 0.98,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16ABSOL1NC",
+              "name": "Absolute 16 Black",
+              "rating": 7.54,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16ABSOL2NC",
+              "name": "Absolute 16 Pink",
+              "rating": 6.45,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16ABSOL4NC",
+              "name": "Absolute North 16 Black",
+              "rating": -2.11,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G16ABSOL5NC",
+              "name": "Absolute North 16 Pink",
+              "rating": -5.3,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 6.9,
+          "range": [
+            2,
+            15
+          ],
+          "pTop": 0.71,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16MOUVI1NC",
+              "name": "MVVC G 16 Red",
+              "rating": 6.9,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16MOUVI2NC",
+              "name": "MVVC G 16 Black",
+              "rating": -0.78,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": 6.35,
+          "range": [
+            2,
+            14
+          ],
+          "pTop": 0.77,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16415CB1NC",
+              "name": "Club 415 16 National",
+              "rating": 6.35,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16415CB2NC",
+              "name": "Club 415 16 Elite",
+              "rating": 2.21,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16415CB3NC",
+              "name": "Club 415 16 Premier",
+              "rating": -10.87,
+              "won": 1,
+              "lost": 2,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": 5.69,
+          "range": [
+            3,
+            19
+          ],
+          "pTop": 0.56,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16FPVCV1NC",
+              "name": "FPVC 16 REN National",
+              "rating": 5.69,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16FPVCV2NC",
+              "name": "FPVC 16 REN 2",
+              "rating": -0.94,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "RROCK-NC",
+          "name": "Red Rock Volleyball Club",
+          "slug": "red-rock-volleyball",
+          "rating": 5.55,
+          "range": [
+            3,
+            17
+          ],
+          "pTop": 0.58,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16RROCK2NC",
+              "name": "Red Rock 16 Ruth- Walnut Creek",
+              "rating": 5.55,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": 5,
+          "range": [
+            3,
+            15
+          ],
+          "pTop": 0.71,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16LTSEU2NC",
+              "name": "SF Elite G 16 Navy",
+              "rating": 5,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16LTSEU1NC",
+              "name": "SF Elite G 16 Gold",
+              "rating": 4.32,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 4.86,
+          "range": [
+            3,
+            17
+          ],
+          "pTop": 0.61,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16OMNIV1NC",
+              "name": "OMNI 16 National",
+              "rating": 4.86,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G16OMNIV2NC",
+              "name": "OMNI 16 Elite",
+              "rating": 2.41,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16OMNIV3NC",
+              "name": "OMNI 16 Power",
+              "rating": -1.11,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16OMNIV4NC",
+              "name": "OMNI 16 Prime",
+              "rating": -7.47,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "ARBKL-NC",
+          "name": "Arbuckle VBC",
+          "slug": null,
+          "rating": 4.74,
+          "range": [
+            4,
+            21
+          ],
+          "pTop": 0.42,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16ARBKL1NC",
+              "name": "Arbuckle 16 Kim",
+              "rating": 4.74,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": 4.36,
+          "range": [
+            4,
+            19
+          ],
+          "pTop": 0.45,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16BAEAG1NC",
+              "name": "BAY AREA EAGLES 16-1 Gold",
+              "rating": 4.36,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16BAEAG2NC",
+              "name": "Bay Area Eagles 16-2 Red",
+              "rating": -2.49,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G16BAEAG3NC",
+              "name": "Bay Area Eagles 16-3 Black",
+              "rating": -5.65,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": 2.98,
+          "range": [
+            6,
+            23
+          ],
+          "pTop": 0.24,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16BEACH1NC",
+              "name": "City Beach 16-Black",
+              "rating": 2.98,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16BEACH2NC",
+              "name": "City Beach 16-Green",
+              "rating": -3.54,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16BEACH3NC",
+              "name": "City Beach 16-White",
+              "rating": -10.03,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": 2.5,
+          "range": [
+            8,
+            24
+          ],
+          "pTop": 0.21,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16MPIRE1NC",
+              "name": "Empire 16 National",
+              "rating": 2.5,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G16MPIRE2NC",
+              "name": "Empire 16 Ryan",
+              "rating": -4.39,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G16MPIRE3NC",
+              "name": "Empire 16 Jack",
+              "rating": -7.65,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 2.36,
+          "range": [
+            8,
+            25
+          ],
+          "pTop": 0.14,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16FIVES1NC",
+              "name": "FSVC 16 Red",
+              "rating": 2.36,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 2.15,
+          "range": [
+            10,
+            25
+          ],
+          "pTop": 0.17,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16UCELT1NC",
+              "name": "UVA 16 Jonah",
+              "rating": 2.15,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16UCELT2NC",
+              "name": "UVA 16 National",
+              "rating": -4.88,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "VVIBE-NC",
+          "name": "Vibe VBC",
+          "slug": "vibe-volleyball-club",
+          "rating": 1.95,
+          "range": [
+            7,
+            23
+          ],
+          "pTop": 0.21,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16VVIBE1NC",
+              "name": "Vibe 16's-Black",
+              "rating": 1.95,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G16VVIBE3NC",
+              "name": "Vibe 16's-Platinum",
+              "rating": -0.64,
+              "won": 3,
+              "lost": 0,
+              "matches": 5
+            },
+            {
+              "code": "G16VVIBE2NC",
+              "name": "Vibe 16's-Riot",
+              "rating": -2.24,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G16VVIBE4NC",
+              "name": "Vibe 16's-Voltage",
+              "rating": -6.56,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "STRAY-NC",
+          "name": "Stingray Volleyball Club",
+          "slug": "stingray-volleyball-club",
+          "rating": 1.78,
+          "range": [
+            11,
+            27
+          ],
+          "pTop": 0.09,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16STRAY1NC",
+              "name": "Stingray Black 16-1",
+              "rating": 1.78,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G16STRAY2NC",
+              "name": "Stingray Blue 16-2",
+              "rating": -5.49,
+              "won": 0,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": 1.39,
+          "range": [
+            11,
+            27
+          ],
+          "pTop": 0.1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16NNEJR1NC",
+              "name": "NNJ 16 Braysen",
+              "rating": 1.39,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "EPICV-NC",
+          "name": "EPIC Volleyball Club",
+          "slug": null,
+          "rating": 0.68,
+          "range": [
+            9,
+            28
+          ],
+          "pTop": 0.14,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16EPICV1NC",
+              "name": "Epic 16's National Gold",
+              "rating": 0.68,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G16EPICV2NC",
+              "name": "Epic 16's National Purple",
+              "rating": -3.55,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "XTEAM-NC",
+          "name": "XTEAM",
+          "slug": "x-team-volleyball",
+          "rating": 0.17,
+          "range": [
+            12,
+            29
+          ],
+          "pTop": 0.07,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16XTEAM1NC",
+              "name": "XTEAM 16-1",
+              "rating": 0.17,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": -0.46,
+          "range": [
+            13,
+            27
+          ],
+          "pTop": 0.05,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G16SLANB1NC",
+              "name": "Slainte 16-Nationals",
+              "rating": -0.46,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G16SLANB2NC",
+              "name": "Slainte 16-Black",
+              "rating": -2.95,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G16SLANB3NC",
+              "name": "Slainte 16-Forest",
+              "rating": -9.37,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "GLDCL-NC",
+          "name": "Gold Cal Jrs VBC",
+          "slug": null,
+          "rating": -0.84,
+          "range": [
+            14,
+            30
+          ],
+          "pTop": 0.05,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16GLDCL1NC",
+              "name": "Gold Cal Jrs Air 16-1",
+              "rating": -0.84,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": -0.89,
+          "range": [
+            14,
+            30
+          ],
+          "pTop": 0.03,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16FOLSO1NC",
+              "name": "Aspire 16-1 Black",
+              "rating": -0.89,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "CGVBC-NC",
+          "name": "Chowchilla Gold Volleyball Club",
+          "slug": null,
+          "rating": -1.01,
+          "range": [
+            12,
+            31
+          ],
+          "pTop": 0.07,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16CGVBC1NC",
+              "name": "Gold VBC 16u",
+              "rating": -1.01,
+              "won": 5,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "INFTV-NC",
+          "name": "Infinity Volleyball Club",
+          "slug": null,
+          "rating": -1.51,
+          "range": [
+            16,
+            31
+          ],
+          "pTop": 0.03,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16INFTV1NC",
+              "name": "Infinity 16 National",
+              "rating": -1.51,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -1.68,
+          "range": [
+            16,
+            31
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16FUVBC1NC",
+              "name": "Fusion 16 Titanium",
+              "rating": -1.68,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G16FUVBC3NC",
+              "name": "Fusion 16 Iron",
+              "rating": -10.27,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G16FUVBC2NC",
+              "name": "Fusion 16 Steel",
+              "rating": -11.17,
+              "won": 0,
+              "lost": 3,
+              "matches": 5
+            },
+            {
+              "code": "G16FUVBC4NC",
+              "name": "Fusion 16 Aluminum",
+              "rating": -14.41,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "SPVCV-NC",
+          "name": "Sac Performance Volleyball Club",
+          "slug": null,
+          "rating": -1.81,
+          "range": [
+            15,
+            31
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16SPVCV1NC",
+              "name": "SPVC 16 National",
+              "rating": -1.81,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 29,
+          "club": "NPSTM-NC",
+          "name": "Napa Storm",
+          "slug": "napa-storm-volleyball-club",
+          "rating": -3.24,
+          "range": [
+            20,
+            32
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16NPSTM1NC",
+              "name": "Napa Storm 16-Black",
+              "rating": -3.24,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 30,
+          "club": "GALLA-NC",
+          "name": "Gallant Volleyball Club",
+          "slug": null,
+          "rating": -3.72,
+          "range": [
+            20,
+            33
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16GALLA1NC",
+              "name": "Gallant VBC 16 Black",
+              "rating": -3.72,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 31,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": -4.05,
+          "range": [
+            21,
+            33
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16COREV1NC",
+              "name": "Core 16F National",
+              "rating": -4.05,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G16COREV2NC",
+              "name": "Core 16 F Elite",
+              "rating": -13.73,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 32,
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "rating": -6.32,
+          "range": [
+            27,
+            35
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16AURAV1NC",
+              "name": "Aura 16",
+              "rating": -6.32,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 33,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -8.09,
+          "range": [
+            29,
+            36
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16AUACE1NC",
+              "name": "AAVC 16-Black",
+              "rating": -8.09,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 34,
+          "club": "ACVBC-NC",
+          "name": "ACVC - Amador County Volleyball Club",
+          "slug": null,
+          "rating": -8.57,
+          "range": [
+            28,
+            36
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16ACVBC2NC",
+              "name": "ACVC 16",
+              "rating": -8.57,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 35,
+          "club": "ALLST-NC",
+          "name": "All Set Volleyball",
+          "slug": null,
+          "rating": -10.05,
+          "range": [
+            31,
+            37
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16ALLST1NC",
+              "name": "All Set 16 Vendetta",
+              "rating": -10.05,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            },
+            {
+              "code": "G16ALLST2NC",
+              "name": "All Set 16 Siege",
+              "rating": -20.51,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 36,
+          "club": "LMTAD-NC",
+          "name": "Motherlode Volleyball Club",
+          "slug": null,
+          "rating": -12.35,
+          "range": [
+            33,
+            38
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16LMTAD1NC",
+              "name": "MVC 16-1",
+              "rating": -12.35,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 37,
+          "club": "TITAV-NC",
+          "name": "Titan Volleyball",
+          "slug": null,
+          "rating": -12.57,
+          "range": [
+            33,
+            38
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16TITAV2NC",
+              "name": "Titan Travel 16 Sydney",
+              "rating": -12.57,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 38,
+          "club": "EVSNV-NC",
+          "name": "Envision Volleyball Club",
+          "slug": null,
+          "rating": -14.73,
+          "range": [
+            34,
+            38
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G16EVSNV1NC",
+              "name": "EVC 15/16-Black",
+              "rating": -14.73,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "matches": 19
+        },
+        {
+          "club": "lumos",
+          "name": "Lumos Volleyball Club",
+          "slug": null,
+          "matches": 5
+        }
+      ]
+    },
+    "u17": {
+      "matches": 236,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 11.32,
+          "range": [
+            1,
+            5
+          ],
+          "pTop": 1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17ABSOL1NC",
+              "name": "Absolute 17 Black",
+              "rating": 11.32,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G17ABSOL2NC",
+              "name": "Absolute 17 Pink",
+              "rating": 4.22,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 10.5,
+          "range": [
+            1,
+            5
+          ],
+          "pTop": 1,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17OMNIV1NC",
+              "name": "OMNI 17 National",
+              "rating": 10.5,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G17OMNIV2NC",
+              "name": "OMNI 17 Elite",
+              "rating": 9.01,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G17OMNIV3NC",
+              "name": "OMNI 17 Power",
+              "rating": -2.08,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 10.03,
+          "range": [
+            1,
+            7
+          ],
+          "pTop": 0.98,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17VAVBC1NC",
+              "name": "VVA 17-Wiechmann",
+              "rating": 10.03,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": 9.26,
+          "range": [
+            1,
+            7
+          ],
+          "pTop": 0.99,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17415CB1NC",
+              "name": "Club 415 17 National",
+              "rating": 9.26,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G17415CB2NC",
+              "name": "Club 415 17 Elite",
+              "rating": 5.01,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 8.82,
+          "range": [
+            1,
+            7
+          ],
+          "pTop": 0.99,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17MOUVI1NC",
+              "name": "MVVC G 17 Red",
+              "rating": 8.82,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G17MOUVI3NC",
+              "name": "MVVC G 17 White",
+              "rating": 1.89,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G17MOUVI2NC",
+              "name": "MVVC G 17 Black",
+              "rating": -2.2,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 5.52,
+          "range": [
+            4,
+            13
+          ],
+          "pTop": 0.78,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17FORCE1NC",
+              "name": "SynergyForce G 17-1 Natl",
+              "rating": 5.52,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G17FORCE2NC",
+              "name": "SynergyForce G 17-2 Natl",
+              "rating": -0.04,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G17FORCE3NC",
+              "name": "SynergyForce 17 Gold",
+              "rating": -2.64,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G17FORCE4NC",
+              "name": "SynergyForce 17 Black",
+              "rating": -5.04,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 4.43,
+          "range": [
+            5,
+            16
+          ],
+          "pTop": 0.65,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17UCELT1NC",
+              "name": "UVA 17 Matt",
+              "rating": 4.43,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "FOLSO-NC",
+          "name": "Aspire Volleyball Club",
+          "slug": null,
+          "rating": 4.28,
+          "range": [
+            5,
+            18
+          ],
+          "pTop": 0.56,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17FOLSO1NC",
+              "name": "Aspire 17-1 Black",
+              "rating": 4.28,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "SPVCV-NC",
+          "name": "Sac Performance Volleyball Club",
+          "slug": null,
+          "rating": 4.01,
+          "range": [
+            5,
+            19
+          ],
+          "pTop": 0.56,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17SPVCV1NC",
+              "name": "SPVC 17 National",
+              "rating": 4.01,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G17SPVCV2NC",
+              "name": "SPVC 17 Elite",
+              "rating": -3.31,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": 2.64,
+          "range": [
+            7,
+            20
+          ],
+          "pTop": 0.41,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17MARIN1NC",
+              "name": "MARIN 17 Black",
+              "rating": 2.64,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": 2.05,
+          "range": [
+            7,
+            21
+          ],
+          "pTop": 0.35,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17NNEJR1NC",
+              "name": "NNJ 17 Katy",
+              "rating": 2.05,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "FIVES-NC",
+          "name": "Five Starz VBC",
+          "slug": null,
+          "rating": 1.76,
+          "range": [
+            8,
+            20
+          ],
+          "pTop": 0.25,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17FIVES1NC",
+              "name": "FSVC 17 Red",
+              "rating": 1.76,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G17FIVES2NC",
+              "name": "FSVC 17 Black",
+              "rating": -7.38,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "RIPOR-NC",
+          "name": "RAGE VBC",
+          "slug": "rage-volleyball-club",
+          "rating": 1.74,
+          "range": [
+            8,
+            22
+          ],
+          "pTop": 0.27,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17RIPOR2NC",
+              "name": "RAGE 17 TOA",
+              "rating": 1.74,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": 1.16,
+          "range": [
+            8,
+            22
+          ],
+          "pTop": 0.27,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17MPIRE1NC",
+              "name": "Empire 17 National",
+              "rating": 1.16,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "NPSTM-NC",
+          "name": "Napa Storm",
+          "slug": "napa-storm-volleyball-club",
+          "rating": 0.44,
+          "range": [
+            9,
+            24
+          ],
+          "pTop": 0.18,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17NPSTM1NC",
+              "name": "Napa Storm 17-Black",
+              "rating": 0.44,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": 0.14,
+          "range": [
+            9,
+            25
+          ],
+          "pTop": 0.17,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17SLANB1NC",
+              "name": "Slainte 17-Nationals",
+              "rating": 0.14,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": -0.44,
+          "range": [
+            10,
+            26
+          ],
+          "pTop": 0.13,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17LTSEU1NC",
+              "name": "SF Elite G 17 Gold",
+              "rating": -0.44,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "ACVBC-NC",
+          "name": "ACVC - Amador County Volleyball Club",
+          "slug": null,
+          "rating": -1.48,
+          "range": [
+            12,
+            26
+          ],
+          "pTop": 0.07,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17ACVBC1NC",
+              "name": "ACVC 17",
+              "rating": -1.48,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "ALSIE-NC",
+          "name": "Alta Sierra Volleyball Club",
+          "slug": null,
+          "rating": -1.5,
+          "range": [
+            12,
+            27
+          ],
+          "pTop": 0.07,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17ALSIE1NC",
+              "name": "Alta Sierra 17s ~ Smith",
+              "rating": -1.5,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "FUVBC-NC",
+          "name": "Fusion Volleyball",
+          "slug": "fusion-volleyball",
+          "rating": -1.52,
+          "range": [
+            11,
+            26
+          ],
+          "pTop": 0.09,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17FUVBC1NC",
+              "name": "Fusion 17 Titanium",
+              "rating": -1.52,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G17FUVBC2NC",
+              "name": "Fusion 17 Steel",
+              "rating": -8.06,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "rating": -1.69,
+          "range": [
+            11,
+            27
+          ],
+          "pTop": 0.08,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17NXLKD3NC",
+              "name": "HEAT U17 National Mermaids - SLUNKS",
+              "rating": -1.69,
+              "won": 4,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G17NXLKD1NC",
+              "name": "HEAT U17 National Kevin - SLUNKS",
+              "rating": -3.2,
+              "won": 2,
+              "lost": 3,
+              "matches": 5
+            },
+            {
+              "code": "G17NXLKD2NC",
+              "name": "HEAT U17 National Paris - SLUNKS",
+              "rating": -4.47,
+              "won": 2,
+              "lost": 3,
+              "matches": 5
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": -2.3,
+          "range": [
+            11,
+            24
+          ],
+          "pTop": 0.08,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17BAEAG2NC",
+              "name": "Bay Area Eagles 17-2 Red",
+              "rating": -2.3,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G17BAEAG1NC",
+              "name": "BAY AREA EAGLES 17:1 Gold",
+              "rating": -2.77,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "UVBAC-NC",
+          "name": "Urban Volleyball Athletic Club",
+          "slug": "urban-volleyball-athletic-club",
+          "rating": -2.67,
+          "range": [
+            13,
+            29
+          ],
+          "pTop": 0.07,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17UVBAC1NC",
+              "name": "Urban Volleyball 17-1",
+              "rating": -2.67,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": -3.29,
+          "range": [
+            17,
+            29
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17COREV1NC",
+              "name": "Core 17F National",
+              "rating": -3.29,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "FGVBC-NC",
+          "name": "Fresno Volleyball Club",
+          "slug": null,
+          "rating": -3.31,
+          "range": [
+            14,
+            30
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17FGVBC1NC",
+              "name": "FVC 17-Lo",
+              "rating": -3.31,
+              "won": 3,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "LMTAD-NC",
+          "name": "Motherlode Volleyball Club",
+          "slug": null,
+          "rating": -3.48,
+          "range": [
+            14,
+            29
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17LMTAD2NC",
+              "name": "MVC 17",
+              "rating": -3.48,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "PULSE-NC",
+          "name": "Pulse Volleyball Club",
+          "slug": null,
+          "rating": -5.2,
+          "range": [
+            19,
+            32
+          ],
+          "pTop": 0.02,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17PULSE1NC",
+              "name": "Pulse 17 Black",
+              "rating": -5.2,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "ALBVC-NC",
+          "name": "ABV Flash",
+          "slug": null,
+          "rating": -6.96,
+          "range": [
+            21,
+            32
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17ALBVC1NC",
+              "name": "ABV Flash 17s",
+              "rating": -6.96,
+              "won": 1,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 29,
+          "club": "BEACH-NC",
+          "name": "City Beach Volleyball Club",
+          "slug": "city-beach-volleyball-club",
+          "rating": -6.97,
+          "range": [
+            21,
+            31
+          ],
+          "pTop": 0,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G17BEACH1NC",
+              "name": "City Beach 17-Black",
+              "rating": -6.97,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            },
+            {
+              "code": "G17BEACH2NC",
+              "name": "City Beach 17-Green",
+              "rating": -8.7,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 30,
+          "club": "AURAV-NC",
+          "name": "Aura Volleyball Club",
+          "slug": "aura-volleyball-club",
+          "rating": -7.72,
+          "range": [
+            22,
+            32
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17AURAV1NC",
+              "name": "Aura 17",
+              "rating": -7.72,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 31,
+          "club": "FPVCV-NC",
+          "name": "FPVC",
+          "slug": null,
+          "rating": -8.17,
+          "range": [
+            23,
+            33
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17FPVCV1NC",
+              "name": "FPVC 17 REN",
+              "rating": -8.17,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 32,
+          "club": "AUACE-NC",
+          "name": "Auburn Aces Volleyball Club",
+          "slug": null,
+          "rating": -8.9,
+          "range": [
+            26,
+            33
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17AUACE1NC",
+              "name": "AAVC 17-Black",
+              "rating": -8.9,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 33,
+          "club": "TITAV-NC",
+          "name": "Titan Volleyball",
+          "slug": null,
+          "rating": -12.52,
+          "range": [
+            29,
+            33
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G17TITAV1NC",
+              "name": "Titan Travel 17 Taylor",
+              "rating": -12.52,
+              "won": 0,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "STRAY-NC",
+          "name": "Stingray Volleyball Club",
+          "slug": "stingray-volleyball-club",
+          "matches": 5
+        },
+        {
+          "club": "TRIMH-NC",
+          "name": "Triumph Volleyball Academy",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "TWSTR-NC",
+          "name": "Twisters Volleyball Club",
+          "slug": null,
+          "matches": 10
+        }
+      ]
+    },
+    "u18": {
+      "matches": 195,
+      "clubs": [
+        {
+          "rank": 1,
+          "club": "ABSOL-NC",
+          "name": "Absolute Volleyball Club",
+          "slug": "absolute-volleyball-club",
+          "rating": 11.62,
+          "range": [
+            1,
+            3
+          ],
+          "pTop": 1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18ABSOL1NC",
+              "name": "Absolute 18 Black",
+              "rating": 11.62,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G18ABSOL2NC",
+              "name": "Absolute 18 Pink",
+              "rating": 6.61,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "MOUVI-NC",
+          "name": "Mountain View Volleyball Club",
+          "slug": "mountain-view-volleyball-club",
+          "rating": 8.26,
+          "range": [
+            1,
+            8
+          ],
+          "pTop": 0.94,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18MOUVI1NC",
+              "name": "MVVC G 18 Red",
+              "rating": 8.26,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "SLANB-NC",
+          "name": "Slainte VBC",
+          "slug": "slainte-volleyball-club",
+          "rating": 6.74,
+          "range": [
+            1,
+            12
+          ],
+          "pTop": 0.82,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18SLANB1NC",
+              "name": "Slainte 18-Nationals",
+              "rating": 6.74,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G18SLANB2NC",
+              "name": "Slainte 18-Black",
+              "rating": -3.02,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "FORCE-NC",
+          "name": "SynergyForce Volleyball Club",
+          "slug": "synergyforce-volleyball-club",
+          "rating": 4.34,
+          "range": [
+            3,
+            15
+          ],
+          "pTop": 0.69,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18FORCE1NC",
+              "name": "SynergyForce G 18-1 Natl",
+              "rating": 4.34,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G18FORCE2NC",
+              "name": "SynergyForce G 18 Gold",
+              "rating": -1.61,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "VAVBC-NC",
+          "name": "Valley Volleyball Academy",
+          "slug": "valley-volleyball-academy",
+          "rating": 4.34,
+          "range": [
+            3,
+            17
+          ],
+          "pTop": 0.58,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18VAVBC1NC",
+              "name": "VVA 18-Oliveira",
+              "rating": 4.34,
+              "won": 1,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "UCELT-NC",
+          "name": "Union Volleyball Academy",
+          "slug": "union-volleyball-academy",
+          "rating": 4.29,
+          "range": [
+            4,
+            17
+          ],
+          "pTop": 0.53,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18UCELT1NC",
+              "name": "UVA 18 Lynda",
+              "rating": 4.29,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G18UCELT2NC",
+              "name": "UVA 17/18 National",
+              "rating": -11.36,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "415CB-NC",
+          "name": "Club 415",
+          "slug": "club-415-volleyball",
+          "rating": 3.73,
+          "range": [
+            4,
+            18
+          ],
+          "pTop": 0.51,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18415CB1NC",
+              "name": "Club 415 18 National",
+              "rating": 3.73,
+              "won": 3,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "MARIN-NC",
+          "name": "MARIN VOLLEYBALL",
+          "slug": "marin-volleyball-club",
+          "rating": 3.69,
+          "range": [
+            4,
+            17
+          ],
+          "pTop": 0.64,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18MARIN1NC",
+              "name": "MARIN 18 Black",
+              "rating": 3.69,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G18MARIN2NC",
+              "name": "MARIN 18 Green",
+              "rating": -2.13,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "LTSEU-NC",
+          "name": "SF Elite",
+          "slug": "sf-elite-volleyball-club",
+          "rating": 3.65,
+          "range": [
+            4,
+            17
+          ],
+          "pTop": 0.54,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18LTSEU1NC",
+              "name": "SF Elite G 18 Gold",
+              "rating": 3.65,
+              "won": 4,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "OMNIV-NC",
+          "name": "OMNI Volleyball Club",
+          "slug": "omni-volleyball-club",
+          "rating": 3.58,
+          "range": [
+            4,
+            18
+          ],
+          "pTop": 0.51,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18OMNIV1NC",
+              "name": "OMNI 18 National",
+              "rating": 3.58,
+              "won": 2,
+              "lost": 4,
+              "matches": 6
+            },
+            {
+              "code": "G18OMNIV2NC",
+              "name": "OMNI 18 Elite",
+              "rating": -4.84,
+              "won": 2,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 11,
+          "club": "NNEJR-NC",
+          "name": "Northern Nevada Juniors",
+          "slug": "northern-nevada-juniors-volleyball-club",
+          "rating": 3.14,
+          "range": [
+            6,
+            19
+          ],
+          "pTop": 0.38,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18NNEJR1NC",
+              "name": "NNJ 18 Jason",
+              "rating": 3.14,
+              "won": 1,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "PLUMA-NC",
+          "name": "Plumas Volleyball",
+          "slug": null,
+          "rating": 3.02,
+          "range": [
+            4,
+            20
+          ],
+          "pTop": 0.46,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18PLUMA1NC",
+              "name": "Plumas Volleyball Club",
+              "rating": 3.02,
+              "won": 4,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "RROCK-NC",
+          "name": "Red Rock Volleyball Club",
+          "slug": "red-rock-volleyball",
+          "rating": 2.99,
+          "range": [
+            4,
+            17
+          ],
+          "pTop": 0.56,
+          "events": 2,
+          "teams": [
+            {
+              "code": "G18RROCK1NC",
+              "name": "Red Rock 18-Leslie - WC",
+              "rating": 2.99,
+              "won": 2,
+              "lost": 1,
+              "matches": 6
+            },
+            {
+              "code": "G18RROCK3NC",
+              "name": "Red Rock 18 Mikey - Walnut Creek",
+              "rating": 0.6,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "GSVBC-NC",
+          "name": "Golden State Volleyball Club",
+          "slug": "golden-state-volleyball-club",
+          "rating": 2.68,
+          "range": [
+            4,
+            20
+          ],
+          "pTop": 0.42,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18GSVBC1NC",
+              "name": "GSVC 18 Black",
+              "rating": 2.68,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "DVGVC-NC",
+          "name": "Diablo Valley Volleyball Club",
+          "slug": "diablo-valley-volleyball-club",
+          "rating": 2.17,
+          "range": [
+            5,
+            20
+          ],
+          "pTop": 0.29,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18DVGVC1NC",
+              "name": "Diablo Black 18-1 (Girls)",
+              "rating": 2.17,
+              "won": 6,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "MPIRE-NC",
+          "name": "Empire",
+          "slug": null,
+          "rating": 2.01,
+          "range": [
+            6,
+            20
+          ],
+          "pTop": 0.3,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18MPIRE1NC",
+              "name": "Empire 18 National",
+              "rating": 2.01,
+              "won": 0,
+              "lost": 2,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "COREV-NC",
+          "name": "Core Volleyball Club",
+          "slug": null,
+          "rating": 1.09,
+          "range": [
+            6,
+            21
+          ],
+          "pTop": 0.28,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18COREV1NC",
+              "name": "Core 18F National",
+              "rating": 1.09,
+              "won": 3,
+              "lost": 0,
+              "matches": 6
+            },
+            {
+              "code": "G18COREV2NC",
+              "name": "Core 18F Elite",
+              "rating": -6.73,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 18,
+          "club": "RIPOR-NC",
+          "name": "RAGE VBC",
+          "slug": "rage-volleyball-club",
+          "rating": 0.56,
+          "range": [
+            7,
+            21
+          ],
+          "pTop": 0.19,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18RIPOR1NC",
+              "name": "RAGE 18 CARMELO",
+              "rating": 0.56,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G18RIPOR2NC",
+              "name": "RAGE 18 TONY",
+              "rating": -5.32,
+              "won": 0,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "SPVCV-NC",
+          "name": "Sac Performance Volleyball Club",
+          "slug": null,
+          "rating": -0.4,
+          "range": [
+            9,
+            22
+          ],
+          "pTop": 0.11,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18SPVCV1NC",
+              "name": "SPVC 18 National",
+              "rating": -0.4,
+              "won": 2,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 20,
+          "club": "PULSE-NC",
+          "name": "Pulse Volleyball Club",
+          "slug": null,
+          "rating": -0.4,
+          "range": [
+            9,
+            22
+          ],
+          "pTop": 0.12,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18PULSE1NC",
+              "name": "Pulse 18 Black",
+              "rating": -0.4,
+              "won": 5,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 21,
+          "club": "BAEAG-NC",
+          "name": "Bay Area Eagles",
+          "slug": "bay-area-eagles-volleyball-club",
+          "rating": -0.54,
+          "range": [
+            11,
+            22
+          ],
+          "pTop": 0.1,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18BAEAG1NC",
+              "name": "Bay Area Eagles 18-1 Gold",
+              "rating": -0.54,
+              "won": 1,
+              "lost": 0,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 22,
+          "club": "CVALJ-NC",
+          "name": "Central Volleyball Club",
+          "slug": null,
+          "rating": -3.24,
+          "range": [
+            14,
+            23
+          ],
+          "pTop": 0.04,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18CVALJ1NC",
+              "name": "CVBC 18U Black",
+              "rating": -3.24,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 23,
+          "club": "MANGO-NC",
+          "name": "MANGO TIDE",
+          "slug": null,
+          "rating": -8.03,
+          "range": [
+            22,
+            26
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18MANGO1NC",
+              "name": "MANGO TIDE 18 WAVE",
+              "rating": -8.03,
+              "won": 2,
+              "lost": 3,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 24,
+          "club": "GALLA-NC",
+          "name": "Gallant Volleyball Club",
+          "slug": null,
+          "rating": -8.7,
+          "range": [
+            21,
+            26
+          ],
+          "pTop": 0.01,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18GALLA1NC",
+              "name": "Gallant VBC 18 Black",
+              "rating": -8.7,
+              "won": 3,
+              "lost": 1,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 25,
+          "club": "ALLST-NC",
+          "name": "All Set Volleyball",
+          "slug": null,
+          "rating": -9.35,
+          "range": [
+            22,
+            27
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18ALLST1NC",
+              "name": "All Set 18 Valor",
+              "rating": -9.35,
+              "won": 0,
+              "lost": 3,
+              "matches": 6
+            },
+            {
+              "code": "G18ALLST2NC",
+              "name": "All Set 18 Scion",
+              "rating": -19.63,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 26,
+          "club": "TITAV-NC",
+          "name": "Titan Volleyball",
+          "slug": null,
+          "rating": -11.62,
+          "range": [
+            24,
+            28
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18TITAV2NC",
+              "name": "Titan Travel 18 Misha",
+              "rating": -11.62,
+              "won": 1,
+              "lost": 4,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 27,
+          "club": "RIZEY-NC",
+          "name": "Rize Volleyball Club",
+          "slug": null,
+          "rating": -14.56,
+          "range": [
+            25,
+            28
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "code": "G18RIZEY1NC",
+              "name": "Rize 18-1",
+              "rating": -14.56,
+              "won": 0,
+              "lost": 6,
+              "matches": 6
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "lumos",
+          "name": "Lumos Volleyball Club",
+          "slug": null,
+          "rating": -15.06,
+          "range": [
+            26,
+            28
+          ],
+          "pTop": 0,
+          "events": 1,
+          "teams": [
+            {
+              "name": "Lumos VBC- Crucio 18’s",
+              "rating": -15.06,
+              "won": 1,
+              "lost": 5,
+              "matches": 6
+            }
+          ]
+        }
+      ],
+      "unranked": [
+        {
+          "club": "APEXX-NC",
+          "name": "Apex Volleyball Club - San Jose",
+          "slug": null,
+          "matches": 4
+        },
+        {
+          "club": "NOVAS-NC",
+          "name": "Club Nova",
+          "slug": null,
+          "matches": 5
+        },
+        {
+          "club": "NXLKD-NC",
+          "name": "Fresno Heat volleyball",
+          "slug": null,
+          "matches": 10
+        }
+      ]
+    }
+  }
+}

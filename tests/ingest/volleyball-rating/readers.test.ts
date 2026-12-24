@@ -39,6 +39,7 @@ const tm2Match = (division: number, round: number | null, day: string, a: number
   position_two_scheduler_team_id: b,
   ...Object.fromEntries(SETS.flatMap((n, i) => [[`position_one_score_${n}`, sets[i]?.[0] ?? null], [`position_two_score_${n}`, sets[i]?.[1] ?? null]])),
 });
+const decided = <T>(match: T, won: number, lost: number) => ({ ...match, winning_scheduler_team_id: won, losing_scheduler_team_id: lost });
 const page = (rows: unknown[]) => ({ data: rows, current_page: 1, last_page: 1, total: rows.length, per_page: 100 });
 const tm2 = (isPublic = true) => ({
   [eventUrl(7)]: { id: 7, name: 'Winter  Classic', schedulerEventProfile: { event_id: 7, is_result_lookup_public_view_enabled: isPublic } },
@@ -53,7 +54,11 @@ const tm2 = (isPublic = true) => ({
   [roundsUrl(2)]: [],
   [matchesUrl(7, { page: 1 })]: page([
     // 7 in the evening in California is the next day in UTC.
-    tm2Match(1, 101, '2026-01-11T03:00:00Z', 11, 12, [25, 20], [23, 25], [15, 10]),
+    decided(tm2Match(1, 101, '2026-01-11T03:00:00Z', 11, 12, [25, 20], [23, 25], [15, 10]), 11, 12),
+    // Its teams were changed after it was scored: the loser is neither.
+    decided(tm2Match(1, 101, '2026-01-10T18:00:00Z', 11, 12, [25, 1]), 11, 13),
+    // Won by the team its sets say lost.
+    decided(tm2Match(1, 101, '2026-01-10T18:00:00Z', 11, 12, [25, 1]), 12, 11),
     tm2Match(1, 101, '2026-01-10T18:00:00Z', 13, 11, [10, 25], [0, 0]),
     tm2Match(1, 102, '2026-01-10T18:00:00Z', 11, 12, [25, 1]),
     tm2Match(1, 101, '2026-01-10T18:00:00Z', 11, null, [25, 1]),
@@ -64,7 +69,7 @@ const tm2 = (isPublic = true) => ({
 });
 
 describe('an event of TM2Sign', () => {
-  it('is its girls’ scored matches on their Pacific days, with no hidden round, no boys’ team and no set never played', async () => {
+  it('is its girls’ scored matches on their Pacific days, with no hidden round, no boys’ team, no set never played and no match its own winner contradicts', async () => {
     const file = await readTm2Results(source(tm2()).get, 7, DAY);
     expect(file).toEqual({
       id: 'tm2sign-7', name: 'Winter Classic', source: 'tm2sign', url: eventUrl(7), season: '2025-26', capturedOn: DAY, partial: false, divisions: ['15 Open'],
@@ -91,6 +96,7 @@ const sportWrench = {
       { matches: [
         { match_id: 'm1', division_id: 1, team1_roster_id: 11, team2_roster_id: 12, res_winner: 2, scores: '2-1 (25-20, 23-25, 15-10)' },
         { match_id: 'm2', division_id: 1, team1_roster_id: 12, team2_roster_id: 11, res_winner: 1, scores: '2-0 (25-20, 25-23)' },
+        { match_id: 'm4', division_id: 1, team1_roster_id: 11, team2_roster_id: 12, res_winner: 2, scores: '0-1  (8-15)' },
         { match_id: 'm3', division_id: 2, team1_roster_id: 21, team2_roster_id: 22, res_winner: 1, scores: '2-0 (25-20, 25-23)' },
       ] },
     ],
@@ -98,11 +104,11 @@ const sportWrench = {
 };
 
 describe('an event of SportWrench', () => {
-  it('has a match’s sets turned round when the second team won, since the winner’s points are printed first', async () => {
+  it('has a match’s sets turned round when the second team won and the winner’s points are printed first, as they are but once', async () => {
     const file = await readSportWrenchResults(source(sportWrench).get, 'abc123', DAY);
     expect(file).toMatchObject({ id: 'sportwrench-abc123', name: 'Desert Rave', season: '2025-26', partial: false, divisions: ['15 Open'] });
     expect(file.teams).toEqual([['G15ALPHA1NC', 'Alpha 15-1', 'Alpha VBC'], ['G15BRAVO1SC', null, null]]);
-    expect(file.matches).toEqual([['2026-02-14', 0, 0, 1, '20-25 25-23 10-15'], ['2026-02-14', 0, 1, 0, '25-20 25-23']]);
+    expect(file.matches).toEqual([['2026-02-14', 0, 0, 1, '20-25 25-23 10-15'], ['2026-02-14', 0, 0, 1, '8-15'], ['2026-02-14', 0, 1, 0, '25-20 25-23']]);
   });
 
   it('is partial while a match is not finished, and refuses what is no key', async () => {
@@ -111,7 +117,7 @@ describe('an event of SportWrench', () => {
       if ('courts' in v) (v.courts[0]!.matches[1] as { res_winner: number | null }).res_winner = null;
     });
     const file = await readSportWrenchResults(source(unfinished).get, 'abc123', DAY);
-    expect([file.partial, file.matches.length]).toEqual([true, 1]);
+    expect([file.partial, file.matches.length]).toEqual([true, 2]);
     await expect(readSportWrenchResults(source({}).get, '../other', DAY)).rejects.toThrow('no event key');
   });
 });
@@ -138,8 +144,8 @@ const aes = {
   [`${AES}/api/event/KEY=/division/1/pools/2026-05-09`]: [{ PlayId: 70, Teams: [{ TeamId: 1 }, { TeamId: 2 }, { TeamId: 3 }] }, { PlayId: 71, Teams: [{ TeamId: 4 }, { TeamId: 5 }] }],
   [`${AES}/api/event/KEY=/poolsheet/70`]: { Matches: [aesMatch(501, 1, 2, 1, [25, 20], [25, 21]), aesMatch(502, 1, 3, 0, [25, 20], [20, 25]), { ...aesMatch(503, 2, 3, 1), ScheduledStartDateTime: '0001-01-01T00:00:00' }] },
   [`${AES}/api/event/KEY=/division/1/brackets/2026-05-09`]: [{ Roots: [{ Match: aesMatch(504, 1, 4, 1, [25, 12], [25, 13]), TopSource: { Match: null, TopSource: null, BottomSource: null }, BottomSource: null }] }],
-  // One match of the first team's three is in no pool and no bracket.
-  [`${AES}/api/event/KEY=/division/1/team/1/schedule/past`]: [{ Match: aesMatch(501, 1, 2, 1, [25, 20], [25, 21]) }, { Match: aesMatch(505, 5, 1, 1, [25, 18], [25, 19]) }],
+  // One match of the first team's three is in no pool and no bracket; another is won by the side its sets say lost, and left out.
+  [`${AES}/api/event/KEY=/division/1/team/1/schedule/past`]: [{ Match: aesMatch(501, 1, 2, 1, [25, 20], [25, 21]) }, { Match: aesMatch(505, 5, 1, 1, [25, 18], [25, 19]) }, { Match: aesMatch(507, 1, 4, 1, [25, 18], [23, 25], [17, 25]) }],
   [`${AES}/api/event/KEY=/division/2/team/6/schedule/past`]: [{ Match: aesMatch(506, 6, 7, 1, [25, 18], [25, 19]) }],
 };
 

@@ -4,6 +4,7 @@
  * the event, its age groups, its team rows, each age group's rounds, and its matches page by page.
  *
  * - An event or a round whose results are not public is left out, as on the NCVA's own results page.
+ * - A match whose winner or loser is neither of its two teams is left out: its teams were changed after it was scored.
  * - A boys' or an adults' age group is left out, and so is a boys' team entered in a girls' one.
  */
 
@@ -24,6 +25,8 @@ const MatchRow = z.looseObject({
   start_time: z.number().int(),
   position_one_scheduler_team_id: z.number().int().nullable(),
   position_two_scheduler_team_id: z.number().int().nullable(),
+  winning_scheduler_team_id: z.number().int().nullish(),
+  losing_scheduler_team_id: z.number().int().nullish(),
   ...(Object.fromEntries(SET_NUMBERS.flatMap((n) => [[`position_one_score_${n}`, score], [`position_two_score_${n}`, score]])) as Record<
     `position_${'one' | 'two'}_score_${(typeof SET_NUMBERS)[number]}`,
     typeof score
@@ -46,11 +49,13 @@ export async function readTm2Results(get: Get, eventId: number, capturedOn: stri
   const matches = rows.flatMap((m): SourceMatch[] => {
     const [a, b] = [m.position_one_scheduler_team_id, m.position_two_scheduler_team_id];
     if (a === null || b === null || (m.scheduler_round_id !== null && hidden.has(m.scheduler_round_id))) return [];
+    const [won, lost] = [m.winning_scheduler_team_id, m.losing_scheduler_team_id];
+    if ([won, lost].some((t) => t != null && t !== a && t !== b)) return [];
     const sets = SET_NUMBERS.flatMap((n): [number, number][] => {
       const [x, y] = [m[`position_one_score_${n}`], m[`position_two_score_${n}`]];
       return x === null || y === null || x + y === 0 ? [] : [[x, y]];
     });
-    return [{ date: pacificDay.format(new Date(m.start_time * 1000)), division: m.event_division_id, a, b, sets }];
+    return [{ date: pacificDay.format(new Date(m.start_time * 1000)), division: m.event_division_id, a, b, sets, winner: won === a ? 'a' : won === b ? 'b' : null }];
   });
   return assembleResults({
     id: `tm2sign-${eventId}`,
