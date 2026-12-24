@@ -6,7 +6,7 @@
  * components/ PRINTS `game.home.score` / `game.away.score`: every printed score comes from
  * `renderScore()` in src/domain/games/score.ts (directly, or through `describeGame()`), and every glyph from
  * `scoreGlyph()`. The raw reads that remain are null-guarded comparisons and arithmetic that
- * print no score: the level check in game-view's `resultConflictNoteFor` and its
+ * print no score: the level check in score-provenance's `resultConflictNoteFor` and its
  * `isOneGoalFinal`, day-summary's headline-game margin and the /leaders school boards' goal
  * totals (src/site/features/leaders/school-boards.ts).
  *
@@ -336,7 +336,7 @@ export function shootoutCitationParts(citation: string): { source: string; proce
  * plays one sudden-victory overtime period and then a shootout (`shootoutRuleSectionOf`: the EAL's 1 v 1s; the
  * San Diego Section's shootout, outside a tournament), or null when nothing rules it out. MaxPreps may have
  * stored the shootout win as goals, so the view shows the score as MaxPreps has it with no overtime tag and no
- * "after overtime", and the game page says why (src/site/features/game/game-view.ts scoreNoteFor).
+ * "after overtime", and the game page says why (src/site/features/game/score-note.ts).
  *
  *  - `periods`: more than one overtime period recorded. Pleasant Valley 1, Chico 0 (Sep 2) has 3.
  *  - `margin`: one period recorded, but the game ended more than a goal apart, which a period that ends on the

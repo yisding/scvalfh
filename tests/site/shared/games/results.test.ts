@@ -485,8 +485,8 @@ describe('a corrected score that is not a shootout says where it is from (PR #12
     // The game page of the finished 2026 season (src/store/season/ is stubbed above; the view is loaded after it).
     const { buildGameViewOf } = await import('../../../../src/site/features/game/game-view');
     // Olympian 6, Sage Creek 0 (the Section's bracket sheet; MaxPreps has no score) and Helix 2, Bonita Vista 1.
-    expect(buildGameViewOf('dba373ca-9805-4eb4-a479-553059994aee')?.scoreNote, 'src/site/features/game/game-view.ts scoreNoteFor').toContain('The San Diego Section’s Division II bracket sheet');
-    expect(buildGameViewOf('3a37744f-8264-47f8-baa3-6c660b8e3892')?.scoreNote, 'src/site/features/game/game-view.ts scoreNoteFor').toContain('Cifsshome.org, the San Diego Section’s score listing');
+    expect(buildGameViewOf('dba373ca-9805-4eb4-a479-553059994aee')?.scoreNote, 'src/site/features/game/score-note.ts').toContain('The San Diego Section’s Division II bracket sheet');
+    expect(buildGameViewOf('3a37744f-8264-47f8-baa3-6c660b8e3892')?.scoreNote, 'src/site/features/game/score-note.ts').toContain('Cifsshome.org, the San Diego Section’s score listing');
   }, 120_000);
 });
 

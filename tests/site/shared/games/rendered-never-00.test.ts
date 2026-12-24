@@ -28,7 +28,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { buildGameViewOf, gameDescription, gameKicker, gameTitle } from '../../../../src/site/features/game/game-view';
+import { buildGameViewOf } from '../../../../src/site/features/game/game-view';
+import { gameDescription, gameKicker, gameTitle } from '../../../../src/site/features/game/game-sentences';
 import { GameLogRow } from '../../../../src/site/shared/games/GameLogRow';
 import { GameRow } from '../../../../src/site/shared/games/GameRow';
 import { getGames } from '../../../../src/store/season/games';
@@ -203,14 +204,15 @@ function defineCorpus(title: string, corpusName: CorpusName, proof: boolean) {
       vi.resetModules();
       const data = await importSeason();
       const model = await import('../../../../src/site/features/game/game-view');
+      const sentences = await import('../../../../src/site/features/game/game-sentences');
       const row = await import('../../../../src/site/shared/games/GameRow');
       const log = await import('../../../../src/site/shared/games/GameLogRow');
       corpus = {
         games: data.getGames(),
         buildGameViewOf: model.buildGameViewOf,
-        gameTitle: model.gameTitle,
-        gameDescription: model.gameDescription,
-        gameKicker: model.gameKicker,
+        gameTitle: sentences.gameTitle,
+        gameDescription: sentences.gameDescription,
+        gameKicker: sentences.gameKicker,
         GameRow: row.GameRow,
         GameLogRow: log.GameLogRow,
       };

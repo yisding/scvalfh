@@ -1,9 +1,16 @@
 import { dateTimeAttr } from '../../words/game-when';
 import { gameAddress } from '../../../store/season/venue';
-import type { JsonLdNode } from '../../metadata/structured-data';
-import { CONTEXT, GENDER, SPORT_NAME, absolute, cityAddress, teamNodeId } from '../../metadata/structured-data';
+import {
+  CONTEXT,
+  GENDER,
+  type JsonLdNode,
+  SPORT_NAME,
+  absolute,
+  cityAddress,
+  teamNodeId,
+} from '../../metadata/structured-data';
 import type { GameModel } from './game-view';
-import { gameDescription, gameTitle } from './game-view';
+import { gameDescription, gameTitle } from './game-sentences';
 
 /** One side of a game: a registry team by its `@id` and page, anyone else by name only (DESIGN §8). */
 function sideNode(side: GameModel['home']): JsonLdNode {

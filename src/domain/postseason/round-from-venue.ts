@@ -54,7 +54,7 @@ export const LOCATION_ROUND_HEADING: Readonly<Record<LocationRound, string>> = {
 /**
  * A tournament's label with the round its row names, when it names one: 'EAL Super Regional' + "Semi Final" →
  * 'EAL Super Regional semifinal'; "Senior Night" or no location → the label alone. The game page's kicker
- * (src/site/features/game/game-view.ts) and /playoffs' "This week" strip both call it, so they never disagree.
+ * (src/site/features/game/game-postseason.ts) and /playoffs' "This week" strip both call it, so they never disagree.
  */
 export function withLocationRound(label: string, text: string | null | undefined): string {
   const round = roundFromLocation(text);

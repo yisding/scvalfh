@@ -8,12 +8,8 @@ import GameStats from '../../../src/site/features/game/GameStats';
 import { GameSourceLine, ResultFlagConflict, SourceDisagreement } from '../../../src/site/features/game/GameSources';
 import SeasonSeries from '../../../src/site/features/game/SeasonSeries';
 import VarsityJvGame from '../../../src/site/features/levels/VarsityJvGame';
-import {
-  buildGameView,
-  gameDescription,
-  gameStaticParams,
-  gameTitle,
-} from '../../../src/site/features/game/game-view';
+import { buildGameView, gameStaticParams } from '../../../src/site/features/game/game-view';
+import { gameDescription, gameTitle } from '../../../src/site/features/game/game-sentences';
 import JsonLd from '../../../src/site/metadata/JsonLd';
 import { BUILD_INSTANT } from '../../../src/site/layout/build-instant';
 import LastUpdated from '../../../src/site/layout/LastUpdated';

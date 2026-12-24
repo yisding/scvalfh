@@ -24,7 +24,7 @@ import { textOf } from '../../../support/html-text';
 import { importSeason, type Season } from '../../../support/season';
 
 type Data = Season;
-type Model = typeof import('../../../../src/site/features/game/game-view');
+type Model = typeof import('../../../../src/site/features/game/game-view') & typeof import('../../../../src/site/features/game/game-sentences');
 type GameIds = typeof import('../../../../src/domain/games/game-id');
 
 interface Loaded {
@@ -44,7 +44,7 @@ let L: Loaded;
 async function loadModules(): Promise<Loaded> {
   vi.resetModules();
   const d = await importSeason();
-  const m = await import('../../../../src/site/features/game/game-view');
+  const m = { ...(await import('../../../../src/site/features/game/game-view')), ...(await import('../../../../src/site/features/game/game-sentences')) };
   const ids = await import('../../../../src/domain/games/game-id');
   const page = await import('../../../../app/game/[id]/page');
   const og = await import('../../../../app/game/[id]/opengraph-image');

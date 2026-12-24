@@ -1,12 +1,8 @@
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 
-import {
-  buildGameView,
-  gameKicker,
-  gameStaticParams,
-  type GameModel,
-} from './game-view';
+import { buildGameView, gameStaticParams, type GameModel } from './game-view';
+import { gameKicker } from './game-sentences';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_NAME } from '../../metadata/site';
 import { dateWithYear, timeOfDayPT } from '../../../core/dates';

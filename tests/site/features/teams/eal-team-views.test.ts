@@ -32,7 +32,7 @@ type View = typeof import('../../../../src/site/features/teams/team-view');
 type TeamsIndexView = typeof import('../../../../src/site/features/teams/teams-index-view');
 type Headlines = typeof import('../../../../src/site/features/teams/team-headlines');
 type Line = typeof import('../../../../src/site/features/playoffs/team-postseason-line');
-type GameViewModule = typeof import('../../../../src/site/features/game/game-view');
+type GameViewModule = typeof import('../../../../src/site/features/game/game-view') & typeof import('../../../../src/site/features/game/game-sentences');
 
 interface Loaded {
   d: Data;
@@ -68,7 +68,7 @@ async function load(snapshotPath: string): Promise<Loaded> {
   const v = await import('../../../../src/site/features/teams/team-view');
   const ti = await import('../../../../src/site/features/teams/teams-index-view');
   const th = await import('../../../../src/site/features/teams/team-headlines');
-  const gm = await import('../../../../src/site/features/game/game-view');
+  const gm = { ...(await import('../../../../src/site/features/game/game-view')), ...(await import('../../../../src/site/features/game/game-sentences')) };
   const teamPage = await import('../../../../app/teams/[slug]/page');
   const gamePage = await import('../../../../app/game/[id]/page');
   const { GameElsewhere } = await import('../../../../src/site/features/game/GameSources');
@@ -228,8 +228,8 @@ describe('the 9/28 Chico-Davis game page (decider SO, no stored tally)', () => {
     expect(game.shootout, 'the fixture ledger’s result (src/domain/corrections/): the tally on MaxPreps’ game page').toEqual({ home: 2, away: 1 });
     const model = eal.gm.buildGameViewOf(game.contestId)!;
     const title = eal.gm.gameTitle(model);
-    expect(title.startsWith('Chico 1, Davis 1 (SO)'), `src/site/features/game/game-view.ts gameTitle: ${title}`).toBe(true);
-    expect(eal.gm.gameKicker(model), 'src/site/features/game/game-view.ts gameKicker').toContain('SO');
+    expect(title.startsWith('Chico 1, Davis 1 (SO)'), `src/site/features/game/game-sentences.ts gameTitle: ${title}`).toBe(true);
+    expect(eal.gm.gameKicker(model), 'src/site/features/game/game-sentences.ts gameKicker').toContain('SO');
     // The tally is recorded from a cited source, so the note says where each number is from.
     expect(model.scoreNote, 'src/site/features/game/game-view.ts scoreNote').toMatch(
       /^MaxPreps’ page for the game, read Nov 14, 2026: level 1-1 at the final, shootout column Chico 2, Davis 1; .*\. This site shows the goals in play, 1–1, and the tally apart\.$/,
@@ -358,7 +358,7 @@ describe('a Super Regional game (tag league-postseason)', () => {
     const text = textOf(await withTag.renderGame(tagged.contestId));
     expect(text, 'app/game/[id]/page.tsx').toContain('Super Regional game — it does not count in the league table.');
     expect(text, 'app/game/[id]/page.tsx').not.toMatch(/\bCCS\b/);
-    expect(withTag.gm.gameDescription(model), 'src/site/features/game/game-view.ts gameDescription').toContain(
+    expect(withTag.gm.gameDescription(model), 'src/site/features/game/game-sentences.ts gameDescription').toContain(
       'an EAL Super Regional game',
     );
   });

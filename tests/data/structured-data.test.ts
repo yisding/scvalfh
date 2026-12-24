@@ -14,7 +14,7 @@ import { stubCorpusSnapshot } from '../support/helpers';
 import { importSeason, type Season } from '../support/season';
 
 type StructuredData = typeof import('../../src/site/metadata/structured-data') & typeof import('../../src/site/features/game/game-json-ld');
-type GameView = typeof import('../../src/site/features/game/game-view');
+type GameView = typeof import('../../src/site/features/game/game-view') & typeof import('../../src/site/features/game/game-sentences');
 type Data = Season;
 
 let sd: StructuredData;
@@ -25,7 +25,7 @@ stubCorpusSnapshot('all-2026-10-02');
 
 beforeAll(async () => {
   sd = { ...(await import('../../src/site/metadata/structured-data')), ...(await import('../../src/site/features/game/game-json-ld')) };
-  gv = await import('../../src/site/features/game/game-view');
+  gv = { ...(await import('../../src/site/features/game/game-view')), ...(await import('../../src/site/features/game/game-sentences')) };
   data = await importSeason();
 }, 600_000);
 
