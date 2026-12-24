@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 
 import * as format from '../../../src/catalog/sports/deciders';
-import { leagueSportWords } from '../../../src/catalog/leagues/leagues';
+import { leagueSportWords } from '../../../src/catalog/leagues/league-names';
 import { FIELD_STAT_KEYS, GOALIE_STAT_KEYS } from '../../../src/domain/players/player-stats-schema';
 import * as season from '../../../src/catalog/sports/current-season';
 import { CCS_ICAL_URL } from '../../../src/ingest/sources/ccs';

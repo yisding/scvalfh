@@ -22,7 +22,7 @@
 
 import { datesAtLocal } from '../../core/dates';
 import { teamsidelineContestId, teamsidelinePlayoffContestId } from '../../domain/games/game-id';
-import { resolveTeam } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { Game, GameSide, StreetAddress } from '../../model/game';
 import type { Team } from '../../model/team';
 import { seasonDate, type TeamsidelineGame as Row, type TeamsidelinePage, type TeamsidelineSide } from './teamsideline';

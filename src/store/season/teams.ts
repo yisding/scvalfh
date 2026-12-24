@@ -3,7 +3,8 @@
  */
 
 import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
-import { LEAGUES, divisionHeading, getSection } from '../../catalog/leagues/leagues';
+import { LEAGUES, getSection } from '../../catalog/leagues/leagues';
+import { divisionHeading } from '../../catalog/leagues/league-names';
 import type { SearchIndex } from '../../catalog/teams/team-search';
 import { buildSearchIndex } from '../../catalog/teams/team-search';
 import { getTeamById, getTeamBySlug } from '../../catalog/teams/teams';

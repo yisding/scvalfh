@@ -1,14 +1,15 @@
 /**
- * src/catalog/leagues/leagues.ts and lib/league-config: what a league's configuration has to satisfy. assertLeagues() runs at import
+ * src/catalog/leagues/: what a league's configuration has to satisfy. assertLeagues() runs at import
  * and refuses a config that breaks a rule; each test here breaks one rule on the live config (expectViolation), reads
  * the refusal, and puts the config back. The lookups are held for every league and division of the config, whatever
- * they are: no test here pins a league's own values, which lib/league-config states once.
+ * they are: no test here pins a league's own values, which src/catalog/leagues/config/ states once.
  *
  * What the configured strings may say is tests/catalog/leagues/league-copy-rules.test.ts.
  */
 
 import { describe, expect, it } from 'vitest';
 
+import { ConfigError } from '../../../src/core/config-error';
 import { DATA_QUALITY } from '../../../src/catalog/leagues/config/data-quality';
 import { DEFAULT_REGION, REGIONS, SECTIONS, requireCcs } from '../../../src/catalog/leagues/config/sections';
 import type { LeagueConfig, SectionConfig } from '../../../src/catalog/leagues/config/shape';
@@ -18,13 +19,7 @@ import {
   INDEPENDENT_LEAGUES,
   LEAGUES,
   LEAGUE_IDS,
-  RESERVED_SEGMENTS,
-  assertLeagues,
-  divisionDisplay,
-  divisionHeading,
-  divisionLabel,
   divisionsOf,
-  drawNumberOf,
   findDivision,
   findLeague,
   getDivision,
@@ -33,16 +28,21 @@ import {
   getSection,
   isLeagueId,
   isSingleDivision,
-  ladderFor,
-  ladderRung,
   leagueOfDivision,
   leagueStandingsUrl,
   leaguesInRegion,
   regionOf,
   sectionsInRegion,
+} from '../../../src/catalog/leagues/leagues';
+import { RESERVED_SEGMENTS, assertLeagues } from '../../../src/catalog/leagues/assert-leagues';
+import { divisionDisplay, divisionHeading, divisionLabel } from '../../../src/catalog/leagues/league-names';
+import {
+  drawNumberOf,
+  ladderFor,
+  ladderRung,
   statusesOf,
   tiebreakChainFor,
-} from '../../../src/catalog/leagues/leagues';
+} from '../../../src/catalog/leagues/league-rules';
 import type { PlayoffStatus, TiebreakStage } from '../../../src/model/standings';
 import type { RegionId } from '../../../src/model/ids';
 
@@ -62,6 +62,7 @@ function expectViolation(mutate: () => () => void, message: RegExp): void {
   const restore = mutate();
   try {
     expect(() => assertLeagues()).toThrow(message);
+    expect(() => assertLeagues()).toThrow(ConfigError);
   } finally {
     restore();
   }

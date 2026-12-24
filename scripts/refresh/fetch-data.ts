@@ -19,12 +19,13 @@
  *                                            --no-cifss
  *
  * Modules load inside main() so that a config or registry invariant failing at import
- * (assertLeagues / assertRegistry, §7.5 run-abort trigger 2) is reported as an abort, not a crash.
+ * (assertLeagues / assertRegistry, a ConfigError) is reported as an abort, not a crash.
  */
 
 import { runCliIfMain } from '../lib/cli';
 
 export async function main(argv: readonly string[]): Promise<number> {
+  const { ConfigError } = await import('../../src/core/config-error');
   const { RunAbort } = await import('../../src/ingest/pipeline/contract');
   try {
     const run = await import('../../src/ingest/pipeline/run');
@@ -49,7 +50,7 @@ export async function main(argv: readonly string[]): Promise<number> {
     return 0;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    if (err instanceof RunAbort || /^src\/catalog\/(leagues\/leagues|teams\/teams)\.ts: /.test(message)) {
+    if (err instanceof RunAbort || err instanceof ConfigError) {
       console.error(`ABORT (previous snapshot kept): ${message}`);
     } else {
       console.error(`FAILED: ${message}`);

@@ -18,7 +18,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { leagueOfDivision } from '../../catalog/leagues/leagues';
 import { bundleFileOf, bundledDivisions } from '../../catalog/leagues/official-documents';
-import { resolveOfficialName } from '../../catalog/teams/teams';
+import { resolveOfficialName } from '../../catalog/teams/resolve-team';
 import { dateKey } from '../../core/schema-primitives';
 import { officialFixtureId } from '../../domain/games/official-fixture-id';
 import { OFFICIAL_SOURCE_IDS } from '../../model/ids';

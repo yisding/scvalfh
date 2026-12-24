@@ -24,7 +24,8 @@ import { gamePairKey } from './sblive-crosscheck';
 import { byDateKey } from '../../domain/games/game-order';
 import { dayNumber } from '../../core/dates';
 import { cifssListingUrl, type CifssRow, type CifssSide } from '../sources/cifss';
-import { getTeamBySlug, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { sideJoinKey, unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { CifssConflictRow, CifssCrossCheck, CifssOnlyRow } from '../../model/run-report';
 import type { Game } from '../../model/game';
 

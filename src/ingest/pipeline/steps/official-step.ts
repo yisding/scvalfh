@@ -40,7 +40,8 @@ import {
 import { postseasonTag } from '../../../domain/games/classify';
 import { unknownFixtureMoves } from '../../crosscheck/backfill';
 import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
-import { LEAGUES, divisionDisplay, divisionHeading } from '../../../catalog/leagues/leagues';
+import { LEAGUES } from '../../../catalog/leagues/leagues';
+import { divisionDisplay, divisionHeading } from '../../../catalog/leagues/league-names';
 import { googleDocTextUrl, readLiveBvalSchedule } from '../../official/bval-live';
 import { applyOfficialDecision, decideOfficialMatches, officialDecisionOf, type MatchResult, type OfficialDecision } from '../../official/match';
 import { loadBundledFixtures } from '../../official/official-schema';

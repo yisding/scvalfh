@@ -41,7 +41,7 @@ import {
 import { bundledDivisions } from '../../src/catalog/leagues/official-documents';
 import { officialFixtureId } from '../../src/domain/games/official-fixture-id';
 import { assertDoubleRoundRobin } from '../../src/ingest/official/validate';
-import { resolveOfficialName } from '../../src/catalog/teams/teams';
+import { resolveOfficialName } from '../../src/catalog/teams/resolve-team';
 import type { LeagueId } from '../../src/model/ids';
 import { runCliIfMain } from '../lib/cli';
 

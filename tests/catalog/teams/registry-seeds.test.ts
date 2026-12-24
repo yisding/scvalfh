@@ -1,5 +1,5 @@
 /**
- * lib/registry/* is a transcription of the five verified registry seeds in tests/fixtures/seeds/
+ * src/catalog/teams/registry/* is a transcription of the five verified registry seeds in tests/fixtures/seeds/
  * (CCS, NCS, the Northern Section's EAL, and for Southern California the Southern Section's Sunset and
  * its five independents, and the San Diego Section's City, North County and Metro conferences). The
  * SS seed file holds the Sunset eight and then the five independents; TEAMS (LEAGUES order) puts the
@@ -97,7 +97,7 @@ const COPIED = [
   'vnnSiteId',
 ] as const;
 
-describe('registry seeds: lib/registry/* equals tests/fixtures/seeds/*.json', () => {
+describe('registry seeds: src/catalog/teams/registry/* equals tests/fixtures/seeds/*.json', () => {
   it('has the same 102 teams in the same order (SCVAL, BVAL, PCAL from the CCS seed; MCAL from the NCS seed; EAL from the NS seed; Sunset and the independents from the SS seed; City, North County, Metro from the SDS seed)', () => {
     expect(CCS_JSON).toHaveLength(34);
     expect(NCS_JSON).toHaveLength(9);

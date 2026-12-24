@@ -1,5 +1,6 @@
 /**
- * Which divisions publish a schedule document, and where it is: `DivisionConfig.official`, read by division and by league.
+ * Which divisions publish a schedule document, and where it is: `DivisionConfig.official`, read by division and by
+ * league. Reading the document itself is src/ingest/official/.
  */
 
 import type { DivisionId, LeagueId } from '../../model/ids';
@@ -34,7 +35,17 @@ export function bundleFileOf(leagueId: LeagueId): string | null {
   const files = [...new Set(bundledDivisions(leagueId).map((d) => d.official.bundledFile))];
   if (files.length === 0) return null;
   if (files.length > 1 || files[0] === null) {
-    throw new Error(`src/ingest/official/official-schema.ts: ${leagueId} bundled divisions do not share one bundledFile`);
+    throw new Error(`src/catalog/leagues/official-documents.ts: ${leagueId} bundled divisions do not share one bundledFile`);
   }
   return files[0];
+}
+
+/**
+ * True where the division's league publishes no schedule document at all (official mode 'none' with no
+ * `scheduleUrl`: the EAL, the Sunset, the San Diego leagues, the LA independents). False for a division with a
+ * transcribed schedule, and for one whose league publishes a schedule this site does not copy (soccer's WCAL and
+ * WBAL), so no copy says such a league "publishes no schedule".
+ */
+export function publishesNoSchedule(d: DivisionConfig): boolean {
+  return d.official.mode === 'none' && d.official.scheduleUrl === undefined;
 }

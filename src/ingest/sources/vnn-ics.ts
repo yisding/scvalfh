@@ -19,7 +19,8 @@
 
 import { localDateKey, toLocalTimestamp } from '../../core/dates';
 import { GENDER_NAME, SPORT } from '../../catalog/sports/current';
-import { resolveTeam, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
+import { sideJoinKey, unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { Game, StreetAddress } from '../../model/game';
 import type { TeamSlug } from '../../model/ids';
 import { icsLine, unfoldIcs } from './http';

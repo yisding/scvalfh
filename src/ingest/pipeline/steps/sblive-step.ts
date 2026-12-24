@@ -55,7 +55,8 @@ import {
   type SbliveGame,
 } from '../../sources/sblive';
 import { getLeague } from '../../../catalog/leagues/leagues';
-import { getTeamBySlug, teamsInLeague, unorderedPairKey } from '../../../catalog/teams/teams';
+import { getTeamBySlug, teamsInLeague } from '../../../catalog/teams/teams';
+import { unorderedPairKey } from '../../../catalog/teams/team-keys';
 import type { Game, OfficialFixture } from '../../../model/game';
 import type { LeagueId, TeamSlug } from '../../../model/ids';
 import type { SbliveCrossCheck, SourceStatus } from '../../../model/run-report';

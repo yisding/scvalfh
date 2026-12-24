@@ -21,7 +21,9 @@
 
 import { SEASON_CALENDAR_YEAR } from '../../catalog/sports/current-season';
 import { SPORT } from '../../catalog/sports/current';
-import { getTeamBySlug, normalizeTeamKey, resolveTeam } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { normalizeTeamKey } from '../../catalog/teams/team-keys';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { Team } from '../../model/team';
 import type { TeamSlug } from '../../model/ids';
 import { htmlUnescape } from './http';

@@ -20,7 +20,7 @@ import {
 import type { NoteCredit } from '../../../../src/domain/players/note-stats';
 import type { BoxScore } from '../../../../src/domain/players/player-stats-schema';
 import { SHOOTOUT_NOTE } from '../../../../src/domain/postseason/league-tournament';
-import { resolveTeam } from '../../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../../src/catalog/teams/resolve-team';
 import { game } from '../../../support/game-builder';
 import { textOf } from '../../../support/html-text';
 

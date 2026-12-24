@@ -4,7 +4,8 @@
 
 import { REGIONS, SECTIONS } from '../../catalog/leagues/config/sections';
 import type { LeagueConfig, RegionConfig, SectionConfig } from '../../catalog/leagues/config/shape';
-import { LEAGUES, TOURNAMENT_LEAGUE_IDS, divisionHeading, getSection } from '../../catalog/leagues/leagues';
+import { LEAGUES, TOURNAMENT_LEAGUE_IDS, getSection } from '../../catalog/leagues/leagues';
+import { divisionHeading } from '../../catalog/leagues/league-names';
 import type { DivisionId, LeagueId, RegionId, SectionId } from '../../model/ids';
 import type { LeagueHealth } from '../../model/run-report';
 import type { Team } from '../../model/team';

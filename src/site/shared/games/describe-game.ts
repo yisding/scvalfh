@@ -31,12 +31,12 @@ import { timeOfDay } from '../../../core/dates';
 import type { SectionConfig, ShootoutInference } from '../../../catalog/leagues/config/shape';
 import {
   LEAGUES,
-  divisionHeading,
   findDivision,
   findLeague,
   getSection,
   leagueOfDivision,
 } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { isOfficialContestId } from '../../../domain/games/game-id';
 import { pairingRoundOf } from '../../../store/season/postseason-round-label';
 import { resolveResult } from '../../../domain/results/result';

@@ -30,7 +30,8 @@ import { byDateKey } from '../../domain/games/game-order';
 import { dayNumber } from '../../core/dates';
 import { isSbliveContestId, sbliveContestId } from '../../domain/games/game-id';
 import { sblivePairKey, type SbliveGame, type SbliveSide } from '../sources/sblive';
-import { getTeamBySlug, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { sideJoinKey, unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { BackfillRow, SbliveCrossCheck, ScoreConflictRow, SbliveOnlyRow } from '../../model/run-report';
 import type { Game } from '../../model/game';
 

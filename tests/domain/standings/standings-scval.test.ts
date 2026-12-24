@@ -12,7 +12,8 @@ import {
 } from '../../../src/domain/standings/ladder';
 import { missingOfficialResults } from '../../../src/domain/standings/missing';
 import { leaguePairings } from '../../../src/domain/standings/pairings';
-import { TEAMS, resolveTeam, teamsInLeague } from '../../../src/catalog/teams/teams';
+import { TEAMS, teamsInLeague } from '../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../src/catalog/teams/resolve-team';
 import type { Game } from '../../../src/model/game';
 import type { Standing } from '../../../src/model/standings';
 import { game } from '../../support/game-builder';

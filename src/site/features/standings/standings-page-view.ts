@@ -32,13 +32,9 @@ import { recordString } from '../../../domain/games/record-words';
 import { shortDate } from '../../../core/dates';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
 import type { RegionConfig } from '../../../catalog/leagues/config/shape';
-import {
-  getLeague,
-  isIndependentLeague,
-  leagueOfDivision,
-  leaguePlayStarts,
-  standaloneName,
-} from '../../../catalog/leagues/leagues';
+import { getLeague, isIndependentLeague, leagueOfDivision } from '../../../catalog/leagues/leagues';
+import { leaguePlayStarts } from '../../../catalog/leagues/league-rules';
+import { standaloneName } from '../../../catalog/leagues/league-names';
 import type { DivisionId, LeagueId, RegionId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import {

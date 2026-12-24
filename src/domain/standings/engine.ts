@@ -34,14 +34,10 @@ import { recordString } from '../games/record-words';
 import { sideOutcome } from '../games/score';
 import { winPct as pctString } from '../../core/words';
 import type { LeagueConfig, LeagueRules } from '../../catalog/leagues/config/shape';
-import {
-  LEAGUES,
-  PLACE_VS_STAGES,
-  UNCOMPUTABLE_STAGES,
-  divisionLabel,
-  drawNumberOf,
-  tiebreakChainFor,
-} from '../../catalog/leagues/leagues';
+import { LEAGUES } from '../../catalog/leagues/leagues';
+import { PLACE_VS_STAGES, UNCOMPUTABLE_STAGES } from '../../catalog/leagues/stages';
+import { divisionLabel } from '../../catalog/leagues/league-names';
+import { drawNumberOf, tiebreakChainFor } from '../../catalog/leagues/league-rules';
 import { TEAMS, getTeamById, teamsInDivision } from '../../catalog/teams/teams';
 import type {
   ComputedRecord,

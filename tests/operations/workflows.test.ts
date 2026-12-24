@@ -24,7 +24,7 @@ import { NITQ_SEASON } from '../../src/domain/tournaments/nitq-season';
 import { festivalCrons } from '../../src/domain/tournaments/event-crons';
 import { lastUpdatedUrl } from '../../src/ingest/sources/tourneymachine';
 
-import { seasonWindowBounds } from '../../src/catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
 import { REPO } from '../support/helpers';
 
 const read = (name: string) => readFileSync(path.join(REPO, '.github', 'workflows', name), 'utf8');

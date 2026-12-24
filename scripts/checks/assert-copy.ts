@@ -118,12 +118,12 @@ import {
   SECTION_PLAYOFFS_LEAGUE_IDS,
   TOURNAMENT_LEAGUE_IDS,
   UNBRACKETED_LEAGUE_IDS,
-  divisionLabel,
   getLeague,
   getSection,
   isSingleDivision,
   regionOf,
 } from '../../src/catalog/leagues/leagues';
+import { divisionLabel } from '../../src/catalog/leagues/league-names';
 import type { LeagueId } from '../../src/model/ids';
 import {
   EAL_SCHOOL_CLAIM,

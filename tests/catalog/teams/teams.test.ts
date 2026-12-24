@@ -2,10 +2,17 @@ import { describe, expect, it } from 'vitest';
 
 import { ALL_DIVISIONS, LEAGUES } from '../../../src/catalog/leagues/leagues';
 import {
-  ACRONYM_COLLISIONS, TEAMS, getTeamById, getTeamBySlug, isRegistryTeamId,
-  isWithdrawnSchool, normalizeTeamKey, onPrimaryInk, resolveOfficialName, resolveTeam,
-  sideJoinKey, teamOfSide, teamsInLeague, unorderedPairKey,
+  TEAMS,
+  getTeamById,
+  getTeamBySlug,
+  isRegistryTeamId,
+  teamOfSide,
+  teamsInLeague,
 } from '../../../src/catalog/teams/teams';
+import { ACRONYM_COLLISIONS } from '../../../src/catalog/teams/alias-index';
+import { isWithdrawnSchool, resolveOfficialName, resolveTeam } from '../../../src/catalog/teams/resolve-team';
+import { normalizeTeamKey, sideJoinKey, unorderedPairKey } from '../../../src/catalog/teams/team-keys';
+import { onPrimaryInk } from '../../../src/catalog/teams/monogram-ink';
 
 /**
  * FROZEN (SPEC §0.3): the 15 SCVAL slugs, abbrs, MaxPreps ids, names and division memberships.

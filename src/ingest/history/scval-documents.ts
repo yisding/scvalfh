@@ -23,7 +23,8 @@ import { recaseName } from '../../domain/names/confirmed-spellings';
 import { HttpClient } from '../sources/http';
 import { hasPdftotext, parseStandingsPdfText, pdfToText } from '../sources/scval-pdf';
 import { SPORT_SEASON } from '../../catalog/sports/current';
-import { resolveTeam, teamsInLeague } from '../../catalog/teams/teams';
+import { teamsInLeague } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
 import { BUILT_BY } from '../pipeline/built-by';
 
 /** One row of the transcription: [player, school, position, year], each as printed. */

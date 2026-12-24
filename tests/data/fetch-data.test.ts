@@ -18,7 +18,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { ALL_DIVISIONS, LEAGUES, getLeague, seasonWindowBounds } from '../../src/catalog/leagues/leagues';
+import { ALL_DIVISIONS, LEAGUES, getLeague } from '../../src/catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
 import type { SnapshotMeta } from '../../src/ingest/pipeline/contract';
 import { readManifest } from '../../src/ingest/pipeline/corpus';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';

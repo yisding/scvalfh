@@ -39,7 +39,7 @@ import { getTeamsGrouped } from '../../../store/season/leagues';
 import { dateWithYear } from '../../../core/dates';
 import { listWords, plural } from '../../../core/words';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
-import { leagueHeading } from '../../../catalog/leagues/leagues';
+import { leagueHeading } from '../../../catalog/leagues/league-names';
 import { getEnrichedTeamRoster, getRosterEnrichment, getRosters } from '../../../store/players/rosters';
 import { getJvRoster } from '../../../store/levels/jv-rosters';
 import type { RegionId, TeamSlug } from '../../../model/ids';

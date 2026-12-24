@@ -29,7 +29,7 @@ import { roundSiteOf } from '../../domain/postseason/round-site';
 import { unswapHost } from '../../domain/corrections/host-correction';
 import { overtimeDecider, unadjudicated, uncorrected, withoutReadTally } from '../../domain/results/result';
 import { SPORT_ID } from '../../catalog/sports/current';
-import { resolveTeam } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { Game, GameSide, Outcome } from '../../model/game';
 import type { Snapshot } from '../../model/snapshot';
 import { attachEditorClaims, type EditorView } from './editor';

@@ -32,7 +32,8 @@ import {
 import { isOfficialJvContestId } from '../../../domain/levels/jv-official';
 import type { JvClassification } from '../../../domain/levels/jv-standings';
 import { jvOutsideTeamByMaxprepsId, type JvSlotTeam } from '../../../domain/levels/jv-teams';
-import { divisionHeading, getLeague, isSingleDivision, leagueOfDivision, regionOf } from '../../../catalog/leagues/leagues';
+import { getLeague, isSingleDivision, leagueOfDivision, regionOf } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { finalsRecord } from '../../../domain/results/finals-record';
 import { SPORT } from '../../../catalog/sports/current';
 import { getTeamBySlug } from '../../../catalog/teams/teams';

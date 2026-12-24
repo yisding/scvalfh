@@ -23,7 +23,7 @@ import {
   type BracketPath,
 } from '../../../../src/site/shared/brackets/bracket-model';
 import { CCS, requireCcs } from '../../../../src/catalog/leagues/config/sections';
-import { resolveTeam } from '../../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../../src/catalog/teams/resolve-team';
 import type { CcsPlayoffs } from '../../../../src/model/postseason';
 import type { Game } from '../../../../src/model/game';
 import { ccsGames2025, ccsSeeds2025, unplayed } from '../../../fixtures/ccs/bracket-2025';

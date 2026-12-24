@@ -6,7 +6,7 @@
  * doubleheader) are told apart by a `~2`, `~3` suffix in minting order. Never published. Pure.
  */
 
-import { sideJoinKey } from '../../catalog/teams/teams';
+import { sideJoinKey } from '../../catalog/teams/team-keys';
 import type { GameSide } from '../../model/game';
 import type { FixtureId } from './types';
 

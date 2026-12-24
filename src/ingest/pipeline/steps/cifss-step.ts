@@ -20,7 +20,9 @@ import {
   type CifssRow,
   type CifssSectionKey,
 } from '../../sources/cifss';
-import { getTeamById, resolveTeam, sideJoinKey, unorderedPairKey } from '../../../catalog/teams/teams';
+import { getTeamById } from '../../../catalog/teams/teams';
+import { resolveTeam } from '../../../catalog/teams/resolve-team';
+import { sideJoinKey, unorderedPairKey } from '../../../catalog/teams/team-keys';
 import type { CifssCrossCheck, SourceStatus } from '../../../model/run-report';
 import { carriedFromOf, type PipelineContext, type RunState } from '../ledger';
 import { classifyFetchError } from '../read';

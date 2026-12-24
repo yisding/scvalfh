@@ -1,6 +1,7 @@
 /** A league's postseason pairings (SPEC §5.7), seated from the computed standings. */
 
-import { getLeague, inPairingWindow } from '../../catalog/leagues/leagues';
+import { getLeague } from '../../catalog/leagues/leagues';
+import { inPairingWindow } from '../../catalog/leagues/league-rules';
 import type { CrossoverSeat, LeaguePairing } from '../../model/postseason';
 import type { DivisionId, LeagueId } from '../../model/ids';
 import type { Game } from '../../model/game';

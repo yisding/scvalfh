@@ -2,7 +2,7 @@ import { ordersByRecord } from '../../../../domain/standings/order';
 import { EMPTY_RECORD } from '../../../words/score-words';
 import SectionHeader from '../../../ui/SectionHeader';
 import { listWords, numberWord } from '../../../../core/words';
-import { leagueHeading } from '../../../../catalog/leagues/leagues';
+import { leagueHeading } from '../../../../catalog/leagues/league-names';
 import { leagueRef, type AboutStandings } from '../about-view';
 import LeagueRules from '../LeagueRules';
 

@@ -8,7 +8,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { divisionHeading, getLeague } from '../../../src/catalog/leagues/leagues';
+import { getLeague } from '../../../src/catalog/leagues/leagues';
+import { divisionHeading } from '../../../src/catalog/leagues/league-names';
 import { PICKER_BREAKS, pickerName, pinLabel } from '../../../src/site/words/pin-label';
 import { TEAMS } from '../../../src/catalog/teams/teams';
 import { width } from '../../support/text-metrics';

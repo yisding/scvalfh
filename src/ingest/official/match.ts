@@ -23,9 +23,12 @@
  */
 
 import { postseasonTag } from '../../domain/games/classify';
-import { divisionLabel, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
+import { getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
+import { divisionLabel } from '../../catalog/leagues/league-names';
 import { dayDiff, monthDay, shiftDateKey, shortDate } from '../../core/dates';
-import { getTeamBySlug, resolveTeam, sideJoinKey, teamOfSide, unorderedPairKey } from '../../catalog/teams/teams';
+import { getTeamBySlug, teamOfSide } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
+import { sideJoinKey, unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { ContestId, DivisionId, TeamSlug } from '../../model/ids';
 import type { Game, GameSide, OfficialFixture, OfficialStamp } from '../../model/game';
 

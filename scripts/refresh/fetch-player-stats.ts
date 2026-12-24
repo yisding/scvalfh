@@ -85,7 +85,8 @@ import {
 } from '../../src/ingest/team-files/team-scope';
 import { droppedTeams, loadPreviousOrFail, prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
 import { readBoxScores, readGameRows, type BoxScoreSource } from '../../src/ingest/team-files/box-scores';
-import { INDEPENDENT_LEAGUES, LEAGUES_PROPER, seasonWindowBounds } from '../../src/catalog/leagues/leagues';
+import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
 import { teamsCreditedByNotes } from '../../src/domain/players/note-stats';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
 import {

@@ -10,6 +10,7 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { normalizeTeamKey } from '../../src/catalog/teams/team-keys';
 import { REPO } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'sblive', 'winter-2026-11-21');
@@ -110,7 +111,7 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
 
     it('never resolves a statewide namesake by name', () => {
       for (const name of c.namesakes) {
-        expect(m.sblive.STATEWIDE_AMBIGUOUS.has(m.teams.normalizeTeamKey(name)), name).toBe(true);
+        expect(m.sblive.STATEWIDE_AMBIGUOUS.has(normalizeTeamKey(name)), name).toBe(true);
         expect(m.sblive.resolveSbliveSide({ name }), name).toMatchObject({ slug: null, refused: 'ambiguous-name' });
       }
       expect(m.sblive.STATEWIDE_AMBIGUOUS.size).toBe(c.namesakes.length);

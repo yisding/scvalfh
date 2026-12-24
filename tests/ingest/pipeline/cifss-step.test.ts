@@ -17,7 +17,7 @@ import { stepCifss } from '../../../src/ingest/pipeline/steps/cifss-step';
 import { resourceUrl } from '../../../src/ingest/pipeline/transport';
 import { CIFSS_SECTIONS } from '../../../src/ingest/sources/cifss';
 import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps';
-import { resolveTeam } from '../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../src/catalog/teams/resolve-team';
 import type { CifssCrossCheck } from '../../../src/model/run-report';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

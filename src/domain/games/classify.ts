@@ -29,7 +29,8 @@
 
 import { CCS, ccsFirstDay } from '../../catalog/leagues/config/sections';
 import type { LeagueConfig, OutsideTournamentConfig } from '../../catalog/leagues/config/shape';
-import { LEAGUES, inPairingWindow, outsideTournamentOf } from '../../catalog/leagues/leagues';
+import { LEAGUES, outsideTournamentOf } from '../../catalog/leagues/leagues';
+import { inPairingWindow } from '../../catalog/leagues/league-rules';
 import { teamOfSide } from '../../catalog/teams/teams';
 import type { DivisionId, LeagueId } from '../../model/ids';
 import type { Game, PostseasonTag } from '../../model/game';

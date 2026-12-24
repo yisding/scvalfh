@@ -33,7 +33,8 @@ import { ALL_DIVISIONS, getDivision, leagueOfDivision } from '../../catalog/leag
 import { officialDocumentOf } from '../../catalog/leagues/official-documents';
 import { officialFixtureId } from '../../domain/games/official-fixture-id';
 import { SPORT_SEASONS, seasonSpan, seasonStartYear } from '../../catalog/sports/all-seasons';
-import { isWithdrawnSchool, resolveOfficialName, resolveTeam, teamsInDivision } from '../../catalog/teams/teams';
+import { teamsInDivision } from '../../catalog/teams/teams';
+import { isWithdrawnSchool, resolveOfficialName, resolveTeam } from '../../catalog/teams/resolve-team';
 import type { DivisionId, TeamSlug } from '../../model/ids';
 import type { Game, OfficialFixture } from '../../model/game';
 import { HttpClient, type HttpClientOptions } from './http';

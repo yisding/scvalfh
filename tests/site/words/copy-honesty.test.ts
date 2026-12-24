@@ -45,6 +45,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { divisionLabel } from '../../../src/catalog/leagues/league-names';
 import {
   EAL_SCHOOL_CLAIM,
   RED_BLUFF_STATUS_CLAIM,
@@ -366,7 +367,7 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
     const banned: string[] = [];
     for (const l of leagues.LEAGUES) {
       if (!leagues.isSingleDivision(l.id)) continue;
-      banned.push(`${l.shortName} Division`, ...l.divisions.map((d) => `${leagues.divisionLabel(d.id)} Division`));
+      banned.push(`${l.shortName} Division`, ...l.divisions.map((d) => `${divisionLabel(d.id)} Division`));
     }
     expect(banned, 'src/catalog/leagues/leagues.ts: single-division leagues').toEqual(
       expect.arrayContaining(['PCAL Division', 'MCAL Division', 'EAL Division']),

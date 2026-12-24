@@ -2,7 +2,8 @@ import type { StandingContext } from '../../../../store/season/standings';
 import { EM_DASH } from '../../../../core/words';
 import { placeWords } from '../../../words/place-words';
 import { recordWords } from '../../../../domain/games/record-words';
-import { divisionHeading, leagueOfDivision } from '../../../../catalog/leagues/leagues';
+import { leagueOfDivision } from '../../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../../catalog/leagues/league-names';
 import type { DivisionId, TeamSlug } from '../../../../model/ids';
 import type { Standing } from '../../../../model/standings';
 

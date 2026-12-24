@@ -22,7 +22,8 @@ import { longDate, shortDate } from '../../../src/core/dates';
 import { plural } from '../../../src/core/words';
 import { hasHistory } from '../../../src/store/history/history';
 import { scoresDayHref } from '../../../src/catalog/sports/home';
-import { getLeague, leagueSportWords, standingsLabel } from '../../../src/catalog/leagues/leagues';
+import { getLeague } from '../../../src/catalog/leagues/leagues';
+import { leagueSportWords, standingsLabel } from '../../../src/catalog/leagues/league-names';
 import { SPORT } from '../../../src/catalog/sports/current';
 import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../src/catalog/sports/current-season';
 

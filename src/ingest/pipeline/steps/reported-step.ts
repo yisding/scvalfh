@@ -18,10 +18,12 @@
  * `partial` with a reason sentence.
  */
 
-import { divisionLabel, getLeague } from '../../../catalog/leagues/leagues';
+import { getLeague } from '../../../catalog/leagues/leagues';
+import { divisionLabel } from '../../../catalog/leagues/league-names';
 import { StandingsResponseSchema, type StandingsRow } from '../../sources/maxpreps';
 import { toReportedRecord } from '../../../domain/standings/engine';
-import { resolveTeam, teamsInDivision } from '../../../catalog/teams/teams';
+import { teamsInDivision } from '../../../catalog/teams/teams';
+import { resolveTeam } from '../../../catalog/teams/resolve-team';
 import type { DivisionConfig } from '../../../catalog/leagues/config/shape';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';

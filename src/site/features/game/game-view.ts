@@ -39,15 +39,13 @@ import { gameHref } from '../../../domain/games/game-id';
 import { gameSlug } from '../../../domain/games/game-slug';
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import {
-  divisionDisplay,
-  divisionHeading,
   findDivision,
   findLeague,
   getLeague,
   getSection,
   leagueOfDivision,
-  leagueSportWords,
 } from '../../../catalog/leagues/leagues';
+import { divisionDisplay, divisionHeading, leagueSportWords } from '../../../catalog/leagues/league-names';
 import { SHOOTOUT_NOTE, mayHideShootout } from '../../../domain/postseason/league-tournament';
 import { withLocationRound } from '../../../domain/postseason/round-from-venue';
 import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';

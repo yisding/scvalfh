@@ -5,7 +5,8 @@
 
 import { dayDiff, shortDate } from '../../core/dates';
 import type { LadderRung, LeagueConfig, PairingConfig } from '../../catalog/leagues/config/shape';
-import { ladderFor, ladderRung, leagueOfDivision, pairingWindow } from '../../catalog/leagues/leagues';
+import { leagueOfDivision } from '../../catalog/leagues/leagues';
+import { ladderFor, ladderRung, pairingWindow } from '../../catalog/leagues/league-rules';
 import type { DivisionId } from '../../model/ids';
 import type { PlayoffStatus, Standing } from '../../model/standings';
 

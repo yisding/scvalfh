@@ -6,7 +6,7 @@
  */
 
 import { monthDay } from '../../../core/dates';
-import { seasonWindowBounds } from '../../../catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../../catalog/leagues/league-rules';
 import type { RunContext } from '../contract';
 
 export function inSeasonWindow(today: string, bounds = seasonWindowBounds()): boolean {

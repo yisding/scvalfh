@@ -54,8 +54,8 @@ import {
   isIndependentLeague,
   leagueStandingsUrl,
   regionOf,
-  publishesNoSchedule,
 } from '../../../catalog/leagues/leagues';
+import { publishesNoSchedule } from '../../../catalog/leagues/official-documents';
 import { crossCheckSkipReason } from '../../../domain/standings/cross-check';
 import type {
   BackfillRow,

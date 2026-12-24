@@ -35,7 +35,7 @@ import { byDateThenId } from '../games/game-order';
 import { leagueClockPT, shortDate } from '../../core/dates';
 import { sideOutcome } from '../games/score';
 import type { LeagueConfig, TournamentConfig } from '../../catalog/leagues/config/shape';
-import { drawNumberOf } from '../../catalog/leagues/leagues';
+import { drawNumberOf } from '../../catalog/leagues/league-rules';
 import { lastSpotOutcome } from '../standings/engine';
 import { getTeamById, getTeamBySlug } from '../../catalog/teams/teams';
 import type {

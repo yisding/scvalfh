@@ -10,14 +10,8 @@ import { classifyGame } from '../games/classify';
 import { CCS, SECTIONS } from '../../catalog/leagues/config/sections';
 import { mustHaveWinner } from '../postseason/tied-final';
 import { resolveResult } from '../results/result';
-import {
-  CCS_LEAGUE_IDS,
-  LEAGUES,
-  findDivision,
-  findLeague,
-  getSection,
-  statusesOf,
-} from '../../catalog/leagues/leagues';
+import { CCS_LEAGUE_IDS, LEAGUES, findDivision, findLeague, getSection } from '../../catalog/leagues/leagues';
+import { statusesOf } from '../../catalog/leagues/league-rules';
 import { CIFSDS_ID_RE, OFFICIAL_ID_RE, SBLIVE_ID_RE, SnapshotObject } from './snapshot-schema';
 import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
 import type { DivisionId } from '../../model/ids';

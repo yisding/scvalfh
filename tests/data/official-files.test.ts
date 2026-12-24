@@ -23,7 +23,8 @@ import {
 import { officialDocumentOf } from '../../src/catalog/leagues/official-documents';
 import { officialFixtureId } from '../../src/domain/games/official-fixture-id';
 import { OfficialValidationError, assertDoubleRoundRobin } from '../../src/ingest/official/validate';
-import { isWithdrawnSchool, resolveOfficialName, resolveTeam, teamsInDivision } from '../../src/catalog/teams/teams';
+import { teamsInDivision } from '../../src/catalog/teams/teams';
+import { isWithdrawnSchool, resolveOfficialName, resolveTeam } from '../../src/catalog/teams/resolve-team';
 import type { OfficialFixture } from '../../src/model/game';
 import { BUNDLED_LEAGUES, buildBundles, outputFileOf } from '../../scripts/season/build-official-fixtures';
 import { REPO, runScript } from '../support/helpers';

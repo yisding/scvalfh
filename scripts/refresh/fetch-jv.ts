@@ -99,7 +99,8 @@ import {
   type JvTeam,
 } from '../../src/domain/levels/jv-schema';
 import { jvMaxprepsScheduleUrl, jvSbliveGamesUrl, jvSbliveTeamId } from '../../src/domain/levels/jv-teams';
-import { INDEPENDENT_LEAGUES, LEAGUES_PROPER, seasonWindowBounds } from '../../src/catalog/leagues/leagues';
+import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
 import { normalizeGames } from '../../src/ingest/sources/maxpreps-games';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
 import { FRESHMAN_SPORT_SEASON_ID, JV_SPORT_SEASON_ID, SEASON_YEAR, maxprepsLevelTeamUrl } from '../../src/catalog/sports/current-season';

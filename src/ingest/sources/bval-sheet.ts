@@ -18,7 +18,8 @@
 
 import { BASIC_NAMED, decodeEntities } from './html-entities';
 import { divisionsOf } from '../../catalog/leagues/leagues';
-import { resolveOfficialName, teamsInLeague } from '../../catalog/teams/teams';
+import { teamsInLeague } from '../../catalog/teams/teams';
+import { resolveOfficialName } from '../../catalog/teams/resolve-team';
 import type { DivisionId, TeamSlug } from '../../model/ids';
 
 export const BVAL_HISTORY_SOURCES = {

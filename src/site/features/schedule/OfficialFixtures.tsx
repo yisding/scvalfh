@@ -1,6 +1,7 @@
 import { shortDate } from '../../../core/dates';
 import { plural } from '../../../core/words';
-import { divisionHeading, getLeague } from '../../../catalog/leagues/leagues';
+import { getLeague } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { LeagueId } from '../../../model/ids';
 import type { OfficialFixture } from '../../../model/game';

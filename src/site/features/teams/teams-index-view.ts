@@ -11,7 +11,8 @@ import { getTeamsGrouped, type LeagueSummary } from '../../../store/season/leagu
 import { isPlayoffPictureReady } from '../../../store/season/postseason';
 import { listWords, plural } from '../../../core/words';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
-import { getLeague, leagueHeading, leaguesInRegion, standingsLabel } from '../../../catalog/leagues/leagues';
+import { getLeague, leaguesInRegion } from '../../../catalog/leagues/leagues';
+import { leagueHeading, standingsLabel } from '../../../catalog/leagues/league-names';
 import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
 import type { RegionId, SectionId } from '../../../model/ids';
 import { buildOverviewDivision, type OverviewDivision } from '../standings/standings-view';

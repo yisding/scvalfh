@@ -18,6 +18,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReactElement } from 'react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { divisionLabel } from '../../../../src/catalog/leagues/league-names';
 import type { ProjectionRow } from '../../../../src/site/features/playoffs/playoff-view';
 import { listWords } from '../../../../src/core/words';
 import { gameHref } from '../../../../src/domain/games/game-id';
@@ -87,7 +88,7 @@ function withOutcomes(division: string, outcomes: PlayoffStatus[][]): Projection
 }
 
 function build(division: string, rows: ProjectionRow[]) {
-  return view.buildDivisionProjection(division, leagues.divisionLabel(division), rows, view.ladderFactsFor(division));
+  return view.buildDivisionProjection(division, divisionLabel(division), rows, view.ladderFactsFor(division));
 }
 
 describe('ladderFactsFor (config → the ladder facts the notes use)', () => {

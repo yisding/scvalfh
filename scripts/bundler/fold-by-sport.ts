@@ -2,8 +2,8 @@
  * Each sport's build to its own sport's code (vite.config.ts; README "Cloudflare Workers", "What the Worker ships").
  *
  * A choice among sports is `bySport({ 'field-hockey': …, soccer: …, … })` (src/catalog/sports/current.ts): it returns the
- * build's own value at run time, so every other sport's value was still evaluated and bundled. src/catalog/teams/teams.ts and
- * src/catalog/leagues/leagues.ts choose every sport's registry and league configs that way, so every sport's Worker carried all five
+ * build's own value at run time, so every other sport's value was still evaluated and bundled. src/catalog/teams/table.ts and
+ * src/catalog/leagues/table.ts choose every sport's registry and league configs that way, so every sport's Worker carried all five
  * sports' teams and leagues. The data files were already limited to their sport by the folded
  * `process.env.SCVAL_SPORT === …` chains (tests/operations/build-watch-paths.test.ts).
  *

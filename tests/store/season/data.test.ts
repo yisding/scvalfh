@@ -14,7 +14,14 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { ALL_DIVISIONS, LEAGUES, LEAGUE_IDS, getLeague, ladderRung, leaguesInRegion } from '../../../src/catalog/leagues/leagues';
+import {
+  ALL_DIVISIONS,
+  LEAGUES,
+  LEAGUE_IDS,
+  getLeague,
+  leaguesInRegion,
+} from '../../../src/catalog/leagues/leagues';
+import { ladderRung } from '../../../src/catalog/leagues/league-rules';
 import { REGIONS, SECTIONS } from '../../../src/catalog/leagues/config/sections';
 import { buildSeason } from '../../../src/domain/snapshot/season-build';
 import { countsOf } from '../../../src/domain/snapshot/snapshot-migrate';

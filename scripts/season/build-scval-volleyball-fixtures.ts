@@ -37,7 +37,7 @@ import { officialFixtureId } from '../../src/domain/games/official-fixture-id';
 import { assertDoubleRoundRobin } from '../../src/ingest/official/validate';
 import { IS_VOLLEYBALL } from '../../src/catalog/sports/current';
 import { officialSchedulePath, seasonStartYear } from '../../src/catalog/sports/all-seasons';
-import { resolveOfficialName } from '../../src/catalog/teams/teams';
+import { resolveOfficialName } from '../../src/catalog/teams/resolve-team';
 import type { DivisionId } from '../../src/model/ids';
 import { runCliIfMain } from '../lib/cli';
 

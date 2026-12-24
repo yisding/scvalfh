@@ -10,7 +10,8 @@ import {
   historySchoolName,
 } from '../../../store/history/history';
 import { type AvailableLeagueHistory } from '../../../domain/history/history-schema';
-import { divisionHeading, getLeague, regionOf } from '../../../catalog/leagues/leagues';
+import { getLeague, regionOf } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { SPORT } from '../../../catalog/sports/current';
 import type { LeagueId } from '../../../model/ids';
 

@@ -17,7 +17,8 @@ import {
 import { applyDateCorrection, pacificMidnightUtc } from '../../../src/domain/corrections/date-correction';
 import { ScheduleResponseSchema, splitTbaRows, type ScheduleRow } from '../../../src/ingest/sources/maxpreps';
 import { seasonWindowOf } from '../../../src/domain/snapshot/season-build';
-import { getTeamBySlug, resolveTeam } from '../../../src/catalog/teams/teams';
+import { getTeamBySlug } from '../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../src/catalog/teams/resolve-team';
 import type { Game } from '../../../src/model/game';
 import { allScheduleRows, corpusDir } from '../../support/helpers';
 

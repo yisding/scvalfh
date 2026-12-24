@@ -23,7 +23,7 @@ import { classifyGame, crossDivisionNote, postseasonTag } from '../../src/domain
 import { getDivision, getSection, leagueOfDivision } from '../../src/catalog/leagues/leagues';
 import { settleLevelFinal } from '../../src/domain/postseason/tied-final';
 import { countsOf } from '../../src/domain/snapshot/snapshot-migrate';
-import { resolveTeam } from '../../src/catalog/teams/teams';
+import { resolveTeam } from '../../src/catalog/teams/resolve-team';
 import type { Decider, Game, GameStatus, OfficialStamp, Outcome, PostseasonTag } from '../../src/model/game';
 import type { DivisionId } from '../../src/model/ids';
 import type { Snapshot } from '../../src/model/snapshot';

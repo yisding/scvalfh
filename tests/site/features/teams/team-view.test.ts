@@ -17,6 +17,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { divisionHeading } from '../../../../src/catalog/leagues/league-names';
 import { ordinal } from '../../../../src/core/words';
 import type { Snapshot } from '../../../../src/model/snapshot';
 import { SOCAL_CORPUS, corpusSnapshotPath, writeTempSnapshot } from '../../../support/helpers';
@@ -107,7 +108,7 @@ describe('team-view.ts over every division (ALL_DIVISIONS)', () => {
   it('builds a view for every registry team, with the division size and "of N in …"', () => {
     let seen = 0;
     for (const division of leagues.ALL_DIVISIONS) {
-      const scope = leagues.divisionHeading(division.id) ?? leagues.getLeague(division.leagueId).shortName;
+      const scope = divisionHeading(division.id) ?? leagues.getLeague(division.leagueId).shortName;
       const teams = data.getTeams(division.id);
       expect(teams.length, `src/store/season/teams.ts getTeams(${division.id})`).toBe(division.expectedTeams);
       for (const team of teams) {
@@ -498,7 +499,7 @@ describe('/teams (app/teams/page.tsx)', () => {
     expect(h2s[h2s.length - 1], 'app/teams/page.tsx last h2').toBe('More');
     // A league with one table has no division heading (the independents too: DESIGN §24.10).
     const h3s = [...html.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
-    const headings = leagues.ALL_DIVISIONS.flatMap((d) => leagues.divisionHeading(d.id) ?? []);
+    const headings = leagues.ALL_DIVISIONS.flatMap((d) => divisionHeading(d.id) ?? []);
     expect([...h3s].sort(), 'app/teams/page.tsx division h3s').toEqual([...headings].sort());
     expect(html, 'app/teams/page.tsx: no h4').not.toContain('<h4');
     // Region → league order; the regions are `<div id="norcal|socal" data-region-scope>` inside #team-list
@@ -941,7 +942,7 @@ describe('opponentRecordLine (src/site/features/teams/team-view.ts)', () => {
       data.getTeams({ league }).find((t) => data.getStandingFor(t.slug)?.hasReportedResults)!;
     const scval = ranked('scval');
     const mcal = ranked('mcal');
-    const heading = leagues.divisionHeading(scval.division)!;
+    const heading = divisionHeading(scval.division)!;
     expect(view.opponentRecordLine(scval, 'scval'), 'src/site/features/teams/team-view.ts same league').toMatch(
       new RegExp(` in ${heading}$`),
     );
@@ -961,7 +962,7 @@ describe('opponentRecordLine (src/site/features/teams/team-view.ts)', () => {
         expect(line, `src/site/features/teams/team-view.ts ${team.slug}`).toMatch(/^(\d+-\d+-\d+ overall \u00b7 LA|no results yet)$/);
         continue;
       }
-      const scope = leagues.divisionHeading(team.division) ?? leagues.getLeague(team.league).shortName;
+      const scope = divisionHeading(team.division) ?? leagues.getLeague(team.league).shortName;
       const m = /^\d+-\d+-\d+ \u00b7 (tied )?\d+(?:st|nd|rd|th) in (.+)$/.exec(line ?? '');
       expect(m, `src/site/features/teams/team-view.ts ${team.slug}: ${line}`).not.toBeNull();
       if (!m) continue;

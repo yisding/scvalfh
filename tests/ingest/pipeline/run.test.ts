@@ -14,7 +14,8 @@ import { describe, expect, it } from 'vitest';
 
 import { DATA_QUALITY } from '../../../src/catalog/leagues/config/data-quality';
 import { monthDay } from '../../../src/core/dates';
-import { ALL_DIVISIONS, LEAGUES, getDivision, seasonWindowBounds } from '../../../src/catalog/leagues/leagues';
+import { ALL_DIVISIONS, LEAGUES, getDivision } from '../../../src/catalog/leagues/leagues';
+import { seasonWindowBounds } from '../../../src/catalog/leagues/league-rules';
 import { RunAbort, resourcePath, type SnapshotMeta, type Transport } from '../../../src/ingest/pipeline/contract';
 import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
 import { SILENT_SINK, emptyRunState } from '../../../src/ingest/pipeline/ledger';

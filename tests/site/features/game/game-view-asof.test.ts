@@ -11,6 +11,7 @@
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { divisionHeading } from '../../../../src/catalog/leagues/league-names';
 import { corpusSnapshotPath } from '../../../support/helpers';
 import { importSeason, type Season } from '../../../support/season';
 import { importWords, type Words } from '../../../support/words';
@@ -55,7 +56,7 @@ describe('recordAsOf', () => {
       const side = model.home.team?.slug === team.slug ? model.home : model.away;
       expect(side.team?.slug, team.slug).toBe(team.slug);
       const scope =
-        leagues.divisionHeading(team.division) ?? leagues.leagueOfDivision(team.division).shortName;
+        divisionHeading(team.division) ?? leagues.leagueOfDivision(team.division).shortName;
       expect(side.sub, team.slug).toBe(`${fmt.recordString(standing.computed)} ${scope}`);
       checked += 1;
     }
@@ -121,7 +122,7 @@ describe('recordAsOf', () => {
         const computed = side.standing?.computed;
         if (!side.team || !computed || computed.gp === 0) continue;
         const scope =
-          leagues.divisionHeading(side.team.division) ?? leagues.leagueOfDivision(side.team.division).shortName;
+          divisionHeading(side.team.division) ?? leagues.leagueOfDivision(side.team.division).shortName;
         // An August non-league final once read "No league results yet" on both sides.
         expect(side.sub, game.contestId).toBe(`${fmt.recordString(computed)} ${scope}`);
         checked += 1;

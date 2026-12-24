@@ -47,17 +47,14 @@ import { ordinal } from '../../../core/words';
 import { gameHref } from '../../../domain/games/game-id';
 import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
 import {
-  divisionHeading,
   getDivision,
   getLeague,
-  ladderFor,
-  leagueHeading,
   leagueStandingsUrl,
   regionOf,
   sectionOf,
-  standaloneName,
-  statusesOf,
 } from '../../../catalog/leagues/leagues';
+import { divisionHeading, leagueHeading, standaloneName } from '../../../catalog/leagues/league-names';
+import { ladderFor, statusesOf } from '../../../catalog/leagues/league-rules';
 import { postseasonCitation, postseasonHref } from '../../../domain/postseason/postseason-kind';
 import { crossCheckSkipReason } from '../../../domain/standings/cross-check';
 import { pictureNotYetSentence } from '../../../domain/standings/picture';

@@ -4,7 +4,8 @@ import ExternalLink from '../../ui/ExternalLink';
 import { listWords } from '../../../core/words';
 import { SECTIONS } from '../../../catalog/leagues/config/sections';
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
-import { LEAGUES_PROPER, getSection, publishesNoSchedule } from '../../../catalog/leagues/leagues';
+import { LEAGUES_PROPER, getSection } from '../../../catalog/leagues/leagues';
+import { publishesNoSchedule } from '../../../catalog/leagues/official-documents';
 import { SOURCE_LINKS } from '../../../catalog/sports/current-season';
 
 import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from '../../metadata/site';

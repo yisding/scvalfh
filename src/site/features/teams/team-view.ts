@@ -31,17 +31,9 @@ import { gameHref } from '../../../domain/games/game-id';
 import { ccsLastDay, requireCcs } from '../../../catalog/leagues/config/sections';
 import { SDS_BRACKETS_FILE } from '../../../store/postseason/sds-brackets-file';
 import type { LeagueRules, PostseasonConfig } from '../../../catalog/leagues/config/shape';
-import {
-  divisionHeading,
-  getDivision,
-  getLeague,
-  pairingWindow,
-  getRegion,
-  leaguePlayEnds,
-  regionOf,
-  sectionOf,
-  standingsLabel,
-} from '../../../catalog/leagues/leagues';
+import { getDivision, getLeague, getRegion, regionOf, sectionOf } from '../../../catalog/leagues/leagues';
+import { divisionHeading, standingsLabel } from '../../../catalog/leagues/league-names';
+import { pairingWindow, leaguePlayEnds } from '../../../catalog/leagues/league-rules';
 import { pinLabel } from '../../words/pin-label';
 import { pairingsHref } from '../../../domain/postseason/postseason-kind';
 import { outcomesFor, pairingDatesLabel } from '../../../domain/standings/ladder';

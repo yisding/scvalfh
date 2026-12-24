@@ -35,7 +35,8 @@
  * the results and fixtures into games.
  */
 
-import { normalizeTeamKey, getTeamBySlug } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { normalizeTeamKey } from '../../catalog/teams/team-keys';
 import type { TeamSlug } from '../../model/ids';
 import { parseCsv } from './bval-sheet';
 

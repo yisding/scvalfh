@@ -27,7 +27,8 @@ import {
   resolveSbliveSide,
   sbliveIdsFrom,
 } from '../../../src/ingest/sources/sblive';
-import { TEAMS, getTeamBySlug, normalizeTeamKey } from '../../../src/catalog/teams/teams';
+import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
+import { normalizeTeamKey } from '../../../src/catalog/teams/team-keys';
 import { REPO } from '../../support/helpers';
 
 const DIR = path.join(REPO, 'tests', 'fixtures', 'sblive', 'identity');

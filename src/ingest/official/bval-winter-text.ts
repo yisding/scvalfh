@@ -22,7 +22,7 @@
 import { type BundleFixture } from './official-schema';
 import { officialFixtureId } from '../../domain/games/official-fixture-id';
 import type { SportId } from '../../catalog/sports/current';
-import { resolveOfficialName } from '../../catalog/teams/teams';
+import { resolveOfficialName } from '../../catalog/teams/resolve-team';
 import type { DivisionId } from '../../model/ids';
 
 export interface GameTimes {

@@ -11,6 +11,8 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { publishesNoSchedule } from '../../../src/catalog/leagues/official-documents';
+import { UNCOMPUTABLE_STAGES } from '../../../src/catalog/leagues/stages';
 import type { Game } from '../../../src/model/game';
 
 import { REPO } from '../../support/helpers';
@@ -158,7 +160,7 @@ describe('SCVAL and BVAL girls volleyball', () => {
       expect(league.rules.orderBy).toBe('win-pct');
       expect(league.rules.classification).toBe('membership');
       // The league publishes a schedule this site does not copy: no page may say it publishes none.
-      for (const d of league.divisions) expect(m.leagues.publishesNoSchedule(d)).toBe(false);
+      for (const d of league.divisions) expect(publishesNoSchedule(d)).toBe(false);
     }
     expect(wcal.rules.tiebreaks.default).toEqual(['head-to-head', 'coin-flip']);
     expect(wbal.rules.tiebreaks.default).toEqual(['head-to-head', 'h2h-goal-diff', 'set-points']);
@@ -181,7 +183,7 @@ describe('SCVAL and BVAL girls volleyball', () => {
     }
     expect(scval.tiebreaks.default).toEqual(['head-to-head', 'h2h-set-ratio', 'set-points']);
     expect(bval.tiebreaks.default).toEqual(['head-to-head', 'h2h-sets-won', 'record-vs-placed', 'second-meeting']);
-    for (const stage of ['set-points', 'second-meeting'] as const) expect(m.leagues.UNCOMPUTABLE_STAGES.has(stage)).toBe(true);
+    for (const stage of ['set-points', 'second-meeting'] as const) expect(UNCOMPUTABLE_STAGES.has(stage)).toBe(true);
   });
 
   it('gives SCVAL four automatic berths and BVAL six, the last by a play-in at the West Valley champion', () => {

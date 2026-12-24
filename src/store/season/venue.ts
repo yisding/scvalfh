@@ -23,7 +23,8 @@
 import { getLeagueTournament } from './postseason';
 import { getLeague } from '../../catalog/leagues/leagues';
 import { schoolAddress } from '../../catalog/schools/schools';
-import { getTeamBySlug, resolveTeam, teamOfSide } from '../../catalog/teams/teams';
+import { getTeamBySlug, teamOfSide } from '../../catalog/teams/teams';
+import { resolveTeam } from '../../catalog/teams/resolve-team';
 import type { Game, StreetAddress } from '../../model/game';
 import type { Team } from '../../model/team';
 

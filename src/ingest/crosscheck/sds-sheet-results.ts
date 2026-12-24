@@ -40,7 +40,8 @@
 
 import { datesAtLocal, dayDiff } from '../../core/dates';
 import { CIFSDS_PREFIX, isCifsdsContestId } from '../../domain/games/game-id';
-import { getTeamBySlug, normalizeTeamKey } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { normalizeTeamKey } from '../../catalog/teams/team-keys';
 import type { Decider, Game, GameSide, Outcome, SectionSheetProvenance } from '../../model/game';
 import type { Team } from '../../model/team';
 import type { TeamSlug } from '../../model/ids';

@@ -14,6 +14,7 @@ type Modules = {
   season: typeof import('../../../src/catalog/sports/current-season');
   leagues: typeof import('../../../src/catalog/leagues/leagues');
   teams: typeof import('../../../src/catalog/teams/teams');
+  names: typeof import('../../../src/catalog/teams/resolve-team');
   sections: typeof import('../../../src/catalog/leagues/config/sections');
   official: typeof import('../../../src/ingest/official/official-schema');
 };
@@ -28,6 +29,7 @@ beforeAll(async () => {
     season: await import('../../../src/catalog/sports/current-season'),
     leagues: await import('../../../src/catalog/leagues/leagues'),
     teams: await import('../../../src/catalog/teams/teams'),
+    names: await import('../../../src/catalog/teams/resolve-team'),
     sections: await import('../../../src/catalog/leagues/config/sections'),
     official: await import('../../../src/ingest/official/official-schema'),
   };
@@ -226,9 +228,9 @@ describe('SCVAL girls soccer', () => {
   });
 
   it('tells Watsonville’s St. Francis from the WCAL’s Saint Francis', () => {
-    expect(m.teams.resolveTeam('St. Francis')?.slug).toBe('st-francis-watsonville');
-    expect(m.teams.resolveTeam('Saint Francis')?.slug).toBe('saint-francis');
-    expect(m.teams.resolveTeam('St. Francis (Mountain View)')?.slug).toBe('saint-francis');
+    expect(m.names.resolveTeam('St. Francis')?.slug).toBe('st-francis-watsonville');
+    expect(m.names.resolveTeam('Saint Francis')?.slug).toBe('saint-francis');
+    expect(m.names.resolveTeam('St. Francis (Mountain View)')?.slug).toBe('saint-francis');
   });
 
   it('gives De Anza three automatic CCS berths and El Camino one (By-Laws Article V §2)', () => {

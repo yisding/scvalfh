@@ -9,7 +9,8 @@
 
 import { z } from 'zod';
 
-import { divisionLabel, divisionsOf, getLeague, leagueOfDivision, sectionOf } from '../../../catalog/leagues/leagues';
+import { divisionsOf, getLeague, leagueOfDivision, sectionOf } from '../../../catalog/leagues/leagues';
+import { divisionLabel } from '../../../catalog/leagues/league-names';
 import { SEASON_YEAR, SPORT_SEASON_ID } from '../../../catalog/sports/current-season';
 import { LeagueMetaSchema } from '../../sources/maxpreps';
 import type { DivisionId, LeagueId } from '../../../model/ids';

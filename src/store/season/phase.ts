@@ -3,7 +3,8 @@
  */
 
 import type { LeagueConfig } from '../../catalog/leagues/config/shape';
-import { LEAGUES, getLeague, leaguePlayEnds, leaguesInRegion } from '../../catalog/leagues/leagues';
+import { LEAGUES, getLeague, leaguesInRegion } from '../../catalog/leagues/leagues';
+import { leaguePlayEnds } from '../../catalog/leagues/league-rules';
 import { isoDateKey, localDateKey } from '../../core/dates';
 import type { LeagueId, RegionId } from '../../model/ids';
 import type { SeasonPhase } from '../../model/season';

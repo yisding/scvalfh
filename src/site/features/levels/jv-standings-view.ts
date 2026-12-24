@@ -19,7 +19,8 @@ import {
   type JvDivisionTable,
   type JvStandingRow,
 } from '../../../domain/levels/jv-standings';
-import { divisionHeading, getDivision, getLeague, isSingleDivision } from '../../../catalog/leagues/leagues';
+import { getDivision, getLeague, isSingleDivision } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
 import { orderHead, orderHeadWords, orderNoun, orderValue, ordersByRecord } from '../../../domain/standings/order';
 import { AGAINST_ABBR, AGAINST_WORDS, FOR_ABBR, FOR_WORDS, RECORD_HEAD } from '../../words/score-words';
 import { capitalized } from '../../words/capitalized';

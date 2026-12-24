@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 
 import { NOT_PUBLISHED, carryCrossCheck, emptyCrossCheck, gameJoinKey, gamePairKey, withBackfill } from '../../../src/ingest/crosscheck/sblive-crosscheck';
 import type { SbliveGame, SbliveSide } from '../../../src/ingest/sources/sblive';
-import { resolveTeam } from '../../../src/catalog/teams/teams';
+import { resolveTeam } from '../../../src/catalog/teams/resolve-team';
 import type { BackfillRow, SbliveCrossCheck, SbliveOnlyRow } from '../../../src/model/run-report';
 import type { Game } from '../../../src/model/game';
 import { game } from '../../support/helpers';

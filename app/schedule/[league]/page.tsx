@@ -22,7 +22,8 @@ import { getGamesByDate, getOfficialFixtures } from '../../../src/store/season/g
 import { getLeagueIds, getLeagueSummary } from '../../../src/store/season/leagues';
 import { getTeams } from '../../../src/store/season/teams';
 import { plural } from '../../../src/core/words';
-import { isIndependentLeague, standaloneName } from '../../../src/catalog/leagues/leagues';
+import { isIndependentLeague } from '../../../src/catalog/leagues/leagues';
+import { standaloneName } from '../../../src/catalog/leagues/league-names';
 import { SEASON_DISPLAY } from '../../../src/catalog/sports/current-season';
 import { SPORT, SPORT_AUDIENCE } from '../../../src/catalog/sports/current';
 

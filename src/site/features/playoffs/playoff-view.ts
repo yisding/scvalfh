@@ -32,7 +32,9 @@ import { placeWords } from '../../words/place-words';
 import { recordString, recordWords } from '../../../domain/games/record-words';
 import { CCS, requireCcs } from '../../../catalog/leagues/config/sections';
 import { SPORT } from '../../../catalog/sports/current';
-import { divisionHeading, getDivision, getLeague, ladderFor, leagueOfDivision } from '../../../catalog/leagues/leagues';
+import { getDivision, getLeague, leagueOfDivision } from '../../../catalog/leagues/leagues';
+import { divisionHeading } from '../../../catalog/leagues/league-names';
+import { ladderFor } from '../../../catalog/leagues/league-rules';
 import { fixedSiteHost, tournamentGameWinner } from '../../../domain/postseason/league-tournament';
 import type { CcsConfig, LeagueConfig, OutsideTournamentConfig, SectionPlayoffsConfig } from '../../../catalog/leagues/config/shape';
 import type {

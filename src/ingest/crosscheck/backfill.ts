@@ -48,7 +48,8 @@ import { isLevelWithWinner, mustHaveWinner } from '../../domain/postseason/tied-
 import { excessOver } from '../../domain/results/result';
 import { postseasonTag } from '../../domain/games/classify';
 import { SPORT } from '../../catalog/sports/current';
-import { getTeamBySlug, unorderedPairKey } from '../../catalog/teams/teams';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import { unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { BackfillProvenance, Decider, Game, GameSide, OfficialFixture, Outcome } from '../../model/game';
 import type { BackfillRow, SbliveOnlyRow } from '../../model/run-report';
 import type { ContestId, DivisionId, TeamSlug } from '../../model/ids';

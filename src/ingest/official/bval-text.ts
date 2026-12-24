@@ -13,7 +13,7 @@
  */
 
 import { getDivision } from '../../catalog/leagues/leagues';
-import { resolveOfficialName } from '../../catalog/teams/teams';
+import { resolveOfficialName } from '../../catalog/teams/resolve-team';
 import type { DivisionId, TeamSlug } from '../../model/ids';
 import { type BundleEvent, type BundleFixture } from './official-schema';
 import { officialFixtureId } from '../../domain/games/official-fixture-id';

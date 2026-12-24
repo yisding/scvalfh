@@ -1,5 +1,5 @@
 /**
- * What a league's configured strings may say (src/catalog/leagues/leagues.ts, lib/league-config): every string a league could render,
+ * What a league's configured strings may say (src/catalog/leagues/leagues.ts, src/catalog/leagues/config/): every string a league could render,
  * held to the site's honesty rules. No school is called withdrawn or cancelled, no SoCal page borrows the CCS's
  * vocabulary or a seed word, "Gabilan" stays data, and a group in no league cites no league rule. The rules are held
  * for whatever the config says today; none of them pins a sentence.
