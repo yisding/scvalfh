@@ -98,10 +98,33 @@ export function cronLines(text: string): string[] {
   return [...text.matchAll(/^ +- cron: '([^']+)'/gm)].map((m) => m[1]);
 }
 
-/** What a caller passes the job it calls: the `with:` block of its one job, as written (a quoted value unquoted). */
-export function withOf(text: string): Record<string, string> {
+/** The `with:` block of a caller's one job, by input, each value as written. */
+function writtenWith(text: string): Record<string, string> {
   const block = /^ {4}with:\n((?: {6}.*\n?|\n)+)/m.exec(text);
-  const out: Record<string, string> = {};
-  for (const m of (block?.[1] ?? '').matchAll(/^ {6}(\w+): (.*)$/gm)) out[m[1]] = m[2].replace(/^'(.*)'$/, '$1');
-  return out;
+  return Object.fromEntries([...(block?.[1] ?? '').matchAll(/^ {6}(\w+): (.*)$/gm)].map((m) => [m[1], m[2]]));
+}
+
+const unquoted = (value: string) => value.replace(/^'(.*)'$/, '$1');
+
+/** What a caller passes the job it calls, by input (a quoted value unquoted). */
+export function withOf(text: string): Record<string, string> {
+  return Object.fromEntries(Object.entries(writtenWith(text)).map(([name, value]) => [name, unquoted(value)]));
+}
+
+/**
+ * A caller as the job it runs: its own text, then the called workflow's jobs with the caller's inputs written in: as the
+ * caller wrote one where it is a whole value, and unquoted inside a string. An input the caller leaves out is the called
+ * workflow's default; inside a longer expression (`inputs.force && '1'`) it is the caller's expression.
+ */
+export function expandCalledJob(own: string, called: string): string {
+  const at = called.indexOf('\njobs:\n');
+  const declared = called.slice(0, at);
+  const given = writtenWith(own);
+  const value = (name: string): string => given[name] ?? new RegExp(`^ {6}${name}:\\n(?: {8}.*\\n)*? {8}default: (.*)$`, 'm').exec(declared)?.[1] ?? '';
+  const jobs = called
+    .slice(at)
+    .replace(/(?<=^ *[\w-]+: )\$\{\{ inputs\.(\w+) \}\}$/gm, (_, name: string) => value(name))
+    .replace(/\$\{\{ inputs\.(\w+) \}\}/g, (_, name: string) => unquoted(value(name)))
+    .replace(/(?<=\$\{\{[^}]*)\binputs\.(\w+)\b(?=[^}]*\}\})/g, (_, name: string) => value(name).replace(/^\$\{\{ (.*) \}\}$/, '$1'));
+  return `${own}${jobs}`;
 }

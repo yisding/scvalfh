@@ -19,12 +19,27 @@ import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { lastUpdatedUrl } from '../../../src/ingest/sources/tourneymachine';
 import { getFestival } from '../../../src/store/tournaments/live-event-files';
 import { REPO } from '../../support/helpers';
-import { fakeCommands, runShell, scratchDir } from '../../support/shell';
-import { cronLines, readWorkflow, runBlock, stepBody, uncommented } from '../../support/workflow';
+import { commitAll, fakeCommands, git, gitInit, put, runShell, scratchDir } from '../../support/shell';
+import { cronLines, expandCalledJob, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented, withOf } from '../../support/workflow';
 
-const updateFestival = readWorkflow('update-data-festival.yml');
-const updateShootingStar = readWorkflow('update-data-shootingstar.yml');
-const updateWinterEscape = readWorkflow('update-data-winterescape.yml');
+const EVENTS = ['festival', 'shootingstar', 'winterescape'] as const;
+const CALLED = readWorkflow('update-data-tournament.yml');
+const CALLERS = Object.fromEntries(EVENTS.map((event) => [event, readWorkflow(`update-data-${event}.yml`)])) as Record<(typeof EVENTS)[number], string>;
+
+/**
+ * An event's refresh as the job it runs: the caller's text, then the shared jobs with its inputs written in, down to
+ * the event and label that every step reads from the job's `env`.
+ */
+function refreshOf(event: (typeof EVENTS)[number]): string {
+  const { label } = withOf(CALLERS[event]);
+  return expandCalledJob(CALLERS[event], CALLED)
+    .replaceAll('${EVENT}', event)
+    .replaceAll('"$EVENT"', event)
+    .replaceAll('${process.env.EVENT}', event)
+    .replaceAll('${LABEL#the }', label!.replace(/^the /, ''))
+    .replaceAll('${LABEL}', label!)
+    .replaceAll(`"data/field-hockey/${event}.json"`, `data/field-hockey/${event}.json`);
+}
 
 /** An event's slots as first published. */
 const frozenSlots = (file: string): FestivalSlot[] => JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', file), 'utf8'));
@@ -32,19 +47,103 @@ const frozenSlots = (file: string): FestivalSlot[] => JSON.parse(readFileSync(pa
 describe('the festival’s and Shooting Star’s refreshes have their own concurrency groups', () => {
   // Their headers say why; each writes only its event's file.
   it('each its own, never cancelled', () => {
-    expect(updateFestival).toMatch(/^concurrency:\n {2}group: update-data-festival\n {2}cancel-in-progress: false$/m);
-    expect(updateShootingStar).toMatch(/^concurrency:\n {2}group: update-data-shootingstar\n {2}cancel-in-progress: false$/m);
+    expect(CALLERS.festival).toMatch(/^concurrency:\n {2}group: update-data-festival\n {2}cancel-in-progress: false$/m);
+    expect(CALLERS.shootingstar).toMatch(/^concurrency:\n {2}group: update-data-shootingstar\n {2}cancel-in-progress: false$/m);
+    expect(CALLERS.winterescape).toMatch(/^concurrency:\n {2}group: update-data-winterescape\n {2}cancel-in-progress: false$/m);
+  });
+});
+
+describe('the shared tournament refresh job (update-data-tournament.yml)', () => {
+  const declared = CALLED.slice(0, CALLED.indexOf('\npermissions:'));
+
+  it('is only ever called: no trigger of its own, and no concurrency group (its caller holds it)', () => {
+    expect(CALLED).toMatch(/^on:\n {2}workflow_call:\n {4}inputs:$/m);
+    expect(CALLED).not.toMatch(/^ {2}(schedule|workflow_dispatch|push|pull_request):/m);
+    expect(CALLED).not.toMatch(/^\s*concurrency:/m);
+  });
+
+  it('names no event, and passes every input through env, never interpolated into a script', () => {
+    const jobs = uncommented(CALLED.slice(CALLED.indexOf('\njobs:\n')));
+    expect(jobs).not.toMatch(/\b(shootingstar|winterescape|Shooting Star|Winter Escape|h20\w{20,})\b/);
+    // `fetch-festival` and `festival-crons` are the scripts of every event.
+    expect(jobs.replace(/fetch-festival|festival-crons/g, '')).not.toMatch(/festival/);
+    expect(stepNames(CALLED).length).toBeGreaterThan(9);
+    for (const script of runScripts(CALLED)) expect(script).not.toMatch(/\$\{\{[^}]*\b(inputs|github)\./);
+  });
+
+  it.each(EVENTS)('%s passes only inputs the job declares, every one it requires, and the job’s permissions', (event) => {
+    const own = CALLERS[event];
+    expect(own).toMatch(/^jobs:\n {2}refresh:\n {4}uses: \.\/\.github\/workflows\/update-data-tournament\.yml\n {4}with:$/m);
+    expect(own).not.toMatch(/^\s*(steps|runs-on):/m);
+    const given = withOf(own);
+    expect(given.event).toBe(event);
+    // A scheduled run has no input: the force is the manual run's alone.
+    expect(given.force).toBe("${{ github.event_name == 'workflow_dispatch' && inputs.force }}");
+    const inputs = [...declared.matchAll(/^ {6}(\w+):$/gm)].map((m) => m[1]);
+    for (const name of Object.keys(given)) expect(inputs, name).toContain(name);
+    const required = [...declared.matchAll(/^ {6}(\w+):\n(?: {8}.*\n)*? {8}required: true$/gm)].map((m) => m[1]);
+    expect(required.length).toBeGreaterThan(5);
+    for (const name of required) expect(Object.keys(given), name).toContain(name);
+    const permissions = (text: string) => /^permissions:\n((?: {2}.*\n)+)/m.exec(text)?.[1];
+    expect(permissions(own)).toBe('  contents: write\n');
+    expect(permissions(CALLED)).toBe(permissions(own));
+  });
+
+  /** A step of the shared job as it is written, with the caller's inputs in its env. */
+  function run(step: string, env: Record<string, string>, options: { cwd?: string; pnpm?: string } = {}) {
+    const bin = fakeCommands(scratchDir(), { pnpm: options.pnpm ?? 'echo "pnpm $*" >> "$CALLS"' });
+    return runShell(runBlock(stepBody(CALLED, step)), { cwd: options.cwd ?? scratchDir(), bin, env });
+  }
+
+  it('fetches the event it was given, and tests each file it was given', () => {
+    expect(run('Fetch the tournament', { EVENT: 'festival', FORCE: '' }).calls).toEqual(['pnpm fetch-festival --event festival']);
+    expect(run('Fetch the tournament', { EVENT: 'winterescape', FORCE: '1' }).calls).toEqual(['pnpm fetch-festival --event winterescape --force']);
+    expect(run('Test', { TEST_FILES: 'tests/a.test.ts tests/b.test.ts' }, { pnpm: 'printf "%s\\n" "$@" >> "$CALLS"' }).calls).toEqual(['exec', 'vitest', 'run', 'tests/a.test.ts', 'tests/b.test.ts']);
+  });
+
+  it('checks the pages’ copy where the event has a test of it, and only warns', () => {
+    expect(stepBody(CALLED, 'Copy check')).toContain("if: inputs.copy_test != ''");
+    expect(stepBody(CALLED, 'Copy check')).toContain('continue-on-error: true');
+    const env = { COPY_TEST: 'tests/site/x.test.ts', LABEL: 'Shooting Star' };
+    const held = run('Copy check', env);
+    expect(held.calls).toEqual(['pnpm exec vitest run tests/site/x.test.ts -t the event as the copy describes it|the event’s names as published']);
+    expect(held.stdout).not.toContain('::warning::');
+    const broken = run('Copy check', env, { pnpm: 'echo "the test log"; exit 1' });
+    expect(broken.status).toBe(0);
+    expect(broken.stdout).toContain("::warning::the Shooting Star pages' copy no longer matches the data: see tests/site/x.test.ts\nthe test log");
+    for (const event of EVENTS) {
+      const file = withOf(CALLERS[event]).copy_test;
+      if (file === undefined) continue;
+      const text = readFileSync(path.join(REPO, file), 'utf8');
+      for (const name of ['the event as the copy describes it', 'the event’s names as published']) expect(text, file).toContain(name);
+    }
+  });
+
+  it('commits the event’s file with a count of its finals, and only when it changed', () => {
+    const dir = scratchDir();
+    const file = 'data/field-hockey/shootingstar.json';
+    put(dir, file, '{"games":[]}\n');
+    put(dir, 'other.txt', '1\n');
+    gitInit(dir);
+    commitAll(dir, 'init');
+    put(dir, 'other.txt', '2\n');
+    const quiet = run('Commit the data that changed', { EVENT: 'shootingstar' }, { cwd: dir });
+    expect([quiet.status, quiet.output]).toEqual([0, 'changed=false']);
+    put(dir, file, '{"games":[{"status":"final"},{"status":"scheduled"}]}\n');
+    const changed = run('Commit the data that changed', { EVENT: 'shootingstar' }, { cwd: dir });
+    expect(changed.output, changed.stderr).toBe('summary=1 of 2 games final\nchanged=true');
+    const [subject, , ...files] = git(dir, 'show', '--name-only', '--format=%s', 'HEAD').split('\n');
+    expect(subject).toMatch(/^data: refresh shootingstar \d{4}-\d\d-\d\d · 1 of 2 games final$/);
+    expect(files).toEqual([file]);
   });
 });
 
 interface RefreshSuite {
   label: string;
-  event: 'festival' | 'shootingstar' | 'winterescape';
+  event: (typeof EVENTS)[number];
   yml: string;
   frozen: FestivalSlot[];
   slots: number;
-  gateStep: string;
-  fetchStep: string;
   fetchArgs: string;
   file: string;
   commit: string;
@@ -60,15 +159,13 @@ const REFRESH_SUITES: RefreshSuite[] = [
   {
     label: 'the festival refresh',
     event: 'festival',
-    yml: updateFestival,
+    yml: refreshOf('festival'),
     frozen: frozenSlots('festival/slots-2026.json'),
     slots: 27,
-    gateStep: 'Festival window',
-    fetchStep: 'Fetch the festival',
-    fetchArgs: 'args=()',
+    fetchArgs: 'args=(--event festival)',
     file: 'data/field-hockey/festival.json',
     commit: 'git commit -m "data: refresh festival ${DAY} · ${SUMMARY}"',
-    cronsCmd: 'pnpm -s festival-crons |',
+    cronsCmd: 'pnpm -s festival-crons --event festival |',
     warnName: "the festival's",
     testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine.test.ts', 'tests/store/tournaments/festival-clubs.test.ts'],
     inside: ['2026-11-26', '2026-11-28'],
@@ -77,11 +174,9 @@ const REFRESH_SUITES: RefreshSuite[] = [
   {
     label: 'the Shooting Star refresh',
     event: 'shootingstar',
-    yml: updateShootingStar,
+    yml: refreshOf('shootingstar'),
     frozen: frozenSlots('shootingstar/slots-2026.json'),
     slots: 30,
-    gateStep: 'Tournament window',
-    fetchStep: 'Fetch the tournament',
     fetchArgs: 'args=(--event shootingstar)',
     file: 'data/field-hockey/shootingstar.json',
     commit: 'git commit -m "data: refresh shootingstar ${DAY} · ${SUMMARY}"',
@@ -94,11 +189,9 @@ const REFRESH_SUITES: RefreshSuite[] = [
   {
     label: 'the Winter Escape refresh',
     event: 'winterescape',
-    yml: updateWinterEscape,
+    yml: refreshOf('winterescape'),
     frozen: frozenSlots('winterescape/slots-2027.json'),
     slots: 32,
-    gateStep: 'Tournament window',
-    fetchStep: 'Fetch the tournament',
     fetchArgs: 'args=(--event winterescape)',
     file: 'data/field-hockey/winterescape.json',
     commit: 'git commit -m "data: refresh winterescape ${DAY} · ${SUMMARY}"',
@@ -112,8 +205,9 @@ const REFRESH_SUITES: RefreshSuite[] = [
 
 describe.each(REFRESH_SUITES)('$label', (suite) => {
   const { yml, frozen } = suite;
-  const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'));
-  const gate = stepBody(yml, suite.gateStep);
+  // The last `refresh:` is the shared job's: the caller's own job, before it, has the same name.
+  const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.lastIndexOf('\n  refresh:\n'));
+  const gate = stepBody(yml, 'Tournament window');
   const check = stepBody(yml, 'Upstream change check');
 
   /** A step's shell beside stand-in commands: it always succeeds, whatever the commands do. */
@@ -175,7 +269,7 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
 
   describe('the schedule drift check', () => {
     const step = stepBody(yml, 'Schedule drift check');
-    const lines = cronLines(yml).map((cron) => `    - cron: '${cron}'`);
+    const lines = cronLines(CALLERS[suite.event]).map((cron) => `    - cron: '${cron}'`);
 
     /** What the step prints beside a `pnpm` that prints `printed` (null: it fails). It runs in the repo, whose workflow it reads. */
     const runDrift = (printed: string[] | null): string =>
@@ -275,7 +369,7 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
   });
 
   it('fetches with the manual force passed through env, never interpolated', () => {
-    const step = stepBody(yml, suite.fetchStep);
+    const step = stepBody(yml, 'Fetch the tournament');
     expect(step).toContain(suite.fetchArgs);
     expect(step).toContain('pnpm fetch-festival "${args[@]}"');
     expect(step).toContain('[ -n "$FORCE" ] && args+=(--force)');
