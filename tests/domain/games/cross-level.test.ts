@@ -12,6 +12,7 @@ import {
   NON_VARSITY_OPPONENT_ID,
   crossLevelNote,
   crossLevelOpponentOf,
+  crossLevelSub,
   isCrossLevelGame,
   withCrossLevelNames,
 } from '../../../src/domain/games/cross-level';
@@ -44,6 +45,23 @@ describe('the cross-level placeholders', () => {
     expect(crossLevelNote(b, 'Cupertino')).toMatch(/^MaxPreps lists the opponent only as “Non JV Opponent”: Cupertino’s JV played/);
     expect(crossLevelNote(plain, 'Cupertino')).toBeNull();
     expect(CROSS_LEVEL_SUB).not.toBe('');
+  });
+
+  it('says which school a corrected side is from, and why the game is not its JV’s', () => {
+    const source = 'The school’s own JV schedule does not list this game: its freshman team played it';
+    const cross = game({ home: 'cupertino', away: 'los-gatos', league: false });
+    const placed = {
+      ...cross,
+      away: { ...cross.away, slug: null, teamId: NON_JV_OPPONENT_ID, name: 'Non JV Opponent' },
+      provenance: { ...cross.provenance, levelCorrection: { maxprepsName: 'Los Gatos', source } },
+    };
+    const [b] = withCrossLevelNames([placed]);
+    expect(b.away.name).toBe('Non-JV team');
+    expect(crossLevelSub(b)).toBe('From Los Gatos');
+    expect(crossLevelSub(cross)).toBe(CROSS_LEVEL_SUB);
+    expect(crossLevelNote(b, 'Cupertino')).toBe(
+      `MaxPreps names the opponent as the JV team of Los Gatos. ${source}. The game counts in Cupertino’s JV record, but in no JV table.`,
+    );
   });
 
   it('names a freshman schedule’s placeholder and says the game counts in the freshman record', () => {

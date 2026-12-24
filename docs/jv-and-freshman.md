@@ -75,7 +75,18 @@ Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see
   the registry, so it is never a league game or a JV league game, and the ratings count only games between two
   registry teams;
 - two such games are never one season series, and the placeholder has no "Last 5 games" row: it is a different team
-  each time.
+  each time;
+- a JV row against the placeholder that repeats a JV game with a named opponent is not listed: the same team has both at
+  the same minute, and the placeholder row has no score or the same one (`withoutPlaceholderCopies` in
+  `src/domain/levels/level-rows.ts`). On 2026-12-24 that is 23 basketball rows and 8 soccer rows. Both stay when the
+  scores differ or only the placeholder row has one.
+
+A school's freshman team is filed as its JV on some rows. Where the school's own schedule or MaxPreps' own venue note
+shows it, that side of the game becomes the placeholder (`opponentFixes` with no slug in
+`src/domain/levels/jv-corrections.ts`): the opponent keeps the game and its score, the school's JV has neither, the line
+under the name says "From Saint Francis" and the game page says why. Seven games on 2026-12-24: five against Saint
+Francis' field hockey freshmen (its own JV schedule reads 14-0 without them) and two against Woodside's girls soccer
+freshmen. Their old addresses redirect (`src/store/redirects/jv-games.ts`).
 
 "Tournament Opponent" (`b6e1f3f8-…`) is a different placeholder, an unset tournament slot, and stays a ghost
 (`src/catalog/leagues/config/data-quality.ts` on varsity, `UNSET_OPPONENT_IDS` in `src/domain/levels/level-rows.ts` on the
@@ -179,7 +190,10 @@ between two registry schools matched by pair and date (±1 day): it fills a past
 score for, and adds a game MaxPreps does not list when MaxPreps has no JV game of that pair within
 ±14 days (both marked †, as a varsity backfill is); where the two disagree on a final, MaxPreps'
 score stays and si.com's is noted under the row. A game si.com lists twice with different scores,
-or two si.com games equally near one MaxPreps game, is never used. On 2026-10-05 si.com filled 7
+or two si.com games equally near one MaxPreps game, is never used; nor is a si.com row the corrections name
+(`excludedSbliveGameIds`: five on 2026-12-24, a freshman game or another school's game entered as this one's), nor a
+basketball score where neither side has more than two points: si.com carries 2-0 for games MaxPreps scores 31-25 and
+43-33, so it says only who won. On 2026-10-05 si.com filled 7
 scores, added 12 games (mostly PCAL, where MaxPreps had one JV score) and disagreed on 3.
 Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SOURCES.md` §1.7):
 

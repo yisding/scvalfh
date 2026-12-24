@@ -24,6 +24,10 @@
  *     says what the game is and what it counts for (`crossLevelNote`);
  *   - two such games are never one "season series": the placeholder is a different team each time.
  *
+ * A JV game MaxPreps files against a school's JV that its freshman team played has the same placeholder on that side
+ * (src/domain/levels/jv-corrections.ts): MaxPreps does name that school, so the two lines say which it is
+ * (`provenance.levelCorrection`).
+ *
  * What it counts for needs no rule here: it is outside the registry, so it is never a league game
  * (src/domain/games/classify.ts) or a JV league game (src/domain/levels/jv-standings.ts, `outside-registry`), and the
  * ratings count only games between two registry teams (src/domain/ratings/ratings.ts). It stays in the school's overall
@@ -58,6 +62,12 @@ const OPPONENTS: Readonly<Record<string, CrossLevelOpponent>> = {
 /** The line under a cross-level placeholder's name on a scoreboard, in place of the non-member note. */
 export const CROSS_LEVEL_SUB = 'Not named on MaxPreps';
 
+/** `CROSS_LEVEL_SUB`, or the school of a side a correction says was not that school's JV. */
+export function crossLevelSub(game: Pick<Sided, 'provenance'>): string {
+  const named = game.provenance?.levelCorrection;
+  return named ? `From ${named.maxprepsName}` : CROSS_LEVEL_SUB;
+}
+
 /** The placeholder a MaxPreps team id is, or undefined for any real team. */
 export function crossLevelOpponentOf(teamId: string | null | undefined): CrossLevelOpponent | undefined {
   return teamId ? OPPONENTS[teamId] : undefined;
@@ -66,6 +76,7 @@ export function crossLevelOpponentOf(teamId: string | null | undefined): CrossLe
 interface Sided {
   home: { teamId: string | null; name: string };
   away: { teamId: string | null; name: string };
+  provenance?: { levelCorrection?: { maxprepsName: string; source: string } };
 }
 
 /** The game's cross-level placeholder side and the other side, or undefined for a game between two real teams. */
@@ -105,6 +116,13 @@ export function withCrossLevelNames<G extends Sided>(games: readonly G[]): G[] {
 export function crossLevelNote(game: Sided, schoolName: string): string | null {
   const sides = crossLevelSides(game);
   if (!sides) return null;
+  const named = game.provenance?.levelCorrection;
+  if (named) {
+    return (
+      `MaxPreps names the opponent as the JV team of ${named.maxprepsName}. ${named.source}. ` +
+      `The game counts in ${schoolName}’s JV record, but in no JV table.`
+    );
+  }
   const lead = `MaxPreps lists the opponent only as “${sides.opponent.maxprepsName}”: `;
   switch (sides.opponent.kind) {
     case 'non-varsity':

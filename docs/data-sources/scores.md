@@ -900,7 +900,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   final of two registry schools with no MaxPreps JV contest of the pair within ±14 days becomes a
   `sblive:<id>` game (rule `absent-fixture`, host from si.com's `isHome`). Never used: a game two JV
   pages list with different scores, a row against a school outside the registry, two rows equally
-  near one game. On 2026-10-05: 7 filled, 12 added (8 involve PCAL schools), 3 differ.
+  near one game, a row `JV_CORRECTIONS.excludedSbliveGameIds` names, and a basketball score where neither side has more
+  than two points (si.com's Burton 0, Lowell 2 of Dec 7, 2026: it says only who won). On 2026-10-05: 7 filled, 12 added (8 involve PCAL schools), 3 differ.
 - **Audit of 2026-11-03: what the merge left out, and why.**
   - si.com rows unused: Edison v Harvard-Westlake twice on Sep 3 (1-0 and 4-0; `ambiguous`) and Edison v
     Fountain Valley on Sep 11, Oct 1 and Oct 15 (`maxpreps-pair-nearby`) are Edison-entered copies of

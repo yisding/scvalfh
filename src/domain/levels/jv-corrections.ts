@@ -7,12 +7,17 @@
  * is the JV slot: a row filed under a school that fields no JV team (Santa Catalina) is the game of the team that plays
  * its slot (York), by the league's own schedule.
  *
+ * Two kinds of entry apply later than the rest. A game of a school's other team filed as its JV's (`opponentFixes` with
+ * no slug) keeps the school's name through the merges, which match by school, so that another source fills its score
+ * and does not list it again; `applyNotJvSides` then takes the school off it. `excludedSbliveGameIds` is the merge's.
+ *
  * A fix applies only while MaxPreps still has the value the entry names, so a row MaxPreps corrects is left alone and
  * the entry is reported unused.
  *
  * Pure: no I/O.
  */
 
+import { NON_JV_OPPONENT_ID, crossLevelOpponentOf } from '../games/cross-level';
 import { byDateThenId } from '../games/game-order';
 import { toLocalTimestamp } from '../../core/dates';
 import { jvSlotTeamFor, type JvSlotTeam } from './jv-teams';
@@ -21,13 +26,17 @@ import type { ContestId, DivisionId, TeamId, TeamSlug } from '../../model/ids';
 import type { Game } from '../../model/game';
 import { bySport } from '../../catalog/sports/current';
 
-/** A real game whose row names the wrong MaxPreps team for one side: that side becomes the registry school. */
+/**
+ * A real game whose row names the wrong MaxPreps team for one side: that side becomes the registry school, or, with no
+ * slug, MaxPreps' own "Non JV Opponent" (src/domain/games/cross-level.ts): the school is right and the team was not its
+ * JV. The other side keeps the game and its score; the school's JV has neither.
+ */
 export interface JvOpponentFix {
   side: 'home' | 'away';
   /** The MaxPreps team id the row names now; the fix applies only while it does. */
   wrongTeamId: TeamId;
-  slug: TeamSlug;
-  /** One sentence: the evidence. */
+  slug: TeamSlug | null;
+  /** One sentence, with no final period: the evidence. The game page prints it where `slug` is null. */
   source: string;
 }
 
@@ -73,6 +82,11 @@ export interface JvCorrections {
    * stray row only adds a phantom unscored non-league game. The others are cancelled, or left over from a reschedule.
    */
   excludedContestIds: Readonly<Record<ContestId, string>>;
+  /**
+   * si.com rows that are not the JV game they are listed as, by si.com game id: src/domain/levels/jv-merge.ts neither
+   * fills a score from one nor lists it.
+   */
+  excludedSbliveGameIds?: Readonly<Record<string, string>>;
   opponentFixes: Readonly<Record<ContestId, JvOpponentFix>>;
   /** A game played on another day than MaxPreps' row says; the time of day is kept. */
   dateMoves?: Readonly<Record<ContestId, JvDateMove>>;
@@ -286,7 +300,7 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
       continue;
     }
     const fix = config.opponentFixes[g.contestId];
-    if (fix && g[fix.side].teamId === fix.wrongTeamId) {
+    if (fix && fix.slug !== null && g[fix.side].teamId === fix.wrongTeamId) {
       const team = getTeamBySlug(fix.slug);
       if (!team) throw new Error(`jv-corrections: ${g.contestId} names unknown slug ${fix.slug}`);
       seen.add(g.contestId);
@@ -349,10 +363,43 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
   }
   const unused = [
     ...Object.keys(config.excludedContestIds),
-    ...Object.keys(config.opponentFixes),
+    ...Object.keys(config.opponentFixes).filter((id) => config.opponentFixes[id].slug !== null),
     ...Object.keys(config.dateMoves ?? {}),
     ...Object.keys(config.scoreFixes ?? {}),
     ...Object.keys(config.timeFixes ?? {}),
   ].filter((id) => !seen.has(id));
   return { games: out.sort(byDateThenId), excluded, fixed, moved: movedRows, rescored: rescoredRows, retimed, unused };
+}
+
+export interface JvNotJvResult {
+  games: Game[];
+  /** Games whose side is no longer the school's JV. */
+  fixed: Array<{ game: Game; source: string }>;
+  /** Entries that matched no game (or a row MaxPreps has since fixed). */
+  unused: ContestId[];
+}
+
+/**
+ * The games with each side an `opponentFixes` entry with no slug names turned into MaxPreps' "Non JV Opponent": the
+ * school MaxPreps names played it with another team than its JV. Runs after the si.com and school-site merges and
+ * before the league's schedule claims a game for the school (src/store/levels/jv.ts).
+ */
+export function applyNotJvSides(games: readonly Game[], config: JvCorrections = JV_CORRECTIONS): JvNotJvResult {
+  const fixed: JvNotJvResult['fixed'] = [];
+  const out = games.map((g) => {
+    const fix = config.opponentFixes[g.contestId];
+    if (!fix || fix.slug !== null || g[fix.side].teamId !== fix.wrongTeamId) return g;
+    const { name: maxprepsName, score, result } = g[fix.side];
+    const corrected: Game = {
+      ...g,
+      [fix.side]: { teamId: NON_JV_OPPONENT_ID, slug: null, name: crossLevelOpponentOf(NON_JV_OPPONENT_ID)!.maxprepsName, score, result },
+      leagueDivision: null,
+      provenance: { ...g.provenance, levelCorrection: { maxprepsName, source: fix.source } },
+    };
+    fixed.push({ game: corrected, source: fix.source });
+    return corrected;
+  });
+  const seen = new Set(fixed.map((f) => f.game.contestId));
+  const unused = Object.keys(config.opponentFixes).filter((id) => config.opponentFixes[id].slug === null && !seen.has(id));
+  return { games: out, fixed, unused };
 }

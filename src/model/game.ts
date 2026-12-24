@@ -485,6 +485,12 @@ export interface Game {
      * came from.
      */
     overtimeNote?: string;
+    /**
+     * Set on a JV game whose opponent was another team of the school MaxPreps names, not its JV
+     * (src/domain/levels/jv-corrections.ts): the published side is the "Non JV Opponent" placeholder
+     * (src/domain/games/cross-level.ts), and this keeps the school MaxPreps names and the citation, for the game page.
+     */
+    levelCorrection?: { maxprepsName: string; source: string };
   };
 }
 

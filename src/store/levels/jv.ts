@@ -23,7 +23,7 @@ import { validateData } from '../../core/schema-primitives';
 import { localDateKey } from '../../core/dates';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { LEDGER_VIEW } from '../../domain/corrections/ledger';
-import { JV_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
+import { JV_CORRECTIONS, applyJvCorrections, applyNotJvSides, type JvCorrectionResult, type JvNotJvResult } from '../../domain/levels/jv-corrections';
 import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
 import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
@@ -78,6 +78,7 @@ const merged: JvMergeResult = mergeJv({
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
   scoring: SPORT.scoring,
+  excluded: JV_CORRECTIONS.excludedSbliveGameIds,
 });
 const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
   games: merged.games,
@@ -86,11 +87,14 @@ const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
 });
 // No source below brings a score: a withheld one that many JV games end with is MaxPreps' again.
 const scored: Game[] = restoreCommonScores(schoolSites.games, copied.withheld);
+// A game a school's other team played is no longer its JV's, once the merges above have matched it by school and before
+// the league's schedule claims a game for the school (src/domain/levels/jv-corrections.ts).
+const notJv: JvNotJvResult = applyNotJvSides(scored);
 const SCHOOL_SITE_DIFFERS = new Map(schoolSites.differs.map((d) => [d.contestId, d.note]));
 // The league's own JV schedule, where its document has one: lists a JV game no source has yet (src/domain/levels/jv-official.ts).
 const JV_SLOTS: readonly JvSlot[] = jvSlotsOf(getSnapshot().games, getOfficialFixtures());
 const official: JvOfficialMergeResult = mergeJvOfficial({
-  games: scored,
+  games: notJv.games,
   slots: JV_SLOTS,
   fetchedAt: file.fetchedAt,
 });
@@ -143,6 +147,11 @@ export function isJvScheduledDivision(division: DivisionId): boolean {
 /** MaxPreps JV rows left out or re-pointed by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
+}
+
+/** Games whose side is not the JV team of the school MaxPreps names (src/domain/levels/jv-corrections.ts), after the merges. */
+export function getJvNotJvSides(): JvNotJvResult {
+  return notJv;
 }
 
 /** The rows not listed by rule, not by a correction (src/domain/levels/level-rows.ts): no opponent or date yet, and second copies. */
