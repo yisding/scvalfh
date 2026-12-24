@@ -18,7 +18,7 @@ import type {
   TournamentGameView,
   TournamentSlotView,
   TournamentView,
-} from './playoff-view';
+} from './league-tournament-view';
 
 /**
  * A league's own tournament (SPEC §6.2, §10.7 `/playoffs/<league>`; MCAL): the bracket, drawn by the

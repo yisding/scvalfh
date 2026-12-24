@@ -13,10 +13,10 @@ import TeamMonogram from '../../ui/TeamMonogram';
 import {
   projectionRowLabel,
   recordLine,
-  splitStatusLabel,
   type DivisionProjection,
   type ProjectionRow,
-} from './playoff-view';
+} from './projection-view';
+import { splitStatusLabel } from '../../words/status-label';
 
 /**
  * One division's projected CCS qualification (spec §5.6; SPEC §10.7), for any CCS league: a plain

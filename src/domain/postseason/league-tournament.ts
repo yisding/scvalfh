@@ -335,7 +335,7 @@ export function matchTournamentGames(
 
 /**
  * The winner of a matched tournament game: the higher score, else the side MaxPreps marks 'W'. Exported for the
- * bracket's winner mark (src/site/features/playoffs/playoff-view.ts tournamentGameView), so the page and the engine
+ * bracket's winner mark (src/site/features/playoffs/league-tournament-view.ts tournamentGameView), so the page and the engine
  * never disagree on who advanced.
  *
  * Not src/domain/postseason/game-winner.ts winnerOf: on a level final where MaxPreps marks both sides 'W' this one names
@@ -595,7 +595,7 @@ export function fixedSiteHost(tg: TournamentGame, siteSlug: TeamSlug | null | un
 /**
  * '3 Redwood at 1 Tamalpais' (visitor at host: the higher seed's field, or a fixed site whose own team is in the
  * game, `fixedSiteHost`) / '1 Archie Williams vs 2 Redwood' (a fixed site neither team calls home lists the better
- * seed first); TBD for an empty seat. The same words as the bracket row (playoff-view.ts tournamentGameView).
+ * seed first); TBD for an empty seat. The same words as the bracket row (league-tournament-view.ts tournamentGameView).
  */
 export function tournamentGameLine(tg: TournamentGame, siteSlug: TeamSlug | null = null): string {
   const label = (slot: TournamentSlot): string => {

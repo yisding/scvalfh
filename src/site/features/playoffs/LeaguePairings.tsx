@@ -2,7 +2,7 @@ import { matchupJoiner } from '../../../domain/games/score';
 import { capitalized } from '../../words/capitalized';
 
 import PlayInCard, { type PlayInSide } from './PlayInCard';
-import { pairingSentence, type PairingView, type SeatView } from './playoff-view';
+import { pairingSentence, type PairingView, type SeatView } from './pairings-view';
 
 /**
  * A CCS league's postseason pairings from config (SPEC §6.1, §10.7): SCVAL's four Oct 30 crossover

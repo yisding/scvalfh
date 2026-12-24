@@ -6,7 +6,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { asListed } from '../../../../src/site/features/playoffs/LeaguePairings';
-import { pairingSentence, type PairingView, type SeatView } from '../../../../src/site/features/playoffs/playoff-view';
+import {
+  pairingSentence,
+  type PairingView,
+  type SeatView,
+} from '../../../../src/site/features/playoffs/pairings-view';
 
 const VIEW = 'src/site/features/playoffs/LeaguePairings.tsx';
 

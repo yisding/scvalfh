@@ -1,6 +1,6 @@
 /**
  * The league-tournament view (SPEC §6.2, §10.7 `/playoffs/<league>`; MCAL):
- * `buildTournamentView` in src/site/features/playoffs/playoff-view.ts over the ENGINE's output
+ * `buildTournamentView` in src/site/features/playoffs/league-tournament-view.ts over the ENGINE's output
  * (src/domain/standings/engine.ts computeStandings → src/domain/postseason/league-tournament buildLeagueTournament), and the rendered page.
  *
  * The synthetic seasons run through the real standings engine, so the shared 6th the table shows
@@ -13,7 +13,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement, type ReactElement } from 'react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { buildTournamentView, type TournamentView } from '../../../../src/site/features/playoffs/playoff-view';
+import {
+  buildTournamentView,
+  type TournamentView,
+} from '../../../../src/site/features/playoffs/league-tournament-view';
 import { getDivision, getLeague } from '../../../../src/catalog/leagues/leagues';
 import { buildLeagueTournament, SHOOTOUT_NOTE } from '../../../../src/domain/postseason/league-tournament';
 import { schoolAddress } from '../../../../src/catalog/schools/schools';
@@ -29,7 +32,7 @@ import { game } from '../../../support/game-builder';
 import { corpusSnapshotPath } from '../../../support/helpers';
 import { textOf } from '../../../support/html-text';
 
-const VIEW = 'src/site/features/playoffs/playoff-view.ts';
+const VIEW = 'src/site/features/playoffs/league-tournament-view.ts';
 const PAGE = 'app/playoffs/[league]/page.tsx';
 const OG = 'app/playoffs/[league]/opengraph-image.tsx';
 const LEAGUE = 'src/site/features/playoffs/tournament-league.ts';
@@ -328,7 +331,7 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
     expect(t, PAGE).not.toContain('Marin County Athletic League · 6 teams');
     const meta = await page.generateMetadata({ params: Promise.resolve({ league: 'mcal' }) } as never);
     expect(meta.description, PAGE).toContain('Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct 30');
-    // The link is its words alone: the trailing arrow is retired (components/ui/Arrow.tsx, DESIGN §33).
+    // The link is its words alone: the trailing arrow is retired (DESIGN §33).
     expect(t, PAGE).toContain('CCS playoffs (SCVAL, BVAL, PCAL)');
     expect(t, PAGE).not.toContain('CCS playoffs (SCVAL, BVAL, PCAL) →');
     expect(t, PAGE).toContain('Not a section playoff');
@@ -371,7 +374,8 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
   it('404s an unknown, CCS or unbracketed (EAL) league before any accessor that throws (page and OG image)', async () => {
     // eal: the Super Regional publishes no bracket, so it has a card on /playoffs, never a page here.
     for (const league of ['scval', 'nope', 'ccs', 'eal']) {
-      await expect(page.default({ params: Promise.resolve({ league }) } as never), `${PAGE}: ${league}`).rejects.toMatchObject({
+      const render = async () => renderToStaticMarkup((await page.default({ params: Promise.resolve({ league }) } as never)) as ReactElement);
+      await expect(render(), `${PAGE}: ${league}`).rejects.toMatchObject({
         digest: expect.stringContaining('404'),
       });
       await expect(og.default({ params: Promise.resolve({ league }) } as never), `${OG}: ${league}`).rejects.toMatchObject({

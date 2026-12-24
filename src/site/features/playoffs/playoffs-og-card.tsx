@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_NAME } from '../../metadata/site';
-import { ROUND_TITLES, type TournamentRoundView } from './playoff-view';
+import { ROUND_TITLES, type TournamentRoundView } from './league-tournament-view';
 import { tournamentLeague, tournamentStaticParams } from './tournament-league';
 import { getLeagueTournament, isPlayoffPictureReady } from '../../../store/season/postseason';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
