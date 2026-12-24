@@ -305,7 +305,8 @@
 - **Volleyball: a 2025-26 league roster makes a tie current, 2026-11-28 (owner decision, after review).** The ties
   that cite a 2026 Power League roster (the 2025-26 club season) but read unknown or past from their other pages were
   set by that roster: they now read current for 2025-26, showing the roster's team, or past for 2025-26
-  where a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties). Same review:
+  where a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties; 13 more on
+  2026-12-24, and one soccer tie, whose page has a newer line naming the other club). Same review:
   `isAnotherFormOf` compares a surname whole, so two hyphenated surnames sharing a last part never match, and a
   middle name is the one difference allowed.
 - **MaxPreps a year behind, or ahead, 2026-11-28 (owner's request).** Where a club roster's class is one year off
@@ -683,3 +684,12 @@ Reilly, Beatrix Monk; asOf 2025-26), which the status rule (`AFFILIATION_STATUSE
 would call current: the owner asked for every Lightning tie of this day to be historical, since the club has posted
 no 2026 roster (its 2026 league page, checked the same day, has no teams). The fetch now stops, rather than writing a
 Lightning roster empty, when a page shows no roster table or no players.
+
+**2026-12-24: volleyball club people who are players of the school lists.** The JV lists the schools' own sites gave came
+after the club round of 2026-12-14, so 23 of its club people were a second record of a player on this season's volleyball
+lists (Half Moon Bay, St. Ignatius, Riordan, Aptos, San Mateo and Scotts Valley), whose own row showed no club and no
+page. The name and the school are the same in each and the class year agrees or is not given; one X Team row rests on the
+name and class alone. Their league-roster rows are 24 ties of the school players in `data/volleyball/clubs.json` now, their
+records are out of `data/volleyball/club-people.json`, and the build moved their pages with them. Four more pairs stay
+as they are, since the school player has no volleyball row this season (one graduated, two in field hockey, one in soccer)
+and a tie would show nowhere, while the club team's page would lose the school and page it shows.

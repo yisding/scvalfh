@@ -6710,7 +6710,7 @@
       "name": "Harper Satterlee",
       "club": "albion-sc-silicon-valley",
       "clubTeam": "DPL",
-      "status": "current",
+      "status": "past",
       "asOf": "2026",
       "confidence": "high",
       "sources": [
@@ -6731,7 +6731,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. Two separate loads agreed. The parenthetical is the league or tier the page gives, not a team label. Merged at assembly from ncsa; status from the ncsa entry. Every source re-read at assembly on 2026-11-21."
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. Two separate loads agreed. The parenthetical is the league or tier the page gives, not a team label. Merged at assembly from ncsa; status from the ncsa entry. Every source re-read at assembly on 2026-11-21. 2026-12-24: reads past. The same page has a newer line, \"2027 Los Gatos United (ECNL-RL)\", and the 2026-27 ECNL RL roster lists her at Los Gatos United, so the NCSA line's \"2026\" is read as the 2025-26 season."
     },
     {
       "playerId": "p79593e5f81",
