@@ -392,6 +392,13 @@ its aliases never collide with San Jose's Lincoln.
   built like the PAL's (`src/ingest/history/league-documents.ts`).
   - The page prints no rank, so rows with the same league record share a place.
   - Its one boys basketball "JV" table repeats varsity records row for row, so no JV table is kept.
+  - The girls soccer games of 2025-26 seed the AAA's Elo ratings since 2026-12-24; `data/soccer/prior-season.json`
+    had been read before the AAA joined, so its teams had started at average. MaxPreps has 46 finals between two AAA
+    teams and 3 against the PAL and the WCAL. Another 16 come from cifsf.org's Schedules and Scores page
+    (`data/soccer/official/aaa-results-2025-26.json`), which `pnpm fetch-prior-season` adds. Only those 3 games link the
+    AAA to the other leagues last season, so where the AAA as a whole sits on the scale is rough until this season's
+    games against them add up. The same file lists what was left out and why (forfeits, and a score two sources
+    disagree on). Boys basketball's prior-season file still has no AAA game.
   - The CCS independents' 2025-26 card is unavailable: MaxPreps listed seven of them as "Freelance" and Chesterton
     in no league (`ccsIndependentsNoTable` in `scripts/season/build-history.ts`).
 
