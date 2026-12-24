@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { readKnockout, teamGames, type KnockoutDivision } from '../../../src/domain/tournaments/knockout';
+import { inLowerFlight, readKnockout, teamGames, type KnockoutDivision } from '../../../src/domain/tournaments/knockout';
 import type { PastGame } from '../../../src/domain/tournaments/past-results-schema';
 import { readPastEditions } from '../../../src/store/tournaments/past-results';
 import { readRankingEditions } from '../../../src/store/tournaments/ranking-results';
@@ -166,6 +166,29 @@ describe('readKnockout', () => {
   });
 });
 
+describe('inLowerFlight', () => {
+  /** Two knockouts of a division: the pools' first two places in one, their last two in the other. */
+  const SPLIT: Row[] = [
+    ['09:00', 'a1', 'b2', [2, 0]],
+    ['09:00', 'b1', 'a2', [1, 0]],
+    ['09:00', 'a3', 'b4', [2, 0]],
+    ['09:00', 'b3', 'a4', [1, 0]],
+    ['14:00', 'a1', 'b1', [1, 0]],
+    ['14:00', 'a3', 'b3', [1, 0]],
+  ];
+
+  it('is the knockout no pool winner played in, where pool winners played another', () => {
+    const d = division(SPLIT);
+    expect(['a1', 'b2'].map((t) => inLowerFlight(d, t))).toEqual([false, false]);
+    expect(['a3', 'a4'].map((t) => inLowerFlight(d, t))).toEqual([true, true]);
+  });
+
+  it('is no knockout of a division whose pool winners played none', () => {
+    const d = division(SPLIT);
+    expect(inLowerFlight({ ...d, games: d.games.filter((g) => !g.sides.some((s) => s.team === 'a1' || s.team === 'b1')) }, 'a3')).toBe(false);
+  });
+});
+
 describe('teamGames', () => {
   it('lists a team’s games in the order it played them', () => {
     const d = division([...TWO_POOLS].reverse());
@@ -192,6 +215,10 @@ describe('every archived division', () => {
       }
     }
     expect(wrong).toEqual([]);
+  });
+
+  it('has no champion that won a lower flight, which its source may name (DATA-SOURCES §1.16h)', () => {
+    expect(divisions.filter(({ d }) => d.placements.some((p) => p.place === 1 && inLowerFlight(d, p.team))).map(({ id }) => id)).toEqual([]);
   });
 
   it('names no team twice in one round of a bracket', () => {

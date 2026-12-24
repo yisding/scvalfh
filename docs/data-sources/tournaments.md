@@ -594,6 +594,11 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
   division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
   tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
+- **A "winner" that won a lower flight**: the 2025 Sunshine Showcase's U-12 co-ed, U-14 girls 11v11, U-16 and U-19 each
+  played several knockouts, split by pool place, and TourneyMachine's division page names one winner, of a lower one. The
+  capture drops a champion whose knockout only teams from lower pool places played in, and says so in the division's note
+  (`src/ingest/tournament-captures/past-results-tm.ts`, by the rule in `src/domain/tournaments/knockout.ts`, which
+  `tests/domain/tournaments/knockout.test.ts` holds every archived champion to).
 
 ### 1.16i NFHCA WINTER ESCAPE SHOWCASE — TourneyMachine's HTML pages
 

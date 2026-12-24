@@ -1,5 +1,5 @@
 /**
- * /club-calendar and a club page's "Tournaments and leagues" (DESIGN §34), derived from
+ * /club-calendar and a club page's section of the same events (DESIGN §34), derived from
  * src/store/clubs/club-events.ts. Pure, so tests/site/features/clubs/club-calendar-view.test.ts can assert it over the
  * real file; every word the calendar prints about an event is chosen here.
  *

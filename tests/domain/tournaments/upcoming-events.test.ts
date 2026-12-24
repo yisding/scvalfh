@@ -63,7 +63,8 @@ describe('the registry', () => {
 
   it('quotes the divisions it prints', () => {
     const quoted = squash(UPCOMING_EVENTS.sunshine.sources.map((s) => s.quote).join(' '));
-    for (const d of UPCOMING_EVENTS.sunshine.divisions) expect(quoted).toContain(d);
+    // The site writes an age as "U14" (DESIGN §74.1), USA Field Hockey as "U-14".
+    for (const d of UPCOMING_EVENTS.sunshine.divisions) expect(quoted).toContain(d.replace(/^U(?=\d)/, 'U-'));
   });
 
   it('names a club-calendar entry that exists, on the same dates, with site clubs', () => {
@@ -131,7 +132,7 @@ describe('the pages', () => {
       }
       for (const n of e.hoursNotes) expect(text).toContain(n);
     }
-    expect(stripTags(sunshine)).toContain('U-10 noon');
+    expect(stripTags(sunshine)).toContain('U10 noon');
   });
 
   it('links the organizer, the sources and last year’s results', () => {

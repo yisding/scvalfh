@@ -60,7 +60,7 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
       <p className="m-0">
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where USA Field Hockey posts them. This is one of USA Field Hockey’s fourteen regional{' '}
-        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U-16 and U-19 girls’
+        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U16 and U19 girls’
         teams. Times are Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
       </p>
       <p className="m-0">

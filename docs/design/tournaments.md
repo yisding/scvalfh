@@ -695,7 +695,7 @@ every site is its own set of pages, that weekend is a site like any other.
 
 ### 49.8 The season, weekend by weekend (2026-12-20)
 
-*The season page's order and its "Last weekend" are revised by §74.4.*
+*The season page's order, its "Last weekend" and its count of 324 places are revised by §74.4.*
 
 *The addresses below are as built; since §57 the hub is `/tournaments/nitq/2026-27` and a site's pages `/tournaments/nitq-<site>/2027`.*
 
@@ -1266,17 +1266,23 @@ page says only what its source states.
 
 - **An edition's page** leads with who won: one line per division ("WC Eagles won, 7–0 v Texas Pride"), its age linking
   the division, then the California teams with record and finish, then About. A division whose source names no champion
-  says so with its pools and teams.
+  says "no champion named" with its pools and teams, where the event plays for one.
 - **An edition of one division has no division page.** The edition's page is it, and the old address redirects.
-- **A division's page**, in order: the result in a sentence, "How <the winner> won" (its games in order, each round
-  named), "How it worked" (only when the pools and the bracket fit the sentence), the bracket, the games for lower places
-  (folded), the final places with each team's run to unfold, the pools each with its games, games between pools, rosters
-  and sources.
+- **A division's page**, in order: "How <the champion> won" (the final in a sentence, how the division was played where
+  the pools and the bracket fit the sentence, then the champion's games in order, each round named), the California teams,
+  the bracket, the games after the pools that no bracket holds, the final places with each team's run to unfold, the
+  games for lower places (folded), the pools each with its games, the rest of the games, rosters and sources.
 - **A bracket is worked out from the results** (`src/domain/tournaments/knockout.ts`): the files hold games by day, not by
   round. The page says so. It is drawn only where the games make a tree and the event plays for a title: never for the
   Festival, a qualifier or another event of one game for a place, whose last games are not finals (`playsForTitle`).
-- **"Champion" and "won" need a source that states first place.** A tree with no stated champion prints its last game and
-  "The source names no champion."
+- **"Champion" and "won" need a source that states first place.** A division with none says "No champion is named.", and
+  one whose games make a tree prints its last game as the final, worked out from the results. An event of one game for a
+  place says nothing of a champion, since it never had one.
+- **A lower flight has no champion of the division.** The 2025 Sunshine Showcase played several knockouts, split by pool
+  place, and TourneyMachine names the winner of a lower one. The capture drops it (`inLowerFlight`, DATA-SOURCES §1.16h).
+- **A table its source does not rank gives no place** (`isRanking`, `src/site/features/tournaments/archive/team-results.ts`).
+  The Winter Escape's Open pools were posted in no order, an unbeaten team below one that lost, so the page prints them
+  as posted, says the order ranks nobody, and puts no team "7th".
 - **A level knockout game names who went through only when a later round or a stated place proves it.** TourneyMachine's
   shoot-out mark is on the first side of every level game, so it proves nothing and is not read (DATA-SOURCES names it).
 - **A team's row opens at its anchor** (`#t-<team>`), on load and from a link on the page
@@ -1290,13 +1296,16 @@ page says only what its source states.
   one line a team for the later ones; the NIT its teams have qualified for, from the qualifiers' results; and the club
   calendar's tournaments that the club's own page lists, with the day those dates were read. "Ahead" is judged by the
   newest day in the data files (`src/store/tournaments/data-day.ts`), never the reader's clock. Once a game of the soonest
-  event is final its teams' records follow the schedule, and once all are, the event moves to its season.
+  event is final its teams' records follow the schedule ("Results so far", at every event under way, as two can share a
+  weekend), and once all are, the event moves to its season.
 - **Titles** are championships a source states, by tournament and year.
 - **A team's row** is its name, age, record and finish, and leads to its games: its page at a live event, its row on an
-  archived one. The same row is used on the season page and the live events' California lists.
+  archived one (`src/site/features/tournaments/event/ClubTeamRows.tsx`). The qualifiers' season page uses the same row. An
+  event's own hub keeps its cards, which have what a row has no room for on the day: Follow, the last game and the next.
 - **Following stays per event.** Events reuse a team's slug, so the marks are scoped to each event's part of the page
   (`src/site/features/tournaments/clubs/club-follow-css.ts`).
-- **The list of clubs** starts with a box that finds a club by name, town or a short name its teams play under
+- **The list of clubs** starts with a box that finds a club by name, town, a short name its teams play under or a program
+  of its
   (`src/site/features/tournaments/clubs/club-find.ts`), and reads `?q=`. When the team search on `/teams` finds nothing in
   field hockey's build, it offers the same search there.
 
@@ -1309,8 +1318,14 @@ page says only what its source states.
   by age group; all sites; About. "Last weekend" is gone, since its results lead the list of who qualified.
 - **A division's page groups the crossovers by what they decide**: "1st v 1st · both already qualified", "2nd v 3rd ·
   winner qualifies", "4th v 4th". They come first once played, the winner marked "Qualified" where the game decided it, so
-  the page needs no list of its own of who did.
+  the page needs no list of its own of who did. The page's Schedule repeats them by time, for the day itself.
 - **Before a site plays**, its page has one line on how a team qualifies.
+- **Who goes on is said only where the count is known** (`readsTwelve`, `src/site/features/tournaments/event/qualify-view.ts`).
+  USA Field Hockey sends 12 teams of an age group from a site, which is its pool winners and its 2nd v 3rd winners at a
+  site of eight pools. Fitchburg's 2027 site has 12 pools an age group and 1st v 1st crossovers, and no page says how many
+  go on. Its results print, its page says the number is not posted, and nobody is marked "Qualified" until USA Field
+  Hockey's list names them. For the same reason the season's page counts who has qualified and gives no total.
+- **"This weekend"** is a weekend with a site whose schedule is posted, through its last day.
 
 ### 74.5 One rule for a record
 
@@ -1338,4 +1353,18 @@ Clubs tab by win rate (§37.8). A shoot-out's winner counts only where the sourc
 
 ### 74.7 Gates
 
-GATES_PLACEHOLDER
+- **Prerender** (`scripts/checks/lib/prerender/`): one page per registry club with a result or an entry and none under an
+  event, and no division page for an edition of one division.
+- **Budgets** (`scripts/checks/lib/budgets/tournament-pages.ts`), measured 2026-12-24, each the multiple of `schedule`
+  (117.6 KB) that holds it with room: the largest past division 82.2 KB (0.8 ×) and ranking-only division 70.3 KB (0.7 ×),
+  since each prints a game where it decided something and again in its teams' folded runs; the largest club page 34.7 KB
+  (0.4 ×), the list of clubs 31.0 KB (0.3 ×); the qualifiers' season 26.0 KB with 3 of 14 sites played (0.4 ×). First-load
+  JS stays at `standings` + 24 KB on all nine routes.
+- **Tests over every archived edition** (`tests/site/features/tournaments/archive-division.test.ts`): each game is printed
+  once outside a team's run, no page but one whose source states a champion says "won" of a division, and no event that
+  plays for no title has a bracket. `tests/domain/tournaments/knockout.test.ts` reads each bracket without the places its source
+  states and finds them again.
+- **Clubs** (`tests/store/tournaments/national-clubs.test.ts`): an event says nothing of a club that its entry does not.
+- **Redirects**: `tests/domain/tournaments/tournaments-redirects.test.ts` sends every old club address in one hop to a page of the
+  build.
+
