@@ -695,6 +695,28 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
     expect(again.provenance.dateCorrection).toEqual({ ...stored.provenance.dateCorrection, source: 'another source' });
   });
 
+  it('gives the game the start its fixture cites, on MaxPreps’ day or another, and keeps MaxPreps’ own', () => {
+    const plain = normalizeGames(rows, { fetchedAt: at, dates: {} }).games.find((g) => g.contestId === id)!;
+    const cited = { dateKey: '2026-09-25', time: '18:15', source: 'the Section has it at 6:15 PM' };
+    const g = applyDateCorrection(plain, cited);
+    expect(g).toEqual({
+      ...plain, dateLocal: '2026-09-25T18:15:00', dateUtc: '2026-09-26T01:15:00Z',
+      provenance: { ...plain.provenance, dateCorrection: { maxprepsDateLocal: '2026-09-25T16:00:00', maxprepsTimeTba: false, source: cited.source } },
+    });
+    expect(applyDateCorrection(g, cited), 'applied once').toBe(g);
+    // An edited start reaches a game stored with the earlier one, against what MaxPreps had.
+    const edited = applyDateCorrection(g, { ...cited, time: '18:30' });
+    expect([edited.dateLocal, edited.provenance.dateCorrection]).toEqual(['2026-09-25T18:30:00', g.provenance.dateCorrection]);
+    const moved = applyDateCorrection(plain, { ...cited, dateKey: '2026-11-02' });
+    expect([moved.dateLocal, moved.dateUtc, moved.dateKey, moved.isTimeTba]).toEqual(['2026-11-02T18:15:00', '2026-11-03T02:15:00Z', '2026-11-02', false]);
+  });
+
+  it('leaves a time a calendar has since given a game whose fixture cites a day and no start', () => {
+    const stored = normalizeGames(rows, { fetchedAt: at, dates }).games.find((g) => g.contestId === id)!;
+    const timed = { ...stored, dateLocal: '2026-09-29T16:00:00', dateUtc: '2026-09-29T23:00:00Z', isTimeTba: false };
+    expect(applyDateCorrection(timed, dates[id])).toBe(timed);
+  });
+
   it('puts a time-TBA date at Pacific midnight, in daylight and in standard time', () => {
     expect(pacificMidnightUtc('2026-09-29')).toBe('2026-09-29T07:00:00Z');
     expect(pacificMidnightUtc('2026-11-02')).toBe('2026-11-02T08:00:00Z');

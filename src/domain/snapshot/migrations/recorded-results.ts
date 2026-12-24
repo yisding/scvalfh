@@ -145,8 +145,8 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
   const kept = withAddedGames(withDuplicateUrls(v2.games.filter((g) => exclusionOf(g) === null), excluded, LEDGER_VIEW.duplicates), v2.fetchedAt);
   const stored = new Map(v2.games.map((g) => [g.contestId, g]));
   const games = kept.map((g) => recorded(g, cifss, box));
-  // A game the ledger moved to another day takes its place in the file's order.
-  if (games.some((g, i) => g.dateKey !== kept[i].dateKey)) games.sort(byDateThenId);
+  // A game the ledger moved to another day, or to another time of its day, takes its place in the file's order.
+  if (games.some((g, i) => g.dateLocal !== kept[i].dateLocal)) games.sort(byDateThenId);
   const unfilled: Game[] = [];
   games.forEach((g) => {
     const was = stored.get(g.contestId);

@@ -3,7 +3,7 @@
  * against a team that is not a JV team, or one school's freshman team against a team that is not a freshman team.
  *
  * MaxPreps does not file such a game under the other school's team at the other level. The coach enters it against
- * one of two placeholder teams, each with an id of its own (read 2026-11-21, every sport the same ids):
+ * a placeholder team, each with an id of its own (read 2026-11-21, every sport the same ids):
  *
  *   "Non Varsity Opponent"  4fc9dcd1-…  in a VARSITY schedule: the opponent was a JV, frosh-soph or club side
  *                                       (soccer: Burlingame Nov 19 at St. Ignatius, Woodside Dec 21)
@@ -14,10 +14,17 @@
  *   "Non Freshman Opponent" 505c1a99-…  in a FRESHMAN schedule: the opponent was a varsity, JV or club side
  *                                       (soccer, read 2026-11-25: St. Ignatius' 10-0 of Nov 19 and three to come)
  *
+ * A game against a varsity team the coach does not pick from MaxPreps' list is entered against a fourth, so it is read
+ * the same way though both sides are varsity:
+ *
+ *   "Varsity Opponent"      23bae8a4-…  in a VARSITY schedule: another varsity team, which the row's location note
+ *                                       may name (basketball, read 2026-12-24: Soledad Dec 15, Silicon Valley
+ *                                       International Jan 8, Apostles Lutheran Jan 14)
+ *
  * So the game is a real game (it is played and scored; MaxPreps counts it in the school's record), but the other side
  * is not a school, and it is not the same team from one game to the next. This module is how the site says so:
  *
- *   - its name is words, not a school's ("Non-varsity team", "Non-JV team"), wherever the game is read
+ *   - its name is words, not a school's ("Non-varsity team", "Opponent not named"), wherever the game is read
  *     (`withCrossLevelNames`, applied as src/store/season/snapshot.ts and src/store/levels/jv.ts load the games), so no
  *     list, title or card prints MaxPreps' placeholder as if it were a school;
  *   - the line under its name on a scoreboard says MaxPreps does not name it (CROSS_LEVEL_SUB), and the game page
@@ -35,7 +42,7 @@
  * Pure: no imports, so a page, a script and a test can all reach it.
  */
 
-export type CrossLevelKind = 'non-varsity' | 'non-jv' | 'non-freshman';
+export type CrossLevelKind = 'non-varsity' | 'non-jv' | 'non-freshman' | 'varsity-unnamed';
 
 export interface CrossLevelOpponent {
   kind: CrossLevelKind;
@@ -48,11 +55,13 @@ export interface CrossLevelOpponent {
 export const NON_VARSITY_OPPONENT_ID = '4fc9dcd1-3d2c-4d0a-998e-4340bac0ac02';
 export const NON_JV_OPPONENT_ID = 'd1bd084e-1f5b-4e7c-8f99-6c63e0e9e855';
 export const NON_FRESHMAN_OPPONENT_ID = '505c1a99-e49f-4daa-8ec8-355baf311697';
+export const VARSITY_OPPONENT_ID = '23bae8a4-95f3-4f43-99bb-9c0a28566b66';
 
 const OPPONENTS: Readonly<Record<string, CrossLevelOpponent>> = {
   [NON_VARSITY_OPPONENT_ID]: { kind: 'non-varsity', name: 'Non-varsity team', maxprepsName: 'Non Varsity Opponent' },
   [NON_JV_OPPONENT_ID]: { kind: 'non-jv', name: 'Non-JV team', maxprepsName: 'Non JV Opponent' },
   [NON_FRESHMAN_OPPONENT_ID]: { kind: 'non-freshman', name: 'Non-freshman team', maxprepsName: 'Non Freshman Opponent' },
+  [VARSITY_OPPONENT_ID]: { kind: 'varsity-unnamed', name: 'Opponent not named', maxprepsName: 'Varsity Opponent' },
 };
 
 /** The line under a cross-level placeholder's name on a scoreboard, in place of the non-member note. */
@@ -121,6 +130,11 @@ export function crossLevelNote(game: Sided, schoolName: string): string | null {
       return (
         `${lead}${schoolName}’s freshman team played a varsity, JV or club side it does not name. ` +
         `The game counts in ${schoolName}’s freshman record, as on MaxPreps.`
+      );
+    case 'varsity-unnamed':
+      return (
+        `${lead}another varsity team, which it does not name. ` +
+        `The game counts in ${schoolName}’s overall record, as on MaxPreps, but in no league table and no rating.`
       );
   }
 }

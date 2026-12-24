@@ -2,8 +2,8 @@
  * Step 1 of a final's result: the result the corrections ledger records for the contest from a better source
  * (../corrections/ledger.ts LEDGER_VIEW.results) in place of the feed's. Goals in play, overtime periods and the
  * shootout tally are the ledger's, and MaxPreps' version is kept in `provenance.resultCorrection`, so an edited or
- * withdrawn correction is applied afresh to what MaxPreps had. A correction may also name a winner alone, for a game no
- * source scores.
+ * withdrawn correction is applied afresh to what MaxPreps had. A correction may also name the team that forfeited, with
+ * a nominal score, or a winner alone, for a game no source scores.
  */
 
 import type { Decider, Game, Outcome, ResultCorrection } from '../../model/game';
@@ -49,6 +49,7 @@ export function applyResultCorrection(
   // The tally's winner; else the named winner of a tiebreak after a level score; else the goals'.
   const named = !shootout && goals.home === goals.away && c.shootoutWinner ? (c.shootoutWinner === h ? 1 : c.shootoutWinner === a ? -1 : 0) : 0;
   const lead = shootout ? shootout.home - shootout.away : named !== 0 ? named : goals.home - goals.away;
+  const forfeitBy = c.forfeitBy === h ? ('home' as const) : c.forfeitBy === a ? ('away' as const) : null;
   // An earlier adjudication goes with the score it chose: the correction is the record, and what MaxPreps had is
   // the score that adjudication replaced.
   const { resultConflict: _flags, adjudicated, ...provenance } = game.provenance;
@@ -61,9 +62,9 @@ export function applyResultCorrection(
     status: 'final',
     otPeriods: c.otPeriods,
     isOt: c.otPeriods > 0,
-    isForfeit: false,
-    forfeitBy: null,
-    decider: shootout || named !== 0 ? 'SO' : overtimeDecider(c.otPeriods),
+    isForfeit: forfeitBy !== null,
+    forfeitBy,
+    decider: forfeitBy ? 'FORFEIT' : shootout || named !== 0 ? 'SO' : overtimeDecider(c.otPeriods),
     shootout,
     provenance: {
       ...provenance,
@@ -132,13 +133,13 @@ export function uncorrected(game: Game, was: NonNullable<Game['provenance']['res
   };
 }
 
-/** Whether two corrected games carry the same correction: score, flags, overtime, tally and citation. */
+/** Whether two corrected games carry the same correction: score, flags, overtime, tally, forfeit and citation. */
 function sameCorrected(a: Game, b: Game): boolean {
   // Field by field: a loaded file's keys are in another order than a freshly built object's.
   const key = (g: Game) => {
     const c = g.provenance.resultCorrection;
     return JSON.stringify([
-      g.home.score, g.away.score, g.home.result, g.away.result, g.otPeriods, g.decider,
+      g.home.score, g.away.score, g.home.result, g.away.result, g.otPeriods, g.decider, g.isForfeit, g.forfeitBy,
       g.shootout ? [g.shootout.home, g.shootout.away] : null,
       c ? [c.maxpreps ? [c.maxpreps.home, c.maxpreps.away, c.maxpreps.otPeriods] : null, c.source, c.url, c.certainty ?? null] : null,
     ]);

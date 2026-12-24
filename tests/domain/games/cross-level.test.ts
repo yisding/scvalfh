@@ -1,7 +1,8 @@
 /**
  * Games between two levels (src/domain/games/cross-level.ts): MaxPreps' "Non Varsity Opponent" in a varsity schedule
  * and "Non JV Opponent" in a JV schedule (and "Non Freshman Opponent" in a freshman one) are named in words, explained
- * on the game page, never a series, and count in no table or rating.
+ * on the game page, never a series, and count in no table or rating; and so is "Varsity Opponent", a varsity team
+ * MaxPreps does not name.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -10,6 +11,7 @@ import {
   NON_FRESHMAN_OPPONENT_ID,
   NON_JV_OPPONENT_ID,
   NON_VARSITY_OPPONENT_ID,
+  VARSITY_OPPONENT_ID,
   crossLevelNote,
   crossLevelOpponentOf,
   isCrossLevelGame,
@@ -28,6 +30,7 @@ describe('the cross-level placeholders', () => {
     expect(crossLevelOpponentOf(NON_VARSITY_OPPONENT_ID)?.kind).toBe('non-varsity');
     expect(crossLevelOpponentOf(NON_JV_OPPONENT_ID)?.kind).toBe('non-jv');
     expect(crossLevelOpponentOf(NON_FRESHMAN_OPPONENT_ID)?.kind).toBe('non-freshman');
+    expect(crossLevelOpponentOf(VARSITY_OPPONENT_ID)?.kind).toBe('varsity-unnamed');
     expect(crossLevelOpponentOf('b6e1f3f8-f345-4829-80a4-0653a9a36a1d')).toBeUndefined(); // Tournament Opponent
     expect(crossLevelOpponentOf(null)).toBeUndefined();
   });
@@ -56,6 +59,18 @@ describe('the cross-level placeholders', () => {
         'club side it does not name. The game counts in Cupertino’s freshman record, as on MaxPreps.',
     );
   });
+
+  it('names a varsity opponent MaxPreps does not as “Opponent not named”, never as a team of another level', () => {
+    const plain = game({ home: 'cupertino', away: 'los-gatos', hs: 53, as: 72, league: false });
+    const placed = { ...plain, away: { ...plain.away, slug: null, teamId: VARSITY_OPPONENT_ID, name: 'Varsity Opponent' } };
+    const [b] = withCrossLevelNames([placed]);
+    expect(b).toEqual({ ...placed, away: { ...placed.away, name: 'Opponent not named' } });
+    expect(isCrossLevelGame(b), 'never one season series: another team each time').toBe(true);
+    expect(crossLevelNote(b, 'Cupertino')).toBe(
+      'MaxPreps lists the opponent only as “Varsity Opponent”: another varsity team, which it does not name. ' +
+        'The game counts in Cupertino’s overall record, as on MaxPreps, but in no league table and no rating.',
+    );
+  });
 });
 
 describe('over the bundled files', () => {
@@ -64,7 +79,7 @@ describe('over the bundled files', () => {
 
   it('no placeholder is printed under MaxPreps’ name', () => {
     for (const g of [...varsity, ...jv]) {
-      for (const side of [g.home, g.away]) expect(side.name).not.toMatch(/^Non (Varsity|JV) Opponent$/);
+      for (const side of [g.home, g.away]) expect(side.name).not.toMatch(/^(Non )?(Varsity|JV) Opponent$/);
     }
   });
 

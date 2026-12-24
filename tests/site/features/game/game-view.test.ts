@@ -475,6 +475,19 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
       /Tuesday, September 29 ?, time TBA/,
     );
     expect(text).toContain(`Date corrected from MaxPreps’ Sep 25 — ${source}.`);
+    // A start corrected on MaxPreps' own day is a time, not a date.
+    const cited = 'the Section’s listing has it from 5:25 to 6:30 PM';
+    const retimed = {
+      ...model,
+      game: {
+        ...model.game,
+        dateLocal: '2026-09-25T17:25:00', dateUtc: '2026-09-26T00:25:00Z', dateKey: '2026-09-25', isTimeTba: false,
+        provenance: { ...model.game.provenance, dateCorrection: { maxprepsDateLocal: '2026-09-25T19:00:00', maxprepsTimeTba: false, source: cited } },
+      },
+    };
+    const time = textOf(renderToStaticMarkup(createElement(GameDetails, { model: retimed })));
+    expect(time).toContain(`Start time corrected from MaxPreps’ 7:00 PM — ${cited}.`);
+    expect(time).not.toContain('Date corrected');
   });
 
   it('a San Diego Section playoff game: one label, whether or not the sides share a conference', () => {

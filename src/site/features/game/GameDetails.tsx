@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 
 import { mapsSearchHref } from '../../words/maps-search-href';
-import { monthDay } from '../../../core/dates';
+import { monthDay, timeOfDay } from '../../../core/dates';
 import { findDivision, findLeague } from '../../../catalog/leagues/leagues';
 import { gameAddress } from '../../../store/season/venue';
 import { addressLine } from '../../../domain/games/address-line';
@@ -112,7 +112,8 @@ export function GameDetails({ model, className }: GameDetailsProps) {
     game.venue.text && !(placeNote && [home.name, home.team?.shortName].some((n) => n?.toLowerCase() === placeNote))
       ? game.venue.text
       : null;
-  const whenNotes = Boolean(game.timeConfirmed || movedFrom || game.provenance.dateCorrection);
+  const { dateCorrection } = game.provenance;
+  const whenNotes = Boolean(game.timeConfirmed || movedFrom || dateCorrection);
 
   return (
     <section className={className} aria-labelledby="game-details-kicker">
@@ -151,12 +152,16 @@ export function GameDetails({ model, className }: GameDetailsProps) {
                 </span>
               ) : null}{' '}
               {/* The fixture ledger’s date (src/domain/corrections/, src/ingest/sources/maxpreps/games.ts): the date
-                  shown is a better source's, not MaxPreps'; say so, from what, and on whose word (the override's source
-                  sentence). */}
-              {game.provenance.dateCorrection ? (
+                  shown, or the start on MaxPreps' own day, is a better source's, not MaxPreps'; say so, from what, and
+                  on whose word (the override's source sentence). */}
+              {dateCorrection ? (
                 <span className="block">
-                  Date corrected from MaxPreps&rsquo; {monthDay(game.provenance.dateCorrection.maxprepsDateLocal)}{' '}
-                  &mdash; {game.provenance.dateCorrection.source}.
+                  {dateCorrection.maxprepsDateLocal.slice(0, 10) !== game.dateKey
+                    ? <>Date corrected from MaxPreps&rsquo; {monthDay(dateCorrection.maxprepsDateLocal)}</>
+                    : dateCorrection.maxprepsTimeTba
+                      ? <>Start time added; MaxPreps has none</>
+                      : <>Start time corrected from MaxPreps&rsquo; {timeOfDay(dateCorrection.maxprepsDateLocal)}</>}{' '}
+                  &mdash; {dateCorrection.source}.
                 </span>
               ) : null}
             </dd>

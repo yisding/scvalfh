@@ -71,9 +71,10 @@ ledger every run (§4.2).
 | `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config'); a box score entered on one comes off the season's player stats ([Player stats](../people/player-stats.md)) |
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
-| `date` (a citation) | the fixture's day is not the one MaxPreps gives | publishes the fixture's day, time TBA; MaxPreps' date is kept in `provenance.dateCorrection` |
+| `date` (a citation, with a `time` where it gives one) | the fixture's day is not the one MaxPreps gives, or its start time is wrong | publishes the fixture's day at the cited start, or time TBA with none; MaxPreps' date and start are kept in `provenance.dateCorrection` |
 | `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor | swaps the sides; MaxPreps' host is kept in `provenance.hostCorrection` |
-| `result` (cited) | the goals in play, overtime and tally a better source records, or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
+| `neutral` (a citation) | the game was at neither school (a tournament game at a third school's gym), though MaxPreps lists a host | publishes it at a neutral site, the sides as MaxPreps has them; its citation is kept in `provenance.hostCorrection` |
+| `result` (cited) | the goals in play, overtime and tally a better source records, a forfeit (`forfeitBy`, with a nominal score), or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
 
 An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings

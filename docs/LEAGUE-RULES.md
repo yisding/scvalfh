@@ -202,7 +202,8 @@ on the schedule whether or not MaxPreps lists it).
 To record a result from a better source, give the game's fixture in the ledger (`src/domain/corrections/<sport>.ts`,
 docs/DATA-SOURCES.md §4.1) a `result`: both teams' goals in play, the overtime periods, the tally (or null) and the
 citation. A game with no fixture yet gets one: its day, host and visitor, and `sources.maxpreps`, its MaxPreps
-contest. The next load applies it and recomputes the two teams' records.
+contest. The next load applies it and recomputes the two teams' records. A forfeit also names the team that forfeited
+(`forfeitBy`), and its goals are a nominal score.
 
 **A winner with no score.** Where a source names the winner of a game MaxPreps lists with no score and gives no
 score, the fixture's result has `goals: null` and `winner`. The sides are marked W and L, the game stays "score not

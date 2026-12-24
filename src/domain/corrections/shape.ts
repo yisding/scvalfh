@@ -55,10 +55,11 @@ export interface CanonicalFixture {
     official?: string;
   };
   /**
-   * Cited where `dateKey` is not the day the linked source gives. The source gives no start time, so none is
-   * invented: the game reads "time TBA". `source` names the source, what it says, and what MaxPreps says.
+   * Cited where `dateKey` is not the day the linked source gives, or where its start time is wrong. `time` ('HH:MM',
+   * Pacific) is the start `source` gives or shows; with none, no time is invented and the game reads "time TBA".
+   * `source` names the source, what it says, and what MaxPreps says.
    */
-  date?: { source: string };
+  date?: { source: string; time?: string };
   /** Cited where `home` is the school MaxPreps lists as the visitor. */
   host?: FixtureCitation;
   /**
@@ -69,7 +70,8 @@ export interface CanonicalFixture {
   neutral?: FixtureCitation;
   /**
    * The result as a better source than the feed records it: the goals in play, the overtime periods, the tiebreak
-   * tally; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is kept on the game.
+   * tally; the team that forfeited; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is
+   * kept on the game.
    */
   result?: ResultCorrection;
   /**
