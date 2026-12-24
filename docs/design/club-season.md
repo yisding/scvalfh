@@ -130,7 +130,7 @@ Scores" and its Chrome line in the volleyball build; the other four builds keep 
   tests/store/clubs/sport-pages.test.ts, tests/data/club-events-file.test.ts and tests/site/shell/header-fit.test.ts gained their cases.
 - tests/site/shell/sitemap-club-home.test.ts holds every address of the volleyball build's sitemap from before the switch
   (tests/fixtures/volleyball/sitemap-before-club-home.json, 1,960 addresses at 660f7a2) but `/` to a prerendered page
-  of the same kind, by the prerender gates' own lists. It lasts until the build rolls to 2027-28, when that season's
+  of the same kind, by the prerender gates' own lists, except three games the corrections ledger rejects. It lasts until the build rolls to 2027-28, when that season's
   days, games and archive address leave the build; it is deleted then with its fixture.
 - `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
   `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines

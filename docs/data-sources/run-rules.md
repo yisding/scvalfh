@@ -251,7 +251,13 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   against another school of the name: field hockey's `e421585f-3ac7-4d82-bb2b-d7d32fda699c` (San Pasqual's Aug 22 draw
   with Bonita of La Verne, under Bonita Vista), and volleyball's `fa4f493b-8bed-426f-a776-6ce07227925f` (Leigh and Mercy
   of Burlingame, Sep 12, under Mercy of San Francisco) and `b60c83d7-aeae-4964-bc06-2fc592106c95` (Gonzales at King
-  City, Sep 25, under King City of Missouri). An excluded id
+  City, Sep 25, under King City of Missouri). Eight volleyball rows that are no match of the schools they name: five
+  scrimmages of Aug 24 and 25 by MaxPreps' own notes, before the first day for matches (`8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0`,
+  `26bd5c34-28e4-4f80-8725-31bfa008a5e8`, `2c1b909d-07e2-4e3c-a998-9c92656f4f08`, `bcc209ca-473e-40ab-9693-78e06aa8be34`
+  and `22bde033-350a-487b-89ac-866e907d484c`); `ef9fa0ae-dd53-48a1-b660-37e60bd9c8de` (Santa Catalina at St. Francis,
+  Sep 12, a slot never played); `9829ee6a-f5cd-4515-ac97-618088b6ee82` (Midland at Oak Grove, Sep 16: the match was Oak
+  Grove of Ojai's); and `c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484` (Monta Vista vs Mercy Burlingame, Sep 12, which the
+  ledger lists instead as Mercy Burlingame's match with Monte Vista Christian, a reported result). An excluded id
   that no longer appears is logged once ("exclusion no longer needed").
 - **Phantom duplicates:** two contests for the same pair on the same day inside one division keep
   the better one (final with a score over score-pending over scheduled, then contestType 0, then the

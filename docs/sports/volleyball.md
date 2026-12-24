@@ -93,7 +93,7 @@ team" on a first visit, and every link that meant today's scores points there. T
 seventh link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
 other address of the build keeps its page: `tests/site/shell/sitemap-club-home.test.ts` holds every address of the
 sitemap from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
-of the same kind. The test and its fixture last until the build rolls to 2027-28
+of the same kind, except three games the corrections ledger rejects. The test and its fixture last until the build rolls to 2027-28
 ([Rolling a build to a new season](../season-rollover.md#rolling-a-build-to-a-new-season), step 2). The hub's league
 blocks, the league's pages and the refresh are later pull requests of the plan.
 

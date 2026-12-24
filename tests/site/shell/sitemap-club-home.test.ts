@@ -5,7 +5,8 @@
  * test holds every address on it but `/` to a prerendered page of the same kind now, by the prerender gates' own lists
  * (scripts/checks/lib/prerender/: FIXED_PAGES and expectedFamilies), and holds the present sitemap to listing them all.
  * The tie from those lists to the built files is `pnpm assert:prerender` and the Worker prerender check, which CI runs
- * on the volleyball build.
+ * on the volleyball build. The exceptions are three games the corrections ledger rejects, named in REJECTED below: rows
+ * that are no match of the two schools they name, so there is no page to keep and none to lead to.
  *
  * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games and
  * archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file,
@@ -28,6 +29,14 @@ const FIXTURE: string[] = JSON.parse(
   readFileSync(path.join(REPO, 'tests/fixtures/volleyball/sitemap-before-club-home.json'), 'utf8'),
 );
 
+/** The address of each game on the fixture that is a row the ledger rejects (LEDGER.rejected), by its contest. */
+const REJECTED: Readonly<Record<string, string>> = {
+  '/game/2026-08-25-oak-grove-at-santa-teresa': 'bcc209ca-473e-40ab-9693-78e06aa8be34',
+  '/game/2026-09-12-monta-vista-vs-mercy-burlingame': 'c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484',
+  '/game/2026-09-16-midland-at-oak-grove': '9829ee6a-f5cd-4515-ac97-618088b6ee82',
+};
+const KEPT = FIXTURE.filter((p) => !Object.hasOwn(REJECTED, p));
+
 describe('the volleyball build’s addresses from before the club season’s home', () => {
   let season: string;
   let listed: string[];
@@ -40,6 +49,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
    */
   let aliasTarget: (param: string) => string | undefined;
   let renamedJv: Readonly<Record<string, string>>;
+  let rejected: Readonly<Record<string, string>>;
 
   beforeAll(async () => {
     stubBuild('volleyball');
@@ -54,6 +64,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
     const table = (await import('../../../src/domain/games/game-urls')).gameAliasTable(data.getSnapshot().games);
     aliasTarget = (param) => table.get(param);
     renamedJv = (await import('../../../src/store/redirects/jv-games')).RENAMED_JV_GAMES;
+    rejected = (await import('../../../src/domain/corrections/ledger')).LEDGER.rejected;
   });
 
   afterAll(restoreBuild);
@@ -74,7 +85,15 @@ describe('the volleyball build’s addresses from before the club season’s hom
     expect(new Set(FIXTURE).size).toBe(FIXTURE.length);
   });
 
-  it('is still listed, every address of it, with the club season’s hub and the club calendar beside it', () => {
+  it('loses only games the ledger rejects, and each of those is gone', () => {
+    for (const [address, contestId] of Object.entries(REJECTED)) {
+      expect(FIXTURE, address).toContain(address);
+      expect(rejected[contestId], address).toBeTruthy();
+      expect(listed, address).not.toContain(address);
+    }
+  });
+
+  it('is still listed, every other address of it, with the club season’s hub and the club calendar beside it', () => {
     const now = new Set(listed);
     // A game renamed since (a side joined the registry on 2026-12-13) is listed at its new address, which its old one
     // is a permanent redirect to (the next test).
@@ -84,7 +103,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
       const moved = game ? aliasTarget(game[1]) : jv ? renamedJv[jv[1]] : undefined;
       return now.has(p) || (moved !== undefined && now.has(game ? `/game/${moved}` : `/jv/game/${moved}`));
     };
-    expect(FIXTURE.filter((p) => !listedNow(p))).toEqual([]);
+    expect(KEPT.filter((p) => !listedNow(p))).toEqual([]);
     expect(listed).toContain('/club-season');
     expect(listed).toContain('/club-calendar');
   });
@@ -93,11 +112,11 @@ describe('the volleyball build’s addresses from before the club season’s hom
     expect(fixed).toEqual(expect.arrayContaining(['index', 'schedule', 'club-season']));
   });
 
-  it('holds every address but / to a prerendered page of the same kind', () => {
+  it('holds every other address but / to a prerendered page of the same kind', () => {
     const redirected = new Set(families.redirectParams);
     const within = (list: readonly string[], param: string) => list.includes(param);
     const wrong: string[] = [];
-    for (const address of FIXTURE) {
+    for (const address of KEPT) {
       if (address === '/') continue;
       const parts = address.slice(1).split('/');
       const [family, param, extra] = parts;

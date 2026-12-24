@@ -18,7 +18,9 @@ the page is fixed, not the fixture. When the PAL, the SCCAL, the PCAL, the PSAL,
 the registry (2026-12-13), 71 `/game/` and 45 `/jv/game/` pages on it were renamed, a side that had been an outside
 school now named as the registry names it. Each old address is a permanent redirect to the same contest's page: the
 varsity ones are the games' `aliases` (src/domain/games/game-urls.ts), the JV ones are listed in src/store/redirects/jv-games.ts. The test
-follows those redirects.
+follows those redirects. Three `/game/` addresses have no page to keep: their rows are no match of the two schools they
+name (a scrimmage, a match of the other Oak Grove, a match with another opponent), and the corrections ledger rejects
+them (src/domain/corrections/volleyball.ts, `rejected`). The test names the three and holds that nothing else is lost.
 
 It is one season's: its 68 `/scores/<date>`, 1,097 `/game/<slug>` and 644 `/jv/game/<slug>` addresses and
 `/history/2025-26` are the 2026-27 build's, and leave it when the build rolls to 2027-28. This file and

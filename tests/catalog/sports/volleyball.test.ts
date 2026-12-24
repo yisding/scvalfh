@@ -476,6 +476,73 @@ describe('the volleyball corrections ledger', () => {
     expect(kept.teams.map(slugOf).sort()).toEqual(['leigh', 'mercy-burlingame']);
     expect(second.teams.map(slugOf).sort()).toEqual(['leigh', null].sort());
   });
+
+  it.each([
+    { id: 'fb56c76d-b490-47b8-a27b-fee801642a87', day: '2026-10-20', teams: ['gonzales', 'king-city'], cites: /PCAL’s 2026 Mission Division schedule/ },
+    { id: 'aea858ac-d5dd-4247-8fe1-94900b29e68c', day: '2026-08-29', teams: ['lincoln', 'santa-clara'], cites: /the day it was entered/ },
+    { id: '748ee9e6-0ce5-4b6d-a3ff-e0c0ed717d0d', day: '2026-08-29', teams: ['santa-rosa', 'westmoor'], cites: /NorCal Tournament at Rancho Cotate/ },
+  ])('$teams.0 and $teams.1: the day they played, not MaxPreps’', ({ id, day, teams, cites }) => {
+    const f = m.ledger.LEDGER_VIEW.byContest.get(id)!;
+    expect([f.home, f.away].sort()).toEqual(teams);
+    expect(m.ledger.LEDGER_VIEW.dates[id]).toEqual({ dateKey: day, source: expect.stringMatching(cites) });
+  });
+
+  it('Lincoln made its Santa Clara row among its rows for Aug 29, and only that one has the day it was made', () => {
+    const made = (c: Contest) => Date.parse(`${c.createdOn}Z`);
+    const row = contest('lincoln', 'aea858ac-d5dd-4247-8fe1-94900b29e68c');
+    expect([row.date.slice(0, 10), row.createdOn.slice(0, 10)]).toEqual(['2026-08-31', '2026-08-31']);
+    const near = schedule('lincoln').filter((c) => c !== row && Math.abs(made(c) - made(row)) < 5 * 60_000);
+    expect(near.filter((c) => c.date.startsWith('2026-08-29')).some((c) => made(c) < made(row))).toBe(true);
+    expect(near.filter((c) => c.date.startsWith('2026-08-29')).some((c) => made(c) > made(row))).toBe(true);
+  });
+
+  it.each([
+    // At one of the two schools, where MaxPreps has the other school or a neutral site.
+    { id: 'f8692b39-71af-47e3-8a31-389a1da53995', home: 'mitty', away: 'valley-christian', at: 'host', capture: { school: 'mitty', note: '@Archbishop Mitty' } },
+    { id: '1e7da4b4-8ccf-40e5-ad6c-ef8d61adc614', home: 'saint-francis', away: 'st-ignatius', at: 'host', capture: { school: 'saint-francis', note: '@ Saint Francis HS' } },
+    { id: '89c2e64a-9768-4b2c-94a8-71a849f44d3a', home: 'watsonville', away: 'alisal', at: 'host', capture: null },
+    { id: 'd776b84b-e0dd-45ad-aa28-05cfa16f20bf', home: 'pacific-grove', away: 'carmel', at: 'host', capture: null },
+    // At neither, where MaxPreps has one of the two as host.
+    { id: 'e2ac856f-4a02-44d1-9ad5-ff2dea06d606', home: 'harbor', away: 'santa-cruz', at: 'neutral', capture: null },
+    { id: '0cae09b5-4489-42a9-87a1-b6b2119db69c', home: 'palma', away: 'castilleja', at: 'neutral', capture: { school: 'castilleja', note: '@ Gunn HS' } },
+    { id: 'd2bcb8e3-624e-47e4-a377-61cd78acc9ca', home: 'north', away: 'palma', at: 'neutral', capture: null },
+    { id: '44406603-f5da-4bea-a191-227e1c8a64c5', home: 'el-camino-real', away: 'santa-cruz', at: 'neutral', capture: null },
+    { id: '022bdf85-2df3-4995-984e-7289a6b4f24d', home: 'mitty', away: 'xavier-college-prep', at: 'neutral', capture: { school: 'mitty', note: 'Bishop Gorman (NV) (Las Vegas NV)' } },
+    { id: 'de03bbbb-17df-41aa-b7c1-b8c61e894850', home: 'mitty', away: 'redondo-union', at: 'neutral', capture: null },
+  ])('$away and $home: the cited site ($at)', ({ id, home, away, at, capture }) => {
+    expect(m.ledger.LEDGER_VIEW.byContest.get(id)).toMatchObject({ home, away });
+    const { source, url, ...site } = m.ledger.LEDGER_VIEW.hosts[id];
+    expect(site).toEqual(at === 'neutral' ? { home, neutral: true } : { home });
+    expect(source).toMatch(/MaxPreps/);
+    expect(url).toMatch(/^https:\/\/(?:www\.maxpreps\.com|gofan\.co)\//);
+    // The location note the citation reads, as captured.
+    if (capture) expect(contest(capture.school, id).location).toBe(capture.note);
+  });
+
+  it('rejects the scrimmages MaxPreps’ own notes name, a slot never played and a match of the other Oak Grove', () => {
+    const { rejected } = m.ledger.LEDGER;
+    const scrimmages = Object.entries(rejected).filter(([, why]) => /: a scrimmage \(/.test(why));
+    expect(scrimmages.map(([id]) => id.slice(0, 8)).sort()).toEqual(['22bde033', '26bd5c34', '2c1b909d', '8915986f', 'bcc209ca']);
+    expect(contest('oak-grove', 'bcc209ca-473e-40ab-9693-78e06aa8be34').location).toMatch(/^scrimm+age$/i);
+    expect(rejected['ef9fa0ae-dd53-48a1-b660-37e60bd9c8de']).toMatch(/never updated/);
+    expect(rejected['9829ee6a-f5cd-4515-ac97-618088b6ee82']).toMatch(/Oak Grove of Ojai/);
+  });
+
+  it('gives Mercy Burlingame’s noon match of Sep 12 to Monte Vista Christian, as a reported result', () => {
+    const id = 'c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484';
+    expect(m.ledger.LEDGER.rejected[id]).toMatch(/Monte Vista Christian/);
+    expect(m.ledger.LEDGER_VIEW.listed).toEqual([
+      expect.objectContaining({
+        dateKey: '2026-09-12', time: '12:00', home: 'mercy-burlingame', away: 'monte-vista-christian',
+        goals: { 'mercy-burlingame': 2, 'monte-vista-christian': 1 }, neutral: true, certainty: 'reported',
+      }),
+    ]);
+    // Monta Vista as captured: five matches that day, two of them at noon; the row's score is the listing's.
+    const day = schedule('monta-vista').filter((c) => c.date.startsWith('2026-09-12'));
+    expect(new Set(day.map((c) => c.teams[0].contestId)).size).toBe(5);
+    expect(new Set(day.filter((c) => c.date.endsWith('T12:00:00')).map((c) => c.teams[0].contestId)).size).toBe(2);
+    expect(Object.fromEntries(contest('monta-vista', id).teams.map((t) => [slugOf(t), t.score]))).toEqual({ 'mercy-burlingame': 2, 'monta-vista': 1 });
+  });
 });
 
 describe('last season’s volleyball matches', () => {

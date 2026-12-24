@@ -198,7 +198,8 @@ on the schedule whether or not MaxPreps lists it).
   league's own schedule has inside those dates and the two schools played before or after them still counts. Each is
   named by its contest, with the date the league's schedule gives it (`src/catalog/leagues/config/<sport>/{pcal,psal}.ts`).
   The dates themselves stay the league's, so a non-league meeting of two members outside them counts for nothing.
-- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded.
+- *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded, and so are five volleyball rows of
+  Aug 24 and 25, 2026 that MaxPreps' own notes call scrimmages.
 - *Where a final is played.* A Section round with one named site is at that site, a neutral one, whoever a feed
   lists as host: the San Diego Section's three finals are at La Jolla High School (`src/domain/postseason/round-site.ts`).
 - *Where a playoff game is filed.* A San Diego Section playoff game is listed under the Section's playoffs on a
