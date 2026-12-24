@@ -8108,26 +8108,6 @@
       "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Anna Shapiro under the 'Class of 2030' heading, which agrees with her JV row's grade 9 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
     },
     {
-      "playerId": "pb3c94b840d",
-      "name": "Zoe Shetti",
-      "club": "sf-hawks",
-      "clubTeam": null,
-      "status": "current",
-      "asOf": null,
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://sfyouthfieldhockey.com/current-players/",
-          "kind": "club-site",
-          "quote": "Class of 2030 … Zoe Shetti Mid/Defense | #29",
-          "statedSchool": null,
-          "statedClassYear": 2030,
-          "sourceDate": null
-        }
-      ],
-      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Zoe Shetti under the 'Class of 2030' heading, which agrees with her JV row's grade 9 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
-    },
-    {
       "playerId": "pd9cfbd3072",
       "name": "Aashvi Gireesh",
       "club": "lightning",

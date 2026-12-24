@@ -841,7 +841,8 @@ question on the registry's review list was read. Every page and source kept was 
   four sports and NCSA's athlete lists were read whole and matched by name and class year. Six NCSA pages name another
   school and are linked as likely the player's, each note saying why (Makena Reeves, Lizete Quintero, Solcamila
   Rangel, Ciara Daly, Bronson Gulley, Barbara Armenta). Not linked: private Hudl pages, pages whose class year
-  disagrees, and four claimed MaxPreps pages that show another name.
+  disagrees, and four claimed MaxPreps pages that show another name. Three more such pages, linked on 2026-12-19 (two at
+  Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school.
 - **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
 - **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;

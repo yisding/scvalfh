@@ -9,7 +9,8 @@
     "Looked for and not found, 2026-12-23: Torrey Pines’ JV page is last season’s list (its players are a grade behind the varsity roster’s); Convent & Stuart Hall’s rows are its 2025 roster’s; Willow Glen’s, Salinas’ and Mira Mesa’s JV pages list nobody for 2026-27; Fountain Valley’s site says “No roster”; Newport Harbor’s has no JV list; Ann Sobrato’s olinesports page names one player and no season. The sites of Canyon Crest Academy’s program (ravensfieldhockey.org), Chaminade and Marin Academy answer automated reads with a Cloudflare check, so they were not read.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address, as Cupertino basketball’s does not: mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody. Transcribed as the app prints it (number, name, position and grade; 24 players, numbers 1 to 26 with 5 and 20 unused).",
-    "Corrected by hand (2026-12-19): Brianna Sulocha is in grade 11, not the grade 9 Cupertino’s field hockey page printed (read 2026-11-06). The school’s girls soccer page lists her JV in grade 11, and the owner judged that grade the right one."
+    "Corrected by hand (2026-12-19): Brianna Sulocha is in grade 11, not the grade 9 Cupertino’s field hockey page printed (read 2026-11-06). The school’s girls soccer page lists her JV in grade 11, and the owner judged that grade the right one.",
+    "St. Ignatius’ JV page lists a team manager (“Manager” in the number column); she is left out, as on Mitty’s app lists."
   ],
   "teams": [
     {
@@ -206,14 +207,6 @@
           "height": null,
           "jersey": "G",
           "name": "Megan Rabb",
-          "position": null
-        },
-        {
-          "captain": false,
-          "grade": 9,
-          "height": null,
-          "jersey": "Manager",
-          "name": "Zoe Shetti",
           "position": null
         }
       ],

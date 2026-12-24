@@ -40,7 +40,7 @@
     "multiSeason": 1884,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37462,
+    "observations": 37459,
     "players": 18279,
     "review": 110,
     "stintConflicts": 253,
@@ -211156,11 +211156,6 @@
               "jersey": "15",
               "name": "P. Marroquin",
               "src": "maxpreps-stats"
-            },
-            {
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/pedro-marroquin/?careerid=cs9e1bcgblmp9"
             }
           ],
           "positions": [
@@ -472821,11 +472816,6 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/33251723"
-            },
-            {
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/darian-arbabi/?careerid=pmvf9vdp26l22"
             }
           ],
           "positions": [
@@ -780241,6 +780231,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "Manager",
@@ -1031265,11 +1031256,6 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/33296308"
-            },
-            {
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/jack-lynch/?careerid=kq5pa0g8ebb11"
             }
           ],
           "positions": [

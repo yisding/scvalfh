@@ -278,7 +278,8 @@
   height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
   `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
   **Field hockey: tied** (St.
-  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); ties
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page; the
+  last was taken out on 2026-12-24, as the school's page lists her as the team's manager, not a player); ties
   another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
   Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for

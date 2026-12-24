@@ -35052,24 +35052,6 @@
       ]
     },
     {
-      "playerId": "p2fcf65237e",
-      "name": "Pedro Marroquin",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/pedro-marroquin/?careerid=cs9e1bcgblmp9",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. The page says class of 2029, which disagrees with the roster’s grade 11, so no class year is kept. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
-        }
-      ]
-    },
-    {
       "playerId": "p2fd0362272",
       "name": "Zammantha Moreira",
       "accounts": [
@@ -77551,18 +77533,6 @@
           ],
           "classOf": 2028,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/darian-arbabi/?careerid=pmvf9vdp26l22",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. The page says class of 2029, which disagrees with the roster’s grade 11, so no class year is kept. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },
@@ -169930,18 +169900,6 @@
           ],
           "classOf": 2028,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/jack-lynch/?careerid=kq5pa0g8ebb11",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. The page says class of 2026, which disagrees with the roster’s grade 11, so no class year is kept. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
         }
       ]
     },

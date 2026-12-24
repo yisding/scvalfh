@@ -60,6 +60,12 @@ describe('data/field-hockey/jv-rosters-school-sites.json', () => {
     expect(JvSiteRostersFileSchema.safeParse({ ...file, teams: [{ ...t, readUrl: file.teams[0].readUrl }] }).success).toBe(false);
   });
 
+  it('lists players only: what stands in the number column is a number or a goalkeeper’s G, never a manager', () => {
+    for (const t of file.teams) {
+      for (const p of t.players) if (p.jersey !== null) expect(p.jersey, `${t.slug} ${p.name}`).toMatch(/\d|^GK?$/);
+    }
+  });
+
   it('never guesses: names are re-cased only out of all-lower-case or all-capitals', () => {
     for (const t of file.teams) {
       for (const p of t.players) {

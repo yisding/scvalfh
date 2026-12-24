@@ -216,7 +216,7 @@ roster, where one was found: 48 schools on 2026-11-06 (`src/store/levels/jv-rost
   for Fremont (a Google Sheet), Branham (a Google Doc), Cupertino and Bishop's (Finalsite), Lick-Wilmerding
   and Marin Catholic (Blackbaud), Great Oak (SportsEngine) and Poway (its program's site); Mitty's, which no web page
   carries, from the owner's screenshots of the school's athletics app (no address, as with Cupertino basketball's
-  scorebook list). 553 players.
+  scorebook list). 552 players; a team manager a list names is left out.
 
 A player on the varsity roster the page shows is not repeated on the JV list, which counts them: several
 MaxPreps JV pages carry the whole program (Marin Academy's lists its 18 varsity players with their
