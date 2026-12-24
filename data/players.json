@@ -35,16 +35,16 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 250,
-    "clubOnly": 5329,
+    "classOfConflicts": 247,
+    "clubOnly": 5318,
     "multiSeason": 1881,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37419,
-    "players": 18256,
+    "observations": 37407,
+    "players": 18245,
     "review": 109,
     "stintConflicts": 256,
-    "stints": 21477,
+    "stints": 21466,
     "withCareer": 11093
   },
   "notes": [
@@ -37548,55 +37548,6 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "p08c251db7b",
-      "identifiers": [
-        {
-          "club": "slainte-volleyball-club",
-          "kind": "club-roster",
-          "name": "samanthaalejandrino",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Samantha Alejandrino",
-      "nameParts": {
-        "first": "Samantha",
-        "last": "Alejandrino",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Samantha Alejandrino"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "2",
-          "level": "club",
-          "name": "Samantha Alejandrino",
-          "observations": [
-            {
-              "jersey": "2",
-              "lastName": "Alejandrino",
-              "name": "Samantha Alejandrino",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248741/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "slainte-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "p08ce081333",
       "identifiers": [
         {
@@ -48913,19 +48864,8 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2029,
-          "kind": "hudl",
-          "level": "club",
-          "season": "25-26",
-          "sport": "volleyball",
-          "src": "profile",
-          "team": "panda-volleyball-club",
-          "url": "https://www.hudl.com/profile/21025630"
-        }
-      ],
+      "classOf": 2029,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "p0b7a847263",
       "identifiers": [
@@ -48968,12 +48908,6 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21025630"
-            },
-            {
-              "classOf": 2028,
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/cupertino/monta-vista-matadors/athletes/alexandra-qiu/?careerid=h9secv3t9oodd"
             }
           ],
           "positions": [],
@@ -73502,55 +73436,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p10f19dc285",
-      "identifiers": [
-        {
-          "club": "x-team-volleyball",
-          "kind": "club-roster",
-          "name": "samanthalui",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Samantha Lui",
-      "nameParts": {
-        "first": "Samantha",
-        "last": "Lui",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Samantha Lui"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "9",
-          "level": "club",
-          "name": "Samantha Lui",
-          "observations": [
-            {
-              "jersey": "9",
-              "lastName": "Lui",
-              "name": "Samantha Lui",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "x-team-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -87850,7 +87735,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p4eddd7c8b5"
+      ],
       "id": "p145e73a3dc",
       "identifiers": [
         {
@@ -199142,67 +199029,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p2d3526f400",
-      "identifiers": [
-        {
-          "club": "marin-volleyball-club",
-          "kind": "club-roster",
-          "name": "sloanemcfadden",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Sloane McFadden",
-      "nameParts": {
-        "first": "Sloane",
-        "last": "McFadden",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Sloane McFadden"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "5",
-          "level": "club",
-          "name": "Sloane McFadden",
-          "observations": [
-            {
-              "jersey": "5",
-              "lastName": "McFadden",
-              "name": "Sloane McFadden",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/247817/roster"
-            },
-            {
-              "classOf": 2030,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2"
-            },
-            {
-              "classOf": 2030,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/26176626"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "marin-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -202228,55 +202054,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "leland"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p2dde38a6be",
-      "identifiers": [
-        {
-          "club": "slainte-volleyball-club",
-          "kind": "club-roster",
-          "name": "ameliavega",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Amelia Vega",
-      "nameParts": {
-        "first": "Amelia",
-        "last": "Vega",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Amelia Vega"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "24",
-          "level": "club",
-          "name": "Amelia Vega",
-          "observations": [
-            {
-              "jersey": "24",
-              "lastName": "Vega",
-              "name": "Amelia Vega",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248741/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "slainte-volleyball-club"
         }
       ]
     },
@@ -273258,7 +273035,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p83a095b4ef"
+      ],
       "id": "p3d9a5eb709",
       "identifiers": [
         {
@@ -273294,6 +273073,12 @@
               "name": "Liliana Martinez",
               "src": "school-jv-roster",
               "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24904877"
             }
           ],
           "positions": [],
@@ -333081,7 +332866,9 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p8c8b5c7721"
+      ],
       "id": "p4afda2ad68",
       "identifiers": [
         {
@@ -333116,6 +332903,11 @@
               "name": "Elysse Ho",
               "src": "school-jv-roster",
               "url": "https://www.sanmateoathletics.org/sport/volleyball/girls/?tab=roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/elysse_ho2"
             }
           ],
           "positions": [],
@@ -348855,55 +348647,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "saratoga"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p4eddd7c8b5",
-      "identifiers": [
-        {
-          "club": "x-team-volleyball",
-          "kind": "club-roster",
-          "name": "remimuraoka",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Remi Muraoka",
-      "nameParts": {
-        "first": "Remi",
-        "last": "Muraoka",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Remi Muraoka"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "13",
-          "level": "club",
-          "name": "Remi Muraoka",
-          "observations": [
-            {
-              "jersey": "13",
-              "lastName": "Muraoka",
-              "name": "Remi Muraoka",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "x-team-volleyball"
         }
       ]
     },
@@ -376241,66 +375984,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p5539c45672",
-      "identifiers": [
-        {
-          "club": "sf-elite-volleyball-club",
-          "kind": "club-roster",
-          "name": "charlotteadami",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Charlotte Adami",
-      "nameParts": {
-        "first": "Charlotte",
-        "last": "Adami",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Charlotte Adami"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "10",
-          "level": "club",
-          "name": "Charlotte Adami",
-          "observations": [
-            {
-              "jersey": "10",
-              "lastName": "Adami",
-              "name": "Charlotte Adami",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/247328/roster"
-            },
-            {
-              "classOf": 2030,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3"
-            },
-            {
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/22664316"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sf-elite-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -396410,7 +396093,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p10f19dc285"
+      ],
       "id": "p59e03eaaef",
       "identifiers": [
         {
@@ -406797,7 +406482,9 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p2d3526f400"
+      ],
       "id": "p5c5bf112f3",
       "identifiers": [
         {
@@ -406833,6 +406520,18 @@
               "name": "Sloane McFadden",
               "src": "school-jv-roster",
               "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26176626"
             }
           ],
           "positions": [],
@@ -470931,7 +470630,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p2dde38a6be"
+      ],
       "id": "p6b45d62c67",
       "identifiers": [
         {
@@ -512240,7 +511941,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p08c251db7b"
+      ],
       "id": "p74ae0b2710",
       "identifiers": [
         {
@@ -540239,7 +539942,9 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pd7f6efd60a"
+      ],
       "id": "p7b3ec36b5f",
       "identifiers": [
         {
@@ -540275,6 +539980,18 @@
               "name": "Leia Schmidt",
               "src": "school-jv-roster",
               "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/15702845"
             }
           ],
           "positions": [],
@@ -575138,61 +574855,6 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p83a095b4ef",
-      "identifiers": [
-        {
-          "club": "academy-volleyball",
-          "kind": "club-roster",
-          "name": "lilianamartinez",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Liliana Martinez",
-      "nameParts": {
-        "first": "Liliana",
-        "last": "Martinez",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Liliana Martinez"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "9",
-          "level": "club",
-          "name": "Liliana Martinez",
-          "observations": [
-            {
-              "jersey": "9",
-              "lastName": "Martinez",
-              "name": "Liliana Martinez",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/249691/roster"
-            },
-            {
-              "classOf": 2029,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/24904877"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "academy-volleyball"
-        }
-      ]
-    },
-    {
       "aliases": [
         {
           "kind": "short-form",
@@ -605503,7 +605165,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pe4a483155f"
+      ],
       "id": "p8a15314738",
       "identifiers": [
         {
@@ -616633,60 +616297,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "saratoga"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p8c8b5c7721",
-      "identifiers": [
-        {
-          "club": "academy-volleyball",
-          "kind": "club-roster",
-          "name": "elysseho",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Elysse Ho",
-      "nameParts": {
-        "first": "Elysse",
-        "last": "Ho",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Elysse Ho"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "8",
-          "level": "club",
-          "name": "Elysse Ho",
-          "observations": [
-            {
-              "jersey": "8",
-              "lastName": "Ho",
-              "name": "Elysse Ho",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/249683/roster"
-            },
-            {
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/elysse_ho2"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "academy-volleyball"
         }
       ]
     },
@@ -635284,17 +634894,17 @@
     },
     {
       "aliases": [],
-      "classOf": 2026,
+      "classOf": 2027,
       "classOfConflicts": [
         {
-          "classOf": 2027,
-          "kind": "hudl",
+          "classOf": 2026,
+          "kind": "prepdig",
           "level": "club",
           "season": "25-26",
           "sport": "volleyball",
           "src": "profile",
           "team": "absolute-volleyball-club",
-          "url": "https://www.hudl.com/profile/18991637"
+          "url": "https://prepdig.com/player/maren-espiritu/"
         }
       ],
       "formerIds": [],
@@ -635345,6 +634955,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/18991637"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/american-canyon/american-canyon-wolves/athletes/maren-espiritu/?careerid=4jfidplmbumk4"
             }
           ],
           "positions": [],
@@ -639877,7 +639493,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pc627f4160a"
+      ],
       "id": "p916a5d9e3b",
       "identifiers": [
         {
@@ -718701,19 +718319,8 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "club",
-          "season": "25-26",
-          "sport": "volleyball",
-          "src": "profile",
-          "team": "panda-volleyball-club",
-          "url": "https://www.hudl.com/profile/21419065"
-        }
-      ],
+      "classOf": 2028,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "pa538d3dc10",
       "identifiers": [
@@ -718756,12 +718363,6 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21419065"
-            },
-            {
-              "classOf": 2027,
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/cupertino/cupertino-pioneers/athletes/laura-chen/?careerid=jrv3n5635g3sc"
             }
           ],
           "positions": [],
@@ -855775,55 +855376,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pc627f4160a",
-      "identifiers": [
-        {
-          "club": "sf-juniors-volleyball-club",
-          "kind": "club-roster",
-          "name": "caitlynjacinto",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Caitlyn Jacinto",
-      "nameParts": {
-        "first": "Caitlyn",
-        "last": "Jacinto",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Caitlyn Jacinto"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "7",
-          "level": "club",
-          "name": "Caitlyn Jacinto",
-          "observations": [
-            {
-              "jersey": "7",
-              "lastName": "Jacinto",
-              "name": "Caitlyn Jacinto",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/247105/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sf-juniors-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -929978,67 +929530,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pd7f6efd60a",
-      "identifiers": [
-        {
-          "club": "sf-elite-volleyball-club",
-          "kind": "club-roster",
-          "name": "leiaschmidt",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Leia Schmidt",
-      "nameParts": {
-        "first": "Leia",
-        "last": "Schmidt",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Leia Schmidt"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "1",
-          "level": "club",
-          "name": "Leia Schmidt",
-          "observations": [
-            {
-              "jersey": "1",
-              "lastName": "Schmidt",
-              "name": "Leia Schmidt",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/247328/roster"
-            },
-            {
-              "classOf": 2030,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3"
-            },
-            {
-              "classOf": 2030,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/15702845"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sf-elite-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -969562,19 +969053,8 @@
     },
     {
       "aliases": [],
-      "classOf": 2025,
-      "classOfConflicts": [
-        {
-          "classOf": 2026,
-          "kind": "hudl",
-          "level": "club",
-          "season": "25-26",
-          "sport": "volleyball",
-          "src": "profile",
-          "team": "mountain-view-volleyball-club",
-          "url": "https://www.hudl.com/profile/18449924"
-        }
-      ],
+      "classOf": 2026,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "pe1c7576e4d",
       "identifiers": [
@@ -969619,7 +969099,7 @@
               "url": "https://www.hudl.com/profile/18449924"
             },
             {
-              "classOf": 2025,
+              "classOf": 2026,
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/jessica-dekovic/?careerid=2phtu21pp84rb"
@@ -982031,55 +981511,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "santa-clara"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pe4a483155f",
-      "identifiers": [
-        {
-          "club": "sf-elite-volleyball-club",
-          "kind": "club-roster",
-          "name": "miekethompson",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Mieke Thompson",
-      "nameParts": {
-        "first": "Mieke",
-        "last": "Thompson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Mieke Thompson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "14",
-          "level": "club",
-          "name": "Mieke Thompson",
-          "observations": [
-            {
-              "jersey": "14",
-              "lastName": "Thompson",
-              "name": "Mieke Thompson",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/246147/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sf-elite-volleyball-club"
         }
       ]
     },
@@ -1041252,7 +1040683,9 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p5539c45672"
+      ],
       "id": "pf2b2317fbe",
       "identifiers": [
         {
@@ -1041288,6 +1040721,17 @@
               "name": "Charlotte Adami",
               "src": "school-jv-roster",
               "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22664316"
             }
           ],
           "positions": [],

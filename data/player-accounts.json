@@ -33140,42 +33140,6 @@
       ]
     },
     {
-      "playerId": "p2d3526f400",
-      "name": "Sloane McFadden",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26176626",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (2027 Marin 15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p2d35934a26",
       "name": "Tyler Liu",
       "accounts": [
@@ -45180,6 +45144,27 @@
       ]
     },
     {
+      "playerId": "p3d9a5eb709",
+      "name": "Liliana Martinez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24904877",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Academy 14 North HP - Hailey; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p3d9fee7345",
       "name": "Erin Lenahan",
       "accounts": [
@@ -55610,6 +55595,27 @@
       ]
     },
     {
+      "playerId": "p4afda2ad68",
+      "name": "Elysse Ho",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elysse_ho2",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her SportsRecruits volleyball profile names her club (Academy 15 North HP-1; Academy Volleyball Club (Girls)); no class year. On Academy Volleyball Club's league roster (2025-26 Academy North 14 HP-3). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p4b02687367",
       "name": "Aubrey Estrada",
       "accounts": [
@@ -62099,42 +62105,6 @@
       ]
     },
     {
-      "playerId": "p5539c45672",
-      "name": "Charlotte Adami",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/22664316",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (12 Nono; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p553a5965db",
       "name": "Neema Ishengoma",
       "accounts": [
@@ -66847,6 +66817,42 @@
           ],
           "classOf": 2030,
           "note": "A softball page (class of 2030, ZIP 95035, Milpitas, the school's own city). The JV list gives no grade, so the class year is checked as a high school class this season (owner's decision, 2026-11-25); no other tracked school has a Daniela Gomez. Found by the 2026-11-25 SportsRecruits address probe of the rows with no grade; read through the page's own profile call in a browser, twice, agreeing."
+        }
+      ]
+    },
+    {
+      "playerId": "p5c5bf112f3",
+      "name": "Sloane McFadden",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sloane_mcfadden2",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26176626",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (2027 Marin 15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -88556,6 +88562,42 @@
       ]
     },
     {
+      "playerId": "p7b3ec36b5f",
+      "name": "Leia Schmidt",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/15702845",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (12 Nono; 13 Jason; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p7b4568821e",
       "name": "Mara Angeles",
       "accounts": [
@@ -94408,27 +94450,6 @@
           ],
           "classOf": 2028,
           "note": "NCSA soccer page that names Kipp San Jose Collegiate (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Alisson Soto '28 Recruiting Profile”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p83a095b4ef",
-      "name": "Liliana Martinez",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24904877",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Academy 14 North HP - Hailey; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -101328,27 +101349,6 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (Girls 17 White; Mountain View Volleyball Club); class of 2028. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 17 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14. Her league roster row became her club tie."
-        }
-      ]
-    },
-    {
-      "playerId": "p8c8b5c7721",
-      "name": "Elysse Ho",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/elysse_ho2",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her SportsRecruits volleyball profile names her club (Academy 15 North HP-1; Academy Volleyball Club (Girls)); no class year. On Academy Volleyball Club's league roster (2025-26 Academy North 14 HP-3). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -153064,42 +153064,6 @@
       ]
     },
     {
-      "playerId": "pd7f6efd60a",
-      "name": "Leia Schmidt",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/leia_schmidt3",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/15702845",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (12 Nono; 13 Jason; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pd8007a7c03",
       "name": "Estella Zappacosta",
       "accounts": [
@@ -171613,6 +171577,42 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "pf2b2317fbe",
+      "name": "Charlotte Adami",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/charlotte_adami3",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names her club (15 Gold; SF Elite Volleyball-Girls); class of 2030. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22664316",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (12 Nono; 13 Salazar; 14 Salazar; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 14 Salazar). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },

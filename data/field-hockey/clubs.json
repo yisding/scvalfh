@@ -25,7 +25,8 @@
     "2026-12-12, the recruiting round, with the owner's decision of that day (\"link club ties using your best judgment\"): a tie may rest on a page naming no school when the class year agrees, the club is in or near the school's area, and the evidence points to no one else; such ties are medium and their basis cites the decision. It settles the 'not linked' entries of 2026-11-27 and 2026-12-06 above: Berkeley's Natalie Jones (Class of 2028) and Julia Stone (Class of 2029), tied to SF Hawks from its current-players page, and Helix's Gabriella Jones, tied to Myto from its Powerhouse U16 page and her own SportsRecruits page (class 2029, Myto); no other school tracked here has a player of those names this season. Tamalpais' Sadie Baker's SF Hawks tie (already made from the Stick Together roster) is now high: her own SportsRecruits page names the club (U19 Hawks Blue) and Tamalpais High School. The Lick-Wilmerding Sadie Baker (class 2027) is still not tied: the page's Sadie Baker is class 2028. New ties from the round's recruiting pages: Saint Francis' Reagan Ferrari to NorCal Impact (her SportsRecruits page names the school; high), La Jolla's Zakiya Genovese to Coastal Clash (her NCSA page; high), and, on the decision, Saint Francis' Sidney DeBenedetti to Fly FHC, Saint Francis' JV Emersyn Manion to NorCal Impact and San Marcos' Erin Lenahan to HTC (each her own SportsRecruits page with class and club, no school; medium). Still not linked: Thousand Oaks' Alexis Andersen, whose SportsRecruits page (Thousand Oaks, class 2028) gives 'Rush Devils', a squad name that could be RUSH (San Diego) or the Ventura County Red Devils, and RUSH's directory does not list her; Los Altos' Bree Van Wert's NJ Starz (a New Jersey club); Palo Alto's Hannah Niebuhr's 'U18 Paris'; and Lightning's rosters, which give no class year, stay as the owner's 2026-12-07 handling left them (a Lightning name alone never links).",
     "2026-12-15, NorCal Impact's blog post of 12/10/2026 on its members' 2026 high school post-season awards (the owner gave it), read with curl. It names 30 players. Six new ties, each high (the club's own page names the player and the school): Los Altos' Bree Van Wert, Saint Francis' Quinn Gossett (a JV award; she has a varsity and a JV row), Mitty's Josephine and Elizabeth Traverso, and Palo Alto's Ella Renazco-Sperling and Ela Aba. The other 23 were tied to the club already and now cite the post too, with asOf 2026-12-10 where their date was older or missing; three medium ties are now high, since the post names each in full with her school: Addison Januario and Magnolia Prentice (Willow Glen; the 2025 post used the nicknames Addie and Noli) and Emersyn Manion (Saint Francis JV; her SportsRecruits page names no school). Mitty's JV Anna Billante was on no tracked roster until the school's JV list was added the same day (jv-rosters-school-sites.json, from the owner's screenshots of the school's athletics app); she is tied as Annabella Billante, medium, since the post gives a short form of her name. The post spells Hannah Niebuhr 'Hannah Neibuhr'.",
     "2026-12-21, at the owner's pointing: a record for Kings Field Hockey Club (kings), which the owner places in Moorpark from its Instagram account (instagram.com/kingsfieldhockeyclub). The club has no site of its own and a social-media page is not citable here (nor could it be read from here: Instagram refuses automated reads), so the record has no website and cites the California Cup's pages. Its teams are the 2026 California Cup's U14 Girls runner-up (Kings) and the Super men's team that played as Kings FHC in 2025 and LA Kings in 2026 (the owner confirmed they are one club; the two Altius squads share most of their players). LA Tigers moved from los-angeles (no city) to Moorpark, ventura, also at the owner's word: the SoCal Field Hockey Federation, based in Moorpark with its games at Moorpark College, lists LA Tigers among its clubs. Neither club has a player tie.",
-    "Round of 2026-12-22 (README, the 2026-12-22 round): one new tie, Zaylee Gonzales (Hollister) at Infinity (high, current: the player's NCSA page names the school and the club for 2026; read twice)."
+    "Round of 2026-12-22 (README, the 2026-12-22 round): one new tie, Zaylee Gonzales (Hollister) at Infinity (high, current: the player's NCSA page names the school and the club for 2026; read twice).",
+    "Round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): three new ties, high and current with no date, each from the player's own live page naming the school and the club: p45e6af6636 (Great Oak) at Myto, whose HTC tie is past now, pa9be87e668 (Saint Francis) at NorCal Impact and p3b7ab4d2fa (Redwood) at the SF Hawks."
   ],
   "clubs": [
     {
@@ -6088,7 +6089,7 @@
       "name": "Emma Keith",
       "club": "htc",
       "clubTeam": "U16 Royal Blue",
-      "status": "current",
+      "status": "past",
       "asOf": null,
       "confidence": "high",
       "sources": [
@@ -6101,7 +6102,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Her own live SportsRecruits field hockey profile (emma_keith3) gives class 2028, hometown Temecula, CA, club \"U16 Royal Blue, HTC - San Diego\", and its TEAMS block names Great Oak High School. Rule (a): a page names the player, HTC California (HTC-CA, which trains in La Jolla and Chula Vista) and the school (Great Oak High School); the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted). Status current under the live-profile rule: the profile lists the club and shows no sign of being stale (no asOf, since the page is undated)."
+      "basis": "Her own live SportsRecruits field hockey profile (emma_keith3) gives class 2028, hometown Temecula, CA, club \"U16 Royal Blue, HTC - San Diego\", and its TEAMS block names Great Oak High School. Rule (a): a page names the player, HTC California (HTC-CA, which trains in La Jolla and Chula Vista) and the school (Great Oak High School); the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted). Status current under the live-profile rule: the profile lists the club and shows no sign of being stale (no asOf, since the page is undated). Read again 2026-12-24, the page no longer lists HTC but Myto, so the tie is past; the page is undated."
     },
     {
       "playerId": "p4c20090131",
@@ -8858,6 +8859,66 @@
         }
       ],
       "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted. Status from that line's year: 2026 current, 2025 and earlier past or unknown when it is the newest line, years after 2026 unknown. The parenthetical is the team, league or tier the page gives. Found by the 2026-12-22 sweep of NCSA's school pages and read twice, the reads agreeing."
+    },
+    {
+      "playerId": "p45e6af6636",
+      "name": "Emma Keith",
+      "club": "myto",
+      "clubTeam": "Powerhouse",
+      "status": "current",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/athlete/emma_keith3",
+          "kind": "sportsrecruits",
+          "quote": "Powerhouse, Myto",
+          "statedSchool": "Great Oak High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own live SportsRecruits profile names the school, the class and this club; undated, current under the live-profile rule. Read 2026-12-24."
+    },
+    {
+      "playerId": "pa9be87e668",
+      "name": "Neha Sivamurthy",
+      "club": "norcal-impact",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/athlete/neha_sivamurthy4",
+          "kind": "sportsrecruits",
+          "quote": "NorCal Impact … Saint Francis Hogh school, Mountain View",
+          "statedSchool": "Saint Francis Hogh school",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits field hockey page names the school and the class and lists the club with no end date, so the tie is current under the live-profile rule. Read 2026-12-24."
+    },
+    {
+      "playerId": "p3b7ab4d2fa",
+      "name": "Kaitlin Stewart",
+      "club": "sf-hawks",
+      "clubTeam": "SF Hawks Blue",
+      "status": "current",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://nfhca.sportsrecruits.com/athlete/kaitlin_stewart2",
+          "kind": "sportsrecruits",
+          "quote": "SF Hawks Blue, SF Hawks … Redwood Highschool, Larkspur",
+          "statedSchool": "Redwood Highschool",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's own SportsRecruits field hockey page names the school and the class and lists the club with no end date, so the tie is current under the live-profile rule. Read 2026-12-24."
     }
   ]
 }

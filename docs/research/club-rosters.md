@@ -696,3 +696,32 @@ and a tie would show nowhere, while the club team's page would lose the school a
 Two names the clubs mistyped on TM2Sign (Absolute 14 White, the last name in the first-name field too; SF Elite 18 Gold, a
 stray opening quote mark) are put right by `src/domain/names/confirmed-spellings.ts`, at the read. A third, on MVVC's G 13
 Pink, a whole name typed as one word, is left as the club has it: no second source spells it.
+
+**2026-12-24, the 2026-27 season on the clubs' and players' own pages.** An audit asked of each tracked player whose tie
+dated from 2025-26, and of each on a club list with no tie, which club the player is with now. Every page cited was read
+that day: the clubs' 2026-27 lists on SportsRecruits (Academy, Vision, MVVC, SF Elite, Panda, Sand City, Marin and others),
+TM2Sign's rosters, the players' Hudl and SportsRecruits pages, their Passport records, and AthleteOne's and GotSport
+Rankings' soccer rosters. A club list that names no season is read as 2026-27 where its age groups fit no other: its 16s
+are mostly the class of 2029, who were 15s in 2025-26.
+
+| Sport | New ties | High | Medium | Moved to the 2026-27 team | Set to past |
+|---|---|---|---|---|---|
+| Volleyball | 46 | 23 | 23 | 39 | 36 |
+| Basketball | 28 | 7 | 21 | 0 | 0 |
+| Soccer | 22 | 10 | 12 | 0 | 0 |
+| Field hockey | 3 | 3 | 0 | 0 | 1 |
+
+- **Volleyball.** 11 of the new ties are of players on the St. Ignatius, San Mateo and Riordan JV lists whom a club person
+  was a second record of; the build has moved the pages of those records to the players. `pbeebd39a49` (St. Ignatius) and a
+  Red Rock player of a like name are two people (`notSame`).
+- **Basketball.** Bay Area Tar Heels (San Jose), which had no city before, has a record from its own site. One player on its
+  2024 line (The King's Academy, JV) is not tied yet. In the rosters of The Passport one Serra row (`p809370afa3`) is a
+  letter off MaxPreps' spelling, and no third source settles which is right.
+- **Soccer.** `p133f2c411f` (Balboa) is current at two clubs, Palo Alto SC and SVSA, the academy that club runs. SVSA's
+  roster on GotSport opens only to a sign-in, so that tie cites the kept copy.
+- **Not tied:** `pc4e2c94801` and `p3e458726fc` (the list gives no class year or school), `p7b5a0ab3a5` at Academy (the
+  same), `pd8c04fbb28` and `pe3d45f5d0a` (teams too old for the class), `p6b5225ca8f` (the page names another school) and
+  `pfd957ab075` (the newest dated line names another team).
+- **Open, for the owner:** `p8fca92c337` at Academy, `p9b4c2a92c3`, `p3bb78d108a`, `pcea4ff97b6` and `p14d5fbd551` at
+  Burlingame SC (each page shows the name, the club and a team of the right age, and nothing else), and `p18ea64f43c` at
+  San Francisco Elite Academy (class of 2030, on a team two years older).
