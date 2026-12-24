@@ -6,6 +6,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { type SportId } from './src/catalog/sports/current';
 import { SPORT_HOMES } from './src/catalog/sports/home-switch';
 import { foldBySportPlugin } from './scripts/bundler/fold-by-sport';
+import { ownSportDataPlugin } from './scripts/bundler/own-sport-data';
 import { stripAfterPrerender } from './scripts/bundler/worker-prerender-only';
 
 /**
@@ -76,6 +77,8 @@ export default defineConfig(({ mode }) => {
        * (scripts/bundler/fold-by-sport.ts).
        */
       foldBySportPlugin(sport),
+      /** The same for the data files every sport shares (scripts/bundler/own-sport-data.ts). */
+      ownSportDataPlugin(sport),
       vinext({
         prerender: { routes: '*' },
         ...(workers

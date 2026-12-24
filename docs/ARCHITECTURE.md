@@ -139,8 +139,8 @@ The same `app/` and `src/` build three ways, and all three serve the same pages 
 | vinext on Node | `pnpm build:vinext` | the Next API on Vite; the check that the second toolchain agrees |
 | vinext on Cloudflare Workers | `pnpm build:cloudflare` | the live sites, one Worker per sport |
 
-A Worker has no filesystem, so its data is bundled and its pages are static assets. Two steps in `scripts/bundler/`
-take out what only the prerender needs. [deployment.md](deployment.md) has the measurements.
+A Worker has no filesystem, so its data is bundled and its pages are static assets. Three steps in `scripts/bundler/`
+take out what only the prerender or another sport needs. [deployment.md](deployment.md) has the measurements.
 
 ## What holds it
 

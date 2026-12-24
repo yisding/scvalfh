@@ -129,7 +129,7 @@ const notSaintFrancisJv = (side: JvOpponentFix['side']): JvOpponentFix => ({
 
 const SANTA_CLARA_JV_URL = 'https://www.schsathletics.com/lower/field-hockey-junior-varsity/schedule-results/';
 
-const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
+const fieldHockeyJv = (): JvCorrections => ({
   excludedContestIds: {
     // Convent & Stuart Hall's JV, entered by the opponent against MaxPreps' boys' Stuart Hall team
     // (4d85fca8): every one has Convent's own row of the same pair on the same day, which stays.
@@ -247,7 +247,7 @@ const FIELD_HOCKEY_JV_CORRECTIONS: JvCorrections = {
       source: 'Santa Clara’s JV results and si.com (6469098) have Los Gatos at Santa Clara, Sep 15, 12-0 for Los Gatos; MaxPreps has 7-2.',
     },
   },
-};
+});
 
 /** Piedmont Hills' own 2026-27 girls soccer schedule (its team's Instagram post, given by the owner on 2026-11-21). */
 const PIEDMONT_HILLS_SCHEDULE = 'Piedmont Hills’ 2026-2027 girls’ soccer schedule (posted by its team, given by the owner on 2026-11-21)';
@@ -265,7 +265,7 @@ const WCAL_JV_LEG = {
   source: 'MaxPreps has it as a league game for both JV teams and it is one of the pair’s two WCAL meetings; MaxPreps has no varsity row for the varsities’ game',
 };
 
-const SOCCER_JV_CORRECTIONS: JvCorrections = {
+const soccerJv = (): JvCorrections => ({
   excludedContestIds: {
     // MaxPreps' Piedmont Hills JV row of Nov 17 is a 0-0 "final" against its "Non JV Opponent" placeholder
     // (src/domain/games/cross-level.ts); Piedmont Hills' schedule has that day as "Milpitas (Scrimmage) 5pm/7pm", and
@@ -315,7 +315,7 @@ const SOCCER_JV_CORRECTIONS: JvCorrections = {
       source: `${PIEDMONT_HILLS_SCHEDULE}: “Sat, Jan 30th · Leland · 5pm/7pm”; MaxPreps has the JV game at 5:30`,
     },
   },
-};
+});
 
 const WCAL_BASKETBALL_JV_LEG = {
   division: 'wcal',
@@ -325,7 +325,7 @@ const WCAL_BASKETBALL_JV_LEG = {
 /** Why a basketball row from before the CCS calendar's first games (src/catalog/sports/basketball.ts) is no game. */
 const beforeFirstGames = (what: string): string => `${what}, with no score: the CCS calendar allows only scrimmages before Nov 19`;
 
-const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
+const basketballJv = (): JvCorrections => ({
   excludedContestIds: {
     '2a5ce146-5492-45c9-9f4a-75071c3316a3': beforeFirstGames('Amador Valley at Serra, Nov 17'),
     '94b568a0-d5de-4739-bfb5-4e0f1a641535': beforeFirstGames('Alisal at Gonzales, Nov 17'),
@@ -369,7 +369,7 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
       source: 'MaxPreps has a score for the first two quarters only (20-13, 22-8, then 0-0, 0-0); its own recap says 70-30 and Summit Shasta’s JV box score adds up to 73',
     },
   },
-};
+});
 
 /** Matches of one division's schedule that MaxPreps has for the two JV teams alone. */
 const pcalJvMatches = (division: DivisionId, label: string, ids: readonly ContestId[]): NonNullable<JvCorrections['leagueGames']> =>
@@ -378,7 +378,7 @@ const pcalJvMatches = (division: DivisionId, label: string, ids: readonly Contes
     source: `The PCAL’s ${label} volleyball schedule has the two schools that day; MaxPreps has no varsity match within three days of it`,
   }]));
 
-const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
+const volleyballJv = (): JvCorrections => ({
   excludedContestIds: {
     // Scrimmages. The varsity rows of the second and third evenings are rejected in the fixture ledger.
     'ba2868ed-3757-4f6c-925e-98c20b03b07b': 'North Monterey County at Marina, Aug 21, 2-0: a scrimmage (MaxPreps’ own note on the row says so), not a match',
@@ -426,20 +426,23 @@ const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
       'f03ad47a-5bcc-45d0-9ab0-af373d983832',
     ]),
   },
-};
+});
 
-/** This build's JV corrections, by sport (each entry names a contest of that sport's JV file). */
+/**
+ * This build's JV corrections, by sport (each entry names a contest of that sport's JV file). Each sport's are a function,
+ * so the bundler drops the others' (scripts/bundler/fold-by-sport.ts).
+ */
 export const JV_CORRECTIONS: JvCorrections = {
   hostFixes: JV_HOST_FIXES,
-  ...bySport<JvCorrections>({
-    'field-hockey': FIELD_HOCKEY_JV_CORRECTIONS,
-    soccer: SOCCER_JV_CORRECTIONS,
+  ...bySport<() => JvCorrections>({
+    'field-hockey': fieldHockeyJv,
+    soccer: soccerJv,
     // A level JV basketball final (0-0, both rows marked T) needs no entry: the score of every such row is withheld by
     // rule (src/domain/levels/tied-scores.ts).
-    basketball: BASKETBALL_JV_CORRECTIONS,
-    volleyball: VOLLEYBALL_JV_CORRECTIONS,
-    'val-soccer': { excludedContestIds: {}, opponentFixes: {} },
-  }),
+    basketball: basketballJv,
+    volleyball: volleyballJv,
+    'val-soccer': () => ({ excludedContestIds: {}, opponentFixes: {} }),
+  })(),
 };
 
 /**

@@ -10,6 +10,7 @@ import type { Game } from '../../../../src/model/game';
 import { JV } from '../../../../src/site/features/levels/jv';
 import { buildLevelGame, levelGameParams } from '../../../../src/site/features/levels/level-game-view';
 import { LevelGameDetails } from '../../../../src/site/features/levels/LevelGameSections';
+import { stripTags } from '../../../support/html-text';
 
 const model = buildLevelGame(JV, levelGameParams(JV)[0].id)!;
 const { hostCorrection: _host, dateCorrection: _date, ...plain } = model.game.provenance;
@@ -19,7 +20,7 @@ void _date;
 /** The block's text with `provenance` on the game. */
 function details(provenance: Partial<Game['provenance']>): string {
   const game: Game = { ...model.game, provenance: { ...plain, ...provenance } };
-  return renderToStaticMarkup(createElement(LevelGameDetails, { level: JV, model: { ...model, game } })).replace(/<[^>]+>/g, '');
+  return stripTags(renderToStaticMarkup(createElement(LevelGameDetails, { level: JV, model: { ...model, game } })), '');
 }
 
 describe('LevelGameDetails', () => {

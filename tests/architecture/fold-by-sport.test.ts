@@ -9,10 +9,10 @@ import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { foldBySport, foldBySportPlugin, otherSportsTeamsIn, whereabouts } from '../../scripts/bundler/fold-by-sport';
+import { DECLARATION_ONLY, foldBySport, foldBySportPlugin, otherSportsTeamsIn, whereabouts } from '../../scripts/bundler/fold-by-sport';
 import { SPORT_IDS } from '../../src/catalog/sports/current';
 import { REPO as ROOT } from '../support/helpers';
-import { SRC_ROOTS, modulesUnder, repoPath } from '../support/import-graph';
+import { SRC_ROOTS, modulesUnder, mustExist, repoPath } from '../support/import-graph';
 
 const ALL = `{ 'field-hockey': fh(), soccer: SOCCER, basketball: [1, 2], volleyball: { a: 1 }, 'val-soccer': 'val' }`;
 /** The import that makes `bySport` the one this fold reads. */
@@ -123,25 +123,26 @@ describe('foldBySportPlugin', () => {
     expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(path.dirname(ROOT), 'elsewhere/src/teams.ts'))).toBeNull();
   });
 
-  it('declares the registry and league-config modules free of side effects, and nothing else', () => {
+  it('declares the registry, league-config and one-sport tables’ modules free of side effects, and nothing else', () => {
     const run = plugin('soccer');
     expect(run('export const A = 1;', path.join(ROOT, 'src', 'catalog', 'teams', 'registry', 'soccer', 'pal.ts'))?.moduleSideEffects).toBe(false);
     expect(run('export const A = 1;', path.join(ROOT, 'src', 'catalog', 'leagues', 'config', 'sections.ts'))?.moduleSideEffects).toBe(false);
+    expect(run('export const A = 1;', path.join(ROOT, 'src', 'domain', 'corrections', 'basketball.ts'))?.moduleSideEffects).toBe(false);
+    expect(run('export const A = 1;', path.join(ROOT, 'src', 'domain', 'corrections', 'ledger.ts'))).toBeNull();
     expect(run('export const A = 1;', path.join(ROOT, 'src', 'catalog', 'teams', 'teams.ts'))).toBeNull();
   });
 });
 
 /**
- * The registry and league-config modules are declared free of side effects to the bundler
- * (scripts/bundler/fold-by-sport.ts DECLARATION_ONLY_DIRS), so one whose exports nothing uses is dropped whole. That is
- * safe only while each does nothing at load but declare: no top-level statement but imports, declarations and exports,
- * and no import for its side effects alone.
+ * scripts/bundler/fold-by-sport.ts DECLARATION_ONLY declares these modules free of side effects to the bundler, so one
+ * whose exports nothing uses is dropped whole. That is safe only while each does nothing at load but declare: no
+ * top-level statement but imports, declarations and exports, and no import for its side effects alone.
  */
-describe('registry and league-config modules only declare', () => {
-  const files = modulesUnder(['src/catalog/teams/registry', 'src/catalog/leagues/config']);
+describe('the modules the bundler may drop only declare', () => {
+  const files = DECLARATION_ONLY.flatMap((where) => (where.endsWith('.ts') ? mustExist([where]).map((f) => path.join(ROOT, f)) : modulesUnder([where])));
 
   it('finds the modules', () => {
-    expect(files.length).toBeGreaterThan(85);
+    expect(files.length).toBeGreaterThan(100);
   });
 
   it('have no top-level statement but declarations, and no side-effect import', () => {
