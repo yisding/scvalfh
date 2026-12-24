@@ -48,13 +48,13 @@
       "programs": [
         {
           "name": "Academy (grades K-6)",
-          "detail": "Winter 2025-26, the latest posted: Mon and Wed, Dec 1 to Feb 25; K-4 and grades 5-6",
-          "source": "https://www.pacheightshockey.com/winter25"
+          "detail": "Winter 2026-27: Sundays Dec 13, Jan 10 and Jan 17, then Saturdays 9-11 AM, Jan 23 to Mar 27, 2027",
+          "source": "https://www.pacheightshockey.com/winter26"
         },
         {
           "name": "U14, U16 and U19 teams (grades 7-12)",
-          "detail": "Winter 2025-26, the latest posted: two practices a week, two tournaments, two scrimmages",
-          "source": "https://www.pacheightshockey.com/winter25"
+          "detail": "Winter 2026-27, all age groups and skill levels: Sundays Dec 13, Jan 10 and Jan 17, then Saturdays 9-11 AM, Jan 23 to Mar 27, 2027",
+          "source": "https://www.pacheightshockey.com/winter26"
         },
         {
           "name": "Fall Training (U12, U14, U16, U19)",
@@ -74,8 +74,8 @@
           "what": "Club home page"
         },
         {
-          "url": "https://www.pacheightshockey.com/winter25",
-          "what": "Winter 2025-26 programs"
+          "url": "https://www.pacheightshockey.com/winter26",
+          "what": "Winter 2026-27 programs"
         },
         {
           "url": "https://www.pacheightshockey.com/fall-2025-training",
@@ -90,7 +90,7 @@
           "what": "NCFHA youth club directory"
         }
       ],
-      "checkedOn": "2026-10-03"
+      "checkedOn": "2026-12-24"
     },
     {
       "slug": "sf-hawks",
@@ -140,7 +140,7 @@
         {
           "name": "Winter 2026-27 teams (U06-U19)",
           "detail": "Dec 6 to Mar 7; Blue, Yellow or White team set by first-week evaluation, no tryouts",
-          "source": "https://sfyouthfieldhockey.com/teams/"
+          "source": "https://sfyouthfieldhockey.com/winter-teams/"
         },
         {
           "name": "U19 Hawks Blue",
@@ -155,7 +155,7 @@
         {
           "name": "Field player and goalie skill sessions (U12-U19)",
           "detail": "Add-on winter Sundays, Dec 6 to Feb 28: stick skills, hitting and goalie training",
-          "source": "https://sfyouthfieldhockey.com/teams/"
+          "source": "https://sfyouthfieldhockey.com/winter-teams/"
         },
         {
           "name": "Indoor season",
@@ -179,7 +179,7 @@
           "what": "Program overview"
         },
         {
-          "url": "https://sfyouthfieldhockey.com/teams/",
+          "url": "https://sfyouthfieldhockey.com/winter-teams/",
           "what": "Winter 2026-27 teams"
         },
         {
@@ -271,10 +271,6 @@
         {
           "url": "https://sanjoseflyfieldhockey.teamsnapsites.com/",
           "what": "Older club site"
-        },
-        {
-          "url": "https://www.sportsengine.com/org/san-jose-fly-field-hockey-club",
-          "what": "SportsEngine club listing"
         }
       ],
       "checkedOn": "2026-10-03"
@@ -1870,7 +1866,7 @@
         "HB Surfer Field Hockey Club",
         "Huntington Beach Surfers"
       ],
-      "website": "https://surfersfieldhockey.com/",
+      "website": null,
       "city": "Huntington Beach",
       "region": "orange-county",
       "youth": true,
@@ -6005,9 +6001,9 @@
       "playerId": "p168f8b1c6e",
       "name": "Kate Friedman",
       "club": "rush",
-      "clubTeam": "Elite Performance Group",
+      "clubTeam": null,
       "status": "current",
-      "asOf": "2026-07-15",
+      "asOf": null,
       "confidence": "medium",
       "sources": [
         {
@@ -6017,17 +6013,9 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": null
-        },
-        {
-          "url": "https://www.rushfieldhockey.org/player-directory/elite-performance-group/kate-friedman/",
-          "kind": "club-site",
-          "quote": "Elite Performance Group Directory Kate Friedman Graduation Year: 2028 Position: B/M",
-          "statedSchool": null,
-          "statedClassYear": 2028,
-          "sourceDate": "2026-07-15"
         }
       ],
-      "basis": "Her own live SportsRecruits field hockey profile (kate_friedman) gives class 2028, hometown Poway, club \"Rush Devils\" and names no school. RUSH's own Elite Performance Group directory page for her (last modified 2026-07-15) gives graduation year 2028 and names no school. Rule (b): no page names the school; the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted) and the club is RUSH Field Hockey (San Diego), a Southern California club. Status current: the latest dated source is 2026-07-15 (Aug 2025 or later), and nothing newer names another club. Medium: no page names her school; the match rests on class 2028 (roster has no grade) plus RUSH's directory page and a Poway hometown. 'Rush Devils' on SportsRecruits is the joint squad name; RUSH's own directory page settles the club as RUSH."
+      "basis": "Her own live SportsRecruits field hockey profile (kate_friedman) gives class 2028, hometown Poway, club \"Rush Devils\" and names no school. RUSH's own directory page for her (last modified 2026-07-15) gave the class of 2028 and the Elite Performance Group; it answered 404 on 2026-12-24 and is no source any more, so the tie has no date and no team name. Rule (b): no page names the school; the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted) and the club is RUSH Field Hockey (San Diego), a Southern California club. Status current: her live profile lists the club, and nothing newer names another. Medium: no page names her school; the match rests on class 2028 (roster has no grade) and a Poway hometown. 'Rush Devils' on SportsRecruits is the joint squad name; RUSH's directory settled the club as RUSH."
     },
     {
       "playerId": "pff8e8dfb2f",
@@ -6721,9 +6709,9 @@
       "playerId": "p264b14997b",
       "name": "Naiya Abalos",
       "club": "rush",
-      "clubTeam": "Elite Performance Group",
+      "clubTeam": null,
       "status": "current",
-      "asOf": "2026-07-20",
+      "asOf": null,
       "confidence": "medium",
       "sources": [
         {
@@ -6733,17 +6721,9 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": null
-        },
-        {
-          "url": "https://www.rushfieldhockey.org/player-directory/elite-performance-group/naiya-abalos/",
-          "kind": "club-site",
-          "quote": "Elite Performance Group Directory Naiya Abalos Graduation Year: 2028 Position: M/F",
-          "statedSchool": null,
-          "statedClassYear": 2028,
-          "sourceDate": "2026-07-20"
         }
       ],
-      "basis": "Her own live SportsRecruits field hockey profile (naiya_abalos) gives class 2028, hometown San Diego, club \"Rush Devils\" and names no school. RUSH's own Elite Performance Group directory page for her (last modified 2026-07-20) gives graduation year 2028 and names no school. Rule (b): no page names the school; the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted) and the club is RUSH Field Hockey (San Diego), a Southern California club. Status current: the latest dated source is 2026-07-20 (Aug 2025 or later), and nothing newer names another club. Medium: no page names her school; the match rests on class 2028 (roster has no grade) plus RUSH's directory page and a San Diego hometown. 'Rush Devils' on SportsRecruits is the joint squad name; RUSH's own directory page settles the club as RUSH."
+      "basis": "Her own live SportsRecruits field hockey profile (naiya_abalos) gives class 2028, hometown San Diego, club \"Rush Devils\" and names no school. RUSH's own directory page for her (last modified 2026-07-20) gave the class of 2028 and the Elite Performance Group; it answered 404 on 2026-12-24 and is no source any more, so the tie has no date and no team name. Rule (b): no page names the school; the class year 2028 agrees with the roster (roster row has no grade, so any class year 2027-2030 is accepted) and the club is RUSH Field Hockey (San Diego), a Southern California club. Status current: her live profile lists the club, and nothing newer names another. Medium: no page names her school; the match rests on class 2028 (roster has no grade) and a San Diego hometown. 'Rush Devils' on SportsRecruits is the joint squad name; RUSH's directory settled the club as RUSH."
     },
     {
       "playerId": "pecdef3cf1f",

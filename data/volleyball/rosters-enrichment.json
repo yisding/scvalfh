@@ -1074,7 +1074,7 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 18 linked for 10 of the 12 players (3 NCSA, 1 SportsRecruits, 10 Hudl, 4 claimed MaxPreps).",
-        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 12 players with grade; 10 are MaxPreps players with the same grade, and MaxPreps has every grade, so nothing is filled. Jiayin Zhu (grade 9) and Kexin Zhu (grade 12) may be MaxPreps’ Jessica Zhu (#6, grade 9) and Katherine Zhu (#11, grade 12), but the names differ, so they are not matched or added."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 12 players with grade; 10 are MaxPreps players with the same grade, and MaxPreps has every grade, so nothing is filled. Its Jiayin Zhu (grade 9) is MaxPreps’ Jessica Zhu (#6, grade 9): her own Hudl profile, under the school’s name for her, is on Leland’s varsity as #6, class of 2030 (read 2026-12-24). Kexin Zhu (grade 12) may be MaxPreps’ Katherine Zhu (#11, grade 12), but the names differ, so she is not matched or added."
       ],
       "players": [],
       "slug": "leland",
@@ -1460,9 +1460,34 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 16 linked for 11 of the 14 players (2 NCSA, 2 SportsRecruits, 11 Hudl, 1 claimed MaxPreps).",
-        "2026-12-12, school roster: the school’s 2026 varsity roster (Sidearm, read twice) lists 19 players with number and class. 11 are MaxPreps players with the same number and grade (its Luisa Garcia is the school’s Maria Luisa Garcia). MaxPreps lists Isabella Saavedra twice, as Izzy Saavedra (#2) and as Isabella Saavedra with no number; the school’s Isabella Saavedra is #2, so the second row is not given a number. The school’s Georgina Haungatau-Rios (#21, grade 10) and Alliel Schaumkel (#25, grade 12) may be MaxPreps’ Kepafingo Haungatau-Rios (#21, grade 10) and Ella Schaumkel (#15, grade 12), but the names differ, so they are not matched. Those two and Atene Dabkute, Anastasija Lazic, Melelia Victorio, Migle Gaileviciute, Claudia Perez and Guste Preiksaityte (8 names) are on the school’s list only and are not added. The page gives no positions or heights, so nothing is filled."
+        "2026-12-12, school roster: the school’s 2026 varsity roster (Sidearm, read twice) lists 19 players with number and class. 11 are MaxPreps players with the same number and grade (its Luisa Garcia is the school’s Maria Luisa Garcia). MaxPreps lists Isabella Saavedra twice, as Izzy Saavedra (#2) and as Isabella Saavedra with no number; the school’s Isabella Saavedra is #2, so the second row is not given a number. The school’s Alliel Schaumkel (#25, grade 12) is MaxPreps’ Ella Schaumkel (#15, grade 12): her own Hudl profile has Ella as #25 on Riordan’s varsity, class of 2027, and MaxPreps’ 2025-26 roster has Alliel as #25 (read 2026-12-24), so the row shows #25. The school’s Georgina Haungatau-Rios (#21, grade 10) may be MaxPreps’ Kepafingo Haungatau-Rios (#21, grade 10), but the names differ, so she is not matched. She and Atene Dabkute, Anastasija Lazic, Melelia Victorio, Migle Gaileviciute, Claudia Perez and Guste Preiksaityte (7 names) are on the school’s list only and are not added. The page gives no positions or heights, so nothing is filled."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "48a98f50-f409-4727-9e89-d959169410a0",
+          "playerId": "p2446d26626",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "15",
+              "kind": "school-site",
+              "note": "The school’s own 2026 roster, her Hudl profile and MaxPreps’ 2025-26 roster all have 25; only MaxPreps’ 2026-27 roster has 15 (read 2026-12-24).",
+              "other": "25",
+              "source": "https://riordanathletics.com/sports/girls-volleyball/roster",
+              "preferred": true
+            }
+          ],
+          "fullName": "Ella Schaumkel",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "riordan",
       "sources": [
         {
@@ -2207,8 +2232,7 @@
               "other": "11",
               "kind": "maxpreps-career",
               "source": "https://www.maxpreps.com/ca/santa-cruz/santa-cruz-cardinals/volleyball/25-26/roster/",
-              "note": "Grade 10 on MaxPreps' own 2025-26 varsity roster, so 11 now; this season's roster gives grade 12 to 13 of its 16 players.",
-              "preferred": true
+              "note": "Grade 10 on MaxPreps' own 2025-26 varsity roster, so 11 now; this season's roster gives grade 12 to 13 of its 16 players. One earlier roster only, so MaxPreps' grade of this season stands."
             }
           ],
           "fullName": "Shasta Butler",

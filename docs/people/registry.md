@@ -118,7 +118,8 @@ name at two schools, never in the same season, with class years each school's se
 in `data/player-identity.json` with `sameAs` (the earlier school's name to the later one's career, or with `isTeam`
 to a name on the other school's lists) or `notSame` with `otherTeam`. Three were answered on 2026-11-26 (Kiley
 McGibben, Sacred Heart Prep to Menlo; Thais Ross, Los Altos to Mountain View; Ella Claveran, Presentation to
-Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors). Since 2026-12-06 a `sameAs` to a
+Mitty), and later Derrick Jones and an Aptos volleyball player who is at Stevenson now (2026-12-24, on the player's own
+Hudl profile); six are open on 2026-12-24. Since 2026-12-06 a `sameAs` to a
 career also reaches a player whose old school has dropped her row (nothing lists her there any more, so there is no
 row to join): the previous registry's record of her goes to the career's player, her stint at the old school kept
 and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soledad to Salinas, the owner's decision).
@@ -126,7 +127,7 @@ and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soled
 Players are matched on MaxPreps' career id, or on an identical name inside one team, and never on a
 nickname or a near spelling: those, and anything else the rules would not decide alone, are listed under
 `review` in the file. The 87 look-alike pairs of the first build were answered on 2026-11-14 (85 joined, 2
-kept apart); the 28 items left were joins and splits a rule already made, listed to be checked. Adding girls volleyball the same day brought the list to 65, and its schools' own JV lists to 76: those were answered on 2026-11-16, and the questions left by later builds on 2026-11-22, with the cross-sport nickname pairs no rule lists (Kat / Katarina Smith). The questions of the 2026-12-15 build were answered that day by judgment, at the owner's request, each answer saying so; left open are five possible transfers between schools, which no source settles. Camila / Camilla Ulloa of Cristo Rey San Jose, one player by every sign but with two claimed MaxPreps career pages, waited for the owner's later decision that a person may have several ("Several pages on one site"). The answers go in `data/player-identity.json` (each with its reason), never into
+kept apart); the 28 items left were joins and splits a rule already made, listed to be checked. Adding girls volleyball the same day brought the list to 65, and its schools' own JV lists to 76: those were answered on 2026-11-16, and the questions left by later builds on 2026-11-22, with the cross-sport nickname pairs no rule lists (Kat / Katarina Smith). The questions of the 2026-12-15 build were answered that day by judgment, at the owner's request, each answer saying so; left open were five possible transfers between schools, which no source settled then. Camila / Camilla Ulloa of Cristo Rey San Jose, one player by every sign but with two claimed MaxPreps career pages, waited for the owner's later decision that a person may have several ("Several pages on one site"). The answers go in `data/player-identity.json` (each with its reason), never into
 `data/players.json` by hand: `sameAs` for a pair that is one player, `notSame` for a pair that is two, and
 `distinct` for two careers under one name that are two players.
 Deleting a `sameAs` entry undoes the join on the next build that still reads that season's files. After a

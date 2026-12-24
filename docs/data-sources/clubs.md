@@ -350,13 +350,14 @@ which settled the bullets marked "2026-12-12".
   `results.finalFinishes` and `results.team`) and then requested directly. curl needs `-g` for the brackets.
 - **The 2026-27 calendar** (`api/public/events?filter[company_id]=11&limit=100&page=N`, two pages, 2026-12-05). Girls:
   the 2027 Girls Power League (event 2585, Jan 9 – May 23, 2027: Jan 9–10, 23–24, 30–31, Feb 6–7, 20–21, 27–28,
-  Mar 6–7, 13–14, 20–21, 27–28, Apr 3–4, May 1–2, 15–16, 22–23), the Golden State Challenge (2578, Jan 16–18),
+  Mar 6–7, 13–14, 20–21, 27–28, Apr 3–4, May 1–2, 15–16, 22–23, of which the NCVA's own schedule has 22: no age group
+  plays on Mar 27–28, Apr 3–4 or May 15–16), the Golden State Challenge (2578, Jan 16–18),
   the Premier League (2587, Jan 23 – May 23), Presidents Day (2589, Feb 13–15), March Madness (2588, Mar 6–7), the
   Bid Tournament (2586, May 8–9) and the Sunset Cup (2579, May 29–31). Boys: the Boys Far Western National Qualifier
   (2583, Dec 12–13, 2026, Capital Sports Center, McClellan). The Power League's listed venues include the San Jose
   and Santa Clara convention centers and San Mateo Event Center; the Premier League's, Sporthouse and LEMO U in
   Redwood City. The Girls Far Western National Qualifier (Reno-Sparks Convention Center, Apr 9–11, 16–18 and 23–25,
-  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/events/`, `ncva.com/farwestern/`) and was
+  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/special-events`, `ncva.com/events/1173` for its first weekend) and was
   not found in the TM2Sign list. The NCVA says dates and sites can change. 2026-12-06: last season's qualifiers were
   TM2Sign events (the Girls Far Western's three weeks, 2169, 2170 and 2171, Apr 10 – 26, 2026; the Sierra National
   Qualifier, 2149), as were its one-off tournaments (California Kickstart 2146, California Kickoff 2139, Presidents
@@ -384,8 +385,8 @@ which settled the bullets marked "2026-12-12".
   - The Power League's listing names nine venues (San Mateo Event Center, Capital Sports Center, SAFE Credit Union
     Convention Center, The Roebbelen Center @ theGrounds, Cal Expo, the San Jose and Santa Clara convention
     centers, UC Davis's University Credit Union Center and RallyHouse); the NCVA's page gives every site as TBA. Its
-    28 listed days agree with the page's age-group tables, which give no age group for Mar 27–28, Apr 3–4 and
-    May 15–16. Region Championships are Mar 20–21 for the 17s, the 18s and the 15s' and 16s' top 36 seeds (the
+    28 listed days hold every day of the page's age-group table and six more, Mar 27–28, Apr 3–4 and May 15–16, on
+    which no age group plays; the calendar file lists the page's 22 (since 2026-12-24). Region Championships are Mar 20–21 for the 17s, the 18s and the 15s' and 16s' top 36 seeds (the
     page's update of 9/16/26), May 1–2 for the 11s to 14s and May 22–23 for the 15s' and 16s' other seeds.
   - March Madness is one day of play for each team (the 14/13s and 16/15s on Mar 6, the 12/11s and 18/17s on
     Mar 7). "Absolute Facility, Petaluma" is on ncva.com only (Golden State Challenge, March Madness), not in any

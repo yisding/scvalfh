@@ -832,11 +832,13 @@ question on the registry's review list was read. Every page and source kept was 
 - **Grades.** Santa Cruz's volleyball roster gives grade 12 to 13 of its 16 players. The Sentinel's all-SCCAL list
   (2026-12-18, chosen by the league's coaches) gives four of them another class. Irie Butler and Chloe Schantz are
   corrected to grade 11, the first grades marked `preferred`, as their own recruiting pages say class of 2028 too;
-  Georgia Keenan and Colette Huynh were first left at MaxPreps' grade for want of a second page; its own 2024-25 and
-  2025-26 rosters agree with the list, so both are marked `preferred` too (2026-12-24).
+  the other two were first left at MaxPreps' grade for want of a second page, and are marked `preferred` too
+  (2026-12-24): MaxPreps' own 2024-25 and 2025-26 rosters agree with the list for p9aa8678f99, and its 2025-26 roster for
+  p467e348968.
   Five rows are marked `rosterBehind` on the player's own Hudl page: Gemma Del Ben (Woodside) and
   Brennecke Daley (Stevenson) in soccer, Johanson Wu (Lynbrook), Rex Labatt (Menlo) and Lorenzo Gueco (San Mateo) in
-  basketball. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
+  basketball. The Lynbrook mark was taken off on 2026-12-24: the school's own player page gives grade 10, as MaxPreps
+  does, against the Hudl page alone. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
 - **Recruiting pages: 341 for 334 players** (283 Hudl, 33 NCSA, 23 claimed MaxPreps career pages, 2 SportsRecruits);
   259 of the players had none. By roster: basketball 115 varsity, 60 JV and 101 freshman-list players, soccer 30
   varsity and 2 JV, volleyball 17 and 4, field hockey 5 varsity. Hudl's public rosters for the schools' teams in the
@@ -846,7 +848,8 @@ question on the registry's review list was read. Every page and source kept was 
   disagrees, and four claimed MaxPreps pages that show another name. Three more such pages, linked on 2026-12-19 (two at
   Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school. Seven more
   went the same day (Priory 2, Carmel 2, Alisal, Palo Alto and BASIS Independent Silicon Valley), because MaxPreps' own past
-  rosters have the career under another player (`data/player-accounts.json` `notes`).
+  rosters have the career under another player (`data/player-accounts.json` `notes`). Two more (Overfelt soccer, Yerba Buena
+  basketball) went the same day: one page is headed with another student's name, the other is a graduate's of the same name.
 - **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
 - **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;

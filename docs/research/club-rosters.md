@@ -697,6 +697,16 @@ Two names the clubs mistyped on TM2Sign (Absolute 14 White, the last name in the
 stray opening quote mark) are put right by `src/domain/names/confirmed-spellings.ts`, at the read. A third, on MVVC's G 13
 Pink, a whole name typed as one word, is left as the club has it: no second source spells it.
 
+**2026-12-24: club people under another form of the school's name.** The comparison above asked for one name. 24 more club
+people are players of the school lists under a short form, a nickname, a second first name or half a surname (three share
+the name whole, two of them common names the earlier rounds left out). What joins each pair is a page or list that gives both names, or the
+club team and number the player's own Hudl profile gives, or a row of the same club the tie already cited. 17 ties cite
+the row now and seven are new, all medium; 16 pairs the name rules read as two names are in `ONE_PLAYER_NAMES`. One, on
+Silver Creek's JV, is a last name alone on MaxPreps (`data/player-identity.json` `names`).
+**Not joined, for the owner:** `p7882c19c62` (Lowell) and `p63bdbadd34`, whose class, positions and number agree but
+whose first names no source equates; and at Soledad `p06ab7f4f1e` and `p48958f9b1d`, and `p8c1b8891bd` and `p1c2d16d848`,
+class of 2029 on an 18s team, which its age group does not admit.
+
 **2026-12-24, the 2026-27 season on the clubs' and players' own pages.** An audit asked of each tracked player whose tie
 dated from 2025-26, and of each on a club list with no tie, which club the player is with now. Every page cited was read
 that day: the clubs' 2026-27 lists on SportsRecruits (Academy, Vision, MVVC, SF Elite, Panda, Sand City, Marin and others),

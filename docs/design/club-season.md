@@ -1226,6 +1226,10 @@ and replaces [Players on club rosters alone are not people here](../people/regis
   the club person too (176 of the lists' 235 pages; 20 more are school players' pages), so the row's link no longer rests on the list alone.
 - **Found.** 2,152 pages linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig); the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments in `data/volleyball/club-people.json`; 70 roster rows whose pages named a covered school's player became club ties of that player (49 new, 21 grown), with 83 of their pages filed under them. Two girls who changed clubs between the seasons, each with a Hudl page naming both, are one person each (`alsoOn`). Decided by hand: 15 schools (two pages naming two schools: the later, or the one more pages name; a "Saint Francis" or "Foothill" with no town, by the club's area: Mountain View, Pleasanton), one roster row judged a school player's (Vivi Casamento of Saint Francis, Genevieve on Red Rock's roster, `ONE_PLAYER_NAMES`), and two pages left out that matched two club people of one name with no club on the page.
 
+- **Read again, 2026-12-24.** Prep Dig's Recruiting table (a college marked "Committed"), which the first round did not
+  read, and SportsRecruits' "Committed to" line gave 17 commitments more, each on a page the site already linked or its
+  player's record already named. Each college is in the page's own words.
+
 ### 47.4 Pages
 
 - **A club team's roster** (§43): a club person's row shows, under her name, "High school:" and her school, linking

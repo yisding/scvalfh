@@ -540,7 +540,7 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 11 linked for 8 of the 13 players (7 Hudl, 4 claimed MaxPreps).",
-        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 12 names; each player’s profile (read twice) gives a grade, and three give a number and position on the 2026 row. 11 are MaxPreps players (its Daniel Yu is the profile’s Liuen Daniel Yu, grade 12 on both). Every grade agrees and MaxPreps has them all, so nothing is filled. Three numbers differ and are recorded, MaxPreps kept: Itay Kesar (school #12), Aaron Lung (#14) and Patrick McCahill (#50), each the number his profile shows on every season row back to his JV or freshman year, so likely an older one; Itay Kesar’s position (SF; MaxPreps G) is recorded too. Guan-Sheng Wu (#42, grade 10) is on the school’s list only and is not added; MaxPreps’ Johanson Wu is not on it."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 12 names; each player’s profile (read twice) gives a grade, and three give a number and position on the 2026 row. 11 are MaxPreps players (its Daniel Yu is the profile’s Liuen Daniel Yu, grade 12 on both). Every grade agrees and MaxPreps has them all, so nothing is filled. Three numbers differ and are recorded, MaxPreps kept: Itay Kesar (school #12), Aaron Lung (#14) and Patrick McCahill (#50), each the number his profile shows on every season row back to his JV or freshman year, so likely an older one; Itay Kesar’s position (SF; MaxPreps G) is recorded too. The school’s Guan-Sheng Wu is MaxPreps’ Johanson Wu: #24 and grade 10 on both, and the school lists no Johanson (read 2026-12-24; data/player-identity.json)."
       ],
       "players": [
         {
@@ -622,7 +622,7 @@
         },
         {
           "athleteId": "2f42c1a5-a085-407b-9dd8-ca914a57a7be",
-          "playerId": "pe359ee992d",
+          "playerId": "p4249880561",
           "conflicts": [
             {
               "field": "grade",
@@ -630,8 +630,7 @@
               "other": "11",
               "kind": "hudl",
               "source": "https://www.hudl.com/profile/33228580",
-              "note": "The player's own Hudl profile, on Lynbrook High School's boys basketball team (Boys Varsity Basketball), states class of 2028; MaxPreps' 2026-27 roster shows grade 10, last season's (re-read 2026-12-22).",
-              "rosterBehind": true
+              "note": "The player's own Hudl profile, on Lynbrook High School's boys basketball team, states class of 2028. The school's own player page gives grade 10 for 2026-27, as MaxPreps does, so grade 10 is kept (read 2026-12-24)."
             }
           ],
           "fullName": "Johanson Wu",

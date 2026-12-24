@@ -37,9 +37,9 @@ it (269 candidates, 267 kept). By team (players linked of the team's rows, then 
 | Team | Found | How it was tied to the player |
 |---|---|---|
 | Bishop's | 24 of 24, 37 (24 Hudl, 9 SportsRecruits, 3 NCSA, 1 FieldLevel) | Every MaxPreps row has a public Hudl profile on the school's 2026 varsity team; class years and jerseys agree. Seven SportsRecruits TEAMS blocks name The Bishop's School; Kate Watkins' and Leia Park's pages are linked on class year plus a California hometown. |
-| Harvard-Westlake | 22 of 25, 25 (19 Hudl, 5 SportsRecruits, 1 NCSA) | Hudl's varsity, JV and Freshman field hockey teams were read in full; three players' Hudl pages redirect to fan.hudl.com and cannot be viewed. MaxPreps lists Téa Hunnius twice (Téa, Tea) and Sasha Leibzon twice (Sasha, Alexandra), the second rows created 2026-10-06: each page is linked on the row whose spelling it uses. |
+| Harvard-Westlake | 22 of 25, 25 (19 Hudl, 5 SportsRecruits, 1 NCSA) | Hudl's varsity, JV and Freshman field hockey teams were read in full; three players' Hudl pages redirect to fan.hudl.com and cannot be viewed. MaxPreps lists Téa Hunnius twice (Téa, Tea) and Sasha Leibzon twice (Sasha, Alexandra), the second rows created 2026-10-06: each page is linked on the row whose spelling it uses (Sasha's two rows are one person here since 2026-12-24). Five of the Hudl pages were gone when read on 2026-12-24 and are no longer linked. |
 | Torrey Pines | 13 of 25, 24 (12 Hudl, 6 SportsRecruits, 3 NCSA, 3 FieldLevel) | Hudl's team roster; nickname pages (Vicky, Emme, Izzy) name the school. |
-| San Dieguito Academy | 16 of 17, 18 (16 Hudl, 1 SportsRecruits, 1 NCSA) | The Hudl pages carry only the grade in the display name ("Ella Rennie 12"), no class year; the rows have no grade, so school and sport carry the link. |
+| San Dieguito Academy | 16 of 17, 18 (16 Hudl, 1 SportsRecruits, 1 NCSA) | The Hudl pages carry only the grade in the display name ("Ella Rennie 12"), no class year; the rows have no grade, so school and sport carry the link. Ten of the Hudl pages were gone when read on 2026-12-24 and are no longer linked. |
 | University City | 13 of 21, 16 (12 Hudl, 3 SportsRecruits, 1 NCSA) | Seven more rostered players' Hudl profiles are private. |
 | Chaminade, Bonita | 12 of 20, 13; 9 of 16, 9 | Hudl team rosters (Chaminade's entries dated 2022). Bonita's rows have no grade; Melony Hoffman's Hudl page is not linked (below). |
 | La Jolla Country Day, Vista, Valley Center, La Costa Canyon, Mission Hills, Escondido | 9, 7, 5, 5, 6 and 5 players | Hudl team rosters (17 La Costa Canyon, 7 Vista and 2 Escondido profiles are private), NCSA school pages, FieldLevel organization rosters (Vista). |
@@ -78,11 +78,11 @@ Southern California differences, all **[V]** on 2026-10-06:
 | Team | Found | How it was tied to the player |
 |---|---|---|
 | St. Ignatius | 23 SportsRecruits (every rostered player), 13 Hudl | The school's SportsRecruits team page (`nfhca.sportsrecruits.com/organization/stignatiuscollegepreparatorygirlsfieldhockey`) links all 23; class years and numbers agree. About 14 are bare team-created pages. The 13 Hudl profiles carry the school's varsity field hockey team (SICP Women's Field Hockey Varsity, Hudl team 409165); several list soccer first. |
-| Saratoga | 9 Hudl | Created from Saratoga's 2024 varsity team (Hudl team 777233, ids 24030203-24030221). They name school and sport but no class year; all 9 players are juniors or seniors now. |
+| Saratoga | 9 Hudl | Created from Saratoga's 2024 varsity team (Hudl team 777233, ids 24030203-24030221). They name school and sport but no class year; all 9 players are juniors or seniors now. Six of the pages were gone when read on 2026-12-24 and are no longer linked. |
 | Los Gatos | 1 NCSA, 5 SportsRecruits (3 JV) | Lizzie Moorehouse's NCSA profile is under the legal name, Mary Elizabeth; the SportsRecruits bio gives Lizzie as the name used. |
 | Mitty | 3 SportsRecruits, 1 Hudl | Each page names Archbishop Mitty. |
 | Saint Francis | 3 SportsRecruits, 2 NCSA, 1 Hudl | Each SportsRecruits bio names Saint Francis. NCSA lists Genevieve (Evie) Ferrini, and Aadya Kumar (the roster's Aadya Shivan Kumar; position and height agree). The Hudl profile is on SFHS Girls Varsity Field Hockey (team 26559). |
-| Santa Clara | 3 Hudl | Created from Santa Clara's varsity field hockey team on Hudl (ids 23923742-23923757); no class year. The block's other names are not on the roster. |
+| Santa Clara | 3 Hudl | Created from Santa Clara's varsity field hockey team on Hudl (ids 23923742-23923757); no class year. The block's other names are not on the roster. All three pages were gone when read on 2026-12-24 and are no longer linked. |
 | Los Altos | 1 NCSA, 1 SportsRecruits | |
 | Homestead, Palo Alto, Lynbrook, Fremont | 1 NCSA; 1 NCSA; 1 SportsRecruits; 1 SportsRecruits | The Lynbrook and Fremont pages name no school: matched on class year plus hometown (Cupertino, Sunnyvale). |
 | Cupertino, Valley Christian, Presentation, Monta Vista | none found | |

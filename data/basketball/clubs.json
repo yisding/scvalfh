@@ -2358,7 +2358,7 @@
       "city": "Seattle",
       "region": "elsewhere",
       "youth": true,
-      "description": "A Seattle boys travel program on Nike's EYBL circuit, run from the Rotary branch of the Boys & Girls Clubs of King County, whose Prep Hoops program page lists players from Washington, Oregon and California; it has no website of its own.",
+      "description": "A Seattle boys travel program on Nike's EYBL circuit whose Prep Hoops program page lists players from Washington, Oregon and California; it has no website of its own.",
       "founded": null,
       "programs": [
         {
@@ -2376,10 +2376,6 @@
         {
           "url": "https://basketball.realgm.com/aau/circuit/1/Nike-EYBL-17U/team/141/Seattle-Rotary-WA/rosters",
           "what": "RealGM's Nike EYBL 17U circuit listing: Seattle Rotary (WA)"
-        },
-        {
-          "url": "https://enrichment.kids/wa/seattle/rotary-style-basketball",
-          "what": "Directory listing: Rotary Style Basketball, Boys & Girls Clubs of King County, Rotary branch, Seattle"
         }
       ],
       "checkedOn": "2026-12-13"
@@ -2410,10 +2406,6 @@
         {
           "url": "https://prephoops.com/program/eybl-vegas-elite/",
           "what": "Prep Hoops program page: EYBL Vegas Elite, Las Vegas, Nevada; ages 17U, 16U, 15U; players by class"
-        },
-        {
-          "url": "https://www.draftexpress.com/clubhouse/Vegas-Elite-16U-9628/stats-history",
-          "what": "DraftExpress clubhouse: Vegas Elite 16U, an EYBL team's stats history"
         }
       ],
       "checkedOn": "2026-12-13"
