@@ -156,18 +156,8 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
 
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Fetch, decide, gate, put back. Always exits 0: the verdict is in its outputs (scripts/refresh/ncva-refresh.sh). At worst
       # the fetch and two gates (the whole read, then the withdrawal alone), each with its 30-second kill window.

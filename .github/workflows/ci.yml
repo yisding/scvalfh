@@ -94,21 +94,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       - name: Typecheck
         run: pnpm typecheck
@@ -175,18 +162,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       - name: Test
         run: pnpm test --shard=${{ matrix.shard }}/2
@@ -201,18 +178,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # SCVAL_BUILD_AT pins the instant the "stale snapshot" warning is measured against
       # (src/site/layout/build-instant.ts), so two builds of one commit are byte-identical.
@@ -291,19 +258,6 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml,
       # which lists the gaps it closes). Without it the build below is refused outright: stock
       # vinext stops any build that lacks the cloudflare() plugin while cloudflare.config.ts
@@ -311,7 +265,7 @@ jobs:
       # on pages that revalidate after five minutes, and the smoke on icons, OG images and Route
       # Handlers rendered on every request.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Same pin as the Next build (src/site/layout/build-instant.ts): the instant the "stale
       # snapshot" warning is measured against comes from the event payload, not the runner's
@@ -379,25 +333,12 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       # This applies both patches (patchedDependencies in pnpm-workspace.yaml): vinext's, as in
       # the vinext job, and @vinext/cloudflare's, without which the Worker renders /icon-192 and
       # /icon-512 on every request. It also runs workerd's postinstall (allowBuilds), which checks
       # the platform binary `vite preview` runs the Worker in below.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # What `pnpm deploy:cloudflare` checks before it builds or uploads anything, all of it by
       # existence or text scan: cloudflare.config.ts is there, the deploy dependencies (cf,
@@ -521,18 +462,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # pnpm BEFORE setup-node (see the gates job).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned as
       # the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own site

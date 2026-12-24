@@ -10,12 +10,34 @@ import path from 'node:path';
 import { REPO } from './helpers';
 
 const WORKFLOWS = path.join(REPO, '.github', 'workflows');
+const ACTIONS = path.join(REPO, '.github', 'actions');
 
 /** A workflow's text, by file name (`update-data.yml`). */
 export const readWorkflow = (file: string): string => readFileSync(path.join(WORKFLOWS, file), 'utf8');
 
 /** Every workflow but the ones named: what a rule about "every other workflow" loops over. */
 export const otherWorkflows = (...except: string[]): string[] => readdirSync(WORKFLOWS).filter((f) => f.endsWith('.yml') && !except.includes(f));
+
+/** A local action's text, by folder name (`setup`). */
+export const readAction = (name: string): string => readFileSync(path.join(ACTIONS, name, 'action.yml'), 'utf8');
+export const localActions = (): string[] => readdirSync(ACTIONS);
+
+/**
+ * A workflow with the steps of each local action it calls written in after the step that calls it, indented as the
+ * job's own: every step that runs, wherever its text is kept.
+ */
+export function inlineActions(text: string): string {
+  return text.replace(/^( *)- name: .+\n(?:\1 {2}.*\n|\n(?=\1 {2}))*?\1 {2}uses: \.\/\.github\/actions\/([\w-]+)\n(?:\1 {2}.*\n)*/gm, (step, indent: string, name: string) => {
+    const action = readAction(name);
+    const steps = action.slice(action.indexOf('\n  steps:\n') + '\n  steps:\n'.length);
+    return `${step}\n${steps.replace(/^ {4}(?=.)/gm, indent)}`;
+  });
+}
+
+/** Each published action a text calls, as [name, pin]. */
+export function pinnedActions(text: string): (readonly [string, string])[] {
+  return [...uncommented(text).matchAll(/^\s*(?:- )?uses: ([^\s@]+)@(\S+)$/gm)].map((m) => [m[1], m[2]] as const);
+}
 
 /** The body of one named step: from its `- name:` line to the next step (or the file's end). */
 export function stepBody(text: string, name: string): string {

@@ -1,0 +1,67 @@
+/**
+ * What holds for every workflow: a job installs in one way (.github/actions/setup), after a checkout of its own; an
+ * action is pinned alike wherever it is used; and a local action a step names is there.
+ */
+import { describe, expect, it } from 'vitest';
+
+import { inlineActions, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepNames, uncommented } from '../../support/workflow';
+
+const WORKFLOWS = otherWorkflows();
+/** A workflow's jobs, each its own text. */
+const jobsOf = (file: string) =>
+  readWorkflow(file)
+    .split(/^jobs:$/m)[1]!
+    .split(/^ {2}(?=[\w-]+:$)/m)
+    .slice(1);
+
+describe('every workflow', () => {
+  it.each(WORKFLOWS)('%s installs only through the setup action, once a job, after its own checkout', (file) => {
+    expect(uncommented(readWorkflow(file))).not.toMatch(/pnpm\/action-setup|actions\/setup-node|pnpm install/);
+    for (const job of jobsOf(file)) {
+      const steps = stepNames(job);
+      const calls = [...uncommented(job).matchAll(/uses: \.\/\.github\/actions\/setup$/gm)].length;
+      expect(calls).toBeLessThanOrEqual(1);
+      // A job that runs pnpm has it from the action; one that only looks at the clock checks nothing out.
+      if (/\bpnpm\b/.test(uncommented(job))) expect(calls, steps.join(' | ')).toBe(1);
+      if (calls === 0) continue;
+      expect(job).toMatch(/^ {6}- name: Install dependencies\n {8}uses: \.\/\.github\/actions\/setup$/m);
+      expect(steps).toContain('Check out');
+      expect(steps.indexOf('Install dependencies')).toBeGreaterThan(steps.indexOf('Check out'));
+    }
+  });
+
+  it('some job of nearly every workflow installs', () => {
+    const installing = WORKFLOWS.flatMap(jobsOf).filter((job) => job.includes('uses: ./.github/actions/setup\n'));
+    expect(installing.length).toBeGreaterThanOrEqual(13);
+  });
+
+  it('pins each published action to one version, in the workflows and in the local actions', () => {
+    const pins = new Map<string, Set<string>>();
+    for (const text of [...WORKFLOWS.map(readWorkflow), ...localActions().map(readAction)]) {
+      for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
+    }
+    expect([...pins.keys()].sort()).toEqual(['actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
+    for (const [action, versions] of pins) expect([...versions], action).toHaveLength(1);
+  });
+
+  it('calls only local actions and workflows that exist', () => {
+    const actions = new Set(localActions());
+    for (const file of WORKFLOWS) {
+      const text = uncommented(readWorkflow(file));
+      for (const [, name] of text.matchAll(/uses: \.\/\.github\/actions\/(\S+)/g)) expect(actions, `${file}: ${name}`).toContain(name);
+      for (const [, name] of text.matchAll(/uses: \.\/\.github\/workflows\/(\S+)/g)) expect(WORKFLOWS, `${file}: ${name}`).toContain(name);
+    }
+  });
+
+  it('names no shell, so tests/support/shell.ts runs a step as the runner does', () => {
+    for (const file of WORKFLOWS) expect(uncommented(readWorkflow(file)), file).not.toMatch(/^\s*(shell|defaults):/m);
+  });
+});
+
+describe('the setup action', () => {
+  it('sets pnpm up before Node, and installs what the lockfile says', () => {
+    const steps = stepNames(inlineActions('      - name: Install dependencies\n        uses: ./.github/actions/setup\n'));
+    expect(steps).toEqual(['Install dependencies', 'Set up pnpm', 'Set up Node', 'Install from the lockfile']);
+    expect(uncommented(readAction('setup'))).toContain('run: pnpm install --frozen-lockfile\n');
+  });
+});

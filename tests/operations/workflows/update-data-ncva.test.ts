@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { firings, hoursOf } from '../../support/cron';
 import { REPO } from '../../support/helpers';
 import { commitAll, git, gitInit, put, runShell, scratchDir } from '../../support/shell';
-import { cronLines, otherWorkflows, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { cronLines, inlineActions, otherWorkflows, pinnedActions, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   const FILE = 'update-data-ncva.yml';
@@ -152,18 +152,20 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   it('pins each action as every other workflow pins it', () => {
-    const uses = (text: string) => [...uncommented(text).matchAll(/^\s*(?:- )?uses: ([^\s@]+)@(\S+)$/gm)].map((m) => [m[1], m[2]] as const);
-    const mine = uses(yml);
+    const run = inlineActions(yml);
+    const mine = pinnedActions(run);
     expect(mine).toEqual([
       ['actions/checkout', 'v7'],
       ['pnpm/action-setup', 'v6'],
       ['actions/setup-node', 'v7'],
     ]);
     const theirs = new Map<string, Set<string>>();
-    for (const other of OTHERS) for (const [action, pin] of uses(readWorkflow(other))) theirs.set(action, new Set([...(theirs.get(action) ?? []), pin]));
+    for (const other of OTHERS) for (const [action, pin] of pinnedActions(inlineActions(readWorkflow(other)))) theirs.set(action, new Set([...(theirs.get(action) ?? []), pin]));
     for (const [action, pin] of mine) expect([...(theirs.get(action) ?? [])], action).toEqual([pin]);
-    expect(stepBody(yml, 'Set up Node')).toContain("node-version-file: '.nvmrc'");
-    expect(at('Set up pnpm')).toBeLessThan(at('Set up Node'));
+    expect(stepBody(run, 'Set up Node')).toContain("node-version-file: '.nvmrc'");
+    const names = stepNames(run);
+    expect(names).toContain('Set up pnpm');
+    expect(names.indexOf('Set up pnpm')).toBeLessThan(names.indexOf('Set up Node'));
   });
 
   it('refreshes, commits, pushes, then summarises, files the issue and gives its verdict, and is red only when nobody would hear of it', () => {

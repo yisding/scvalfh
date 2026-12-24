@@ -147,18 +147,8 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
 
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Exit 1 only when the pages cannot be read or normalized faithfully; the committed file stays as it was.
       - name: Fetch the tournament

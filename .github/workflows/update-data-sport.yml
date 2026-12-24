@@ -70,18 +70,8 @@ jobs:
         with:
           fetch-depth: 1
 
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: ./.github/actions/setup
 
       # Exit 1 only on a run abort (nothing written, the previous snapshot stays). The official fixtures are
       # bundled (data/<sport>/official/), so no pdftotext is needed. FETCH_ARGS names the sources this sport does not
