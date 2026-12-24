@@ -846,8 +846,9 @@ question on the registry's review list was read. Every page and source kept was 
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;
   nothing else was new.
 - **Left open:** St. Ignatius' Ethan Tam and Ethan Tom (basketball; one player or two), and spellings that differ
-  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Vasuvaden and Vasudevan, Seaborn and
-  Seabron, Cattlemore and Cattermole, Meighan and Meighen among them).
+  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Seaborn and Seabron, Cattlemore and Cattermole
+  among them). Vasudevan and Meighen were settled on 2026-12-24 by MaxPreps' own earlier rosters, which write them as Hudl
+  does (`data/player-identity.json` `names`).
 
 **2026-12-22 (owner's ask): five soccer teams with no roster.** Of the 52 highest-rated girls soccer teams, Palo Alto,
 Notre Dame Belmont, Christopher, The King's Academy and Westmont had no varsity roster. The owner asked for other places

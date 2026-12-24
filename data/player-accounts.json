@@ -35,22 +35,22 @@
     "basketball": {
       "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's boys basketball teams, NCSA's school pages and name lookups and a SportsRecruits profile-address probe, over the 279 JV players MaxPreps lists; each Hudl and NCSA page read twice. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice. 2026-12-12: Hudl's school team rosters, the JV rows' own MaxPreps career pages (claimed ones linked), NCSA and a SportsRecruits address probe, for the JV rows posted since 2026-12-05; each kept page read twice.",
       "capturedAt": "2026-12-12",
+      "addedOn": "2026-12-22",
       "notes": [
         "The JV players' own recruiting pages, linked by the rule of data/basketball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. 62 pages for 61 players (2 NCSA, 60 Hudl). No claimed-MaxPreps pages before 2026-12-12 (the JV career pages were not read). A player on both the JV list and the varsity roster has his pages in the varsity file. A JV page stating a class year one ahead of a stale MaxPreps grade is not linked (the JV check has no grade-conflict marker). Recall is partial.",
         "2026-12-03: the JV boys basketball rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
         "2026-12-12: the JV boys basketball rows posted since 2026-12-05 were looked for (136 rows): 52 pages for 44 JV players (31 Hudl, 15 claimed MaxPreps career pages, the first on JV rows, 5 NCSA, 1 SportsRecruits). The JV rows' career pages read were these new rows' only; older JV rows' were not read. The JV list's footnote dates the profiles from this round.",
         "2026-12-22, a partial search: each school's public Hudl team rosters in this sport (the JV and freshman teams' too) and NCSA's page for each school were read whole and matched against the lists by name. 60 JV players and 101 freshman-list players gained a page, each read twice; the freshman lists' pages say so in their notes. No player was searched for one by one and older pages were not all read again, so capturedAt stays 2026-12-12."
-      ],
-      "addedOn": "2026-12-22"
+      ]
     },
     "volleyball": {
       "builtBy": "Research by hand, 2026-11-13 and 2026-11-14: Hudl's public rosters for every school's girls volleyball teams, NCSA's women's volleyball school pages and name search, and a SportsRecruits profile-address probe, over the JV players MaxPreps lists (322 at the SCVAL and BVAL schools, 92 at the WCAL and WBAL schools); each Hudl and NCSA page re-read by a second reader.",
       "capturedAt": "2026-11-14",
+      "addedOn": "2026-12-22",
       "notes": [
         "The JV players' own recruiting pages, linked by the rule of data/volleyball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. Recall is partial.",
         "2026-12-22, a partial search: each school's public Hudl team rosters in this sport (the JV teams' too) and NCSA's page for each school were read whole and matched against the lists by name. 4 JV players gained a page, each read twice. No player was searched for one by one, so capturedAt stays 2026-11-14."
-      ],
-      "addedOn": "2026-12-22"
+      ]
     },
     "val-soccer": {
       "builtBy": "Nothing: The Valley Athletic League is an after-school league of middle schools; no source this site reads publishes its players, and the site lists none.",
@@ -40282,6 +40282,27 @@
       ]
     },
     {
+      "playerId": "p36fb39a40a",
+      "name": "Aaliyah Boughton-Arzadon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27628676",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Stevenson School's own volleyball team on Hudl; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p370721ab4a",
       "name": "Samara Frank",
       "accounts": [
@@ -57101,7 +57122,7 @@
     },
     {
       "playerId": "p4db1013a20",
-      "name": "Natasha Curvea",
+      "name": "Natasha Curyea",
       "accounts": [
         {
           "platform": "maxpreps",
@@ -76112,24 +76133,6 @@
       ]
     },
     {
-      "playerId": "p69842b9e7e",
-      "name": "Lea Padilla",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/lea-padilla/?careerid=f0cndpu427ml5",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
       "playerId": "p6984f5e0d6",
       "name": "Isabella Rios",
       "accounts": [
@@ -94958,27 +94961,6 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p846051343c",
-      "name": "Aaliyah Boughton-Arzadon",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27628676",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "jv"
-            }
-          ],
-          "classOf": 2029,
-          "note": "On Stevenson School's own volleyball team on Hudl; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
         }
       ]
     },
@@ -131067,7 +131049,7 @@
     },
     {
       "playerId": "pb80d47983a",
-      "name": "Judah Van Ewjik",
+      "name": "Judah Van Ewijk",
       "accounts": [
         {
           "platform": "hudl",
@@ -131525,6 +131507,18 @@
           ],
           "classOf": 2028,
           "note": "NCSA page that names St Francis Central Coast Catholic High School (Watsonville, CA); class of 2028 (the row has no grade; a high school class this season). A basketball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/lea-padilla/?careerid=f0cndpu427ml5",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
         }
       ]
     },
@@ -144124,7 +144118,7 @@
     },
     {
       "playerId": "pca9fa71270",
-      "name": "Levi Meighan",
+      "name": "Levi Meighen",
       "accounts": [
         {
           "platform": "hudl",
@@ -149580,7 +149574,7 @@
     },
     {
       "playerId": "pd287cd9b62",
-      "name": "Obadiah Gonzalez",
+      "name": "Obadiah Gonzales",
       "accounts": [
         {
           "platform": "hudl",
@@ -179508,7 +179502,7 @@
     },
     {
       "playerId": "pfdf58d7ae9",
-      "name": "Aneesh Vasuvaden",
+      "name": "Aneesh Vasudevan",
       "accounts": [
         {
           "platform": "maxpreps",

@@ -36889,7 +36889,7 @@
       "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 14-Gold (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
     },
     {
-      "playerId": "pab6820e8f2",
+      "playerId": "p84d865365d",
       "name": "Sofia Desouza",
       "club": "imua-volleyball-club",
       "clubTeam": "IMUA 14 National Carlos",
@@ -36903,7 +36903,8 @@
           "quote": "IMUA 14 National Carlos (14s) | De Souza, Sofia",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": "2025-26"
+          "sourceDate": "2025-26",
+          "rosterName": "Sofia De Souza"
         }
       ],
       "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): IMUA 14 National Carlos (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
