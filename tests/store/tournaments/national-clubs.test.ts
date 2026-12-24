@@ -13,8 +13,10 @@ import { describe, expect, it } from 'vitest';
 
 import { getNationalClubs } from '../../../src/store/tournaments/national-clubs';
 import { eventClubs, findNationalClub, loadNationalClubs, rootClub, tieTeam } from '../../../src/domain/tournaments/national-club-registry';
+import { clubDisplayName } from '../../../src/domain/clubs/clubs-schema';
 import { descriptionWords, NationalClubsFileSchema, type NationalClubsFile } from '../../../src/domain/tournaments/national-clubs-schema';
 import { getClub } from '../../../src/store/clubs/clubs';
+import { readPastEditions } from '../../../src/store/tournaments/past-results';
 import { REPO } from '../../support/helpers';
 
 const raw = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/national-clubs.json'), 'utf8')) as NationalClubsFile;
@@ -65,15 +67,47 @@ describe('data/field-hockey/national-clubs.json', () => {
 
   it('cites evidence for every claim beyond a name, and keeps every description to 25 words', () => {
     for (const c of raw.clubs) {
-      if (c.region !== undefined || c.california || c.norCal || c.siteClub !== undefined || c.website || c.description) {
+      // A siteClub is a claim about the names the club's prefixes match; with no prefix it is this site's own club, whose
+      // evidence is in clubs.json.
+      const claimsSiteClub = c.siteClub !== undefined && c.match.length > 0;
+      if (c.region !== undefined || c.california || c.norCal || claimsSiteClub || c.website || c.description) {
         expect((c.evidence ?? []).length, c.slug).toBeGreaterThan(0);
       }
       if (c.norCal) expect(c.california, c.slug).toBe(true);
       if (c.description) expect(descriptionWords(c.description), c.slug).toBeLessThanOrEqual(25);
       for (const e of c.evidence ?? []) expect(e.quote.trim().length, c.slug).toBeGreaterThan(0);
     }
-    for (const e of Object.values(raw.events)) {
-      for (const [slug, o] of Object.entries(e.overrides ?? {})) if (o.description) expect(descriptionWords(o.description), slug).toBeLessThanOrEqual(25);
+  });
+
+  it('ties a club no name reaches by hand: one of this site’s own, with an archived team that says so', () => {
+    const named = new Set(raw.teams.map((t) => t.club));
+    const members = new Set(raw.clubs.flatMap((c) => c.joint?.members ?? []));
+    const byEvent = new Set(Object.values(raw.events).flatMap((e) => Object.entries(e.overrides ?? {}).flatMap(([s, o]) => (o.match ? [s] : []))));
+    const handTied = new Set(readPastEditions(REPO).flatMap((e) => e.divisions.flatMap((d) => d.teams.map((t) => t.club))));
+    const unnamed = raw.clubs.filter((c) => c.match.length === 0 && !c.joint && !named.has(c.slug) && !members.has(c.slug) && !byEvent.has(c.slug));
+    expect(unnamed.map((c) => c.slug)).toEqual(['roseville-fhc', 'sc-royals', 'sj-khalsa', 'socal-strikers']);
+    for (const c of unnamed) {
+      expect(c.siteClub, c.slug).toBeDefined();
+      expect(handTied.has(c.siteClub!), c.slug).toBe(true);
+    }
+  });
+
+  it('gives a club of this site one registry club: HTC CA is /clubs’ HTC, and HTC of Connecticut is not', () => {
+    // A program has no page of its own, so it may name its parent's club.
+    const roots = raw.clubs.filter((c) => c.siteClub !== undefined && c.programOf === undefined);
+    expect(new Set(roots.map((c) => c.siteClub)).size).toBe(roots.length);
+    expect(roots.find((c) => c.siteClub === 'htc')!.slug).toBe('htc-ca');
+    const conn = raw.clubs.find((c) => c.slug === 'htc-fhc')!;
+    expect([conn.state, conn.siteClub]).toEqual(['CT', undefined]);
+    for (const c of raw.clubs.filter((x) => x.programOf !== undefined && x.siteClub !== undefined)) {
+      expect(raw.clubs.find((p) => p.slug === c.programOf)!.siteClub, c.slug).toBe(c.siteClub);
+    }
+  });
+
+  it('names a club of this site as its page at /clubs does, HTC’s California program apart', () => {
+    for (const c of raw.clubs) {
+      if (c.siteClub === undefined || c.programOf !== undefined || c.slug === 'htc-ca') continue;
+      expect(c.name, c.slug).toBe(clubDisplayName(getClub(c.siteClub)!));
     }
   });
 
@@ -122,12 +156,20 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(rootClub(raw, 'htc-ca')).toBe('htc-ca');
   });
 
-  it('prints an event’s own name and facts where the event says otherwise', () => {
-    const at = (event: string, slug: string) => eventClubs(raw, event).clubs.find((c) => c.slug === slug)!;
-    expect(at('festival', 'mid-jersey-knights').name).toBe('Mid Jersey Knights');
-    expect(at('winterescape', 'mid-jersey-knights').name).toBe('Mid-Jersey Knights FHC');
-    expect(at('festival', 'summit').region).toBe('Henniker, N.H.');
-    expect(at('shootingstar', 'summit').region).toBe('Bedford, N.H.');
+  it('says one thing of a club at every event: its entry’s region, website and description, under the name its page has (DESIGN §74.1)', () => {
+    for (const event of Object.keys(raw.events)) {
+      for (const c of eventClubs(raw, event).clubs) {
+        const own = raw.clubs.find((x) => x.slug === c.slug)!;
+        expect([c.name, c.region, c.website, c.description], `${event} ${c.slug}`).toEqual([raw.clubs.find((x) => x.slug === rootClub(raw, c.slug))!.name, own.region ?? null, own.website ?? null, own.description ?? null]);
+      }
+    }
+  });
+
+  it('sends a club at an event to its own page, and a program to its parent’s', () => {
+    for (const event of Object.keys(raw.events)) {
+      for (const c of eventClubs(raw, event).clubs) expect(c.page, `${event} ${c.slug}`).toBe(rootClub(raw, c.slug));
+    }
+    expect(eventClubs(raw, 'festival').clubs.find((c) => c.slug === 'norcal-wolves')!.page).toBe('norcal-impact');
   });
 });
 
@@ -197,13 +239,19 @@ describe('a bad registry is refused', () => {
   it('refuses an event club, override or team tie that is not one of the event’s clubs', () => {
     expect(bad((f) => f.events.festival!.clubs.push('no-such-club'))).toThrow('no-such-club is not a club');
     expect(bad((f) => f.events.festival!.clubs.push('agh'))).toThrow('agh is listed twice');
-    expect(bad((f) => (f.events.festival!.overrides!['adk'] = { name: 'ADK' }))).toThrow("adk is not one of the event's clubs");
+    expect(bad((f) => ((f.events.festival!.overrides ??= {})['adk'] = { match: ['adk one'] }))).toThrow("adk is not one of the event's clubs");
     expect(bad((f) => (f.events.winterescape!.teams = [{ name: 'Ambush', club: 'adk-2' }]))).toThrow("adk-2 is not one of the event's clubs");
   });
 
-  it('refuses a club no prefix, event or teams entry can reach', () => {
-    const unreachable = (f: NationalClubsFile) => {
+  it('refuses a club no prefix, event, teams entry or siteClub can reach', () => {
+    const unnamed = (f: NationalClubsFile) => {
       f.teams = f.teams.filter((t) => t.club !== 'kings');
+    };
+    // Its archived teams are tied by hand to its siteClub, which reaches it.
+    expect(bad(unnamed)).not.toThrow();
+    const unreachable = (f: NationalClubsFile) => {
+      unnamed(f);
+      delete at('kings')(f).siteClub;
     };
     expect(bad(unreachable)).toThrow(/kings has no prefix/);
   });

@@ -52,6 +52,8 @@ import {
 } from '../../../../src/domain/clubs/clubs-schema';
 import { getEnrichedTeamRoster, getRosters } from '../../../../src/store/players/rosters';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
+import { nationalClubPath } from '../../../../src/domain/club-rating/national-club-teams';
+import { nationalPageOfSiteClub } from '../../../../src/store/tournaments/national-club-directory';
 import { affiliationLeaks } from '../../../../scripts/checks/lib/copy/private-quotes';
 import { PUBLIC_TERMS } from '../../../../scripts/checks/lib/public-terms';
 import { textOf } from '../../../support/html-text';
@@ -411,9 +413,11 @@ describe('the clubs routes, rendered', () => {
       expect(html, slug).toContain('href="/clubs"');
       // How players are matched is said once, on /about: the club's last line links it.
       expect(html, slug).toContain('href="/about#clubs-matched"');
-      // The recruiting family's one tab row, "Clubs" lit.
-      expect(html, slug).toContain('<nav aria-label="Recruiting"');
-      expect(html, slug).toContain('<a class="sx-tab" aria-current="true" href="/clubs">Clubs</a>');
+      // A breadcrumb back to /clubs, and the one tab row a club with a page of its tournaments has (DESIGN §74.1).
+      expect(html, slug).not.toContain('<nav aria-label="Recruiting"');
+      const tournaments = nationalPageOfSiteClub(slug);
+      expect(html.match(/class="sx-tabs"/g) ?? [], slug).toHaveLength(tournaments ? 1 : 0);
+      if (tournaments) expect(html, slug).toContain(`href="${nationalClubPath(tournaments.slug)}"`);
     }
     const index = buildClubsIndexView();
     const html = await renderIndex();

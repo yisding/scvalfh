@@ -31,7 +31,7 @@ const USAFH_NCC_U19 = 'https://www.usafieldhockey.com/news/2026/july/01/WC-Eagle
 /** Rush Devils, the joint squad of RUSH and VCRD (DESIGN §51.3): its teams are listed with both clubs. */
 const RUSH_DEVILS_CLUBS = ['rush', 'vcrd'] as const;
 const RUSH_DEVILS_NOTE =
-  'Rush Devils is the joint squad of RUSH and VCRD (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.';
+  'Rush Devils is the joint squad of RUSH and VCRD (the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.';
 
 export const TM_EDITIONS: readonly TmEditionConfig[] = [
   {
@@ -78,7 +78,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
       'HTC-CA': 'htc',
     },
     clubNote:
-      'The Hayward Hawks and HTC-CA teams are tied to their clubs as the site’s 2026 Festival pages tie the same names (data/field-hockey/festival-clubs.json): Hayward Hawks of the East Bay, and HTC’s California teams.',
+      'The Hayward Hawks teams are the East Bay club’s, and the HTC-CA teams are those of HTC’s California program.',
   },
   {
     id: 'shootingstar-2025',
@@ -138,7 +138,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
     formats: { 'OPEN DIVISION': '11v11' },
     clubs: { 'HTC CALIFORNIA': 'htc', 'NorCal Wolves': 'norcal-impact' },
     joint: { 'RUSH Devils': RUSH_DEVILS_CLUBS },
-    clubNote: `HTC CALIFORNIA carries HTC’s California name; NorCal Wolves is NorCal Impact’s, as the site’s Festival pages tie the name (data/field-hockey/festival-clubs.json). HTC and HTC 2 are not tied: HTC fields teams on both coasts, and those names do not say which. ${RUSH_DEVILS_NOTE}`,
+    clubNote: `HTC CALIFORNIA carries HTC’s California name; NorCal Wolves is a NorCal Impact team. HTC and HTC 2 are not listed with HTC CA: HTC fields teams on both coasts, and those names do not say which. ${RUSH_DEVILS_NOTE}`,
     skipDivisions: ['GK/Shooter Showcase', 'READY2PLAY', 'UCS'],
   },
   {
@@ -444,7 +444,7 @@ export const TM_EDITIONS: readonly TmEditionConfig[] = [
       ],
     },
     divisionNotes: {
-      'U16 Girls': 'USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are not given.',
+      'U16 Girls': 'USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are worked out from the results.',
     },
     clubs: { 'SF Hawks': 'sf-hawks', 'HTC CA': 'htc' },
     joint: { 'Rush Devils': RUSH_DEVILS_CLUBS },

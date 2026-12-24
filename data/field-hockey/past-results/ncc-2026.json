@@ -1,7 +1,7 @@
 {
   "calendarId": null,
   "capturedOn": "2026-12-13",
-  "clubNote": "SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). Rush Devils is the joint squad of RUSH and VCRD (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.",
+  "clubNote": "SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). Rush Devils is the joint squad of RUSH and VCRD (the SoCal Field Hockey Federation’s NCC 2026 pages), so its teams are listed with both clubs.",
   "divisions": [
     {
       "format": null,
@@ -498,7 +498,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-22",
@@ -524,7 +524,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-22",
@@ -2334,7 +2334,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-25",
@@ -2542,7 +2542,7 @@
           ],
           "stage": "pool",
           "time": "11:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-25",
@@ -2568,7 +2568,7 @@
           ],
           "stage": "pool",
           "time": "12:25",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-25",
@@ -4054,7 +4054,7 @@
         }
       ],
       "name": "U16 Girls",
-      "note": "USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are not given.",
+      "note": "USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are worked out from the results.",
       "placements": [
         {
           "place": 1,
@@ -4790,7 +4790,7 @@
           ],
           "stage": "pool",
           "time": "11:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-28",
@@ -4816,7 +4816,7 @@
           ],
           "stage": "pool",
           "time": "11:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-28",
@@ -4972,7 +4972,7 @@
           ],
           "stage": "pool",
           "time": "14:35",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-28",
@@ -5050,7 +5050,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-28",
@@ -5102,7 +5102,7 @@
           ],
           "stage": "pool",
           "time": "17:50",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-28",
@@ -5180,7 +5180,7 @@
           ],
           "stage": "pool",
           "time": "18:55",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-29",

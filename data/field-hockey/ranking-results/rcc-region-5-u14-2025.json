@@ -342,7 +342,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-24",
@@ -394,7 +394,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-25",
@@ -498,7 +498,7 @@
           ],
           "stage": "pool",
           "time": "10:35",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-25",
@@ -835,9 +835,7 @@
     "calendarId": null,
     "href": null
   },
-  "notes": [
-    "Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26)."
-  ],
+  "notes": [],
   "organizer": "USA Field Hockey",
   "place": "Easton, Pa.",
   "region": "national",

@@ -48,13 +48,13 @@ export interface PlacementGameModel {
   /** 'game-b3'. */
   anchor: string;
   status: FestivalGame['status'];
-  /** 'Sat 9:00 AM ET'. */
+  /** 'Sat Nov 28, 9:00 AM ET'. */
   when: string;
   field: string;
   sides: [SideModel, SideModel];
   /** '1st-place final', 'Final: 1st v 2nd' (finalLabel). */
   label: string;
-  /** 'Tied — shoot-out' for a level final. Never "Live": the box says that from `status`. */
+  /** 'Shoot-out, result not posted' for a level final. Never "Live": the box says that from `status`. */
   note: string | null;
 }
 
@@ -78,6 +78,8 @@ export interface BracketColumnModel {
   title: string;
   /** The pools the column's finals draw on, in the division's order. */
   pools: string[];
+  /** At a qualifier, whether its games decide who goes on. */
+  decides?: boolean;
   games: PlacementGameModel[];
 }
 
@@ -131,4 +133,23 @@ export function bracketColumns(m: EventModel, divisionKey: number): BracketColum
         games: list.map((g) => placementGame(m, g)),
       };
     });
+}
+
+/**
+ * A qualifier's crossovers in columns by what they decide (DESIGN §74.4): the games between pool winners, both sides of
+ * which have already qualified; the 2nd v 3rd games, whose winners do; and the rest. Within one, in the drawing's order.
+ * `known` is whether that is what they decide there (../qualify-view.ts readsTwelve): where it is not, the places alone.
+ */
+export function crossoverColumns(m: EventModel, divisionKey: number, known = true): BracketColumnModel[] {
+  const games = bracketColumns(m, divisionKey).flatMap((c) => c.games.map((game) => ({ game, pools: c.pools })));
+  const source = new Map((m.placementOfDivision.get(divisionKey) ?? []).map((g) => [g.key, g.sides.map((s) => s.source?.place ?? 0).sort((a, b) => a - b)]));
+  const title = ([a, b]: readonly number[]): string =>
+    known && a === 1 && b === 1 ? '1st v 1st · both already qualified' : known && a === 2 && b === 3 ? '2nd v 3rd · winner qualifies' : a && b ? `${ordinal(a)} v ${ordinal(b)}` : 'Other crossovers';
+  const columns = new Map<string, typeof games>();
+  for (const g of games) push(columns, title(source.get(g.game.key)!), g);
+  const decides = (t: string) => t.startsWith('2nd v 3rd');
+  const rank = (t: string) => (t.startsWith('1st v 1st') ? 0 : decides(t) ? 1 : 2);
+  return [...columns]
+    .sort((a, b) => rank(a[0]) - rank(b[0]))
+    .map(([name, list], i) => ({ key: i, title: name, decides: known && decides(name), pools: [...new Set(list.flatMap((g) => g.pools))], games: list.map((g) => g.game) }));
 }

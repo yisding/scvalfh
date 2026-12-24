@@ -82,7 +82,7 @@
           ],
           "stage": "pool",
           "time": "08:27",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -212,7 +212,7 @@
           ],
           "stage": "pool",
           "time": "09:21",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -368,7 +368,7 @@
           ],
           "stage": "bracket",
           "time": "10:42",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -446,7 +446,7 @@
           ],
           "stage": "bracket",
           "time": "11:36",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1361,7 +1361,7 @@
           ],
           "stage": "pool",
           "time": "16:33",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -1491,7 +1491,7 @@
           ],
           "stage": "pool",
           "time": "17:54",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -2792,7 +2792,7 @@
     "href": null
   },
   "notes": [
-    "Captured as an input to the national club rating. Its U-12 division is not kept."
+    "Its U-12 division is not kept."
   ],
   "organizer": "Cape Ann Field Hockey Club",
   "place": "Fitchburg, Mass.",

@@ -316,7 +316,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-06",
@@ -394,7 +394,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-06-06",

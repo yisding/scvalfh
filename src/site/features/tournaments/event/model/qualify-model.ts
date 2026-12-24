@@ -10,8 +10,8 @@ export interface QualifyModel {
   /** Whether USA Field Hockey's own list says so (true), or only the results do so far (false). */
   official: boolean;
   /**
-   * How it was settled: '1st in Pool A', 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White', 'Lost 2nd v 3rd crossover,
-   * 2–3 v IFHCK Phoenix', '4th in Pool E'; null while open.
+   * How it was settled: '1st in Pool A', 'Won the 2nd v 3rd crossover, 4–1 v FDL U19 White', 'Lost the 2nd v 3rd crossover,
+   * 2–3 v IFHCK Phoenix', '4th in Pool E'. While open: null, or why the results do not say.
    */
   how: string | null;
 }

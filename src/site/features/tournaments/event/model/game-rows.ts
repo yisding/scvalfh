@@ -22,7 +22,7 @@ export interface GameRowModel {
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
   statusWords: string;
-  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Tied — shoot-out' or 'Exhibition' appended. */
+  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Shoot-out, result not posted' or 'Exhibition' appended. */
   note: string;
   /** The teams in it, for `data-fest-game`. */
   teamSlugs: string[];
@@ -78,7 +78,7 @@ export function gameRow(m: EventModel, game: FestivalGame): GameRowModel {
 }
 
 export interface SlotModel<R> {
-  /** 't-2026112608': the anchor. */
+  /** 't-202611260830': the anchor, to the minute (indoor games start on the half hour too). */
   id: string;
   startUtc: string;
   /** '8:00 AM ET · 5:00 AM PT'. */
@@ -112,7 +112,7 @@ export function byDayAndSlot<R>(games: readonly FestivalGame[], row: (g: Festiva
     let slot = day.slots.at(-1);
     if (!slot || slot.startUtc !== g.startUtc) {
       slot = {
-        id: `t-${g.start.slice(0, 13).replace(/\D/g, '')}`,
+        id: `t-${g.start.slice(0, 16).replace(/\D/g, '')}`,
         startUtc: g.startUtc,
         clocks: bothClocks(g.startUtc),
         heading: slotHeading(g.startUtc),

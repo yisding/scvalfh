@@ -156,11 +156,6 @@ export function festivalDivisionSlugs(key: FestivalKey = 'festival'): string[] {
   return getFestival(key).divisions.map((d) => d.slug);
 }
 
-/** <base>/clubs/[club] params, A–Z. */
-export function festivalClubSlugs(key: FestivalKey = 'festival'): string[] {
-  return known(RESOLVED, key).clubs.map((c) => c.slug);
-}
-
 /** <base>/teams/[team] params, in the file's order. */
 export function festivalTeamSlugs(key: FestivalKey = 'festival'): string[] {
   return getFestival(key).teams.map((t) => t.slug);

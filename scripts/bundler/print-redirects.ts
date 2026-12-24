@@ -11,7 +11,7 @@
  *  - field hockey: the awards draft's address, a 307 to the published post;
  *  - volleyball: a club team whose slug changed during an NCVA league (`formerSlugs`, DESIGN §41);
  *  - field hockey: the tournaments' short addresses, a 307 to the current edition, and their old ones, a 308 (DESIGN
- *    §57.3, §58.5).
+ *    §57.3, §58.5); a club's page at one event and an archived edition's only division, a 308 (§74.1, §74.2).
  * tests/domain/tournaments/tournaments-redirects.test.ts holds the total under Vercel's limit, and
  * scripts/checks/smoke-server.sh checks both kinds of game address on all three servers.
  */
@@ -21,6 +21,7 @@ import type { NextConfig } from 'next';
 import { IS_FIELD_HOCKEY } from '../../src/catalog/sports/current';
 import { getTeamBySlug } from '../../src/catalog/teams/teams';
 import { formerSlugRedirects } from '../../src/domain/club-season/addresses';
+import { RANKING_RESULTS_DIR } from '../../src/domain/tournaments/past-results-schema';
 import { tournamentRedirects } from '../../src/domain/tournaments/redirects';
 import { ncvaEvents } from '../../src/store/club-season/ncva';
 import { getClub } from '../../src/store/clubs/clubs';
@@ -30,8 +31,8 @@ import { renamedGameRedirects } from '../../src/store/redirects/games';
 import { renamedJvGameRedirects } from '../../src/store/redirects/jv-games';
 import { renamedTeamRedirects } from '../../src/store/redirects/teams';
 import { getGames } from '../../src/store/season/games';
-import { readPastEditionKeys } from '../../src/store/tournaments/past-results';
-import { tournamentClubRenames } from '../../src/store/tournaments/tournaments';
+import { PAST_RESULTS_DIR, readArchiveEditionKeys } from '../../src/store/tournaments/past-results';
+import { clubPageMoves } from '../../src/store/tournaments/tournaments';
 
 const redirects: Awaited<ReturnType<NonNullable<NextConfig['redirects']>>> = [
   ...renamedGameRedirects(getGames()),
@@ -39,6 +40,12 @@ const redirects: Awaited<ReturnType<NonNullable<NextConfig['redirects']>>> = [
   ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
   ...awardsRedirects(),
   ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
-  ...tournamentRedirects(IS_FIELD_HOCKEY, tournamentClubRenames(), IS_FIELD_HOCKEY ? readPastEditionKeys(process.cwd()) : []),
+  ...(IS_FIELD_HOCKEY
+    ? tournamentRedirects(true, {
+        clubMoves: clubPageMoves(),
+        past: readArchiveEditionKeys(process.cwd(), PAST_RESULTS_DIR),
+        ranking: readArchiveEditionKeys(process.cwd(), RANKING_RESULTS_DIR),
+      })
+    : []),
 ];
 process.stdout.write(JSON.stringify(redirects));

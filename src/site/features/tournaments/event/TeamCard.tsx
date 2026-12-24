@@ -1,9 +1,9 @@
 import Link from 'next/link';
 
-import { plural } from '../../../../core/words';
-import { FESTIVAL_EVENTS, placementNouns } from '../../../../domain/tournaments/live-events';
 import ResultChip from '../../../shared/games/ResultChip';
 import FollowButton from './FollowButton';
+import { NOTHING_AHEAD, aheadWords } from './ahead-words';
+import { withAge } from './team-row';
 import { NowOrNext } from './LiveWords';
 import type { SideModel } from './model/sides';
 import type { TeamCardModel } from './model/team-card';
@@ -19,15 +19,19 @@ import type { QualifyModel } from './model/qualify-model';
  */
 export function TeamCard({
   card,
+  over,
   hiddenUntilFollowed = false,
   as: Heading = 'h3',
 }: {
   card: TeamCardModel;
+  /** Every game of the event is final: that a team has none left is no news. */
+  over: boolean;
   hiddenUntilFollowed?: boolean;
   /** The name's heading level: h3 under a section, h4 under a group heading. */
   as?: 'h3' | 'h4';
 }) {
   const { team } = card;
+  const ahead = aheadWords(card);
   return (
     <li
       className="min-w-0 border-t border-hairline py-3"
@@ -47,14 +51,14 @@ export function TeamCard({
             </span>
           </span>
         </Heading>{' '}
-        <FollowButton slug={team.slug} name={`${team.name} (${team.divisionShort})`} event={team.event} />
+        <FollowButton slug={team.slug} name={withAge(team.name, team.divisionShort)} event={team.event} />
       </div>
       <p className="m-0 text-cell text-ink-2">
         <Link href={team.divisionHref} prefetch={false} className="sx-link">
           {team.divisionShort}
         </Link>{' '}
         · {team.poolName}
-        {card.record ? ` · ${card.record}, ${plural(card.pts, 'pt')}` : null}
+        {card.record ? ` · ${card.record}` : null}
         {card.place ? ` · ${card.place.words}${card.place.final ? ', final' : ''}` : null}
       </p>
       {card.qualify && card.qualify.state !== 'open' ? <QualifyLine qualify={card.qualify} /> : null}
@@ -66,7 +70,7 @@ export function TeamCard({
             <dd className="m-0 flex min-w-0 items-center gap-2 text-ink">
               {/* The spaces are for the page's plain text (a search snippet); the flex row draws none. */}
               {card.last.chip ? <ResultChip kind={card.last.chip} size={16} /> : null}{' '}
-              <span className="sx-num">{card.last.score}</span>{' '}
+              <span className="sx-num shrink-0 whitespace-nowrap">{card.last.score}</span>{' '}
               <span className="min-w-0">
                 v <Opponent side={card.last.opponent} />
                 {card.last.note ? <span className="text-ink-2"> · {card.last.note}</span> : null}
@@ -83,18 +87,10 @@ export function TeamCard({
               {card.next.when}, {card.next.field} · v <Opponent side={card.next.opponent} />
             </dd>
           </>
-        ) : (
+        ) : over && ahead === NOTHING_AHEAD ? null : (
           <>
             <dt className="text-ink-2">Next</dt>
-            <dd className="m-0 min-w-0 text-ink-2">
-              {card.placementAhead
-                ? `A ${team.event === 'festival' ? 'Saturday ' : ''}${placementNouns(FESTIVAL_EVENTS[team.event]).one}, set by its place in the pool`
-                : card.fedAhead
-                  ? `A ${placementNouns(FESTIVAL_EVENTS[team.event]).one}, set by its result in ${card.fedAhead}`
-                  : card.last
-                    ? 'No more games on the schedule'
-                    : 'No games on the schedule'}
-            </dd>
+            <dd className="m-0 min-w-0 text-ink-2">{ahead}</dd>
           </>
         )}
       </dl>

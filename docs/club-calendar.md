@@ -4,8 +4,9 @@ Two builds have a club calendar (`HAS_CLUB_CALENDAR`), each from its own file: f
 `data/field-hockey/club-events.json` and, since 2026-12-06, volleyball's `data/volleyball/club-events.json` (below).
 The loader (`src/store/clubs/club-events.ts`) folds the build's literal, so each file stays out of every other Worker.
 `data/field-hockey/club-events.json` holds the club tournaments, play days, leagues, pickup sessions and national
-events that Northern California club teams play in, for `/club-calendar` (DESIGN §34) and the
-"Tournaments and leagues" section of each club page. It is research by hand, read on 2026-11-13 from
+events that Northern California club teams play in, for `/club-calendar` (DESIGN §34), the "Leagues and play days"
+section of each club page, and the tournaments ahead on `/tournaments` and on a club's `/national-clubs` page (DESIGN
+§74.3, §74.6). It is research by hand, read on 2026-11-13 from
 the organizers' own pages and the 15 Northern California clubs' event and schedule pages, each quote
 then re-checked against its page (again on 2026-11-29 and 2026-12-12, its `capturedAt`); nothing refreshes it
 (`docs/DATA-SOURCES.md` §1.9).

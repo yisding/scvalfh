@@ -52,6 +52,9 @@ export const CLUB_EVENT_KINDS = [
 ] as const;
 export type ClubEventKind = (typeof CLUB_EVENT_KINDS)[number];
 
+/** The kinds that are tournaments a club takes teams to: a league, a play day, a pickup session or a pathway camp is not. */
+export const TOURNAMENT_KINDS: ReadonlySet<ClubEventKind> = new Set(['tournament', 'indoor-tournament', 'showcase', 'national-event']);
+
 /** Who plays: club youth teams, adults, or both (an open event). */
 export const CLUB_EVENT_LEVELS = ['youth', 'adult', 'open'] as const;
 export type ClubEventLevel = (typeof CLUB_EVENT_LEVELS)[number];

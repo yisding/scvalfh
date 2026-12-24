@@ -11,6 +11,7 @@ import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../
 import { archiveEditionsOf } from '../../../../src/domain/tournaments/archive-editions';
 import { TOURNAMENT_EDITIONS } from '../../../../src/domain/tournaments/editions';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
+import { archiveDivisionParams } from '../../../../src/store/tournaments/archive';
 import { readPastEditions } from '../../../../src/store/tournaments/past-results';
 import { readRankingEditions } from '../../../../src/store/tournaments/ranking-results';
 import { PAGES_DIR } from '../built-pages';
@@ -23,24 +24,29 @@ import type { BudgetReport } from './report';
  */
 const EVENT_PAGES = {
   // 295 games.
-  festival: { hub: 0.5, schedule: 0.6, clubs: 0.3, division: 0.4, club: 0.4, team: 0.3 },
+  festival: { hub: 0.5, schedule: 0.6, clubs: 0.3, division: 0.4, team: 0.3 },
   // 730 games, 296 hidden follow cards on the hub.
-  shootingstar: { hub: 0.9, schedule: 1.2, clubs: 0.5, division: 0.7, club: 0.5, team: 0.3 },
+  shootingstar: { hub: 0.8, schedule: 1.2, clubs: 0.5, division: 0.7, team: 0.3 },
   // 340 games, 136 teams.
-  winterescape: { hub: 0.5, schedule: 0.7, clubs: 0.4, division: 0.7, club: 0.4, team: 0.3 },
+  winterescape: { hub: 0.5, schedule: 0.7, clubs: 0.4, division: 0.7, team: 0.3 },
 } as const;
 type Event = keyof typeof EVENT_PAGES;
 
 /**
- * The NITQ season (DESIGN §49.8): its hub grows with every team qualified, 31.7 KB over a full season; a site's lines
- * hold the largest page of the kind across every posted site.
+ * The NITQ season (DESIGN §49.8, §74.4): its hub grows with every team qualified and every 1st v 1st result; a site's
+ * lines hold the largest page of the kind across every posted site.
  */
-const NITQ = { season: 0.4, hub: 0.4, schedule: 0.3, clubs: 0.3, division: 0.4, club: 0.3, team: 0.2 } as const;
+const NITQ = { season: 0.4, hub: 0.4, schedule: 0.4, clubs: 0.3, division: 0.4, team: 0.2 } as const;
 
-/** The archive's (DESIGN §44, §58): the events are over, so a page grows only when an edition is added. */
-const ARCHIVE = { index: 0.4, edition: 0.3, pastDivision: 0.7, rankingDivision: 0.6 } as const;
+/**
+ * The archive's (DESIGN §44, §58, §74.2): the events are over, so a page grows only when an edition is added. A division
+ * page prints each game under what it decided and again in its teams' folded runs; an edition of one division is that
+ * division's page, and weighed as one.
+ */
+const ARCHIVE = { index: 0.3, edition: 0.3, pastDivision: 0.8, rankingDivision: 0.7 } as const;
 
-const NATIONAL_CLUBS = { index: 0.3, club: 0.3 } as const;
+/** A club's page (DESIGN §74.3) grows with every season it plays. */
+const NATIONAL_CLUBS = { index: 0.3, club: 0.4 } as const;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);
@@ -57,10 +63,9 @@ function checkEventPages(pages: PageWeights, event: Event): void {
 
 function checkEventFamilies(pages: PageWeights, event: Event): void {
   const base = inBuild(FESTIVAL_EVENTS[event].base);
-  const { division, club, team } = EVENT_PAGES[event];
+  const { division, team } = EVENT_PAGES[event];
   for (const [label, dir, what, times] of [
     [`/${event}/<division>`, base, 'division', division],
-    [`/${event}/clubs/<club>`, `${base}/clubs`, 'club', club],
     [`/${event}/teams/<team>`, `${base}/teams`, 'team', team],
   ] as const) {
     const found = what === 'division' ? htmlIn(dir).filter(isDivision) : htmlIn(dir);
@@ -79,7 +84,6 @@ function checkNitqPages(pages: PageWeights): void {
     ['/nitq/<site>/schedule', sites.map((s) => `${s}/schedule.html`), NITQ.schedule],
     ['/nitq/<site>/clubs', sites.map((s) => `${s}/clubs.html`), NITQ.clubs],
     ['/nitq/<site>/<division>', sites.flatMap(under).filter(isDivision), NITQ.division],
-    ['/nitq/<site>/clubs/<club>', sites.flatMap((s) => under(`${s}/clubs`)), NITQ.club],
     ['/nitq/<site>/teams/<team>', sites.flatMap((s) => under(`${s}/teams`)), NITQ.team],
   ] as const) {
     pages.largest(label, all.filter(isBuilt), times, 'schedule', `${PAGES_DIR} has no prerendered ${label} pages`);
@@ -90,10 +94,14 @@ function checkArchivePages(pages: PageWeights): void {
   pages.html('/tournaments', 'tournaments.html', ARCHIVE.index, 'schedule');
   const root = path.resolve(import.meta.dirname, '..', '..', '..', '..');
   const editions = archiveEditionsOf(readPastEditions(root), readRankingEditions(root));
+  const page = (e: (typeof editions)[number]) => `${inBuild(e.path)}.html`;
+  const oneDivision = (e: (typeof editions)[number]) => archiveDivisionParams([e]).length === 0;
   const divisionsOf = (set: 'past' | 'ranking') =>
-    editions.filter((e) => e.set === set).flatMap((e) => e.file.divisions.map((d) => `${inBuild(e.path)}/${d.slug}.html`));
+    editions
+      .filter((e) => e.set === set)
+      .flatMap((e) => (oneDivision(e) ? [page(e)] : archiveDivisionParams([e]).map((p) => `${inBuild(e.path)}/${p.division}.html`)));
   for (const [what, all, times] of [
-    ['archived edition', editions.map((e) => `${inBuild(e.path)}.html`), ARCHIVE.edition],
+    ['archived edition', editions.filter((e) => !oneDivision(e)).map(page), ARCHIVE.edition],
     ['past-results division', divisionsOf('past'), ARCHIVE.pastDivision],
     ['ranking-only division', divisionsOf('ranking'), ARCHIVE.rankingDivision],
   ] as const) {

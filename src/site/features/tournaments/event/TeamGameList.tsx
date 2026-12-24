@@ -2,20 +2,22 @@ import Link from 'next/link';
 
 import ResultChip from '../../../shared/games/ResultChip';
 import type { SideModel } from './model/sides';
+import { FollowedName } from './ClubTeamRows';
 import type { TeamGameModel } from './model/team-games';
+import { ageBeside } from './team-row';
 import { LiveOnly } from './LiveWords';
 import { FEST_LIVE_OFF } from './live-window';
 
 /**
  * One team's games, read from its side (DESIGN §35 §6), on the site's log-row grid (`.sx-logrow`): the venue's
- * weekday, the W/L/T chip, the score (own goals first) or the start time ET, the opponent, and the field. A
+ * day, the W/L/T chip, the score (own goals first) or the start time ET, the opponent, and the field. A
  * placement game is named as one ("Placement B3", with a link to its place in the bracket); one level at the
- * end says "Tied — shoot-out" (regs D.4: the feed has no shoot-out result, so neither side is called the
+ * end says "Shoot-out, result not posted" (regs D.4: the feed has no shoot-out result, so neither side is called the
  * winner). A game in progress says "Live" and gives its score so far only while the event's short refreshes are
  * running (src/site/features/tournaments/event/live-window.ts); otherwise its row is a game still to play.
  *
  * `showTeam` (a club's merged schedule): the club's own team leads the opponent cell, with its division. Those rows
- * sit under day and slot headings that already say when (`slotted`), so they drop the weekday and the start time
+ * sit under day and slot headings that already say when (`slotted`), so they drop the day and the start time
  * and give the width to the two team names (`.sx-logrow[data-slotted]`): at 390px the repeated "Thu 10:00 AM"
  * left the names a 180px column, three or four lines a row. A slot with no result yet has no chip or score column
  * either (`data-slotted="plain"`); one result in the slot keeps both on every row, so its names stay aligned.
@@ -36,7 +38,11 @@ export function TeamGameList({
         <li key={g.key} className="sx-logrow" data-slotted={plain ? 'plain' : slotted ? '' : undefined}>
           {/* The spaces between the cells are for the page's plain text (a search snippet): the row is
               a grid, which draws none of them. */}
-          {slotted ? null : <span>{g.day}</span>}{' '}
+          {slotted ? null : (
+            <span className="leading-5">
+              {g.day[0]} <span className="block text-cell">{g.day[1]}</span>
+            </span>
+          )}{' '}
           {plain ? null : <span>{g.chip ? <ResultChip kind={g.chip} size={20} /> : null}</span>}{' '}
           {plain ? null : g.score !== null && g.status === 'live' ? (
             // In progress: the score so far while the short refreshes run, else what a game still to play shows here.
@@ -57,15 +63,12 @@ export function TeamGameList({
             <span>
               {showTeam ? (
                 <>
-                  <span data-fest-team={g.team.slug}>
+                  <FollowedName slug={g.team.slug}>
                     <Link href={g.team.href} prefetch={false} className="sx-link">
                       {g.team.name}
                     </Link>
-                    <span className="sx-pin-note" hidden>
-                      {' Following '}
-                    </span>
-                  </span>
-                  <span className="text-ink-2"> ({g.team.divisionShort})</span>{' '}
+                  </FollowedName>
+                  {ageBeside(g.team.name, g.team.divisionShort) ? <span className="text-ink-2"> ({g.team.divisionShort})</span> : null}{' '}
                 </>
               ) : null}
               <span className="text-ink-2">v </span>

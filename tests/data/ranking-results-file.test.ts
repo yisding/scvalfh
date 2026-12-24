@@ -158,9 +158,9 @@ describe('the games', () => {
     }
   });
 
-  it('a level game can still name a winner, the shoot-out’s: 40 of them, which a rating reads as draws', () => {
-    const shootouts = editions.flatMap((e) => e.divisions.flatMap((d) => d.games)).filter((g) => g.score![0] === g.score![1] && g.winner !== null);
-    expect(shootouts).toHaveLength(40);
+  it('names no winner of a level game: TourneyMachine marks the first side of every one, whoever went on', () => {
+    const marked = editions.flatMap((e) => e.divisions.flatMap((d) => d.games)).filter((g) => g.score && g.score[0] === g.score[1] && g.winner !== null);
+    expect(marked).toEqual([]);
   });
 });
 

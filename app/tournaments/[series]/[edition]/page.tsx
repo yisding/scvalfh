@@ -7,6 +7,7 @@ import { UpcomingEventPage, upcomingEventMetadata } from '../../../../src/site/f
 import { ArchiveEditionPage, archiveEditionMetadata } from '../../../../src/site/features/tournaments/archive/pages/ArchiveEditionPage';
 import type { FestivalKey } from '../../../../src/domain/tournaments/event-keys';
 import { isArchiveEdition } from '../../../../src/domain/tournaments/archive-editions';
+import { archiveEditionsOfYear } from '../../../../src/store/tournaments/archive';
 import { builtEdition, builtEditions } from '../../../../src/store/tournaments/tournaments';
 import { upcomingIdOf } from '../../../../src/domain/tournaments/upcoming-events';
 import { otherEditions } from '../../../../src/site/features/tournaments/index/tournaments-view';
@@ -39,7 +40,7 @@ export default async function Page({ params }: PageProps<'/tournaments/[series]/
   const { series, edition } = await params;
   const e = builtEdition(series, edition);
   if (!e) notFound();
-  if (isArchiveEdition(e)) return <ArchiveEditionPage edition={e} others={otherEditions(e)} />;
+  if (isArchiveEdition(e)) return <ArchiveEditionPage edition={e} others={otherEditions(e)} year={archiveEditionsOfYear(e)} />;
   if (e.kind === 'season') return <NitqSeasonPage />;
   if (e.state === 'announced') return <UpcomingEventPage event={upcomingIdOf(e)} />;
   return <HubPage event={e.festivalKey as FestivalKey} />;

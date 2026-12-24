@@ -12,7 +12,7 @@ import { SPORT_ID, bySport, type SportId } from './current';
  *   school build has them; the VAL's middle school build, which lists no players (SPORT_LISTS_PLAYERS), does not. A
  *   recruiting build's data files may hold nothing yet (a file with no `notes` is a placeholder no research has
  *   filled), and the pages say so rather than report a search that was not made.
- * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section, from the build's own
+ * - `clubCalendar`: /club-calendar and the club pages' section of the same events, from the build's own
  *   data/<sport>/club-events.json: field hockey's, and volleyball's (the NCVA's girls' events, DATA-SOURCES
  *   §1.18).
  * - `festival`: the live events' pages under /tournaments, the National Hockey Festival's results from TourneyMachine

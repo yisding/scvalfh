@@ -92,15 +92,15 @@ export function dayLabelET(iso: string): string {
   return `${p.weekday} ${p.monthName} ${p.day}`;
 }
 
-/** 'Thu' at the venue. */
-export function weekdayET(iso: string): string {
-  return partsIn(iso, VENUE_ZONE).weekday;
+/** ['Thu', 'Nov 26'] at the venue: the two lines of a narrow column's day. */
+export function dayPartsET(iso: string): readonly [weekday: string, date: string] {
+  const p = partsIn(iso, VENUE_ZONE);
+  return [p.weekday, `${p.monthName} ${p.day}`];
 }
 
-/** 'Sat 9:00 AM ET': a game away from its day's heading. */
+/** 'Sat Nov 28, 9:00 AM ET': a game away from its day's heading. An event weeks off is not this week's Saturday. */
 export function whenET(iso: string): string {
-  const p = partsIn(iso, VENUE_ZONE);
-  return `${p.weekday} ${clockOf(p)} ET`;
+  return `${dayLabelET(iso)}, ${clockET(iso)} ET`;
 }
 
 /** '8:00 AM ET · 5:00 AM PT': a time slot's two clocks. */
@@ -114,9 +114,9 @@ export function slotHeading(iso: string): string {
 }
 
 /**
- * 'Thu 3:42 PM ET · 12:42 PM PT': when the file was read. The weekday is always there: during a three-day event
- * "3:42 PM" alone does not say whether it was today.
+ * 'Thu Nov 26, 3:42 PM ET · 12:42 PM PT': when the file was read. The day is always there: "3:42 PM" alone does not say
+ * whether it was today, nor "Thu" which one, once the event is over.
  */
 export function stampWords(iso: string): string {
-  return `${weekdayET(iso)} ${bothClocks(iso)}`;
+  return `${dayLabelET(iso)}, ${bothClocks(iso)}`;
 }

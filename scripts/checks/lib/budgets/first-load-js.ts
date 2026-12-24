@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../../../../src/catalog/sports/features';
+import { HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
 import { HOME_IS_SCORES } from '../../../../src/catalog/sports/home';
 import { BUILD_COMMAND, PAGES_DIR, VINEXT } from '../built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from '../vinext-first-load';
@@ -44,10 +44,12 @@ const ROUTES: readonly (readonly [route: string, base: BaselineName])[] = [
     '/tournaments/[series]',
     '/tournaments/[series]/[edition]',
     '/tournaments/[series]/[edition]/schedule',
+    '/tournaments/[series]/[edition]/clubs',
     '/tournaments/[series]/[edition]/[division]',
-    '/tournaments/[series]/[edition]/clubs/[club]',
     '/tournaments/[series]/[edition]/teams/[team]',
   ]),
+  // The list of clubs holds one small client module, its find box; a club's page, the follow controls (DESIGN §74.3).
+  ...standingsSized(HAS_NATIONAL_CLUBS, ['/national-clubs', '/national-clubs/[club]']),
   // A server page with no client module of its own (DESIGN §40). Where home is the club season, `/` is the same page.
   ...standingsSized(HAS_CLUB_HUB, ['/club-season']),
   // Server pages; the followed teams' page and the team page hold one small client module each (DESIGN §41.8).

@@ -186,7 +186,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -342,7 +342,7 @@
           ],
           "stage": "bracket",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "Co-Ed U-10",
@@ -2129,7 +2129,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -2311,7 +2311,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -2467,7 +2467,7 @@
           ],
           "stage": "pool",
           "time": "20:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -2701,7 +2701,7 @@
           ],
           "stage": "pool",
           "time": "12:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -3897,7 +3897,7 @@
           ],
           "stage": "pool",
           "time": "09:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -4027,7 +4027,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -4131,7 +4131,7 @@
           ],
           "stage": "pool",
           "time": "11:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -4183,7 +4183,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -4313,7 +4313,7 @@
           ],
           "stage": "pool",
           "time": "15:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -5379,7 +5379,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -5691,7 +5691,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-17",
@@ -6107,7 +6107,7 @@
           ],
           "stage": "pool",
           "time": "12:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-17",
@@ -6765,7 +6765,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -6791,7 +6791,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-15",
@@ -7883,7 +7883,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -8325,7 +8325,7 @@
           ],
           "stage": "pool",
           "time": "19:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-16",
@@ -8845,7 +8845,7 @@
           ],
           "stage": "bracket",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-02-17",
@@ -9476,7 +9476,7 @@
     "href": null
   },
   "notes": [
-    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating."
+    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner)."
   ],
   "organizer": "USA Field Hockey",
   "place": "Virginia Beach, Va.",

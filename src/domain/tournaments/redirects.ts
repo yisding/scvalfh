@@ -1,31 +1,23 @@
 /**
- * The tournament pages' old and short addresses (DESIGN §57.3), as next.config.ts `redirects()` rules, field hockey's
- * build alone (`enabled`, as the other sport-specific rules are):
+ * The tournament pages' old and short addresses (DESIGN §57.3, §74.1, §74.2), as next.config.ts `redirects()` rules, field
+ * hockey's build alone (`enabled`, as the other sport-specific rules are). A short address ('/festival') is a TEMPORARY
+ * redirect (307) to the series' current edition, so next year's can take the name. Every other rule is PERMANENT (308),
+ * in one hop, in this order:
  *
- * - a series' short address ('/festival', '/shootingstar', '/winterescape', '/sunshine', '/nitq') is a TEMPORARY
- *   redirect (307) to the series' current edition, so next year's edition can take the name;
- * - an old deep link ('/festival/schedule', '/nitq/brighton/u16') is a PERMANENT redirect (308) to the same page of
- *   the edition it was ('/tournaments/festival/2026/schedule', '/tournaments/nitq-brighton/2027/u16'); an NITQ
- *   site's old hub ('/nitq/brighton') too;
- * - the single-site /nitq pages' addresses before the season hub (Dec 18-20, 2026: Brighton's alone, DESIGN §49.8:
- *   '/nitq/schedule', '/nitq/clubs/…', '/nitq/teams/…', '/nitq/u16', '/nitq/u19') are permanent redirects straight to
- *   Brighton's new addresses, in one hop;
- * - a club whose slug was renamed (clubRenameRedirects below) has its old club page, at the old address, a permanent
- *   redirect to its new one, in one hop;
- * - the archive's old addresses (DESIGN §58.5: '/club-results', each past edition's page and its divisions') are
- *   permanent redirects to the tournaments index and the edition's pages under /tournaments, in one hop.
+ * - a club's page at one event, wherever the event's pages have been, to the club's one page opened at the event
+ *   ('/tournaments/festival/2026/clubs/wc-eagles' to '/national-clubs/wc-eagles#festival-2026'): the clubs whose page has
+ *   another slug first, then every other;
+ * - an archived edition's only division, to the edition's page that has it;
+ * - Brighton's single-site /nitq pages of December 18-20, 2026 ('/nitq/schedule', '/nitq/u16'), to Brighton's now;
+ * - the short addresses, then any other old deep link ('/nitq/brighton/u16') to the same page of its edition;
+ * - the archive's old addresses ('/club-results', an edition's page and its divisions').
  *
- * Rules are tried in order and the first match wins, so the most specific come first: the club renames, then the
- * single-site NITQ addresses, then the short addresses (exact), then the deep links, then the archive's (no source
- * of theirs is another rule's). No moved route has an OG image of
- * its own (each takes the root card), so there is no image to redirect.
- *
- * Pure: it reads src/domain/tournaments/editions.ts alone (the archive's editions are passed in). Vercel allows 1,024
- * redirects in a config; tests/domain/tournaments/tournaments-redirects.test.ts counts next.config.ts' total and fails
- * well before that.
+ * The first match wins, so the most specific come first. No moved route has an OG image of its own. Pure: it reads
+ * src/domain/tournaments/editions.ts alone (the clubs and the archive's editions are passed in). Vercel allows 1,024
+ * redirects in a config: tests/domain/tournaments/tournaments-redirects.test.ts counts next.config.ts' total.
  */
 
-import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS, archiveAddress, editionOfFestivalKey, type TournamentEdition } from './editions';
+import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS, archiveAddress, editionAnchor, editionByParams, editionOfFestivalKey, type TournamentEdition } from './editions';
 
 export interface TournamentRedirect {
   source: string;
@@ -33,16 +25,46 @@ export interface TournamentRedirect {
   permanent: boolean;
 }
 
-/**
- * A club slug renamed on the event pages (the club registry's `aliases`): `from` was the slug, `to` is the one now.
- * `festivalKeys` names the events whose pages had the old slug ('festival', 'nitq/brighton'); without it every
- * live-family edition gets the rule, which costs one or two redirects an edition.
- */
-export interface ClubSlugRename {
+/** Where every club's one page is (src/domain/club-rating/national-club-teams.ts NATIONAL_CLUBS_PATH). */
+const CLUB_PAGES = '/national-clubs';
+
+/** A club whose page at one event had another slug than its page now. */
+export interface ClubPageMove {
+  /** The event ('festival', 'nitq/brighton'). */
+  festivalKey: string;
   from: string;
-  to: string;
-  festivalKeys?: readonly string[];
+  /** The club's page, or null for a club made from a team's name, which has none: the event's list of clubs. */
+  to: string | null;
+  /** The slug was never one of the event's pages under /tournaments, only of its older ones. */
+  olderOnly?: boolean;
 }
+
+/**
+ * Fitchburg's club pages of December 2026, made from its teams' names before the registry had its clubs: the slugs each
+ * club's page has taken over.
+ */
+const FITCHBURG_CLUBS: Readonly<Record<string, readonly string[]>> = {
+  // Its Fitchburg page was the St. Louis club's until the registry had both.
+  'aim-athletes': ['aim-fh'],
+  agh: ['agh-black', 'agh-elite', 'agh-red', 'agh-white'],
+  allegiance: ['allegiance-blue', 'allegiance-orange', 'allegiance-white'],
+  'cape-ann': ['cape-ann-fhc-black', 'cape-ann-fhc-white'],
+  'cape-cod': ['cape-cod-blue', 'cape-cod-white'],
+  fhcc: ['fhcc-premier'],
+  'green-mountain-girls': ['16u-green-mountain-girls-fhc', 'green-mountain-girls-fhc-19u'],
+  'hartford-havoc': ['hartford-havoc-moore', 'hartford-havoc-tate', 'hartford-havoc-tepper'],
+  'high-styx': ['high-styx-blaze', 'high-styx-heat', 'high-styx-inferno', 'high-styx-lightning', 'high-styx-stampede', 'high-styx-wolfpack'],
+  'htc-fhc': ['htc'],
+  'long-island': ['long-island-gray', 'long-island-mint'],
+  'new-england-stars': ['ne-stars'],
+  'north-east-elite': ['nee-black', 'nee-gold', 'nee-red'],
+  patriot: ['patriot-1', 'patriot-2', 'patriot-3', 'patriot-4', 'patriot-5'],
+  'rye-fha': ['rye-fh-academy'],
+  'seacoast-united': ['seacoast'],
+  summit: ['monroe'],
+};
+
+const FITCHBURG_MOVES: readonly ClubPageMove[] = Object.entries(FITCHBURG_CLUBS).flatMap(([to, slugs]) => slugs.map((from) => ({ festivalKey: 'nitq/fitchburg', from, to })));
 
 /** The single-site NITQ pages' prefix (Dec 18-20, 2026), which were Brighton's. */
 const NITQ_SINGLE_SITE = '/nitq';
@@ -52,33 +74,38 @@ const NITQ_SINGLE_SITE_DIVISIONS = ['u16', 'u19'] as const;
 
 const liveEvents = (): TournamentEdition[] => TOURNAMENT_EDITIONS.filter((e) => e.kind === 'event' && e.state === 'live');
 
+/** The older addresses an event's pages had: its own, and Brighton's while /nitq was one site. */
+const olderBases = (e: TournamentEdition): string[] => [...(e.legacyPath ? [e.legacyPath] : []), ...(e.festivalKey === NITQ_SINGLE_SITE_KEY ? [NITQ_SINGLE_SITE] : [])];
+
 /**
- * Renamed club slugs (DESIGN §57.3): each rename's old club page, at the address the edition had before /tournaments
- * (the only address the old slug ever had), is a permanent redirect to the new club page, in one hop. next.config.ts
- * passes the list src/store/tournaments/tournaments.ts tournamentClubRenames makes from the club registry's `aliases`.
+ * A club's page at one event (DESIGN §74.1), to its one page opened at that event. next.config.ts passes the moves
+ * src/store/tournaments/tournaments.ts clubPageMoves finds; every other club kept its slug, so a rule per address does.
  */
-export function clubRenameRedirects(renames: readonly ClubSlugRename[]): TournamentRedirect[] {
+export function clubPageRedirects(moves: readonly ClubPageMove[]): TournamentRedirect[] {
   const out: TournamentRedirect[] = [];
-  for (const r of renames) {
-    if (r.from === r.to) continue;
-    const editions = r.festivalKeys ? r.festivalKeys.map((k) => editionOfFestivalKey(k)) : liveEvents();
-    for (const e of editions) {
-      const destination = `${e.path}/clubs/${r.to}`;
-      if (e.legacyPath) out.push({ source: `${e.legacyPath}/clubs/${r.from}`, destination, permanent: true });
-      if (e.festivalKey === NITQ_SINGLE_SITE_KEY) out.push({ source: `${NITQ_SINGLE_SITE}/clubs/${r.from}`, destination, permanent: true });
+  const seen = new Set<string>();
+  for (const move of [...moves, ...FITCHBURG_MOVES]) {
+    const e = editionOfFestivalKey(move.festivalKey);
+    const destination = move.to === null ? `${e.path}/clubs` : `${CLUB_PAGES}/${move.to}#${editionAnchor(e.path)}`;
+    for (const base of [...(move.olderOnly ? [] : [e.path]), ...olderBases(e)]) {
+      const source = `${base}/clubs/${move.from}`;
+      if (!seen.has(source)) out.push({ source, destination, permanent: true });
+      seen.add(source);
     }
   }
-  return out;
+  return [
+    ...out,
+    { source: `${TOURNAMENTS_PATH}/:series/:edition/clubs/:club`, destination: `${CLUB_PAGES}/:club#:series-:edition`, permanent: true },
+    ...liveEvents().flatMap((e) => olderBases(e).map((base) => ({ source: `${base}/clubs/:club`, destination: `${CLUB_PAGES}/:club#${editionAnchor(e.path)}`, permanent: true }))),
+  ];
 }
 
 /** The single-site /nitq pages' addresses (Brighton's, Dec 18-20, 2026), each to Brighton's page now. */
-export function nitqLegacyRedirects(enabled: boolean): TournamentRedirect[] {
-  if (!enabled) return [];
+export function nitqLegacyRedirects(): TournamentRedirect[] {
   const to = editionOfFestivalKey(NITQ_SINGLE_SITE_KEY).path;
   return [
     { source: `${NITQ_SINGLE_SITE}/schedule`, destination: `${to}/schedule`, permanent: true },
     { source: `${NITQ_SINGLE_SITE}/clubs`, destination: `${to}/clubs`, permanent: true },
-    { source: `${NITQ_SINGLE_SITE}/clubs/:club`, destination: `${to}/clubs/:club`, permanent: true },
     { source: `${NITQ_SINGLE_SITE}/teams/:team`, destination: `${to}/teams/:team`, permanent: true },
     ...NITQ_SINGLE_SITE_DIVISIONS.map((d) => ({ source: `${NITQ_SINGLE_SITE}/${d}`, destination: `${to}/${d}`, permanent: true })),
   ];
@@ -90,34 +117,53 @@ export const NITQ_SINGLE_SITE_SEGMENTS: readonly string[] = ['schedule', 'clubs'
 /** The archive's old hub (DESIGN §44), which the tournaments index took over (DESIGN §58.3). */
 export const CLUB_RESULTS_PATH = '/club-results';
 
+/** An archive file's id and series, and its division when it has one alone. */
+export interface ArchiveEditionKey {
+  id: string;
+  series: string;
+  onlyDivision: string | null;
+  /** Its last day was over when the file was read: a league still being played may gain a division. */
+  ended: boolean;
+}
+
+/** The page an archived edition's only division had, to the edition's own (DESIGN §74.2). */
+export function onlyDivisionRedirects(editions: readonly ArchiveEditionKey[]): TournamentRedirect[] {
+  return editions.flatMap((e) => {
+    const at = archiveAddress(e);
+    if (e.onlyDivision === null || editionByParams(at.series, at.edition)) return [];
+    return [{ source: `${at.path}/${e.onlyDivision}`, destination: at.path, permanent: e.ended }];
+  });
+}
+
 /**
- * The archive's old addresses (DESIGN §58.5), permanent, in one hop: '/club-results' to the tournaments index, and for
- * each past-results edition its old page and its divisions' ('/club-results/cal-cup-2026', '/club-results/cal-cup-2026/
- * u14-girls') to the edition's address under /tournaments. One pair per edition: an edition's series is not its id's
- * text ('national-hockey-festival-2025' is /tournaments/festival/2025), so no one pattern serves them all.
- * scripts/bundler/print-redirects.ts passes the files' ids and series, read in Node at config time
- * (src/store/tournaments/past-results.ts readPastEditionKeys).
+ * The archive's old addresses (DESIGN §58.5): '/club-results' to the tournaments index, and for each past-results edition
+ * its old page and its divisions' ('/club-results/cal-cup-2026', '/club-results/cal-cup-2026/u14-girls') to the pages
+ * under /tournaments. One pair per edition: an edition's series is not its id's text ('national-hockey-festival-2025' is
+ * /tournaments/festival/2025), so no one pattern serves them all.
  */
-export function clubResultsRedirects(enabled: boolean, editions: ReadonlyArray<{ id: string; series: string }>): TournamentRedirect[] {
-  if (!enabled) return [];
+export function clubResultsRedirects(editions: ReadonlyArray<Pick<ArchiveEditionKey, 'id' | 'series' | 'onlyDivision'>>): TournamentRedirect[] {
   return [
     { source: CLUB_RESULTS_PATH, destination: TOURNAMENTS_PATH, permanent: true },
     ...editions.flatMap((e) => {
       const to = archiveAddress(e).path;
       return [
         { source: `${CLUB_RESULTS_PATH}/${e.id}`, destination: to, permanent: true },
-        { source: `${CLUB_RESULTS_PATH}/${e.id}/:division`, destination: `${to}/:division`, permanent: true },
+        { source: `${CLUB_RESULTS_PATH}/${e.id}/:division`, destination: e.onlyDivision === null ? `${to}/:division` : to, permanent: true },
       ];
     }),
   ];
 }
 
-/** Every tournament redirect, in the order scripts/bundler/print-redirects.ts must list them. */
-export function tournamentRedirects(
-  enabled: boolean,
-  clubRenames: readonly ClubSlugRename[] = [],
-  pastEditions: ReadonlyArray<{ id: string; series: string }> = [],
-): TournamentRedirect[] {
+export interface TournamentRedirectInput {
+  clubMoves: readonly ClubPageMove[];
+  /** The past-results files, whose pages were at /club-results. */
+  past: readonly ArchiveEditionKey[];
+  /** The ranking-results files. */
+  ranking: readonly ArchiveEditionKey[];
+}
+
+/** Every tournament redirect, in the order scripts/bundler/print-redirects.ts must list them; [] in another sport's build. */
+export function tournamentRedirects(enabled: boolean, { clubMoves, past, ranking }: TournamentRedirectInput = { clubMoves: [], past: [], ranking: [] }): TournamentRedirect[] {
   if (!enabled) return [];
   const short = TOURNAMENT_EDITIONS.filter((e) => e.shortPath !== null).map((e) => ({
     source: e.shortPath!,
@@ -131,5 +177,5 @@ export function tournamentRedirects(
       ...(e.legacyPath !== e.shortPath ? [{ source: e.legacyPath!, destination: e.path, permanent: true }] : []),
       { source: `${e.legacyPath}/:path+`, destination: `${e.path}/:path+`, permanent: true },
     ]);
-  return [...clubRenameRedirects(clubRenames), ...nitqLegacyRedirects(true), ...short, ...deep, ...clubResultsRedirects(true, pastEditions)];
+  return [...clubPageRedirects(clubMoves), ...onlyDivisionRedirects([...past, ...ranking]), ...nitqLegacyRedirects(), ...short, ...deep, ...clubResultsRedirects(past)];
 }

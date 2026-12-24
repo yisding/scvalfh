@@ -38,7 +38,13 @@ export function archiveEditionOfId(id: string): ArchiveEdition | undefined {
   return archiveEditions().find((e) => e.archiveId === id);
 }
 
-/** The params of every archive edition's division pages. */
+/** The archive editions of an edition's series and year: a region's championship can be one per age group. */
+export function archiveEditionsOfYear(e: Pick<ArchiveEdition, 'series' | 'edition'>): ArchiveEdition[] {
+  const year = e.edition.slice(-4);
+  return archiveEditions().filter((x) => x.series === e.series && x.edition.endsWith(year));
+}
+
+/** The params of every archive edition's division pages: none for an edition of one division, whose own page has it. */
 export function archiveDivisionParams(editions: readonly ArchiveEdition[] = archiveEditions()): Array<{ series: string; edition: string; division: string }> {
-  return editions.flatMap((e) => e.file.divisions.map((d) => ({ series: e.series, edition: e.edition, division: d.slug })));
+  return editions.filter((e) => e.file.divisions.length > 1).flatMap((e) => e.file.divisions.map((d) => ({ series: e.series, edition: e.edition, division: d.slug })));
 }

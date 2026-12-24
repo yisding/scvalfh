@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
@@ -11,19 +11,29 @@ import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
 import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
 import LocalTeamList from '../LocalTeamList';
-import ArchiveChrome from './ArchiveChrome';
-import { buildEditionView } from '../edition-view';
+import ResultLines, { ResultSentence } from '../ResultLines';
+import TeamName from '../TeamName';
+import ArchiveChrome, { archiveTabs, editionAges } from './ArchiveChrome';
+import DivisionBody from './DivisionBody';
+import { buildDivisionView, type FirstsView } from '../division-view';
+import { divisionWords, noteWords } from '../division-words';
+import { buildEditionView, type EditionDivisionRow } from '../edition-view';
+import { underWay } from '../under-way';
+import { editionHeading } from '../../../../../store/tournaments/tournaments';
 
 /**
- * An archived edition's page, /tournaments/<series>/<edition> (DESIGN §44, §58): when and where it was played and who
- * ran it, the teams of clubs on this site and how they finished, each division with its champion (and any other place
- * the source states) and a link to its page, the series' other years, then where the results come from. Rendered by
+ * An archived edition's page, /tournaments/<series>/<edition> (DESIGN §44, §58, §74.2): who won each division, the
+ * California teams and how they finished, then where the results come from. An edition of one division is that
+ * division's page (DivisionBody.tsx), with the year's other age groups as its tabs. Rendered by
  * app/tournaments/[series]/[edition]/page.tsx for an archive edition, of data/field-hockey/past-results or
- * ranking-results (a ranking edition ties no team to a club, and says so).
+ * ranking-results.
  *
- * Heading outline: h1 → h2 the clubs' teams (when any) → h2 Divisions → h2 Other years (when any) → h2 About these
- * results. Field hockey's alone. Takes the root OG card.
+ * Heading outline: h1 → h2 Results → h2 California teams (when any) → h2 About these results; with one division,
+ * DivisionBody's → h2 About these results. Field hockey's alone. Takes the root OG card.
  */
+
+/** Words with a period at the end, where an abbreviation has not put one there ('in Virginia Beach, Va.'). */
+const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
 
 /** Whether any division names a champion or another place, for the description. */
 const placesNamed = (e: ArchiveEdition) => e.file.divisions.some((d) => d.placements.length > 0);
@@ -34,10 +44,13 @@ const hasPools = (e: ArchiveEdition['file']) => e.divisions.some((d) => d.pools.
 export function archiveEditionMetadata(edition: ArchiveEdition): Metadata {
   const e = edition.file;
   const view = buildEditionView(e);
-  const title = `${e.name} results`;
+  const heading = editionHeading(edition);
+  // A region's tournaments of one year, one per age group, share a heading; a browser tab and a search result need the age.
+  const age = editionAges(edition);
+  const title = `${heading}${age ? `, ${age}` : ''} results`;
   const tables = hasPools(e);
   const what = placesNamed(edition) ? (tables ? 'pool tables, scores and champions' : 'scores and champions') : tables ? 'pool tables and scores' : 'scores';
-  const description = `Results of the ${e.name}, ${view.when}${e.place ? `, ${e.place}` : ''}: ${plural(e.divisions.length, 'division')}, with ${what} as ${e.organizer} published them. Unofficial.`;
+  const description = `Results of the ${heading}, ${view.when}${e.place ? `, ${e.place}` : ''}: ${plural(e.divisions.length, 'division')}, with ${what} as ${e.organizer} published them. Unofficial.`;
   return {
     title,
     description,
@@ -46,30 +59,40 @@ export function archiveEditionMetadata(edition: ArchiveEdition): Metadata {
   };
 }
 
-/** `others`: the series' other editions, newest first. */
-export function ArchiveEditionPage({ edition, others }: { edition: ArchiveEdition; others: ReadonlyArray<{ path: string; label: string; dates: string; place: string | null }> }) {
+/** `others`: the series' other editions, newest first; `year`: the editions of this one's year, itself among them. */
+export function ArchiveEditionPage({
+  edition,
+  others,
+  year = [],
+}: {
+  edition: ArchiveEdition;
+  others: ReadonlyArray<{ path: string; label: string }>;
+  year?: readonly ArchiveEdition[];
+}) {
   if (!HAS_CLUB_RESULTS) notFound();
   const e = edition.file;
   const view = buildEditionView(e);
+  const tabs = archiveTabs(edition, year);
+  const only = e.divisions.length === 1 ? e.divisions[0]! : null;
+  const elsewhere = others.filter((o) => o.path !== view.next?.href && !tabs.some((t) => t.href === o.path));
 
   return (
     <div className="pb-section-lg">
       <ArchiveChrome
         edition={edition}
-        title={`${e.name} results`}
-        current="overview"
+        title={editionHeading(edition)}
+        tabs={tabs}
+        current={only ? edition.path : 'overview'}
         meta={
           <>
             {e.place ? <span>{e.place}</span> : null}
             <span>{view.when}</span>
+            {only ? <span>{divisionWords(only.name)}</span> : null}
           </>
         }
       />
-      <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
-        {e.venue ? `Played at ${e.venue}${e.place ? ` in ${e.place}` : ''}` : `Played${e.place ? ` in ${e.place}` : ''}`} and run by {e.organizer}.{' '}
-        {plural(e.divisions.length, 'division')}; open one for {hasPools(e) ? 'its pool tables and every score' : 'every score'}.
-      </p>
-      {view.next || e.resultsUrl ? (
+      {/* The other years by their labels ('2025', '2025 (U14)'). */}
+      {view.next || elsewhere.length > 0 ? (
         <ul className="sx-linkrow">
           {view.next ? (
             <li>
@@ -78,73 +101,61 @@ export function ArchiveEditionPage({ edition, others }: { edition: ArchiveEditio
               </Link>
             </li>
           ) : null}
-          {e.resultsUrl ? (
-            <li>
-              <ExternalLink href={e.resultsUrl} className="sx-action whitespace-normal">
-                The results as published
-              </ExternalLink>
-            </li>
-          ) : null}
-        </ul>
-      ) : null}
-
-      {view.local.length > 0 ? (
-        <section aria-labelledby="clubs-teams" className="sx-section">
-          <SectionHeader id="clubs-teams" kicker={view.localHeading} meta={plural(view.local.length, 'team')} />
-          <LocalTeamList teams={view.local} />
-        </section>
-      ) : null}
-
-      <section aria-labelledby="divisions" className="sx-section">
-        <SectionHeader id="divisions" kicker="Divisions" meta={plural(view.divisions.length, 'division')} />
-        <ul className="m-0 list-none p-0">
-          {view.divisions.map((d) => (
-            <li key={d.slug} className="min-w-0 border-b border-hairline py-2">
-              <Link href={d.href} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
-                {d.name}
-              </Link>{' '}
-              {d.counts ? <span className="block text-cell text-ink-2">{d.counts}</span> : null}
-              {d.placements.map((p) => (
-                <Fragment key={p.place}>
-                  {' '}
-                  <span className="block text-cell text-ink">
-                    <span className="font-semibold">{p.place}:</span> {p.team}
-                  </span>
-                </Fragment>
-              ))}
+          {elsewhere.map((o) => (
+            <li key={o.path}>
+              <Link href={o.path} prefetch={false} className="sx-action whitespace-normal">
+                {o.label}
+              </Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      {others.length > 0 ? (
-        <section aria-labelledby="other-years" className="sx-section">
-          <SectionHeader id="other-years" kicker="Other years" meta={plural(others.length, 'edition')} />
-          <ul className="m-0 list-none p-0">
-            {others.map((o) => (
-              <li key={o.path} className="min-w-0 border-b border-hairline py-2">
-                <Link href={o.path} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
-                  {o.label}
-                </Link>{' '}
-                <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  <span>{o.dates}</span> {o.place ? <span>{o.place}</span> : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
       ) : null}
+
+      {only ? (
+        <DivisionBody view={buildDivisionView(e, only)} />
+      ) : (
+        <>
+          <section aria-labelledby="divisions" className="sx-section">
+            <SectionHeader id="divisions" kicker="Results" meta={plural(view.divisions.length, 'division')} />
+            <ul className="m-0 list-none p-0">
+              {view.divisions.map((d) => (
+                <li key={d.slug} className="min-w-0 border-b border-hairline py-2">
+                  <Link href={d.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center text-body font-semibold">
+                    {d.name}
+                  </Link>{' '}
+                  {d.outcome ? (
+                    <span className="block text-body text-ink">
+                      <Outcome outcome={d.outcome} />
+                    </span>
+                  ) : null}{' '}
+                  {d.counts || d.unnamed ? <span className="block text-cell text-ink-2">{[d.counts, d.unnamed].filter(Boolean).join(' · ')}</span> : null}
+                  {d.firsts ? <Firsts firsts={d.firsts} /> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+          {view.california.length > 0 ? (
+            <section aria-labelledby="california" className="sx-section">
+              <SectionHeader id="california" kicker="California teams" meta={plural(view.california.length, 'team')} />
+              <LocalTeamList teams={view.california} />
+            </section>
+          ) : null}
+        </>
+      )}
 
       <section aria-labelledby="about" className="sx-section">
         <SectionHeader id="about" kicker="About these results" meta={`Read ${dateWithYear(e.capturedOn)}`} />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
+          <p className="m-0">
+            {sentence(`The organizer, ${e.organizer}, calls it the ${e.name}`)}{' '}
+            {e.venue || e.place ? sentence(`It ${underWay(e) ? 'is' : 'was'} played${e.venue ? ` at ${e.venue}` : ''}${e.place ? ` in ${e.place}` : ''}`) : null}
+          </p>
           {e.notes.map((n) => (
             <p key={n} className="m-0">
-              {n}
+              {noteWords(n)}
             </p>
           ))}
-          {e.clubNote ? <p className="m-0">{e.clubNote}</p> : null}
-          {edition.set === 'ranking' ? <p className="m-0">Its teams are not tied to the clubs on this site.</p> : null}
+          {e.clubNote ? <p className="m-0">{noteWords(e.clubNote)}</p> : null}
           <p className="m-0">The results and the event’s facts are from {e.sources.length === 1 ? 'this page' : 'these pages'}:</p>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {e.sources.map((s) => (
@@ -160,6 +171,57 @@ export function ArchiveEditionPage({ edition, others }: { edition: ArchiveEditio
         </div>
       </section>
     </div>
+  );
+}
+
+/** 'WC Eagles won, 7–0 v Texas Pride in the final'; without a stated champion, 'Pinnacle 2–1 WC Eagles in the final'. */
+function Outcome({ outcome: { champion, final } }: { outcome: NonNullable<EditionDivisionRow['outcome']> }) {
+  if (!champion) return final ? <>Final: <ResultSentence game={final} /></> : null;
+  return (
+    <>
+      <TeamName team={champion.team} strong /> won
+      {final?.decided ? (
+        <>
+          , {final.score ?? 'by forfeit'} v <TeamName team={final.sides[1]} />
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/** A division of an indoor festival has up to twenty pools: more winners than these are folded. */
+const POOLS_OPEN_AT_MOST = 6;
+
+/** An event with no champion says who its pool winners beat, and who else won a pool, as a live one's page does. */
+function Firsts({ firsts }: { firsts: FirstsView }) {
+  return (
+    <>
+      {firsts.games.map((g) => (
+        <div key={g.key} className="mt-1">
+          <h3 className="m-0 text-cell font-semibold text-ink">{g.heading}</h3>
+          <ResultLines games={g.games} />
+        </div>
+      ))}
+      {firsts.pools.length > 0 ? (
+        <details className="sx-disclosure" open={firsts.pools.length <= POOLS_OPEN_AT_MOST}>
+          <summary>{plural(firsts.pools.length, firsts.games.length > 0 ? 'other pool winner' : 'pool winner')}</summary>
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2">
+            {firsts.pools.map((p) => (
+              <li key={p.pool} className="min-w-0 border-t border-hairline py-1.5 text-body">
+                <span className="text-ink-2">{p.pool}:</span>{' '}
+                {p.teams.map((t, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? ' and ' : null}
+                    <TeamName team={t} />
+                  </Fragment>
+                ))}
+                {p.teams.length > 1 ? <span className="text-ink-2"> (level)</span> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </>
   );
 }
 

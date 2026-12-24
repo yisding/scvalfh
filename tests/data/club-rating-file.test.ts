@@ -19,6 +19,7 @@ import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
+import { readPastEditions } from '../../src/store/tournaments/past-results';
 import { REPO } from '../support/helpers';
 
 const games = readRatedGames(REPO);
@@ -137,12 +138,15 @@ describe('the national club registry, as the rating reads it', () => {
   });
 
   it('has no entry, and no club outside the tournament pages, that no rated team uses', () => {
+    // A club of the tournament pages is at one of the events, or an archived team is tied by hand to its page at /clubs.
     const used = new Set(names.flatMap((n) => {
       const r = resolver.resolve(n);
       return [r.matched, r.program];
     }));
     const atEvents = new Set(Object.values(identity.events).flatMap((e) => e.clubs));
-    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint && !atEvents.has(c.slug)).map((c) => c.slug);
+    const handTied = new Set(readPastEditions(REPO).flatMap((e) => e.divisions.flatMap((d) => d.teams.map((t) => t.club))));
+    const onPages = (c: (typeof identity.clubs)[number]) => atEvents.has(c.slug) || (c.siteClub !== undefined && handTied.has(c.siteClub));
+    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint && !onPages(c)).map((c) => c.slug);
     expect(unused).toEqual([]);
     const teamNames = new Set(names);
     expect(identity.teams.filter((t) => !teamNames.has(t.name)).map((t) => t.name)).toEqual([]);

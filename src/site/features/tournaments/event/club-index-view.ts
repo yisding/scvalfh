@@ -2,9 +2,7 @@ import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { plural } from '../../../../core/words';
 import { recordString } from '../../../../domain/games/record-words';
 import { clubHref, teamRef, type EventModel, type TeamRef } from './model/event-model';
-import { siblingClubs, type ClubSiblingModel } from './event-club-view';
-import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
-import type { TeamTie } from '../archive/club-ties';
+import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
  * An event's clubs page (DESIGN §35 §6): every club with a team at it, A–Z, the California clubs first in
@@ -14,13 +12,12 @@ import type { TeamTie } from '../archive/club-ties';
  */
 export interface ClubRowModel {
   slug: string;
-  href: string;
+  /** Its page (clubHref), or null for a club made from a team name. */
+  href: string | null;
   name: string;
   /**
    * 'San Francisco' (this site's club region) for a California club, else the curated hometown ('Madison, Conn.')
    * or none.
-   * This site's club pages are California's, so their region never names a club from elsewhere: HTC's East Coast
-   * team shares /clubs/htc (San Diego) with HTC CA but plays out of Connecticut.
    */
   region: string | null;
   teams: TeamRef[];
@@ -41,13 +38,6 @@ export interface ClubRowModel {
   winRank: number;
   /** The row's place in its group in the team-count order (0-based): most teams first, then A–Z. */
   teamsRank: number;
-  site: { name: string } | null;
-  /**
-   * A California joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club.
-   */
-  squad?: TeamTie;
-  /** The event's other clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
-  siblings: ClubSiblingModel[];
 }
 
 export interface ClubIndexGroupModel {
@@ -63,9 +53,8 @@ export interface ClubIndexViewModel {
   teams: number;
 }
 
-export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubRowModel {
+export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo): ClubRowModel {
   const info = club.siteClub ? site(club.siteClub) : null;
-  const squad = !info && club.california ? squads(club.slug) : null;
   const total = { w: 0, l: 0, t: 0 };
   // TourneyMachine's pool records (crossovers and placement games are in neither), as the row's record.
   for (const id of club.teamIds) {
@@ -76,7 +65,7 @@ export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup 
   }
   return {
     slug: club.slug,
-    href: clubHref(club.slug, m.base),
+    href: clubHref(club, m.base),
     name: club.name,
     region: club.california ? (info?.regionLabel ?? club.region) : club.region,
     teams: club.teamIds.map((id) => teamRef(m, id)),
@@ -85,9 +74,6 @@ export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup 
     ...winRateOf(total),
     winRank: 0,
     teamsRank: 0,
-    site: info ? { name: info.name } : null,
-    ...(squad ? { squad } : {}),
-    siblings: info ? siblingClubs(m, club) : [],
   };
 }
 
@@ -129,12 +115,12 @@ export function byTeams(rows: ClubRowModel[]): ClubRowModel[] {
   return ordered;
 }
 
-export function buildClubIndexView(m: EventModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubIndexViewModel {
+export function buildClubIndexView(m: EventModel, site: SiteClubLookup = siteClubInfo): ClubIndexViewModel {
   const norcal: ClubRowModel[] = [];
   const socal: ClubRowModel[] = [];
   const rest: ClubRowModel[] = [];
   for (const club of m.clubs) {
-    const row = clubRow(m, club, site, squads);
+    const row = clubRow(m, club, site);
     if (!club.california) rest.push(row);
     else {
       const half = (club.siteClub ? site(club.siteClub)?.siteRegion : null) ?? (club.norCal ? 'norcal' : 'socal');

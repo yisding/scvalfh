@@ -1,9 +1,11 @@
 import { listWords, plural } from '../../../../core/words';
 import type { FestivalDivision } from '../../../../domain/tournaments/event-file-schema';
-import { bracketColumns, finalLabel, sourcePools, type BracketColumnModel } from './model/placement-bracket';
+import { bracketColumns, crossoverColumns, finalLabel, sourcePools, type BracketColumnModel } from './model/placement-bracket';
 import { byDayAndSlot, finalsOf, gameRow, type DayModel, type GameRowModel } from './model/game-rows';
 import { poolTable, type PoolTableModel } from './model/pools';
+import { divisionWords } from '../archive/division-words';
 import { type EventModel } from './model/event-model';
+import { qualifyOf, readsTwelve } from './qualify-view';
 
 /**
  * An event's division page (DESIGN §35 §6): one division's pools in TourneyMachine's order, its placement
@@ -11,7 +13,7 @@ import { type EventModel } from './model/event-model';
  */
 export interface DivisionViewModel {
   slug: string;
-  /** 'U-19 Girls 11v11'. */
+  /** 'U19 Girls 11v11'. */
   name: string;
   /** 'U19'. */
   short: string;
@@ -23,6 +25,10 @@ export interface DivisionViewModel {
   pools: PoolTableModel[];
   /** Null for a division with no placement games (pool play is the whole event). */
   bracket: BracketColumnModel[] | null;
+  /** Whether a placement game has been played: the page then leads with them, not with the pools. */
+  bracketPlayed: boolean;
+  /** At a qualifier, the teams that have qualified, by slug: marked where a crossover decides it. */
+  through: ReadonlySet<string>;
   /**
    * What the finals are, in a sentence or two from the pairings, which says first that there is no
    * knockout bracket: "No knockout bracket: on Saturday each team plays the team that finished in the same place in
@@ -41,10 +47,11 @@ export function buildDivisionView(slug: string, m: EventModel): DivisionViewMode
   const games = m.file.games.filter((g) => g.divisionKey === division.key);
   const teams = m.file.teams.filter((t) => t.divisionKey === division.key).length;
   const finals = finalsOf(games);
-  const columns = bracketColumns(m, division.key);
+  const crossovers = m.event.placementWord === 'crossovers';
+  const columns = crossovers ? crossoverColumns(m, division.key, readsTwelve(m, division.key)) : bracketColumns(m, division.key);
   return {
     slug,
-    name: division.name,
+    name: divisionWords(division.name),
     short: division.short,
     facts: [
       // The game length only where the organizer states one (src/domain/tournaments/live-events.ts statedGameMinutes).
@@ -65,11 +72,17 @@ export function buildDivisionView(slug: string, m: EventModel): DivisionViewMode
     games: games.length,
     pools: division.pools.map((p) => poolTable(m, p.id)),
     bracket: columns.length > 0 ? columns : null,
+    bracketPlayed: columns.some((c) => c.games.some((g) => g.status === 'final')),
+    through: new Set(
+      m.event.qualifying
+        ? m.file.teams.filter((t) => t.divisionKey === division.key && qualifyOf(m, t.id).state === 'qualified').map((t) => t.slug)
+        : [],
+    ),
     finalsSummary:
       columns.length === 0
         ? null
-        : m.event.placementWord === 'crossovers'
-          ? crossoversSummary(columns)
+        : crossovers
+          ? CROSSOVERS_SUMMARY
           : m.event.placementWord === 'placement'
             ? placementSummary(m, division)
             : finalsSummary(columns, division.pools.map((p) => p.name)),
@@ -158,21 +171,12 @@ export function placementSummary(m: EventModel, division: FestivalDivision): str
 }
 
 /**
- * The NITQ's crossovers in words (DESIGN §49), from the pairings and USA Field Hockey's indoor regulations: after pool
- * play, paired pools meet by place as TourneyMachine draws them ("Pools A and F Crossovers": 1st v 1st, 2nd v 3rd, 3rd
- * v 2nd, 4th v 4th), and "in the event of a tie during crossover competition, the teams will go directly to the
- * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion; which teams go on to the NIT
- * is the page's "Qualified for the NIT" section (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7).
+ * The NITQ's crossovers in words (DESIGN §49), from USA Field Hockey's indoor regulations: "in the event of a tie during
+ * crossover competition, the teams will go directly to the designated court and compete in a shoot-out" (D.b.viii).
+ * Nothing is said of a champion.
  */
-export function crossoversSummary(columns: readonly BracketColumnModel[]): string {
-  // A2 v F3 and F2 v A3 both read "2nd v 3rd": said once, "both ways".
-  const pairs = columns.map((c) => {
-    const labels = c.games.map((g) => g.label.replace(/ crossover$/, ''));
-    const once = [...new Set(labels)].map((l) => (labels.filter((x) => x === l).length > 1 ? `${l} both ways` : l));
-    return `${c.title}: ${listWords(once)}`;
-  });
-  return `No knockout bracket. After pool play, paired pools meet by place in crossover games (${pairs.join('; ')}). A crossover level at the end goes straight to a shoot-out.`;
-}
+export const CROSSOVERS_SUMMARY =
+  'No knockout bracket: after pool play, paired pools meet by place. A level crossover goes to a shoot-out, and TourneyMachine does not post who won it.';
 
 /**
  * The finals in words (DivisionViewModel.finalsSummary), as USA Field Hockey runs the festival rather than as

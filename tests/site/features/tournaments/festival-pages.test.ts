@@ -1,36 +1,56 @@
 /**
- * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57) rendered on the committed data:
- * their params and metadata, the hooks the follow script, stylesheet and filter key off, the hub's order, and the copy
- * rules every page keeps (no "eliminat…", no missing score printed as a zero, nothing undefined).
+ * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57, §74) rendered on the committed
+ * data, every game of which is final: their params and metadata, the hooks the follow script, stylesheet and filter key
+ * off, the copy rules every page keeps (no "eliminat…", no missing score printed as a zero, nothing undefined), and
+ * where a club's name leads (§74.1).
+ *
+ * What a page says before and during an event (the hub's order, §74.6; a division's finals after its pools; a side
+ * still open) is held on edited copies of the file, which the model's getter gives the pages while `renderAt` renders
+ * them. What a team page says is next is held here for the other live events too, the qualifiers' way to the National
+ * Indoor Tournament among it (§49.7).
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 import type { Metadata } from 'next';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
+import NationalClubRoute from '../../../../app/national-clubs/[club]/page';
+import { dateSpan } from '../../../../src/core/dates';
 import EventPoolTable from '../../../../src/site/features/tournaments/event/EventPoolTable';
-import PlacementBracket from '../../../../src/site/features/tournaments/event/PlacementBracket';
-import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
+import { aheadWords } from '../../../../src/site/features/tournaments/event/ahead-words';
 import {
   buildEventModel,
   eventModel,
 } from '../../../../src/site/features/tournaments/event/model/build-model';
+import type { EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
 import { poolTable } from '../../../../src/site/features/tournaments/event/model/pools';
+import { cardOf } from '../../../../src/site/features/tournaments/event/qualify-view';
+import { tournamentDataDay } from '../../../../src/store/tournaments/data-day';
 import {
-  festivalClubSlugs,
+  festivalClubOfTeam,
+  festivalClubs,
   festivalDivisionSlugs,
   festivalTeamSlugs,
   getFestival,
-  getFestivalClubsFile,
 } from '../../../../src/store/tournaments/live-event-files';
-import { resolveFestivalClubs } from '../../../../src/domain/tournaments/event-clubs';
+import { hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
+import { liveEditions } from '../../../../src/store/tournaments/tournaments';
+import type { FestivalFile, FestivalGame } from '../../../../src/domain/tournaments/event-file-schema';
+import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
 import { REPO } from '../../../support/helpers';
-import { stripTags } from '../../../support/html-text';
+import { stripTags, textOf } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';
+
+/** An edited copy's model, given to every page in place of the committed file's while `renderAt` renders one. */
+const given = vi.hoisted(() => ({ model: null as EventModel | null }));
+vi.mock('../../../../src/site/features/tournaments/event/model/build-model', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../../src/site/features/tournaments/event/model/build-model')>();
+  return { ...real, eventModel: (key: Parameters<typeof real.eventModel>[0]) => given.model ?? real.eventModel(key) };
+});
 
 // The festival's pages at /tournaments/festival/2026 (DESIGN §57), through the real route files.
 const R = festivalRoutes('festival');
@@ -44,9 +64,6 @@ const {
   divisionParams,
   Clubs: ClubsPage,
   clubsMetadata,
-  Club: ClubPage,
-  clubMetadata,
-  clubParams,
   Schedule: SchedulePage,
   scheduleMetadata,
   Team: TeamPage,
@@ -57,23 +74,62 @@ const {
 const FILE = getFestival();
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
+/** The festival with the games `played` picks as they ended, and every other one still to come, its finals unfilled. */
+function festivalWith(played: (g: FestivalGame) => boolean): EventModel {
+  const file: FestivalFile = structuredClone(FILE);
+  for (const g of file.games) {
+    if (played(g)) continue;
+    g.status = 'scheduled';
+    g.score = null;
+    if (g.kind === 'placement') for (const side of g.sides) side.teamId = null;
+  }
+  return buildEventModel(file, { clubs: festivalClubs(), clubOfTeam: festivalClubOfTeam() });
+}
+async function renderAt(model: EventModel, page: () => Promise<React.ReactElement>): Promise<string> {
+  given.model = model;
+  try {
+    return render(await page());
+  } finally {
+    given.model = null;
+  }
+}
+/** Before the first game, and once Thursday's are played. */
+const AHEAD = festivalWith(() => false);
+const DURING = festivalWith((g) => g.start < '2026-11-27');
+
+/** The sections of a page by the id of their heading, in reading order; and one section's markup. */
+const sections = (html: string) => [...html.matchAll(/<section aria-labelledby="([a-z0-9-]+)"/g)].map((x) => x[1]);
+const sectionOf = (html: string, id: string) => {
+  const from = html.indexOf(`<section aria-labelledby="${id}"`);
+  expect(from, id).toBeGreaterThan(-1);
+  const to = html.indexOf('<section aria-labelledby=', from + 1);
+  return html.slice(from, to === -1 ? undefined : to);
+};
+
 const hub = render(await FestivalPage());
+const hubAhead = await renderAt(AHEAD, () => FestivalPage());
+const hubDuring = await renderAt(DURING, () => FestivalPage());
 const schedule = render(await SchedulePage());
 const clubs = render(await ClubsPage());
 const u19 = render(await DivisionPage(params({ division: 'u19' })));
 const u16 = render(await DivisionPage(params({ division: 'u16' })));
-const htc = render(await ClubPage(params({ club: 'htc-fhc' })));
+/** Every team's page, by its slug. */
+const TEAM_PAGES = new Map<string, string>();
+for (const t of FILE.teams) TEAM_PAGES.set(t.slug, render(await TeamPage(params({ team: t.slug }))));
 const sfTeam = FILE.teams.find((t) => t.name === 'San Francisco Hawks U16')!;
-const team = render(await TeamPage(params({ team: sfTeam.slug })));
-const PAGES = { hub, schedule, clubs, u19, u16, htc, team };
+const htcTeam = FILE.teams.find((t) => t.name === 'HTC')!;
+const team = TEAM_PAGES.get(sfTeam.slug)!;
+const htc = TEAM_PAGES.get(htcTeam.slug)!;
+const PAGES = { hub, hubAhead, hubDuring, schedule, clubs, u19, u16, htc, team };
 
 describe('params', () => {
-  it('prerenders every division, club and team, and nothing else', () => {
+  it('prerenders every division and team, and nothing else', () => {
     expect(divisionParams().map((p) => p.division)).toEqual(festivalDivisionSlugs());
     expect(divisionParams().map((p) => p.division)).toEqual(['u10', 'u12', 'u14-coed', 'u14-7v7', 'u14-11v11', 'u16', 'u19', 'adult']);
-    expect(clubParams().map((p) => p.club)).toEqual(festivalClubSlugs());
     expect(teamParams().map((p) => p.team)).toEqual(festivalTeamSlugs());
     expect(teamParams().length).toBe(FILE.teams.length);
+    // A club's page is /national-clubs' (DESIGN §74.1): an event's Clubs tab has no page under it.
+    expect(readdirSync(path.join(REPO, 'app', 'tournaments', '[series]', '[edition]', 'clubs'))).toEqual(['page.tsx']);
   });
 });
 
@@ -83,7 +139,6 @@ describe('metadata', () => {
     [`${BASE}/schedule`, scheduleMetadata()],
     [`${BASE}/clubs`, clubsMetadata()],
     [`${BASE}/u19`, divisionMetadata(params({ division: 'u19' }))],
-    [`${BASE}/clubs/htc-fhc`, clubMetadata(params({ club: 'htc-fhc' }))],
     [`${BASE}/teams/${sfTeam.slug}`, teamMetadata(params({ team: sfTeam.slug }))],
   ];
 
@@ -101,7 +156,6 @@ describe('metadata', () => {
 
   it('an unknown param gets a not-found title, not a throw', async () => {
     expect((await divisionMetadata(params({ division: 'nope' }))).title).toBe('Division not found');
-    expect((await clubMetadata(params({ club: 'nope' }))).title).toBe('Club not found');
     expect((await teamMetadata(params({ team: 'nope' }))).title).toBe('Team not found');
   });
 });
@@ -117,9 +171,14 @@ describe('copy rules on every page', () => {
     }
   });
 
-  it('a game not started prints no score', () => {
-    const scheduled = FILE.games.filter((g) => g.status === 'scheduled').length;
-    expect(schedule.match(/class="sx-num sx-game-score"/g)?.length ?? 0).toBe((FILE.games.length - scheduled) * 2);
+  it('a game not started prints no score', async () => {
+    const played = DURING.file.games.filter((g) => g.status === 'final').length;
+    expect(played).toBeGreaterThan(0);
+    expect(played).toBeLessThan(FILE.games.length);
+    const during = await renderAt(DURING, () => SchedulePage());
+    for (const [html, scored] of [[during, played], [schedule, FILE.games.length]] as const) {
+      expect(html.match(/class="sx-num sx-game-score"/g)?.length).toBe(scored * 2);
+    }
   });
 });
 
@@ -132,28 +191,58 @@ describe('the hub', () => {
     expect(hub).toContain('[data-fest-card=');
   });
 
-  it('runs in its order: your teams, California, latest, up next, divisions, clubs, about', () => {
-    const at = (id: string) => hub.indexOf(`id="${id}"`);
-    const order = ['your-teams', 'california', 'latest', 'up-next', 'divisions', 'clubs', 'about'].filter((id) => at(id) >= 0);
-    expect(order.map(at)).toEqual([...order.map(at)].sort((a, b) => a - b));
-    expect(at('your-teams')).toBeGreaterThan(0);
-    expect(at('about')).toBeGreaterThan(0);
+  // DESIGN §74.6. The list of clubs is the Clubs tab's alone.
+  it('while the event is ahead or on, leads with the reader’s teams, then California’s, the latest, what is next and the age groups', () => {
+    expect(sections(hubAhead)).toEqual(['your-teams', 'california', 'up-next', 'divisions', 'about']);
+    expect(textOf(hubAhead)).toContain('Starts Thu Nov 26, 8:00 AM ET');
+    expect(sections(hubDuring)).toEqual(['your-teams', 'california', 'latest', 'up-next', 'divisions', 'about']);
+    for (const html of [hubAhead, hubDuring]) {
+      const divisions = textOf(sectionOf(html, 'divisions'));
+      expect(divisions).toMatch(/^ ?Age groups /);
+      expect(divisions).not.toContain('1st');
+    }
   });
 
-  it('lists the California teams Northern then Southern, and not HTC’s East Coast team', () => {
-    const text = stripTags(hub);
-    const cal = text.slice(text.indexOf('California teams'), text.indexOf('Latest results') > 0 ? text.indexOf('Latest results') : text.indexOf('Divisions'));
+  it('once every game is final, leads with the results by age group, then California’s teams and the reader’s', () => {
+    expect(sections(hub)).toEqual(['divisions', 'california', 'your-teams', 'about']);
+    expect(textOf(hub)).toContain('Final results');
+    expect(textOf(sectionOf(hub, 'divisions'))).toMatch(/^ ?Results by age group /);
+  });
+
+  it('names each final for 1st place once, the winner first and in bold, and the winner of each pool that feeds none', () => {
+    const name = new Map(FILE.teams.map((t) => [t.id, t.name]));
+    const rows = sectionOf(hub, 'divisions').split('<li class="border-t').slice(1);
+    expect(rows.length).toBe(FILE.divisions.length);
+    FILE.divisions.forEach((d, i) => {
+      const placement = FILE.games.filter((g) => g.divisionKey === d.key && g.kind === 'placement');
+      // Two pools' winners, or the 1st and 2nd of one pool.
+      const firsts = placement.filter((g) => {
+        const [a, b] = g.sides.map((s) => s.source!);
+        return a!.poolId === b!.poolId ? a!.place + b!.place === 3 : a!.place === 1 && b!.place === 1;
+      });
+      const text = textOf(rows[i]!);
+      for (const g of firsts) {
+        const [w, l] = g.score![0] > g.score![1] ? [0, 1] : [1, 0];
+        const line = `${name.get(g.sides[w]!.teamId!)} Following ${g.score![w]}–${g.score![l]} ${name.get(g.sides[l]!.teamId!)}`;
+        expect(text.split(line), line).toHaveLength(2);
+      }
+      expect(rows[i]!.match(/<strong/g)?.length ?? 0, d.slug).toBe(firsts.length);
+      // The pools that feed no final: each table's first is a Pool Champion (DESIGN §35.5).
+      const fed = new Set(placement.flatMap((g) => g.sides.map((s) => s.source!.poolId)));
+      for (const p of d.pools) expect(text.includes(`${p.name}: ${name.get(p.teamIds[0]!)}`), `${d.slug} ${p.name}`).toBe(!fed.has(p.id));
+    });
+  });
+
+  it('lists the California teams Northern then Southern, and not HTC’s of Connecticut', () => {
+    const section = sectionOf(hub, 'california');
+    const cal = textOf(section);
+    expect(cal.indexOf('Northern California')).toBeGreaterThan(-1);
     expect(cal.indexOf('Northern California')).toBeLessThan(cal.indexOf('Southern California'));
     for (const name of ['San Francisco Hawks U16', 'San Francisco Hawks U19', 'NorCal Wolves U16', 'Hayward Hawks', 'HTC CA U19']) {
       expect(cal).toContain(name);
     }
-    // HTC's U16 team is its East Coast team: no card for it in this section.
-    const htcU16 = FILE.teams.find((t) => t.name === 'HTC')!.slug;
-    const from = hub.indexOf('id="california"');
-    const section = hub.slice(from, hub.indexOf('<section', from));
-    expect(section).not.toContain(`data-fest-team="${htcU16}"`);
-    expect(hub).toContain('href="/clubs/sf-hawks"');
-    expect(hub).toContain('href="/clubs/htc"');
+    expect(section).not.toContain(`data-fest-team="${htcTeam.slug}"`);
+    for (const club of ['sf-hawks', 'htc-ca']) expect(section).toContain(`href="/national-clubs/${club}#festival-2026"`);
   });
 
   it('carries the corrections link and the source links', () => {
@@ -163,23 +252,33 @@ describe('the hub', () => {
 });
 
 describe('a division page', () => {
-  it('draws a pool table per pool, then the placement columns, then the schedule by slot', () => {
+  it('draws a pool table per pool, the placement columns and the schedule by slot', () => {
     const d = FILE.divisions.find((x) => x.slug === 'u19')!;
     expect(u19.match(/<table class="sx-table"/g)?.length).toBe(d.pools.length);
     expect(stripTags(u19)).toContain('Pool R v Pool S');
     expect(stripTags(u19)).toContain('No knockout bracket');
     expect(stripTags(u19)).toContain('1st-place final');
     expect(u19).toContain('id="game-b1"');
-    expect(u19.indexOf('id="pools"')).toBeLessThan(u19.indexOf('id="bracket"'));
-    expect(u19.indexOf('id="bracket"')).toBeLessThan(u19.indexOf('id="schedule"'));
-    expect(u16).not.toContain('id="bracket"');
     expect(u19).toContain('aria-current="page"');
+  });
+
+  it('leads with its finals once one is played, with its pools until then', async () => {
+    const onPage = (html: string) => [...html.matchAll(/<a href="#([a-z]+)" class="sx-action"/g)].map((x) => x[1]);
+    const before = await renderAt(DURING, () => DivisionPage(params({ division: 'u19' })));
+    for (const [html, order] of [
+      [before, ['pools', 'bracket', 'schedule']],
+      [u19, ['bracket', 'pools', 'schedule']],
+      [u16, ['pools', 'schedule']],
+    ] as const) {
+      expect(sections(html)).toEqual(order);
+      expect(onPage(html)).toEqual(order);
+    }
   });
 });
 
 describe('team names in matches (tapping a name opens the team)', () => {
   it('every game list is a festival list, whose team names are links to team pages', () => {
-    for (const [name, html] of Object.entries({ hub, schedule, u19, u16 })) {
+    for (const [name, html] of Object.entries({ hubDuring, schedule, u19, u16 })) {
       const lists = html.match(/<div class="sx-gamelist[^"]*"/g) ?? [];
       expect(lists.length, name).toBeGreaterThan(0);
       for (const l of lists) expect(l, name).toContain('sx-fest-games');
@@ -192,61 +291,86 @@ describe('team names in matches (tapping a name opens the team)', () => {
     expect(css).toContain('@media (hover: none), (pointer: coarse) { .sx-fest-games a.sx-game-name { pointer-events: auto; } }');
   });
 
-  it('underlines the "Now:" team of an open placement side, so it reads as a link without relying on colour', () => {
-    // An edited copy whose U19 finals are unfilled and whose pools are under way (one game played), so every side
-    // is open whatever the committed refresh shows: once the event staff fill the finals, the live page has none.
-    const file = structuredClone(getFestival());
-    const u19Key = file.divisions.find((d) => d.slug === 'u19')!.key;
-    const seen = new Set<string>();
-    for (const g of file.games.filter((x) => x.divisionKey === u19Key)) {
-      if (g.kind === 'placement') {
-        for (const side of g.sides) side.teamId = null;
-        g.status = 'scheduled';
-        g.score = null;
-      } else if (seen.has(g.poolId!)) {
-        g.status = 'scheduled';
-        g.score = null;
-      } else {
-        seen.add(g.poolId!);
-        g.status = 'final';
-        g.score = [1, 0];
-      }
-    }
-    const view = buildDivisionView('u19', buildEventModel(file, resolveFestivalClubs(file, getFestivalClubsFile())))!;
-    const html = render(createElement(PlacementBracket, { columns: view.bracket!, label: 'U19 finals' }));
+  it('underlines the "Now:" team of an open placement side, so it reads as a link without relying on colour', async () => {
+    // Each pool has one result, so every side of a final is open and names who holds the place.
+    const first = new Set(FILE.divisions.flatMap((d) => d.pools).map((p) => FILE.games.find((g) => g.poolId === p.id)!.key));
+    const html = await renderAt(festivalWith((g) => first.has(g.key)), () => DivisionPage(params({ division: 'u19' })));
     const now = html.match(/Now: <a [^>]*>/g) ?? [];
     expect(now.length).toBeGreaterThan(0);
     for (const a of now) expect(a).toContain('class="sx-link"');
   });
 });
 
-describe('a club page’s profile (hometown, a brief description and the club’s website)', () => {
-  it('prints the hometown in its header, its one-line description and a "Club website" link', async () => {
-    const page = render(await ClubPage(params({ club: 'sf-hawks' })));
-    const text = stripTags(page);
-    expect(text).toContain('San Francisco, Calif.');
-    // SF Hawks' description is its festival entry's own (national-clubs.json); its website comes from its page on
-    // this site (data/field-hockey/clubs.json).
-    expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
-    expect(page).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
+describe('a club’s name (DESIGN §74.1)', () => {
+  const clubLinks = (html: string) => [...html.matchAll(/href="\/national-clubs\/([a-z0-9-]+)([^"]*)"/g)].map((x) => ({ club: x[1]!, anchor: x[2]! }));
+  const every = [...Object.entries(PAGES), ...TEAM_PAGES];
+  const clubOf = new Map(festivalClubs().flatMap((c) => c.teamIds.map((id) => [id, c] as const)));
+
+  it('leads from every page to the club’s one page, opened at the festival, and never to one under the event', () => {
+    for (const [name, html] of every) {
+      expect(html, name).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
+      // /clubs has a club's players, not its tournaments.
+      expect(html, name).not.toContain('href="/clubs/');
+      for (const { club, anchor } of clubLinks(html)) {
+        expect(hasNationalClubPage(club), `${name}: ${club}`).toBe(true);
+        expect(anchor, `${name}: ${club}`).toBe('#festival-2026');
+      }
+    }
   });
 
-  it('prints neither when a club has none (the adult "Stars" team’s automatic club)', async () => {
-    const page = render(await ClubPage(params({ club: 'stars' })));
+  it('is a link on a team’s page and the Clubs tab for a club the registry has, plain text for one made from a team’s name', () => {
+    const rows = new Map(clubs.split('<li class="min-w-0 border-t border-hairline py-2 first:border-t-0" data-fest-club="').slice(1).map((r) => [r.slice(0, r.indexOf('"')), r]));
+    expect([...rows.keys()].sort()).toEqual(festivalClubs().map((c) => c.slug).sort());
+    for (const c of festivalClubs()) expect(clubLinks(rows.get(c.slug)!), c.slug).toHaveLength(c.curated ? 1 : 0);
+    for (const t of FILE.teams) expect(clubLinks(TEAM_PAGES.get(t.slug)!), t.slug).toHaveLength(clubOf.get(t.id)!.curated ? 1 : 0);
+    expect(festivalClubs().filter((c) => !c.curated).map((c) => c.name)).toEqual(['Stars', 'Stripes']);
+  });
+
+  it('leads to a page that has the festival at that anchor, with the team it was tapped on', async () => {
+    const pages = new Map<string, string>();
+    for (const t of FILE.teams) {
+      const [link] = clubLinks(TEAM_PAGES.get(t.slug)!);
+      if (!link) continue;
+      if (!pages.has(link.club)) pages.set(link.club, render(await NationalClubRoute(params({ club: link.club }))));
+      const at = pages.get(link.club)!.split('id="festival-2026"');
+      expect(at, link.club).toHaveLength(2);
+      expect(at[1], link.club).toContain(`href="${BASE}/teams/${t.slug}"`);
+    }
+    expect(pages.size).toBeGreaterThan(40);
+  });
+
+  it('HTC is two clubs: Connecticut’s at the U16s, and California’s, each with its own hometown and page', () => {
+    const row = (slug: string) => {
+      const from = clubs.indexOf(`data-fest-club="${slug}"`);
+      const to = clubs.indexOf('data-fest-club="', from + 1);
+      return clubs.slice(from, to === -1 ? undefined : to);
+    };
+    for (const html of [row('htc-fhc'), htc]) {
+      expect(textOf(html)).toContain('Madison, Conn.');
+      expect(textOf(html)).not.toContain('San Diego');
+      expect(clubLinks(html).map((l) => l.club)).toEqual(['htc-fhc']);
+    }
+    expect(textOf(row('htc-ca'))).toContain('San Diego');
+    expect(clubLinks(row('htc-ca')).map((l) => l.club)).toEqual(['htc-ca']);
+  });
+});
+
+describe('a club’s profile (hometown, a brief description and the club’s website)', () => {
+  it('is on each of its team pages as on its own page', async () => {
+    for (const html of [team, render(await NationalClubRoute(params({ club: 'sf-hawks' })))]) {
+      const text = textOf(html);
+      expect(text).toContain('San Francisco, Calif.');
+      // The description is the registry's (national-clubs.json); the website is its page's on this site
+      // (data/field-hockey/clubs.json).
+      expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
+      expect(html).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
+    }
+  });
+
+  it('is not made up for a team of no club: its page names the team alone', () => {
+    const page = TEAM_PAGES.get('adult-stars')!;
     expect(page).not.toContain('Club website');
-  });
-
-  it('a team page carries its club’s hometown, description and website too', async () => {
-    const page = render(await TeamPage(params({ team: 'u16-san-francisco-hawks' })));
-    const text = stripTags(page);
-    expect(text).toContain('San Francisco, Calif.');
-    expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
-    expect(page).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
-  });
-
-  it('a team page of a club with no profile prints none of it', async () => {
-    const page = render(await TeamPage(params({ team: 'adult-stars' })));
-    expect(page).not.toContain('Club website');
+    expect(page).not.toContain('Club Instagram');
   });
 });
 
@@ -294,41 +418,103 @@ describe('the schedule', () => {
   });
 });
 
-describe('club and team pages', () => {
-  it('the HTC page links its club page on this site and has a Follow-all control', () => {
-    expect(htc).toContain('href="/clubs/htc"');
-    expect(stripTags(htc)).toContain('Club page on this site');
-    expect(stripTags(htc)).toMatch(/Follow its team/);
-  });
-
-  it('the festival’s club index puts the California clubs first', () => {
+describe('the Clubs tab', () => {
+  it('puts the California clubs first', () => {
     const text = stripTags(clubs);
+    expect(text.indexOf('Northern California')).toBeGreaterThan(-1);
     expect(text.indexOf('Northern California')).toBeLessThan(text.indexOf('Southern California'));
     expect(text.indexOf('Southern California')).toBeLessThan(text.indexOf('Every other club'));
   });
+});
 
-  it('the festival’s club index gives HTC its own hometown and links the two HTC clubs from each other’s rows', () => {
-    // A row runs from its club link to the next row's: the club links are the only bold ones.
-    const row = (slug: string, name: string) => {
-      const start = clubs.indexOf(`font-semibold whitespace-normal" href="/tournaments/festival/2026/clubs/${slug}">${name}</a>`);
-      expect(start, slug).toBeGreaterThan(-1);
-      const next = clubs.indexOf('font-semibold', start + 1);
-      return clubs.slice(start, next === -1 ? undefined : next);
-    };
-    const htcRow = row('htc-fhc', 'HTC');
-    expect(stripTags(htcRow)).toContain('Madison, Conn.');
-    expect(stripTags(htcRow)).not.toContain('San Diego');
-    expect(htcRow).toContain('href="/tournaments/festival/2026/clubs/htc-ca"');
-    expect(stripTags(htcRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC CA (U19)');
-    const caRow = row('htc-ca', 'HTC CA');
-    expect(caRow).toContain('href="/tournaments/festival/2026/clubs/htc-fhc"');
-    expect(stripTags(caRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC (U16)');
-  });
-
-  it('a team page marks its own row in the pool table, lights its division tab and has a Follow control', () => {
+describe('a team page', () => {
+  it('marks its own row in the pool table, lights its division tab and has a Follow control', () => {
     expect(team).toContain('class="relative sx-self"');
     expect(team).toMatch(/<a class="sx-tab" aria-current="true" href="\/tournaments\/festival\/2026\/u16">/);
     expect(stripTags(team)).toContain('saved in this browser only');
+  });
+
+  // DESIGN §74.5: the pool table's record is the pool's games alone, the team's is every game it played.
+  it('counts every game in the record, its final among them, a level one as a tie', () => {
+    for (const t of FILE.teams) {
+      const r = { w: 0, l: 0, t: 0 };
+      for (const g of FILE.games) {
+        const i = g.sides.findIndex((s) => s.teamId === t.id);
+        if (i === -1) continue;
+        const [own, other] = [g.score![i]!, g.score![1 - i]!];
+        r[own > other ? 'w' : own < other ? 'l' : 't'] += 1;
+      }
+      expect(textOf(TEAM_PAGES.get(t.slug)!), t.slug).toContain(` Record ${r.w}-${r.l}-${r.t} · `);
+    }
+  });
+});
+
+describe('what a team page says is next', () => {
+  /** The fact beside `label` in the page's summary list; null where it has none. */
+  const fact = (html: string, label: string) => {
+    const at = html.split('<dl')[1]!.split('</dl>')[0]!.split(`>${label}</dt>`)[1];
+    return at === undefined ? null : textOf(at.split('</dd>')[0]!).trim();
+  };
+  const [beforeNit, afterNit] = ['2027-02-01', '2027-03-01'];
+  const nitWords = (age: 'U16' | 'U19') => {
+    const { start, end, place } = NITQ_SEASON.nit[age];
+    return `National Indoor Tournament, ${dateSpan(start, end)}, ${place}`;
+  };
+
+  it('is its next game, by day, time, field and opponent, and nothing at all once the event is over', async () => {
+    const thursday = FILE.games.find((g) => g.sides.some((s) => s.teamId === sfTeam.id))!;
+    const opponent = FILE.teams.find((t) => t.id === thursday.sides.find((s) => s.teamId !== sfTeam.id)!.teamId)!.name;
+    const field = FILE.fields.find((f) => f.id === thursday.fieldId)!.name;
+    const before = await renderAt(AHEAD, () => TeamPage(params({ team: sfTeam.slug })));
+    expect(fact(before, 'Next')).toMatch(new RegExp(`^Thu Nov 26, \\d+:\\d\\d [AP]M ET, ${field} v ${opponent}$`));
+    for (const [slug, html] of TEAM_PAGES) expect(fact(html, 'Next'), slug).toBeNull();
+  });
+
+  it('is the final or placement game its place or a result will put it in, by the event’s own word for one', () => {
+    const card = (key: 'festival' | 'winterescape', ahead: { placementAhead?: boolean; fedAhead?: string }) => {
+      const m = eventModel(key);
+      return { ...cardOf(m, m.file.teams[0]!.id), last: null, placementAhead: false, fedAhead: null, ...ahead };
+    };
+    expect(aheadWords(card('festival', { placementAhead: true }))).toBe('A Saturday final, set by its place in the pool');
+    expect(aheadWords(card('winterescape', { placementAhead: true }))).toBe('A placement game, set by its place in the pool');
+    expect(aheadWords(card('winterescape', { fedAhead: 'B1' }))).toBe('A placement game, set by its result in B1');
+    expect(aheadWords(card('festival', {}))).toBe('No games on the schedule');
+  });
+
+  it('at a qualifier, says whether the team is through and how, and a team that is has the National Indoor Tournament next', async () => {
+    const routes = festivalRoutes('nitq/collegeville');
+    const { teams, divisions } = getFestival('nitq/collegeville');
+    for (const d of divisions) {
+      let through = 0;
+      for (const t of teams.filter((x) => x.divisionKey === d.key)) {
+        const html = render(await routes.Team(params({ team: t.slug })));
+        const qualified = html.includes('data-nit-qualify="qualified"');
+        if (qualified) through += 1;
+        expect(fact(html, 'Qualifying'), t.slug).toMatch(qualified ? /^Qualified for the National Indoor Tournament · (1st in Pool [A-Z]|Won the 2nd v 3rd crossover, \d+–\d+ v .+)$/ : /^Did not qualify for the National Indoor Tournament · .+/);
+        // Until its last day, by the day the files were read.
+        const age = d.short as 'U16' | 'U19';
+        const nitAhead = qualified && NITQ_SEASON.nit[age].end >= tournamentDataDay();
+        expect(fact(html, 'Next'), t.slug).toBe(nitAhead ? nitWords(age) : null);
+      }
+      expect(through, d.short).toBe(12);
+    }
+  });
+
+  it('is never a game of an event that is over', () => {
+    const wrong: string[] = [];
+    for (const { festivalKey } of liveEditions()) {
+      const m = eventModel(festivalKey);
+      if (m.file.games.some((g) => g.status !== 'final')) continue;
+      for (const t of m.file.teams) {
+        const card = cardOf(m, t.id);
+        const none = card.last ? 'No more games on the schedule' : 'No games on the schedule';
+        const nit = card.qualify?.state === 'qualified' ? nitWords(card.team.divisionShort.slice(0, 3) as 'U16' | 'U19') : none;
+        const said = [aheadWords(card, beforeNit), aheadWords(card, afterNit)];
+        const right = [nit, none];
+        if (card.next !== null || said.join('|') !== right.join('|')) wrong.push(`${festivalKey} ${t.slug}: ${said.join('; ')}`);
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });
 

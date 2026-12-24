@@ -21,6 +21,7 @@ import { slugify, uniqueSlug } from '../../domain/tournaments/event-names';
 import type { TmPageDivision, TmPageTournament } from '../sources/tourneymachine/pages';
 
 // The capture config's types moved to src/domain/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
+import { inLowerFlight } from '../../domain/tournaments/knockout';
 import type { TmEditionConfig } from '../../domain/club-rating/capture-config';
 /** The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. */
 export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions'>, divisions: readonly T[]): T[] {
@@ -155,12 +156,10 @@ export function assembleTmEdition(
         stage = 'crossover';
         label = `${pa} v ${pb}`;
       }
-      const winners = g.sides.flatMap((s, i) => (s.winner ? [i as 0 | 1] : []));
-      let winner: 0 | 1 | null = winners.length === 1 ? winners[0] : null;
-      // A marked winner who scored fewer is a page error, not a result: keep the score, drop the mark.
-      if (winner !== null && g.score && g.score[winner] < g.score[1 - winner]) winner = null;
-      if (winner === null && g.score && g.score[0] !== g.score[1]) winner = g.score[0] > g.score[1] ? 0 : 1;
-      if (g.score === null) winner = null;
+      // The score alone decides: TourneyMachine marks the first side of EVERY level game as its winner, a pool draw's
+      // and a bracket game's alike, whichever went on to play the next round. So a level game names no winner here
+      // (docs/data-sources/tournaments.md §1.16c).
+      const winner: 0 | 1 | null = g.score === null || g.score[0] === g.score[1] ? null : g.score[0] > g.score[1] ? 0 : 1;
       return {
         number: g.number,
         date: g.date,
@@ -181,6 +180,7 @@ export function assembleTmEdition(
       return team;
     };
     const placements: PastDivision['placements'] = [];
+    let lowerFlight: string | null = null;
     const listed = config.placements?.[td.name];
     if (listed) {
       usedPlacements.add(td.name);
@@ -194,7 +194,9 @@ export function assembleTmEdition(
           });
       });
     } else if (champion) {
-      placements.push({ place: 1, team: named(champion, 'champion').key });
+      const { key } = named(champion, 'champion');
+      if (inLowerFlight({ games, pools }, key)) lowerFlight = `The teams played several knockouts, split by pool place. ${champion}, the one TourneyMachine names as the winner, won a lower one.`;
+      else placements.push({ place: 1, team: key });
     }
     const teams = [...byId.values()].sort((x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' }));
     return {
@@ -205,7 +207,7 @@ export function assembleTmEdition(
       pools,
       games,
       placements,
-      note: config.divisionNotes?.[td.name] ?? null,
+      note: config.divisionNotes?.[td.name] ?? lowerFlight,
     };
   });
 

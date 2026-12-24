@@ -59,7 +59,7 @@ const EVENTS: readonly ClubEvent[] = [
     },
     divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
     skipDivisions: ['U12'],
-    notes: ['Captured as an input to the national club rating. Its U-12 division is not kept.'],
+    notes: ['Its U-12 division is not kept.'],
   },
   {
     // The 2026 edition is one of last season's results (src/ingest/tournament-captures/past-results-editions.ts).
@@ -82,7 +82,7 @@ const EVENTS: readonly ClubEvent[] = [
     divisions: { 'OPEN DIVISION': 'open' },
     skipDivisions: ['GK/Shooter Showcase', 'READY2PLAY', 'UCS'],
     notes: [
-      'Captured as an input to the national club rating. A college-recruiting showcase of one 11v11 division for every high school age; no team finished first.',
+      'A college-recruiting showcase of one 11v11 division for every high school age; no team finished first.',
       'TourneyMachine’s goalie and shooter showcase and its two skills-station listings are not games and are left out.',
     ],
   },
@@ -105,7 +105,7 @@ const EVENTS: readonly ClubEvent[] = [
     },
     divisions: { U14: 'u14', U16: 'u16' },
     skipDivisions: ['U8', 'U10 Frosty', 'U10 Santa', 'U12 Rudolph', 'U12 Dasher'],
-    notes: ['Captured as an input to the national club rating. Its divisions younger than U-14 are not kept.'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
   },
   {
     id: 'hcrp-holiday-hockey-2026',
@@ -126,7 +126,7 @@ const EVENTS: readonly ClubEvent[] = [
     },
     divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
     skipDivisions: [],
-    notes: ['Captured as an input to the national club rating. TourneyMachine had posted no score for any of its three finals when it was read.'],
+    notes: ['TourneyMachine had posted no score for any of its three finals when it was read.'],
   },
   {
     // One day of a series that runs to February 27, 2027: each day is a TourneyMachine tournament of its own.
@@ -157,7 +157,7 @@ const EVENTS: readonly ClubEvent[] = [
       'U19 Winter Wildcats': 'u19',
     },
     skipDivisions: ['U10 Polar Bears', 'U12 Polar Paws', 'U12 Snowy Seals'],
-    notes: ['Captured as an input to the national club rating. Its divisions younger than U-14 are not kept.'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
   },
 ];
 

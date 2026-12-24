@@ -1,16 +1,15 @@
 import type { PoolRowView } from './division-view';
-import TeamTieLinks from './TeamTieLinks';
+import TeamName from './TeamName';
 
 /**
  * A pool's table on an archived edition's division page (DESIGN §44, §58), in the markup of the festival's
- * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking, a rank
- * shared ("=2", "tied 2" to a screen reader) only between neighbours level on every figure printed. Columns as the
- * festival's: #, Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a
- * dash.
+ * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking (a dash for
+ * each row where it is not: team-results.ts isRanking), a rank shared ("=2", "tied 2" to a screen reader) only between
+ * neighbours level on every figure printed. Columns as the festival's: #, Team, W, L, T, GD and Pts always; GF and GA
+ * from 24rem. A column the source does not print shows a dash.
  *
- * Each row is its team's anchor (`id`), the target of a club page's link. A team of a club on this site is bold
- * (`.sx-self`) with the club's name under it, linked to the club page; a joint squad of clubs here (DESIGN §51.3) too,
- * with "Joint squad of RUSH and VCRD" under it, each club linked.
+ * A team's name leads to its club's page, a California club's in bold (TeamName). A row carries its team's anchor only
+ * where the page has no list of teams, which has it otherwise.
  */
 export function PastPoolTable({ name, division, rows }: { name: string; division: string; rows: readonly PoolRowView[] }) {
   const n = (v: number | null) => (v === null ? '—' : v);
@@ -53,7 +52,7 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.key} id={r.anchor} className={['scroll-mt-24', r.tie ? 'sx-self' : null].filter(Boolean).join(' ')}>
+            <tr key={r.key} id={r.anchor} className={['scroll-mt-24 sx-target', r.team.california ? 'sx-self' : null].filter(Boolean).join(' ')}>
               <td className="sx-num sx-col-rank">
                 {r.tied ? (
                   <>
@@ -61,18 +60,11 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
                     <span className="sr-only"> tied {r.rank}</span>
                   </>
                 ) : (
-                  r.rank
+                  (r.rank ?? '—')
                 )}
               </td>
               <th scope="row" className="sx-col-team">
-                <span className="block min-w-0 overflow-hidden text-ellipsis">{r.name}</span>
-                {r.tie ? ' ' : null}
-                {/* A joint squad's line names two clubs: it wraps in the cell, where one club's name is clipped. */}
-                {r.tie ? (
-                  <span className={`block overflow-hidden text-micro font-normal ${r.tie.joint ? 'whitespace-normal' : 'text-ellipsis'}`}>
-                    <TeamTieLinks tie={r.tie} />
-                  </span>
-                ) : null}
+                <TeamName team={r.team} className="block min-w-0 overflow-hidden text-ellipsis" />
               </th>
               <td className="sx-num">{n(r.row.w)}</td>
               <td className="sx-num">{n(r.row.l)}</td>

@@ -20,6 +20,8 @@ export type FestivalCuratedClub = EventClub;
  */
 export interface FestivalClub {
   slug: string;
+  /** The registry club whose tournament page its teams are on (/national-clubs/<page>); null for a club made from a team name. */
+  page: string | null;
   name: string;
   /**
    * Where it is from: a town ('Fremont, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a
@@ -65,6 +67,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
       c.slug,
       {
         slug: c.slug,
+        page: c.page,
         name: c.name,
         region: c.region,
         website: c.website ?? null,
@@ -92,6 +95,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
         automatic.set(base, slug);
         out.set(slug, {
           slug,
+          page: null,
           name,
           region: null,
           website: null,

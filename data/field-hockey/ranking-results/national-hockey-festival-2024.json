@@ -513,7 +513,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -1085,7 +1085,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -1111,7 +1111,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -1319,7 +1319,7 @@
           ],
           "stage": "pool",
           "time": "17:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -1449,7 +1449,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-01",
@@ -1929,7 +1929,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -1981,7 +1981,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -2007,7 +2007,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -2345,7 +2345,7 @@
           ],
           "stage": "pool",
           "time": "19:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -2501,7 +2501,7 @@
           ],
           "stage": "pool",
           "time": "20:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -2787,7 +2787,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -3021,7 +3021,7 @@
           ],
           "stage": "pool",
           "time": "20:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -3125,7 +3125,7 @@
           ],
           "stage": "pool",
           "time": "20:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -3882,7 +3882,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -4480,7 +4480,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -4961,7 +4961,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -5091,7 +5091,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -5143,7 +5143,7 @@
           ],
           "stage": "pool",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -5221,7 +5221,7 @@
           ],
           "stage": "pool",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -5559,7 +5559,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -5845,7 +5845,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -5871,7 +5871,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -5897,7 +5897,7 @@
           ],
           "stage": "pool",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6001,7 +6001,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6079,7 +6079,7 @@
           ],
           "stage": "pool",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6131,7 +6131,7 @@
           ],
           "stage": "pool",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6183,7 +6183,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6365,7 +6365,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -6885,7 +6885,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-01",
@@ -8034,7 +8034,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8086,7 +8086,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8216,7 +8216,7 @@
           ],
           "stage": "pool",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8476,7 +8476,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8502,7 +8502,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8554,7 +8554,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -8736,7 +8736,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-29",
@@ -9074,7 +9074,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9126,7 +9126,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9178,7 +9178,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9412,7 +9412,7 @@
           ],
           "stage": "bracket",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9438,7 +9438,7 @@
           ],
           "stage": "bracket",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9464,7 +9464,7 @@
           ],
           "stage": "bracket",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9646,7 +9646,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9802,7 +9802,7 @@
           ],
           "stage": "pool",
           "time": "18:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-11-30",
@@ -9880,7 +9880,7 @@
           ],
           "stage": "bracket",
           "time": "08:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-01",
@@ -10166,7 +10166,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-01",
@@ -10322,7 +10322,7 @@
           ],
           "stage": "pool",
           "time": "12:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2024-12-01",
@@ -11035,9 +11035,7 @@
     "calendarId": null,
     "href": null
   },
-  "notes": [
-    "Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26)."
-  ],
+  "notes": [],
   "organizer": "USA Field Hockey",
   "place": "Naples, Fla.",
   "region": "national",

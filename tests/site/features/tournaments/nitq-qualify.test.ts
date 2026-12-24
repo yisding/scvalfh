@@ -13,7 +13,7 @@ import {
   eventModel,
 } from '../../../../src/site/features/tournaments/event/model/build-model';
 import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
-import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, resultStates } from '../../../../src/site/features/tournaments/event/qualify-view';
+import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, readsTwelve, resultStates } from '../../../../src/site/features/tournaments/event/qualify-view';
 import {
   festivalInfo,
   getFestival,
@@ -57,18 +57,18 @@ describe('the rule, on Brighton’s committed results', () => {
     ]);
     for (const d of divisions) {
       expect(d.teams.slice(0, 6).map((t) => t.how)).toEqual(['A', 'B', 'C', 'D', 'E', 'F'].map((p) => `1st in Pool ${p}`));
-      for (const t of d.teams.slice(6)) expect(t.how).toMatch(/^Won (2nd v 3rd|3rd v 2nd) crossover, \d+–\d+ v /);
+      for (const t of d.teams.slice(6)) expect(t.how).toMatch(/^Won the (2nd v 3rd|3rd v 2nd) crossover, \d+–\d+ v /);
     }
   });
 
   it('settles every team once the places are taken: SF Hawks U19 in, SF Hawks U16 (4th in its pool) not', () => {
     expect(qualifyStates(m).size).toBe(m.file.teams.length);
     const states = resultStates(m);
-    expect(states.get(teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', official: false, how: 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White' });
+    expect(states.get(teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', official: false, how: 'Won the 2nd v 3rd crossover, 4–1 v FDL U19 White' });
     expect(states.get(teamOf(m, 'SF Hawks U16', 1).id)).toEqual({ state: 'out', official: false, how: '4th in Pool E' });
     // U-19's one pool of four has no 4th v 4th crossover: its 4th is out once the 12 places are taken.
     expect(states.get(teamOf(m, 'Pinnacle Charcoal', 2).id)).toEqual({ state: 'out', official: false, how: '4th in Pool D' });
-    expect(states.get(teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', official: false, how: 'Lost 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
+    expect(states.get(teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', official: false, how: 'Lost the 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
   });
 
   it('counts a pool winner in before its 1st v 1st crossover is played, and a 2nd v 3rd side only once it is won', () => {
@@ -123,7 +123,8 @@ describe('USA Field Hockey’s lists', () => {
     for (const { site, m: model } of sites) {
       for (const d of model.file.divisions) {
         const listed = officialIds(model, d.key, lists);
-        if (!listed) continue;
+        // Read from the results only where they come to 12 (Fitchburg's twelve pools do not).
+        if (!listed || !readsTwelve(model, d.key)) continue;
         const derived = [...resultStates(model)].filter(([id, q]) => q.state === 'qualified' && model.teamById.get(id)!.divisionKey === d.key).map(([id]) => id);
         expect(new Set(derived), `${site.slug} ${d.short}`).toEqual(listed);
       }
@@ -162,6 +163,23 @@ describe('USA Field Hockey’s lists', () => {
     const twice = (a: string, b: string) => ({ ...listOf(a), teams: listOf(a).teams.map((n, i) => (i === (derived[0] === sfHawks.name ? 1 : 0) ? b : n)) });
     for (const [a, b] of [['SF Hawk', 'SF Hawkz'], ['SF Hawkz', 'SF Hawk']] as const) expect([...statesWith([twice(a, b)]).values()].some((q) => q.official), `${a}, ${b}`).toBe(false);
     for (const spelled of ['SF Hak', 'SF Hawks 2', 'Hawks']) expect([...statesWith([listOf(spelled)]).values()].some((q) => q.official), spelled).toBe(false);
+  });
+
+  it('names one of two teams with the same words by its whole name, and both where it names both', () => {
+    const [a, b] = m.file.teams.filter((t) => t.divisionKey === 1).map((t) => t.id) as [string, string];
+    const model = modelWith((f) => {
+      f.teams.find((t) => t.id === a)!.name = 'Rye FHA';
+      f.teams.find((t) => t.id === b)!.name = 'Rye FHA U16';
+    });
+    const listed = (...teams: string[]) => {
+      const ids = officialIds(model, 1, [{ age: 'U16', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams }]);
+      return ids && [...ids].sort();
+    };
+    expect(listed('Rye FHA')).toEqual([a]);
+    expect(listed('Rye FHA U16')).toEqual([b]);
+    expect(listed('Rye FHA', 'Rye FHA U16')).toEqual([a, b].sort());
+    // Neither one's whole name: which it means is not known, and the list is not used.
+    expect(listed('RYE-FHA')).toBeNull();
   });
 
   it('tie names by their words, whatever the age token and punctuation', () => {

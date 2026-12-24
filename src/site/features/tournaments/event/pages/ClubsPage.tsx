@@ -2,24 +2,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import ClubName from '../ClubName';
 import ClubSort from '../ClubSort';
+import { ageBeside } from '../team-row';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
-import TeamTieLinks from '../../archive/TeamTieLinks';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
-import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo } from '../../../../../store/tournaments/live-event-files';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
-import { NATIONAL_CLUBS_PATH } from '../../../../../domain/club-rating/national-club-teams';
-import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import EventChrome from '../EventChrome';
+import { eventHeading } from '../event-hub-view';
 import { eventModel } from '../model/build-model';
 
 /**
  * /tournaments/<series>/<edition>/clubs: every club with a team at a live event (DESIGN §35, §37): California's first
  * (Northern, then Southern, by this site's club region), then every other club A–Z. Each row: the club, its region
- * where known, its teams by division, their pool records added up, and the event's other clubs that are the same club
- * on this site (HTC's East Coast team and HTC CA link each other).
+ * where known, its teams by division and their pool records added up. A name leads to the club's one page (DESIGN
+ * §74.1).
  *
  * A club is the event's own name for it, matched to TourneyMachine's team names by hand
  * (data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team. Heading
@@ -28,10 +29,10 @@ import { eventModel } from '../model/build-model';
 export function clubsMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
-  const PAGE_TITLE = `${info.title} clubs`;
+  const PAGE_TITLE = `${eventHeading(eventModel(event))} clubs`;
   const view = buildClubIndexView(eventModel(event));
   const first = view.groups.some((g) => g.id !== 'all') ? ', California clubs first,' : ',';
-  const description = `The ${plural(view.clubs, 'club')} with teams at the ${getFestival(event).tournament.name} (${plural(view.teams, 'team')} in all)${first} each with its teams’ records and a page of every result. Unofficial.`;
+  const description = `The ${plural(view.clubs, 'club')} with teams at the ${eventHeading(eventModel(event))} (${plural(view.teams, 'team')} in all)${first} each with its teams and their records. Unofficial.`;
   return {
     title: PAGE_TITLE,
     description,
@@ -57,15 +58,6 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
         }
       />
       <ClubSort />
-      {HAS_NATIONAL_CLUBS ? (
-        <p className="sx-note">
-          Each club’s tournaments across this site are on{' '}
-          <Link href={NATIONAL_CLUBS_PATH} prefetch={false} className="sx-link">
-            National clubs
-          </Link>
-          .
-        </p>
-      ) : null}
       {view.groups.map((group) => (
         <section key={group.id} aria-labelledby={`clubs-${group.id}`} className="sx-section">
           <SectionHeader id={`clubs-${group.id}`} kicker={group.heading} meta={plural(group.clubs.length, 'club')} />
@@ -80,9 +72,7 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
                 data-teams-rank={club.teamsRank}
               >
                 <div className="flex flex-wrap items-baseline gap-x-3">
-                  <Link href={club.href} prefetch={false} className="sx-action font-semibold whitespace-normal">
-                    {club.name}
-                  </Link>{' '}
+                  <ClubName club={club} className={club.href === null ? 'font-semibold text-ink' : 'sx-action font-semibold whitespace-normal'} />{' '}
                   <span className="text-cell text-ink-2">
                     {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null, club.winRateWords]
                       .filter(Boolean)
@@ -100,29 +90,10 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
                           {' Following '}
                         </span>
                       </span>
-                      <span className="text-ink-2"> {team.divisionShort}</span>
+                      {ageBeside(team.name, team.divisionShort) ? <span className="text-ink-2"> {team.divisionShort}</span> : null}
                     </li>
                   ))}
                 </ul>
-                {club.squad ? (
-                  <p className="m-0 text-cell text-ink-2">
-                    <TeamTieLinks tie={club.squad} className="sx-action text-cell" />
-                  </p>
-                ) : null}
-                {club.site && club.siblings.length > 0 ? (
-                  <p className="m-0 text-cell text-ink-2">
-                    Also from {club.site.name}:{' '}
-                    {club.siblings.map((s, i) => (
-                      <span key={s.slug}>
-                        {i > 0 ? ', ' : null}
-                        <Link href={s.href} prefetch={false} className="sx-action text-cell">
-                          {s.name}
-                        </Link>{' '}
-                        ({s.divisions})
-                      </span>
-                    ))}
-                  </p>
-                ) : null}
               </li>
             ))}
           </ul>

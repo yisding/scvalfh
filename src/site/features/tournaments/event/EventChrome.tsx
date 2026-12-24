@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Children, Fragment, isValidElement } from 'react';
 
 import PageHeader from '../../../layout/PageHeader';
 import ExternalLink from '../../../ui/ExternalLink';
@@ -9,7 +10,8 @@ import EventFreshness from './EventFreshness';
 import { eventModel } from './model/build-model';
 
 /**
- * The head of every page of a live event (DESIGN §35 §6): the page's title and one meta line, the event's tab row
+ * The head of every page of a live event (DESIGN §35 §6): the page's title and one meta line, which on every page but
+ * the event's own starts with the event, its place and its dates; the event's tab row
  * (Overview · Schedule · one tab per division · Clubs; it scrolls sideways on a phone, `.sx-tabs`), and the
  * freshness line: when the scores were read, in ET and PT, and from where, with the client's "New scores are in"
  * notice beside it.
@@ -26,12 +28,16 @@ export interface EventChromeProps {
   event: FestivalKey;
 }
 
+/** The spans of a meta line, out of the fragment a page writes them in. */
+const pieces = (meta: React.ReactNode): React.ReactNode[] =>
+  Children.toArray(isValidElement<{ children?: React.ReactNode }>(meta) && meta.type === Fragment ? meta.props.children : meta);
+
 export function EventChrome({ title, meta, current, exact = true, event }: EventChromeProps) {
   const m = eventModel(event);
   const chrome = buildChrome(m);
   return (
     <>
-      <PageHeader title={title} meta={meta}>
+      <PageHeader title={title} meta={current === 'overview' ? meta : [...chrome.facts.map((fact) => <span key={fact}>{fact}</span>), ...pieces(meta)]}>
         <nav aria-label={m.event.navLabel} className="sx-print-hide">
           <ul className="sx-tabs">
             {chrome.tabs.map((tab) => (

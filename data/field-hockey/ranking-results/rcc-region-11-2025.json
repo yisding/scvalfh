@@ -600,7 +600,7 @@
           ],
           "stage": "pool",
           "time": "09:50",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-05-04",
@@ -652,7 +652,7 @@
           ],
           "stage": "pool",
           "time": "14:20",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U19",
@@ -723,9 +723,7 @@
     "calendarId": null,
     "href": null
   },
-  "notes": [
-    "Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26)."
-  ],
+  "notes": [],
   "organizer": "USA Field Hockey",
   "place": "Chula Vista, Calif.",
   "region": "national",

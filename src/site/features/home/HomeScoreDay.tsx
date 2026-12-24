@@ -1,3 +1,5 @@
+import { HAS_NATIONAL_CLUBS } from '../../../catalog/sports/features';
+import { NATIONAL_CLUBS_PATH } from '../../../domain/club-rating/national-club-teams';
 import AwardsNotice from './AwardsNotice';
 import EventNotice from './EventNotice';
 import FindYourTeam from './FindYourTeam';
@@ -23,7 +25,7 @@ export default function HomeScoreDay() {
           <EventNotice event="shootingstar" />
           <EventNotice event="nitq" />
           <EventNotice event="winterescape" />
-          <FindYourTeam index={getTeamSearchIndex()} />
+          <FindYourTeam index={getTeamSearchIndex()} clubSearch={HAS_NATIONAL_CLUBS ? NATIONAL_CLUBS_PATH : undefined} />
         </>
       }
     />

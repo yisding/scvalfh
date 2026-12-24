@@ -86,11 +86,12 @@ export function makeFamilyChecker(
     // The tournaments (DESIGN §57, §58), all on the root OG card: nested families, checked by full path. An edition's
     // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS;
     // tests/store/tournaments/tournaments-archive.test.ts for an archived edition's), so `…/<edition>/<page>` holds
-    // them and the divisions alone, live and archived, and `clubs/<club>` and `teams/<team>` are one level deeper.
+    // them and the divisions alone, live and archived, and `teams/<team>` is one level deeper. An event has no page for a
+    // club (DESIGN §74.1): nothing is under `clubs/`.
     nested('tournament series', /^tournaments\/[^/]+$/, expected.tournamentSeries);
     nested('tournament editions', /^tournaments\/[^/]+\/[^/]+$/, expected.tournamentEditions);
     nested('tournament pages', /^tournaments\/[^/]+\/[^/]+\/[^/]+$/, expected.tournamentPages);
-    nested('tournament clubs', /^tournaments\/[^/]+\/[^/]+\/clubs\/[^/]+$/, expected.tournamentClubs);
+    nested('tournament club pages', /^tournaments\/[^/]+\/[^/]+\/clubs\/[^/]+$/, []);
     nested('tournament teams', /^tournaments\/[^/]+\/[^/]+\/teams\/[^/]+$/, expected.tournamentTeams);
     // National clubs (DESIGN §59), on the root OG card: one page per club.
     family('national-clubs', expected.nationalClubs, { og: false });

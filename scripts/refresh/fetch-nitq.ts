@@ -44,6 +44,8 @@ import { contentKey } from '../../src/core/stable-json';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
 import { parseNitQualified } from '../../src/ingest/sources/usafh-nit-qualified';
+import { unclaimedTeams } from '../../src/domain/tournaments/national-club-registry';
+import { getNationalClubs } from '../../src/store/tournaments/national-clubs';
 import { runCliIfMain } from '../lib/cli';
 import { asPath, readFlags } from '../lib/flags';
 import type { FlagTable } from '../lib/flags';
@@ -220,6 +222,10 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
       next[site.slug] = before !== null && festivalContentKey(before) === festivalContentKey(file) ? before : file;
       const { games, finals } = festivalCounts(file);
       console.log(`fetch-nitq: ${site.slug}: ${file.divisions.length} divisions, ${file.teams.length} teams, ${finals} of ${games} games final`);
+      for (const { team, club } of unclaimedTeams(getNationalClubs(), 'nitq', file.teams.map((t) => t.name))) {
+        // An annotation on the run, which a person sees: the team is on no club's page until the club is listed for the season.
+        console.log(`::warning::fetch-nitq: ${site.slug}: no club of the season claims "${team}", which starts as ${club}'s teams do (data/field-hockey/national-clubs.json)`);
+      }
     } catch (err) {
       failed++;
       console.error(`FAILED: ${site.slug}: ${(err as Error).message}; its committed entry is kept`);

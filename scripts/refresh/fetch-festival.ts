@@ -39,6 +39,8 @@ import { FestivalFileSchema, festivalContentKey } from '../../src/domain/tournam
 import type { FestivalFile } from '../../src/domain/tournaments/event-file-schema';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
+import { unclaimedTeams } from '../../src/domain/tournaments/national-club-registry';
+import { getNationalClubs } from '../../src/store/tournaments/national-clubs';
 import { runCliIfMain } from '../lib/cli';
 import { asPath, readFlags } from '../lib/flags';
 import type { FlagTable } from '../lib/flags';
@@ -224,6 +226,9 @@ function finish(args: Args, previous: FestivalFile | null, file: FestivalFile): 
     `fetch-festival: ${validated.divisions.length} divisions, ${validated.teams.length} teams, ` +
       `${finals} of ${games} games final${live ? `, ${live} live` : ''}`,
   );
+  for (const { team, club } of unclaimedTeams(getNationalClubs(), args.event.dataName, validated.teams.map((t) => t.name))) {
+    console.warn(`fetch-festival: no club at this event claims "${team}", which starts as ${club}'s teams do (data/field-hockey/national-clubs.json)`);
+  }
   return writeIfChanged({
     out: args.out,
     dryRun: args.dryRun,

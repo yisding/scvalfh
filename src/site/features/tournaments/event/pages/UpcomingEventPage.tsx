@@ -7,15 +7,18 @@ import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metada
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { dateWithYear } from '../../../../../core/dates';
+import { compareNames } from '../../../../../core/name-order';
 import { plural } from '../../../../../core/words';
 import { datesWithYear } from '../../../../words/date-spans';
 import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '../../../../../domain/tournaments/upcoming-events';
 import { getClubEvents } from '../../../../../store/clubs/club-events';
 import { getClub } from '../../../../../store/clubs/clubs';
+import { nationalClubPath } from '../../../../../domain/club-rating/national-club-teams';
 import { CLUB_REGION_SITE_REGION } from '../../../../../domain/clubs/clubs-schema';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { editionOfUpcoming } from '../../../../../domain/tournaments/editions';
-import { lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
+import { nationalPageOfSiteClub } from '../../../../../store/tournaments/national-club-directory';
+import { editionHeading, lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
 import type { RegionId } from '../../../../../model/ids';
 
 /**
@@ -49,7 +52,8 @@ export function clubsHeading(siteRegions: ReadonlyArray<RegionId | null>): strin
 }
 
 /**
- * The site's clubs whose own pages say they enter the event, A–Z, with their pages: the club calendar's entrants
+ * The site's clubs whose own pages say they enter the event, A–Z, each by the name and at the page every tournament here
+ * gives it (DESIGN §74.1), else its /clubs one: the club calendar's entrants
  * (data/field-hockey/club-events.json, Northern California's) and the clubs the registry names itself.
  */
 function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalendar: boolean; fromRegistry: boolean } {
@@ -59,14 +63,15 @@ function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalenda
   const clubs = [...calendar, ...own]
     .map((slug) => {
       const club = getClub(slug);
+      const national = nationalPageOfSiteClub(slug);
       return {
         slug,
-        name: club?.name ?? slug,
-        href: `/clubs/${slug}`,
+        name: national?.name ?? club?.name ?? slug,
+        href: national ? nationalClubPath(national.slug) : `/clubs/${slug}`,
         siteRegion: club === undefined ? null : CLUB_REGION_SITE_REGION[club.region],
       };
     })
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => compareNames(a.name, b.name));
   return { clubs, fromCalendar: calendar.length > 0, fromRegistry: own.length > 0 };
 }
 
@@ -83,14 +88,15 @@ function clubsCredit(fromCalendar: boolean, fromRegistry: boolean): string {
 export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const e = UPCOMING_EVENTS[event];
+  const title = editionHeading(editionOfUpcoming(event));
   // The dates between the name and the venue: the copy gate holds every page to no 40-letter run of a club-tie quote,
   // and one quotes a player's profile listing "NFHCA Winter Escape Showcase Boombah Sports Complex, Sanford".
   const description = `The ${e.title}, ${datesWithYear(e.startDate, e.endDate)}, at the ${e.venue} in ${e.place}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
   return {
-    title: e.title,
+    title,
     description,
     alternates: { canonical: e.base },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: e.title, description, url: e.base },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: e.base },
   };
 }
 
@@ -105,7 +111,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   return (
     <div className="pb-section-lg">
       <PageHeader
-        title={e.title}
+        title={editionHeading(editionOfUpcoming(event))}
         meta={
           <>
             <span>{e.place}</span>
@@ -131,7 +137,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
             <p className="m-0">
               Last year’s results, every division’s pool tables and scores:{' '}
               <Link href={archived.path} prefetch={false} className="sx-action">
-                {archived.file.name}
+                {editionHeading(archived)}
               </Link>
               {e.lastEdition ? (
                 <>

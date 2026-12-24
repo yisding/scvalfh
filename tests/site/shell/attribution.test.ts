@@ -45,7 +45,7 @@ describe('the footer', () => {
     expect(html).toContain(`<span class="sx-stamp"><a href="/about#updates">Updated <time dateTime="${getFetchedAt()}">`);
   });
 
-  it('indexes the site in the header’s own words, then History, About and the corrections thread', () => {
+  it('indexes the site in the header’s own words, then the national clubs, History, About and the corrections thread', () => {
     const index = /<ul class="sx-foot-index" id="site-index">([\s\S]*?)<\/ul>/.exec(html);
     expect(index, 'the site index').not.toBeNull();
     const links = [...index![1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
@@ -54,6 +54,7 @@ describe('the footer', () => {
     }));
     expect(links).toEqual([
       ...TOP_LINKS.map((l) => ({ href: l.href, label: l.label })),
+      { href: '/national-clubs', label: 'National clubs' },
       { href: '/history/2025-26', label: 'History' },
       { href: '/about', label: 'About' },
       { href: DATA_CORRECTIONS_URL, label: 'Report an error' },

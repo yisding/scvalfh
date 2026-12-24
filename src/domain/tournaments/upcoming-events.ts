@@ -93,13 +93,13 @@ export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo
     venue: 'ESPN Wide World of Sports Complex',
     place: 'Kissimmee, Fla.',
     divisions: [
-      'U-10 Co-Ed (7v7)',
-      'U-12 Co-Ed (7v7)',
-      'U-14 Co-Ed (7v7)',
-      'U-14 Girls (7v7)',
-      'U-14 Girls (11v11)',
-      'U-16 Girls (11v11)',
-      'U-19 Girls (11v11)',
+      'U10 Co-Ed (7v7)',
+      'U12 Co-Ed (7v7)',
+      'U14 Co-Ed (7v7)',
+      'U14 Girls (7v7)',
+      'U14 Girls (11v11)',
+      'U16 Girls (11v11)',
+      'U19 Girls (11v11)',
     ],
     format: ['Five guaranteed games for every team, and at most six.'],
     hours: [
@@ -108,7 +108,7 @@ export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo
       { day: 'Sun Jan 24', hours: '8 AM – 7 PM ET' },
     ],
     hoursNotes: [
-      'Sunday’s end times by division: U-10 noon, U-12 4 PM, U-14 7v7 (co-ed and girls) 2 PM, U-14 11v11 5 PM, U-16 3 PM, U-19 5 PM ET.',
+      'Sunday’s end times by division: U10 noon, U12 4 PM, U14 7v7 (co-ed and girls) 2 PM, U14 11v11 5 PM, U16 3 PM, U19 5 PM ET.',
     ],
     coachList: { label: 'USA Field Hockey’s list', url: `${USAFH_PAGE}/college-coaches` },
     scheduleNote:

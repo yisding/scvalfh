@@ -18,7 +18,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   festivalClubOfTeam,
-  festivalClubSlugs,
   festivalClubs,
   getFestivalClubsFile,
 } from '../../../src/store/tournaments/live-event-files';
@@ -114,11 +113,10 @@ describe('the festival’s clubs in data/field-hockey/national-clubs.json', () =
     for (const c of raw.clubs) if (c.siteClub !== null) expect(getClub(c.siteClub), c.slug).toBeDefined();
   });
 
-  it('links the four clubs this site has a page for, and no false friend', () => {
+  it('links the four clubs this site has a page for, and no false friend: HTC of Connecticut is not HTC CA', () => {
     const linked = raw.clubs.filter((c) => c.siteClub !== null).map((c) => [c.slug, c.siteClub]);
     expect(linked).toEqual([
       ['hayward-hawks', 'hayward-hawks'],
-      ['htc-fhc', 'htc'],
       ['htc-ca', 'htc'],
       ['norcal-wolves', 'norcal-impact'],
       ['sf-hawks', 'sf-hawks'],
@@ -196,7 +194,6 @@ describe('the festival’s teams resolve to their clubs', () => {
     const names = resolved.clubs.map((c) => c.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
     expect(festivalClubs()).toEqual(resolved.clubs);
-    expect(festivalClubSlugs()).toEqual(slugs);
     expect(new Map(festivalClubOfTeam())).toEqual(resolved.clubOfTeam);
   });
 
@@ -232,6 +229,7 @@ describe('resolveFestivalClubs: the rules', () => {
   const club = (slug: string, name: string, match: string[]): FestivalCuratedClub => ({
     slug,
     name,
+    page: slug,
     match,
     region: null,
     california: false,

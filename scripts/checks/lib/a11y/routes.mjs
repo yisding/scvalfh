@@ -17,7 +17,7 @@ import { BASE, FIELD_HOCKEY, SPORT } from './build.mjs';
  */
 export const FEST_PATH = '/tournaments/festival/2026';
 export const STAR_PATH = '/tournaments/shootingstar/2026';
-/** Every live tournament edition: its first division, club and team page are loaded. */
+/** Every live tournament edition: its first division and team page are loaded. */
 const LIVE_EDITIONS = [FEST_PATH, STAR_PATH, '/tournaments/nitq-brighton/2027', '/tournaments/winter-escape/2027'];
 
 const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? null : [
@@ -51,7 +51,7 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/recruiting',
   // The tournaments (field hockey, DESIGN §57): the index and a series page; the festival's, Shooting Star's and the
   // Winter Escape's hub, schedule and club index; the NITQ season hub and Brighton's three; the Sunshine Showcase's
-  // pre-event page. A division, a club and a team page of each come from the sitemap.
+  // pre-event page. A division and a team page of each come from the sitemap.
   '/tournaments',
   '/tournaments/festival',
   '/tournaments/festival/2026',
@@ -68,16 +68,19 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/tournaments/winter-escape/2027/schedule',
   '/tournaments/winter-escape/2027/clubs',
   '/tournaments/sunshine-showcase/2027',
-  // The archive (DESIGN §44, §58): the index above holds last season's results; a past edition and division, a
-  // ranking-only edition and division and an archive-only series page.
+  // The archive (DESIGN §44, §58, §74.2): an archive-only series page; a past edition and division; a ranking-only
+  // edition; a division with a bracket and every place; and an edition of one division, whose page holds it.
   '/tournaments/cal-cup',
   '/tournaments/cal-cup/2026',
   '/tournaments/cal-cup/2026/u14-girls',
   '/tournaments/rcc-region-10/2026',
-  '/tournaments/rcc-region-10/2026/u14-girls',
-  // ---- national clubs (DESIGN §59): the index, an ordinary club (AGH), a joint squad (RUSH Devils) and a club with a
-  // page on /clubs (HTC CA).
+  '/tournaments/ncc/2026',
+  '/tournaments/ncc/2026/u14-girls',
+  '/tournaments/rcc-region-3/u14-2026',
+  // ---- national clubs (DESIGN §59, §74.3): the index, a club with titles and games ahead (WC Eagles), an ordinary one
+  // (AGH), a joint squad (RUSH Devils) and a club with a page on /clubs (HTC CA).
   '/national-clubs',
+  '/national-clubs/wc-eagles',
   '/national-clubs/agh',
   '/national-clubs/rush-devils',
   '/national-clubs/htc-ca',
@@ -136,10 +139,10 @@ export async function readRoutes() {
   // The freshman pages exist only in a build with the level (girls soccer, boys basketball): the hub, a league's
   // calendar and a game, each from the sitemap, none in any other build.
   const freshman = [locs.find((p) => p === '/freshman'), first('/freshman/game/'), locs.find((p) => /^\/freshman\/[^/]+$/.test(p))];
-  // Each live tournament edition's first division, club and team page (field hockey only): an edition's schedule and
+  // Each live tournament edition's first division and team page (field hockey only): an edition's schedule and
   // clubs pages share the division pages' folder and are fixed routes above, not a division.
   const division = (base) => locs.find((p) => p.startsWith(`${base}/`) && /^[^/]+$/.test(p.slice(base.length + 1)) && !/\/(schedule|clubs)$/.test(p));
-  const editions = LIVE_EDITIONS.flatMap((base) => [division(base), first(`${base}/clubs/`), first(`${base}/teams/`)]);
+  const editions = LIVE_EDITIONS.flatMap((base) => [division(base), first(`${base}/teams/`)]);
   // Another build: its fixed pages as its sitemap lists them, and the first per-league page of each family.
   const fixed = ROUTES ?? OTHER_BUILD_ROUTES.filter((p) => p === '/' || locs.includes(p));
   const perLeague = FIELD_HOCKEY ? [] : [first('/standings/'), first('/schedule/'), first('/playoffs/')];

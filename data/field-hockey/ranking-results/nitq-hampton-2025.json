@@ -654,7 +654,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-01-04",
@@ -940,7 +940,7 @@
           ],
           "stage": "pool",
           "time": "16:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-01-04",
@@ -1044,7 +1044,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-01-04",
@@ -2201,7 +2201,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-01-05",

@@ -17,7 +17,6 @@ import DivisionRoute, {
   generateStaticParams as divisionParamsRoute,
 } from '../../app/tournaments/[series]/[edition]/[division]/page';
 import ClubsRoute, { generateMetadata as clubsMetadataRoute, generateStaticParams as clubsParamsRoute } from '../../app/tournaments/[series]/[edition]/clubs/page';
-import ClubRoute, { generateMetadata as clubMetadataRoute, generateStaticParams as clubParamsRoute } from '../../app/tournaments/[series]/[edition]/clubs/[club]/page';
 import ScheduleRoute, {
   generateMetadata as scheduleMetadataRoute,
   generateStaticParams as scheduleParamsRoute,
@@ -44,9 +43,6 @@ export interface EditionRoutes {
   Division: (props: Props) => Promise<ReactElement>;
   divisionMetadata: (props: Props) => Promise<Metadata>;
   divisionParams: () => Array<{ division: string }>;
-  Club: (props: Props) => Promise<ReactElement>;
-  clubMetadata: (props: Props) => Promise<Metadata>;
-  clubParams: () => Array<{ club: string }>;
   Team: (props: Props) => Promise<ReactElement>;
   teamMetadata: (props: Props) => Promise<Metadata>;
   teamParams: () => Array<{ team: string }>;
@@ -76,9 +72,6 @@ export function editionRoutes(edition: TournamentEdition): EditionRoutes {
     Division: (props) => DivisionRoute(fill(props)),
     divisionMetadata: (props) => divisionMetadataRoute(fill(props)),
     divisionParams: () => own(divisionParamsRoute()),
-    Club: (props) => ClubRoute(fill(props)),
-    clubMetadata: (props) => clubMetadataRoute(fill(props)),
-    clubParams: () => own(clubParamsRoute()),
     Team: (props) => TeamRoute(fill(props)),
     teamMetadata: (props) => teamMetadataRoute(fill(props)),
     teamParams: () => own(teamParamsRoute()),

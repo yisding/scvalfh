@@ -368,7 +368,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-21",
@@ -807,7 +807,7 @@
           ],
           "stage": "crossover",
           "time": "07:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -989,7 +989,7 @@
           ],
           "stage": "crossover",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -1275,7 +1275,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -1353,7 +1353,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-21",
@@ -2120,7 +2120,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -2146,7 +2146,7 @@
           ],
           "stage": "pool",
           "time": "07:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -2250,7 +2250,7 @@
           ],
           "stage": "pool",
           "time": "10:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -2328,7 +2328,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -3364,7 +3364,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -3442,7 +3442,7 @@
           ],
           "stage": "pool",
           "time": "17:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -3494,7 +3494,7 @@
           ],
           "stage": "pool",
           "time": "19:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -3676,7 +3676,7 @@
           ],
           "stage": "pool",
           "time": "21:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -3702,7 +3702,7 @@
           ],
           "stage": "pool",
           "time": "21:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -4014,7 +4014,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-21",
@@ -4403,7 +4403,7 @@
           ],
           "stage": "pool",
           "time": "15:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-20",
@@ -4975,7 +4975,7 @@
           ],
           "stage": "pool",
           "time": "21:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2025-12-21",
@@ -5761,7 +5761,7 @@
     "href": null
   },
   "notes": [
-    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating."
+    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner)."
   ],
   "organizer": "USA Field Hockey",
   "place": "Ocean City, Md.",

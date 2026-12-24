@@ -4,9 +4,11 @@
  *
  * - **A live edition**: the event's own resolution (src/domain/tournaments/event-clubs.ts), curated clubs only. A team
  *   no curated club claims takes an automatic club there, and belongs to no national club.
- * - **An archived edition**: the registry's one rule with no event (`tieTeam`), only in a division the national club
- *   rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`): there every team name has been tied
- *   or listed by hand (§52.1). Every other archived team stays untied.
+ * - **An archived edition**: the club the team's own file ties it to by hand, one of this site's clubs (`club`, or
+ *   `joint`, §44.1, §51.3), in any division; else the registry's one rule with no event (`tieTeam`), in a division the
+ *   national club rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`), where every team name
+ *   has been tied or listed by hand (§52.1), and in the U8 to U12 ones, which the rating leaves out but a club's page does
+ *   not. A team of any other division (boys, adults) stays untied: 'Wolves U21' is not the Washington Wolves'.
  *
  * A team is tied to the club its name names: a club, a program of one (`programOf`) or a joint squad (`joint`). A page
  * is a ROOT club's: a program's teams show on its parent's page, under the program's name; a joint squad has its own
@@ -48,12 +50,15 @@ export interface NationalTeam {
   team: LiveTeamRef | ArchivedTeamRef;
 }
 
-/** The archived teams tied to a registry club: every team of a rated division the registry's rule ties. */
-export function archivedTies(file: NationalClubsFile, editions: readonly PastEdition[]): NationalTeam[] {
+/** 'U-10 Co-Ed', 'U12 (7v7)', 'U8 Mixed'. */
+const isYoungDivision = (name: string): boolean => /\bU-?(8|9|10|11|12)\b/i.test(name);
+
+/** The archived teams the registry's rule ties to a club: those of the divisions the rating reads, and of the youngest. */
+function ruledTies(file: NationalClubsFile, editions: readonly PastEdition[]): NationalTeam[] {
   const out: NationalTeam[] = [];
   for (const edition of editions) {
     for (const division of edition.divisions) {
-      if (!isRatedArchiveDivision(edition.id, division.name)) continue;
+      if (!isRatedArchiveDivision(edition.id, division.name) && !isYoungDivision(division.name)) continue;
       for (const t of division.teams) {
         const club = tieTeam(file, t.name).club;
         if (club !== null) out.push({ club, team: { kind: 'archive', edition, division, teamKey: t.key } });
@@ -61,6 +66,29 @@ export function archivedTies(file: NationalClubsFile, editions: readonly PastEdi
     }
   }
   return out;
+}
+
+/**
+ * The archived teams tied to a registry club, by hand or by the registry's rule. A program's name keeps the program
+ * ('NorCal Wolves', tied by hand to NorCal Impact); siteClubOfClubs fails the build where the two name different clubs.
+ */
+export function archivedTies(file: NationalClubsFile, editions: readonly PastEdition[]): NationalTeam[] {
+  const ruled = ruledTies(file, editions);
+  const ruledClub = new Map(ruled.map(({ club, team }) => [team.kind === 'archive' ? `${team.edition.id}/${team.division.slug}/${team.teamKey}` : '', club]));
+  const sites = siteClubOfClubs(file, ruled);
+  const clubOfSite = new Map([...sites].map(([club, site]) => [site, club]));
+  const squadOf = (joint: readonly string[]) => {
+    const members = joint.map((s) => clubOfSite.get(s));
+    return file.clubs.find((c) => c.joint && c.joint.members.length === members.length && members.every((m) => m !== undefined && c.joint!.members.includes(m)))?.slug;
+  };
+  return editions.flatMap((edition) =>
+    edition.divisions.flatMap((division) =>
+      division.teams.flatMap((t) => {
+        const club = ruledClub.get(`${edition.id}/${division.slug}/${t.key}`) ?? (t.club !== null ? clubOfSite.get(t.club) : t.joint ? squadOf(t.joint) : undefined);
+        return club === undefined ? [] : [{ club, team: { kind: 'archive' as const, edition, division, teamKey: t.key } }];
+      }),
+    ),
+  );
 }
 
 /**
@@ -122,27 +150,25 @@ export function teamEditionKey(t: NationalTeam['team']): string {
 }
 
 /**
- * The /clubs clubs (data/field-hockey/clubs.json) a joint squad is the squad of, in the squad's order: the clubs the
- * archive's own hand-checked ties name for the squad's tied teams (`joint`, DESIGN §51.3), else its members' `siteClub`
- * when every member has one; [] when neither says. Where both say, they must agree, and every archived team of the
- * squad must name the same clubs: a build that finds otherwise fails here (DESIGN §59.4).
+ * The /clubs club each registry club is, by registry slug (DESIGN §74.1): its `siteClub`, else the one club the
+ * archive's hand-checked ties (`club`, DESIGN §44.1) name for the teams the registry ties to it. Two registry clubs of
+ * one /clubs club, or two /clubs clubs named for one registry club, stop the build: a club has one page. A program takes
+ * no part: its page is its parent's.
  */
-export function squadSiteClubs(file: NationalClubsFile, teams: readonly NationalTeam[], squad: string): string[] {
-  const club = file.clubs.find((c) => c.slug === squad);
-  if (!club?.joint) return [];
-  const named = teams.flatMap((t) => {
-    if (t.club !== squad || t.team.kind !== 'archive') return [];
-    const row = t.team.division.teams.find((x) => x.key === (t.team as ArchivedTeamRef).teamKey)!;
-    return row.joint ? [row.joint] : [];
-  });
-  const members = club.joint.members.map((m) => file.clubs.find((c) => c.slug === m)?.siteClub);
-  const fromMembers = members.every((s) => s !== undefined) ? (members as string[]) : null;
-  const key = (list: readonly string[]) => [...list].sort().join('+');
-  for (const list of named) {
-    if (key(list) !== key(named[0]!)) throw new Error(`national-clubs: ${squad}'s archived teams name different clubs (${key(list)}, ${key(named[0]!)})`);
+export function siteClubOfClubs(file: NationalClubsFile, teams: readonly NationalTeam[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const claim = (club: string, site: string) => {
+    const other = [...out].find(([c, s]) => (c === club) !== (s === site));
+    if (other) throw new Error(`national-clubs: ${club} is ${site} and ${other[0]} is ${other[1]}: a club has one page`);
+    out.set(club, site);
+  };
+  for (const c of file.clubs) if (c.siteClub !== undefined && c.programOf === undefined) claim(c.slug, c.siteClub);
+  for (const t of teams) {
+    if (t.team.kind !== 'archive') continue;
+    const { division, teamKey } = t.team;
+    const tie = division.teams.find((x) => x.key === teamKey)!.club;
+    const club = file.clubs.find((c) => c.slug === t.club)!;
+    if (tie !== null && club.programOf === undefined && !club.joint) claim(t.club, tie);
   }
-  for (const s of members) {
-    if (s !== undefined && named.length > 0 && !named[0]!.includes(s)) throw new Error(`national-clubs: ${squad}'s member names siteClub ${s}, which its archived teams do not`);
-  }
-  return named[0] ? [...named[0]] : (fromMembers ?? []);
+  return out;
 }

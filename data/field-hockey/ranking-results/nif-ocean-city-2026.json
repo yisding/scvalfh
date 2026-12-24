@@ -394,7 +394,7 @@
           ],
           "stage": "pool",
           "time": "12:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -524,7 +524,7 @@
           ],
           "stage": "pool",
           "time": "07:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -680,7 +680,7 @@
           ],
           "stage": "bracket",
           "time": "09:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1180,7 +1180,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -1674,7 +1674,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1752,7 +1752,7 @@
           ],
           "stage": "pool",
           "time": "07:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1830,7 +1830,7 @@
           ],
           "stage": "pool",
           "time": "08:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1908,7 +1908,7 @@
           ],
           "stage": "pool",
           "time": "09:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -1986,7 +1986,7 @@
           ],
           "stage": "pool",
           "time": "09:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -2622,7 +2622,7 @@
           ],
           "stage": "pool",
           "time": "13:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -3246,7 +3246,7 @@
           ],
           "stage": "pool",
           "time": "11:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -3272,7 +3272,7 @@
           ],
           "stage": "pool",
           "time": "11:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -3350,7 +3350,7 @@
           ],
           "stage": "pool",
           "time": "12:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -3532,7 +3532,7 @@
           ],
           "stage": "pool",
           "time": "14:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -3882,7 +3882,7 @@
           ],
           "stage": "pool",
           "time": "13:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -3908,7 +3908,7 @@
           ],
           "stage": "pool",
           "time": "13:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -4116,7 +4116,7 @@
           ],
           "stage": "pool",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -4272,7 +4272,7 @@
           ],
           "stage": "pool",
           "time": "18:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -4506,7 +4506,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -4532,7 +4532,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -4792,7 +4792,7 @@
           ],
           "stage": "pool",
           "time": "15:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -5026,7 +5026,7 @@
           ],
           "stage": "bracket",
           "time": "16:20",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -5957,7 +5957,7 @@
           ],
           "stage": "pool",
           "time": "21:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -6035,7 +6035,7 @@
           ],
           "stage": "pool",
           "time": "15:40",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -6574,7 +6574,7 @@
     "href": null
   },
   "notes": [
-    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating."
+    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner)."
   ],
   "organizer": "USA Field Hockey",
   "place": "Ocean City, Md.",

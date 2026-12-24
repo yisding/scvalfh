@@ -29,9 +29,11 @@ export function loadNationalClubs(raw: unknown, hasClub?: (slug: string) => bool
   return file;
 }
 
-/** A club as one event's pages see it: the club's own entry with the event's overrides applied. */
+/** A club as one event's pages see it: its own entry, with the event's prefixes and team notes. */
 export interface EventClub {
   slug: string;
+  /** The club whose tournament page its teams are on: itself, or the club it is a program of (rootClub). */
+  page: string;
   name: string;
   /** Every prefix tried for it at the event: its own (less any another listed club takes there) and the event's. */
   match: string[];
@@ -55,6 +57,14 @@ export interface EventClubs {
   teams?: { name: string; club: string | null }[];
 }
 
+/**
+ * Whether a club is a California one as the registry has it: its state, its flag, or its page among this site's clubs
+ * (all Californian).
+ */
+export function isCaliforniaClub(c: Pick<NationalClub, 'state' | 'california' | 'siteClub'>): boolean {
+  return c.state === 'CA' || c.california === true || c.siteClub !== undefined;
+}
+
 /** The event's clubs, in its own order, with its overrides applied. Throws for an event the file does not have. */
 export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
   const e = file.events[event];
@@ -63,19 +73,24 @@ export function eventClubs(file: NationalClubsFile, event: string): EventClubs {
   const overrides = e.overrides ?? {};
   // An event's own prefix wins over the same prefix of another club it lists.
   const eventPrefixes = new Set(Object.values(overrides).flatMap((o) => o.match ?? []));
-  const clubs = e.clubs.map((slug): EventClub => {
+  const matchOf = (slug: string) => [...bySlug.get(slug)!.match.filter((m) => !eventPrefixes.has(m)), ...(overrides[slug]?.match ?? [])];
+  const programsHere = (slug: string) => e.clubs.filter((x) => bySlug.get(x)!.programOf === slug);
+  // A program's teams are its club's (the club's page has them all): under the club's name, and among its own where the
+  // event has both.
+  const clubs = e.clubs.filter((slug) => !e.clubs.includes(bySlug.get(slug)!.programOf ?? '')).map((slug): EventClub => {
     const c = bySlug.get(slug)!;
     const o = overrides[slug] ?? {};
     return {
       slug,
-      name: o.name ?? c.name,
-      match: [...c.match.filter((m) => !eventPrefixes.has(m)), ...(o.match ?? [])],
-      region: o.region !== undefined ? o.region : (c.region ?? null),
-      california: c.california ?? false,
+      page: c.programOf ?? slug,
+      name: bySlug.get(c.programOf ?? slug)!.name,
+      match: [slug, ...programsHere(slug)].flatMap(matchOf),
+      region: c.region ?? null,
+      california: isCaliforniaClub(c),
       norCal: c.norCal ?? false,
       siteClub: c.siteClub ?? null,
-      website: o.website !== undefined ? o.website : (c.website ?? null),
-      description: o.description !== undefined ? o.description : (c.description ?? null),
+      website: c.website ?? null,
+      description: c.description ?? null,
       ...(o.teamNotes ? { teamNotes: o.teamNotes } : {}),
       evidence: c.evidence ?? [],
     };
@@ -112,6 +127,19 @@ export function tieTeam(file: NationalClubsFile, team: string, event?: string): 
   let m = byEvent.get(key);
   if (!m) byEvent.set(key, (m = event === undefined ? globalMatcher(file) : eventMatcher(eventClubs(file, event))));
   return m(team);
+}
+
+/**
+ * The teams at an event that none of its clubs claims while a club of the registry would, by its own prefix (DESIGN
+ * §74.1): each a line for a refresh to print, never a tie. A name can start as another club's does ("Ambush" at the
+ * Winter Escape is not Charlotte Ambush), so a person adds the club to the event or a `teams` entry saying it is none.
+ */
+export function unclaimedTeams(file: NationalClubsFile, event: string, teams: readonly string[]): Array<{ team: string; club: string }> {
+  return [...new Set(teams)].flatMap((team) => {
+    if (tieTeam(file, team, event).via !== 'none') return [];
+    const { club, via } = tieTeam(file, team);
+    return club !== null && via === 'prefix' ? [{ team, club }] : [];
+  });
 }
 
 /** The club itself, or the club it is a program of. */

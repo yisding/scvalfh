@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { HAS_CLUB_RESULTS } from '../../../../catalog/sports/features';
+import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { instagramUrl } from '../../../../domain/links/instagram';
 import { plural } from '../../../../core/words';
 import { getClubInstagram } from '../../../../store/links/instagram';
-import { pastTeamsForClub } from '../../../../store/tournaments/past-results';
+import { nationalClubPath } from '../../../../domain/club-rating/national-club-teams';
+import { nationalPageOfSiteClub } from '../../../../store/tournaments/national-club-directory';
 import PageHeader from '../../../layout/PageHeader';
 import ExternalLink from '../../../ui/ExternalLink';
 import SectionHeader from '../../../ui/SectionHeader';
@@ -13,9 +14,9 @@ import { clubEventLines } from '../../club-calendar/calendar-view';
 import ClubTeams from '../../club-season/ClubTeams';
 import { clubLeagueView, withoutTeamRows } from '../../club-season/club-league-view';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
-import { buildClubResults } from '../../tournaments/archive/club-results';
-import TeamTieLinks from '../../tournaments/archive/TeamTieLinks';
-import { clubLiveEventLinks, nationalClubLinks } from '../club-links';
+import ClubTabs from '../../tournaments/clubs/ClubTabs';
+import { TOURNAMENT_KINDS } from '../../../../domain/clubs/club-events-schema';
+import TournamentCrumbs from '../../tournaments/crumbs/TournamentCrumbs';
 import { buildClubPageView } from '../club-view';
 import ClubPlayers from '../ClubPlayers';
 import ClubPrograms from '../ClubPrograms';
@@ -26,10 +27,11 @@ import ClubSources from '../ClubSources';
  * tracked player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs
  * and where that was read are true whether or not a public page names a player here.
  *
- * Source order is reading order: identity, the recruiting family's tabs with "Clubs" lit (the way back to /clubs, which
- * is not in the nav), what the club is and its links, the players from the tracked rosters, the club's teams and
- * programs, its recent results (§44, §51.3, §58: each team links its row on the division page), the tournaments and
- * leagues it hosts or is said to enter (§34), then where all of it comes from.
+ * Source order is reading order: identity, the way back to /clubs (which is not in the nav: a breadcrumb in field
+ * hockey's build, the recruiting family's tabs with "Clubs" lit in the others), what the club is and its links, the
+ * players from the tracked rosters, the club's teams and programs, the events it hosts or is said to enter (§34), then
+ * where all of it comes from. A club with a page of its tournaments (/national-clubs, §74.1) has the row of two tabs that
+ * page has, and everything about them is there.
  *
  * Privacy (DESIGN §17.2). Only players already on the tracked varsity rosters are named, each by the roster's own
  * spelling. A source's verbatim quote, an affiliation's basis and its confidence are not in the view
@@ -61,16 +63,15 @@ export function ClubPage({ slug }: { slug: string }) {
       <ClubPlayers view={view} underTeams={league?.underTeams} />
     </section>
   );
-  const events = clubEventLines(slug);
+  // A club with a page of its tournaments (/national-clubs, field hockey's alone) lists there what it plays next: here,
+  // the leagues, play days and sessions its pages say it runs or enters.
+  const tournaments = nationalPageOfSiteClub(slug);
+  const events = clubEventLines(slug, tournaments ? (e) => !TOURNAMENT_KINDS.has(e.kind) : undefined);
   const instagram = getClubInstagram(slug);
-  const links = [...clubLiveEventLinks(slug), ...nationalClubLinks(slug, view.name)];
-
-  // Last season's results (DESIGN §44): the club's teams at the archived editions, newest first, its joint squads'
-  // (§51.3) among them, each labelled with the other club.
-  const results = HAS_CLUB_RESULTS ? buildClubResults(pastTeamsForClub(slug), slug) : [];
 
   return (
     <div className="pb-section-lg">
+      {HAS_NATIONAL_CLUBS ? <TournamentCrumbs crumbs={[{ label: 'Clubs', href: '/clubs' }]} /> : null}
       <PageHeader
         title={view.name}
         meta={
@@ -85,11 +86,15 @@ export function ClubPage({ slug }: { slug: string }) {
           ) : undefined
         }
       >
-        <RecruitingTabs current="clubs" exact={false} />
+        {tournaments ? (
+          <ClubTabs tournaments={nationalClubPath(tournaments.slug)} players={`/clubs/${slug}`} current="players" />
+        ) : HAS_NATIONAL_CLUBS ? null : (
+          <RecruitingTabs current="clubs" exact={false} />
+        )}
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{view.description}</p>
-      {view.website || instagram || links.length > 0 ? (
+      {view.website || instagram ? (
         <ul className="sx-linkrow">
           {view.website ? (
             <li>
@@ -106,13 +111,6 @@ export function ClubPage({ slug }: { slug: string }) {
               </ExternalLink>
             </li>
           ) : null}
-          {links.map((link) => (
-            <li key={link.key}>
-              <Link href={link.href} prefetch={false} className="sx-action whitespace-normal">
-                {link.label}
-              </Link>
-            </li>
-          ))}
         </ul>
       ) : null}
 
@@ -136,44 +134,9 @@ export function ClubPage({ slug }: { slug: string }) {
         </section>
       ) : null}
 
-      {results.length > 0 ? (
-        <section aria-labelledby="last-season" className="sx-section">
-          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/tournaments#last-season', label: 'Club results' }} />
-          <ul className="m-0 list-none p-0">
-            {results.map((r) => (
-              <li key={r.key} className="min-w-0 border-b border-hairline py-2">
-                <Link href={r.teamHref} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
-                  {r.team}
-                </Link>{' '}
-                <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  {r.jointWith ? (
-                    <>
-                      <TeamTieLinks tie={{ clubs: r.jointWith, joint: true }} lead="Joint squad with" className="inline-flex min-h-6 items-center" />{' '}
-                    </>
-                  ) : null}
-                  <Link href={r.editionHref} prefetch={false} className="inline-flex min-h-6 items-center">
-                    {r.edition}
-                  </Link>{' '}
-                  <span>{r.division}</span> {r.record ? <span>{r.record}</span> : null}{' '}
-                  {r.finish ? <span className="font-semibold text-ink">{r.finish}</span> : null}{' '}
-                  {r.rosterHref ? (
-                    <Link href={r.rosterHref} prefetch={false} className="inline-flex min-h-6 items-center">
-                      <span>
-                        <span className="sr-only">{r.team}: </span>
-                        Roster
-                      </span>
-                    </Link>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       {events.length > 0 ? (
         <section aria-labelledby="events" className="sx-section">
-          <SectionHeader id="events" kicker="Tournaments and leagues" action={{ href: '/club-calendar', label: 'Club calendar' }} />
+          <SectionHeader id="events" kicker={tournaments ? 'Leagues and play days' : 'Tournaments and leagues'} action={{ href: '/club-calendar', label: 'Club calendar' }} />
           <ul className="sx-auto m-0 list-none p-0">
             {events.map((e) => (
               <li key={e.id} className="min-w-0 border-b border-hairline py-1.5">

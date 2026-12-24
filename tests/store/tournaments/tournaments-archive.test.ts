@@ -111,7 +111,10 @@ describe('no route collisions', () => {
     const divisions = files.flatMap((f) => f.divisions.map((d) => `${f.id}/${d.slug}`));
     expect(divisions).toHaveLength(265);
     for (const f of files) for (const d of f.divisions) expect(EDITION_STATIC_SEGMENTS as readonly string[], `${f.id}/${d.slug}`).not.toContain(d.slug);
-    expect(archiveDivisionParams()).toHaveLength(265 - 6);
+    // Six are the overlaps', and an edition of one division has no division page (DESIGN §74.2).
+    const pages = archiveEditions().filter((e) => e.file.divisions.length > 1).flatMap((e) => e.file.divisions.map((d) => `${e.path}/${d.slug}`));
+    expect(archiveDivisionParams().map((p) => `/tournaments/${p.series}/${p.edition}/${p.division}`).sort()).toEqual(pages.sort());
+    expect(pages).toHaveLength(265 - 6 - archiveEditions().filter((e) => e.file.divisions.length === 1).length);
   });
 });
 
@@ -125,24 +128,24 @@ describe('the archive series', () => {
       shootingstar: 'Shooting Star Thanksgiving',
       'winter-escape': 'NFHCA Winter Escape Showcase',
       'sunshine-showcase': 'Sunshine Showcase',
-      'nitq-collegeville': 'Indoor Qualifier: Collegeville',
-      'nitq-brighton': 'Indoor Qualifier: Brighton',
-      'nitq-ithaca': 'Indoor Qualifier: Ithaca',
-      'nitq-downingtown': 'Indoor Qualifier: Downingtown',
-      'nitq-meadowbrook': 'Indoor Qualifier: Meadowbrook',
-      'nitq-fitchburg': 'Indoor Qualifier: Fitchburg',
-      'nitq-state-college': 'Indoor Qualifier: State College',
-      'nitq-hampton': 'Indoor Qualifier: Hampton',
-      'nitq-charlotte': 'Indoor Qualifier: Charlotte',
-      'nitq-millersville': 'Indoor Qualifier: Millersville',
-      'nitq-york': 'Indoor Qualifier: York',
-      'nitq-virginia-beach': 'Indoor Qualifier: Virginia Beach',
-      'nitq-spring-city': 'Indoor Qualifier: Spring City',
+      'nitq-collegeville': 'NIT Qualifier, Collegeville',
+      'nitq-brighton': 'NIT Qualifier, Brighton',
+      'nitq-ithaca': 'NIT Qualifier, Ithaca',
+      'nitq-downingtown': 'NIT Qualifier, Downingtown',
+      'nitq-meadowbrook': 'NIT Qualifier, Meadowbrook',
+      'nitq-fitchburg': 'NIT Qualifier, Fitchburg',
+      'nitq-state-college': 'NIT Qualifier, State College',
+      'nitq-hampton': 'NIT Qualifier, Hampton',
+      'nitq-charlotte': 'NIT Qualifier, Charlotte',
+      'nitq-millersville': 'NIT Qualifier, Millersville',
+      'nitq-york': 'NIT Qualifier, York',
+      'nitq-virginia-beach': 'NIT Qualifier, Virginia Beach',
+      'nitq-spring-city': 'NIT Qualifier, Spring City',
       'bafha-mens-league': 'BAFHA men’s league',
       'cal-cup': 'Cal Cup',
-      'nitq-lock-haven': 'Indoor Qualifier: Lock Haven',
-      'nitq-louisville': 'Indoor Qualifier: Louisville',
-      'nitq-monroeville': 'Indoor Qualifier: Monroeville',
+      'nitq-lock-haven': 'NIT Qualifier, Lock Haven',
+      'nitq-louisville': 'NIT Qualifier, Louisville',
+      'nitq-monroeville': 'NIT Qualifier, Monroeville',
       'cape-ann-winter-classic': 'Cape Ann Winter Classic',
       'h2o-holiday-hockey': 'H2O Holiday Hockey',
       'hcrp-holiday-hockey': 'HCRP Holiday Hockey',
@@ -166,8 +169,8 @@ describe('the archive series', () => {
       'rcc-region-8s': 'Regional Club Championship, Region 8S',
       'rcc-region-9': 'Regional Club Championship, Region 9',
       'stanford-6s': 'Stanford 6s',
-      'nit-u14': 'U-14 National Indoor Tournament',
-      'nit-u16': 'U-16 National Indoor Tournament',
+      'nit-u14': 'National Indoor Tournament, U14',
+      'nit-u16': 'National Indoor Tournament, U16',
       'usa-gold-cup': 'USA Gold Cup',
     });
     expect(named).toHaveLength(48);
@@ -186,10 +189,11 @@ describe('the archive series', () => {
     expect(archiveSeriesOf([])).toEqual([]);
   });
 
-  it('label an edition by its year, with the age groups its name gives', () => {
-    const f = (id: string, name: string) => ({ id, name, start: '2026-05-01' });
-    expect(archiveEditionLabel(f('rcc-region-3-u14-2026', '2026 Regional Club Championship, Region 3 (U-14)'))).toBe('2026 (U-14)');
-    expect(archiveEditionLabel(f('cal-cup-2026', '2026 Cal Cup'))).toBe('2026');
+  it('label an edition by its year, with the age groups its name gives, and a qualifier’s by its season', () => {
+    const f = (series: string, id: string, name: string) => ({ id, series, name, start: '2026-05-01' });
+    expect(archiveEditionLabel(f('rcc-region-3', 'rcc-region-3-u14-2026', '2026 Regional Club Championship, Region 3 (U-14)'))).toBe('2026 (U14)');
+    expect(archiveEditionLabel(f('cal-cup', 'cal-cup-2026', '2026 Cal Cup'))).toBe('2026');
+    expect(archiveEditionLabel(f('nitq-brighton', 'nitq-brighton-2026', '2026 NITQ, Brighton'))).toBe('2025–26');
   });
 });
 

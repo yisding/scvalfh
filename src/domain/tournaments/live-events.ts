@@ -25,7 +25,7 @@
  */
 
 import { NITQ_SITE_EDITION, editionOfFestivalKey, editionPath, nitqSeasonEdition } from './editions';
-import type { NitqSite } from './nitq-season';
+import { nitqSiteName, type NitqSite } from './nitq-season';
 
 export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq', 'winterescape'] as const;
 export type FestivalEventId = (typeof FESTIVAL_EVENT_IDS)[number];
@@ -138,7 +138,7 @@ export interface FestivalEventInfo {
   /**
    * What the organizer's rules say of a placement game level at the end: 'shoot-out' (USA Field Hockey's regulations
    * D.4 for the festival, its indoor regulations D.b.viii for the NITQ, and Shooting Star's packet), so a level final
-   * score reads "Tied — shoot-out" with no winner, the shoot-out not being posted; 'unstated' where the rules say
+   * score reads "Shoot-out, result not posted" with no winner, the shoot-out not being posted; 'unstated' where the rules say
    * nothing of it (the Winter Escape's club packet), so the row shows the level score and names no way it is settled.
    */
   placementTie: 'shoot-out' | 'unstated';
@@ -337,8 +337,8 @@ export function nitqSiteEvent(
     ...nitq,
     site: site.slug,
     base: editionPath(`nitq-${site.slug}`, NITQ_SITE_EDITION),
-    title: `Indoor Qualifier: ${site.city}`,
-    short: `National Indoor Tournament Qualifier in ${site.city}`,
+    title: nitqSiteName(site.city),
+    short: `NIT Qualifier in ${site.city}`,
     navLabel: `NITQ ${site.city}`,
     tournamentId: tournament.id,
     noticeMeta: `${site.place} · ${dates(site.startDate, site.endDate)}`,

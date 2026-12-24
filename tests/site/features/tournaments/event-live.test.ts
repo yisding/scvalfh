@@ -3,8 +3,8 @@
  * EventLiveWindow.tsx): a game the feed has in progress is called live only while the
  * event's 10-minute refreshes are running (src/domain/tournaments/event-crons.ts shortRefreshWindows), by the reader's
  * clock. Here: the clock, driven with a fake browser; that every live word and in-progress score ships hidden behind
- * `data-fest-live-only`, beside the words that stand without it; that the stylesheet shows one or the other; and that
- * the committed events, once over, carry no clock and no live word at all.
+ * `data-fest-live-only`, beside the words that stand without it, on the event's pages and on a club's page; that the
+ * stylesheet shows one or the other; and that the committed events, once over, carry no clock and no live word at all.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,12 +13,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import ClubNextSection from '../../../../src/site/features/tournaments/clubs/ClubNextSection';
 import EventGameList from '../../../../src/site/features/tournaments/event/EventGameList';
 import { NowOrNext } from '../../../../src/site/features/tournaments/event/LiveWords';
 import { PlacementBox } from '../../../../src/site/features/tournaments/event/PlacementBracket';
 import TeamGameList from '../../../../src/site/features/tournaments/event/TeamGameList';
 import { buildEventModel } from '../../../../src/site/features/tournaments/event/model/build-model';
-import { gameRow } from '../../../../src/site/features/tournaments/event/model/game-rows';
+import { byDayAndSlot, gameRow } from '../../../../src/site/features/tournaments/event/model/game-rows';
 import { placementGame } from '../../../../src/site/features/tournaments/event/model/placement-bracket';
 import { teamCard } from '../../../../src/site/features/tournaments/event/model/team-card';
 import { teamGame } from '../../../../src/site/features/tournaments/event/model/team-games';
@@ -31,7 +32,7 @@ import {
   type LiveWindow,
   type LiveWindowEnv,
 } from '../../../../src/site/features/tournaments/event/live-window';
-import { liveWindowsOf } from '../../../../src/site/features/tournaments/event/pages/EventLayout';
+import { liveWindowsOf } from '../../../../src/site/features/tournaments/event/live-windows-of';
 import { shortRefreshWindows } from '../../../../src/domain/tournaments/event-crons';
 import {
   getFestival,
@@ -221,18 +222,51 @@ describe('a game in progress on the pages', () => {
     expect(render(createElement(NowOrNext, { live: false }))).toBe('Next');
   });
 
+  it('a club’s page (its Next): the game is under its start time, and "Live" and the score so far are live-only', () => {
+    const row = teamGame(m, livePool, teamId);
+    const days = byDayAndSlot([livePool], () => row);
+    const next = (windows: string | null) => ({
+      kind: 'live' as const,
+      key: m.base,
+      anchor: 'festival-2026',
+      event: m.event.id,
+      name: m.event.title,
+      href: m.base,
+      when: 'Nov 26–28, 2026',
+      place: null,
+      start: m.file.tournament.startDate,
+      status: 'Day 1 of 3',
+      slugs: [row.team.slug],
+      teams: [],
+      games: 1,
+      days,
+      rows: [],
+      fresh: { stamp: 's', url: `${m.base}/clubs`, read: 'Thu 3:42 PM ET', source: m.file.tournament.resultsUrl, windows },
+    });
+    const page = createElement(ClubNextSection, { club: row.team.clubName, next: { events: [next('0-1')], undated: [], datesRead: null } });
+    const html = render(page);
+    expect(html).toContain(`<span data-fest-live-only="">${row.score}</span>`);
+    expect(shown(html, true)).toMatch(/\bLive\b/);
+    expect(shown(html, false)).not.toMatch(/\bLive\b/);
+    expect(shown(html, false)).not.toContain(row.score);
+    expect(shown(html, false)).toContain(days[0]!.slots[0]!.clocks);
+  });
+
   it('no component writes "Live" or "Now" from a status outside LiveWords and the gated spots', () => {
-    const dir = path.join(REPO, 'src/site/features/tournaments/event');
-    for (const file of ['TeamCard.tsx', 'pages/TeamPage.tsx', 'pages/ClubPage.tsx']) {
-      const src = readFileSync(path.join(dir, file), 'utf8');
-      expect(src, file).not.toMatch(/'Now'/);
-      expect(src, file).toContain('<NowOrNext live=');
+    const dir = path.join(REPO, 'src/site/features/tournaments');
+    const source = (file: string) => readFileSync(path.join(dir, file), 'utf8');
+    for (const file of ['event/TeamCard.tsx', 'event/pages/TeamPage.tsx']) {
+      expect(source(file), file).not.toMatch(/'Now'/);
+      expect(source(file), file).toContain('<NowOrNext live=');
     }
+    // A club's page prints its games with the event's own list and starts the event's own clock.
+    expect(source('clubs/ClubNextSection.tsx')).not.toMatch(/'(?:Now|Live)'|>\s*(?:Now|Live)\b/);
+    expect(source('clubs/ClubNextSection.tsx')).toContain('<EventLiveWindow windows={e.fresh.windows} />');
   });
 });
 
-/** Every tournament with pages: the two events, and each NITQ site posted (DESIGN §49.8). */
-const ALL_KEYS: FestivalKey[] = ['festival', 'shootingstar', ...nitqSites().map((s) => s.key)];
+/** Every tournament with pages: the three events, and each NITQ site posted (DESIGN §49.8). */
+const ALL_KEYS: FestivalKey[] = ['festival', 'shootingstar', 'winterescape', ...nitqSites().map((s) => s.key)];
 
 describe('the stylesheet and the layout', () => {
   const css = readFileSync(path.join(REPO, 'app/globals.css'), 'utf8');
@@ -252,7 +286,7 @@ describe('the stylesheet and the layout', () => {
     }
   });
 
-  it('both events are over: every game is final, so no page has a live word and no layout a clock', async () => {
+  it('the 2026 festival and Shooting Star are over: every game is final, so no page has a live word and no layout a clock', async () => {
     // The last refresh of each event (2026-11-28 and 2026-11-29) left every game final. Should a later season's
     // refresh run through this suite mid-event, the structural tests above still hold; this one is the 2026 record.
     for (const event of ALL_KEYS) {

@@ -2,7 +2,7 @@
 import { EN_DASH } from '../../../../../core/words';
 import type { FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import { clockET, weekdayET, whenET } from '../event-time';
+import { clockET, dayPartsET, whenET } from '../event-time';
 import type { EventModel, TeamRef } from './event-model';
 import { divisionHref, fieldName, gameAnchor, teamRef } from './event-model';
 import { crossoverLabel } from './game-rows';
@@ -17,11 +17,11 @@ export interface TeamGameModel {
   number: string;
   kind: FestivalGame['kind'];
   status: FestivalGame['status'];
-  /** 'Thu'. */
-  day: string;
+  /** ['Thu', 'Nov 26']. */
+  day: readonly [weekday: string, date: string];
   /** '8:00 AM'. */
   time: string;
-  /** 'Sat 9:00 AM ET'. */
+  /** 'Sat Nov 28, 9:00 AM ET'. */
   when: string;
   field: string;
   /** The team this row reads from. */
@@ -31,7 +31,7 @@ export interface TeamGameModel {
   chip: ChipLetter | null;
   /** '2–1', own goals first, for a live or final game. */
   score: string | null;
-  /** 'Tied — shoot-out', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
+  /** 'Shoot-out, result not posted', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
   note: string | null;
   bracketHref: string | null;
   /** The link's word: 'Finals', or the NITQ's 'Crossovers' (src/domain/tournaments/live-events.ts placementNouns). */
@@ -61,7 +61,7 @@ export function teamGame(m: EventModel, game: FestivalGame, teamId: string): Tea
     number: game.number,
     kind: game.kind,
     status: game.status,
-    day: weekdayET(game.startUtc),
+    day: dayPartsET(game.startUtc),
     time: clockET(game.startUtc),
     when: whenET(game.startUtc),
     field: fieldName(m, game.fieldId),

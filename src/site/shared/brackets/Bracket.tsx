@@ -29,13 +29,15 @@ import BracketRounds from './BracketRounds';
  * A cell is one sentence for a screen reader; the drawn lines are hidden from it. A cell whose game
  * has a page is one link to it (an anchor cannot hold another, so its names are then plain text and
  * its extra links sit in the note row above the cell's link); without a game page a registry team's
- * name is a pointer-only link to its team page.
+ * name is a pointer-only link to its team page, and a side with an `href` to that.
  */
 export interface TieLineModel {
   /** A registry team's slug: its logo, the pin hook, and the team link when the cell has no game page. */
   slug?: string | null;
   /** What the line prints: 'Los Gatos', 'Christopher or St. Ignatius', 'TBD'. */
   name: React.ReactNode;
+  /** The page a side with no registry `slug` links to: a club team's club (an archived tournament's bracket). */
+  href?: string | null;
   /** Printed as `#1`; null prints none. */
   seed?: number | null;
   /** A final's figure (or the missing-score dash); undefined prints no score cell. */
@@ -94,6 +96,7 @@ export interface BracketProps {
 function TieLine({ line, linkTeam }: { line: TieLineModel; linkTeam: boolean }) {
   const team = line.slug ? getTeamBySlug(line.slug) : undefined;
   // A place still open may name two teams ("Point Loma or Olympian"): it wraps instead of being cut.
+  const href = team ? `/teams/${team.slug}` : line.href;
   const nameClass = line.open ? 'sx-game-name py-1 leading-5 font-normal whitespace-normal text-ink-2' : 'sx-game-name';
   return (
     <div
@@ -106,10 +109,10 @@ function TieLine({ line, linkTeam }: { line: TieLineModel; linkTeam: boolean }) 
       {/* The spaces between the line's parts are for the page's plain text (a search snippet): "Mitty #6 1", not
           "Mitty#61". The line is a flex row, which draws none of them. */}
       {team ? <TeamMonogram team={team} size={24} /> : null}{' '}
-      {team && linkTeam ? (
+      {href && linkTeam ? (
         // Pointer-only: the lines are hidden from a screen reader (the cell's sentence speaks), so the
         // link stays out of the tab order. `prefetch={false}`: a bracket is a dozen of these.
-        <Link href={`/teams/${team.slug}`} prefetch={false} tabIndex={-1} className={`${nameClass} sx-teamlink`}>
+        <Link href={href} prefetch={false} tabIndex={-1} className={`${nameClass} sx-teamlink`}>
           {line.name}
         </Link>
       ) : (

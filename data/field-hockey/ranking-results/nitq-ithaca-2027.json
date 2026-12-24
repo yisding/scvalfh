@@ -342,7 +342,7 @@
           ],
           "stage": "bracket",
           "time": "11:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-19",
@@ -2201,7 +2201,7 @@
           ],
           "stage": "pool",
           "time": "13:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -2331,7 +2331,7 @@
           ],
           "stage": "pool",
           "time": "14:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -2513,7 +2513,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",
@@ -2825,7 +2825,7 @@
           ],
           "stage": "bracket",
           "time": "19:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-12-20",

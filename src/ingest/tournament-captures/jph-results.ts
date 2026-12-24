@@ -104,7 +104,7 @@ export function assembleJphEdition(config: JphEditionConfig, pages: ReadonlyMap<
   if (dates[0] !== config.start || dates.at(-1) !== config.end) {
     throw new Error(`${config.id}: its games are ${dates[0]} to ${dates.at(-1)}, the config says ${config.start} to ${config.end}`);
   }
-  const notes = ['Captured as an input to the national club rating. A forfeit is listed with no score, and a friendly counts toward no rating.'];
+  const notes = ['A forfeit is listed with no score.'];
   if (capturedOn <= config.end) {
     notes.unshift(`The season is under way: these are the scores posted by ${dateWithYear(capturedOn)}, and its last games are on ${dateWithYear(config.end)}.`);
   }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import NitqQualified from '../NitqQualified';
 import PlacementBracket from '../PlacementBracket';
 import { buildDivisionView } from '../division-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
@@ -10,26 +9,26 @@ import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import { festivalInfo, festivalDivisionSlugs, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo, festivalDivisionSlugs } from '../../../../../store/tournaments/live-event-files';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
-import { qualifiedByDivision } from '../qualify-view';
 import EventChrome from '../EventChrome';
+import { eventHeading } from '../event-hub-view';
 import EventGameList from '../EventGameList';
 import EventPoolTable from '../EventPoolTable';
 import { eventModel } from '../model/build-model';
 
 /**
  * /tournaments/<series>/<edition>/<division>: one division of a live event (DESIGN §35, §37): its pools in
- * TourneyMachine's order, its placement games laid out as TourneyMachine draws them, and every game by day and time
- * slot.
+ * TourneyMachine's order, its placement games laid out as TourneyMachine draws them (a qualifier's by what they decide,
+ * DESIGN §74.4), first once one has been played, and every game by day and time slot.
  *
  * One static page per division of the event's file; the static siblings (schedule, clubs, teams) take precedence, and
  * the schema refuses those words as division slugs. Another sport's build has no params and `dynamicParams = false`
  * makes every segment a 404.
  *
- * Heading outline: h1 (the division's feed name) → h2 Pools (→ h3 per pool strip) → h2 Finals (→ h3 per
- * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
+ * Heading outline: h1 (the division's feed name) → h2 Finals (→ h3 per column), after the pools until one is played → h2
+ * Pools (→ h3 per pool strip) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
  */
 
 export function divisionStaticParams(event: FestivalKey): { division: string }[] {
@@ -41,8 +40,8 @@ export function divisionMetadata(event: FestivalKey, division: string): Metadata
   // No notFound() here: the page itself 404s (the club page's pattern).
   if (!view) return { title: 'Division not found' };
   const info = festivalInfo(event);
-  const title = `${view.name} at the ${info.short}`;
-  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
+  const title = `${view.name} at the ${eventHeading(eventModel(event))}`;
+  const description = `${title}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
     title,
     description,
@@ -55,8 +54,73 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
   const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
   if (!view) notFound();
-  // The NITQ's: this age group's teams gone on to the NIT (DESIGN §49.7).
-  const qualified = m.event.qualifying ? (qualifiedByDivision(m).find((d) => d.slug === view.slug) ?? null) : null;
+
+  const pools = (
+    <section aria-labelledby="pools" className="sx-section">
+      <SectionHeader id="pools" kicker="Pools" meta={plural(view.pools.length, 'pool')} />
+      {view.poolsOnlyNote ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.poolsOnlyNote}</p> : null}
+      {view.pools.map((pool) => (
+        <div key={pool.id} className="mt-4">
+          <SectionHeader strip id={pool.anchor} kicker={pool.name} meta={pool.status} />
+          <EventPoolTable pool={pool} />
+        </div>
+      ))}
+      {m.event.tiebreak === 'usafh' ? (
+        <p className="sx-note">
+          In TourneyMachine’s order: points (3 for a win, 1 for a tie), then wins, goal difference, goals for and the
+          head-to-head result. Teams level on the first four share a rank (“=1”):{' '}
+          {/* The festival's level teams were seen listed A–Z (DESIGN §35.5); the NITQ's pages list level teams in
+              their own order (Pool A at 0-0: Texas Pride Red first), so no order is claimed there (§49.3). */}
+          {m.event.id === 'festival' ? 'TourneyMachine lists them alphabetically.' : 'TourneyMachine’s order among them settles nothing.'}{' '}
+          <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+            How ties are broken
+          </Link>
+        </p>
+      ) : m.event.tiebreak === 'points' ? (
+        <p className="sx-note">
+          In TourneyMachine’s order. The event’s club packet gives no points or tiebreak order, so teams level on
+          points share a rank (“=1”) here.{' '}
+          <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+            About these tables
+          </Link>
+        </p>
+      ) : (
+        <p className="sx-note">
+          In TourneyMachine’s order: points (3 for a win, 1 for a tie), then the head-to-head result, goal difference
+          and goals allowed. Goal difference counts at most 8 goals a game, the event’s rule, so it can differ from
+          GF less GA. Teams level on all four share a rank (“=1”).{' '}
+          <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+            How ties are broken
+          </Link>
+        </p>
+      )}
+    </section>
+  );
+
+  const bracketLink = view.bracket ? (
+    <li>
+      <a href="#bracket" className="sx-action">
+        {placementNouns(m.event).title}
+      </a>
+    </li>
+  ) : null;
+
+  const bracket = view.bracket ? (
+    <section aria-labelledby="bracket" className="sx-section">
+      <SectionHeader id="bracket" kicker={placementNouns(m.event).title} meta={plural(view.bracket.reduce((n, c) => n + c.games.length, 0), 'game')} />
+      {view.finalsSummary ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.finalsSummary}</p> : null}
+      <PlacementBracket columns={view.bracket} label={`${view.short} ${placementNouns(m.event).many}`} through={view.through} />
+      {view.bracketUrl ? (
+        <p className="sx-note">
+          The same games on{' '}
+          <ExternalLink href={view.bracketUrl} arrow={false}>
+            TourneyMachine’s bracket page
+          </ExternalLink>
+          .
+        </p>
+      ) : null}
+    </section>
+  ) : null;
 
   return (
     <div className="pb-section-lg">
@@ -70,25 +134,13 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
       />
       <nav aria-label="On this page" className="sx-print-hide">
         <ul className="sx-linkrow">
+          {view.bracketPlayed ? bracketLink : null}
           <li>
             <a href="#pools" className="sx-action">
               Pools
             </a>
           </li>
-          {view.bracket ? (
-            <li>
-              <a href="#bracket" className="sx-action">
-                {placementNouns(m.event).title}
-              </a>
-            </li>
-          ) : null}
-          {qualified ? (
-            <li>
-              <a href="#qualified" className="sx-action">
-                Qualified
-              </a>
-            </li>
-          ) : null}
+          {view.bracketPlayed ? null : bracketLink}
           <li>
             <a href="#schedule" className="sx-action">
               Schedule
@@ -97,64 +149,9 @@ export function DivisionPage({ event, division }: { event: FestivalKey; division
         </ul>
       </nav>
 
-      <section aria-labelledby="pools" className="sx-section">
-        <SectionHeader id="pools" kicker="Pools" meta={plural(view.pools.length, 'pool')} />
-        {view.poolsOnlyNote ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.poolsOnlyNote}</p> : null}
-        {view.pools.map((pool) => (
-          <div key={pool.id} className="mt-4">
-            <SectionHeader strip id={pool.anchor} kicker={pool.name} meta={pool.status} />
-            <EventPoolTable pool={pool} />
-          </div>
-        ))}
-        {m.event.tiebreak === 'usafh' ? (
-          <p className="sx-note">
-            In TourneyMachine’s order: points (3 for a win, 1 for a tie), then wins, goal difference, goals for and the
-            head-to-head result. Teams level on the first four share a rank (“=1”):{' '}
-            {/* The festival's level teams were seen listed A–Z (DESIGN §35.5); the NITQ's pages list level teams in
-                their own order (Pool A at 0-0: Texas Pride Red first), so no order is claimed there (§49.3). */}
-            {m.event.id === 'festival' ? 'TourneyMachine lists them alphabetically.' : 'TourneyMachine’s order among them settles nothing.'}{' '}
-            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
-              How ties are broken
-            </Link>
-          </p>
-        ) : m.event.tiebreak === 'points' ? (
-          <p className="sx-note">
-            In TourneyMachine’s order. The event’s club packet gives no points or tiebreak order, so teams level on
-            points share a rank (“=1”) here.{' '}
-            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
-              About these tables
-            </Link>
-          </p>
-        ) : (
-          <p className="sx-note">
-            In TourneyMachine’s order: points (3 for a win, 1 for a tie), then the head-to-head result, goal difference
-            and goals allowed. Goal difference counts at most 8 goals a game, the event’s rule, so it can differ from
-            GF less GA. Teams level on all four share a rank (“=1”).{' '}
-            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
-              How ties are broken
-            </Link>
-          </p>
-        )}
-      </section>
-
-      {view.bracket ? (
-        <section aria-labelledby="bracket" className="sx-section">
-          <SectionHeader id="bracket" kicker={placementNouns(m.event).title} meta={plural(view.bracket.reduce((n, c) => n + c.games.length, 0), 'game')} />
-          {view.finalsSummary ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.finalsSummary}</p> : null}
-          <PlacementBracket columns={view.bracket} label={`${view.short} ${placementNouns(m.event).many}`} />
-          {view.bracketUrl ? (
-            <p className="sx-note">
-              The same games on{' '}
-              <ExternalLink href={view.bracketUrl} arrow={false}>
-                TourneyMachine’s bracket page
-              </ExternalLink>
-              .
-            </p>
-          ) : null}
-        </section>
-      ) : null}
-
-      {qualified ? <NitqQualified divisions={[qualified]} listUrl={m.event.qualifying!.listUrl} /> : null}
+      {view.bracketPlayed ? bracket : null}
+      {pools}
+      {view.bracketPlayed ? null : bracket}
 
       <section aria-labelledby="schedule" className="sx-section">
         <SectionHeader id="schedule" kicker="Schedule" meta={`${plural(view.games, 'game')} · times ET`} />

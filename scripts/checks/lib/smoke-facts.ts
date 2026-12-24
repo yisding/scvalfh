@@ -16,7 +16,7 @@ import { HOME_PAGE_PATH } from '../../../src/catalog/sports/home';
 import { gameIdToParam } from '../../../src/domain/games/game-id';
 import { getSnapshot } from '../../../src/store/season/snapshot';
 import { archiveDivisionParams } from '../../../src/store/tournaments/archive';
-import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../../src/store/tournaments/live-event-files';
+import { festivalDivisionSlugs, festivalTeamSlugs } from '../../../src/store/tournaments/live-event-files';
 import { readNationalArchive } from '../../../src/store/tournaments/national-club-archive';
 import { nationalTeamsAndPages } from '../../../src/store/tournaments/national-club-directory';
 import { builtEditions, builtSeries, liveEditions } from '../../../src/store/tournaments/tournaments';
@@ -42,13 +42,13 @@ type Counts = Record<(typeof COUNT_FIELDS)[number], number | string>;
 
 /**
  * The pages under /tournaments (DESIGN §57, §58): the index, each series and edition; for each live edition its
- * schedule, club index, divisions, clubs and teams; and the divisions of each archived edition. None in a build without
- * them.
+ * schedule, club index, divisions and teams; and the divisions of each archived edition with two or more. None in a
+ * build without them.
  */
 function tournamentPages(): number {
   if (builtEditions().length === 0) return 0;
   const live = liveEditions().map(
-    ({ festivalKey }) => 2 + festivalDivisionSlugs(festivalKey).length + festivalClubSlugs(festivalKey).length + festivalTeamSlugs(festivalKey).length,
+    ({ festivalKey }) => 2 + festivalDivisionSlugs(festivalKey).length + festivalTeamSlugs(festivalKey).length,
   );
   return 1 + builtSeries().length + builtEditions().length + live.reduce((n, pages) => n + pages, 0) + archiveDivisionParams().length;
 }

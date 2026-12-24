@@ -1,7 +1,5 @@
-import Link from 'next/link';
 
 import ExternalLink from '../../../ui/ExternalLink';
-import { FESTIVAL_EVENTS } from '../../../../domain/tournaments/live-events';
 import type { FestivalKey } from '../../../../domain/tournaments/event-keys';
 import type { HubViewModel } from './event-hub-view';
 import type { EventModel } from './model/event-model';
@@ -39,7 +37,7 @@ function FestivalAbout({ resultsUrl, infoUrl, minutes }: { resultsUrl: string; i
       <p>
         Pool tables are in TourneyMachine’s order: 3 points for a win, 1 for a tie, then matches won, goal
         difference and goals for. Teams still level share a rank (“=1”). TourneyMachine does not post shoot-outs,
-        so a final decided by one shows “Tied — shoot-out”, with no winner.
+        so a final decided by one shows “Shoot-out, result not posted”, with no winner.
       </p>
       <p>
         While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
@@ -53,9 +51,8 @@ function FestivalAbout({ resultsUrl, infoUrl, minutes }: { resultsUrl: string; i
  * The National Indoor Tournament Qualifier's "About these results" (DESIGN §49): where the results come from (the
  * tournament's TourneyMachine pages: its JSON feed is closed), what the qualifier is (USA Field Hockey's NITQ page) and
  * USA Field Hockey's indoor regulations as they bear on the pages: game length (E.b), points and the tiebreak order
- * (D.a, D.b), a crossover level at the end (D.b.viii). How a team goes on to the NIT is the "Qualified for the NIT"
- * section's (src/site/features/tournaments/event/qualify-view.ts): 12 per age group per site, as USA Field Hockey's
- * lists show.
+ * (D.a, D.b), a crossover level at the end (D.b.viii). How a team goes on to the NIT is said under the page's status line
+ * (NitqQualified.tsx).
  */
 function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; infoUrl: string; rulesUrl: string | null }) {
   return (
@@ -63,16 +60,12 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
       <p className="m-0">
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where USA Field Hockey posts them. This is one of USA Field Hockey’s fourteen regional{' '}
-        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U-16 and U-19 girls’
-        teams; 12 teams of each age group at each site go to the NIT in February (see “Qualified for the NIT”, and{' '}
-        <Link href={FESTIVAL_EVENTS.nitq.base} prefetch={false}>
-          every site
-        </Link>
-        ). Times are Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
+        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U16 and U19 girls’
+        teams. Times are Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
       </p>
       <p className="m-0">
         Each division plays pools, then crossovers between paired pools. TourneyMachine does not post shoot-outs, so a
-        crossover decided by one shows “Tied — shoot-out”, with no winner.
+        crossover decided by one shows “Shoot-out, result not posted”, with no winner.
       </p>
       <p>
         Pool tables are in TourneyMachine’s order. USA Field Hockey’s{' '}

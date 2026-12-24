@@ -22,12 +22,11 @@ import { validateData } from '../../core/schema-primitives';
 import type { PastJoins } from '../../domain/tournaments/past-editions';
 import { checkPastEditions } from '../../domain/tournaments/past-editions';
 import type {
-  PastDivision,
   PastEdition,
   PastMissingFile,
-  PastTeam,
 } from '../../domain/tournaments/past-results-schema';
-import { PastMissingFileSchema, loadPastEdition, teamClubSlugs } from '../../domain/tournaments/past-results-schema';
+import type { ArchiveEditionKey } from '../../domain/tournaments/redirects';
+import { PastMissingFileSchema, loadPastEdition } from '../../domain/tournaments/past-results-schema';
 import { cannotRead, jsonNamesIn, readBuildJson, readOnFirstCall } from '../build-file';
 import { getClubEvents } from '../clubs/club-events';
 import { getClub } from '../clubs/clubs';
@@ -58,14 +57,14 @@ export function readPastEditions(root: string, joins: PastJoins = SITE_JOINS): P
 }
 
 /**
- * Each edition file's id and series under `root`, read without the schema: what next.config.ts' redirects need at
- * config time (src/domain/tournaments/redirects.ts clubResultsRedirects, DESIGN §58.5). The build reads and checks the
- * files whole (readPastEditions), so a bad file still fails it. [] when the folder is not there.
+ * What scripts/bundler/print-redirects.ts asks of a folder's files under `root`, read at config time without the schema:
+ * each edition's id and series, and its division when it has one alone.
  */
-export function readPastEditionKeys(root: string): Array<{ id: string; series: string }> {
-  return (jsonNamesIn(root, PAST_RESULTS_DIR) ?? []).map((f) => {
-    const { id, series } = readBuildJson(READER, root, `${PAST_RESULTS_DIR}/${f}`) as { id: string; series: string };
-    return { id, series };
+export function readArchiveEditionKeys(root: string, folder: string): ArchiveEditionKey[] {
+  return (jsonNamesIn(root, folder) ?? []).map((f) => {
+    const e = readBuildJson(READER, root, `${folder}/${f}`) as Pick<PastEdition, 'id' | 'series' | 'start' | 'end' | 'capturedOn' | 'divisions'>;
+    const [only, ...others] = e.divisions;
+    return { id: e.id, series: e.series, onlyDivision: only && others.length === 0 ? only.slug : null, ended: e.capturedOn > (e.end ?? e.start) };
   });
 }
 
@@ -86,10 +85,6 @@ const MISSING: PastMissingFile =
     ? validateData('past-results-missing', PastMissingFileSchema, missingRaw)
     : EMPTY_MISSING;
 
-export function getPastEdition(id: string): PastEdition | undefined {
-  return getPastEditions().find((e) => e.id === id);
-}
-
 /** The events whose last edition published no results we found. */
 export function getPastMissing(): PastMissingFile {
   return MISSING;
@@ -106,21 +101,4 @@ export function pastEditionForCalendarEvent(calendarId: string): { edition: Past
     .filter((e) => e.next.calendarId === calendarId)
     .at(-1);
   return previous ? { edition: previous, relation: 'previous' } : null;
-}
-
-export interface PastClubTeam {
-  edition: PastEdition;
-  division: PastDivision;
-  team: PastTeam;
-}
-
-/** Every archived team a club entered, its joint squads' included, in edition order, then division order, then name. */
-export function pastTeamsForClub(club: string): PastClubTeam[] {
-  const out: PastClubTeam[] = [];
-  for (const edition of getPastEditions()) {
-    for (const division of edition.divisions) {
-      for (const team of division.teams) if (teamClubSlugs(team).includes(club)) out.push({ edition, division, team });
-    }
-  }
-  return out;
 }

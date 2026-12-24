@@ -82,7 +82,7 @@
           ],
           "stage": "pool",
           "time": "19:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -212,7 +212,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -732,7 +732,7 @@
           ],
           "stage": "pool",
           "time": "08:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -810,7 +810,7 @@
           ],
           "stage": "pool",
           "time": "08:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -966,7 +966,7 @@
           ],
           "stage": "pool",
           "time": "09:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -1564,7 +1564,7 @@
           ],
           "stage": "pool",
           "time": "11:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -2006,7 +2006,7 @@
           ],
           "stage": "pool",
           "time": "12:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -2188,7 +2188,7 @@
           ],
           "stage": "pool",
           "time": "13:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -2864,7 +2864,7 @@
           ],
           "stage": "pool",
           "time": "15:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -3150,7 +3150,7 @@
           ],
           "stage": "pool",
           "time": "16:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -3358,7 +3358,7 @@
           ],
           "stage": "pool",
           "time": "17:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -3696,7 +3696,7 @@
           ],
           "stage": "pool",
           "time": "18:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -4346,7 +4346,7 @@
           ],
           "stage": "pool",
           "time": "21:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-27",
@@ -4502,7 +4502,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -4684,7 +4684,7 @@
           ],
           "stage": "pool",
           "time": "07:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5022,7 +5022,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5048,7 +5048,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5074,7 +5074,7 @@
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5360,7 +5360,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5412,7 +5412,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5438,7 +5438,7 @@
           ],
           "stage": "pool",
           "time": "12:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -5932,7 +5932,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -6452,7 +6452,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -6504,7 +6504,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -9715,7 +9715,7 @@
           ],
           "stage": "pool",
           "time": "09:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10027,7 +10027,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10053,7 +10053,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10079,7 +10079,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10313,7 +10313,7 @@
           ],
           "stage": "pool",
           "time": "14:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10365,7 +10365,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -10755,7 +10755,7 @@
           ],
           "stage": "pool",
           "time": "19:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -11015,7 +11015,7 @@
           ],
           "stage": "pool",
           "time": "20:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -11171,7 +11171,7 @@
           ],
           "stage": "pool",
           "time": "21:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -11483,7 +11483,7 @@
           ],
           "stage": "pool",
           "time": "07:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -11509,7 +11509,7 @@
           ],
           "stage": "pool",
           "time": "07:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -11795,7 +11795,7 @@
           ],
           "stage": "pool",
           "time": "09:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -12393,7 +12393,7 @@
           ],
           "stage": "pool",
           "time": "11:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -12419,7 +12419,7 @@
           ],
           "stage": "pool",
           "time": "11:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -12575,7 +12575,7 @@
           ],
           "stage": "pool",
           "time": "12:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -13459,7 +13459,7 @@
           ],
           "stage": "pool",
           "time": "15:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -13745,7 +13745,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -13927,7 +13927,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",
@@ -14031,7 +14031,7 @@
           ],
           "stage": "pool",
           "time": "16:45",
-          "winner": 0
+          "winner": null
         }
       ],
       "name": "U-19 Girls Tiers",
@@ -17104,7 +17104,7 @@
           ],
           "stage": "pool",
           "time": "21:15",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -17573,7 +17573,7 @@
           ],
           "stage": "pool",
           "time": "11:30",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-02-28",
@@ -17963,7 +17963,7 @@
           ],
           "stage": "pool",
           "time": "10:45",
-          "winner": 0
+          "winner": null
         },
         {
           "date": "2026-03-01",

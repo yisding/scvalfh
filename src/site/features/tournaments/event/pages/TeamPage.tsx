@@ -2,30 +2,34 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import ClubName from '../ClubName';
 import FollowButton from '../FollowButton';
 import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
+import { NOTHING_AHEAD, aheadWords } from '../ahead-words';
+import { withAge } from '../team-row';
 import { buildTeamView } from '../event-team-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import { festivalInfo, festivalTeamSlugs, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalInfo, festivalTeamSlugs } from '../../../../../store/tournaments/live-event-files';
 import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import EventChrome from '../EventChrome';
+import { eventHeading, statusLine } from '../event-hub-view';
 import EventPoolTable from '../EventPoolTable';
 import { opponentWords } from '../model/sides';
 import { eventModel } from '../model/build-model';
 
 /**
  * /tournaments/<series>/<edition>/teams/<team>: one team at a live event (DESIGN §35, §37): its record, points and pool
- * place, its next game, every game it plays with result chips, its pool table with the team marked, and where its final
- * pool place sends it; links to its club, its division and TourneyMachine. Under the header, the club's hometown,
- * description and website, as on the club's page (../event-club-view.ts clubProfile).
+ * place, its next game, every game it plays with result chips, its pool table with the team marked, and, until it is in
+ * that game, where its final pool place sends it. The line under its name leads to its division and its club's one page (DESIGN §74.1); under the
+ * header, the club's hometown, description and website, as on that page (../club-profile.ts).
  *
  * One static page per team of the event's file (`<division>-<name>` slugs: team names repeat across divisions). Heading
  * outline: h1 → h2 Games → h2 the pool → h2 Placement. The division's tab is lit (`aria-current="true"`). Field
@@ -43,10 +47,10 @@ export function teamMetadata(event: FestivalKey, team: string): Metadata {
   if (!view) return { title: 'Team not found' };
   const info = festivalInfo(event);
   const { card } = view;
-  const title = `${card.team.name} (${card.team.divisionShort}) at the ${info.short}`;
+  const title = `${withAge(card.team.name, card.team.divisionShort)} at the ${eventHeading(m)}`;
   const standing = card.record ? `${card.record}${card.place ? `, ${card.place.words} in ${card.team.poolName}` : ''}` : `${card.team.poolName}, no result yet`;
   const finals = m.file.games.some((g) => g.kind === 'placement') ? `, the pool table and the ${placementNouns(info).many}` : ' and the pool table';
-  const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${getFestival(event).tournament.name}: ${standing}. Every game with time and field${finals}. Unofficial.`;
+  const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${eventHeading(m)}: ${standing}. Every game with time and field${finals}. Unofficial.`;
   return {
     title,
     description,
@@ -59,10 +63,12 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
   const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildTeamView(team, m) : null;
   if (!view) notFound();
-  const hasFinals = m.file.games.some((g) => g.kind === 'placement');
   const { card } = view;
+  const ahead = aheadWords(card);
+  // A game after the pools that has the team in it is among its games: what is left to say is where its place may send it.
+  const openPath = card.placementAhead || card.fedAhead !== null || (view.path.entries.length === 0 && card.next !== null);
   const summary = [
-    card.record ? `${card.record}, ${plural(card.pts, 'pt')}` : 'No result yet',
+    card.record ?? 'No result yet',
     card.place ? `${card.place.words} in ${card.team.poolName}${card.place.final ? ', final' : ''}` : null,
   ].filter(Boolean);
 
@@ -82,9 +88,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
             </span>
             <span>{card.team.poolName}</span>
             <span>
-              <Link href={card.team.clubHref} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
-                {card.team.clubName}
-              </Link>
+              <ClubName club={{ name: card.team.clubName, href: card.team.clubHref }} className={card.team.clubHref ? 'sx-link inline-flex min-h-6 items-center' : undefined} />
             </span>
             {view.club.region ? <span>{view.club.region}</span> : null}
           </>
@@ -93,7 +97,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
       {/* The club's one-sentence description, as on its club page. */}
       {view.club.description ? <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">{view.club.description}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={festivalEventOf(event)} />
+        <FollowButton slug={card.team.slug} name={withAge(card.team.name, card.team.divisionShort)} event={festivalEventOf(event)} />
         {view.club.website ? (
           <ExternalLink href={view.club.website} className="sx-action">
             Club website
@@ -109,32 +113,26 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
       <dl className="mt-3 mb-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body">
         <dt className="text-ink-2">Record</dt>
         <dd className="m-0 text-ink">{summary.join(' · ')}</dd>
-        <dt className="text-ink-2">
-          <NowOrNext live={card.next?.status === 'live'} />
-        </dt>
-        <dd className="m-0 text-ink">
-          {card.next
-            ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
-            : card.placementAhead
-              ? `A ${event === 'festival' ? 'Saturday ' : ''}${placementNouns(m.event).one}, set by its place in the pool (below)`
-              : card.fedAhead
-                ? `A ${placementNouns(m.event).one}, set by its result in ${card.fedAhead} (below)`
-                : card.last
-                  ? 'No more games on the schedule'
-                  : 'No games on the schedule'}
-        </dd>
+        {statusLine(m).complete && ahead === NOTHING_AHEAD ? null : (
+          <>
+            <dt className="text-ink-2">
+              <NowOrNext live={card.next?.status === 'live'} />
+            </dt>
+            <dd className="m-0 text-ink">{card.next ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}` : ahead}</dd>
+          </>
+        )}
         {card.qualify ? (
           <>
-            <dt className="text-ink-2">NIT</dt>
+            <dt className="text-ink-2">Qualifying</dt>
             <dd className="m-0 text-ink" data-nit-qualify={card.qualify.state}>
               {card.qualify.state === 'qualified' ? (
                 <>
-                  <strong className="font-semibold text-win-ink">Qualified</strong> · {card.qualify.how}
+                  <strong className="font-semibold text-win-ink">Qualified for the National Indoor Tournament</strong> · {card.qualify.how}
                 </>
               ) : card.qualify.state === 'out' ? (
-                `Did not qualify · ${card.qualify.how}`
+                `Did not qualify for the National Indoor Tournament · ${card.qualify.how}`
               ) : (
-                'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify'
+                (card.qualify.how ?? 'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify for the National Indoor Tournament')
               )}
             </dd>
           </>
@@ -152,7 +150,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
         <EventPoolTable pool={view.pool} />
       </section>
 
-      {hasFinals ? (
+      {m.file.games.some((g) => g.kind === 'placement') && openPath ? (
         <section aria-labelledby="placement" className="sx-section">
           <SectionHeader
             id="placement"
@@ -163,23 +161,6 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
         </section>
       ) : null}
 
-      <ul className="sx-linkrow mt-6">
-        <li>
-          <Link href={card.team.clubHref} prefetch={false} className="sx-action">
-            {card.team.clubName} at the {event === 'festival' ? 'festival' : 'tournament'}
-          </Link>
-        </li>
-        <li>
-          <Link href={view.divisionHref} prefetch={false} className="sx-action">
-            {card.team.divisionShort} division
-          </Link>
-        </li>
-        <li>
-          <ExternalLink href={view.resultsUrl} className="sx-action">
-            TourneyMachine
-          </ExternalLink>
-        </li>
-      </ul>
     </div>
   );
 }
