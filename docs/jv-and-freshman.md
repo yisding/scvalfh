@@ -214,6 +214,8 @@ or two si.com games equally near one MaxPreps game, is never used; nor is a si.c
 basketball score where neither side has more than two points: si.com carries 2-0 for games MaxPreps scores 31-25 and
 43-33, so it says only who won. On 2026-10-05 si.com filled 7
 scores, added 12 games (mostly PCAL, where MaxPreps had one JV score) and disagreed on 3.
+Three basketball schools (KIPP Esperanza, Apostles Lutheran and Granada Islamic) have a si.com JV team page and no games
+page, so the team page's "si.com JV page" link goes to the first (`jvSblivePageUrl` in `src/domain/levels/jv-teams.ts`).
 Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SOURCES.md` §1.7):
 
 - **Corrections** (`src/domain/levels/jv-corrections.ts`, before the merge, by contest id): field hockey names 24 MaxPreps JV

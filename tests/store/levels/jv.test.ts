@@ -12,7 +12,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { jvDiffersNote } from '../../../src/site/features/levels/jv';
 import { buildTeamJvView } from '../../../src/site/features/levels/jv-view';
@@ -26,6 +26,7 @@ import {
   JV_SBLIVE_PATHS,
   JV_SLUG_BY_SBLIVE_ID,
   jvMaxprepsScheduleUrl,
+  jvSblivePageUrl,
   jvSbliveGamesUrl,
   jvSbliveTeamId,
 } from '../../../src/domain/levels/jv-teams';
@@ -119,6 +120,26 @@ describe('the si.com JV team map', () => {
       if (!p) continue;
       expect(p).toMatch(/^\d+-[a-z0-9-]+-jv$/);
       expect(JV_SLUG_BY_SBLIVE_ID.get(jvSbliveTeamId(slug)!)).toBe(slug);
+    }
+  });
+
+  it('links a team’s games on si.com, or the team’s own page where si.com has no games page for it', async () => {
+    const carmel = jvSbliveGamesUrl('carmel');
+    expect(jvSblivePageUrl('carmel', carmel)).toBe(carmel);
+    expect(jvSblivePageUrl('carmel', null)).toBeNull();
+    vi.stubEnv('SCVAL_SPORT', 'basketball');
+    vi.resetModules();
+    try {
+      const teams = await import('../../../src/domain/levels/jv-teams');
+      for (const slug of ['kipp-esperanza', 'apostles-lutheran', 'granada-islamic']) {
+        const games = teams.jvSbliveGamesUrl(slug);
+        expect(games, slug).toMatch(/\/teams\/\d+-[a-z-]+-jv\/games$/);
+        expect(`${teams.jvSblivePageUrl(slug, games)}/games`).toBe(games);
+        expect(teams.jvSblivePageUrl(slug, null)).toBeNull();
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
     }
   });
 

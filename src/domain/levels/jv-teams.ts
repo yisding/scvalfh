@@ -482,6 +482,25 @@ export function jvSbliveGamesUrl(slug: TeamSlug): string | null {
   return path ? `${SBLIVE_WEB}/teams/${path}/games` : null;
 }
 
+/**
+ * The JV teams with no games page on si.com, only a team page: their games address leads to si.com's national statistics
+ * page (read 2026-12-24).
+ */
+const JV_SBLIVE_NO_GAMES_PAGE: ReadonlySet<TeamSlug> = new Set(
+  bySport<readonly TeamSlug[]>({
+    'field-hockey': [],
+    soccer: [],
+    basketball: ['kipp-esperanza', 'apostles-lutheran', 'granada-islamic'],
+    volleyball: [],
+    'val-soccer': [],
+  }),
+);
+
+/** The JV team's si.com page to link: its games, or the team's own page where si.com has no games page for it. */
+export function jvSblivePageUrl(slug: TeamSlug, gamesUrl: string | null): string | null {
+  return JV_SBLIVE_NO_GAMES_PAGE.has(slug) ? (gamesUrl?.replace(/\/games$/, '') ?? null) : gamesUrl;
+}
+
 /** si.com JV team id → registry slug: the only way a si.com JV side becomes one of our teams. */
 export const JV_SLUG_BY_SBLIVE_ID: ReadonlyMap<string, TeamSlug> = new Map(
   TEAMS.flatMap((t) => {
