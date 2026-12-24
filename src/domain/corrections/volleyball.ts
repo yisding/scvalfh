@@ -171,6 +171,99 @@ export const VOLLEYBALL_LEDGER: FixtureLedger = {
         url: 'https://www.maxpreps.com/ca/volleyball/match/saint-francis-mountain-view-vs-st-ignatius-college-preparatory-san-francisco/11-4-2026/?c=1e7da4b4-8ccf-40e5-ad6c-ef8d61adc614',
       },
     },
+    // Eight first-round matches of the CCS brackets, Sat Oct 31. MaxPreps has the round's other matches at a
+    // host's gym, and these at a neutral site; the seeds are those of its own bracket pages.
+    {
+      dateKey: '2026-10-31',
+      home: 'st-ignatius',
+      away: 'palo-alto',
+      sources: { maxpreps: 'fa37edc3-c050-4490-b8e9-12014d9629f1' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so St. Ignatius, the No. 3 seed, hosted Palo Alto, the No. 6 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'mitty',
+      away: 'sacred-heart-cathedral',
+      sources: { maxpreps: '13b17b1a-b954-44ef-b8e6-1f98b2ffccb3' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Archbishop Mitty, the No. 1 seed, hosted Sacred Heart Cathedral, the No. 8 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'cupertino',
+      away: 'mountain-view',
+      sources: { maxpreps: 'e431a239-5f18-42cc-981b-a9ac00661b38' },
+      host: {
+        source: 'The NFHS Network has the match on Cupertino High School’s channel, and CCS plays the rounds before the finals at home sites (Cupertino was the No. 7 seed, Mountain View the No. 10); MaxPreps lists the match at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/cupertino-high-school-cupertino-ca/gama0b54d7d60',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'los-altos',
+      away: 'hollister',
+      sources: { maxpreps: '84bc9863-e9d5-4825-9810-d5d0912f6f04' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Los Altos, the No. 8 seed, hosted Hollister, the No. 9 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'saratoga',
+      away: 'mills',
+      sources: { maxpreps: 'b1920d69-2e20-4ff9-ac88-29a907f96f2f' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Saratoga, the No. 5 seed, hosted Mills, the No. 12 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'riordan',
+      away: 'soledad',
+      sources: { maxpreps: '32c609d0-6bd9-4b2d-baa8-9078518e3898' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Archbishop Riordan, the No. 4 seed, hosted Soledad, the No. 13 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'stevenson',
+      away: 'seaside',
+      sources: { maxpreps: '29563386-02eb-4dba-9376-2f5e7bc5e4f2' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Stevenson, the No. 7 seed, hosted Seaside, the No. 10 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    {
+      dateKey: '2026-10-31',
+      home: 'monte-vista-christian',
+      away: 'half-moon-bay',
+      sources: { maxpreps: '45e6a752-e81d-4f16-9702-5e43c913b685' },
+      host: {
+        source: 'CCS plays the rounds before the finals at home sites, so Monte Vista Christian, the No. 8 seed, hosted Half Moon Bay, the No. 9 seed; MaxPreps lists the match at a neutral site',
+        url: 'https://cifccs.org/calendar/Girls_Volleyball',
+      },
+    },
+    // A Northern California regional match at a school outside the volleyball registry.
+    {
+      dateKey: '2026-11-10',
+      home: 'marin-catholic',
+      away: 'los-gatos',
+      sources: { maxpreps: 'c8cc0cb3-49d5-4786-a3d2-5c35179bdbce' },
+      host: {
+        source: 'The NFHS Network has the match on Marin Catholic High School’s channel; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gam422f60ef57',
+      },
+    },
     // Archbishop Mitty's trip to Las Vegas, Sep 17 to 19: the match at Bishop Gorman and the Durango Fall Classic.
     // MaxPreps has the trip's other six matches at a neutral site.
     {
@@ -193,30 +286,38 @@ export const VOLLEYBALL_LEDGER: FixtureLedger = {
         url: 'https://www.maxpreps.com/ca/volleyball/match/archbishop-mitty-san-jose-vs-redondo-union-redondo-beach/9-18-2026/?c=de03bbbb-17df-41aa-b7c1-b8c61e894850',
       },
     },
+    {
+      dateKey: '2026-09-03',
+      home: 'san-jose',
+      away: 'yerba-buena',
+      sources: { maxpreps: '1f0fed4f-7a14-46cf-a57a-c0bf28b49c55' },
+      host: {
+        source: 'The BVAL’s West Valley schedule has Yerba Buena at San Jose on Sep 3, and San Jose sold the ticket, for its own gym; MaxPreps lists Yerba Buena as host',
+        url: 'https://docs.google.com/document/d/1QD2tKBwVA-oPoN1vhKM6JEhemC7Fl66F/edit',
+      },
+    },
     // The PCAL's Mission schedule has Alisal at Watsonville on Sep 25 and Watsonville at Alisal on Oct 20. The schools
-    // played the two legs the other way round: GoFan's tickets for Sep 25 were Alisal's, at Alisal (event 6878545), and
-    // for Oct 20 Watsonville's, at 250 E Beach St; the NFHS Network has each match on that host's channel, and the JV
-    // matches of both days are at the same schools. MaxPreps has both varsity matches at Alisal.
+    // played the two legs the other way round: the NFHS Network has each match on the channel of the school that then
+    // hosted, and the JV matches of both days are at the same schools. MaxPreps has both varsity matches at Alisal.
     {
       dateKey: '2026-10-20',
       home: 'watsonville',
       away: 'alisal',
       sources: { maxpreps: '89c2e64a-9768-4b2c-94a8-71a849f44d3a' },
       host: {
-        source: 'Played at Watsonville, by Watsonville High School’s own GoFan ticket page for the match (“WHS Volleyball vs Alisal High School”); MaxPreps has both of the pair’s matches at Alisal',
-        url: 'https://gofan.co/event/6873242',
+        source: 'Played at Watsonville: the NFHS Network has the match on Watsonville High School’s channel (“Watsonville vs Alisal”); MaxPreps has both of the pair’s matches at Alisal',
+        url: 'https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gam28fb634384',
       },
     },
-    // The PCAL's Gabilan schedule has Carmel at Pacific Grove on Oct 1 too, and the NFHS Network has it on Pacific
-    // Grove's channel.
+    // The PCAL's Gabilan schedule has Carmel at Pacific Grove on Oct 1 too.
     {
       dateKey: '2026-10-01',
       home: 'pacific-grove',
       away: 'carmel',
       sources: { maxpreps: 'd776b84b-e0dd-45ad-aa28-05cfa16f20bf' },
       host: {
-        source: 'Played in the Pacific Grove gym, by Pacific Grove High School’s own GoFan ticket page for the match; MaxPreps lists it at a neutral site',
-        url: 'https://gofan.co/event/6818389',
+        source: 'Played in the Pacific Grove gym: the NFHS Network has the match on Pacific Grove High School’s channel; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/pacific-grove-high-school-pacific-grove-ca/gam8c356ed058',
       },
     },
     // The match of the rejected row c6bdaaa6 (below), read from the day's matches: each team of the Bay Area Classic

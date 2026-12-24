@@ -525,14 +525,38 @@ describe('the volleyball corrections ledger', () => {
     { id: '44406603-f5da-4bea-a191-227e1c8a64c5', home: 'el-camino-real', away: 'santa-cruz', at: 'neutral', capture: null },
     { id: '022bdf85-2df3-4995-984e-7289a6b4f24d', home: 'mitty', away: 'xavier-college-prep', at: 'neutral', capture: { school: 'mitty', note: 'Bishop Gorman (NV) (Las Vegas NV)' } },
     { id: 'de03bbbb-17df-41aa-b7c1-b8c61e894850', home: 'mitty', away: 'redondo-union', at: 'neutral', capture: null },
+    { id: 'c8cc0cb3-49d5-4786-a3d2-5c35179bdbce', home: 'marin-catholic', away: 'los-gatos', at: 'host', capture: null },
+    { id: '1f0fed4f-7a14-46cf-a57a-c0bf28b49c55', home: 'san-jose', away: 'yerba-buena', at: 'host', capture: null },
   ])('$away and $home: the cited site ($at)', ({ id, home, away, at, capture }) => {
     expect(m.ledger.LEDGER_VIEW.byContest.get(id)).toMatchObject({ home, away });
     const { source, url, ...site } = m.ledger.LEDGER_VIEW.hosts[id];
     expect(site).toEqual(at === 'neutral' ? { home, neutral: true } : { home });
     expect(source).toMatch(/MaxPreps/);
-    expect(url).toMatch(/^https:\/\/(?:www\.maxpreps\.com|gofan\.co)\//);
+    expect(url).toMatch(/^https:\/\/(?:www\.maxpreps\.com|www\.nfhsnetwork\.com\/events|docs\.google\.com\/document)\//);
     // The location note the citation reads, as captured.
     if (capture) expect(contest(capture.school, id).location).toBe(capture.note);
+  });
+
+  it('has the eight first-round matches CCS played at the better seed’s school there, which MaxPreps has at a neutral site', () => {
+    const { byContest, hosts } = m.ledger.LEDGER_VIEW;
+    const round = [...byContest].filter(([, f]) => f.dateKey === '2026-10-31' && f.host);
+    expect(round.map(([, f]) => `${f.away} at ${f.home}`)).toEqual([
+      'palo-alto at st-ignatius',
+      'sacred-heart-cathedral at mitty',
+      'mountain-view at cupertino',
+      'hollister at los-altos',
+      'mills at saratoga',
+      'soledad at riordan',
+      'seaside at stevenson',
+      'half-moon-bay at monte-vista-christian',
+    ]);
+    for (const [id, f] of round) {
+      const seeds = [...hosts[id].source.matchAll(/the No\. (\d+)/g)].map((s) => Number(s[1]));
+      expect(seeds, `${f.away} at ${f.home}`).toHaveLength(2);
+      expect(seeds[0], `${f.away} at ${f.home}`).toBeLessThan(seeds[1]);
+      expect(hosts[id].source).toMatch(/MaxPreps lists the match at a neutral site$/);
+      expect(hosts[id].url).toMatch(/^https:\/\/(?:cifccs\.org\/calendar\/Girls_Volleyball$|www\.nfhsnetwork\.com\/events\/)/);
+    }
   });
 
   it('rejects the scrimmages MaxPreps’ own notes name, a slot never played and a match of the other Oak Grove', () => {

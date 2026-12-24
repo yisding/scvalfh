@@ -232,9 +232,39 @@ describe('the ledger’s hosts, against the snapshot as the 2026 season ended', 
     for (const [id, o] of hosts) {
       const g = loaded.find((x) => x.contestId === id)!;
       expect([g.home.slug, g.site], id).toEqual([o.home, o.neutral ? 'neutral' : 'home']);
-      // At a neutral site the sides are MaxPreps' own, and neither school's address is the game's.
-      expect(g.provenance.hostCorrection?.maxprepsHome, id).toBe(o.neutral ? g.home.slug : g.away.slug);
+      // The first side is MaxPreps' own at a neutral site, whose game has neither school's address, and at a host it
+      // lists first at a neutral site; any other host is the school it lists as the visitor.
+      const listed = raw.games.find((x) => x.contestId === id)!;
+      if (!listed.provenance.hostCorrection) expect(g.provenance.hostCorrection?.maxprepsHome, id).toBe(listed.home.slug);
+      expect(sidesWereSwapped(g), id).toBe(g.provenance.hostCorrection!.maxprepsHome !== o.home);
       if (!o.neutral) expect(gameAddress(g)?.address, id).toEqual(schoolAddress(o.home));
     }
+  });
+
+  it('the league’s schedule or the NFHS Network settles six of the season’s hosts, and no note of a conflict stays', () => {
+    const loaded = new Map(loadSnapshot(raw).games.map((g) => [g.contestId, g]));
+    const at = (id: string) => {
+      const g = loaded.get(id)!;
+      return `${g.dateKey} ${g.away.slug} at ${g.home.slug}${g.provenance.hostCorrection?.maxprepsNeutral ? ', neutral on MaxPreps' : ''}`;
+    };
+    const ids = [
+      '24446b20-3b1e-40fc-926a-458bfa25793f',
+      'b9712828-109d-4478-b28c-982757cda10f',
+      'b2f8f4da-c65e-4baa-bc4a-215ded98f9cb',
+      '601ffe30-7e13-4bac-92f0-d03c53bac7ea',
+      '2119e9ab-c2d5-4277-8dec-83eb27304c76',
+      '63a2895d-a116-4b15-b12d-3222e24bb3c4',
+    ];
+    expect(ids.map(at)).toEqual([
+      '2026-08-26 tamalpais at convent-sacred-heart',
+      '2026-09-03 carmel at hollister',
+      '2026-09-30 archie-williams at marin-catholic, neutral on MaxPreps',
+      '2026-10-05 otay-ranch at eastlake',
+      '2026-10-19 carmel at monterey',
+      '2026-10-19 tamalpais at marin-catholic, neutral on MaxPreps',
+    ]);
+    const noted = ids.filter((id) => raw.games.find((g) => g.contestId === id)!.provenance.hostConflict);
+    expect(noted.length).toBeGreaterThan(0);
+    for (const id of ids) expect(loaded.get(id)!.provenance, id).not.toHaveProperty('hostConflict');
   });
 });

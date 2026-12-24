@@ -326,9 +326,9 @@ describe('normalize: the 43-feed corpus (DATA-SOURCES §5.1)', () => {
     for (const row of corpusRows) {
       const g = corpusById.get(row.contest.contestId);
       if (!g || g.site === 'neutral') continue;
-      const home = row.contest.teams.find((t) => t.homeAwayType === 0)!;
-      const away = row.contest.teams.find((t) => t.homeAwayType === 1)!;
-      expect(g.contestTypes, g.contestId).toEqual({ home: home.contestType, away: away.contestType });
+      // By team, since the ledger can name the host of a game whose row has both teams at a neutral site.
+      const typeOf = (teamId: string | null) => row.contest.teams.find((t) => t.teamId === teamId)!.contestType;
+      expect(g.contestTypes, g.contestId).toEqual({ home: typeOf(g.home.teamId), away: typeOf(g.away.teamId) });
     }
     const kinds = new Set(corpus.games.map((g) => `${g.contestTypes.home},${g.contestTypes.away}`));
     expect(kinds).toEqual(new Set(['0,0', '1,1', '2,2']));

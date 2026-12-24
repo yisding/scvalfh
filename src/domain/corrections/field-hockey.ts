@@ -66,6 +66,68 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
         url: 'https://www.mcalsports.org/FieldHockey.htm',
       },
     },
+    // The league's schedule, the NFHS Network's channel, or both have each of these at the other school than MaxPreps
+    // has, or at one of the two where MaxPreps has a neutral site (read 2026-12-24).
+    {
+      dateKey: '2026-08-26',
+      home: 'convent-sacred-heart',
+      away: 'tamalpais',
+      sources: { maxpreps: '24446b20-3b1e-40fc-926a-458bfa25793f' },
+      host: {
+        source: 'The MCAL’s 2026 schedule has Tamalpais at Convent of the Sacred Heart on Aug 26; MaxPreps lists Tamalpais as host',
+        url: 'https://www.mcalsports.org/Schedules/Fall/FieldHockey_26.pdf',
+      },
+    },
+    {
+      dateKey: '2026-09-03',
+      home: 'hollister',
+      away: 'carmel',
+      sources: { maxpreps: 'b9712828-109d-4478-b28c-982757cda10f' },
+      host: {
+        source: 'The NFHS Network has the game on the Hollister school’s channel, and the PCAL’s schedule has it at Hollister; MaxPreps lists Carmel as host',
+        url: 'https://www.nfhsnetwork.com/events/san-benito-high-school-hollister-ca/gamd0d8b18a4a',
+      },
+    },
+    {
+      dateKey: '2026-09-30',
+      home: 'marin-catholic',
+      away: 'archie-williams',
+      sources: { maxpreps: 'b2f8f4da-c65e-4baa-bc4a-215ded98f9cb' },
+      host: {
+        source: 'The NFHS Network has the game on Marin Catholic High School’s channel, and the MCAL’s 2026 schedule has it there; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gamee11223248',
+      },
+    },
+    {
+      dateKey: '2026-10-05',
+      home: 'eastlake',
+      away: 'otay-ranch',
+      sources: { maxpreps: '601ffe30-7e13-4bac-92f0-d03c53bac7ea' },
+      host: {
+        source: 'The NFHS Network has the game on Eastlake High School’s channel; MaxPreps lists Otay Ranch as host of both of the pair’s games',
+        url: 'https://www.nfhsnetwork.com/events/eastlake-high-school-chula-vista-ca/gam611bdd6299',
+      },
+    },
+    {
+      dateKey: '2026-10-19',
+      home: 'monterey',
+      away: 'carmel',
+      sources: { maxpreps: '2119e9ab-c2d5-4277-8dec-83eb27304c76' },
+      host: {
+        source: 'The NFHS Network has the game on Monterey High School’s channel, and the PCAL’s schedule has it at Monterey; MaxPreps lists Carmel as host',
+        url: 'https://www.nfhsnetwork.com/events/monterey-high-school-monterey-ca/gam75d6dfc7be',
+      },
+    },
+    {
+      dateKey: '2026-10-19',
+      home: 'marin-catholic',
+      away: 'tamalpais',
+      sources: { maxpreps: '63a2895d-a116-4b15-b12d-3222e24bb3c4' },
+      host: {
+        source: 'The NFHS Network has the game on Marin Catholic High School’s channel, and the MCAL’s 2026 schedule has it there; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gam292470a0ab',
+      },
+    },
 
     // ------------------------------------------------------------ a game at a third school's field
     // Tournament and showcase games MaxPreps lists at one side's home (read 2026-12-24), published at a neutral site.
