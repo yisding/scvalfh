@@ -8,7 +8,7 @@ import PageHeader from '../../../layout/PageHeader';
 import EmptyState from '../../../ui/EmptyState';
 import { FRESHMAN_LEVEL } from '../../../words/level-words';
 import { FRESHMAN } from '../freshman';
-import { buildLeagueFreshmanScheduleView } from '../freshman-view';
+import { buildLeagueFreshmanScheduleView, freshmanLeagues } from '../freshman-view';
 import { CalendarJumpLinks, LevelCalendar } from '../LevelCalendar';
 import { calendarMetadata } from './calendar-metadata';
 
@@ -57,5 +57,7 @@ export function FreshmanCalendarPage({ league }: { league: string }) {
 
 export function freshmanCalendarMetadata(league: string): Metadata {
   if (!hasFreshmanLevel() || !LEAGUE_IDS.includes(league)) return { title: 'League not found' };
-  return calendarMetadata(FRESHMAN, league);
+  const metadata = calendarMetadata(FRESHMAN, league);
+  // An empty page, which the hub does not link and the sitemap leaves out (src/site/shell/sitemap-entries.ts).
+  return freshmanLeagues([league]).length > 0 ? metadata : { ...metadata, robots: { index: false, follow: false } };
 }

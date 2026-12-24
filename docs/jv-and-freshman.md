@@ -423,7 +423,8 @@ its own games and its own row builder:
   freshman games, each with its freshman record. Linked from `/jv` and from team pages, **not from the top
   navigation** (owner decision).
 - **`/freshman/<league>`**: every freshman game of the league by date, as `/jv/<league>` is for the JV; a date with
-  a varsity game links its day page.
+  a varsity game links its day page. Every league has the page; that of a league with no listed freshman game is empty,
+  so the hub does not link it, the sitemap leaves it out and it is `noindex`.
 - **`/freshman/game/<slug>`**: one game's page, the JV game page cut to what the level has (no varsity twin, no
   table): the scoreboard with each freshman team's record over its listed finals, the date, the notes, the season
   series and the Details rail. It takes the root OG card.
