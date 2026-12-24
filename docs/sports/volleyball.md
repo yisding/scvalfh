@@ -39,8 +39,11 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **CCS**: SCVAL has four automatic berths (De Anza 1-3, El Camino 1) and BVAL six (Mt. Hamilton 1-3, the Santa
   Teresa and Almaden Valley champions, and the winner of a play-in on Wed Oct 28, Santa Teresa's second-place
   team at the West Valley champion: a `bval-play-in` pairing). The championship is an Open Division and
-  Divisions 1-5; /playoffs draws every division's games by round, not by division (`ccsDivisions: []`), and
-  links MaxPreps' bracket, whose six blocks `CCS.tournament` names. The CCS calendar feed names the Oct 31 and
+  Divisions 1-5; /playoffs draws each from MaxPreps' published brackets ("The brackets, one per division", below),
+  since the build names no division of its own (`ccsDivisions: []`), and links MaxPreps' bracket, whose six blocks
+  `CCS.tournament` names. A game's place and a team's line name its own division and that division's champion
+  (`src/site/shared/brackets/bracket-place.ts`), and once all six are read, from the seeding meeting's day, a team in
+  none reads "Not in the CCS field" (`src/site/features/playoffs/ccs-field.ts`). The CCS calendar feed names the Oct 31 and
   Nov 3 rounds the other way round from the CCS Playoff Calendar; the Playoff Calendar's order is used, and the
   run logs the difference.
 - **CIF State**: the regional and state rounds after the section finals (Nov 10-21) are listed as postseason

@@ -5,7 +5,7 @@
  */
 
 import { getGames } from '../../../store/season/games';
-import { getLeaguePairings, getLeagueTournament, isPlayoffPictureReady } from '../../../store/season/postseason';
+import { getLeaguePairings, getLeagueTournament, getPlayoffs, isPlayoffPictureReady } from '../../../store/season/postseason';
 import { getStandingFor } from '../../../store/season/standings';
 import { getToday } from '../../../store/season/snapshot';
 import { dateSpan, leagueClock, shortDate } from '../../../core/dates';
@@ -25,7 +25,9 @@ import { outcomesFor, pairingDatesLabel, playoffOutcomeLabel } from '../../../do
 import { PICTURE_NOT_YET_LABEL, pictureNotYetRule } from '../../../domain/standings/picture';
 import { getTeamById, getTeamBySlug } from '../../../catalog/teams/teams';
 import { eventFinish, eventFinishCopy } from '../../shared/brackets/outside-tournament-bracket-view';
+import { ccsField } from './ccs-field';
 import { shootoutWords } from './shootout-words';
+import { unbracketedFinish } from './unbracketed-view';
 
 export interface TeamPostseasonLine {
   label: string;
@@ -186,6 +188,9 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         const words = eventFinishCopy(finish, team.slug, ps.name, shootoutWords(league.id));
         return { ...words, href: postseasonHref(league), linkText: 'Postseason', caveat: RESULTS_CAVEAT };
       }
+      // With no bracket published, the team's last result in the event's days is the line (./unbracketed-view.ts).
+      const played = ps.bracket ? null : unbracketedFinish(ps, league.id, getGames({ postseason: true }), team);
+      if (played) return { ...played, href: postseasonHref(league), linkText: 'Postseason', caveat: RESULTS_CAVEAT };
       // The rule and the dates, never a bracket or a seed (DESIGN §22); past tense once the event's last day has
       // passed. The field is the league's published words where its rules give them (the AAA's: two divisions' top
       // places), else the top N; "every <league> team is one of the N" only where the field takes every team (the
@@ -220,6 +225,21 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       };
     }
     case 'ccs-ladder': {
+      // Once CCS has seeded the field (./ccs-field.ts), a team in none of its divisions is out of the playoffs, a play-in
+      // loser too: the line says so instead of an at-large hope the committee has already settled. A team in the field
+      // reads its bracket game instead (src/site/features/teams/postseason-line.ts bracketAwareLine).
+      const { keyDates, tournament } = requireCcs();
+      const seededOn = keyDates.seedingMeeting.slice(0, 10);
+      const field = ccsField({ seeds: getCcsSeeds(), playoffs: getPlayoffs(), tournament, seededOn, today: getToday() });
+      if (field && !field.slugs.has(team.slug)) {
+        return {
+          label: 'Not in the CCS field',
+          sentence: `CCS seeded its ${numberWord(field.size)}-team field on ${shortDate(seededOn)} without ${team.name}, so its season ended with its last game.`,
+          href: postseasonHref(league),
+          linkText: 'CCS playoffs',
+          caveat: null,
+        };
+      }
       // A final play-in is the team's outcome, its own label and sentence ('Won the play-in', 'Lost the play-in';
       // src/domain/postseason/play-in-outcomes.ts); a final crossover keeps the ladder's label and adds its result to
       // the sentence.
@@ -231,21 +251,6 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
           href: postseasonHref(league),
           linkText: 'CCS playoffs',
           caveat: CCS_RESULTS_CAVEAT,
-        };
-      }
-      // Once CCS has seeded the field (the seed file, data/field-hockey/ccs-bracket-2026.json, is filled), a team in
-      // none of its divisions is out of the playoffs: the line says so instead of an at-large hope the committee has
-      // already settled. A team in the field reads its bracket game instead (src/site/features/teams/postseason-line.ts
-      // bracketAwareLine).
-      const seeds = getToday() >= requireCcs().keyDates.seedingMeeting.slice(0, 10) ? getCcsSeeds() : null;
-      if (seeds && !seeds.divisions.some((d) => d.seeds.some((x) => x.slug === team.slug))) {
-        const field = seeds.divisions.reduce((n, d) => n + d.seeds.length, 0);
-        return {
-          label: 'Not in the CCS field',
-          sentence: `CCS seeded its ${numberWord(field)}-team field on ${shortDate(requireCcs().keyDates.seedingMeeting)} without ${team.name}, so its season ended with its last game.`,
-          href: postseasonHref(league),
-          linkText: 'CCS playoffs',
-          caveat: null,
         };
       }
       const crossover = ps.pairings.find((p) => p.tag === 'scval-crossover');

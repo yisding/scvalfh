@@ -367,6 +367,8 @@ its aliases never collide with San Jose's Lincoln.
   - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
     sentence use it in place of "the top N schools".
   - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".
+  - With no bracket published, a team's line is its last result in the event's days, and the one game of the last day
+    is the final (`unbracketedFinish`, `src/site/features/playoffs/unbracketed-view.ts`).
 - **CCS independents** (`src/catalog/leagues/config/basketball/independents.ts`, `src/catalog/teams/registry/basketball/independents.ts`):
   the CCS's 2026-27 League Placement lists 13 associate members in no league. Eight have a boys varsity basketball
   team on MaxPreps: Apostles Lutheran, Calvary Christian Academy, Chesterton Academy of St. James, Granada Islamic,
