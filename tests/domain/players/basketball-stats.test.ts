@@ -13,6 +13,8 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { GameModel } from '../../../src/site/features/game/game-view';
@@ -40,6 +42,7 @@ type Modules = {
   gameStats: typeof import('../../../src/ingest/sources/maxpreps/game-stats');
   notes: typeof import('../../../src/domain/players/note-stats');
   teamView: typeof import('../../../src/site/features/teams/player-stats-view');
+  section: (typeof import('../../../src/site/features/teams/TeamPlayerStats'))['default'];
   lines: typeof import('../../../src/site/features/teams/stat-tables/line-tables') & typeof import('../../../src/site/features/teams/stat-tables/basketball');
   gameView: typeof import('../../../src/site/features/game/game-stats-view');
   positions: typeof import('../../../src/site/words/position-words');
@@ -69,6 +72,7 @@ beforeAll(async () => {
     gameStats: await import('../../../src/ingest/sources/maxpreps/game-stats'),
     notes: await import('../../../src/domain/players/note-stats'),
     teamView: await import('../../../src/site/features/teams/player-stats-view'),
+    section: (await import('../../../src/site/features/teams/TeamPlayerStats')).default,
     lines: { ...(await import('../../../src/site/features/teams/stat-tables/line-tables')), ...(await import('../../../src/site/features/teams/stat-tables/basketball')) },
     gameView: await import('../../../src/site/features/game/game-stats-view'),
     positions: await import('../../../src/site/words/position-words'),
@@ -252,6 +256,23 @@ describe("the team page's basketball tables", () => {
     const noAttempts = { ...team, tracked: { ...team.tracked, field: team.tracked.field.filter((k) => k !== 'threePointAttempts') } };
     const shooting = m.lines.lineTables(noAttempts, m.lines.BASKETBALL_LINE).find((t) => t.id === 'shooting')!;
     expect(shooting.table.columns.map((c) => c.label)).toEqual(['FG%', 'FT%', 'FTM']);
+  });
+
+  it('works a percentage out over the games with attempts entered, and says so', () => {
+    const team = paloAlto();
+    const cedar = team.players.find((p) => p.shortName === 'C. Cedar')!;
+    // A second box score: his 5 field goals of the season, and nobody's attempts.
+    const makes = { contestId: 'makes', rowKey: 'k', tracked: { field: ['fieldGoalsMade' as const], goalkeeping: [] }, warnings: [],
+      players: [{ name: cedar.fullName, jersey: cedar.jersey, field: { fieldGoalsMade: 5 }, goalkeeping: null }] };
+    const percent = (games: TeamPlayerStats['games']) =>
+      m.lines.lineTables({ ...team, games }, m.lines.BASKETBALL_LINE).find((t) => t.id === 'shooting')!.table.rows.find((r) => r.key === cedar.careerId)!.values;
+    const [made, attempts] = [cedar.field!.fieldGoalsMade!, cedar.field!.fieldGoalAttempts!];
+    expect(percent(team.games)[0]).toBeCloseTo((made / attempts) * 100);
+    expect(percent([...team.games!, makes])[0]).toBeCloseTo(((made - 5) / attempts) * 100);
+    // His three-pointers and free throws are of the games they were.
+    expect(percent([...team.games!, makes]).slice(1)).toEqual(percent(team.games).slice(1));
+    const html = renderToStaticMarkup(createElement(m.section, { view: m.teamView.buildPlayerStatsView('palo-alto', [], team)! }));
+    expect(html).toContain('a percentage leaves out games whose coach entered makes without attempts');
   });
 
   it('builds the section from them, with no goal-sport block and no game-note marks', () => {

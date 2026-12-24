@@ -424,6 +424,22 @@ describe('the volleyball stat line', () => {
     expect(view.goalies).toEqual([]);
   });
 
+  it('works a hitting percentage out over the matches with attempts entered', () => {
+    const keys = m.statsSchema.FIELD_STAT_KEYS;
+    const none = Object.fromEntries(keys.map((k) => [k, null]));
+    const box = (contestId: string, field: Record<string, number>) => ({ contestId, rowKey: 'k', tracked: { field: Object.keys(field), goalkeeping: [] }, players: [{ name: 'A. Player', jersey: '7', field, goalkeeping: null }], warnings: [] });
+    const team = {
+      slug: 'homestead', teamId: 't', name: 'Homestead', maxprepsTeamId: null, statsUrl: null, status: 'ok', lastUpdated: null,
+      tracked: { field: ['setsPlayed', 'kills', 'attackErrors', 'attackAttempts'], goalkeeping: [] }, totals: { field: {}, goalkeeping: {} },
+      players: [{ careerId: 'c1', careerUrl: null, athleteId: null, fullName: 'A. Player', shortName: 'A. Player', jersey: '7', onRoster: false, field: { ...none, setsPlayed: 6, kills: 14, attackErrors: 4, attackAttempts: 12 }, goalkeeping: null }],
+      games: [box('a', { setsPlayed: 3, kills: 6, attackErrors: 1, attackAttempts: 12 }), box('b', { setsPlayed: 3, kills: 8, attackErrors: 3 })],
+      warnings: [], fetchedAt: null, error: null,
+    } as unknown as Parameters<typeof m.statsView.buildPlayerStatsView>[2];
+    const row = m.statsView.buildPlayerStatsView('homestead', [], team, new Map())!.tables![0].table.rows[0];
+    // Fourteen kills as entered, and (6 - 1) / 12 from the match with attempts.
+    expect(row.texts).toEqual(['6', '14', '2.3', '4', '.417']);
+  });
+
   it('names MaxPreps’ volleyball positions, and the all-league documents’ spellings', () => {
     expect(m.positions.positionWords(['OH', 'DS'])).toBe('Outside hitter / Defensive specialist');
     expect(m.positions.positionFromText('Lib')).toBe('Libero');

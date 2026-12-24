@@ -91,6 +91,11 @@ else it counted in it, so a Harvard-Westlake player with no stat that day may sh
 - **A player with two MaxPreps records** whom the roster holds as one has one line, the two added up, in the season and in
   each box score (`src/domain/players/split-lines.ts`).
 
+**What the site works out.** A percentage is made over attempted, and some coaches enter a game's makes and nobody's
+attempts. Such a game is left out of it (`overAttemptedGames` in `src/domain/players/stat-rates.ts`), and a percentage of
+counts that cannot go together (more made than attempted, more kills and errors than attempts) is a dash. The
+game-winning goals column is left out for a team whose players hold more of them than it has played games.
+
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
 points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets
 (MaxPreps' goalkeeper "shutouts"), one set of boards per region.
