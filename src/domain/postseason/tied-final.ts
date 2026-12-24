@@ -3,7 +3,7 @@
  * step (src/ingest/pipeline/steps/classify-step.ts) and by the snapshot's load-time upgrade (src/domain/snapshot/snapshot-migrate.ts).
  *
  * MaxPreps records a game settled by a tiebreak (field hockey's shootout, soccer's kicks from the penalty mark)
- * as the level score with one side marked W and the other L, and stores no tally. src/ingest/sources/maxpreps-games.ts reads
+ * as the level score with one side marked W and the other L, and stores no tally. src/ingest/sources/maxpreps/games.ts reads
  * that shape as a win where a SECTION's rule ends every level varsity game that way (SectionConfig.shootout: the
  * Northern Section's 1 v 1s, the San Diego Section's shootout). This module covers the games no section rule
  * reaches but which cannot end level whatever the regular-season rule is:
@@ -50,7 +50,7 @@ export function isLevelWithWinner(home: Pick<GameSide, 'score' | 'result'>, away
 }
 
 /**
- * The sentence src/ingest/sources/maxpreps-games.ts writes into `provenance.resultConflict` when a side's flag contradicts
+ * The sentence src/ingest/sources/maxpreps/games.ts writes into `provenance.resultConflict` when a side's flag contradicts
  * the score. One definition, so the writer and `settleLevelFinal`, which removes it, cannot drift apart.
  */
 export function flagConflictSentence(home: Pick<GameSide, 'name' | 'score' | 'result'>, away: Pick<GameSide, 'name' | 'score' | 'result'>): string {
@@ -96,7 +96,7 @@ export function settleLevelFinal(game: Game): Game {
 /**
  * A settled level final as it was before `settleLevelFinal`: the decider is the overtime count again and the flag
  * sentence is back at the head of the result conflict, before any feed-disagreement sentence (the order
- * src/ingest/sources/maxpreps-games.ts writes them in). The same object when the game cannot be one `settleLevelFinal`
+ * src/ingest/sources/maxpreps/games.ts writes them in). The same object when the game cannot be one `settleLevelFinal`
  * settled: not a final, a forfeit, not 'SO', a tally stored, not level with W and L marked, or a game that need not
  * have a winner. The caller rules out the other ways a final becomes 'SO' (a shootout section's rule at
  * normalize, a ledger result, the bracket sheet's score): this module cannot tell them apart. Used to seed the

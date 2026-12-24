@@ -65,7 +65,7 @@ export interface CcsCalendarEvent {
 }
 
 /**
- * One side of a matchup on a MaxPreps tournament page (src/ingest/sources/maxpreps-tournament.ts). `teamId` is MaxPreps'
+ * One side of a matchup on a MaxPreps tournament page (src/ingest/sources/maxpreps/tournament.ts). `teamId` is MaxPreps'
  * school id, which is the registry's team id for a team of ours; null while the side is still to be decided.
  */
 export interface TournamentBracketSide {

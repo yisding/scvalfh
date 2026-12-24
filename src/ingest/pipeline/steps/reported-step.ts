@@ -18,17 +18,17 @@
  * `partial` with a reason sentence.
  */
 
-import { divisionLabel, getLeague } from '../../../catalog/leagues/leagues';
-import { StandingsResponseSchema, type StandingsRow } from '../../sources/maxpreps';
-import { toReportedRecord } from '../../../domain/standings/engine';
-import { resolveTeam, teamsInDivision } from '../../../catalog/teams/teams';
 import type { DivisionConfig } from '../../../catalog/leagues/config/shape';
+import { divisionLabel, getLeague } from '../../../catalog/leagues/leagues';
+import { resolveTeam, teamsInDivision } from '../../../catalog/teams/teams';
+import { toReportedRecord } from '../../../domain/standings/engine';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';
+import { StandingsResponseSchema, type StandingsRow } from '../../sources/maxpreps/payload';
+import type { PipelineContext } from '../context';
 import { asOfDay, carriedFromOf } from '../previous';
-import { type PipelineContext } from '../context';
-import { type RunState } from '../state';
 import { classifyFetchError, parseJsonBody } from '../read';
+import type { RunState } from '../state';
 import { resourceUrl } from '../transport';
 import { NO_MAXPREPS_TABLE_REASON } from './league-meta-step';
 

@@ -10,21 +10,20 @@
 
 import { requireCcs, sdsBracketSheetCsvUrl } from '../../catalog/leagues/config/sections';
 import { getDivision, getLeague } from '../../catalog/leagues/leagues';
+import { BOOTSTRAP_URL } from '../../catalog/sports/current-season';
+import { getTeamBySlug } from '../../catalog/teams/teams';
+import type { DivisionId, TeamSlug } from '../../model/ids';
 import { googleDocTextUrl } from '../official/bval-live';
 import { officialChangesCellText, sha256Hex } from '../official/validate';
-import { BOOTSTRAP_URL } from '../../catalog/sports/current-season';
 import { CCS_ICAL_URL } from '../sources/ccs';
 import { CIFSS_SEASON_FROM, cifssListingUrl } from '../sources/cifss';
-import type { HttpClient } from '../sources/http';
-import { maxprepsLeagueMetaUrl, maxprepsScheduleUrl, maxprepsStandingsUrl, type MaxPrepsClient } from '../sources/maxpreps';
-import { isTournamentPageUrl, tournamentDivisionsUrl } from '../sources/maxpreps-tournament';
-import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../sources/sblive';
-import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval-pdf';
+import type { HttpClient, RawResponse } from '../sources/http';
+import { maxprepsLeagueMetaUrl, maxprepsScheduleUrl, maxprepsStandingsUrl, type MaxPrepsClient } from '../sources/maxpreps/requests';
+import { isTournamentPageUrl, tournamentDivisionsUrl } from '../sources/maxpreps/tournament';
+import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../sources/sblive/requests';
+import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval/requests';
+import { teamsidelineLevelUrl } from '../sources/teamsideline/requests';
 import { VNN_SITE_IDS, vnnIcsUrl } from '../sources/vnn-ics';
-import { getTeamBySlug } from '../../catalog/teams/teams';
-import { teamsidelineLevelUrl } from '../sources/teamsideline-season';
-import type { DivisionId, TeamSlug } from '../../model/ids';
-import type { RawResponse } from '../sources/http';
 import { TransportError, type ResourceKey } from './contract';
 import type { RequestHost } from './transport';
 
@@ -242,7 +241,7 @@ export const RESOURCES: { [K in ResourceKind]: ResourceSpec<KeyOf<K>> } = {
   'tournament-divisions': {
     host: 'other',
     ext: '.html',
-    // Built from two GUIDs a tournament page of ours links (src/ingest/sources/maxpreps-tournament.ts tournamentDivisionsRef).
+    // Built from two GUIDs a tournament page of ours links (src/ingest/sources/maxpreps/tournament.ts tournamentDivisionsRef).
     url: (key) => tournamentDivisionsUrl(key),
     fetch: (c, url) => httpText(c.http, url),
   },

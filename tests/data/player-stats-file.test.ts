@@ -24,8 +24,8 @@ import {
 } from '../../src/domain/players/player-stats-schema';
 import { readRosterCapture } from '../../src/ingest/player-registry/roster-captures';
 import { RostersSchema, countRosters, type Rosters } from '../../src/domain/players/rosters-schema';
-import { pendingRoster } from '../../src/ingest/sources/maxpreps-roster';
-import { pendingPlayerStats } from '../../src/ingest/sources/maxpreps-player-stats';
+import { pendingRoster } from '../../src/ingest/sources/maxpreps/roster';
+import { pendingPlayerStats } from '../../src/ingest/sources/maxpreps/player-stats';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
 import { main } from '../../scripts/refresh/fetch-player-stats';
 import { FIXTURE_DIR, REPO, runScript } from '../support/helpers';

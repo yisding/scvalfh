@@ -4,7 +4,7 @@
  */
 
 import type { BackfillProvenance, Decider, Game, Outcome } from '../../../model/game';
-import type { SbliveGame } from '../../sources/sblive';
+import type { SbliveGame } from '../../sources/sblive/games';
 import { bothScored } from './eligible';
 import type { BackfillDecision, Score } from './types';
 
@@ -16,7 +16,7 @@ function scorePairText(s: Score): string {
   return `${s.away}-${s.home}`;
 }
 
-/** The decider of a final decided in play, from MaxPreps' overtime count (src/ingest/sources/maxpreps-games.ts). */
+/** The decider of a final decided in play, from MaxPreps' overtime count (src/ingest/sources/maxpreps/games.ts). */
 function overtimeDecider(otPeriods: number): Decider {
   return otPeriods >= 2 ? '2OT' : otPeriods === 1 ? 'OT' : 'REG';
 }

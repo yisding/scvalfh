@@ -45,9 +45,9 @@ import {
   type PriorTeam,
 } from '../../src/ingest/player-registry/prior-players-schema';
 import { SEASON_YEAR } from '../../src/catalog/sports/current-season';
-import { MaxPrepsClient, MaxPrepsError } from '../../src/ingest/sources/maxpreps';
-import { playerStatsUrl } from '../../src/ingest/sources/maxpreps-player-stats';
-import { parseStatSheetNames } from '../../src/ingest/sources/maxpreps-stats-names';
+import { MaxPrepsClient, playerStatsUrl } from '../../src/ingest/sources/maxpreps/requests';
+import { MaxPrepsError } from '../../src/ingest/sources/maxpreps/error';
+import { parseStatSheetNames } from '../../src/ingest/sources/maxpreps/stats-names';
 import { DATA_DIR, SPORT_ID } from '../../src/catalog/sports/current';
 import { stableStringify } from '../../src/core/stable-json';
 import { TEAMS } from '../../src/catalog/teams/teams';

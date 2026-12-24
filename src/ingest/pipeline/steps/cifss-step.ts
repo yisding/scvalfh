@@ -10,22 +10,15 @@
  * is marked stale. A Section the corpus lacks is 'skipped', which is how an offline run skips it.
  */
 
-import { carryCifssCrossCheck, compareCifss, type NonGame } from '../../crosscheck/cifss-crosscheck';
-import { dateKeyOf } from '../../sources/maxpreps-games';
-import {
-  CIFSS_SECTIONS,
-  CIFSS_SEASON_FROM,
-  cifssListingUrl,
-  parseCifssPage,
-  type CifssRow,
-  type CifssSectionKey,
-} from '../../sources/cifss';
 import { getTeamById, resolveTeam, sideJoinKey, unorderedPairKey } from '../../../catalog/teams/teams';
 import type { CifssCrossCheck, SourceStatus } from '../../../model/run-report';
+import { carryCifssCrossCheck, compareCifss, type NonGame } from '../../crosscheck/cifss-crosscheck';
+import { CIFSS_SEASON_FROM, CIFSS_SECTIONS, cifssListingUrl, parseCifssPage, type CifssRow, type CifssSectionKey } from '../../sources/cifss';
+import { dateKeyOf } from '../../sources/maxpreps/games';
+import type { PipelineContext } from '../context';
 import { carriedFromOf } from '../previous';
-import { type PipelineContext } from '../context';
-import { type RunState } from '../state';
 import { classifyFetchError } from '../read';
+import type { RunState } from '../state';
 
 /** A Section listing longer than this many pages is read no further (and warned about). */
 export const CIFSS_MAX_PAGES = 60;

@@ -36,10 +36,9 @@ import { HttpClient } from '../../src/ingest/sources/http';
 import {
   parseTmDivisionPage,
   parseTmTournamentPage,
-  tmDivisionPageUrl,
-  tmTournamentPageUrl,
   type TmPageDivision,
-} from '../../src/ingest/sources/tourneymachine-html';
+} from '../../src/ingest/sources/tourneymachine/pages';
+import { tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine/requests';
 import { stableStringify } from '../../src/core/stable-json';
 import { runCliIfMain } from '../lib/cli';
 import { CLUB_EVENT_TM_EDITIONS } from '../../src/domain/club-rating/club-event-editions';

@@ -10,7 +10,7 @@
  *                       Mission league id can be grepped from a run log, live or offline).
  *
  * Live resource map (frozen at the end of Stage A):
- *   maxpreps-*            maxprepsLeagueMetaUrl / maxprepsStandingsUrl / maxprepsScheduleUrl (src/ingest/sources/maxpreps.ts) → MaxPrepsClient.raw (its gate, retries, UA)
+ *   maxpreps-*            maxprepsLeagueMetaUrl / maxprepsStandingsUrl / maxprepsScheduleUrl (src/ingest/sources/maxpreps/requests.ts) → MaxPrepsClient.raw (its gate, retries, UA)
  *   scval-pdf-text        scvalScheduleUrl(d) (config official.scheduleUrl) → HttpClient.bytes → pdfToText
  *   scval-standings-index SCVAL_STANDINGS_INDEX → HttpClient.text
  *   official-revision     getDivision(d).official.revisionCheckUrl (bundled only) → bytes → sha256 hex
@@ -29,16 +29,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { HttpClient, HttpError, type HttpClientOptions, type RawResponse } from '../sources/http';
-import { MaxPrepsClient, MaxPrepsError } from '../sources/maxpreps';
-import { SBLIVE_HTTP_OPTIONS } from '../sources/sblive';
-import { pdfToText } from '../sources/scval-pdf';
-import {
-  FixtureMissing,
-  TransportError,
-  resourcePath,
-  type ResourceKey,
-  type Transport,
-} from './contract';
+import { MaxPrepsError } from '../sources/maxpreps/error';
+import { MaxPrepsClient } from '../sources/maxpreps/requests';
+import { SBLIVE_HTTP_OPTIONS } from '../sources/sblive/requests';
+import { pdfToText } from '../sources/scval/pdf-text';
+import { FixtureMissing, resourcePath, TransportError, type ResourceKey, type Transport } from './contract';
 import type { Corpus } from './corpus';
 import { specOf, type TextClient } from './resources';
 

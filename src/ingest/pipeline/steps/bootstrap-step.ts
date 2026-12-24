@@ -6,7 +6,7 @@
  */
 
 import { ALL_SEASON_ID, BOOTSTRAP_URL, HUB_SPORT_SEASON_ID } from '../../../catalog/sports/current-season';
-import { parseBootstrap } from '../../sources/maxpreps';
+import { parseBootstrap } from '../../sources/maxpreps/bootstrap';
 import { RunAbort, type RunContext } from '../contract';
 import { classifyFetchError } from '../read';
 

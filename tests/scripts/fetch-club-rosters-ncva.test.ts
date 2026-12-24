@@ -1,6 +1,6 @@
 /**
  * scripts/refresh/fetch-club-rosters-ncva.mjs, the volleyball club-roster fetch, on src/ingest/sources/http.ts's HttpClient and
- * src/ingest/sources/tm2sign.ts (DATA-SOURCES §1.17, §1.18).
+ * src/ingest/sources/tm2sign/ (DATA-SOURCES §1.17, §1.18).
  *
  * `tests/fixtures/tm2sign/roster-fetch-upstream.json` is a MADE-UP upstream: the answers of the nine addresses
  * one run reads (two unpaged team lists and seven rosters), in the source's shapes, with no real team, club or
@@ -22,7 +22,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ClubRostersFileSchema } from '../../src/ingest/club-rosters/club-rosters';
 import { POLITE_USER_AGENT } from '../../src/ingest/sources/http';
-import { rosterUrl, teamsUrl } from '../../src/ingest/sources/tm2sign';
+import { rosterUrl, teamsUrl } from '../../src/ingest/sources/tm2sign/requests';
 import { eventKeepsAge, keptClubSlugs, main, readOnce, sameRosterRows } from '../../scripts/refresh/fetch-club-rosters-ncva.mjs';
 import { REPO, runScript } from '../support/helpers';
 

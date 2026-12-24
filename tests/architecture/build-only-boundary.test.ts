@@ -45,10 +45,10 @@ describe('build-only boundary: no module of the site, nor proxy.ts, reaches src/
 
   it('a specifier under src/ingest is banned, relative or @/; the rest of src/ is walked', () => {
     const from = path.join(ROOT, 'src/site/features/Leak.tsx');
-    expect(resolve('../../ingest/sources/sblive', from)).toEqual({ kind: 'banned', name: 'src/ingest/sources/sblive' });
+    expect(resolve('../../ingest/sources/sblive/games', from)).toEqual({ kind: 'banned', name: 'src/ingest/sources/sblive/games' });
     expect(resolve('@/src/ingest/pipeline/run', from)).toEqual({ kind: 'banned', name: 'src/ingest/pipeline/run' });
-    expect(resolve('@/src/ingest/sources/tm2sign', from)).toEqual({ kind: 'banned', name: 'src/ingest/sources/tm2sign' });
-    expect(resolve('./src/ingest/sources/tm2sign', WORKER_ENTRY)).toEqual({ kind: 'banned', name: 'src/ingest/sources/tm2sign' });
+    expect(resolve('@/src/ingest/sources/tm2sign/requests', from)).toEqual({ kind: 'banned', name: 'src/ingest/sources/tm2sign/requests' });
+    expect(resolve('./src/ingest/sources/tm2sign/requests', WORKER_ENTRY)).toEqual({ kind: 'banned', name: 'src/ingest/sources/tm2sign/requests' });
     expect(resolve('../../ingest/official/official-schema.ts', from)).toEqual({ kind: 'banned', name: 'src/ingest/official/official-schema' });
     expect(resolve('../../ingest/crosscheck/backfill', from)).toEqual({ kind: 'banned', name: 'src/ingest/crosscheck/backfill' });
     expect(resolve('../../domain/results/cifss-notes', from)).toEqual({

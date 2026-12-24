@@ -22,7 +22,7 @@ import { FESTIVAL_EVENTS } from '../../src/domain/tournaments/live-events';
 import { type FestivalSlot } from '../../src/domain/tournaments/event-slots';
 import { NITQ_SEASON } from '../../src/domain/tournaments/nitq-season';
 import { festivalCrons } from '../../src/domain/tournaments/event-crons';
-import { lastUpdatedUrl } from '../../src/ingest/sources/tourneymachine';
+import { lastUpdatedUrl } from '../../src/ingest/sources/tourneymachine/requests';
 
 import { seasonWindowBounds } from '../../src/catalog/leagues/leagues';
 import { REPO } from '../support/helpers';
@@ -897,7 +897,7 @@ const REFRESH_SUITES: RefreshSuite[] = [
     commit: 'git commit -m "data: refresh festival ${DAY} · ${SUMMARY}"',
     cronsCmd: 'pnpm -s festival-crons |',
     warnName: "the festival's",
-    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine.test.ts', 'tests/store/tournaments/festival-clubs.test.ts'],
+    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine/feed-event.test.ts', 'tests/store/tournaments/festival-clubs.test.ts'],
     inside: ['2026-11-26', '2026-11-28'],
     outside: ['2026-11-25', '2026-11-29', '2027-11-26'],
   },
@@ -914,7 +914,7 @@ const REFRESH_SUITES: RefreshSuite[] = [
     commit: 'git commit -m "data: refresh shootingstar ${DAY} · ${SUMMARY}"',
     cronsCmd: 'pnpm -s festival-crons --event shootingstar |',
     warnName: "Shooting Star's",
-    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine.test.ts', 'tests/store/tournaments/festival-clubs.test.ts', 'tests/data/shootingstar-file.test.ts'],
+    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine/feed-event.test.ts', 'tests/store/tournaments/festival-clubs.test.ts', 'tests/data/shootingstar-file.test.ts'],
     inside: ['2026-11-27', '2026-11-29'],
     outside: ['2026-11-26', '2026-11-30', '2027-11-27'],
   },
@@ -931,7 +931,7 @@ const REFRESH_SUITES: RefreshSuite[] = [
     commit: 'git commit -m "data: refresh winterescape ${DAY} · ${SUMMARY}"',
     cronsCmd: 'pnpm -s festival-crons --event winterescape |',
     warnName: "Winter Escape's",
-    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine.test.ts', 'tests/store/tournaments/festival-clubs.test.ts', 'tests/data/winterescape-file.test.ts'],
+    testFiles: ['tests/data/festival-file.test.ts', 'tests/ingest/sources/tourneymachine/feed-event.test.ts', 'tests/store/tournaments/festival-clubs.test.ts', 'tests/data/winterescape-file.test.ts'],
     inside: ['2027-01-15', '2027-01-17'],
     outside: ['2027-01-14', '2027-01-18', '2028-01-15'],
   },

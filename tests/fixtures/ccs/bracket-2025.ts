@@ -6,7 +6,7 @@
  * - `ccsGames2025()` rebuilds the fourteen CCS 2025 rows of data/field-hockey/prior-season.json (Nov 5: eight quarterfinals,
  *   Nov 8: four semifinals, Nov 12: two finals; every row between two teams of a CCS league on those dates) with
  *   tests/support/game-builder.ts `game()` on 2026's key dates (Sat Nov 7, Wed Nov 11, Sat Nov 14), each carrying the
- *   `Game.bracket` the 2025 Los Gatos feed carried (src/ingest/sources/maxpreps-games.ts bracketOf: the CCS tournament id, the
+ *   `Game.bracket` the 2025 Los Gatos feed carried (src/ingest/sources/maxpreps/games.ts bracketOf: the CCS tournament id, the
  *   division's bracket id, 'Division 1' / 'Division 2', published) and the tag src/domain/games/classify.ts rule 1c writes
  *   for it. The division of each game is the one data/field-hockey/history-brackets-2025-26.json draws it in. MaxPreps
  *   records the Division 2 semifinal Stevenson v Willow Glen as 1-1 with Willow Glen W (a shootout the feed

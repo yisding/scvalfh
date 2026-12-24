@@ -17,9 +17,9 @@ import {
 import {
   PRIOR_EXCLUDED_CONTEST_IDS,
   priorGamesFromFeeds,
-} from '../../../src/ingest/sources/maxpreps-prior-season';
+} from '../../../src/ingest/sources/maxpreps/prior-season';
 import { SEASON_YEAR } from '../../../src/catalog/sports/current-season';
-import { ScheduleRowSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps';
+import { ScheduleRowSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 
 describe('data/field-hockey/prior-season.json', () => {

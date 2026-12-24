@@ -32,8 +32,8 @@
  * new file differs from the previous one only in its `fetchedAt` stamps, the previous file is left
  * exactly as it was (`playerStatsContentKey`), so there is nothing to commit.
  *
- * Box scores (src/ingest/sources/maxpreps-box-score.ts), for the game pages. For every team with stats the
- * run also reads MaxPreps' per-game team table (src/ingest/sources/maxpreps-game-stats.ts): one more small
+ * Box scores (src/ingest/sources/maxpreps/box-score.ts), for the game pages. For every team with stats the
+ * run also reads MaxPreps' per-game team table (src/ingest/sources/maxpreps/game-stats.ts): one more small
  * call per team. Each final of the team's in data/field-hockey/snapshot.json whose row there has a count above
  * zero gets the team's box score for that game in `games`, read again only when the row's digest
  * (`rowKey`) differs from the one the stored box score was read against, so a run reads the games a
@@ -100,17 +100,15 @@ import {
   type TeamPlayerStats,
 } from '../../src/domain/players/player-stats-schema';
 import { RostersSchema } from '../../src/domain/players/rosters-schema';
-import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps';
-import type { GameRow } from '../../src/ingest/sources/maxpreps-game-stats';
+import { MaxPrepsClient, playerStatsUrl, teamStatsPageUrl } from '../../src/ingest/sources/maxpreps/requests';
+import type { GameRow } from '../../src/ingest/sources/maxpreps/game-stats';
 import {
   fetchPlayerStats,
-  joinToRoster,
   parsePlayerStats,
   pendingPlayerStats,
-  playerStatsUrl,
-  teamStatsPageUrl,
   type PlayerStatsPage,
-} from '../../src/ingest/sources/maxpreps-player-stats';
+} from '../../src/ingest/sources/maxpreps/player-stats';
+import { joinToRoster } from '../../src/ingest/sources/maxpreps/player-stats-roster';
 import { SEASON_YEAR } from '../../src/catalog/sports/current-season';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
 import { TEAMS } from '../../src/catalog/teams/teams';

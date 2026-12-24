@@ -4,6 +4,12 @@
  * error classes; no I/O.
  */
 
+import type { Game, OfficialFixture } from '../../model/game';
+import type { CcsDivisionName, ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
+import type { CcsCalendarEvent, TournamentBracket } from '../../model/postseason';
+import type { DroppedContest, LeagueRunState, SbliveCrossCheck, SourceStatus } from '../../model/run-report';
+import type { SeasonWindow } from '../../model/season';
+import type { Snapshot } from '../../model/snapshot';
 import type { EditorView } from '../claims/editor';
 import type { SbliveStageDecisions } from '../claims/sources/sblive-claims';
 import type { ClaimStore } from '../claims/store';
@@ -11,13 +17,7 @@ import type { ClaimsFile, StageTrace } from '../claims/types';
 import type { OfficialDecision } from '../official/match';
 import type { CifssSectionKey } from '../sources/cifss';
 import type { RawResponse } from '../sources/http';
-import type { SbliveGame } from '../sources/sblive';
-import type { CcsCalendarEvent, TournamentBracket } from '../../model/postseason';
-import type { CcsDivisionName, ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids';
-import type { DroppedContest, LeagueRunState, SbliveCrossCheck, SourceStatus } from '../../model/run-report';
-import type { Game, OfficialFixture } from '../../model/game';
-import type { SeasonWindow } from '../../model/season';
-import type { Snapshot } from '../../model/snapshot';
+import type { SbliveGame } from '../sources/sblive/games';
 
 /** One upstream resource. `resourcePath(key)` is its manifest key and its corpus file stem. */
 export type ResourceKey =

@@ -20,7 +20,7 @@
  * harvested from si.com league and team pages on 2026-10-06, never guessed; si.com's league buckets
  * are stale (it files Hilltop and Southwest under Metro Mesa) and are never membership evidence.
  * si.com's team search lists two other teams named Granite Hills and one named Southwest (El
- * Centro), so those names are statewide namesakes (STATEWIDE_AMBIGUOUS in src/ingest/sources/sblive.ts)
+ * Centro), so those names are statewide namesakes (STATEWIDE_AMBIGUOUS in src/ingest/sources/sblive/games.ts)
  * and resolve on si.com by id only.
  */
 
@@ -39,7 +39,7 @@ export const METRO_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'metro', [
     school: 'granite-hills',
     division: 'metro-south-bay',
     // si.com also lists Granite Hills of Porterville (554634) and of Apple Valley (458466), so 'Granite
-    // Hills' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive.ts) and si.com sides resolve to this team by these
+    // Hills' is in STATEWIDE_AMBIGUOUS (src/ingest/sources/sblive/games.ts) and si.com sides resolve to this team by these
     // ids only.
     sblive: '458713-granite-hills-eagles',
   },

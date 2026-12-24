@@ -18,8 +18,8 @@ import { DATA_QUALITY } from '../../../src/catalog/leagues/config/data-quality';
 import { LEAGUES } from '../../../src/catalog/leagues/leagues';
 import { readManifest } from '../../../src/ingest/pipeline/corpus';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
-import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps';
-import { parseScoresPage, parseTeamGamesPage, type SbliveGame } from '../../../src/ingest/sources/sblive';
+import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
+import { parseScoresPage, parseTeamGamesPage, type SbliveGame } from '../../../src/ingest/sources/sblive/games';
 import { divisionGames } from '../../../src/domain/standings/engine';
 import { TEAMS, teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
@@ -174,12 +174,12 @@ describe('the EAL games', () => {
     // A played final does not leave a re-capture: a missing contest is a failure, never a silent pass.
     expect(corpusHas('9afebd05'), 'tests/fixtures/corpus/eal-*: the 9/28 Chico-Davis 1 v 1 game').toBe(true);
     const g = gameOf('9afebd05');
-    expect(g, 'src/ingest/sources/maxpreps-games.ts: game present').toBeDefined();
-    expect(g!.decider, 'src/ingest/sources/maxpreps-games.ts: decider').toBe('SO');
+    expect(g, 'src/ingest/sources/maxpreps/games.ts: game present').toBeDefined();
+    expect(g!.decider, 'src/ingest/sources/maxpreps/games.ts: decider').toBe('SO');
     // MaxPreps' feed stores no tally; the game's page has one (Chico 2, Davis 1), recorded as a cited correction.
     expect(g!.shootout, 'the fixture ledger’s result (src/domain/corrections/): the tally from MaxPreps’ game page').toEqual({ home: 2, away: 1 });
     expect(g!.result, 'src/domain/results/result.ts').toMatchObject({ ending: 'shootout', certainty: 'confirmed' });
-    expect(g!.provenance.resultConflict, 'src/ingest/sources/maxpreps-games.ts: resultConflict').toBeUndefined();
+    expect(g!.provenance.resultConflict, 'src/ingest/sources/maxpreps/games.ts: resultConflict').toBeUndefined();
     expect(g!.countsFor, 'src/domain/games/classify.ts').toBe(DIVISION);
     expect(divisionGames(snapshot.games, DIVISION).map((x) => x.contestId)).toContain(g!.contestId);
     const chico = g!.home.slug === 'chico' ? 'home' : 'away';
@@ -191,7 +191,7 @@ describe('the EAL games', () => {
   it('records the 9/2 game as level through two overtimes and won on 1 v 1s, not MaxPreps’ 1-0 in three (8a4d7c70)', () => {
     expect(corpusHas('8a4d7c70'), 'tests/fixtures/corpus/eal-*: the 9/2 PV @ Chico 3-overtime game').toBe(true);
     const g = gameOf('8a4d7c70');
-    expect(g, 'src/ingest/sources/maxpreps-games.ts: game present').toBeDefined();
+    expect(g, 'src/ingest/sources/maxpreps/games.ts: game present').toBeDefined();
     // Chico's own account: the Oct 31 final was "the second time this season" it took Pleasant Valley to "double
     // overtime and shootouts" (the fixture ledger’s result, src/domain/corrections/); MaxPreps' fifth column holds the 1 v 1 win.
     expect([g!.home.score, g!.away.score], 'goals in play').toEqual([0, 0]);
@@ -228,15 +228,15 @@ describe('the EAL games', () => {
     }
     const ignored = sides.filter((s) => s.sbliveTeamId !== null && IGNORED_SBLIVE_IDS.includes(s.sbliveTeamId));
     for (const s of ignored) {
-      expect(s.slug, `src/ingest/sources/sblive.ts: ${s.sbliveTeamId}`).toBeNull();
-      expect(s.refused, `src/ingest/sources/sblive.ts: ${s.sbliveTeamId}`).toBe('ignored-team');
+      expect(s.slug, `src/ingest/sources/sblive/games.ts: ${s.sbliveTeamId}`).toBeNull();
+      expect(s.refused, `src/ingest/sources/sblive/games.ts: ${s.sbliveTeamId}`).toBe('ignored-team');
     }
     expect(JSON.stringify(snapshot.sbliveCrossCheck ?? null), 'src/ingest/crosscheck/backfill.ts: cross-check rows').not.toMatch(
       /Red Bluff|Educational Outreach/,
     );
     expect(
       snapshot.games.some((g) => [g.home, g.away].some((s) => /Red Bluff|Educational Outreach/.test(s.name))),
-      'src/ingest/sources/maxpreps-games.ts: games',
+      'src/ingest/sources/maxpreps/games.ts: games',
     ).toBe(false);
   });
 });

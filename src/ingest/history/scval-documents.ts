@@ -4,7 +4,7 @@
  * league). Two inputs:
  *
  *   standings  scval.com's end-of-season standings PDF, the same layout as field hockey's, read by the same
- *              parser (src/ingest/sources/scval-pdf.ts parseStandingsPdfText): downloaded, or `<from>/standings-2025-26.txt`
+ *              parser (src/ingest/sources/scval/schedule-grid.ts parseStandingsPdfText): downloaded, or `<from>/standings-2025-26.txt`
  *              offline (tests/fixtures/<sport>/scval-history/)
  *   awards     data/<sport>/official/scval-all-league-2025-26.json, transcribed by hand from scval.com's all-league
  *              PDFs. Each sport's documents are laid out differently (the girls soccer De Anza PDF's text comes
@@ -19,12 +19,13 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { divisionsOf, getLeague } from '../../catalog/leagues/leagues';
-import { recaseName } from '../../domain/names/confirmed-spellings';
-import { HttpClient } from '../sources/http';
-import { hasPdftotext, parseStandingsPdfText, pdfToText } from '../sources/scval-pdf';
 import { SPORT_SEASON } from '../../catalog/sports/current';
 import { resolveTeam, teamsInLeague } from '../../catalog/teams/teams';
+import { recaseName } from '../../domain/names/confirmed-spellings';
 import { BUILT_BY } from '../pipeline/built-by';
+import { HttpClient } from '../sources/http';
+import { parseStandingsPdfText } from '../sources/scval/history';
+import { hasPdftotext, pdfToText } from '../sources/scval/pdf-text';
 
 /** One row of the transcription: [player, school, position, year], each as printed. */
 type TranscribedRow = [player: string, school: string, position: string, year: string];

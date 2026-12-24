@@ -11,15 +11,15 @@
 
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { LEAGUES } from '../../../catalog/leagues/leagues';
+import { teamsInLeague } from '../../../catalog/teams/teams';
 import { buildCrossCheck } from '../../../domain/standings/cross-check';
 import { assertFullTable, computeStandings, divisionGames } from '../../../domain/standings/engine';
 import { missingOfficialResults } from '../../../domain/standings/missing';
-import { teamsInLeague } from '../../../catalog/teams/teams';
 import type { CrossCheckRow, DivisionHealth, LeagueHealth } from '../../../model/run-report';
 import type { Standing } from '../../../model/standings';
+import type { PipelineContext } from '../context';
 import { previousDivisionHealth, previousLeagueHealth } from '../previous';
-import { type PipelineContext } from '../context';
-import { type RunState } from '../state';
+import type { RunState } from '../state';
 import { divisionClassification } from './guards-step';
 
 export interface StandingsStepResult {

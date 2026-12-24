@@ -25,7 +25,7 @@
  * The MaxPreps call is the varsity pipeline's own schedule-calculated read with the JV season id
  * (JV_SPORT_SEASON_ID) and the school's registry id, through the MaxPreps client's budget
  * (concurrency <= 3, 500 ms between request starts); each JV row becomes a Game exactly as a
- * varsity row does (src/ingest/sources/maxpreps-games.ts normalizeGames), except that no JV game is read as a shootout
+ * varsity row does (src/ingest/sources/maxpreps/games.ts normalizeGames), except that no JV game is read as a shootout
  * win (`level: 'jv'`: the sections' shootout rules are varsity rules). si.com pages go through the si.com client's
  * own gate (one at a time, 1 s apart, the browser User-Agent si.com requires). The file keeps what
  * each source said; src/domain/levels/jv-merge.ts decides what the site shows, MaxPreps first.
@@ -82,7 +82,7 @@ import { droppedTeams, loadPreviousOrFail, prepareCapture, saveCapture, validate
 import { readBoxScores, readGameRows, type BoxScoreSource } from '../../src/ingest/team-files/box-scores';
 import type { BoxScore } from '../../src/domain/players/player-stats-schema';
 import { RostersSchema } from '../../src/domain/players/rosters-schema';
-import type { RosterJoinPlayer } from '../../src/ingest/sources/maxpreps-player-stats';
+import type { RosterJoinPlayer } from '../../src/ingest/sources/maxpreps/player-stats-roster';
 import { byDateThenId } from '../../src/domain/games/game-order';
 import { localDateKey, monthDay } from '../../src/core/dates';
 import { mergeJv } from '../../src/domain/levels/jv-merge';
@@ -100,22 +100,28 @@ import {
 } from '../../src/domain/levels/jv-schema';
 import { jvMaxprepsScheduleUrl, jvSbliveGamesUrl, jvSbliveTeamId } from '../../src/domain/levels/jv-teams';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER, seasonWindowBounds } from '../../src/catalog/leagues/leagues';
-import { normalizeGames } from '../../src/ingest/sources/maxpreps-games';
+import { normalizeGames } from '../../src/ingest/sources/maxpreps/games';
 import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
 import { FRESHMAN_SPORT_SEASON_ID, JV_SPORT_SEASON_ID, SEASON_YEAR, maxprepsLevelTeamUrl } from '../../src/catalog/sports/current-season';
 import { HttpClient } from '../../src/ingest/sources/http';
-import { MaxPrepsClient, ScheduleResponseSchema, assertFeedHasTeam, maxprepsScheduleUrl, splitTbaRows, type ScheduleRow } from '../../src/ingest/sources/maxpreps';
-import { SBLIVE_HTTP_OPTIONS } from '../../src/ingest/sources/sblive';
-import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../../src/ingest/sources/sblive-jv';
+import { MaxPrepsClient, maxprepsScheduleUrl } from '../../src/ingest/sources/maxpreps/requests';
+import {
+  ScheduleResponseSchema,
+  assertFeedHasTeam,
+  type ScheduleRow,
+} from '../../src/ingest/sources/maxpreps/payload';
+import { splitTbaRows } from '../../src/ingest/sources/maxpreps/tba-rows';
+import { SBLIVE_HTTP_OPTIONS } from '../../src/ingest/sources/sblive/requests';
+import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../../src/ingest/sources/sblive/jv';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { Game } from '../../src/model/game';
 import type { LeagueId } from '../../src/model/ids';
 import type { Team } from '../../src/model/team';
 import { runCliIfMain } from '../lib/cli';
 import { DATA_DIR, PRIMARY_SOURCE, SPORT } from '../../src/catalog/sports/current';
-import { parseTeamsidelinePage } from '../../src/ingest/sources/teamsideline';
-import { fallYearOf, teamsidelineGames } from '../../src/ingest/sources/teamsideline-games';
-import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../../src/ingest/sources/teamsideline-season';
+import { parseTeamsidelinePage } from '../../src/ingest/sources/teamsideline/page';
+import { fallYearOf, teamsidelineGames } from '../../src/ingest/sources/teamsideline/games';
+import { teamsidelineLevel, teamsidelineLevelUrl, teamsidelinePageMismatch } from '../../src/ingest/sources/teamsideline/requests';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
 
 /** The level a run reads: the JV (the default) or the freshman team. */
@@ -572,7 +578,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   }
 
   // ---- games: this run's feeds, plus the previous games of every school whose feed was not read.
-  // level 'jv': the sections' shootout rules are varsity rules (src/ingest/sources/maxpreps-games.ts NormalizeOptions), so
+  // level 'jv': the sections' shootout rules are varsity rules (src/ingest/sources/maxpreps/games.ts NormalizeOptions), so
   // a level JV final stays a tie whatever MaxPreps flags, and is never read as a shootout win. A freshman game is read
   // the same way: 'jv' there means "not varsity".
   const norm = normalizeGames(mpRows, { fetchedAt, level: 'jv' });

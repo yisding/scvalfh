@@ -66,15 +66,18 @@ import {
   type PreviousFile,
 } from '../../src/ingest/team-files/team-scope';
 import { droppedTeams, loadPreviousOrFail, prepareCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
-import { MaxPrepsClient, MaxPrepsError } from '../../src/ingest/sources/maxpreps';
 import {
-  OtherSeasonRosterError,
+  MaxPrepsClient,
   freshmanRosterUrl,
   jvRosterUrl,
+  rosterUrl,
+} from '../../src/ingest/sources/maxpreps/requests';
+import { MaxPrepsError } from '../../src/ingest/sources/maxpreps/error';
+import {
+  OtherSeasonRosterError,
   parseRosterPage,
   pendingRoster,
-  rosterUrl,
-} from '../../src/ingest/sources/maxpreps-roster';
+} from '../../src/ingest/sources/maxpreps/roster';
 import {
   RostersPartialSchema,
   RostersSchema,

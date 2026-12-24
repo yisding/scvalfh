@@ -26,16 +26,16 @@ import {
 import type { ResultCorrections } from '../../src/domain/corrections/ledger';
 import { finalizeResult } from '../../src/domain/results/result';
 import type { BoxEvidence } from '../../src/domain/results/box-evidence';
-import type { SbliveGame } from '../../src/ingest/sources/sblive';
+import type { SbliveGame } from '../../src/ingest/sources/sblive/games';
+import { type VnnEvent } from '../../src/ingest/sources/vnn-ics';
 import {
   applyVnnCarry,
   applyVnnDecision,
   decideVnn,
   decideVnnCarry,
   vnnPublishedOf,
-  type VnnEvent,
   type VnnPublished,
-} from '../../src/ingest/sources/vnn-ics';
+} from '../../src/ingest/crosscheck/school-calendars';
 import type { SbliveStageDecisions } from '../../src/ingest/claims/sources/sblive-claims';
 import type { CifssConflictRow } from '../../src/model/run-report';
 import type { ContestId, DivisionId, TeamSlug } from '../../src/model/ids';

@@ -17,21 +17,22 @@
  * file's `fetchedAt` and a MaxPreps game's `provenance.fetchedAt` are left out (src/ingest/claims/store.ts toFile).
  */
 
+import type { SportId } from '../../catalog/sports/current';
+import type { CanonicalFixture } from '../../domain/corrections/shape';
+import type { BoxEvidence } from '../../domain/results/box-evidence';
 import type { BoxSide, Game, OfficialFixture, OfficialStamp, StreetAddress } from '../../model/game';
-import type { CifssConflictRow } from '../../model/run-report';
 import type { ContestId, DivisionId, TeamId, TeamSlug } from '../../model/ids';
+import type { CifssConflictRow } from '../../model/run-report';
 import type { BackfillDecision, BackfillPublished } from '../crosscheck/backfill/types';
 import type { ReconcileDecision } from '../crosscheck/sblive-crosscheck';
-import type { OfficialDecision } from '../official/match';
+import type { VnnStageDecision } from '../crosscheck/school-calendars';
 import type { SdsSheetDecision } from '../crosscheck/sds-sheet-results';
-import type { BoxEvidence } from '../../domain/results/box-evidence';
-import type { ScheduleRow } from '../sources/maxpreps';
-import type { CanonicalFixture } from '../../domain/corrections/shape';
+import type { OfficialDecision } from '../official/match';
 import type { CifssRow } from '../sources/cifss';
-import type { SbliveGame } from '../sources/sblive';
+import type { ScheduleRow } from '../sources/maxpreps/payload';
+import type { SbliveGame } from '../sources/sblive/games';
 import type { SdsSheetFixture, SdsSheetResult } from '../sources/sds-bracket-sheet';
-import type { VnnEvent, VnnStageDecision } from '../sources/vnn-ics';
-import type { SportId } from '../../catalog/sports/current';
+import type { VnnEvent } from '../sources/vnn-ics';
 
 export const CLAIMS_SCHEMA_VERSION = 1 as const;
 
@@ -58,7 +59,7 @@ export const RECONSTRUCTED_FIELDS: readonly Reconstructed[] = [
 
 // ---------------------------------------------------------------- maxpreps
 
-/** The provenance keys normalize's toGame writes (src/ingest/sources/maxpreps-games.ts toGame), and no other. */
+/** The provenance keys normalize's toGame writes (src/ingest/sources/maxpreps/games.ts toGame), and no other. */
 export type MaxprepsProvenance = Pick<
   Game['provenance'],
   'scores' | 'schedule' | 'fetchedAt' | 'maxprepsModifiedOn' | 'leagueFlagConflict' | 'resultConflict' | 'overtimeNote'
@@ -72,7 +73,7 @@ export const MAXPREPS_PROVENANCE_KEYS: readonly (keyof MaxprepsProvenance)[] = [
 export const MAXPREPS_GAME_OMITTED = ['slug', 'aliases', 'official', 'result', 'timeConfirmed'] as const;
 
 /**
- * The contest exactly as src/ingest/sources/maxpreps-games.ts toGame builds it from the rows read (both feeds' copies when
+ * The contest exactly as src/ingest/sources/maxpreps/games.ts toGame builds it from the rows read (both feeds' copies when
  * both were read), with NO ledger fact applied (normalizeGames with `dates: {}`, `hosts: {}`). countsFor and
  * postseason are toGame's null placeholders. `provenance.fetchedAt` equals the claim's `seenAt`.
  */

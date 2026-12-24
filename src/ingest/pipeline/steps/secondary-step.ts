@@ -18,7 +18,7 @@
  *    bracket is unpublished and there is no calendar. The source rows are unchanged ('skipped' /
  *    'error'): the carry only shows in the run log.
  *
- *  - The published brackets, whole (src/ingest/sources/maxpreps-tournament.ts), for a championship whose divisions this
+ *  - The published brackets, whole (src/ingest/sources/maxpreps/tournament.ts), for a championship whose divisions this
  *    site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division and Divisions 1-5): every CCS
  *    division from the tournament page the bracket poll just read, then one page per CIF State division: the pages
  *    our games name (their `bracket.url`), and every other division of the championship from the division list
@@ -32,9 +32,15 @@
  * corpus'), which is how an offline run skips these steps.
  */
 
-import { CIF_STATE_RE } from '../../../domain/games/classify';
 import { CCS, requireCcs } from '../../../catalog/leagues/config/sections';
 import { getLeague } from '../../../catalog/leagues/leagues';
+import { getTeamBySlug } from '../../../catalog/teams/teams';
+import { CIF_STATE_RE } from '../../../domain/games/classify';
+import type { Game } from '../../../model/game';
+import type { CcsDivisionName, ContestId } from '../../../model/ids';
+import type { TournamentBracket } from '../../../model/postseason';
+import { vnnPublishedFrom } from '../../claims/sources/vnn-claims';
+import { applyVnnStageDecision, decideVnn, decideVnnCarry, type VnnStageDecision } from '../../crosscheck/school-calendars';
 import { CCS_ICAL_URL, ccsPollingOpen, confirmKeyDates, parseCcsIcal, readTournamentPage } from '../../sources/ccs';
 import {
   isTournamentPageUrl,
@@ -43,16 +49,11 @@ import {
   tournamentDivisionsRef,
   tournamentDivisionsUrl,
   type TournamentDivisionLink,
-} from '../../sources/maxpreps-tournament';
-import { vnnPublishedFrom } from '../../claims/sources/vnn-claims';
-import { VNN_SITE_IDS, applyVnnStageDecision, decideVnn, decideVnnCarry, parseVnnIcs, type VnnEvent, type VnnStageDecision } from '../../sources/vnn-ics';
-import { getTeamBySlug } from '../../../catalog/teams/teams';
-import type { CcsDivisionName, ContestId } from '../../../model/ids';
-import type { Game } from '../../../model/game';
-import type { TournamentBracket } from '../../../model/postseason';
+} from '../../sources/maxpreps/tournament';
+import { parseVnnIcs, VNN_SITE_IDS, type VnnEvent } from '../../sources/vnn-ics';
+import type { PipelineContext } from '../context';
 import type { SecondaryStepResult } from '../contract';
 import { carriedFromOf } from '../previous';
-import { type PipelineContext } from '../context';
 import { classifyFetchError } from '../read';
 import { resourceUrl } from '../transport';
 

@@ -30,6 +30,13 @@
  * editor's, passed in (the ledger itself only when the context has no editor view).
  */
 
+import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
+import { divisionDisplay, divisionHeading, LEAGUES } from '../../../catalog/leagues/leagues';
+import { hasOfficialDocument, type DocumentDivision } from '../../../catalog/leagues/official-documents';
+import { postseasonTag } from '../../../domain/games/classify';
+import type { Game, OfficialFixture } from '../../../model/game';
+import type { ContestId, DivisionId, LeagueId } from '../../../model/ids';
+import type { SourceStatus } from '../../../model/run-report';
 import {
   carryOfficialFromClaims,
   recordOfficialDecision,
@@ -37,33 +44,17 @@ import {
   storedOfficialOf,
   type StoredOfficial,
 } from '../../claims/sources/official-claims';
-import { postseasonTag } from '../../../domain/games/classify';
 import { unknownFixtureMoves } from '../../crosscheck/backfill/fixture-moves';
-import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
-import { LEAGUES, divisionDisplay, divisionHeading } from '../../../catalog/leagues/leagues';
 import { googleDocTextUrl, readLiveBvalSchedule } from '../../official/bval-live';
 import { applyOfficialDecision, decideOfficialMatches, officialDecisionOf, type MatchResult, type OfficialDecision } from '../../official/match';
+import { diffMembership } from '../../official/membership';
 import { loadBundledFixtures } from '../../official/official-schema';
-import { hasOfficialDocument, type DocumentDivision } from '../../../catalog/leagues/official-documents';
 import { assertDoubleRoundRobin } from '../../official/validate';
-import {
-  PdftotextMissingError,
-  SCVAL_STANDINGS_INDEX,
-  diffMembership,
-  findStandingsPdfLink,
-  listFieldHockeyLinks,
-  parseSchedulePdfText,
-} from '../../sources/scval-pdf';
 import type { RawResponse } from '../../sources/http';
-import type { ContestId, DivisionId, LeagueId } from '../../../model/ids';
-import type { Game, OfficialFixture } from '../../../model/game';
-import type { SourceStatus } from '../../../model/run-report';
-import {
-  type OfficialStep,
-  type OfficialStepResult,
-  type ResourceKey,
-  type RunContext,
-} from '../contract';
+import { PdftotextMissingError } from '../../sources/scval/pdf-text';
+import { findStandingsPdfLink, listFieldHockeyLinks, SCVAL_STANDINGS_INDEX } from '../../sources/scval/requests';
+import { parseSchedulePdfText } from '../../sources/scval/schedule-grid';
+import type { OfficialStep, OfficialStepResult, ResourceKey, RunContext } from '../contract';
 import { carriedFromOf } from '../previous';
 import { classifyFetchError, type FetchFailure } from '../read';
 

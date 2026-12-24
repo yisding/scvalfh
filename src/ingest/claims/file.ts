@@ -13,7 +13,7 @@ import path from 'node:path';
 import { formatIssues } from '../../core/schema-primitives';
 import { stableStringify } from '../../core/stable-json';
 import { ClaimsFileSchema } from './claims-schema';
-import type { ClaimSource, ClaimsFile, Fixture, FixtureClaims } from './types';
+import type { ClaimsFile, ClaimSource, Fixture, FixtureClaims } from './types';
 
 /**
  * The claims file beside a snapshot written to `snapshotOut`: `<dir>/claims.json` for the default `snapshot.json`

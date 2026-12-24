@@ -180,7 +180,7 @@ export function normalizeTeamKey(input: string): string {
 /**
  * One side of a game as the cross-source join key (SPEC §5.7): its registry slug, else `name:` and
  * the name lower-cased with everything but a-z and 0-9 removed. Every source joined to MaxPreps
- * (si.com in src/ingest/crosscheck/sblive-crosscheck.ts and src/ingest/sources/sblive.ts, the official schedules in
+ * (si.com in src/ingest/crosscheck/sblive-crosscheck.ts and src/ingest/sources/sblive/games.ts, the official schedules in
  * src/ingest/official/match.ts, the school calendars in src/ingest/sources/vnn-ics.ts) keys a side with this, so
  * the two halves of a join agree exactly.
  */

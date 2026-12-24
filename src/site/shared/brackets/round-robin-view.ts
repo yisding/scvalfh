@@ -10,7 +10,7 @@ import type { Game } from '../../../model/game';
  * A CCS division played as a round robin, not a bracket (2026-11-29): boys basketball's Open Division, whose teams
  * play three pool games each (the CCS 2026-27 Playoff Calendar: Fri Feb 19, Mon Feb 22, Wed Feb 24) before its
  * final. MaxPreps lists the pool games under a bracket of their own ('Open Division - Pool Play'), whose page is no
- * bracket tree, so src/ingest/sources/maxpreps-tournament.ts reads nothing from it; the games themselves come from the team
+ * bracket tree, so src/ingest/sources/maxpreps/tournament.ts reads nothing from it; the games themselves come from the team
  * feeds (this season) or the archive (data/basketball/history-brackets-2025-26.json `roundRobins`). Pure, so
  * tests/site/shared/brackets/round-robin-view.test.ts reads every word it prints.
  *

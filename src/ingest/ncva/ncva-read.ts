@@ -2,7 +2,7 @@
  * The whole-event read of scripts/refresh/fetch-ncva.ts: every call one NCVA event's file is made from, in one fixed order,
  * through a `get` the caller hands in (scripts/refresh/fetch-ncva.ts's paced HttpClient, a capture's replay, or a test's
  * canned answers). Nothing here opens a connection or reads the clock; the addresses, the paging and the reading
- * of each answer are src/ingest/sources/tm2sign.ts's.
+ * of each answer are src/ingest/sources/tm2sign/'s.
  *
  * The order (DATA-SOURCES §1.18):
  *   1. `events/<id>`: the event and its public flag. When the flag is off and the caller says nothing has been
@@ -22,23 +22,21 @@
  */
 
 import { keepsDivision, type NcvaEventInfo } from '../../domain/club-season/ncva-events';
+import { normalizeDivisions, normalizeEvent } from '../sources/tm2sign/normalize';
+import type { Tm2Raw } from '../sources/tm2sign/payload';
 import {
+  courtsUrl,
   divisionsUrl,
   eventUrl,
-  courtsUrl,
   groupsUrl,
   leagueStandingsUrl,
   matchesUrl,
-  normalizeDivisions,
-  normalizeEvent,
   poolBracketsUrl,
   readPaged,
   roundsUrl,
   teamsUrl,
-  type Tm2Division,
-  type Tm2Event,
-  type Tm2Raw,
-} from '../sources/tm2sign';
+} from '../sources/tm2sign/requests';
+import type { Tm2Division, Tm2Event } from '../sources/tm2sign/values';
 
 /** One call's parsed body: what a `get` answers. */
 export type Tm2Get = (url: string) => Promise<unknown>;

@@ -1,7 +1,7 @@
 /**
  * Official fixtures → MaxPreps contests (SPEC §7.8). Two matchers:
  *
- *  - 'legacy' (SCVAL): the former `applyOfficialFixtures` of src/ingest/sources/scval-pdf.ts, moved here
+ *  - 'legacy' (SCVAL): the former `applyOfficialFixtures` of src/ingest/sources/scval/schedule-grid.ts, moved here
  *    byte for byte — same pass order, same ordered tier 3 (league games first, then nearest date,
  *    non-league candidates capped at ±14 days) — now stamping the widened OfficialStamp
  *    (`division`, `fixtureId`, `pass`). Golden-gated (tests/golden/scval-corpus.json officialStamps).
@@ -22,12 +22,12 @@
  * composition, so its callers and tests see exactly what they saw before the split.
  */
 
-import { postseasonTag } from '../../domain/games/classify';
 import { divisionLabel, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
-import { dayDiff, monthDay, shiftDateKey, shortDate } from '../../core/dates';
 import { getTeamBySlug, resolveTeam, sideJoinKey, teamOfSide, unorderedPairKey } from '../../catalog/teams/teams';
-import type { ContestId, DivisionId, TeamSlug } from '../../model/ids';
+import { dayDiff, monthDay, shiftDateKey, shortDate } from '../../core/dates';
+import { postseasonTag } from '../../domain/games/classify';
 import type { Game, GameSide, OfficialFixture, OfficialStamp } from '../../model/game';
+import type { ContestId, DivisionId, TeamSlug } from '../../model/ids';
 
 export interface MatchOptions {
   matcher: 'legacy' | 'two-phase';

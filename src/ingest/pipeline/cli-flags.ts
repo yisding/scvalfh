@@ -6,7 +6,7 @@
  * Pure (no fs, no network).
  */
 
-import { LEAGUE_IDS, isLeagueId } from '../../catalog/leagues/leagues';
+import { isLeagueId, LEAGUE_IDS } from '../../catalog/leagues/leagues';
 import type { LeagueId } from '../../model/ids';
 
 /** `scval,bval` → ['scval', 'bval']; an unknown id or an empty list throws. */

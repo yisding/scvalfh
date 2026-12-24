@@ -10,11 +10,11 @@
  *   6  never from si.com: membership, leagueRecord, gameTypeLabel, standings order
  *   7  junk rows          which si.com rows count at all (sblive-rows.ts)
  *   8  budget             the few team pages worth reading (page-plan.ts)
- *  10  carry              an earlier fill whose item this run did not read (rule10-carry.ts); the map from a filled game to
- *                         the MaxPreps contest that later took it over is src/ingest/claims/supersede.ts
+ *  10  carry              an earlier fill whose item this run did not read (rule10-carry.ts); the map from a filled
+ *                         game to the MaxPreps contest that later took it over is src/ingest/claims/supersede.ts
  *
- * Every rule needs both sides resolved by si.com id (never by name), a Final, integer scores and a row that is not junk.
- * A level si.com score is no answer where the section settles level games (level-scores.ts). Pure: no I/O, no clock;
+ * Every rule needs both sides resolved by si.com id (never by name), a Final, integer scores and a row that is not
+ * junk. A level si.com score is no answer where the section settles level games (level-scores.ts). Pure: no I/O, no clock;
  * `today` is an input. Held by tests/ingest/crosscheck/backfill/.
  */
 

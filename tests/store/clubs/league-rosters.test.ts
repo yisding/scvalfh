@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ClubRostersFileSchema } from '../../../src/ingest/club-rosters/club-rosters';
 import { LEAGUE_ROSTERS_PATH, indexLeagueRosters, leagueRosters, readLeagueRosters, rosterOfRows, type LeagueRostersCopy } from '../../../src/store/clubs/league-rosters';
-import { rosterUrl } from '../../../src/ingest/sources/tm2sign';
+import { rosterUrl } from '../../../src/ingest/sources/tm2sign/requests';
 import { REPO } from '../../support/helpers';
 
 const team = (league: string, id: number, names: Array<[string, string]>, more: Partial<LeagueRostersCopy['teams'][number]> = {}): LeagueRostersCopy['teams'][number] => ({

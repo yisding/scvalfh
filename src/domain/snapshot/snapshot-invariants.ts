@@ -155,7 +155,7 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
     // 'SO' only between two teams of a section that decides a level varsity game by shootout (SectionConfig.
     // shootout: the Northern Section's 1 v 1s, the San Diego Section's shootout, which covers games between its
     // conferences too), or in a game that must have a winner (a postseason game; a sport with no ties:
-    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as src/ingest/sources/maxpreps-games.ts is.
+    // src/domain/postseason/tied-final.ts); without a tally, a level score flagged W/L. Keyed on the section, as src/ingest/sources/maxpreps/games.ts is.
     if (g.decider === 'SO') {
       const home = g.home.slug ? getTeamBySlug(g.home.slug) : undefined;
       const away = g.away.slug ? getTeamBySlug(g.away.slug) : undefined;

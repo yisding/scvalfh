@@ -14,15 +14,16 @@
  */
 
 import { getLeague } from '../../../catalog/leagues/leagues';
-import { ScheduleResponseSchema, assertFeedHasTeam, splitTbaRows, type ScheduleRow } from '../../sources/maxpreps';
 import { FETCHABLE_TEAMS, TEAMS } from '../../../catalog/teams/teams';
 import type { LeagueId } from '../../../model/ids';
 import type { SourceStatus } from '../../../model/run-report';
 import type { Team } from '../../../model/team';
+import { assertFeedHasTeam, ScheduleResponseSchema, type ScheduleRow } from '../../sources/maxpreps/payload';
+import { splitTbaRows } from '../../sources/maxpreps/tba-rows';
+import type { PipelineContext } from '../context';
 import { asOfStamp, carriedFromOf, hasPreviousData, lastFreshStamp } from '../previous';
-import { type PipelineContext } from '../context';
-import { type RunState } from '../state';
 import { classifyFetchError, parseJsonBody } from '../read';
+import type { RunState } from '../state';
 import { resourceUrl } from '../transport';
 
 /** §7.5 trigger b: this share (or more) of a league's attempted feeds failed. */

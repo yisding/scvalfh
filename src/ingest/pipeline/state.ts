@@ -8,7 +8,7 @@ import type { Game, OfficialFixture } from '../../model/game';
 import type { DivisionId, LeagueId, TeamId, TeamSlug } from '../../model/ids';
 import type { CifssCrossCheck, DivisionHealth, DroppedContest, SbliveCrossCheck } from '../../model/run-report';
 import type { ReportedRecord } from '../../model/standings';
-import type { ScheduleRow } from '../sources/maxpreps';
+import type { ScheduleRow } from '../sources/maxpreps/payload';
 import type { OfficialStepResult, SecondaryStepResult } from './contract';
 
 export interface DivisionRunInfo {

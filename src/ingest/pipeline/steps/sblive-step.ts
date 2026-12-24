@@ -23,47 +23,31 @@
  * editor view).
  */
 
-import {
-  carriedConflicts,
-  conflictsFromSnapshot,
-  storedConflictsOf,
-  storedFillsOf,
-  type SbliveStageDecisions,
-} from '../../claims/sources/sblive-claims';
+import { getLeague } from '../../../catalog/leagues/leagues';
+import { getTeamBySlug, teamsInLeague, unorderedPairKey } from '../../../catalog/teams/teams';
+import { shiftDateKey } from '../../../core/dates';
+import type { Game, OfficialFixture } from '../../../model/game';
+import type { LeagueId, TeamSlug } from '../../../model/ids';
+import type { SbliveCrossCheck, SourceStatus } from '../../../model/run-report';
+import { carriedConflicts, conflictsFromSnapshot, storedConflictsOf, storedFillsOf, type SbliveStageDecisions } from '../../claims/sources/sblive-claims';
 import { decideBackfill } from '../../crosscheck/backfill';
 import { applyBackfillDecision } from '../../crosscheck/backfill/apply';
-import { cleanSbliveRows, scoreboardCoverage } from '../../crosscheck/backfill/sblive-rows';
-import { earlierFillsOf } from '../../crosscheck/backfill/rule10-carry';
-import { planBackfill } from '../../crosscheck/backfill/page-plan';
 import { playedFixture } from '../../crosscheck/backfill/fixture-moves';
-import {
-  type BackfillDecisions,
-  type BackfillInput,
-  type BackfillResult,
-} from '../../crosscheck/backfill/types';
+import { planBackfill } from '../../crosscheck/backfill/page-plan';
+import { earlierFillsOf } from '../../crosscheck/backfill/rule10-carry';
+import { cleanSbliveRows, scoreboardCoverage } from '../../crosscheck/backfill/sblive-rows';
+import type { BackfillDecisions, BackfillInput, BackfillResult } from '../../crosscheck/backfill/types';
 import { applyReconcile, carryCrossCheck, decideReconcile, emptyCrossCheck, withBackfill } from '../../crosscheck/sblive-crosscheck';
-import { shiftDateKey } from '../../../core/dates';
 import {
   dedupeSbliveGames,
   parseLeagueScoresPage,
   parseScoresDay,
   parseTeamGamesPage,
   SBLIVE_GAME_PATH_PREFIX,
-  sbliveLeagueScoresUrl,
-  sbliveScoresUrl,
   type SbliveGame,
-} from '../../sources/sblive';
-import { getLeague } from '../../../catalog/leagues/leagues';
-import { getTeamBySlug, teamsInLeague, unorderedPairKey } from '../../../catalog/teams/teams';
-import type { Game, OfficialFixture } from '../../../model/game';
-import type { LeagueId, TeamSlug } from '../../../model/ids';
-import type { SbliveCrossCheck, SourceStatus } from '../../../model/run-report';
-import {
-  type ResourceKey,
-  type RunContext,
-  type SbliveStep,
-  type SbliveStepResult,
-} from '../contract';
+} from '../../sources/sblive/games';
+import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../../sources/sblive/requests';
+import type { ResourceKey, RunContext, SbliveStep, SbliveStepResult } from '../contract';
 import { classifyFetchError } from '../read';
 
 /** The scoreboard window (SPEC §7.7: ≤ 15 scoreboards). */
@@ -78,7 +62,7 @@ interface Attempt {
 }
 
 /**
- * The most league scoreboards one run reads (src/ingest/sources/sblive.ts sbliveLeagueScoresUrl), newest day first: one
+ * The most league scoreboards one run reads (src/ingest/sources/sblive/games.ts sbliveLeagueScoresUrl), newest day first: one
  * per si.com league slug of each of our leagues that played on a day the statewide scoreboard cut short. A girls
  * soccer day statewide runs to ~80-110 games, against the page's 24.
  */
@@ -282,7 +266,7 @@ export const stepSblive: SbliveStep = async (ctx, input): Promise<SbliveStepResu
   }
 
   // 1b. a day the statewide page cut short: the league scoreboards of our leagues with a game that day the statewide
-  // rows did not give, which list every game of their members (src/ingest/sources/sblive.ts sbliveLeagueScoresUrl). A page the corpus does not hold is left out of the sources (a live run never skips a page), so an
+  // rows did not give, which list every game of their members (src/ingest/sources/sblive/games.ts sbliveLeagueScoresUrl). A page the corpus does not hold is left out of the sources (a live run never skips a page), so an
   // offline run over a corpus captured before these pages were read is the run it always was.
   // Only the games the statewide rows did not already give (a pair of ours there near the date): a league page is
   // for what the cut hid. A game against a school outside the registry has no pair to look for, so it counts.

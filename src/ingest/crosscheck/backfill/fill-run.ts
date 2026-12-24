@@ -5,7 +5,7 @@
 
 import type { BackfillProvenance, Game } from '../../../model/game';
 import type { SbliveOnlyRow } from '../../../model/run-report';
-import { sblivePairKey, type SbliveGame } from '../../sources/sblive';
+import { sblivePairKey, type SbliveGame } from '../../sources/sblive/games';
 import { within } from './pairs';
 import { bothIdResolved, bothSlugged, cleanSbliveRows, isScoredFinal, SBLIVE_DATE_TOLERANCE_DAYS } from './sblive-rows';
 import type { BackfillDecision, BackfillInput, Score } from './types';

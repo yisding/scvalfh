@@ -19,34 +19,25 @@
  * view's order is what the run publishes after each stage (src/ingest/pipeline/stages.ts). Pure.
  */
 
+import { SDS_BRACKET_SHEET_URL } from '../../catalog/leagues/config/sections';
+import { applyDateCorrection } from '../../domain/corrections/date-correction';
+import { applyHostCorrection } from '../../domain/corrections/host-correction';
 import { classifyGames } from '../../domain/games/classify';
+import { isOfficialContestId, officialContestId } from '../../domain/games/game-id';
+import { settleLevelFinal } from '../../domain/postseason/tied-final';
+import { addedGame, finalizeResult } from '../../domain/results/result';
+import type { Game } from '../../model/game';
 import { applyBackfillDecision } from '../crosscheck/backfill/apply';
 import { applyReconcile } from '../crosscheck/sblive-crosscheck';
-import { applyOfficialDecision } from '../official/match';
-import { applyDateCorrection } from '../../domain/corrections/date-correction';
-import { settleLevelFinal } from '../../domain/postseason/tied-final';
+import { applyVnnCarry, applyVnnStageDecision } from '../crosscheck/school-calendars';
 import { applySdsSheetDecision } from '../crosscheck/sds-sheet-results';
-import { applyHostCorrection } from '../../domain/corrections/host-correction';
-import { addedGame, finalizeResult } from '../../domain/results/result';
-import { isOfficialContestId, officialContestId } from '../../domain/games/game-id';
-import { applyVnnStageDecision } from '../sources/vnn-ics';
-import type { Game } from '../../model/game';
+import { applyOfficialDecision } from '../official/match';
+import type { SdsSheetResult } from '../sources/sds-bracket-sheet';
 import type { EditorView } from './editor';
 import type { ClaimStore } from './store';
-import { SDS_BRACKET_SHEET_URL } from '../../catalog/leagues/config/sections';
-import type { SdsSheetResult } from '../sources/sds-bracket-sheet';
-import { applyVnnCarry } from '../sources/vnn-ics';
-import {
-  STAGES,
-  type Fixture,
-  type FixtureDecisions,
-  type FixtureId,
-  type MaxprepsClaim,
-  type RunFacts,
-  type Stage,
-} from './types';
+import { STAGES, type Fixture, type FixtureDecisions, type FixtureId, type MaxprepsClaim, type RunFacts, type Stage } from './types';
 
-/** The game a MaxPreps claim holds, on the editor's day and at the editor's host (src/ingest/sources/maxpreps-games.ts normalizeGames' order). */
+/** The game a MaxPreps claim holds, on the editor's day and at the editor's host (src/ingest/sources/maxpreps/games.ts normalizeGames' order). */
 export function resolveMaxprepsClaim(claim: MaxprepsClaim, editor: Pick<EditorView, 'dates' | 'hosts'>): Game {
   return applyHostCorrection(applyDateCorrection(claim.game as Game, editor.dates[claim.ref]), editor.hosts);
 }

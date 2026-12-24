@@ -16,7 +16,7 @@ import { changeLine, clubRostersContentKey, describeChange } from '../../../src/
 import { main as changed } from '../../../scripts/refresh/club-rosters-changed';
 import { keptClubSlugs, main as fetchRosters } from '../../../scripts/refresh/fetch-club-rosters-ncva.mjs';
 import { carryForward, withCarryNote } from '../../../scripts/lib/club-rosters-carry.mjs';
-import { rosterUrl } from '../../../src/ingest/sources/tm2sign';
+import { rosterUrl } from '../../../src/ingest/sources/tm2sign/requests';
 import { REPO } from '../../support/helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');

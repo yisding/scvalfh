@@ -21,11 +21,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { HistorySchema } from '../../../src/domain/history/history-schema';
-import {
-  parseAllLeaguePdfText,
-  parseStandingsPdfText,
-  SCVAL_HISTORY_PDFS,
-} from '../../../src/ingest/sources/scval-pdf';
+import { parseAllLeaguePdfText, parseStandingsPdfText } from '../../../src/ingest/sources/scval/history';
+import { SCVAL_HISTORY_PDFS } from '../../../src/ingest/sources/scval/requests';
 import {
   BVAL_HISTORY_SOURCES,
   bvalDocExportUrl,

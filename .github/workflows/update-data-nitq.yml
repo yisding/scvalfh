@@ -186,7 +186,7 @@ jobs:
 
       # The season's files through the validating loader and their joins; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/nitq-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/nitq-file.test.ts
 
       # Non-blocking: what the pages' copy says of the NITQ (crossovers, points, the qualifying rule against USA Field
       # Hockey's own lists) still holds for what was just read (tests/site/routes/nitq-pages.test.ts and tests/site/features/tournaments/nitq-qualify.test.ts:

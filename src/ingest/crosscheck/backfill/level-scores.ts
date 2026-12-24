@@ -20,7 +20,7 @@ type Sides = Pick<Game, 'home' | 'away' | 'contestTypes'>;
 /**
  * The section `g`'s two sides are both teams of when it ends a level varsity game with a shootout
  * (SectionConfig.shootout), else null. Keyed on the section
- * as src/ingest/sources/maxpreps-games.ts keys decider 'SO', so a San Diego game between two conferences is covered
+ * as src/ingest/sources/maxpreps/games.ts keys decider 'SO', so a San Diego game between two conferences is covered
  * too, and with the same tournament exception: a row MaxPreps marks contestType 2 on either side, in a section whose rule
  * does not reach tournaments (`shootout.coversTournaments` false: the SDFHOA procedures cover the regular
  * season and the playoffs, not invitational tournaments), is governed by no shootout rule, so normalize

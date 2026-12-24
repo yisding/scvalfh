@@ -21,7 +21,7 @@ type View = typeof import('../../../src/site/features/levels/jv-roster-view');
 type Roster = typeof import('../../../src/store/levels/freshman-rosters');
 type Rosters = typeof import('../../../src/store/players/rosters');
 type Teams = typeof import('../../../src/catalog/teams/teams');
-type Url = typeof import('../../../src/ingest/sources/maxpreps-roster');
+type Url = typeof import('../../../src/ingest/sources/maxpreps/requests');
 type Schema = typeof import('../../../src/domain/players/rosters-schema');
 
 let view: View;
@@ -41,7 +41,7 @@ beforeAll(async () => {
   roster = await import('../../../src/store/levels/freshman-rosters');
   rosters = await import('../../../src/store/players/rosters');
   teams = await import('../../../src/catalog/teams/teams');
-  url = await import('../../../src/ingest/sources/maxpreps-roster');
+  url = await import('../../../src/ingest/sources/maxpreps/requests');
   schema = await import('../../../src/domain/players/rosters-schema');
   TeamJvRoster = (await import('../../../src/site/features/levels/TeamJvRoster')).default;
 });

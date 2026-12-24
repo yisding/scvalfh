@@ -8,7 +8,7 @@ import type { BackfillProvenance, Game, GameSide, OfficialFixture } from '../../
 import type { ContestId } from '../../../model/ids';
 import type { BackfillRow, SbliveOnlyRow } from '../../../model/run-report';
 import type { Snapshot } from '../../../model/snapshot';
-import type { SbliveGame } from '../../sources/sblive';
+import type { SbliveGame } from '../../sources/sblive/games';
 
 /** A score from our home and away sides. */
 export interface Score {

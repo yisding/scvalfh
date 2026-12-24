@@ -171,7 +171,7 @@ jobs:
 
       # Both events' files through the validating loader (it loads both) and the clubs maps against them; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/shootingstar-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/shootingstar-file.test.ts
 
       # Non-blocking: what the pages' copy says of the event (no finals, 3/1/0 points, the names they print) still
       # holds for the file just fetched (tests/site/features/tournaments/shootingstar-pages.test.ts, the two describes ci alone would

@@ -1,10 +1,10 @@
 # TM2Sign captures (NCVA events, 2026-12-06 and 2026-12-12)
 
 Eighteen answers of TM2Sign's public API (`https://tm2sign.com/api/public/`), the input of
-`tests/ingest/sources/tm2sign.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
+`tests/ingest/sources/tm2sign/normalize.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
 `tests/scripts/fetch-club-rosters-ncva.test.ts`'s. Each address was read once, on 2026-12-06 between 13:18 and 13:19
 UTC, one request at a time with starts 1.2 s apart, under a generic client name, through
-`src/ingest/sources/tm2sign.ts`'s own addresses and `tm2signJson`. The events are the 2026 Power League (2136), the
+`src/ingest/sources/tm2sign/requests.ts`'s own addresses and `tm2signJson`. The events are the 2026 Power League (2136), the
 2026 Premier League (2164) and the 2027 Power League (2585, not yet played). Each file is named for its call, its
 ids and the minute (UTC) it was read, and holds the answer re-serialized on one line, trimmed by deleting whole
 rows: every kept row is as received, but for the keys removed below.
@@ -64,7 +64,7 @@ Removed before anything was written: the four officials' slots of every match (`
 `officials_position_one_user_id`, `officials_position_two_id`, `officials_position_two_user_id`) and each
 event's `stripe_account_id`, deleted from the answer in memory wherever they occurred. No other key of these
 answers names an official, a staff member, a phone number, a user id or a person's name
-(`tests/ingest/sources/tm2sign.test.ts` scans every key). No roster was captured: a roster names players and staff, so its
+(`tests/ingest/sources/tm2sign/normalize.test.ts` scans every key). No roster was captured: a roster names players and staff, so its
 reader is tested on one made up in the test. Only team rows with no free-text note (`general_note`,
 `final_finish_note`) were kept. An envelope keeps its own `current_page`, `last_page`, `per_page`, `total`,
 `from`, `to` and addresses as received, so its `data` is shorter than they say.

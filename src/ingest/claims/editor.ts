@@ -8,9 +8,9 @@
  */
 
 import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
-import { LEDGER, fixtureKey, ledgerView, type LedgerView } from '../../domain/corrections/ledger';
+import { fixtureKey, LEDGER, ledgerView, type LedgerView } from '../../domain/corrections/ledger';
 import type { FixtureLedger } from '../../domain/corrections/shape';
-import type { Exclusions } from '../sources/maxpreps-games';
+import type { Exclusions } from './exclusions';
 import type { ClaimStore } from './store';
 import type { EditorClaim } from './types';
 

@@ -2,7 +2,7 @@
  * src/ingest/official/match.ts and src/ingest/pipeline/steps/official-step.ts (SPEC §7.8).
  *
  *  - the two-phase matcher on the all-2026-10-02 corpus (43 raw schedules normalized with
- *    src/ingest/sources/maxpreps-games.ts, classified with src/domain/games/classify.ts): BVAL 60/60, PCAL 34/42 with the CAT/STE
+ *    src/ingest/sources/maxpreps/games.ts, classified with src/domain/games/classify.ts): BVAL 60/60, PCAL 34/42 with the CAT/STE
  *    and MON/CAR legs uncrossed and every moved leg 1-13 days, MCAL 72/72;
  *  - pass 3 assigns globally by smallest |Δdays|;
  *  - postseason and excludeContestTypes contests are never candidates (the published ct-2 reason);
@@ -23,7 +23,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { classifyGames, postseasonTag } from '../../../src/domain/games/classify';
 import { EXCLUSIONS } from '../../../src/domain/corrections/ledger';
 import { LEAGUES, getLeague } from '../../../src/catalog/leagues/leagues';
-import { applyExclusions, normalizeGames } from '../../../src/ingest/sources/maxpreps-games';
+import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
+import { applyExclusions } from '../../../src/ingest/claims/exclusions';
 import {
   applyOfficialDecision,
   decideOfficialMatches,
@@ -44,8 +45,8 @@ import {
   type Transport,
 } from '../../../src/ingest/pipeline/contract';
 import { isExcludedFor, stepOfficial } from '../../../src/ingest/pipeline/steps/official-step';
-import { ScheduleResponseSchema } from '../../../src/ingest/sources/maxpreps';
-import { parseSchedulePdfText } from '../../../src/ingest/sources/scval-pdf';
+import { ScheduleResponseSchema } from '../../../src/ingest/sources/maxpreps/payload';
+import { parseSchedulePdfText } from '../../../src/ingest/sources/scval/schedule-grid';
 import type { Game, OfficialFixture, OfficialStamp } from '../../../src/model/game';
 import type { LeagueId } from '../../../src/model/ids';
 import type { LeagueRunState, SourceStatus } from '../../../src/model/run-report';

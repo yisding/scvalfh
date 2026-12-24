@@ -13,7 +13,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { FestivalFileSchema } from '../../../src/domain/tournaments/event-file-schema';
-import { lastUpdatedUrl, normalizeFestival, tournamentResultsUrl } from '../../../src/ingest/sources/tourneymachine';
+import { normalizeFestival } from '../../../src/ingest/sources/tourneymachine/feed-event';
+import { lastUpdatedUrl, tournamentResultsUrl } from '../../../src/ingest/sources/tourneymachine/requests';
 import { main } from '../../../scripts/refresh/fetch-festival';
 import { REPO } from '../../support/helpers';
 

@@ -5,7 +5,7 @@
 
 import { dayDiff } from '../../../core/dates';
 import type { TeamSlug } from '../../../model/ids';
-import { isCaliforniaGameRow, isIgnoredSbliveSide, sblivePairKey, type SbliveGame, type SbliveSide } from '../../sources/sblive';
+import { isCaliforniaGameRow, isIgnoredSbliveSide, sblivePairKey, type SbliveGame, type SbliveSide } from '../../sources/sblive/games';
 import { within } from './pairs';
 
 /** Rules 2-4: a si.com Final within ±1 day of the date in question (a posted reschedule). */

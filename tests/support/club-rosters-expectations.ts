@@ -24,7 +24,7 @@ import type { ClubsView } from '../../src/domain/clubs/clubs-schema';
 import { checkCitations, copyText, findCarriedTies, findMovedTies, staleCitationsOf } from '../../src/ingest/club-rosters/moved-ties';
 import { nameKey } from '../../src/domain/names/name-compare';
 import { recaseName } from '../../src/domain/names/confirmed-spellings';
-import { eventUrl, rosterUrl } from '../../src/ingest/sources/tm2sign';
+import { eventUrl, rosterUrl } from '../../src/ingest/sources/tm2sign/requests';
 import { rosterTeamId } from '../../src/domain/clubs/tm2-roster-address';
 
 export type CopySport = 'soccer' | 'volleyball' | 'basketball' | 'field-hockey';
@@ -127,7 +127,7 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
   }
 
   if (sport === 'volleyball') {
-    // TM2Sign's addresses as src/ingest/sources/tm2sign.ts writes them.
+    // TM2Sign's addresses as src/ingest/sources/tm2sign/ writes them.
     for (const t of file.teams) {
       if (t.url !== rosterUrl(t.teamId as number) || rosterTeamId(t.url) !== t.teamId) fail('addresses', `${t.teamName}: ${t.url} is not team ${t.teamId}'s roster address`);
     }

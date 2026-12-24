@@ -12,7 +12,7 @@ import { getLeague } from '../../../catalog/leagues/leagues';
 import { monthDay } from '../../../core/dates';
 import type { Game } from '../../../model/game';
 import type { TeamSlug } from '../../../model/ids';
-import type { SbliveGame } from '../../sources/sblive';
+import type { SbliveGame } from '../../sources/sblive/games';
 import { bothScored, isPhantomTieCandidate, OFF_SCHEDULE_DAYS, offScheduleDate, sameLeagueOf } from './eligible';
 import { fillContest, type FillRun } from './fill-run';
 import { isUnusableLevelScore, readsAsSettledLevelScore } from './level-scores';

@@ -16,7 +16,7 @@ import { isPoolGame } from './round-robin-view';
 
 /**
  * The published brackets of `playoffs.brackets` (src/model/postseason.ts TournamentBracket: MaxPreps' tournament pages read
- * whole by src/ingest/sources/maxpreps-tournament.ts) as the rounds the site's one drawer draws (components/playoffs/
+ * whole by src/ingest/sources/maxpreps/tournament.ts) as the rounds the site's one drawer draws (components/playoffs/
  * Bracket.tsx), one bracket per division (2026-11-14). Pure, so tests/site/shared/brackets/published-brackets-view.test.ts reads
  * every word it prints.
  *

@@ -362,7 +362,7 @@ For this to work on a deployed copy of this repo:
 
 `.github/workflows/update-data-festival.yml` keeps `/tournaments/festival/2026` (the 2026 National Hockey Festival, Nov 26-28, Naples,
 Fla.) current while games are on: `pnpm fetch-festival` reads TourneyMachine into `data/field-hockey/festival.json`,
-`tests/data/festival-file.test.ts`, `tests/ingest/sources/tourneymachine.test.ts` and `tests/store/tournaments/festival-clubs.test.ts` run on it, and the
+`tests/data/festival-file.test.ts`, `tests/ingest/sources/tourneymachine/feed-event.test.ts` and `tests/store/tournaments/festival-clubs.test.ts` run on it, and the
 file is committed (`data: refresh festival <day> · <finals> of <games> games final`) only when its content changed.
 Games start on the hour and last 55 minutes, so it runs every 10 minutes from 12 to 62 minutes after each slot ends
 (:07, :17, :27, :37, :47 and :57 past the next hour, UTC crons; each run stops after a ~30-byte version check when
@@ -841,7 +841,7 @@ from the 102 MaxPreps roster pages (every registry team, all nine leagues and th
 committed, like the history file, rather than refreshed by the cron (rosters change a few times a
 season; run it by hand or weekly). The page encodes each athlete as a 38-element positional array (37 until
 MaxPreps added `isClaimed` in November 2026; the parser reads both layouts and nothing else; since MaxPreps moved the page to the Next.js App Router, found 2026-12-12 when every roster read of that day's refresh failed, the same `pageProps` is read from the page's flight stream, `self.__next_f`, where there is no `__NEXT_DATA__`), so
-`src/ingest/sources/maxpreps-roster.ts` decodes it with MaxPreps' own column list and cross-checks every
+`src/ingest/sources/maxpreps/roster.ts` decodes it with MaxPreps' own column list and cross-checks every
 row against the page's rendered table, failing the team rather than publishing a wrong grade beside
 a name. Blanks are `null`, never guessed; soft-deleted rows are dropped; the "null Player #4" rows
 MaxPreps' stat entry creates for a number nobody is rostered under read "Player #4" unless another source names her (docs/DATA-SOURCES.md); a team whose fetch fails
@@ -1135,7 +1135,7 @@ guards go into the player's line (or a line of their own, so a side with no box 
 table from its note alone), each such row is marked, and the note is quoted under the tables. For each team with stats, `fetch-player-stats` also
 reads MaxPreps' per-game team table (`team-season-game-stats/rollup/v1`, one call) and, for each
 final of the team's in the snapshot whose row there has a count above zero, the team's box score
-for that game (`team-contest-player-stats/v1?teamId=&contestId=`, `src/ingest/sources/maxpreps-box-score.ts`),
+for that game (`team-contest-player-stats/v1?teamId=&contestId=`, `src/ingest/sources/maxpreps/box-score.ts`),
 read with the season rollup's rules (a stat is tracked when the game's team total is above zero and
 a player holds some of it). Each stored box score keeps a digest of the row it was read against
 (`rowKey`), and is read again only when the row changes, so a run reads the games coaches entered or
@@ -1327,7 +1327,7 @@ each said:
 
 - **MaxPreps** (`games`): the same `schedule-calculated` call as the varsity feed, with the JV
   season id (`JV_SPORT_SEASON_ID` in `src/catalog/sports/current-season.ts`, read from `maxpreps.com/ca/field-hockey/jv/`)
-  and the school's own registry id; each row becomes a `Game` through `src/ingest/sources/maxpreps-games.ts`, exactly
+  and the school's own registry id; each row becomes a `Game` through `src/ingest/sources/maxpreps/games.ts`, exactly
   as a varsity row does, except that a level JV final is never read as a shootout win (the San
   Diego shootout procedure is varsity only). On 2026-10-05: 260 games for 45 of the 49 schools, 91
   with a score (Del Mar, Live Oak, Sobrato and Silver Creek have none). On 2026-10-06, with the
@@ -2145,7 +2145,7 @@ sport definition). The rest is grouped by domain:
 | `social/` | teams' (varsity and JV) and clubs' official Instagram accounts |
 | `crosscheck/` | the si.com backfill and the cross-checks against si.com and cifsshome.org (build-time only, but for the `cifss-notes` leaf /about prints) |
 | `official/` | the official-fixtures bundles and their matching (build-time only) |
-| `pipeline/`, `sources/` | the data refresh: the pipeline, its steps and row normalization, and the per-source fetchers and parsers, among them `sources/tm2sign.ts`, TM2Sign's public API for volleyball's club season (its addresses, paging and row normalization; the club-roster fetch reads through it) (build-time only) |
+| `pipeline/`, `sources/` | the data refresh: the pipeline, its steps and row normalization, and the per-source fetchers and parsers, among them `sources/tm2sign/`, TM2Sign's public API for volleyball's club season (its addresses, paging and row normalization; the club-roster fetch reads through it) (build-time only) |
 
 There are no `index.ts` barrels: several `lib/` modules read a data file or assert their config when
 imported, and a barrel would run all of that (and pull in zod) for any one symbol. Three tests hold the
@@ -2369,8 +2369,8 @@ SCVAL_SPORT=val-soccer pnpm assert:prerender   # and assert:budgets, assert:copy
 How it differs from the high school builds:
 
 - **The pipeline's primary stage reads the league's page** (`src/ingest/pipeline/primary.ts`, `src/ingest/pipeline/steps/teamsideline-step.ts`):
-  the page is parsed whole (`src/ingest/sources/teamsideline.ts`), checked to be the configured program and level, and read
-  as games (`src/ingest/sources/teamsideline-games.ts`) whose contest ids are `teamsideline:<schedule id>-<away>-at-<home>`
+  the page is parsed whole (`src/ingest/sources/teamsideline/page.ts`), checked to be the configured program and level, and read
+  as games (`src/ingest/sources/teamsideline/games.ts`) whose contest ids are `teamsideline:<schedule id>-<away>-at-<home>`
   (one meeting a pair, so a moved game keeps its id) and `teamsideline:<schedule id>-g<n>` for a playoff game. A page
   that cannot be read, or is another program's or level's, freezes the league, which with one league aborts the run:
   the previous snapshot stays. si.com, cifsshome.org, the VNN calendars and the CCS are never read.
@@ -3762,7 +3762,7 @@ of 2026-12-18 (10 or more players found with high probability). Every page a val
   volleyball roster).
 - **Student ID numbers in links (owner's ask).** MaxPreps builds a career link from the name a coach typed, so the 14
   Silver Creek JV volleyball links still held the ID numbers that had been typed as names. `withoutStudentNumber`
-  (`src/ingest/sources/maxpreps-roster.ts`) takes a run of four or more digits out of a career link's name part wherever one is
+  (`src/ingest/sources/maxpreps/roster.ts`) takes a run of four or more digits out of a career link's name part wherever one is
   read; the link opens the same page, which MaxPreps finds by `careerid` alone. A test holds every data file to it.
 
 **2026-12-22 (owner's ask): Saint Francis girls soccer, player by player.** The school posted its varsity, JV and freshman
@@ -4457,7 +4457,7 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   Northern California region) runs its events on TM2Sign, whose public JSON API (`tm2sign.com/api/public/…`) lists
   an event's teams and each team's roster with no login. The fetch reads it one request at a time, a second apart,
   with the site's User-Agent (`src/ingest/sources/http.ts`); the package script runs it with `tsx` as the volleyball build,
-  which that User-Agent names, and the addresses and the reading of a list are `src/ingest/sources/tm2sign.ts`'s
+  which that User-Agent names, and the addresses and the reading of a list are `src/ingest/sources/tm2sign/`'s
   (DATA-SOURCES §1.17, §1.18). `--out <path>`, `--fetched-at <iso>` and `--dry-run` as the other fetch scripts take
   them. Read: every NC-region girls team, 13s through 17s of the
   2026 league (event 2136, the 2025-26 club season, January to May 2026) and 14s through 18s of the 2027 league
@@ -5030,7 +5030,7 @@ object, and `src/catalog/sports/all-seasons.ts` computes what is named after a s
    document's hash and its date corrections, which are that season's. Delete the old year's file once the new one
    is written.
 6. **The archive**, when the finished season's standings are published: `scripts/season/build-history.ts` and its inputs
-   (`src/ingest/sources/scval-pdf.ts` `SCVAL_HISTORY_PDFS`, `src/ingest/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
+   (`src/ingest/sources/scval/schedule-grid.ts` `SCVAL_HISTORY_PDFS`, `src/ingest/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
    `scripts/lib/history-*.ts`) name the season they read and need that season's documents. Write
    `data/<sport>/history-<season>.json` and `history-brackets-<season>.json`, delete the old pair, change the
    sport's imports in `src/store/history/history.ts`, and set the season object's `archive`. The page is
@@ -5150,7 +5150,7 @@ between two members of one division inside its league play (`classification: 'me
   soccer `3887-pal-bay`, `3888-pal-ocean`, `3911-sccal`; basketball `2263-pal-bay`, `2264-pal-ocean`, `2284-sccal`,
   `2326-wbal`, `2327-wcal`) and each team's games page; si.com's PAL tables are last season's, so they serve the id
   harvest only. si.com's team search adds El Camino and Jefferson (both sports) and Serra (basketball) to the
-  statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive.ts`), which resolve by id alone.
+  statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/games.ts`), which resolve by id alone.
 - **Last season**: /history/2025-26 has the PAL's 2025-26 standings (both sports) and the WCAL's and the WBAL's boys
   basketball standings, varsity and JV, from each league's own documents (see "PAL, WCAL and WBAL last season in the
   winter builds"). The SCCAL's card says it publishes no standings (`sccalNoStandings` in `scripts/season/build-history.ts`).
@@ -5208,7 +5208,7 @@ league's own schedule, which is not copied.
   (`src/domain/levels/jv-teams.ts`), read 2026-11-25 from each team's own games page, found through si.com's team search by name
   and city. si.com's PCAL and PSAL tables (`sblive.leagueSlugs`) are older alignments and serve the id harvest and the
   league scoreboards only. The search adds Marina, St. Francis, Cristo Rey and The Nueva School (both sports) and
-  Oakwood and Trinity Christian (basketball) to the statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive.ts`).
+  Oakwood and Trinity Christian (basketball) to the statewide namesakes (`STATEWIDE_AMBIGUOUS` in `src/ingest/sources/sblive/games.ts`).
 - **Last season**: neither league publishes standings (pcalathletics.org lists division champions, through 2024-25;
   the PSAL's site lists champions and all-league teams), so /history/2025-26 marks both unavailable, with what was
   checked (`pcalNoStandings`, `psalNoStandings` in `scripts/season/build-history.ts`).
@@ -5281,7 +5281,7 @@ its aliases never collide with San Jose's Lincoln.
   - si.com has no team for Calvary Christian Academy or Chesterton Academy (`noSblive` in `tests/support/sblive-winter.ts`).
   - The independents have no si.com league (`leagueSlugs: []`).
   - Marshall, Washington and Burton join the statewide namesakes (`STATEWIDE_AMBIGUOUS_NAMES` in
-    `src/ingest/sources/sblive.ts`).
+    `src/ingest/sources/sblive/games.ts`).
 - **Hudl**: the new teams were searched as in docs/DATA-SOURCES.md §1.12a (2026-12-07). Burton's, Lincoln's,
   Mission's and Washington's varsity boys basketball pages are linked. Every other team is listed in `unmatched`
   with the reason.
@@ -5530,7 +5530,7 @@ downloaded for them, and `tests/ingest/history/history-other-sports.test.ts` reb
 
 `data/<sport>/history-brackets-2025-26.json` holds `published` (added 2026-11-16): the 2025-26 CCS championship,
 every division, and every CIF State division (added 2026-11-29: the ones no team of ours played in too), read whole from MaxPreps' tournament pages
-by the parser `/playoffs` reads the current season's with (`src/ingest/sources/maxpreps-tournament.ts`), in its shape
+by the parser `/playoffs` reads the current season's with (`src/ingest/sources/maxpreps/tournament.ts`), in its shape
 (`src/model/postseason.ts` TournamentBracket), and validated by `PublishedBracketsSchema` (`src/domain/history/history-brackets-schema.ts`:
 one tree per division, every game decided, every winner going on). The pages were found from last season's team
 schedules (each bracket game's `tournamentCanonicalUrl` under the prior `sportSeasonId`), the other CIF State divisions

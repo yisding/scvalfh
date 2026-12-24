@@ -4,14 +4,15 @@
  * order, and the decisions each stage took about them. A stage that touches games goes through the same three moves:
  *
  *   COLLECT  its step reads the source, or carries a source not read this run from its stored claims;
- *   MATCH    the step decides over `state.games`, the view as the stage before left it: decisions about existing games by
- *            contest id, and new games entering the view;
+ *   MATCH    the step decides over `state.games`, the view as the stage before left it: decisions about existing games
+ *            by contest id, and new games entering the view;
  *   RESOLVE  the stage records those decisions in the view and publishes it resolved through itself
  *            (src/ingest/claims/resolve.ts folds each game's claims with its decisions, stage by stage).
  *
- * `publish` is the one place `state.games` is assigned. A frozen league's games are its previous snapshot's: a publication
- * rule, not a carry, so it reads that snapshot, as do the other reads of run history (league health, carried-from stamps,
- * the si.com and cifsshome.org reports, the bracket state, slugs, aliases, superseded games, content dates).
+ * `publish` is the one place `state.games` is assigned. A frozen league's games are its previous snapshot's: a
+ * publication rule, not a carry, so it reads that snapshot, as do the other reads of run history (league health,
+ * carried-from stamps, the si.com and cifsshome.org reports, the bracket state, slugs, aliases, superseded games,
+ * content dates).
  */
 
 import { ALL_DIVISIONS } from '../../catalog/leagues/leagues';
@@ -32,7 +33,7 @@ import { joinSupersededFixtures, recordPublished, supersededFromHistory } from '
 import type { Stage } from '../claims/types';
 import type { RunView } from '../claims/view';
 import { isCifsdsContest } from '../crosscheck/sds-sheet-results';
-import type { SbliveGame } from '../sources/sblive';
+import type { SbliveGame } from '../sources/sblive/games';
 import type { PipelineContext } from './context';
 import type { OfficialStep, PipelineResult, SbliveStep, Transport } from './contract';
 import { runOfficial, runSblive } from './guarded-steps';

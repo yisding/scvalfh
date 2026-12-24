@@ -22,7 +22,8 @@ import {
   type Rosters,
 } from '../../src/domain/players/rosters-schema';
 import { getEnrichedTeamRoster, getRosters, sortedPlayers } from '../../src/store/players/rosters';
-import { jerseyOf, pendingRoster } from '../../src/ingest/sources/maxpreps-roster';
+import { pendingRoster } from '../../src/ingest/sources/maxpreps/roster';
+import { jerseyOf } from '../../src/ingest/sources/maxpreps/roster-table';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
 import type { TeamSlug } from '../../src/model/ids';

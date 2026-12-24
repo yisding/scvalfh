@@ -7,7 +7,7 @@
  * `provenance.hostCorrection`, which the game page prints. A neutral site keeps MaxPreps' sides and sets `site`, so
  * the game reads "vs", has no host's address, and counts in neither side's home or away record.
  *
- * Applied twice, to the same effect: by the pipeline's normalize step (src/ingest/sources/maxpreps-games.ts), before anything
+ * Applied twice, to the same effect: by the pipeline's normalize step (src/ingest/sources/maxpreps/games.ts), before anything
  * reads the game, and by the snapshot loader to a stored file (src/domain/snapshot/snapshot-migrate.ts), so an edit to
  * the ledger reaches the committed data without a refetch. A game whose home is already the override's school is returned
  * as it is, so a second pass changes nothing. Pure.

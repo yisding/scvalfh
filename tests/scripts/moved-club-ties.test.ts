@@ -35,7 +35,7 @@ import {
   type StaleCitation,
   type TieToCheck,
 } from '../../src/ingest/club-rosters/moved-ties';
-import { rosterUrl } from '../../src/ingest/sources/tm2sign';
+import { rosterUrl } from '../../src/ingest/sources/tm2sign/requests';
 import { rosterTeamId } from '../../src/domain/clubs/tm2-roster-address';
 import { keptClubSlugs } from '../../scripts/refresh/fetch-club-rosters-ncva.mjs';
 import { parseArgs } from '../../scripts/refresh/moved-club-ties';

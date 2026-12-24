@@ -21,7 +21,7 @@
  * rows, every list read page by page to its last page and held to the count the source gives. A day's read
  * (`filter[date]`) comes with the first tournament. Requests go through src/ingest/sources/http.ts's HttpClient with
  * POLITE_USER_AGENT, which names the volleyball site (so the entry refuses any other build), one at a time, each
- * start, a retry's too, a second after the one before (src/ingest/sources/tm2sign.ts `pacedFetch`), as the roster fetch's.
+ * start, a retry's too, a second after the one before (src/ingest/sources/tm2sign/requests.ts `pacedFetch`), as the roster fetch's.
  *
  * Which events: with no --event, the registry's `current` entries, the events still being played (the 2027 league).
  * An `archive` entry is a finished event, read once before it was archived; it is read again only when named, since a
@@ -37,7 +37,7 @@
  *     written, so the refresh workflow can open an issue; with --withdrawals, the withdrawal alone is written too
  *     (`withdrawalOnly`: the committed file with just those results and standings taken out, nothing else of the
  *     read), which the workflow commits when the gate fails on the whole read (item 8's second review). A flag is
- *     read as a strict boolean (src/ingest/sources/tm2sign.ts), so a failed, empty, cut or malformed answer fails the read
+ *     read as a strict boolean (src/ingest/sources/tm2sign/), so a failed, empty, cut or malformed answer fails the read
  *     and is never taken for a flag turned off;
  *   - a read that would drop a scored match the committed file holds is refused (exit 1, nothing written), unless a
  *     flag turned off explains it (a result hidden, the match still listed) or --allow-dropped-scores is given;
@@ -79,7 +79,7 @@ import { NCVA_EVENTS, ncvaEvent, type NcvaEventInfo, type NcvaSeasonSlot } from 
 import { ncvaFilePath, ncvaSeasonOf } from '../../src/domain/club-season/ncva-event-files';
 import { NcvaEventFileSchema, formatNcvaEventFile, isScored, ncvaContentKey, setPointsLegible, type NcvaEventFile } from '../../src/domain/club-season/ncva-event-schema';
 import { HttpClient } from '../../src/ingest/sources/http';
-import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../../src/ingest/sources/tm2sign';
+import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../../src/ingest/sources/tm2sign/requests';
 import { SPORT_ID } from '../../src/catalog/sports/current';
 import { runCliIfMain } from '../lib/cli';
 import { assembleEventFile, decideWrite, rejoinClubs, withdrawalOnly, type NcvaReport } from '../../src/ingest/ncva/ncva-event';

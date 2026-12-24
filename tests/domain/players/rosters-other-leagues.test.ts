@@ -29,8 +29,10 @@ import { describe, expect, it } from 'vitest';
 import { recaseName } from '../../../src/domain/names/confirmed-spellings';
 import { PlayerStatsFileSchema, type PlayerStatsFile } from '../../../src/domain/players/player-stats-schema';
 import { RostersSchema, type Rosters } from '../../../src/domain/players/rosters-schema';
-import { parsePlayerStats, joinToRoster } from '../../../src/ingest/sources/maxpreps-player-stats';
-import { parseRosterPage, parseRosterTable } from '../../../src/ingest/sources/maxpreps-roster';
+import { parsePlayerStats } from '../../../src/ingest/sources/maxpreps/player-stats';
+import { joinToRoster } from '../../../src/ingest/sources/maxpreps/player-stats-roster';
+import { parseRosterPage } from '../../../src/ingest/sources/maxpreps/roster';
+import { parseRosterTable } from '../../../src/ingest/sources/maxpreps/roster-table';
 import { getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { FIXTURE_DIR, runScript } from '../../support/helpers';
 

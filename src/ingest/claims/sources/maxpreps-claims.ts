@@ -11,15 +11,17 @@
  * to it then while its feed is not read.
  */
 
-import { byDateThenId } from '../../../domain/games/game-order';
 import { GUID_RE, isOfficialContestId } from '../../../domain/games/game-id';
-import { applyExclusions, dedupePhantomPairs, normalizeGames, type NormalizeResult } from '../../sources/maxpreps-games';
-import type { ScheduleRow } from '../../sources/maxpreps';
+import { byDateThenId } from '../../../domain/games/game-order';
+import type { Game } from '../../../model/game';
 import type { ContestId, TeamId, TeamSlug } from '../../../model/ids';
 import type { DroppedContest } from '../../../model/run-report';
-import type { Game } from '../../../model/game';
+import { normalizeGames, type NormalizeResult } from '../../sources/maxpreps/games';
+import type { ScheduleRow } from '../../sources/maxpreps/payload';
 import { exclusionsOf, type EditorView } from '../editor';
+import { applyExclusions } from '../exclusions';
 import { byDateKeyThenRef, maxprepsBaseId, maxprepsClaimFromGame } from '../from-snapshot';
+import { dedupePhantomPairs } from '../phantom-pairs';
 import { resolveCarriedClaims, resolveMaxprepsClaim } from '../resolve';
 import type { ClaimStore } from '../store';
 import type { FeedRead, Fixture, FixtureDecisions, FixtureId, MaxprepsClaim, MaxprepsGame } from '../types';

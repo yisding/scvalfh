@@ -1,5 +1,5 @@
 /**
- * TourneyMachine's public results pages for a finished event (src/ingest/sources/tourneymachine-html.ts) and their assembly
+ * TourneyMachine's public results pages for a finished event (src/ingest/sources/tourneymachine/pages.ts) and their assembly
  * into an archived edition (src/ingest/tournament-captures/past-results-tm.ts; DESIGN §44, DATA-SOURCES §1.16c), on the 2026 Sunshine
  * Showcase's tournament page and its U-14 Co-Ed division page as read on 2026-12-13 (tests/fixtures/past-results/,
  * trimmed of scripts, styles, the team picker and the empty game-detail rows; the parse of each is the same as of the
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { PastEditionSchema } from '../../../src/domain/tournaments/past-results-schema';
-import { parseTmDivisionPage, parseTmTournamentPage, tmClock, type TmPageDivision } from '../../../src/ingest/sources/tourneymachine-html';
+import { parseTmDivisionPage, parseTmTournamentPage, tmClock, type TmPageDivision } from '../../../src/ingest/sources/tourneymachine/pages';
 import { TM_EDITIONS } from '../../../src/ingest/tournament-captures/past-results-editions';
 import {
   assembleTmEdition,

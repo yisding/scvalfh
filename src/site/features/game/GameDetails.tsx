@@ -148,7 +148,7 @@ export function GameDetails({ model, className }: GameDetailsProps) {
                   Moved — the official {officialLeague ?? 'league'} schedule has this game on {monthDay(movedFrom)}.
                 </span>
               ) : null}{' '}
-              {/* The fixture ledger’s date (src/domain/corrections/, src/ingest/sources/maxpreps-games.ts): the date shown is a better source's,
+              {/* The fixture ledger’s date (src/domain/corrections/, src/ingest/sources/maxpreps/games.ts): the date shown is a better source's,
                   not MaxPreps'; say so, from what, and on whose word (the override's source sentence). */}
               {game.provenance.dateCorrection ? (
                 <span className="block">
@@ -176,7 +176,7 @@ export function GameDetails({ model, className }: GameDetailsProps) {
             {/* MaxPreps' `location` field, verbatim. It is a note, not a venue. */}
             <dd className="m-0">
               {note}{' '}
-              {/* src/ingest/sources/maxpreps-games.ts overtimeFromNote: the OT on this page is the note's, not MaxPreps'. */}
+              {/* src/ingest/sources/maxpreps/games.ts overtimeFromNote: the OT on this page is the note's, not MaxPreps'. */}
               {game.provenance.overtimeNote ? (
                 <span className="block text-cell text-ink-2">
                   MaxPreps records no overtime for this game; the overtime shown here is from this note.

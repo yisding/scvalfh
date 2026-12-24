@@ -1,5 +1,5 @@
 /**
- * Last season's players from MaxPreps' stat sheets: the names parser (src/ingest/sources/maxpreps-stats-names.ts)
+ * Last season's players from MaxPreps' stat sheets: the names parser (src/ingest/sources/maxpreps/stats-names.ts)
  * on answers shaped like the rollup's, and each sport's committed data/field-hockey/prior-players.json.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { REPO as ROOT } from '../../support/helpers';
 import { PriorPlayersSchema, countPriorPlayers } from '../../../src/ingest/player-registry/prior-players-schema';
 import { sportDataDir } from '../../../src/ingest/player-registry/registry-file';
-import { gradeFromCaption, nameFromCareerUrl, parseStatSheetNames } from '../../../src/ingest/sources/maxpreps-stats-names';
+import { gradeFromCaption, nameFromCareerUrl, parseStatSheetNames } from '../../../src/ingest/sources/maxpreps/stats-names';
 import { SPORT_IDS } from '../../../src/catalog/sports/current';
 
 const career = (slug: string, id: string) => `https://www.maxpreps.com/ca/town/school-mascots/athletes/${slug}/?careerid=${id}`;

@@ -14,9 +14,9 @@ import { describe, expect, it } from 'vitest';
 
 import { classifyGames } from '../../../src/domain/games/classify';
 import { ALL_DIVISIONS, getDivision } from '../../../src/catalog/leagues/leagues';
-import { normalizeGames } from '../../../src/ingest/sources/maxpreps-games';
+import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
 import { readManifest } from '../../../src/ingest/pipeline/corpus';
-import { StandingsResponseSchema } from '../../../src/ingest/sources/maxpreps';
+import { StandingsResponseSchema } from '../../../src/ingest/sources/maxpreps/payload';
 import { buildCrossCheck } from '../../../src/domain/standings/cross-check';
 import { computeStandings, toReportedRecord } from '../../../src/domain/standings/engine';
 import { getTeamById, resolveTeam, teamsInDivision } from '../../../src/catalog/teams/teams';

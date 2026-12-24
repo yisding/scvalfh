@@ -19,7 +19,7 @@ import { JvSiteRostersFileSchema } from '../../../src/domain/levels/jv-site-rost
 import { readJvSiteRosters, readRosterCapture } from '../../../src/ingest/player-registry/roster-captures';
 import { getEnrichedTeamRoster } from '../../../src/store/players/rosters';
 import { ROSTER_TEAM_COUNT, RostersSchema } from '../../../src/domain/players/rosters-schema';
-import { jvRosterUrl } from '../../../src/ingest/sources/maxpreps-roster';
+import { jvRosterUrl } from '../../../src/ingest/sources/maxpreps/requests';
 import { TEAMS, getTeamBySlug } from '../../../src/catalog/teams/teams';
 import { REPO } from '../../support/helpers';
 import { textOf } from '../../support/html-text';

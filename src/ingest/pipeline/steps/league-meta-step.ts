@@ -11,12 +11,12 @@ import { z } from 'zod';
 
 import { divisionLabel, divisionsOf, getLeague, leagueOfDivision, sectionOf } from '../../../catalog/leagues/leagues';
 import { SEASON_YEAR, SPORT_SEASON_ID } from '../../../catalog/sports/current-season';
-import { LeagueMetaSchema } from '../../sources/maxpreps';
 import type { DivisionId, LeagueId } from '../../../model/ids';
+import { LeagueMetaSchema } from '../../sources/maxpreps/payload';
+import type { PipelineContext } from '../context';
 import { lastFreshStamp } from '../previous';
-import { type PipelineContext } from '../context';
-import { type RunState } from '../state';
 import { classifyFetchError, parseJsonBody } from '../read';
+import type { RunState } from '../state';
 import { resourceUrl } from '../transport';
 
 const MetaEnvelope = z.looseObject({ data: LeagueMetaSchema });

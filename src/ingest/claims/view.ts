@@ -15,10 +15,10 @@
  */
 
 import { byDateThenId } from '../../domain/games/game-order';
-import type { ContestId } from '../../model/ids';
 import type { Game } from '../../model/game';
+import type { ContestId } from '../../model/ids';
 import type { EditorView } from './editor';
-import { NO_DECISIONS, applyStage } from './resolve';
+import { applyStage, NO_DECISIONS } from './resolve';
 import type { ClaimStore } from './store';
 import { STAGES, type Fixture, type FixtureDecisions, type FixtureId, type RunFacts, type Stage } from './types';
 

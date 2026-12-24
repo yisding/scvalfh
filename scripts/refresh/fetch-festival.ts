@@ -10,7 +10,7 @@
  *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
  *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), read from
  *                                             TourneyMachine's HTML pages: its JSON feed is closed
- *                                             (src/ingest/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d, §1.16i).
+ *                                             (src/ingest/sources/tourneymachine/pages-event.ts, DATA-SOURCES §1.16d, §1.16i).
  *                                             The NITQ's sites are read by scripts/refresh/fetch-nitq.ts (DESIGN §49.8).
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
@@ -27,7 +27,7 @@
  * content would never be read again (every later run would find the version unchanged), so a read whose
  * Last-Modified is before the version's own time keeps the committed `sourceVersion`, and the next run reads again.
  *
- * The normalized file (src/ingest/sources/tourneymachine.ts) is held to src/domain/tournaments/event-file-schema.ts and written only
+ * The normalized file (src/ingest/sources/tourneymachine/feed-event.ts) is held to src/domain/tournaments/event-file-schema.ts and written only
  * when its content key (everything but `fetchedAt`) differs from the committed file's, so a run that finds nothing
  * new leaves nothing to commit. A feed the normalizer cannot read faithfully fails the run (exit 1) and the
  * committed file stays as it was.
@@ -44,18 +44,21 @@ import { festivalEvent, type FestivalEventInfo } from '../../src/domain/tourname
 import { FestivalFileSchema, festivalContentKey, type FestivalFile } from '../../src/domain/tournaments/event-file-schema';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
+import { festivalCounts, normalizeFestival } from '../../src/ingest/sources/tourneymachine/feed-event';
 import {
   cachedCopyVersion,
   feedIsCurrent,
-  festivalCounts,
-  lastUpdatedUrl,
-  normalizeFestival,
   parseLastUpdated,
+} from '../../src/ingest/sources/tourneymachine/feed-version';
+import {
+  lastUpdatedUrl,
   tournamentResultsUrl,
-} from '../../src/ingest/sources/tourneymachine';
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+} from '../../src/ingest/sources/tourneymachine/requests';
 import { runCliIfMain } from '../lib/cli';
-import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
-import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
+import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
+import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
 
 const USAGE =

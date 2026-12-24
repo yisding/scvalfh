@@ -343,7 +343,7 @@ export function shootoutCitationParts(citation: string): { source: string; proce
  *    first goal cannot give (field hockey only: `SPORT_OVERTIME_IS_SUDDEN_VICTORY`). Corning 2, Bella Vista 0
  *    (Oct 5, EAL) has one overtime period recorded.
  *
- * Keyed on the section, as src/ingest/sources/maxpreps-games.ts keys 'SO', not on the table the game counts in: Mission Hills
+ * Keyed on the section, as src/ingest/sources/maxpreps/games.ts keys 'SO', not on the table the game counts in: Mission Hills
  * 1, Del Norte 2 (Sep 14, 59b0f6a5, Valley v Palomar, countsFor null) has 2 overtime periods recorded and
  * read '(2 OT)', which the San Diego rule of one period then a shootout cannot give. A postseason-tagged
  * game is left alone: the SDFHOA playoff procedure is one full 10-minute period, then a 10-minute

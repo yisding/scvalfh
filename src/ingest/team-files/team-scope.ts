@@ -21,8 +21,8 @@
 
 import type { ZodType } from 'zod';
 
-import { LEAGUES, getLeague } from '../../catalog/leagues/leagues';
-import { TEAMS, getTeamBySlug } from '../../catalog/teams/teams';
+import { getLeague, LEAGUES } from '../../catalog/leagues/leagues';
+import { getTeamBySlug, TEAMS } from '../../catalog/teams/teams';
 import type { LeagueId } from '../../model/ids';
 import type { Team } from '../../model/team';
 

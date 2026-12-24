@@ -23,8 +23,8 @@
  * feed counts as carried for its source row reads the previous snapshot: it describes what that publication covered.
  */
 
-import { collectMaxprepsClaims, matchMaxpreps } from '../../claims/sources/maxpreps-claims';
 import { attachEditorClaims } from '../../claims/editor';
+import { collectMaxprepsClaims, matchMaxpreps } from '../../claims/sources/maxpreps-claims';
 import type { PipelineContext } from '../context';
 import type { RunState } from '../state';
 

@@ -3,7 +3,7 @@
  *
  * The rules under test, in the order they matter:
  *   1. reconcile never writes a si.com score onto a game: publishing one is src/ingest/crosscheck/backfill.ts's job
- *      (D2 rules 2-4, tests/ingest/crosscheck/backfill.test.ts), and a game it already published is not compared again.
+ *      (D2 rules 2-4, tests/ingest/crosscheck/backfill/backfill.test.ts), and a game it already published is not compared again.
  *   2. A plain disagreement (D2 rule 5) is published, never averaged and never silently resolved: MaxPreps stays.
  *   3. A si.com score D2 did not publish is listed with a note naming why; the game stays unreported.
  *   4. The join is (local date, unordered team pair), because the si.com scoreboard exposes no
@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { NOT_PUBLISHED, carryCrossCheck, emptyCrossCheck, gameJoinKey, gamePairKey, withBackfill } from '../../../src/ingest/crosscheck/sblive-crosscheck';
-import type { SbliveGame, SbliveSide } from '../../../src/ingest/sources/sblive';
+import type { SbliveGame, SbliveSide } from '../../../src/ingest/sources/sblive/games';
 import { resolveTeam } from '../../../src/catalog/teams/teams';
 import type { BackfillRow, SbliveCrossCheck, SbliveOnlyRow } from '../../../src/model/run-report';
 import type { Game } from '../../../src/model/game';

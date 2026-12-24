@@ -20,7 +20,7 @@
  * Field Hockey, whose first day is the site's and whose town is the site's (DATA-SOURCES §1.16d). A site not posted
  * yet is skipped and said so. For each site with a tournament, the run is scripts/refresh/fetch-festival.ts's for a pages
  * event: the ~30-byte version stamp first, and only when it moved (or with --force) the tournament page and one page
- * per division, normalized by src/ingest/sources/tourneymachine-pages.ts. The venue is the host table's when it names one,
+ * per division, normalized by src/ingest/sources/tourneymachine/pages-event.ts. The venue is the host table's when it names one,
  * else the tournament title's ("2026 Ithaca College NITQ" → Ithaca College, in the site's town).
  *
  * A site that cannot be read or normalized keeps its committed entry and makes the run exit 1, after the others are
@@ -41,9 +41,15 @@ import { NitqOfficialFileSchema, NitqSeasonFileSchema, type NitqOfficialFile, ty
 import { contentKey } from '../../src/core/stable-json';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
-import { festivalCounts, lastUpdatedUrl, parseLastUpdated } from '../../src/ingest/sources/tourneymachine';
-import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../../src/ingest/sources/tourneymachine-html';
-import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine-pages';
+import { festivalCounts } from '../../src/ingest/sources/tourneymachine/feed-event';
+import {
+  lastUpdatedUrl,
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+} from '../../src/ingest/sources/tourneymachine/requests';
+import { parseLastUpdated } from '../../src/ingest/sources/tourneymachine/feed-version';
+import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
+import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
 import { parseNitQualified } from '../../src/ingest/sources/usafh-nit-qualified';
 import { runCliIfMain } from '../lib/cli';
 import { validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';

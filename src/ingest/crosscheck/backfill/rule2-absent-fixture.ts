@@ -14,7 +14,7 @@ import { isSbliveContestId, sbliveContestId } from '../../../domain/games/game-i
 import type { BackfillProvenance, Game, GameSide, OfficialFixture } from '../../../model/game';
 import type { ContestId } from '../../../model/ids';
 import type { Team } from '../../../model/team';
-import { sblivePairKey, type SbliveGame } from '../../sources/sblive';
+import { sblivePairKey, type SbliveGame } from '../../sources/sblive/games';
 import { outcome } from './apply';
 import { hasPairContestNear, MAXPREPS_PAIR_WINDOW_DAYS, OFF_SCHEDULE_DAYS } from './eligible';
 import { nameOnlyNear, type FillRun } from './fill-run';

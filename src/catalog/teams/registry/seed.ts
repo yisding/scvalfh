@@ -88,7 +88,7 @@ export const MAXPREPS_TEAM_PATH: Readonly<Record<SportId, string | null>> = {
  * Three values follow from the sport, not from the entry:
  * - `maxprepsPath` is the school's root with the sport's part (MAXPREPS_TEAM_PATH), or null where either is.
  * - `sbliveSchoolId` is the school's wherever the entry records the sport's si.com team, and absent otherwise: a
- *   build that reads si.com resolves a side by team id, then by school id (src/ingest/sources/sblive.ts).
+ *   build that reads si.com resolves a side by team id, then by school id (src/ingest/sources/sblive/games.ts).
  * - `vnnSiteId` is the school's in field hockey, the one build that reads the school calendars.
  */
 export function teamSeeds(sport: SportId, league: LeagueId, entries: readonly TeamEntry[]): Seed[] {

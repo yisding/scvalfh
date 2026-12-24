@@ -507,7 +507,7 @@ export async function main(argv: readonly string[]): Promise<number> {
 
   const onLog = (line: string) => console.log(`  ${line}`);
   const http = new HttpClient({ onLog });
-  // SBLive's asset CDN 403s a non-browser User-Agent, like si.com itself (src/ingest/sources/sblive.ts).
+  // SBLive's asset CDN 403s a non-browser User-Agent, like si.com itself (src/ingest/sources/sblive/games.ts).
   const sblive = new HttpClient({ onLog, userAgent: CHROME_USER_AGENT });
   // Every team is tried, and every failure named, before any tile is written: a run fails whole.
   const settled = await Promise.allSettled(

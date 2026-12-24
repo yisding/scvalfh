@@ -224,7 +224,7 @@ describe('an EAL team page (/teams/davis)', () => {
 describe('the 9/28 Chico-Davis game page (decider SO, no stored tally)', () => {
   it('names Chico first, tags it (SO), and says MaxPreps marks Chico the winner and the tally is not shown', async () => {
     const game = gameOn(eal, 'chico', 'davis', '2026-09-28');
-    expect(game.decider, 'src/ingest/sources/maxpreps-games.ts decider').toBe('SO');
+    expect(game.decider, 'src/ingest/sources/maxpreps/games.ts decider').toBe('SO');
     expect(game.shootout, 'the fixture ledger’s result (src/domain/corrections/): the tally on MaxPreps’ game page').toEqual({ home: 2, away: 1 });
     const model = eal.gm.buildGameViewOf(game.contestId)!;
     const title = eal.gm.gameTitle(model);

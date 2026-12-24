@@ -11,9 +11,10 @@
  */
 
 import { stableStringify } from '../../../core/stable-json';
-import { VNN_SITE_IDS, vnnPublishedOf, type VnnPublished } from '../../sources/vnn-ics';
 import type { Game } from '../../../model/game';
 import type { TeamSlug } from '../../../model/ids';
+import { vnnPublishedOf, type VnnPublished } from '../../crosscheck/school-calendars';
+import { VNN_SITE_IDS } from '../../sources/vnn-ics';
 import { fixtureOfContest } from '../published';
 import type { ClaimStore } from '../store';
 import type { FixtureId, VnnClaim } from '../types';

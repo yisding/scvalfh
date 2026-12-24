@@ -12,7 +12,7 @@
  *              default:  EXCLUSIONS, src/domain/snapshot/snapshot-migrate.ts
  *   dates      the day of a fixture whose MaxPreps contest is dated otherwise, by contest
  *              pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection)
- *              default:  src/ingest/sources/maxpreps-games.ts normalizeGames (scripts/refresh/fetch-jv.ts, tests), src/domain/snapshot/snapshot-migrate.ts
+ *              default:  src/ingest/sources/maxpreps/games.ts normalizeGames (scripts/refresh/fetch-jv.ts, tests), src/domain/snapshot/snapshot-migrate.ts
  *   hosts      the host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it
  *              lists either, by contest
  *              pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection)

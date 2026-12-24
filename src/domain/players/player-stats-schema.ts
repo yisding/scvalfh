@@ -117,7 +117,7 @@ export const BoxScoreSchema = z
     contestId: z.string().min(1),
     /**
      * The digest of the team's per-game row this box score was read against
-     * (src/ingest/sources/maxpreps-game-stats.ts): the next run reads the box score again only when the
+     * (src/ingest/sources/maxpreps/game-stats.ts): the next run reads the box score again only when the
      * row's digest has changed, so a run makes one call per changed game, not one per game.
      */
     rowKey: z.string().min(1),

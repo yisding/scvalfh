@@ -18,9 +18,13 @@ import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { FestivalFileSchema, type FestivalFile } from '../../../src/domain/tournaments/event-file-schema';
 import { NITQ_SEASON, nitqSite, nitqVenueFromTitle } from '../../../src/domain/tournaments/nitq-season';
 import { NitqOfficialFileSchema, NitqSeasonFileSchema } from '../../../src/domain/tournaments/nitq-schema';
-import { lastUpdatedUrl } from '../../../src/ingest/sources/tourneymachine';
-import { parseTmBracketBoxes, tmDivisionPageUrl, tmTournamentPageUrl } from '../../../src/ingest/sources/tourneymachine-html';
-import { normalizeFestivalPages, tmPageDates } from '../../../src/ingest/sources/tourneymachine-pages';
+import {
+  lastUpdatedUrl,
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+} from '../../../src/ingest/sources/tourneymachine/requests';
+import { parseTmBracketBoxes } from '../../../src/ingest/sources/tourneymachine/pages';
+import { normalizeFestivalPages, tmPageDates } from '../../../src/ingest/sources/tourneymachine/pages-event';
 import { parseNitQualified } from '../../../src/ingest/sources/usafh-nit-qualified';
 import { main as fetchFestival } from '../../../scripts/refresh/fetch-festival';
 import { findSiteTournament, main, TM_SEARCH_URL, type TmSearchHit } from '../../../scripts/refresh/fetch-nitq';

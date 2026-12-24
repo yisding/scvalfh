@@ -19,27 +19,27 @@
  * game shows and its box score. The editor's claims are rebuilt every run (src/ingest/claims/editor.ts).
  */
 
-import { datesAtLocal, localDateKey } from '../../core/dates';
-import { fixtureKey } from '../../domain/corrections/ledger';
-import { GUID_RE } from '../../domain/games/game-id';
 import { getSection } from '../../catalog/leagues/leagues';
-import { pacificMidnightUtc } from '../../domain/corrections/date-correction';
-import { flagConflictSentence, isLevelWithWinner, unsettleLevelFinal } from '../../domain/postseason/tied-final';
-import { roundSiteOf } from '../../domain/postseason/round-site';
-import { unswapHost } from '../../domain/corrections/host-correction';
-import { overtimeDecider, unadjudicated, uncorrected, withoutReadTally } from '../../domain/results/result';
 import { SPORT_ID } from '../../catalog/sports/current';
 import { resolveTeam } from '../../catalog/teams/teams';
+import { datesAtLocal, localDateKey } from '../../core/dates';
+import { pacificMidnightUtc } from '../../domain/corrections/date-correction';
+import { unswapHost } from '../../domain/corrections/host-correction';
+import { fixtureKey } from '../../domain/corrections/ledger';
+import { GUID_RE } from '../../domain/games/game-id';
+import { roundSiteOf } from '../../domain/postseason/round-site';
+import { flagConflictSentence, isLevelWithWinner, unsettleLevelFinal } from '../../domain/postseason/tied-final';
+import { overtimeDecider, unadjudicated, uncorrected, withoutReadTally } from '../../domain/results/result';
 import type { Game, GameSide, Outcome } from '../../model/game';
 import type { Snapshot } from '../../model/snapshot';
+import { SDS_BRACKETS_FILE } from '../../store/postseason/sds-brackets-file';
 import { attachEditorClaims, type EditorView } from './editor';
 import { baseFixtureId, fixtureSideKey } from './identity';
-import { SDS_BRACKETS_FILE } from '../../store/postseason/sds-brackets-file';
 import { publishedFixture } from './published';
 import { boxClaimOfScore } from './sources/box-claims';
 import { cifssClaimRef } from './sources/cifss-claims';
-import { writeBackSbliveClaims } from './sources/sblive-claims';
 import { officialFlagNoteOf, writeBackOfficialClaims } from './sources/official-claims';
+import { writeBackSbliveClaims } from './sources/sblive-claims';
 import { writeBackSheetClaims } from './sources/sds-sheet-claims';
 import { vnnClaimsOf } from './sources/vnn-claims';
 import { ClaimStore } from './store';
@@ -60,7 +60,7 @@ const outcomeOf = (own: number, other: number): Outcome => (own > other ? 'W' : 
 
 /**
  * Whether normalize itself gives this game decider 'SO' for a level score marked W and L: both sides teams of one
- * section whose shootout rule reaches the game (src/ingest/sources/maxpreps-games.ts toGame's `shootoutSection`). A stored
+ * section whose shootout rule reaches the game (src/ingest/sources/maxpreps/games.ts toGame's `shootoutSection`). A stored
  * 'SO' on such a game is normalize's, not the classify step's settled final.
  */
 function normalizeReadsShootout(g: Game): boolean {

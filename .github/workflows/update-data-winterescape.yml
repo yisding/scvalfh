@@ -1,7 +1,7 @@
 # The NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027; an Open 11v11
 # division and 7v7 divisions for U10, U12 and U14; /tournaments/winter-escape/2027, DESIGN §54, §57): `pnpm fetch-festival --event
 # winterescape` reads the tournament's TourneyMachine pages into data/field-hockey/winterescape.json
-# (scripts/refresh/fetch-festival.ts, src/ingest/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16i), the event's data tests run on
+# (scripts/refresh/fetch-festival.ts, src/ingest/sources/tourneymachine/pages-event.ts, DATA-SOURCES §1.16i), the event's data tests run on
 # it, and the file is committed only when its content changed (festivalContentKey: everything but `fetchedAt`). The
 # commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on a push touching
 # data/field-hockey/. Field hockey's build only; the job writes nothing else.
@@ -173,7 +173,7 @@ jobs:
 
       # Every event's file through the validating loader (it loads them all) and the clubs maps against them; not the whole suite.
       - name: Test
-        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
+        run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
 
       # Non-blocking: what the pages' copy says of the event (five games a team in the Open division, the 7v7 placement
       # games, the names they print) still holds for the file just fetched (tests/site/features/tournaments/winterescape-pages.test.ts, the

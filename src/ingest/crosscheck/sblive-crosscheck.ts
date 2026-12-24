@@ -12,7 +12,7 @@
  *
  * The join is `(local date, {teamA, teamB} as an UNORDERED pair)`, because the statewide si.com
  * scoreboard exposes neither home/away nor a web path — only two names, two logo URLs and two score
- * strings. Team identity comes from src/ingest/sources/sblive.ts `resolveSbliveSide` (id first).
+ * strings. Team identity comes from src/ingest/sources/sblive/games.ts `resolveSbliveSide` (id first).
  *
  * Only scores are compared; no W/L/T is derived here (that is src/domain/games/score.ts `sideOutcome`). So an EAL 1 v 1
  * win, level on goals with decider 'SO' (MaxPreps 1-1), and si.com's 1-1 for the same game agree, as do a San
@@ -26,13 +26,13 @@
  * the report) followed by `applyReconcile` (each game's `scoreConflict`).
  */
 
-import { byDateKey } from '../../domain/games/game-order';
+import { getTeamBySlug, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
 import { dayNumber } from '../../core/dates';
 import { isSbliveContestId, sbliveContestId } from '../../domain/games/game-id';
-import { sblivePairKey, type SbliveGame, type SbliveSide } from '../sources/sblive';
-import { getTeamBySlug, sideJoinKey, unorderedPairKey } from '../../catalog/teams/teams';
-import type { BackfillRow, SbliveCrossCheck, ScoreConflictRow, SbliveOnlyRow } from '../../model/run-report';
+import { byDateKey } from '../../domain/games/game-order';
 import type { Game } from '../../model/game';
+import type { BackfillRow, SbliveCrossCheck, SbliveOnlyRow, ScoreConflictRow } from '../../model/run-report';
+import { sblivePairKey, type SbliveGame, type SbliveSide } from '../sources/sblive/games';
 
 /** The same key `sblivePairKey` gives (src/catalog/teams/teams.ts sideJoinKey), so the two halves of the join agree exactly. */
 export function gamePairKey(game: Pick<Game, 'home' | 'away'>): string {

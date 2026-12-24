@@ -31,7 +31,9 @@
  * check that the school is still that league's only field hockey team; it is never counted as a change.
  */
 
-import { MaxPrepsClient, MaxPrepsError, TBA_TEAM_ID } from '../../src/ingest/sources/maxpreps';
+import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps/requests';
+import { MaxPrepsError } from '../../src/ingest/sources/maxpreps/error';
+import { TBA_TEAM_ID } from '../../src/ingest/sources/maxpreps/tba-rows';
 import { ALL_DIVISIONS, isIndependentDivision } from '../../src/catalog/leagues/leagues';
 import {
   ALL_SEASON_ID,

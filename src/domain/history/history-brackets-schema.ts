@@ -241,7 +241,7 @@ const publishedMatchup = z
 
 /**
  * One division's bracket of a 2025-26 championship, as MaxPreps' tournament page published it (src/model/postseason.ts
- * TournamentBracket, read by src/ingest/sources/maxpreps-tournament.ts as /playoffs reads the current season's), so the
+ * TournamentBracket, read by src/ingest/sources/maxpreps/tournament.ts as /playoffs reads the current season's), so the
  * archive draws it with the same view (src/site/shared/brackets/published-brackets-view.ts). Every school of the
  * division is in it, ours or not: a side is keyed by MaxPreps' school id, and the registry names ours.
  */

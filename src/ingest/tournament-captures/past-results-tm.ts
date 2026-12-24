@@ -1,5 +1,5 @@
 /**
- * A finished TourneyMachine tournament, as its public pages print it (src/ingest/sources/tourneymachine-html.ts), assembled
+ * A finished TourneyMachine tournament, as its public pages print it (src/ingest/sources/tourneymachine/pages.ts), assembled
  * into one archived edition (src/domain/tournaments/past-results-schema.ts; DESIGN §44). Pure: scripts/by-hand/fetch-past-results.ts reads the
  * pages and hands them here, and tests/ingest/tournament-captures/past-results-tm.test.ts hands it captured ones.
  *
@@ -18,7 +18,7 @@
 
 import type { PastDivision, PastEdition, PastGame, PastTeam } from '../../domain/tournaments/past-results-schema';
 import { slugify, uniqueSlug } from '../../domain/tournaments/event-names';
-import type { TmPageDivision, TmPageTournament } from '../sources/tourneymachine-html';
+import type { TmPageDivision, TmPageTournament } from '../sources/tourneymachine/pages';
 
 // The capture config's types moved to src/domain/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
 import type { TmEditionConfig } from '../../domain/club-rating/capture-config';
