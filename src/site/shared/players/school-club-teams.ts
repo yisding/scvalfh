@@ -28,7 +28,7 @@ import type { ClubTeamRef } from '../../../domain/clubs/club-team-summary';
 import { teamPath, teamTitleAmong } from '../../../domain/club-season/club-season';
 import { ncvaEvents } from '../../../store/club-season/ncva';
 import { type NcvaEventEntry } from '../../../domain/club-season/ncva-event-files';
-import { HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/features';
 
 interface Index {
   entries: readonly NcvaEventEntry[];

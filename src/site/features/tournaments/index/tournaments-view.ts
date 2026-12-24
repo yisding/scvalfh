@@ -1,4 +1,4 @@
-import { HAS_CLUB_RESULTS } from '../../../../catalog/sports/current';
+import { HAS_CLUB_RESULTS } from '../../../../catalog/sports/features';
 import { plural } from '../../../../core/words';
 import type { TournamentEdition, TournamentSeries } from '../../../../domain/tournaments/editions';
 import { seriesPath } from '../../../../domain/tournaments/editions';

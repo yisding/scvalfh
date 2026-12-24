@@ -7,7 +7,7 @@
  * schema first and then the one join it cannot see: every `hostClub` and `clubs` slug must be a club
  * in the build's own clubs.json. A bad file fails at import, and so `pnpm test` and the build fail.
  *
- * Every other build serves no events: the route is a 404 there (src/catalog/sports/current.ts HAS_CLUB_CALENDAR).
+ * Every other build serves no events: the route is a 404 there (src/catalog/sports/features.ts HAS_CLUB_CALENDAR).
  */
 
 import bundledFieldHockey from '../../../data/field-hockey/club-events.json';

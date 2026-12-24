@@ -9,6 +9,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
+  features: typeof import('../../../src/catalog/sports/features');
   season: typeof import('../../../src/catalog/sports/current-season');
   leagues: typeof import('../../../src/catalog/leagues/leagues');
   teams: typeof import('../../../src/catalog/teams/teams');
@@ -24,6 +25,7 @@ beforeAll(async () => {
   vi.resetModules();
   m = {
     current: await import('../../../src/catalog/sports/current'),
+    features: await import('../../../src/catalog/sports/features'),
     season: await import('../../../src/catalog/sports/current-season'),
     leagues: await import('../../../src/catalog/leagues/leagues'),
     teams: await import('../../../src/catalog/teams/teams'),
@@ -40,8 +42,8 @@ describe('the val-soccer switch', () => {
     expect(c.PRIMARY_SOURCE).toBe('teamsideline');
     expect(c.HAS_MAXPREPS).toBe(false);
     expect(c.MAXPREPS_SPORT_SEASON).toBeNull();
-    expect(c.LISTS_PLAYERS).toBe(false);
-    expect(c.HAS_RECRUITING).toBe(false);
+    expect(m.features.LISTS_PLAYERS).toBe(false);
+    expect(m.features.HAS_RECRUITING).toBe(false);
     expect(c.DATA_DIR).toBe('data/val-soccer');
     expect(c.SPORT_AUDIENCE).toBe('7th/8th grade girls soccer');
     expect(m.season.SEASON_DISPLAY).toBe('Winter 2026-27');

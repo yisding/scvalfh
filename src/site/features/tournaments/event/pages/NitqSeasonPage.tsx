@@ -7,7 +7,7 @@ import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metada
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
-import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import TeamCard from '../TeamCard';
 import { buildFestivalFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';

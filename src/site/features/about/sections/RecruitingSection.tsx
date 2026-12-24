@@ -5,7 +5,8 @@ import { buildCommitsView } from '../../commits/commit-view';
 import { buildRecruitingView } from '../../recruiting/recruiting-view';
 import SectionHeader from '../../../ui/SectionHeader';
 import { getClubs } from '../../../../store/clubs/clubs';
-import { HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, bySport } from '../../../../catalog/sports/current';
+import { SPORT, bySport } from '../../../../catalog/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_RECRUITING } from '../../../../catalog/sports/features';
 
 /** The words that differ by sport (WORDS). A null sentence is left out. */
 interface RecruitingWords {
@@ -114,7 +115,7 @@ const WORDS = bySport<RecruitingWords>({
     // Owner decision 2026-12-13, soccer's PrepSoccer rule carried over to its basketball sister site.
     claimedPage: 'A Prep Hoops profile is the scouting site Prep Hoops’ page for the player, linked only where the page says the player has claimed it.',
   },
-  // No recruiting pages (src/catalog/sports/current.ts SPORT_FEATURES): the section renders nothing.
+  // No recruiting pages (src/catalog/sports/features.ts SPORT_FEATURES): the section renders nothing.
   'val-soccer': {
     clubSources: '',
     place: '',
@@ -131,7 +132,7 @@ const WORDS = bySport<RecruitingWords>({
 
 /**
  * /about#recruiting: the hand-researched pages (/clubs, /commits, /recruiting; every high school build's,
- * src/catalog/sports/current.ts HAS_RECRUITING). A build whose files are still placeholders (src/core/schema-primitives.ts
+ * src/catalog/sports/features.ts HAS_RECRUITING). A build whose files are still placeholders (src/core/schema-primitives.ts
  * isResearched) says nothing is listed yet, and dates no research and names no area as searched. What they cover (`#clubs-coverage`, `#commits-coverage`,
  * DESIGN §17.1, §21.4), and how a player is matched to a club (`#clubs-matched`), a commitment is
  * matched (`#commits-matched`) and the by-school lists are gathered (`#recruiting-built`). This is

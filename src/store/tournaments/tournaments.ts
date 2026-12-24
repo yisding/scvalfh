@@ -16,7 +16,7 @@
 import { festivalClubs, hasFestival, type FestivalKey } from './live-event-files';
 import { getNationalClubs } from './national-clubs';
 import { UPCOMING_EVENT_IDS, type UpcomingEventId } from '../../domain/tournaments/upcoming-events';
-import { HAS_FESTIVAL } from '../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../catalog/sports/features';
 import { archiveEditionAt, archiveEditions, archiveSeriesOf, isArchiveEdition, type ArchiveEdition } from './archive';
 import type { ClubSlugRename } from '../../domain/tournaments/redirects';
 import { TOURNAMENT_EDITIONS, TOURNAMENT_SERIES, editionByParams, tournamentSeries, type TournamentEdition, type TournamentSeries } from '../../domain/tournaments/editions';

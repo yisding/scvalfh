@@ -32,12 +32,28 @@ const DECLARATION_ONLY_DIRS = ['src/catalog/teams/registry/', 'src/catalog/leagu
 const DEFINING_MODULE = 'src/catalog/sports/current.ts';
 /** An import source naming src/catalog/sports/current (relative, or through an alias). */
 const CURRENT_SOURCE = /(^|\/)sports\/current(\.[cm]?[jt]sx?)?$/;
+/** How a module beside it, in src/catalog/sports/, names it. */
+const CURRENT_BESIDE = /^\.\/current(\.[cm]?[jt]sx?)?$/;
 
 interface Node {
   type: string;
   start: number;
   end: number;
   [key: string]: unknown;
+}
+
+/** Where a module stands to the one that defines `bySport`: it is that module, or beside it. */
+interface Whereabouts {
+  /** True for src/catalog/sports/current.ts, whose own calls name the function it declares. */
+  definesBySport?: boolean;
+  /** True for the other modules of its folder, which import it as './current'. */
+  besideBySport?: boolean;
+}
+
+/** Whereabouts of the module at `rel`, a path under the repo root. */
+export function whereabouts(rel: string): Required<Whereabouts> {
+  const definesBySport = rel === DEFINING_MODULE;
+  return { definesBySport, besideBySport: !definesBySport && path.posix.dirname(rel) === path.posix.dirname(DEFINING_MODULE) };
 }
 
 /** The sport a property's key names, or null for a key this fold does not read. */
@@ -79,13 +95,14 @@ function* walk(node: unknown): Generator<Node> {
 /**
  * The names `bySport` goes by in a module: what it imports `bySport` from src/catalog/sports/current as (`import { bySport }`,
  * `import { bySport as pick }`), and `bySport` itself in src/catalog/sports/current.ts, which defines it. A `bySport` from
- * anywhere else is some other function and is not folded.
+ * anywhere else is some other function and is not folded, a `./current` outside src/catalog/sports/ among them.
  */
-function bySportNames(program: Node, definesBySport: boolean): Set<string> {
+function bySportNames(program: Node, { definesBySport, besideBySport }: Required<Whereabouts>): Set<string> {
   const names = new Set<string>(definesBySport ? ['bySport'] : []);
   for (const stmt of program.body as Node[]) {
     if (stmt.type !== 'ImportDeclaration' || stmt.importKind === 'type') continue;
-    if (!CURRENT_SOURCE.test(String((stmt.source as Node).value))) continue;
+    const source = String((stmt.source as Node).value);
+    if (!CURRENT_SOURCE.test(source) && !(besideBySport && CURRENT_BESIDE.test(source))) continue;
     for (const spec of stmt.specifiers as Node[]) {
       const imported = spec.imported as Node | undefined;
       if (spec.type === 'ImportSpecifier' && spec.importKind !== 'type' && (imported?.name ?? imported?.value) === 'bySport') {
@@ -98,13 +115,12 @@ function bySportNames(program: Node, definesBySport: boolean): Set<string> {
 
 /**
  * `code` with every foldable `bySport({…})` call replaced by `(<the sport's value>)`, or null when there is none.
- * `code` is JavaScript (the plugin runs after Vite has stripped the types). `definesBySport` is true for
- * src/catalog/sports/current.ts, whose own calls name the function it declares.
+ * `code` is JavaScript (the plugin runs after Vite has stripped the types).
  */
-export function foldBySport(code: string, sport: SportId, { definesBySport = false } = {}): string | null {
+export function foldBySport(code: string, sport: SportId, { definesBySport = false, besideBySport = false }: Whereabouts = {}): string | null {
   if (!code.includes('bySport')) return null;
   const program = parseAst(code) as unknown as Node;
-  const names = bySportNames(program, definesBySport);
+  const names = bySportNames(program, { definesBySport, besideBySport });
   if (names.size === 0) return null;
   const edits: { start: number; end: number; text: string }[] = [];
   for (const node of walk(program)) {
@@ -130,7 +146,7 @@ export function foldBySport(code: string, sport: SportId, { definesBySport = fal
   let out = code;
   for (const e of outer.sort((a, b) => b.start - a.start)) out = out.slice(0, e.start) + e.text + out.slice(e.end);
   // A nested call is folded on the next pass, now that it stands in the outer one's place.
-  return foldBySport(out, sport, { definesBySport }) ?? out;
+  return foldBySport(out, sport, { definesBySport, besideBySport }) ?? out;
 }
 
 /** The Vite plugin (vite.config.ts): folds `bySport` for the build's sport in every environment. */
@@ -149,7 +165,7 @@ export function foldBySportPlugin(sport: SportId): Plugin {
         const file = id.split('?')[0];
         const rel = path.relative(root, file).split(path.sep).join('/');
         if (rel.startsWith('../') || path.isAbsolute(rel) || rel.split('/').includes('node_modules')) return null;
-        const folded = foldBySport(code, sport, { definesBySport: rel === DEFINING_MODULE });
+        const folded = foldBySport(code, sport, whereabouts(rel));
         const declarationOnly = DECLARATION_ONLY_DIRS.some((dir) => rel.startsWith(dir));
         if (folded === null && !declarationOnly) return null;
         return { code: folded ?? code, map: null, ...(declarationOnly ? { moduleSideEffects: false } : {}) };

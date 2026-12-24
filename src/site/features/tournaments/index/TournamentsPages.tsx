@@ -6,7 +6,7 @@ import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { TOURNAMENTS_PATH, seriesPath } from '../../../../domain/tournaments/editions';
 import { ArchiveIndexSections, MoreResultsSection } from './ArchiveIndexSections';
 import TournamentCrumbs from '../crumbs/TournamentCrumbs';

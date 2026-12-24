@@ -19,7 +19,7 @@ import {
   getFestival,
   type FestivalKey,
 } from '../../../../../store/tournaments/live-event-files';
-import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 import { qualifiedByDivision } from '../qualify-view';
 

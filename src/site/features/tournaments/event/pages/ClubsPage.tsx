@@ -11,7 +11,7 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { festivalInfo, getFestival, type FestivalKey } from '../../../../../store/tournaments/live-event-files';
 import { NATIONAL_CLUBS_PATH } from '../../../../../store/tournaments/national-club-directory';
-import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 
 /**

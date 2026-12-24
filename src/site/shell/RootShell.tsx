@@ -24,7 +24,7 @@ import { getFestival } from '../../store/tournaments/live-event-files';
 import { HOME_IS_SCORES } from '../../catalog/sports/home';
 import { DEFAULT_REGION } from '../../catalog/leagues/config/sections';
 import { LEAGUE_IDS, regionOf } from '../../catalog/leagues/leagues';
-import { HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../../catalog/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../../catalog/sports/features';
 
 /**
  * `{ slug: league }` for every team: embedded in the prefs script (to validate a pin and derive its

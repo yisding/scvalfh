@@ -1,5 +1,5 @@
 /**
- * The home page's switch (src/catalog/sports/current.ts SPORT_HOME, src/catalog/sports/home.ts; docs/MULTI-SPORT.md, "The home page and the
+ * The home page's switch (src/catalog/sports/home-switch.ts SPORT_HOME, src/catalog/sports/home.ts; docs/MULTI-SPORT.md, "The home page and the
  * high school season", owner, 2026-12-06; DESIGN §40). `/` is the score day view in every build but volleyball's,
  * where from December 2026 to the August rollover it is the club season's hub, and today's score view is /schedule.
  *
@@ -16,7 +16,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { canonicalPath, homeExact, homePagePath, scoresDayHref } from '../../../src/catalog/sports/home';
-import { SPORT_IDS, type SportHome, type SportId } from '../../../src/catalog/sports/current';
+import { SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
+import { type SportHome } from '../../../src/catalog/sports/home-switch';
 import { REPO } from '../../support/helpers';
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, mustExist, specifierBase, stripComments } from '../../support/import-graph';
@@ -72,27 +73,29 @@ describe('the committed switch', () => {
   });
 
   describe.each(SPORT_IDS)('the %s build, nothing forced', (sport) => {
-    let current: typeof import('../../../src/catalog/sports/current');
+    let features: typeof import('../../../src/catalog/sports/features');
+    let committed: typeof import('../../../src/catalog/sports/home-switch');
     let home: typeof import('../../../src/catalog/sports/home');
 
     beforeAll(async () => {
       stubBuild(sport);
-      current = await import('../../../src/catalog/sports/current');
+      features = await import('../../../src/catalog/sports/features');
+      committed = await import('../../../src/catalog/sports/home-switch');
       home = await import('../../../src/catalog/sports/home');
     });
 
     afterAll(restoreBuild);
 
     it('has the committed home, and the hub only in volleyball’s', () => {
-      expect(current.SPORT_HOME).toBe(COMMITTED_HOME[sport]);
-      expect(current.HAS_CLUB_HUB).toBe(sport === 'volleyball');
-      if (current.SPORT_HOME === 'club-season') expect(current.HAS_CLUB_HUB).toBe(true);
+      expect(committed.SPORT_HOME).toBe(COMMITTED_HOME[sport]);
+      expect(features.HAS_CLUB_HUB).toBe(sport === 'volleyball');
+      if (committed.SPORT_HOME === 'club-season') expect(features.HAS_CLUB_HUB).toBe(true);
     });
 
     it('puts today’s score view at `/` where home is Scores, at /schedule where it is not', () => {
-      expect(home.TODAY_SCORES_PATH).toBe(current.SPORT_HOME === 'scores' ? '/' : '/schedule');
-      expect(home.HOME_IS_SCORES).toBe(current.SPORT_HOME === 'scores');
-      expect(home.HOME_PAGE_PATH).toBe(current.SPORT_HOME === 'scores' ? '/schedule' : '/club-season');
+      expect(home.TODAY_SCORES_PATH).toBe(committed.SPORT_HOME === 'scores' ? '/' : '/schedule');
+      expect(home.HOME_IS_SCORES).toBe(committed.SPORT_HOME === 'scores');
+      expect(home.HOME_PAGE_PATH).toBe(committed.SPORT_HOME === 'scores' ? '/schedule' : '/club-season');
     });
   });
 

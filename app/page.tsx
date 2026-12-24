@@ -9,7 +9,7 @@ import { SPORT_AUDIENCE } from '../src/catalog/sports/current';
 import { TEAMS } from '../src/catalog/teams/teams';
 
 /**
- * `/` is this build's home (src/catalog/sports/current.ts SPORT_HOME, src/catalog/sports/home.ts): the Scores page in every build but
+ * `/` is this build's home (src/catalog/sports/home-switch.ts SPORT_HOME, src/catalog/sports/home.ts): the Scores page in every build but
  * volleyball's, where from December to the August rollover it is the club season's hub, the page of /club-season
  * (src/site/features/club-season/pages/ClubSeasonPage.tsx, DESIGN §40). The rest of this comment is the Scores case.
  *

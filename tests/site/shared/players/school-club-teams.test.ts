@@ -536,7 +536,7 @@ describe('a tie that cites two seasons’ teams, and a club-mate of one name in 
 describe('the switch gates the summary by itself', () => {
   afterAll(() => {
     vi.doUnmock('../../../../src/site/shared/players/school-club-teams');
-    vi.doUnmock('../../../../src/catalog/sports/current');
+    vi.doUnmock('../../../../src/catalog/sports/features');
     restoreBuild();
   });
 
@@ -546,7 +546,7 @@ describe('the switch gates the summary by itself', () => {
     vi.doMock('../../../../src/site/shared/players/school-club-teams', () => ({
       clubTeamRefs: () => [{ season: '2025-26', teamSlug: 'x', name: 'X', href: '/clubs/any/2025-26/x' }],
     }));
-    vi.doMock('../../../../src/catalog/sports/current', async (original) => ({ ...(await original<typeof import('../../../../src/catalog/sports/current')>()), HAS_CLUB_TEAM_GROUPS: summarySwitch }));
+    vi.doMock('../../../../src/catalog/sports/features', async (original) => ({ ...(await original<typeof import('../../../../src/catalog/sports/features')>()), HAS_CLUB_TEAM_GROUPS: summarySwitch }));
     const { buildRosterView } = await import('../../../../src/site/features/teams/roster-view');
     const { getTeamSlugs } = await import('../../../../src/store/season/teams');
     const views = getTeamSlugs().map((slug) => buildRosterView(slug)!);
@@ -562,7 +562,7 @@ describe('the switch gates the summary by itself', () => {
 
 describe('the other builds, and volleyball with the switch off', () => {
   afterAll(() => {
-    vi.doUnmock('../../../../src/catalog/sports/current');
+    vi.doUnmock('../../../../src/catalog/sports/features');
     restoreBuild();
   });
 
@@ -592,8 +592,8 @@ describe('the other builds, and volleyball with the switch off', () => {
 
   it('renders none in the volleyball build with clubTeamGroups off, whatever the event files hold', async () => {
     stubBuild('volleyball');
-    vi.doMock('../../../../src/catalog/sports/current', async (original) => {
-      const real = await original<typeof import('../../../../src/catalog/sports/current')>();
+    vi.doMock('../../../../src/catalog/sports/features', async (original) => {
+      const real = await original<typeof import('../../../../src/catalog/sports/features')>();
       return { ...real, HAS_CLUB_TEAM_GROUPS: false };
     });
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');

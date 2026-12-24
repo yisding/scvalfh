@@ -8,7 +8,7 @@ import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
-import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/current';
+import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
 import type { ArchiveEdition } from '../../../../../store/tournaments/archive';
 import { buildEditionView } from '../past-results-view';
 import LocalTeamList from '../LocalTeamList';

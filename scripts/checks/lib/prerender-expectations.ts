@@ -30,12 +30,19 @@ import { gameAliasTable } from '../../../src/domain/games/game-urls';
 import { getJvGameSlugs } from '../../../src/store/levels/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../../src/store/levels/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../../src/catalog/leagues/leagues';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../../../src/catalog/sports/current';
+import {
+  HAS_CLUB_CALENDAR,
+  HAS_CLUB_HUB,
+  HAS_CLUB_LEAGUE,
+  HAS_CLUB_RESULTS,
+  HAS_FESTIVAL,
+  HAS_RECRUITING,
+  HAS_NATIONAL_CLUBS,
+} from '../../../src/catalog/sports/features';
 import { readPastEditions } from '../../../src/store/tournaments/past-results';
 // ---- national clubs (DESIGN §59): its own lines, apart from the tournaments' and the archive's.
 import { readNationalArchive } from '../../../src/store/tournaments/national-club-archive';
 import { nationalTeamsAndPages } from '../../../src/store/tournaments/national-club-directory';
-import { HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/current';
 // ---- end national clubs
 import { readRankingEditions } from '../../../src/store/tournaments/ranking-results';
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../../src/domain/club-season/club-season';
@@ -76,7 +83,7 @@ const ALL_FIXED_PAGES = [
 const FESTIVAL_PAGES: readonly string[] = ['tournaments'];
 
 /**
- * The fixed pages this build prerenders: a route this sport's build does not have (src/catalog/sports/current.ts
+ * The fixed pages this build prerenders: a route this sport's build does not have (src/catalog/sports/features.ts
  * HAS_RECRUITING: every high school build, not the VAL's; HAS_CLUB_CALENDAR: field hockey and volleyball;
  * HAS_CLUB_HUB: volleyball; HAS_FESTIVAL: field hockey) is
  * a 404 there, which `next build` writes as a not-found page and vinext skips, so it is not expected.

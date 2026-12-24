@@ -11,7 +11,7 @@ import RecruitingTabs from '../../src/site/features/recruiting/RecruitingTabs';
 import ExternalLink from '../../src/site/ui/ExternalLink';
 import SectionHeader from '../../src/site/ui/SectionHeader';
 import { plural } from '../../src/core/words';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../src/catalog/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../src/catalog/sports/features';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club calendar';

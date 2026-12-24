@@ -25,7 +25,7 @@ import {
 import { getNationalClubPage, nationalClubPath } from '../../../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../../store/tournaments/national-clubs';
 import { rootClub } from '../../../../../domain/tournaments/national-club-registry';
-import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
 import { festivalModel } from '../event-model';
 
 /**

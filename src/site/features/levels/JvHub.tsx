@@ -7,7 +7,7 @@ import { JvGameList } from './JvDayGames';
 import { JvFootnote } from './TeamJvGames';
 import type { JvDayGroup, JvTeamCardView, LeagueJvHubView } from './jv-view';
 import { SECOND_LEVEL } from '../../words/level-words';
-import { LISTS_PLAYERS } from '../../../catalog/sports/current';
+import { LISTS_PLAYERS } from '../../../catalog/sports/features';
 
 /**
  * One league's JV games on the `/jv` hub, under its tables: the latest JV results (the last week's finals,

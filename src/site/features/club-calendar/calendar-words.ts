@@ -1,7 +1,7 @@
 /**
  * The three places /club-calendar's own words depend on the sport (DESIGN §34): the sport named in its description,
  * what moves besides dates ("dates and fields change"), and what the events were read from ("How this list is
- * made"). Null in a build without the page (src/catalog/sports/current.ts HAS_CLUB_CALENDAR). Field hockey's phrases are the
+ * made"). Null in a build without the page (src/catalog/sports/features.ts HAS_CLUB_CALENDAR). Field hockey's phrases are the
  * page's words before volleyball's calendar (2026-12-06), so its page reads as it did; volleyball's name only the
  * NCVA's pages and TM2Sign, which are all its file was read from (data/volleyball/club-events.json, DATA-SOURCES
  * §1.18), and none of the words its copy rule bans (scripts/checks/lib/copy-rules.ts NO_TIES_SPORT_CLAIMS).

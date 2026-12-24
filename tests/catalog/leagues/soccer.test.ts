@@ -11,6 +11,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
+  features: typeof import('../../../src/catalog/sports/features');
   season: typeof import('../../../src/catalog/sports/current-season');
   leagues: typeof import('../../../src/catalog/leagues/leagues');
   teams: typeof import('../../../src/catalog/teams/teams');
@@ -26,6 +27,7 @@ beforeAll(async () => {
   vi.resetModules();
   m = {
     current: await import('../../../src/catalog/sports/current'),
+    features: await import('../../../src/catalog/sports/features'),
     season: await import('../../../src/catalog/sports/current-season'),
     leagues: await import('../../../src/catalog/leagues/leagues'),
     teams: await import('../../../src/catalog/teams/teams'),
@@ -37,7 +39,7 @@ beforeAll(async () => {
 
 describe('the soccer sport switch', () => {
   it('is girls varsity soccer, winter 2026-27, with its data under data/soccer/', () => {
-    const { SPORT, SPORT_SEASON, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, HAS_RECRUITING } = m.current;
+    const { SPORT, SPORT_SEASON, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY } = m.current;
     expect(SPORT.id).toBe('soccer');
     expect(MAXPREPS_SPORT_SEASON?.sportSeasonId).toBe('893e6888-5e0c-48eb-b952-16ac29e0ae0a');
     expect(SPORT_SEASON.label).toBe(
@@ -46,7 +48,7 @@ describe('the soccer sport switch', () => {
     expect(MAXPREPS_SPORT_SEASON?.genderSport).toBe('girls,soccer');
     expect(SPORT_AUDIENCE).toBe('girls varsity soccer');
     expect(DATA_DIR).toBe('data/soccer');
-    expect([IS_FIELD_HOCKEY, HAS_RECRUITING]).toEqual([false, true]);
+    expect([IS_FIELD_HOCKEY, m.features.HAS_RECRUITING]).toEqual([false, true]);
   });
 
   it('derives the season words and source links from the soccer definition', () => {

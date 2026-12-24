@@ -10,7 +10,7 @@
  *    read from first and that source's ids for it (MaxPreps' season ids, or a league site's pages).
  *
  * Everything league-shaped (divisions, tiebreak chains, berths, postseason ladders, official sources,
- * data-quality lists) stays in lib/league-config/ and the team registries in lib/registry/: those are a
+ * data-quality lists) stays in src/catalog/leagues/config/ and the team registries in src/catalog/teams/registry/: those are a
  * sport's facts too, but they are many per sport and keep their own files.
  *
  * Types only: no runtime import, so every client module may reach this file (tests/ui/client-boundary).

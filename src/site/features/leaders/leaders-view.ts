@@ -18,7 +18,7 @@
  * 12 league games, the Sunset has no fixed schedule, and Metro South Bay's first league game is Oct 7.
  */
 
-import { LISTS_PLAYERS } from '../../../catalog/sports/current';
+import { LISTS_PLAYERS } from '../../../catalog/sports/features';
 import {
   HAS_ADJUSTED_SCORING,
   computeAdjustedScoring,

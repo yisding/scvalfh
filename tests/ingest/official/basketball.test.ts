@@ -13,6 +13,7 @@ import { importWords, type Words } from '../../support/words';
 
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
+  features: typeof import('../../../src/catalog/sports/features');
   season: typeof import('../../../src/catalog/sports/current-season');
   format: Words;
   leagues: typeof import('../../../src/catalog/leagues/leagues');
@@ -32,6 +33,7 @@ beforeAll(async () => {
   vi.resetModules();
   m = {
     current: await import('../../../src/catalog/sports/current'),
+    features: await import('../../../src/catalog/sports/features'),
     season: await import('../../../src/catalog/sports/current-season'),
     format: await importWords(),
     leagues: await import('../../../src/catalog/leagues/leagues'),
@@ -47,14 +49,14 @@ beforeAll(async () => {
 
 describe('the basketball sport switch', () => {
   it('is boys varsity basketball, winter 2026-27, with its data under data/basketball/', () => {
-    const { SPORT, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, IS_BASKETBALL, HAS_RECRUITING } = m.current;
+    const { SPORT, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, IS_BASKETBALL } = m.current;
     expect(SPORT.id).toBe('basketball');
     expect(MAXPREPS_SPORT_SEASON?.sportSeasonId).toBe('a5dadf08-21fb-4889-bd84-1d0c6816e29a');
     expect(MAXPREPS_SPORT_SEASON?.jvSportSeasonId).toBe('d0f0932b-e598-4b10-ba5a-f790f3fff4c3');
     expect(MAXPREPS_SPORT_SEASON?.genderSport).toBe('boys,basketball');
     expect(SPORT_AUDIENCE).toBe('boys varsity basketball');
     expect(DATA_DIR).toBe('data/basketball');
-    expect([IS_FIELD_HOCKEY, IS_BASKETBALL, HAS_RECRUITING]).toEqual([false, true, true]);
+    expect([IS_FIELD_HOCKEY, IS_BASKETBALL, m.features.HAS_RECRUITING]).toEqual([false, true, true]);
   });
 
   it('scores points, never ends level, and prints a record as W-L', () => {

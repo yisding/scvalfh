@@ -9,7 +9,7 @@ import SectionHeader from '../../ui/SectionHeader';
 import TeamMonogram from '../../ui/TeamMonogram';
 import type { JvTableView } from './jv-standings-view';
 import { SECOND_LEVEL } from '../../words/level-words';
-import { LISTS_PLAYERS } from '../../../catalog/sports/current';
+import { LISTS_PLAYERS } from '../../../catalog/sports/features';
 
 /**
  * A JV slot team's name cell (York): its logo, or a letter square without one, and its name, linking the

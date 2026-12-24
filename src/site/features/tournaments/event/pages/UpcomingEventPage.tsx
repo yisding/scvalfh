@@ -12,7 +12,7 @@ import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '.
 import { getClubEvents } from '../../../../../store/clubs/club-events';
 import { getClub } from '../../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../../../domain/clubs/clubs-schema';
-import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { editionOfUpcoming } from '../../../../../domain/tournaments/editions';
 import { lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
 import type { RegionId } from '../../../../../model/ids';

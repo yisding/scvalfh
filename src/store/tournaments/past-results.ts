@@ -21,7 +21,7 @@
  * data/field-hockey/club-events.json, ids unique and each the file's name. A bad file throws on the first read, and
  * so `pnpm test` and the build fail. The small missing-events file is imported as the other data files are.
  *
- * Field hockey's alone (src/catalog/sports/current.ts HAS_CLUB_RESULTS). The test is the literal `process.env.SCVAL_SPORT`,
+ * Field hockey's alone (src/catalog/sports/features.ts HAS_CLUB_RESULTS). The test is the literal `process.env.SCVAL_SPORT`,
  * which the bundler folds, so no other sport's build reads or carries anything.
  *
  * No src/store/season/ or lib/sources import (tests/architecture/data-boundary.test.ts, tests/architecture/build-only-boundary.test.ts).

@@ -1,6 +1,7 @@
 import SectionHeader from '../../../ui/SectionHeader';
 import { HOME_IS_SCORES } from '../../../../catalog/sports/home';
-import { HAS_CLUB_LEAGUE, HAS_FESTIVAL, IS_FIELD_HOCKEY, SPORT } from '../../../../catalog/sports/current';
+import { IS_FIELD_HOCKEY, SPORT } from '../../../../catalog/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../../../../catalog/sports/features';
 import { RECORD_SLASH_WORDS } from '../../../words/score-words';
 
 /**

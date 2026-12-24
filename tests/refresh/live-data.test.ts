@@ -21,6 +21,7 @@ async function load(sport: SportId) {
   vi.resetModules();
   return {
     current: await import('../../src/catalog/sports/current'),
+    features: await import('../../src/catalog/sports/features'),
     leagues: await import('../../src/catalog/leagues/leagues'),
     teams: await import('../../src/catalog/teams/teams'),
     // Each of these validates its bundled data/<sport>/ file at import.
@@ -101,7 +102,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
 
   it('lists players only in a build that lists them, and never prints a row as "null" or a stand-in under another number', () => {
     const rosters = m.rosters.getAllEnrichedRosters();
-    if (!m.current.LISTS_PLAYERS) {
+    if (!m.features.LISTS_PLAYERS) {
       expect(rosters.every((t) => t.players.length === 0)).toBe(true);
       expect(m.rosters.getAllJvSquads().every((t) => t.players.length === 0)).toBe(true);
       expect(m.playerStats.getPlayerStats().teams.every((t) => t.players.length === 0)).toBe(true);
@@ -119,7 +120,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
   });
 
   it('reads a stat line under its roster row’s name, never under the stand-in a source names', () => {
-    if (!m.current.LISTS_PLAYERS) return;
+    if (!m.features.LISTS_PLAYERS) return;
     for (const team of m.teams.TEAMS) {
       const standIns = m.rosters.placeholderNames(team.slug);
       const stats = m.playerStats.getTeamPlayerStats(team.slug)!;
@@ -142,7 +143,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
   });
 
   it('shows a school’s own JV list or offers it, beside MaxPreps’ exactly when MaxPreps lists a JV player', () => {
-    if (!m.current.LISTS_PLAYERS) return;
+    if (!m.features.LISTS_PLAYERS) return;
     const listedOnMaxPreps = (slug: string) => {
       const e = m.captures.readRosterCapture('jv').teams.find((t) => t.slug === slug);
       // A row that is only MaxPreps' stand-in ("Player Name", "Player #11") names nobody: the list leaves it off.
@@ -293,7 +294,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
   });
 
   it('joins every club tie, commitment and profile to a row of a roster, and lists no school without one on /recruiting', () => {
-    if (!m.current.HAS_RECRUITING) return;
+    if (!m.features.HAS_RECRUITING) return;
     const file = m.clubs.getClubsFile();
     expect(file.season).toBe(m.rosters.getRosters().season);
     for (const a of [...file.affiliations, ...file.jvAffiliations]) {
@@ -341,7 +342,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
   });
 
   it('says nothing was searched while the clubs file is a placeholder, and claims no tie in a sport without ties', () => {
-    if (!m.current.HAS_RECRUITING) return;
+    if (!m.features.HAS_RECRUITING) return;
     const view = m.clubView.buildClubsIndexView();
     expect(view.researched).toBe(m.clubs.getClubsFile().notes.length > 0 || view.clubCount > 0);
     if (!view.researched) {

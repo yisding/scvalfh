@@ -167,9 +167,16 @@ import { TOURNAMENT_EDITIONS } from '../../src/domain/tournaments/editions';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
 import { largestStartupModules, startupModules } from './lib/worker-startup';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, SPORT_ID, bySport } from '../../src/catalog/sports/current';
+import { DATA_DIR, SPORT_ID, bySport } from '../../src/catalog/sports/current';
+import {
+  HAS_CLUB_HUB,
+  HAS_CLUB_LEAGUE,
+  HAS_CLUB_RESULTS,
+  HAS_CLUB_TEAM_GROUPS,
+  HAS_FESTIVAL,
+  HAS_NATIONAL_CLUBS,
+} from '../../src/catalog/sports/features';
 // ---- national clubs (DESIGN §59)
-import { HAS_NATIONAL_CLUBS } from '../../src/catalog/sports/current';
 
 /**
  * The national club pages' lines (DESIGN §59), multiples of baseline `schedule` (120,444 B), set by §24.6's rule

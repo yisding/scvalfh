@@ -11,7 +11,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { FreshmanSchoolListInput, JvSchoolListInput, VarsitySchoolListInput, freshmanSchoolList, jvSchoolList, varsitySchoolList } from '../../../src/ingest/player-registry/school-lists';
-import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/current';
+import { SPORT_IDS } from '../../../src/catalog/sports/current';
+import { SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/features';
 import { publishedRosters, REPO } from '../../support/helpers';
 
 describe('one shape for a school list', () => {

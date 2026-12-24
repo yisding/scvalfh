@@ -12,7 +12,8 @@ import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../src/site/metad
 import DivisionTabs from '../../src/site/features/standings/DivisionTabs';
 import { capitalized } from '../../src/site/words/capitalized';
 import { getFetchedAt } from '../../src/store/season/snapshot';
-import { SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../src/catalog/sports/current';
+import { SPORT, SPORT_AUDIENCE } from '../../src/catalog/sports/current';
+import { LISTS_PLAYERS } from '../../src/catalog/sports/features';
 
 /**
  * `/leaders` (DESIGN §16, §23, §33) — "Who leads the whole site?" Leaderboards across every covered

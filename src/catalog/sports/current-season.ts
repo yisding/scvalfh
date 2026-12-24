@@ -1,14 +1,12 @@
 /**
- * Verified season constants: a leaf whose only import is the sport switch (src/catalog/sports/current.ts, itself
- * import-free). Client modules may reach it, but src/catalog/sports/deciders takes TIME_ZONE from src/core/time-zone.ts so
- * that pages do not bundle the sport definition. League, division and CCS facts live in lib/league-config/; the
- * Season record is built by src/domain/snapshot/season-build.ts (SPEC §13.3).
+ * The season's constants, derived from the sport definition (src/catalog/sports/<sport>.ts), where each value read
+ * from a live response or an official PDF keeps its citation. The only import is the sport switch
+ * (src/catalog/sports/current.ts), so this is for server modules as that is; a client module that needs the time zone
+ * takes it from src/core/time-zone.ts. League, division and CCS facts live in src/catalog/leagues/config/; the Season
+ * record is built by src/domain/snapshot/season-build.ts (SPEC §13.3).
  *
- * Every value below is derived from the sport definition (src/catalog/sports/field-hockey.ts), where each one
- * read from a live response or an official PDF keeps its citation; the names and values here are
- * unchanged from when they were literals, so every importer reads them as before.
- * The bootstrap step in scripts/refresh/fetch-data.ts re-reads the season ids on every run and ABORTS
- * rather than publishing a half-migrated season if they ever change (SPEC §1.1h, §5.2).
+ * The bootstrap step in scripts/refresh/fetch-data.ts re-reads the season ids on every run and ABORTS rather than
+ * publishing a half-migrated season if they ever change (SPEC §1.1h, §5.2).
  */
 
 import { MAXPREPS_SPORT_SEASON, SPORT, SPORT_SEASON } from './current';
@@ -76,7 +74,7 @@ export const FRESHMAN_SPORT_SEASON_ID: string | null = MAXPREPS_SEASON?.freshman
 export const CCS_BRACKET_URL: string | null =
   MAXPREPS_SEASON?.ccsBracketPath == null ? null : `${MAXPREPS_WEB}${MAXPREPS_SEASON.ccsBracketPath}`;
 
-/** Section-wide deep links rendered by the Attribution component. League links live in lib/league-config/. */
+/** Section-wide deep links rendered by the Attribution component. League links live in src/catalog/leagues/config/. */
 export const SOURCE_LINKS = {
   maxpreps: BOOTSTRAP_URL,
   sblive: SBLIVE_WEB,
@@ -103,5 +101,3 @@ export function maxprepsLevelTeamUrl(varsityUrl: string, level: 'jv' | 'freshman
   const m = /^(.*\/)(fall|winter|spring)\/$/.exec(base);
   return m ? `${m[1]}${level}/${m[2]}/` : `${base}${level}/`;
 }
-
-/** The IANA zone every date on the site is formatted in (src/core/time-zone.ts, the leaf src/core/dates loads). */

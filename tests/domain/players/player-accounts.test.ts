@@ -18,7 +18,8 @@ import { careerOfAnotherSport } from '../../../src/ingest/player-registry/player
 import { readAccountsFile, teamRostersFile } from '../../../src/ingest/player-registry/registry-file';
 import { TeamRostersFileSchema } from '../../../src/domain/players/team-rosters-schema';
 import { getAllEnrichedRosters, getAllJvSquads } from '../../../src/store/players/rosters';
-import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/current';
+import { SPORT_IDS } from '../../../src/catalog/sports/current';
+import { SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/features';
 import { REPO } from '../../support/helpers';
 
 const file = readAccountsFile(REPO)!;

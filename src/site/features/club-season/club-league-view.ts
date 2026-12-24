@@ -30,7 +30,7 @@ import { groupByTeam, type GroupingTie } from '../../../domain/clubs/club-team-g
 import { ageGroupPath, ageGroupTitle, leagueOf, teamPath, teamSeason, type LeagueAgeGroup } from '../../../domain/club-season/club-season';
 import { pacificDay, type NcvaTeam } from '../../../domain/club-season/ncva-event-schema';
 import { type NcvaEventEntry } from '../../../domain/club-season/ncva-event-files';
-import { HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/current';
+import { HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/features';
 import { BUILD_INSTANT } from '../../layout/build-instant';
 import { clubHasRecord, eventWords, leagueEntries, readStamp, stampLine, teamSeasonPlayers, teamTitle } from './league-view';
 

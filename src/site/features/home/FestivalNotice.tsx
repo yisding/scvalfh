@@ -11,7 +11,7 @@ import { type FestivalTournament } from '../../../domain/tournaments/event-file-
 import { NITQ_SEASON, nitqSeasonSpan } from '../../../domain/tournaments/nitq-season';
 import { FOLLOW_CONFIG } from '../tournaments/event/event-follow-script';
 import { monthDay } from '../../../core/dates';
-import { HAS_FESTIVAL } from '../../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../catalog/sports/features';
 
 /**
  * The home page's pointer to the National Hockey Festival (DESIGN §35.8): a section head, "National Hockey

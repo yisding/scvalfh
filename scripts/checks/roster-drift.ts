@@ -156,7 +156,8 @@ function inherited(d: RosterDrift, dataDir: string, base: string): boolean {
 
 /** The children `--all` runs: every sport whose build lists players; then the curation file, here. */
 async function allSports(o: Options, argv: readonly string[]): Promise<number> {
-  const { SPORT_IDS, SPORT_LISTS_PLAYERS } = await import('../../src/catalog/sports/current');
+  const { SPORT_IDS } = await import('../../src/catalog/sports/current');
+  const { SPORT_LISTS_PLAYERS } = await import('../../src/catalog/sports/features');
   const self = fileURLToPath(import.meta.url);
   let code = 0;
   for (const sport of SPORT_IDS.filter((s) => SPORT_LISTS_PLAYERS[s])) {
@@ -221,7 +222,8 @@ export async function main(argv: readonly string[]): Promise<number> {
   const o = parse(argv);
   if (o.all) return allSports(o, argv);
   if (o.identity) return identity(o);
-  const { DATA_DIR, SPORT_ID, HAS_RECRUITING } = await import('../../src/catalog/sports/current');
+  const { DATA_DIR, SPORT_ID } = await import('../../src/catalog/sports/current');
+  const { HAS_RECRUITING } = await import('../../src/catalog/sports/features');
   await import('../../src/store/players/rosters');
   // The clubs and commitments are joined only by the builds with recruiting pages; a build without them serves neither.
   if (HAS_RECRUITING) {

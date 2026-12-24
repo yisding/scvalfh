@@ -22,7 +22,7 @@ import { getPlayerClubs } from '../../src/store/clubs/clubs';
 import { getPlayerStats } from '../../src/store/players/player-stats';
 import { reporterPost } from '../../src/domain/clubs/reporter-posts';
 import { getEnrichedTeamRoster, type MergedPlayer } from '../../src/store/players/rosters';
-import { HAS_RECRUITING, LISTS_PLAYERS } from '../../src/catalog/sports/current';
+import { HAS_RECRUITING, LISTS_PLAYERS } from '../../src/catalog/sports/features';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';
 import { SCVAL_ONLY_CLAIM } from '../../scripts/checks/lib/copy-rules';
 
@@ -169,7 +169,7 @@ describe('the team page of every team (app/teams/[slug]/page.tsx)', () => {
       const stats = [...html.matchAll(/<section[^>]*\bid="player-stats"/g)];
       const roster = [...html.matchAll(/<section[^>]*\bid="roster"/g)];
       expect(html, team.slug).not.toMatch(SCVAL_ONLY_CLAIM);
-      // A build that lists no players (src/catalog/sports/current.ts LISTS_PLAYERS) has neither section on any page.
+      // A build that lists no players (src/catalog/sports/features.ts LISTS_PLAYERS) has neither section on any page.
       expect([stats.length, roster.length], team.slug).toEqual(LISTS_PLAYERS ? [1, 1] : [0, 0]);
       if (!LISTS_PLAYERS) continue;
       expect(stats[0].index!, team.slug).toBeLessThan(roster[0].index!);

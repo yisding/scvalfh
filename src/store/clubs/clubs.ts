@@ -50,7 +50,8 @@ import { reportDrift } from '../../domain/players/roster-drift';
 import { joinToRoster, playerKey, type JoinTeam } from '../players/roster-join';
 import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from '../players/rosters';
 import type { TeamSlug } from '../../model/ids';
-import { HAS_RECRUITING, bySport } from '../../catalog/sports/current';
+import { bySport } from '../../catalog/sports/current';
+import { HAS_RECRUITING } from '../../catalog/sports/features';
 import { isResearched, validateData } from '../../core/schema-primitives';
 
 /** This build's copy (data/<sport>/: src/catalog/sports/current.ts DATA_DIR). */
@@ -134,7 +135,7 @@ export function loadClubTiesForCopy(raw: unknown, rows: ClubJoinRows = siteRows(
 }
 
 /** The file, and the merged roster row each tied player joined to at load time, by `playerKey`. */
-// Club affiliations are researched for every build with the recruiting pages (src/catalog/sports/current.ts HAS_RECRUITING),
+// Club affiliations are researched for every build with the recruiting pages (src/catalog/sports/features.ts HAS_RECRUITING),
 // so each such build validates and joins its file, a placeholder with no club yet included (a round not yet run).
 // The VAL's middle school build lists no players and has no recruiting pages: its file is served as it is.
 const { file, rows: ROW_BY_PLAYER, unjoined: UNJOINED } = HAS_RECRUITING
@@ -306,7 +307,7 @@ export const SEARCHED_REGIONS: readonly ClubRegion[] = bySport<readonly ClubRegi
   // script or refuse automated reads), so no area was searched for every club and /clubs claims none.
   basketball: [],
   volleyball: ['peninsula', 'south-bay'],
-  // No recruiting pages (src/catalog/sports/current.ts SPORT_FEATURES): nothing reads this.
+  // No recruiting pages (src/catalog/sports/features.ts SPORT_FEATURES): nothing reads this.
   'val-soccer': [],
 });
 

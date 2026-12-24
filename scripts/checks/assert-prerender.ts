@@ -61,12 +61,11 @@
  * left out here (see `notBuilt`), so this assertion holds on a `.next` that has served traffic.
  */
 
-import { LISTS_PLAYERS } from '../../src/catalog/sports/current';
+import { LISTS_PLAYERS, HAS_CLUB_LEAGUE } from '../../src/catalog/sports/features';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../../src/store/season/snapshot';
-import { HAS_CLUB_LEAGUE } from '../../src/catalog/sports/current';
 import { ncvaEvents } from '../../src/store/club-season/ncva';
 import { FIXED_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample } from './lib/prerender-expectations';
 

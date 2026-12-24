@@ -18,7 +18,7 @@ import RecruitingTabs from '../../../src/site/features/recruiting/RecruitingTabs
 import SectionHeader from '../../../src/site/ui/SectionHeader';
 import { festivalClubs, festivalInfo, nitqSites } from '../../../src/store/tournaments/live-event-files';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../src/store/clubs/clubs';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../src/catalog/sports/features';
 import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../src/store/tournaments/national-club-directory';
 import { buildClubResults } from '../../../src/site/features/tournaments/archive/past-results-view';
 import TeamTieLinks from '../../../src/site/features/tournaments/archive/TeamTieLinks';

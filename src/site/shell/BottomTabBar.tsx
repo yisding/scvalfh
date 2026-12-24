@@ -3,7 +3,7 @@ import { getScoresLandingDate } from '../../store/season/games';
 import { formatStamp } from '../../core/dates';
 import { HOME_IS_CLUB_SEASON, homeExact } from '../../catalog/sports/home';
 import { LEAGUE_IDS } from '../../catalog/leagues/leagues';
-import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../catalog/sports/current';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../catalog/sports/features';
 import type { LeagueId, TeamSlug } from '../../model/ids';
 
 import MoreMenu, { type MoreMenuLink } from './MoreMenu';

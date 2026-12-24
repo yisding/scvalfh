@@ -24,7 +24,7 @@
 import { isRatedArchiveDivision, seasonOf } from '../../domain/club-rating/rated-events';
 import { festivalClubs, festivalClubOfTeam, getFestival, type FestivalClub, type FestivalKey } from './live-event-files';
 import type { PastDivision, PastEdition } from '../../domain/tournaments/past-results-schema';
-import { HAS_NATIONAL_CLUBS } from '../../catalog/sports/current';
+import { HAS_NATIONAL_CLUBS } from '../../catalog/sports/features';
 import { liveEditions, type LiveEdition } from './tournaments';
 import { nationalArchive } from './national-club-archive';
 import { getNationalClubs } from './national-clubs';

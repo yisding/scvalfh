@@ -10,7 +10,7 @@ import { buildRecruitingView } from '../../src/site/features/recruiting/recruiti
 import SectionHeader from '../../src/site/ui/SectionHeader';
 import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
-import { HAS_RECRUITING } from '../../src/catalog/sports/current';
+import { HAS_RECRUITING } from '../../src/catalog/sports/features';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Recruiting';
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export default function RecruitingPage() {
-  // Every high school build's (recruiting): the VAL's middle school build renders this route as a 404 (src/catalog/sports/current.ts HAS_RECRUITING).
+  // Every high school build's (recruiting): the VAL's middle school build renders this route as a 404 (src/catalog/sports/features.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildRecruitingView();
 

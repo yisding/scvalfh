@@ -13,7 +13,13 @@ import { getRosters } from '../../src/store/players/rosters';
 import { notFound } from 'next/navigation';
 import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../src/site/features/club-season/follow/follow-script';
 import { NATIONAL_CLUBS_PATH } from '../../src/store/tournaments/national-club-directory';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING, SPORT } from '../../src/catalog/sports/current';
+import { SPORT } from '../../src/catalog/sports/current';
+import {
+  HAS_CLUB_CALENDAR,
+  HAS_CLUB_LEAGUE,
+  HAS_NATIONAL_CLUBS,
+  HAS_RECRUITING,
+} from '../../src/catalog/sports/features';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club teams';
@@ -61,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export default function ClubsPage() {
-  // Every high school build's (club teams): the VAL's middle school build renders this route as a 404 (src/catalog/sports/current.ts HAS_RECRUITING).
+  // Every high school build's (club teams): the VAL's middle school build renders this route as a 404 (src/catalog/sports/features.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildClubsIndexView();
   // Volleyball's build: each club's teams in the NCVA league, and one line per event counting the clubs with no record

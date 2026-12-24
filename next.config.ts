@@ -13,7 +13,8 @@ import { getClub } from './src/store/clubs/clubs';
 import { getTeamBySlug } from './src/catalog/teams/teams';
 import { tournamentRedirects } from './src/domain/tournaments/redirects';
 import { tournamentClubRenames } from './src/store/tournaments/tournaments';
-import { IS_FIELD_HOCKEY, SPORT_HOME } from './src/catalog/sports/current';
+import { IS_FIELD_HOCKEY } from './src/catalog/sports/current';
+import { SPORT_HOME } from './src/catalog/sports/home-switch';
 
 /**
  * The site is static route families built from one JSON snapshot — pages `/`, `/standings`,

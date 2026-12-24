@@ -1,5 +1,5 @@
 /**
- * The pages a build other than field hockey's has and has not (src/catalog/sports/current.ts SPORT_FEATURES; DESIGN §34, §35,
+ * The pages a build other than field hockey's has and has not (src/catalog/sports/features.ts SPORT_FEATURES; DESIGN §34, §35,
  * §37, §38, §57): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none has a field
  * hockey event's pages. Soccer and basketball have neither the club calendar nor the club season's hub; volleyball has
  * both since 2026-12-06 (the NCVA's girls' events, data/volleyball/club-events.json; /club-season, DESIGN §40). One set of checks for the three, each build loaded with its own
@@ -12,6 +12,7 @@ async function load(sport: string) {
   vi.resetModules();
   return {
     current: await import('../../../src/catalog/sports/current'),
+    features: await import('../../../src/catalog/sports/features'),
     clubs: await import('../../../src/store/clubs/clubs'),
     clubsSchema: await import('../../../src/domain/clubs/clubs-schema'),
     commitView: await import('../../../src/site/features/commits/commit-view'),
@@ -50,7 +51,7 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
   });
 
   it(`has the recruiting pages and ${CLUB_CALENDAR[sport] ? 'the' : 'no'} club calendar`, () => {
-    expect([m.current.HAS_RECRUITING, m.current.HAS_CLUB_CALENDAR]).toEqual([true, CLUB_CALENDAR[sport]]);
+    expect([m.features.HAS_RECRUITING, m.features.HAS_CLUB_CALENDAR]).toEqual([true, CLUB_CALENDAR[sport]]);
     expect(m.expectations.FIXED_PAGES).toEqual(expect.arrayContaining(['clubs', 'commits', 'recruiting']));
     expect(m.expectations.FIXED_PAGES.includes('club-calendar')).toBe(CLUB_CALENDAR[sport]);
     expect(m.expectations.SKIPPED_ROUTES.includes('/club-calendar')).toBe(!CLUB_CALENDAR[sport]);
@@ -59,13 +60,13 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
   });
 
   it(`has ${CLUB_HUB[sport] ? 'the' : 'no'} club season's hub`, () => {
-    expect(m.current.HAS_CLUB_HUB).toBe(CLUB_HUB[sport]);
+    expect(m.features.HAS_CLUB_HUB).toBe(CLUB_HUB[sport]);
     expect(m.expectations.FIXED_PAGES.includes('club-season')).toBe(CLUB_HUB[sport]);
     expect(m.expectations.SKIPPED_ROUTES.includes('/club-season')).toBe(!CLUB_HUB[sport]);
   });
 
   it('has no tournament pages: every route is skipped, none is expected, and every family is empty', () => {
-    expect(m.current.HAS_FESTIVAL).toBe(false);
+    expect(m.features.HAS_FESTIVAL).toBe(false);
     expect(m.expectations.FIXED_PAGES.filter((p) => p === 'tournaments' || p.startsWith('tournaments/'))).toEqual([]);
     expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(TOURNAMENT_ROUTES));
     const families = m.expectations.tournamentFamilies();

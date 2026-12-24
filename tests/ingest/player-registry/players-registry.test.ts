@@ -45,7 +45,8 @@ import {
   formatClubPlayerIndex,
 } from '../../../src/ingest/player-registry/club-player-index-build';
 import { CLUB_PLAYER_INDEX_PATH } from '../../../src/domain/clubs/club-player-index';
-import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/current';
+import { SPORT_IDS } from '../../../src/catalog/sports/current';
+import { SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/features';
 import type { RosterDrift } from '../../../src/domain/players/roster-drift';
 import { BUILT_BY } from '../../../src/ingest/pipeline/built-by';
 

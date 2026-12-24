@@ -198,7 +198,7 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # league-tournament leagues, the clubs of data/field-hockey/clubs.json (every club has a page, one with no tied player
 # included), the tournaments' page count, the first live edition's address and an NITQ site's (lib/tournaments: 0 and
 # 'none' in a build without them, HAS_FESTIVAL), the own address of the page /
-# renders and whether the build has /club-season (src/catalog/sports/home.ts HOME_PAGE_PATH; src/catalog/sports/current.ts HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
+# renders and whether the build has /club-season (src/catalog/sports/home.ts HOME_PAGE_PATH; src/catalog/sports/features.ts HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
 # src/domain/games/game-urls.ts: a slug it had, and the id it was published at before slugs, a MaxPreps GUID or sblive-N,
 # cifsds-A-at-B, official-D-A-at-B), and for a schedule-only game (not stored, so nothing lists an alias for it)
 # its `official-` id segment where its slug is that id without the prefix, which is where proxy.ts sends it. A
@@ -211,7 +211,8 @@ facts=$(node_modules/.bin/tsx -e '
   import { builtEditions, builtSeries, liveEditions } from "./src/store/tournaments/tournaments";
   import { archiveDivisionParams } from "./src/store/tournaments/archive";
   import { HOME_PAGE_PATH } from "./src/catalog/sports/home";
-  import { DATA_DIR, HAS_CLUB_HUB } from "./src/catalog/sports/current";
+  import { DATA_DIR } from "./src/catalog/sports/current";
+  import { HAS_CLUB_HUB } from "./src/catalog/sports/features";
   // The snapshot as the site loads it: src/store/season/snapshot.ts adds a game for each official fixture and each
   // configured game the feeds lack, and every one of them has a page.
   const s = getSnapshot();
@@ -306,7 +307,7 @@ families+=" $n /tournaments/"
 n_national=$(node_modules/.bin/tsx -e '
   import { readNationalArchive } from "./src/store/tournaments/national-club-archive";
   import { nationalTeamsAndPages } from "./src/store/tournaments/national-club-directory";
-  import { HAS_NATIONAL_CLUBS } from "./src/catalog/sports/current";
+  import { HAS_NATIONAL_CLUBS } from "./src/catalog/sports/features";
   console.log(HAS_NATIONAL_CLUBS ? nationalTeamsAndPages(readNationalArchive(".")).pages.length : 0);')
 if [ "$n_national" != 0 ]; then
   grep -qxF /national-clubs <<< "$paths" || fail /sitemap.xml "does not list /national-clubs"

@@ -3,7 +3,8 @@ import { staticAssetsAdapter } from '@vinext/cloudflare/cache/static-assets-adap
 import vinext from 'vinext';
 import { defineConfig, loadEnv } from 'vite';
 
-import { SPORT_HOMES, type SportId } from './src/catalog/sports/current';
+import { type SportId } from './src/catalog/sports/current';
+import { SPORT_HOMES } from './src/catalog/sports/home-switch';
 import { foldBySportPlugin } from './scripts/bundler/fold-by-sport';
 import { stripAfterPrerender } from './scripts/bundler/worker-prerender-only';
 
@@ -61,7 +62,7 @@ export default defineConfig(({ mode }) => {
       'process.env.SCVAL_BUILD_AT': JSON.stringify(buildAt),
       // The build's sport (src/catalog/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
       'process.env.SCVAL_SPORT': JSON.stringify(sport),
-      // What `/` is (src/catalog/sports/current.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
+      // What `/` is (src/catalog/sports/home-switch.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
       // it folds and the score view's script stays out of `/` where `/` is the club season's hub.
       'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[sport]),
       'process.env.SITE_URL':

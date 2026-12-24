@@ -9,10 +9,10 @@ import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { foldBySport, foldBySportPlugin, otherSportsTeamsIn } from '../../scripts/bundler/fold-by-sport';
+import { foldBySport, foldBySportPlugin, otherSportsTeamsIn, whereabouts } from '../../scripts/bundler/fold-by-sport';
 import { SPORT_IDS } from '../../src/catalog/sports/current';
 import { REPO as ROOT } from '../support/helpers';
-import { SRC_ROOTS, modulesUnder } from '../support/import-graph';
+import { SRC_ROOTS, modulesUnder, repoPath } from '../support/import-graph';
 
 const ALL = `{ 'field-hockey': fh(), soccer: SOCCER, basketball: [1, 2], volleyball: { a: 1 }, 'val-soccer': 'val' }`;
 /** The import that makes `bySport` the one this fold reads. */
@@ -70,16 +70,16 @@ describe('foldBySport', () => {
     for (const code of cases) expect(foldBySport(IMPORT + code, 'soccer'), code).toBeNull();
   });
 
-  it('folds every bySport call in app/ and src/ but SPORT_HOME’s (src/catalog/sports/current.ts)', () => {
+  it('folds every bySport call in app/ and src/ but SPORT_HOME’s (src/catalog/sports/home-switch.ts)', () => {
     const left: string[] = [];
     for (const file of modulesUnder(SRC_ROOTS)) {
       const src = readFileSync(file, 'utf8');
       if (!src.includes('bySport')) continue;
       const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-      const folded = foldBySport(js, 'soccer', { definesBySport: path.relative(ROOT, file) === path.join('src', 'catalog', 'sports', 'current.ts') }) ?? js;
+      const folded = foldBySport(js, 'soccer', whereabouts(repoPath(file, ROOT))) ?? js;
       for (const m of folded.matchAll(/\bbySport\(([^)\n]{0,40})/g)) left.push(`${path.relative(ROOT, file)}: bySport(${m[1]}`);
     }
-    expect(left).toEqual(['src/catalog/sports/current.ts: bySport(values', 'src/catalog/sports/current.ts: bySport(SPORT_HOMES']);
+    expect(left).toEqual(['src/catalog/sports/current.ts: bySport(values', 'src/catalog/sports/home-switch.ts: bySport(SPORT_HOMES']);
   });
 
   it('names the other sports’ registry teams a Worker’s text holds, by their si.com slug as a whole string', () => {
@@ -109,11 +109,14 @@ describe('foldBySportPlugin', () => {
     expect(() => foldBySportPlugin('hockey' as never)).toThrow(/unknown sport 'hockey'/);
   });
 
-  it('folds src/catalog/sports/current.ts’s own calls and an importer’s, by path under the root', () => {
+  it('folds src/catalog/sports/current.ts’s own calls, its neighbour’s and an importer’s, by path under the root', () => {
     const run = plugin('volleyball');
     const own = run(`export function bySport(v) { return v[SPORT_ID]; }\nexport const X = bySport(${ALL});`, path.join(ROOT, 'src', 'catalog', 'sports', 'current.ts'));
     expect(own?.code).toContain('export const X = ({ a: 1 });');
     expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(ROOT, 'src', 'catalog', 'teams', 'teams.ts'))?.code).toContain('x = ({ a: 1 });');
+    const beside = `import { bySport } from './current';\nx = bySport(${ALL});`;
+    expect(run(beside, path.join(ROOT, 'src', 'catalog', 'sports', 'features.ts'))?.code).toContain('x = ({ a: 1 });');
+    expect(run(beside, path.join(ROOT, 'src', 'other', 'features.ts'))).toBeNull();
     // Elsewhere, a module of that name is not src/catalog/sports/current.ts.
     expect(run(`export function bySport(v) { return v; }\nx = bySport(${ALL});`, path.join(ROOT, 'src/other/current.ts'))).toBeNull();
     expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(ROOT, 'node_modules/x/src/teams.ts'))).toBeNull();

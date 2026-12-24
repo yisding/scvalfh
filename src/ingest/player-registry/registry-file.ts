@@ -48,7 +48,8 @@ import {
   type TeamRostersInput,
 } from './team-rosters-build';
 import type { TeamRostersFile } from '../../domain/players/team-rosters-schema';
-import { SPORT_IDS, type SportId, SPORT_LISTS_PLAYERS } from '../../catalog/sports/current';
+import { SPORT_IDS, type SportId } from '../../catalog/sports/current';
+import { SPORT_LISTS_PLAYERS } from '../../catalog/sports/features';
 
 export const PLAYERS_FILE = 'data/players.json';
 export const PLAYER_IDENTITY_FILE = 'data/player-identity.json';

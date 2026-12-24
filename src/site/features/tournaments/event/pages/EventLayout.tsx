@@ -7,7 +7,7 @@ import {
 } from '../../../../../store/tournaments/live-event-files';
 import { festivalSlots } from '../../../../../domain/tournaments/event-slots';
 import { shortRefreshWindows } from '../../../../../domain/tournaments/event-crons';
-import { HAS_FESTIVAL } from '../../../../../catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import type { TournamentEdition } from '../../../../../domain/tournaments/editions';
 import TournamentCrumbs from '../../crumbs/TournamentCrumbs';
 import { editionCrumbs } from '../../crumbs/edition-crumbs';

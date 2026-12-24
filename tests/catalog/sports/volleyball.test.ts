@@ -22,6 +22,7 @@ import { threeDecimals } from '../../../src/site/shared/players/stat-table';
 
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
+  features: typeof import('../../../src/catalog/sports/features');
   season: typeof import('../../../src/catalog/sports/current-season');
   format: Words;
   leagues: typeof import('../../../src/catalog/leagues/leagues');
@@ -47,6 +48,7 @@ beforeAll(async () => {
   vi.resetModules();
   m = {
     current: await import('../../../src/catalog/sports/current'),
+    features: await import('../../../src/catalog/sports/features'),
     season: await import('../../../src/catalog/sports/current-season'),
     format: await importWords(),
     leagues: await import('../../../src/catalog/leagues/leagues'),
@@ -68,7 +70,7 @@ beforeAll(async () => {
 
 describe('the volleyball sport switch', () => {
   it('is girls varsity volleyball, fall 2026, with its data under data/volleyball/', () => {
-    const { SPORT, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL, HAS_RECRUITING } = m.current;
+    const { SPORT, MAXPREPS_SPORT_SEASON, SPORT_AUDIENCE, DATA_DIR, IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL } = m.current;
     expect(SPORT.id).toBe('volleyball');
     expect(MAXPREPS_SPORT_SEASON?.sportSeasonId).toBe('9f2e0dd1-c299-4f3e-8e0e-744d108b6db7');
     expect(MAXPREPS_SPORT_SEASON?.allSeasonId).toBe('2059473e-9a9c-400b-b1e2-9a119e64e597');
@@ -76,7 +78,7 @@ describe('the volleyball sport switch', () => {
     expect(MAXPREPS_SPORT_SEASON?.genderSport).toBe('girls,volleyball');
     expect(SPORT_AUDIENCE).toBe('girls varsity volleyball');
     expect(DATA_DIR).toBe('data/volleyball');
-    expect([IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL, HAS_RECRUITING]).toEqual([false, false, true, true]);
+    expect([IS_FIELD_HOCKEY, IS_BASKETBALL, IS_VOLLEYBALL, m.features.HAS_RECRUITING]).toEqual([false, false, true, true]);
   });
 
   it('scores sets, never ends level, has no overtime, and prints a record as W-L', () => {

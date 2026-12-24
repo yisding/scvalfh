@@ -5,7 +5,7 @@ import { DivisionPage, divisionMetadata, divisionStaticParams } from '../../../.
 import { ArchiveDivisionPage, archiveDivisionMetadata } from '../../../../../src/site/features/tournaments/archive/pages/ArchiveDivisionPage';
 import { archiveDivisionParams } from '../../../../../src/store/tournaments/archive';
 import { builtArchiveEdition, festivalKeyOfParams, liveEditionParams } from '../../../../../src/store/tournaments/tournaments';
-import { HAS_FESTIVAL } from '../../../../../src/catalog/sports/current';
+import { HAS_FESTIVAL } from '../../../../../src/catalog/sports/features';
 
 /**
  * /tournaments/[series]/[edition]/[division] — one division of an edition: a live-family edition's pools, placement

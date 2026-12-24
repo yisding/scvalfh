@@ -148,11 +148,16 @@ import {
   withoutLink,
 } from './lib/copy-rules';
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './lib/public-terms';
-import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../../src/catalog/sports/current';
+import { SPORT } from '../../src/catalog/sports/current';
+import {
+  HAS_CLUB_RESULTS,
+  HAS_RECRUITING,
+  LISTS_PLAYERS,
+  HAS_NATIONAL_CLUBS,
+} from '../../src/catalog/sports/features';
 // ---- national clubs (DESIGN §59)
 import { getNationalClubs } from '../../src/store/tournaments/national-clubs';
 import { getInstagramFile } from '../../src/store/links/instagram';
-import { HAS_NATIONAL_CLUBS } from '../../src/catalog/sports/current';
 // ---- end national clubs
 import { ARCHIVE_SEASON } from '../../src/catalog/sports/current-season';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
@@ -179,7 +184,7 @@ function mainOf(file: string, html: string): string {
 const files = (readdirSync(APP, { recursive: true }) as string[])
   .map((f) => f.split(path.sep).join('/'))
   .filter((f) => f.endsWith('.html'))
-  // A recruiting route is a 404 in a build without them (src/catalog/sports/current.ts HAS_RECRUITING: the VAL's): nothing to check.
+  // A recruiting route is a 404 in a build without them (src/catalog/sports/features.ts HAS_RECRUITING: the VAL's): nothing to check.
   .filter((f) => HAS_RECRUITING || !/^(clubs|commits|recruiting)(\.html$|\/)/.test(f));
 
 // The single-division labels that must never be printed ("PCAL Division", "Marin County Division").

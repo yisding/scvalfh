@@ -15,7 +15,8 @@ import { getCounts, getFetchedAt } from '../../src/store/season/snapshot';
 import { getTeamSearchIndex } from '../../src/store/season/teams';
 import { recordString } from '../../src/domain/games/record-words';
 import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../src/site/features/club-season/follow/follow-script';
-import { HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT_AUDIENCE } from '../../src/catalog/sports/current';
+import { SPORT_AUDIENCE } from '../../src/catalog/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_RECRUITING } from '../../src/catalog/sports/features';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Teams';

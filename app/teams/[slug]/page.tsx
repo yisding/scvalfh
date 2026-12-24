@@ -47,7 +47,8 @@ import { byDateThenId } from '../../../src/domain/games/game-order';
 import { recordString } from '../../../src/domain/games/record-words';
 import { plural } from '../../../src/core/words';
 import { getLeague, regionOf } from '../../../src/catalog/leagues/leagues';
-import { HAS_RECRUITING, SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../../src/catalog/sports/current';
+import { SPORT, SPORT_AUDIENCE } from '../../../src/catalog/sports/current';
+import { HAS_RECRUITING, LISTS_PLAYERS } from '../../../src/catalog/sports/features';
 import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../src/site/words/level-words';
 
 /**

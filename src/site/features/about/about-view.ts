@@ -1,6 +1,6 @@
 import { ordersByRecord } from '../../../domain/standings/order';
 import { getCommitsFile } from '../../../store/players/commits';
-import { HAS_RECRUITING } from '../../../catalog/sports/current';
+import { HAS_RECRUITING } from '../../../catalog/sports/features';
 import { getGameById, getOfficialFixtures } from '../../../store/season/games';
 import {
   areKeyDatesConfirmed,

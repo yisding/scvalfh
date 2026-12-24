@@ -13,7 +13,7 @@
  * club's `siteClub` against data/field-hockey/clubs.json). A bad file fails at import, and so `pnpm test` and the
  * build fail.
  *
- * Field hockey's alone (src/catalog/sports/current.ts HAS_FESTIVAL): another sport's build reads none of the files, every
+ * Field hockey's alone (src/catalog/sports/features.ts HAS_FESTIVAL): another sport's build reads none of the files, every
  * getter returns an empty festival (and no NITQ site), and the routes are 404s there.
  *
  * Pure apart from the module-scope load: the helpers take the file as a parameter, so a view test can feed one built

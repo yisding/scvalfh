@@ -22,7 +22,8 @@ import { SEASON_YEARS_DISPLAY } from '../../catalog/sports/current-season';
 import { TEAMS } from '../../catalog/teams/teams';
 
 import { OG_SIZE } from './og-theme';
-import { bySport, HAS_CLUB_LEAGUE, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../catalog/sports/current';
+import { bySport, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../catalog/sports/current';
+import { HAS_CLUB_LEAGUE } from '../../catalog/sports/features';
 import { programName } from '../../catalog/sports/sites';
 import { SECOND_LEVEL } from '../words/level-words';
 

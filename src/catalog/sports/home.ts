@@ -1,13 +1,14 @@
 /**
- * The home page's switch, spelled out (src/catalog/sports/current.ts SPORT_HOME; docs/MULTI-SPORT.md, "The home page and the
- * high school season", owner, 2026-12-06; DESIGN §40). `/` renders one page that also has an address of its own: the
+ * The home page's switch, spelled out (src/catalog/sports/home-switch.ts SPORT_HOME; docs/MULTI-SPORT.md, "The home page
+ * and the high school season"; DESIGN §40). `/` renders one page that also has an address of its own: the
  * score day view, whose own address is /schedule, or the club season's hub, whose own address is /club-season. Every
  * rule that depends on which reads it here, so turning the switch is one word.
  *
  * Server modules only (it imports src/catalog/sports/current.ts); NavLink and MoreMenu take `exact` as a prop. Each function
  * takes the home as its last argument, defaulting to this build's, so both values are tested as plain functions.
  */
-import { HAS_CLUB_HUB, SPORT_HOME, type SportHome } from './current';
+import { HAS_CLUB_HUB } from './features';
+import { SPORT_HOME, type SportHome } from './home-switch';
 
 if (SPORT_HOME === 'club-season' && !HAS_CLUB_HUB) {
   throw new Error('src/catalog/sports/home.ts: SPORT_HOME is club-season in a build with no /club-season page (SPORT_FEATURES.clubHub)');
@@ -35,8 +36,8 @@ export function canonicalPath(path: string, home: SportHome = SPORT_HOME): strin
 export const TODAY_SCORES_PATH = canonicalPath('/schedule');
 
 /**
- * A game day's score view: the snapshot's own day (`today`, src/store/season/snapshot getToday, passed in because a lib module may not
- * newly import src/store/season/) at today's score view, any other at /scores/<date>.
+ * A game day's score view: the snapshot's own day (`today`: src/store/season/snapshot.ts getToday, passed in because the catalog
+ * reads no data) at today's score view, any other at /scores/<date>.
  */
 export function scoresDayHref(date: string, today: string, home: SportHome = SPORT_HOME): string {
   return date === today ? canonicalPath('/schedule', home) : `/scores/${date}`;

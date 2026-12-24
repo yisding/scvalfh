@@ -37,7 +37,7 @@ import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition } from '../../doma
 import { isArchiveEdition } from '../../store/tournaments/archive';
 import { builtEditions, builtSeries } from '../../store/tournaments/tournaments';
 import { HOME_IS_CLUB_SEASON } from '../../catalog/sports/home';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_RECRUITING } from '../../catalog/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_RECRUITING } from '../../catalog/sports/features';
 // ---- national clubs (DESIGN §59)
 import { getNationalClubPages, NATIONAL_CLUBS_PATH, nationalClubPath, type NationalTeam } from '../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../store/tournaments/national-clubs';

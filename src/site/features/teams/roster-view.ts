@@ -25,7 +25,7 @@
  *     src/site/shared/players/commit-line.ts' (`playerCommitLine`), shared with /commits.
  */
 
-import { HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/current';
+import { HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/features';
 import { dateWithYear, shortDate, toLocalTimestamp } from '../../../core/dates';
 import type { SummaryGroup } from '../../../domain/clubs/club-team-summary';
 import { summarizeClubTeams } from '../../../domain/clubs/club-team-summary';

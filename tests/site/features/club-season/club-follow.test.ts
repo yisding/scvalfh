@@ -379,7 +379,7 @@ describe('the follow limits and the build’s head scripts', () => {
       for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer'] as const) {
         stubBuild(sport);
         vi.resetModules();
-        const { SPORT_FEATURES } = await import('../../../../src/catalog/sports/current');
+        const { SPORT_FEATURES } = await import('../../../../src/catalog/sports/features');
         expect(SPORT_FEATURES.festival && SPORT_FEATURES.clubLeague, sport).toBe(false);
       }
     } finally {

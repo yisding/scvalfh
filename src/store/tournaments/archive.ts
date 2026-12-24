@@ -18,7 +18,7 @@
 import { getPastEditions } from './past-results';
 import { getRankingEditions } from './ranking-results';
 import type { PastEdition } from '../../domain/tournaments/past-results-schema';
-import { HAS_CLUB_RESULTS } from '../../catalog/sports/current';
+import { HAS_CLUB_RESULTS } from '../../catalog/sports/features';
 import { TOURNAMENT_SERIES, archiveAddress, editionByParams, type TournamentEdition, type TournamentSeries } from '../../domain/tournaments/editions';
 
 /** Which folder an archive edition is from: past-results ('past') or ranking-results ('ranking'). */
