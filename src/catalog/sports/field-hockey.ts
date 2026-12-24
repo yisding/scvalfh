@@ -19,7 +19,7 @@ export const FIELD_HOCKEY = {
   maxpreps: { slug: 'field-hockey', sportName: 'Field Hockey' },
   sblive: { slug: 'field-hockey', replacesZeroZeroTies: true },
   /** "Field Hockey" = 30 in the widget's Sport select; no field hockey game is played before Aug 1. */
-  cifss: { sportId: 30, seasonFrom: '08-01' },
+  cifss: { sportId: 30, seasonFrom: '08-01', sections: ['ccs', 'ncs', 'ns', 'sjs', 'ss', 'sds'] },
   ccs: { code: 'fh', calendar: 'Field_Hockey' },
   /** Fitted on NorCal field hockey seasons; see src/domain/ratings/ratings.ts for how each was set. */
   ratings: {

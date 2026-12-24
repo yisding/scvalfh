@@ -27,7 +27,7 @@ export const BASKETBALL = {
    * boys schedules allow no contest before Nov 23 (first scrimmage Nov 16, sportsmanship games Nov 19), so the
    * window opens Nov 1.
    */
-  cifss: { sportId: 3, seasonFrom: '11-01' },
+  cifss: { sportId: 3, seasonFrom: '11-01', sections: ['ccs', 'ncs'] },
   /**
    * [V] The CCS calendar is cifccs.org/calendar/Basketball (one feed for both programs, ten events read
    * 2026-11-10). cifccs.org's sport pages answer scripts with 405, so the basketball page's code was never

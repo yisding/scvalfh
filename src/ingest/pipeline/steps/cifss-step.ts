@@ -2,7 +2,8 @@
  * Step 11b, cifss: cifsshome.org's scores beside the ones the snapshot will publish, which is why it runs after the
  * guards.
  *
- * Reads   one listing per Section our teams play in, season to date, every page of it (`cifss-scores`).
+ * Reads   one listing per Section this sport compares with (CIFSS_SECTIONS_READ), season to date, every page of it
+ *         (`cifss-scores`).
  * Decides in src/ingest/crosscheck/cifss-crosscheck.ts: agreements, conflicts, and games only it lists.
  * Writes  `state.cifssCrossCheck` and a source row per Section. It never changes a game; step 11c weighs the conflicts.
  * Fails   never the run. The report is all or nothing, so it never flaps with a single page: unless every Section was
@@ -14,8 +15,9 @@
 
 import { carryCifssCrossCheck, compareCifss } from '../../crosscheck/cifss-crosscheck';
 import type { NonGame } from '../../crosscheck/cifss-crosscheck';
-import { CIFSS_SECTIONS, CIFSS_SEASON_FROM, cifssListingUrl, parseCifssPage } from '../../sources/cifss';
-import type { CifssRow, CifssSectionKey } from '../../sources/cifss';
+import { CIFSS_SECTIONS, CIFSS_SECTIONS_READ, CIFSS_SEASON_FROM, cifssListingUrl, parseCifssPage } from '../../sources/cifss';
+import type { CifssRow } from '../../sources/cifss';
+import type { CifssSectionKey } from '../../../catalog/sports/shape';
 import { getTeamById } from '../../../catalog/teams/teams';
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
 import { sideJoinKey, unorderedPairKey } from '../../../catalog/teams/team-keys';
@@ -96,7 +98,7 @@ export async function stepCifss(ctx: PipelineContext, state: RunState): Promise<
   if (!ctx.args.cifss) return carry(ctx, state, 'skipped (--no-cifss)');
 
   const reads: SectionRead[] = [];
-  for (const { key } of CIFSS_SECTIONS) reads.push(await readSection(ctx, key));
+  for (const { key } of CIFSS_SECTIONS_READ) reads.push(await readSection(ctx, key));
 
   const failed = reads.some((r) => r.outcome === 'error');
   const complete = reads.every((r) => r.outcome === 'ok');

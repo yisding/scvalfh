@@ -303,7 +303,7 @@ Diego Section rows record some level shootout games with the shootout goal added
 **Role in this project:** a score **cross-check only** (`src/ingest/sources/cifss.ts`,
 `src/ingest/crosscheck/cifss-crosscheck.ts`, pipeline step 11b `src/ingest/pipeline/steps/cifss-step.ts`, `/about#cross-check`).
 Nothing it says reaches a published score, record, classification or standings order. Each run reads
-every page of the six Sections' listings, season start (Aug 1) through the run's date, and
+every page of the listings its sport names (`Sport.cifss.sections`, below), season start through the run's date, and
 compares only the widget's SCORED rows with at least one of our teams:
 
 - identity is Section-scoped: a bare name resolves only to one of our teams in the listing's Section, a
@@ -319,14 +319,31 @@ compares only the widget's SCORED rows with at least one of our teams:
 - a game two schools entered differently agrees when either entry matches MaxPreps and is set aside
   (logged, not compared) otherwise.
 
-The report is all or nothing: unless all six Sections were read in full, the previous report is
+The report is all or nothing: unless every Section the sport reads was read in full, the previous report is
 carried, each kept widget score judged again against this run's games (now matching: an agreement;
 still different: a conflict showing MaxPreps' current score; game gone: dropped), and a failed
 Section's row is `stale`. A page with no "Home Score"/"Away Score" column heads (a challenge or error
 page served with HTTP 200) is a failed read, as is a page the pagination named that lists no rows; a
 real listing with no games keeps its heads.
-`--no-cifss` skips it. About 45 requests a run in early October (SDS 23 pages, SS 8, CCS 6, NCS 6, NS 1,
+`--no-cifss` skips it. Field hockey made about 45 requests a run in early October (SDS 23 pages, SS 8, CCS 6, NCS 6, NS 1,
 SJS 1), counted under `other` (not in the summary line's `maxpreps/sblive/official` counts).
+
+**Which Sections a sport reads** (`Sport.cifss.sections`). Field hockey has teams in all six and reads all six. The winter
+builds and volleyball read two: the CCS, where their teams play, and the NCS, whose schools enter games against ours that
+ours do not. The other four cost a winter run most of its time and gave it nothing. A page takes 4 to 5 seconds, and
+these are the boys basketball games with a CCS side and a score, by the listing that had them:
+
+| Listing | Dec 1 to 5, 2026: pages | games | Dec 18 to 20, 2026: pages | games |
+|---|---:|---|---:|---|
+| CCS | 3 | 24 | 2 | 8 |
+| NCS | 9 | 10 the CCS listing lacks | not sampled | |
+| Northern | 1 | none the CCS listing lacks | 1 | none |
+| Sac-Joaquin | 6 | none | 3 | none |
+| Southern | 52 | none | not sampled | |
+| San Diego | 8 | none | 3 | none |
+
+The Southern Section's listing is also cut at 60 pages, so in winter it holds the season's first days and never the
+latest. Two listings at that cap are about ten minutes, inside the refresh's 15-minute limit on `fetch-data`; six are not.
 
 ### 1.3 OFFICIAL — SCVAL schedule PDFs (read live)
 
