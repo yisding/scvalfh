@@ -61,9 +61,10 @@ describe.each(SPORTS)('%s: the entries', (sport) => {
     }
   });
 
-  it('give a rejected row whose stats count a reason, and call no fixture’s contest one', () => {
+  it('give a row the ledger rejects, and whose stats count, a reason, and call no fixture’s contest one', () => {
     for (const [id, why] of Object.entries(m.REJECTED_BUT_PLAYED)) {
       expect(id).toMatch(CONTEST);
+      expect(m.ledger.LEDGER.rejected[id], id).toBeTruthy();
       expect(why, id).toMatch(/^[A-Z].*[^.]$/);
       expect(m.ledger.LEDGER_VIEW.byContest.has(id), id).toBe(false);
       expect(id in m.ledger.LEDGER_VIEW.duplicates, id).toBe(false);
