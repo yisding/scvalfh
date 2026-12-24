@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 
 import sitemap from '../../../app/sitemap';
 import { clubsHeading } from '../../../src/site/features/tournaments/event/pages/UpcomingEventPage';
-import { MORE_LINKS } from '../../../src/site/shell/BottomTabBar';
+import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { TournamentsIndexPage } from '../../../src/site/features/tournaments/index/TournamentsPages';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../../../src/domain/tournaments/upcoming-events';

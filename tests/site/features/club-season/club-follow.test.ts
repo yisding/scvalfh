@@ -1,6 +1,6 @@
 /**
  * Following club teams (src/site/features/club-season/follow; DESIGN §41.8): the pre-paint head script run for real in a
- * `node:vm` context against a fake `localStorage` and `<html>`, its agreement with `parseClubFollows`, the list rules a
+ * `node:vm` context against a fake `localStorage` and `<html>`, its agreement with `parseFollowList`, the list rules a
  * team with a former slug needs (every entry a season and a slug), the generated stylesheet, the Follow control's every
  * state rendered, and the pruning piece's gating.
  */
@@ -15,18 +15,18 @@ import { stripTags } from '../../../support/render-async';
 import { buildClubFollowCss } from '../../../../src/site/features/club-season/follow/follow-css';
 import {
   aliasesOf,
-  CLUB_FOLLOW_ATTR,
-  CLUB_FOLLOW_KEY,
-  CLUB_FOLLOW_MAX,
-  CLUB_FOLLOW_RESTAMP,
+  CLUB_FOLLOWS,
   CLUB_YOUR_TEAMS_PATH,
   clubFollowHeadScript,
   followEntry,
   isFollowing,
-  parseClubFollows,
   pruneFollows,
   withFollow,
 } from '../../../../src/site/features/club-season/follow/follow-script';
+import { FOLLOW_MAX, parseFollowList } from '../../../../src/site/prefs/follow-list';
+
+const { key: CLUB_FOLLOW_KEY, attr: CLUB_FOLLOW_ATTR, restamp: CLUB_FOLLOW_RESTAMP, entry } = CLUB_FOLLOWS;
+const parseClubFollows = (value: string | null | undefined) => parseFollowList(value, entry);
 
 function run(stored: string | null | 'throws') {
   const attrs = new Map<string, string>();
@@ -63,7 +63,7 @@ describe('the club follow head script', () => {
       '2025-26/a 2025-26/b 2025-26/a 2026-27/a',
       'ok 2025-26/ok BAD 2025-26/BAD x"y 2025-26/x"y z',
       ' 2025-26/a  2025-26/b ',
-      Array.from({ length: CLUB_FOLLOW_MAX + 5 }, (_, i) => `2025-26/t${i}`).join(' '),
+      Array.from({ length: FOLLOW_MAX + 5 }, (_, i) => `2025-26/t${i}`).join(' '),
       '<script>',
       '2025-26/a>b',
       '2025-26/',
@@ -135,9 +135,9 @@ describe('the follow list rules', () => {
   });
 
   it('refuses a follow past the most, and allows one that replaces', () => {
-    const full = Array.from({ length: CLUB_FOLLOW_MAX }, (_, i) => `2026-27/t${i}`);
+    const full = Array.from({ length: FOLLOW_MAX }, (_, i) => `2026-27/t${i}`);
     expect(withFollow(full, aliasesOf(S, team), true)).toBeNull();
-    expect(withFollow([...full.slice(1), '2026-27/power-league-9'], aliasesOf(S, team), true)).toHaveLength(CLUB_FOLLOW_MAX);
+    expect(withFollow([...full.slice(1), '2026-27/power-league-9'], aliasesOf(S, team), true)).toHaveLength(FOLLOW_MAX);
   });
 });
 
@@ -210,7 +210,7 @@ describe('the list a page with every team’s card leaves behind', () => {
   });
 
   it('frees the slots of teams a build no longer has, so they stop counting toward the most', () => {
-    const stale = Array.from({ length: CLUB_FOLLOW_MAX }, (_, i) => `2026-27/old-team-${i}`);
+    const stale = Array.from({ length: FOLLOW_MAX }, (_, i) => `2026-27/old-team-${i}`);
     const next = pruneFollows([...stale.slice(0, 39), '2026-27/g16aaa1nc'], cards)!;
     expect(next).toEqual(['2026-27/g16aaa1nc']);
     expect(withFollow(next, ['2026-27/g16bbb1nc', '2026-27/power-league-12'], true)).not.toBeNull();
@@ -359,7 +359,7 @@ describe('the Follow control, every state rendered (FollowTeamView)', () => {
   it('with the list full, disables Follow and links "Your teams", where every followed team is listed', async () => {
     const h = await html({ full: true });
     expect(buttons(h)[0] ?? '').toMatch(/<button[^>]*disabled=""/);
-    expect(text(h)).toContain(`You follow ${CLUB_FOLLOW_MAX} teams, the most this browser keeps. To follow this one, unfollow another from its page; Your teams lists them.`);
+    expect(text(h)).toContain(`You follow ${FOLLOW_MAX} teams, the most this browser keeps. To follow this one, unfollow another from its page; Your teams lists them.`);
     expect(h).toContain(`href="${CLUB_YOUR_TEAMS_PATH}"`);
     // A followed team's Unfollow is never disabled by a full list, and says nothing of it.
     const on = await html({ full: true, follows: ['2026-27/g16aaa1nc'] });
@@ -370,7 +370,7 @@ describe('the Follow control, every state rendered (FollowTeamView)', () => {
 
 describe('the follow limits and the build’s head scripts', () => {
   it('keeps at most 40 teams', () => {
-    expect(CLUB_FOLLOW_MAX).toBe(40);
+    expect(FOLLOW_MAX).toBe(40);
     expect(parseClubFollows(Array.from({ length: 60 }, (_, i) => `2025-26/t${i}`).join(' '))).toHaveLength(40);
   });
 

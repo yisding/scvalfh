@@ -186,7 +186,7 @@ describe('the hub and the day page, from files built in memory', () => {
   });
 
   it('S5: the follow list holds at most 40 teams', async () => {
-    expect((await import('../../../../src/site/features/club-season/follow/follow-script')).CLUB_FOLLOW_MAX).toBe(40);
+    expect((await import('../../../../src/site/prefs/follow-list')).FOLLOW_MAX).toBe(40);
   });
 
   it('B1: a day page says nothing of a hidden round, not that it exists nor how many matches it holds', () => {

@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react';
 
-import { UNAVAILABLE, readStored } from '../../../prefs/local-store';
-import { FOLLOW_CONFIG, parseFollows, type FollowEventId } from './event-follow-script';
-import { useEventFollows, writeFollows } from './use-event-follows';
+import { updateFollowList } from '../../../prefs/use-follow-list';
+import { FOLLOW_CONFIG, type FollowEventId } from './event-follow-script';
+import { useEventFollows } from './use-event-follows';
 
 /**
  * Drops followed slugs the event no longer has (a team withdrawn or renamed mid-event) from storage, so the
@@ -17,10 +17,7 @@ export function EventFollowSync({ knownSlugs, event }: { knownSlugs: readonly st
   const stale = ready && available && follows.some((s) => !knownSlugs.includes(s));
   // Writing to localStorage is the external-system sync an effect is for; no React state is set here.
   useEffect(() => {
-    if (!stale) return;
-    const stored = readStored(FOLLOW_CONFIG[event].key);
-    if (stored === UNAVAILABLE) return;
-    writeFollows(parseFollows(stored).filter((s) => knownSlugs.includes(s)), event);
+    if (stale) updateFollowList(FOLLOW_CONFIG[event], (stored) => stored.filter((s) => knownSlugs.includes(s)));
   }, [stale, knownSlugs, event]);
   return null;
 }

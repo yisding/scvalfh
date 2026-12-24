@@ -44,8 +44,8 @@ export function buildEventFollowCss(slugs: readonly string[], opts: EventFollowC
   for (const slug of slugs) {
     if (!IDENT.test(slug)) throw new Error(`follow-css: "${slug}" is not a CSS identifier`);
   }
-  const FEST_FOLLOW_ATTR = FOLLOW_CONFIG[opts.event].attr;
-  const on = (slug: string, hook: string) => `[${FEST_FOLLOW_ATTR}~=${slug}] [${hook}=${slug}]`;
+  const { attr } = FOLLOW_CONFIG[opts.event];
+  const on = (slug: string, hook: string) => `[${attr}~=${slug}] [${hook}=${slug}]`;
   const rules: string[] = [];
   if (opts.marks ?? true) {
     rules.push('[data-fest-team]{--sx-fest-pin:none}', '[data-fest-team]>.sx-pin-note[hidden]{display:var(--sx-fest-pin)!important}');
@@ -55,9 +55,9 @@ export function buildEventFollowCss(slugs: readonly string[], opts: EventFollowC
   }
   if (opts.cards) {
     if (opts.emptyBySlug) {
-      if (slugs.length > 0) rules.push(`${slugs.map((s) => `[${FEST_FOLLOW_ATTR}~=${s}] [data-fest-empty]`).join(',')}{display:none!important}`);
+      if (slugs.length > 0) rules.push(`${slugs.map((s) => `[${attr}~=${s}] [data-fest-empty]`).join(',')}{display:none!important}`);
     } else {
-      rules.push(`html[${FEST_FOLLOW_ATTR}] [data-fest-empty]{display:none!important}`);
+      rules.push(`html[${attr}] [data-fest-empty]{display:none!important}`);
     }
     if (slugs.length > 0) {
       rules.push(`${slugs.map((s) => on(s, 'data-fest-card')).join(',')}{display:block!important}`);

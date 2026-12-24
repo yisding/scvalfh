@@ -11,15 +11,10 @@ import { describe, expect, it } from 'vitest';
 
 import { buildEventFollowCss } from '../../../../src/site/features/tournaments/event/event-follow-css';
 import {
-  FEST_FOLLOW_ATTR,
-  FEST_FOLLOW_KEY,
-  FEST_FOLLOW_MAX,
-  FEST_FOLLOW_RESTAMP,
-  FEST_OVER_ATTR,
   FOLLOW_CONFIG,
   eventFollowHeadScript,
-  parseFollows,
 } from '../../../../src/site/features/tournaments/event/event-follow-script';
+import { FOLLOW_MAX, parseFollowList } from '../../../../src/site/prefs/follow-list';
 import { eventNoticeCloses } from '../../../../src/site/features/home/EventNotice';
 import { festivalTeamSlugs, getFestival } from '../../../../src/store/tournaments/live-event-files';
 import { nitqSeasonSpan } from '../../../../src/domain/tournaments/nitq-season';
@@ -50,6 +45,14 @@ const HEAD_SCRIPT = eventFollowHeadScript(CLOSES, [
   { event: 'winterescape', closesMs: WES_CLOSES },
 ]);
 const STAR = FOLLOW_CONFIG.shootingstar;
+const {
+  key: FEST_FOLLOW_KEY,
+  attr: FEST_FOLLOW_ATTR,
+  restamp: FEST_FOLLOW_RESTAMP,
+  overAttr: FEST_OVER_ATTR,
+  entry,
+} = FOLLOW_CONFIG.festival;
+const parseFollows = (value: string | null | undefined) => parseFollowList(value, entry);
 
 function run(
   stored: string | null | 'throws',
@@ -172,9 +175,9 @@ describe('the head script', () => {
   });
 
   it('keeps at most FEST_FOLLOW_MAX', () => {
-    const many = Array.from({ length: FEST_FOLLOW_MAX + 5 }, (_, i) => `t-${i}`).join(' ');
-    expect(run(many).html.attrs.get(FEST_FOLLOW_ATTR)!.split(' ').length).toBe(FEST_FOLLOW_MAX);
-    expect(parseFollows(many).length).toBe(FEST_FOLLOW_MAX);
+    const many = Array.from({ length: FOLLOW_MAX + 5 }, (_, i) => `t-${i}`).join(' ');
+    expect(run(many).html.attrs.get(FEST_FOLLOW_ATTR)!.split(' ').length).toBe(FOLLOW_MAX);
+    expect(parseFollows(many).length).toBe(FOLLOW_MAX);
   });
 
   it('stamps nothing when nothing is stored or storage throws', () => {

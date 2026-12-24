@@ -19,7 +19,7 @@ import EditionRoute, { generateMetadata as editionMetadataRoute, generateStaticP
 import IndexRoute from '../../../app/tournaments/page';
 import SeriesRoute from '../../../app/tournaments/[series]/page';
 import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
-import { MORE_LINKS } from '../../../src/site/shell/BottomTabBar';
+import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { buildHubView } from '../../../src/site/features/tournaments/index/archive-index-view';
 import {
   divisionHref,

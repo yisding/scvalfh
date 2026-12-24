@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import ClubPage from '../../../app/clubs/[slug]/page';
 import PrivacySection from '../../../src/site/features/about/sections/PrivacySection';
 import EventNotice, { festivalDates, eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
-import { MORE_LINKS } from '../../../src/site/shell/BottomTabBar';
+import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { festivalClubs, getFestival } from '../../../src/store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { getClubSlugs } from '../../../src/store/clubs/clubs';

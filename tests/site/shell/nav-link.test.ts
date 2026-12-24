@@ -18,7 +18,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 
 import { NavLink, isActive, navTarget, pageLeagueOf } from '../../../src/site/shell/NavLink';
 import { navLeagueHrefs } from '../../../src/site/shell/nav-league-hrefs';
-import { TOP_LINKS } from '../../../src/site/shell/TopNav';
+import { TOP_LINKS } from '../../../src/site/shell/nav-links';
 import { homeExact } from '../../../src/catalog/sports/home';
 import { LEAGUES as LEAGUE_LIST } from '../../../src/catalog/leagues/leagues';
 import { TEAMS } from '../../../src/catalog/teams/teams';

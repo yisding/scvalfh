@@ -24,7 +24,6 @@ import { TEAMS } from '../../catalog/teams/teams';
 import { OG_SIZE } from './og-theme';
 import { bySport, HAS_CLUB_LEAGUE, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../catalog/sports/current';
 import { programName } from '../../catalog/sports/sites';
-import { SECOND_LEVEL } from '../words/level-words';
 
 /**
  * The site's own origin, used by `metadataBase`, `robots.txt` and `sitemap.xml`.
@@ -82,24 +81,6 @@ export const SITE_WORDMARK = `${SITE_HEAD.wordmark} ${PROGRAM_TITLE}`;
 const WORDMARK_WORDS = SITE_WORDMARK.split(' ');
 export const WORDMARK_SHORT = WORDMARK_WORDS.slice(0, 2).join(' ');
 export const WORDMARK_TAIL = WORDMARK_WORDS.slice(2).join(' ');
-/**
- * One name per destination: the header nav, the phone bar, the More sheet and the footer index all
- * print these words.
- */
-export const NAV_LABELS = {
-  scores: 'Scores',
-  standings: 'Standings',
-  playoffs: 'Playoffs',
-  teams: 'Teams',
-  leaders: 'Leaders',
-  // The second level: 'JV', or the VAL's '6th/7th' (src/site/words/level-words.ts).
-  jv: SECOND_LEVEL.short,
-  history: 'History',
-  about: 'About',
-  report: 'Report an error',
-  // The club season's hub (/club-season, DESIGN §40): volleyball's.
-  clubSeason: 'Club season',
-} as const;
 /** The manifest `short_name` (≤ 12 characters, so a home-screen label never truncates). */
 export const SITE_SHORT_NAME = `${SITE_HEAD.short} ${SPORT.abbr}`;
 

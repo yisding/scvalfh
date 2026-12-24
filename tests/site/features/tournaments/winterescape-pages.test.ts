@@ -27,7 +27,7 @@ import { placementPath } from '../../../../src/site/features/tournaments/event/m
 import { teamCard } from '../../../../src/site/features/tournaments/event/model/team-card';
 import { teamGame } from '../../../../src/site/features/tournaments/event/model/team-games';
 import { EventNotice } from '../../../../src/site/features/home/EventNotice';
-import { MORE_LINKS } from '../../../../src/site/shell/BottomTabBar';
+import { MORE_LINKS } from '../../../../src/site/shell/nav-links';
 import { TournamentsIndexPage } from '../../../../src/site/features/tournaments/index/TournamentsPages';
 import {
   festivalClubOfTeam,

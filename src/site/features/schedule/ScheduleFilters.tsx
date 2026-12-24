@@ -13,40 +13,20 @@ import {
   type FilterState,
   type ScheduleCounts,
 } from '../../shared/game-list/filter-data';
-import { railLabel, railSr, railTargets, type RailKind, type RailMarker } from './rail-targets';
+import { applyFilters } from './filter-dom';
 
 /**
- * `/schedule/<league>`'s filters — the only client module this route has (DESIGN §7, §7.13);
- * tests/architecture/client-boundary.test.ts enumerates every client module.
+ * `/schedule/<league>`'s filters: the only client module this route has (DESIGN §7, §7.13;
+ * tests/architecture/client-boundary.test.ts lists every client module).
  *
- * The complete, unfiltered, server-rendered list is ALREADY in the HTML. This component does not
- * own the list, does not receive it as props and never re-renders it: it toggles the `hidden`
- * attribute on the `[data-game]` items and `[data-dategroup]` sections that the server wrote
- * (`src/site/shared/game-list/filter-data.ts` is the shared contract). Consequences, all of them the
- * point:
+ * The whole list is already in the server's HTML. This component neither owns it nor re-renders it: it toggles `hidden`
+ * on what the server wrote (filter-dom.ts), so the page is complete without JavaScript, filtering costs no request, and
+ * no search param makes the static page dynamic. The state is not in the URL's hash either: the date anchors
+ * (`#2026-09-24`) have it. Active filters echo back as removable chips and the live count is announced, so a filtered
+ * list never looks like the whole season.
  *
- *   - the page is complete and useful before hydration and with JavaScript disabled,
- *   - filtering costs zero network requests and zero layout of off-screen groups,
- *   - and no search params reaches a page signature, so `/schedule` stays fully static
- *     (verified in this repo: docs/01-app/03-api-reference/03-file-conventions/page.md — using
- *     search params opts a page into dynamic rendering at request time).
- *
- * Filter state lives in this component rather than in the URL. The page's own hash space is
- * already spoken for by the date anchors (`#2026-09-24`) that the timeline rail, the Scores tab and
- * every day page's "Full season" link depend on, so writing filters into the hash would break
- * navigation that works without JavaScript in order to make navigation that only works with it.
- *
- * Active filters echo back as removable chips and the live count is announced, so the state is
- * always visible — a filtered list that looks like the whole season is the failure mode here.
- *
- * League-aware (SPEC §10.4): the divisions come in as props — no division `<select>` at all for a
- * single-division league (PCAL, MCAL, EAL), and one team `<optgroup>` per division only where there
- * are several. This module is a CLIENT module, so it imports nothing that reaches the registry or
- * the league config (SPEC §0.4); the page hands it plain data.
- *
- * The timeline rail is server-rendered for the whole season, so while groups are hidden its chips
- * are re-aimed at groups that are still shown (`retargetRail`, rail-targets.ts) — a jump to a
- * `hidden` section goes nowhere — and put back exactly as served once every group shows again.
+ * Being a client module it imports nothing that reaches the registry or the league config (SPEC §0.4): the page hands it
+ * the league's divisions (`[]`, so no division `<select>`, for a single-division league) and teams as plain data.
  */
 export interface ScheduleFiltersProps {
   /** The league's teams, for the native `<select>`. `divisionLabel` is null in a one-table league. */
@@ -76,94 +56,6 @@ const STATE_OPTIONS: Option<FilterState['state']>[] = [
   { value: 'upcoming', label: 'To come' },
   { value: 'pending', label: 'Not reported' },
 ];
-
-function matches(row: HTMLElement, f: FilterState): boolean {
-  if (f.team !== 'all' && !(row.dataset.slugs ?? '').includes(` ${f.team} `)) return false;
-  if (f.division !== 'all' && !(row.dataset.divisions ?? '').includes(` ${f.division} `)) {
-    return false;
-  }
-  if (f.type === 'league' && row.dataset.league !== '1') return false;
-  if (f.type === 'non-league' && row.dataset.league !== '0') return false;
-  if (f.state !== 'all' && row.dataset.state !== f.state) return false;
-  return true;
-}
-
-/** Hides what does not match, hides a group whose every child is hidden, returns what is left. */
-function applyFilters(listId: string, f: FilterState): number {
-  const root = document.getElementById(listId);
-  if (!root) return 0;
-  let visible = 0;
-  root.querySelectorAll<HTMLElement>('[data-game]').forEach((row) => {
-    const show = matches(row, f);
-    row.hidden = !show;
-    if (show) visible += 1;
-  });
-  root.querySelectorAll<HTMLElement>('[data-dategroup]').forEach((group) => {
-    const shown = group.querySelectorAll('[data-game]:not([hidden])').length;
-    group.hidden = shown === 0;
-    const badge = group.querySelector<HTMLElement>('[data-date-count]');
-    if (badge) {
-      const total = Number(badge.dataset.total ?? shown);
-      badge.textContent =
-        shown === total ? `${total} ${gameWord(total)}` : `${shown} of ${total} ${gameWord(total)}`;
-    }
-  });
-  retargetRail(
-    root.querySelectorAll('[data-dategroup]').length,
-    [...root.querySelectorAll<HTMLElement>('[data-dategroup]:not([hidden])')].map(
-      (group) => group.dataset.dategroup ?? '',
-    ),
-  );
-  return visible;
-}
-
-/** Replaces a span's text in place, keeping the text node React rendered. */
-function setText(el: HTMLElement, text: string) {
-  const node = el.firstChild;
-  if (node && node.nodeType === Node.TEXT_NODE && !node.nextSibling) node.nodeValue = text;
-  else el.textContent = text;
-}
-
-/**
- * Re-aims the timeline rail's date chips (TimelineRail.tsx) at the date groups still shown, or
- * restores them once every group is shown. The server's href, label and screen-reader text are
- * saved to `data-*-orig` the first time a chip is touched, so "restore" is exact. A chip with
- * nothing shown to jump to (no shown contest in its month, none after today) hides its `<li>`.
- */
-function retargetRail(totalGroups: number, shownDates: string[]) {
-  const links = document.querySelectorAll<HTMLAnchorElement>(
-    "nav[aria-label='Jump to a date'] a[data-rail-date]",
-  );
-  const markers: RailMarker[] = [...links].map((link) => ({
-    date: link.dataset.railDate ?? '',
-    kind: (link.dataset.railKind ?? 'up') as RailKind,
-  }));
-  const allShown = shownDates.length === totalGroups;
-  const targets = railTargets(shownDates, markers);
-  links.forEach((link, i) => {
-    const sr = link.querySelector<HTMLElement>('[data-rail-sr]');
-    const label = link.querySelector<HTMLElement>('[data-rail-label]');
-    const item = link.closest('li');
-    if (link.dataset.hrefOrig === undefined) {
-      link.dataset.hrefOrig = link.getAttribute('href') ?? '';
-      if (sr) sr.dataset.srOrig = sr.textContent ?? '';
-      if (label) label.dataset.labelOrig = label.textContent ?? '';
-    }
-    const target = targets[i];
-    if (allShown || target === null) {
-      link.setAttribute('href', link.dataset.hrefOrig);
-      if (sr) setText(sr, sr.dataset.srOrig ?? '');
-      if (label) setText(label, label.dataset.labelOrig ?? '');
-      if (item) item.hidden = !allShown;
-      return;
-    }
-    if (item) item.hidden = false;
-    link.setAttribute('href', `#${target}`);
-    if (sr) setText(sr, railSr(markers[i], target));
-    const text = railLabel(markers[i], target);
-    if (label) setText(label, text ?? label.dataset.labelOrig ?? '');
-  });
-}
 
 function PillGroup<T extends string>({
   legend,
@@ -222,15 +114,15 @@ interface PanelProps {
   className?: string;
 }
 
+function byName<T extends { name: string }>(rows: readonly T[]): T[] {
+  return rows.slice().sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /**
  * The controls themselves: the two native selects, the "More filters" disclosure and the live count,
  * on one wrapping row (the league row's `end` slot). A plain function of its props, so the Suspense
  * fallback renders the identical shell (no CLS).
  */
-function byName<T extends { name: string }>(rows: readonly T[]): T[] {
-  return rows.slice().sort((a, b) => a.name.localeCompare(b.name));
-}
-
 function FiltersPanel({
   teams,
   divisions,
