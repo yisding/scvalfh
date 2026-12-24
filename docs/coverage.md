@@ -1,6 +1,6 @@
 # Coverage: which teams each site has, and how each league joined
 
-# NorCal High School Field Hockey (repo: scvalfh)
+## The five sites
 
 Scores, standings, schedules and playoff pictures for the 49 girls varsity field hockey teams of
 Northern California's five leagues: SCVAL, BVAL and PCAL in the CIF Central Coast Section, MCAL in
@@ -170,6 +170,8 @@ si.com and the Section's power rankings record some of these games with the shoo
 People pick what they want to see in three ways: a NorCal/SoCal switcher picks the region, the home
 page remembers a league (chips and a "Show <league> here" button, applied before first paint, which
 also sets its region), and a team finder searches all 102 schools by name, city or mascot and pins one.
+
+## How each league joined
 
 ### BVAL in the winter builds
 

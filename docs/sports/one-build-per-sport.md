@@ -1,14 +1,9 @@
 # One build per sport
 
-# Multi-sport: what is shared, what is field hockey's, and the road to a second sport
-
-The owner wants the site to cover more California high school sports, with basketball and soccer first.
-This note records how the code divides between sports (an audit of every layer, 2026-11-04) and the
-order of work. The first step, the sport seam in `src/catalog/sports/`, has landed, and so have a soccer
-build, SCVAL girls soccer, 2026-27 ("Girls soccer: SCVAL" below), and a basketball build, SCVAL boys
-basketball, 2026-27 ("Boys basketball: SCVAL" below), and a volleyball build, girls
-volleyball across the CCS and the AAA, 2026 ("Girls volleyball: SCVAL and BVAL" below), and a middle school build read from a league's own site,
-the VAL's girls soccer, 2026-27 ("Middle school girls soccer: the VAL" below). The rest is a plan.
+The site covers five sports from one codebase: field hockey first, then girls soccer, boys basketball and girls
+volleyball, and a middle school soccer league read from its own site. This page says why each is its own build and how
+the code tells them apart. What each later sport needed is in [soccer.md](soccer.md), [basketball.md](basketball.md),
+[volleyball.md](volleyball.md) and [val-soccer.md](val-soccer.md).
 
 ## Decision: one sport per build
 
@@ -28,15 +23,14 @@ own origin (a subdomain such as `soccer.` is a hosting choice on top of this). W
   and may be false for another sport (for example "EAL school", Red Bluff, the Sunset "field hockey
   league"), so they are per sport by nature.
 
-The cost: `/clubs`, `/commits` and `/recruiting` existed only for field hockey at first, so their presence
-is per sport (`HAS_RECRUITING`: field hockey, volleyball since 2026-11-13, and girls soccer and boys basketball since
-2026-11-21, so every high school build; the VAL's middle school build, `val-soccer`, has none; `/club-calendar` is
-field hockey's and, since 2026-12-06, volleyball's, `HAS_CLUB_CALENDAR`; `/club-season`, the club season's hub, is
-volleyball's alone, `HAS_CLUB_HUB`).
-(`/jv` and `/history/2025-26` are every build's now.) A page that shows one school across several
-sports would need links between origins: since 2026-11-16 the footer links every other sport's site and a team
-page links the same school's page on each other site that covers it (`src/catalog/sports/sites.ts`,
-`src/catalog/schools/other-sports.ts`; README, "Links between the sport sites").
+The cost is that a page showing one school across several sports needs links between origins: the footer links every other
+sport's site, and a team page links the same school's page on each site that covers it ("Links between the sport sites"
+below).
+
+Not every sport has every page. `SPORT_FEATURES` in `src/catalog/sports/current.ts` says which: the recruiting pages in
+every high school build and not the VAL's, the club calendar in field hockey and volleyball, the club season's hub and
+the NCVA league's pages in volleyball, the tournaments and the national clubs in field hockey. A page a sport does not
+have is a 404 there, and nothing links to it.
 
 ## The seam: `src/catalog/sports/`
 
@@ -87,7 +81,7 @@ their names and values. So do:
 `tests/catalog/sports/sports.test.ts` pins each moved value to the literal it replaced. The built pages are
 byte-identical to the build before the seam.
 
-## What is already cross-sport (keep)
+## What is already cross-sport
 
 - **Schools.** A team id is MaxPreps' school id, so it is the same in every sport. A school's name,
   short name, abbreviation, mascot, city, colors, address (`src/catalog/schools/table`), mascot tile, venue,
@@ -117,7 +111,10 @@ byte-identical to the build before the seam.
   - The bracket drawing, the schedule lists, day navigation and timeline rail.
   - All of `src/site/prefs/`, and the top and bottom navigation.
 
-## What is field hockey's (to separate, sport by sport)
+## What was field hockey's
+
+This is the audit of 2026-11-04, of what each new sport had to bring its own of. Each later sport has done so; what is
+marked "Done" became a setting of the sport.
 
 - **League membership.** Each registry seed (`src/catalog/teams/registry/*.ts`) ties a school to one field hockey
   league and division, along with its `/field-hockey/` MaxPreps path, si.com team id and slug, and some
@@ -165,14 +162,12 @@ byte-identical to the build before the seam.
   sections, the /playoffs cards, the history cards, clubs, commits and recruiting. It belongs with the
   league data, not in a vocabulary object.
 
-## Order of work
+## The plan of 2026-11-04
 
-This is the plan as it was written on 2026-11-04, before any second sport. Steps 1 and 6 are done, and so is the
-part of step 4 that put each sport's data under `data/<sport>/`. The four later sports were built ahead of steps 2,
-3 and 5 by switching whole modules on the sport (the sections below say how), so those steps describe a
-restructuring that has not happened: the registry and league config are still field hockey's at the root of `lib/`
-with each other sport's beside them, and a school that plays several sports is still one seed per sport. (The
-rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no schema version: 2026-12-06.)
+History. This is the order of work as it was written before any second sport. The sport seam (1), the per-sport data
+folders (part of 4) and the later sports (6) are built. The per-sport folders (3) came with the layers of
+[ARCHITECTURE.md](../ARCHITECTURE.md), under `src/catalog/leagues/config/` and `src/catalog/teams/registry/`. A school
+that plays several sports is still one seed per sport (2).
 
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
    `src/catalog/sports/current.ts`. No output changed.
@@ -191,7 +186,7 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
      each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
-     (`src/catalog/sports/<sport>/bundled.ts`), because a Worker has no filesystem.
+     (planned as `bundled.ts` in a folder of the sport), because a Worker has no filesystem.
    - Add `--sport` to the pipeline's `RunArgs` and carry the definition on `RunContext`.
    - Make `update-data.yml`, `tests/operations/workflows.test.ts` and the assert scripts take the sport.
    - Field hockey's files moved from `data/*` to `data/field-hockey/` on 2026-11-18, so every sport's data is under `data/<sport>/`.
@@ -205,9 +200,9 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
    difference, goalkeepers). Then basketball. Each needs its own `SportSeason` read by
    `scripts/season/discover-season.ts`, league configs with citations, a registry and copy rules.
 
-### Links between the sport sites
+## Links between the sport sites
 
-Each sport is its own site (`ncfh.net`, `soccer.ncfh.net`, `basketball.ncfh.net`, `volleyball.ncfh.net`), and each
+Each sport is its own site (`ncfh.net`, `soccer.ncfh.net`, `basketball.ncfh.net`, `volleyball.ncfh.net`, `mssoccer.ncfh.net`), and each
 links to the others (2026-11-16, owner's request):
 
 - **The footer**, on every page: an "Other sports" row naming every other site by its program (`Girls Soccer`,

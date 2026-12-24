@@ -1,5 +1,8 @@
 # The plan the club volleyball season was built from
 
+History. The plan was written on 2026-12-06 and built by 2026-12-14; what was built is DESIGN §40 to §43, §46 and §47, in
+[club-season.md](club-season.md). Where the two disagree, those sections win.
+
 ## Club volleyball on the volleyball build (plan, 2026-12-06)
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
