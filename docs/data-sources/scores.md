@@ -157,8 +157,10 @@ lazily, one request per game, never in the scheduled run).
   `contest.location`.
 - **Duplicates named by hand** (`PRIOR_EXCLUDED_CONTEST_IDS` in `src/ingest/sources/maxpreps/prior-season.ts`, counted
   under `excluded.excludedByConfig`): a row is listed only when another source shows it repeats a game
-  the feeds already carry. One so far, checked 2026-10-07: at Helix's one-day tournament on Sat
-  2025-10-18, Patrick Henry played Helix twice. Patrick Henry's own 2025-26 schedule
+  the feeds already carry, or when the two MaxPreps rows are the same one twice. Two so far, each counted in its own
+  sport's file. Girls volleyball's `817ec1d2` (Mount Madonna 2-1 Priory, Sat 2025-09-27, 11:30 AM) was created three
+  seconds after `4ffee3a0`, with the same start and the same three set scores. Field hockey's, checked 2026-10-07: at
+  Helix's one-day tournament on Sat 2025-10-18, Patrick Henry played Helix twice. Patrick Henry's own 2025-26 schedule
   (`phpatriots.net/varsity/field-hockey/schedule-results`) lists 11:20 AM, L 0-3, and 4:10 PM, L 0-1,
   plus a home game against Mission Bay on Oct 17. MaxPreps holds both as `1bd0e53f` (3-0, entered with
   the 4:10 time) and `bb3d5c20` (1-0), each with a different save count for Patrick Henry's keeper (9
@@ -167,6 +169,9 @@ lazily, one request per game, never in the scheduled run).
   duplicate. Fountain Valley's and El Capitan's games at the same event exist only as such Oct 17 rows,
   so they are kept under that date. No newspaper or tournament page reported any of these scores, and
   si.com repeats MaxPreps.
+- **Level finals in a sport without ties** (`Sport.scoring.allowsTies` false: basketball and volleyball) are left out and
+  counted under `excluded.unscored`: a volleyball match stored 1-1 had its score entered before the end, so it says who
+  won no more than a blank one does. One so far, in volleyball's file.
 - **Results MaxPreps lacks** (soccer and basketball, read 2026-12-24): `data/soccer/official/aaa-results-2025-26.json`
   holds 16 AAA girls soccer games of 2025-26 from cifsf.org and `data/basketball/official/aaa-results-2025-26.json` 2
   boys basketball games, which `scripts/season/lib/prior-season-official.ts` adds under `cifsf-<row id>`, unless MaxPreps

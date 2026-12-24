@@ -40,6 +40,8 @@ type Modules = {
   ccs: typeof import('../../../src/ingest/sources/ccs');
   positions: typeof import('../../../src/site/words/position-words');
   ledger: typeof import('../../../src/domain/corrections/ledger');
+  prior: typeof import('../../../src/ingest/sources/maxpreps/prior-season');
+  payload: typeof import('../../../src/ingest/sources/maxpreps/payload');
 };
 
 let m: Modules;
@@ -67,6 +69,8 @@ beforeAll(async () => {
     ccs: await import('../../../src/ingest/sources/ccs'),
     positions: await import('../../../src/site/words/position-words'),
     ledger: await import('../../../src/domain/corrections/ledger'),
+    prior: await import('../../../src/ingest/sources/maxpreps/prior-season'),
+    payload: await import('../../../src/ingest/sources/maxpreps/payload'),
   };
 });
 
@@ -435,9 +439,11 @@ describe('the volleyball stat line', () => {
 describe('the volleyball corrections ledger', () => {
   /** One side of a MaxPreps schedule row: the sets it won, and its points in each. */
   type Side = { teamId: string; contestId: string; score: number | null; b1: number | null; b2: number | null; b3: number | null };
-  type Contest = { date: string; createdOn: string; teams: Side[] };
+  type Contest = { date: string; createdOn: string; location: string | null; teams: Side[] };
   const schedule = (slug: string): Contest[] =>
     (JSON.parse(readFileSync(path.join(REPO, `tests/fixtures/corpus/volleyball-2026-11-14/maxpreps/schedule/${slug}.json`), 'utf8')) as { data: Array<{ contest: Contest }> }).data.map((r) => r.contest);
+  const contest = (slug: string, id: string): Contest => schedule(slug).find((c) => c.teams.some((t) => t.contestId === id))!;
+  const slugOf = (t: Side) => m.teams.TEAMS.find((team) => team.id === t.teamId)?.slug ?? null;
   const sides = (c: Contest) => c.teams.map(({ teamId, score, b1, b2, b3 }) => ({ teamId, score, sets: [b1, b2, b3] })).sort((a, b) => a.teamId.localeCompare(b.teamId));
 
   // MaxPreps' own rows, as captured on 2026-11-14: what each entry says of its two contests.
@@ -456,5 +462,44 @@ describe('the volleyball corrections ledger', () => {
     // The King's Academy's two carry one result; Balboa's second was never given one.
     if (sameScore) expect(sides(b)).toEqual(sides(a));
     else expect(b.teams.map((t) => t.score)).toEqual([null, null]);
+  });
+
+  it('files a row entered against another school of the name under the match it repeats', () => {
+    const [mercy, kingCity] = ['fa4f493b-8bed-426f-a776-6ce07227925f', 'b60c83d7-aeae-4964-bc06-2fc592106c95'];
+    expect(m.ledger.LEDGER_VIEW.duplicates[mercy]).toBe('65e1dbe1-509e-4ddc-a944-a08abdcc71e0');
+    expect(m.ledger.LEDGER_VIEW.duplicates[kingCity]).toBe('0a4d6b3a-3683-4695-be3a-ea4c9fd17567');
+    // Leigh's two rows as captured: one start and one set of scores, and only one of the two against a registry team.
+    const [kept, second] = ['65e1dbe1-509e-4ddc-a944-a08abdcc71e0', mercy].map((id) => contest('leigh', id));
+    expect(second.date).toBe(kept.date);
+    const points = (c: Contest) => sides(c).map((t) => t.sets.join('-')).sort();
+    expect(points(second)).toEqual(points(kept));
+    expect(kept.teams.map(slugOf).sort()).toEqual(['leigh', 'mercy-burlingame']);
+    expect(second.teams.map(slugOf).sort()).toEqual(['leigh', null].sort());
+  });
+});
+
+describe('last season’s volleyball matches', () => {
+  /** A final of last season between two schools, `sets` each. */
+  const row = (contestId: string, homeSets: number, awaySets: number) => {
+    const side = (slug: string, score: number, homeAwayType: number) => {
+      const t = m.teams.getTeamBySlug(slug)!;
+      return { teamId: t.id, name: t.name, score, result: null, homeAwayType, contestType: 1, isForfeit: false, isTeamTBA: false, isDeleted: false };
+    };
+    return m.payload.ScheduleRowSchema.parse({
+      contest: { contestId, date: '2025-09-10T18:00:00', teams: [side('homestead', homeSets, 0), side('gunn', awaySets, 1)] },
+      calculatedFields: { contestId, contestState: 4, canonicalUrl: null, isDateTba: false, isTimeTba: false, contestDateInGMT: '2025-09-11T01:00:00', teamsCalculated: [] },
+    });
+  };
+
+  it('leave out a level final, a score entered before the end, and count it unscored', () => {
+    const { games, excluded } = m.prior.priorGamesFromFeeds(new Map([['homestead', [row('won', 3, 1), row('level', 1, 1)]], ['gunn', [row('level', 1, 1)]]]));
+    expect(games.map((g) => g.contestId)).toEqual(['won']);
+    expect(excluded).toMatchObject({ unscored: 1, excludedByConfig: 0 });
+  });
+});
+
+describe('the volleyball registry', () => {
+  it('links no si.com page: a school’s id there names one sport’s team, and the site reads si.com for no match', () => {
+    expect(m.teams.TEAMS.filter((t) => t.external.sbliveTeamId || t.external.sbliveGamesUrl).map((t) => t.slug)).toEqual([]);
   });
 });

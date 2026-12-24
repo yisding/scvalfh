@@ -6,6 +6,9 @@
  * another thing (tests/ingest/pipeline/run-ledger.test.ts).
  */
 
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { LEDGER, LEDGER_VIEW, assertLedger, fixtureKey, ledgerProblems, ledgerView } from '../../../src/domain/corrections/ledger';
@@ -13,7 +16,7 @@ import type { CanonicalFixture, FixtureLedger } from '../../../src/domain/correc
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../../src/model/game';
 import { game, type GameSpec } from '../../support/game-builder';
-import { final2026SnapshotRaw } from '../../support/helpers';
+import { corpusDir, final2026SnapshotRaw } from '../../support/helpers';
 
 const FALLBROOK = 'fc8be1f8-e3e6-48dc-8b7a-eebc0f1f2ce0';
 const TIE = '9ecb5378-55b3-4163-a0cc-7c8fc039ff47';
@@ -58,6 +61,17 @@ describe('the ledger: one fixture per game', () => {
     for (const [id, kept] of Object.entries(LEDGER_VIEW.duplicates)) {
       expect(Object.keys(LEDGER_VIEW.byContest.get(kept)!.sources.maxprepsDuplicates!), id).toContain(id);
     }
+  });
+
+  it('files San Pasqual’s Bonita Vista row under its draw with Bonita of La Verne, half an hour apart as captured', () => {
+    const [kept, second] = ['abebe6cd-c3d3-4909-9b40-6f236232f306', 'e421585f-3ac7-4d82-bb2b-d7d32fda699c'];
+    expect(LEDGER_VIEW.duplicates[second]).toBe(kept);
+    type Row = { contest: { contestId: string; date: string; createdOn: string; teams: Array<{ name: string; score: number | null }> } };
+    const rows = (JSON.parse(readFileSync(path.join(corpusDir('socal-2026-10-06'), 'maxpreps/schedule/san-pasqual.json'), 'utf8')) as { data: Row[] }).data;
+    const [a, b] = [kept, second].map((id) => rows.find((r) => r.contest.contestId === id)!.contest);
+    expect([a.date, b.date]).toEqual(['2026-08-22T15:00:00', '2026-08-22T14:30:00']);
+    expect([a, b].map((c) => c.teams.map((t) => `${t.name} ${t.score}`).sort())).toEqual([['Bonita 0', 'San Pasqual 0'], ['Bonita Vista 0', 'San Pasqual 0']]);
+    expect(b.createdOn > a.createdOn).toBe(true);
   });
 
   it('reads as the slices the pipeline’s steps work on', () => {
