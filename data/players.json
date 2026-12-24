@@ -154091,14 +154091,13 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "252",
+          "jersey": null,
           "level": "varsity",
           "name": "Olivia Wang",
           "observations": [
             {
               "athleteId": "148a4b71-e1f3-433f-ac2f-ae9342207c25",
               "grade": 9,
-              "jersey": "252",
               "lastName": "Wang",
               "name": "Olivia Wang",
               "src": "maxpreps-roster"
@@ -192700,13 +192699,12 @@
           "conflicts": [],
           "grade": null,
           "height": null,
-          "jersey": "100",
+          "jersey": null,
           "level": "varsity",
           "name": "Sophia Murillo",
           "observations": [
             {
               "athleteId": "cd7d405f-bf38-43ce-907c-7ded02d75d68",
-              "jersey": "100",
               "lastName": "Murillo",
               "name": "Sophia Murillo",
               "src": "maxpreps-roster"
@@ -217514,13 +217512,12 @@
           "conflicts": [],
           "grade": null,
           "height": null,
-          "jersey": "101",
+          "jersey": null,
           "level": "varsity",
           "name": "Agathe Rillos",
           "observations": [
             {
               "athleteId": "bd8653ab-bb9d-4d2c-ab8e-4a978c351147",
-              "jersey": "101",
               "lastName": "Rillos",
               "name": "Agathe Rillos",
               "positions": [
@@ -385065,13 +385062,12 @@
           "conflicts": [],
           "grade": null,
           "height": null,
-          "jersey": "102",
+          "jersey": null,
           "level": "varsity",
           "name": "Gisselle Rivera",
           "observations": [
             {
               "athleteId": "bda0a241-33fc-41c5-b014-591dab8cf046",
-              "jersey": "102",
               "lastName": "Rivera",
               "name": "Gisselle Rivera",
               "src": "maxpreps-roster"
