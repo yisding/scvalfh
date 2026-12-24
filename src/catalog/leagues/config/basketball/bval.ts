@@ -11,8 +11,8 @@
  *    (tests/fixtures/official/source/bval-basketball-boys-*.txt). Each is a double round robin, Jan 6 to Feb 16;
  *    their headers give the game times (JV 5:30, varsity 7:00) and the CCS dates (first contest Nov 23, seeding
  *    meeting Feb 17, first CCS contest Feb 19).
- *  - MaxPreps' four BVAL boys basketball leagues (leagues/{id}/v1 and their standings), whose tables do not
- *    follow BVAL's divisions: each division's `knownCause` says how.
+ *  - MaxPreps' four BVAL boys basketball leagues (leagues/{id}/v1 and their standings; read again 2026-12-24): Mt.
+ *    Hamilton's and West Valley's match BVAL's, the other two do not (their `knownCause` says how).
  */
 
 import type { LeagueConfig } from '../shape';
@@ -79,7 +79,7 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
         revisedOn: '10/12/26',
       },
       maxprepsTeamCount: 7, maxprepsMissing: [],
-      maxprepsExtraRows: { 'fa72c6cc-34dc-4bb4-a184-9c4efaa643d3': 'Gilroy, an Almaden Valley team in BVAL’s alignment (MaxPreps’ “Santa Teresa - South”, read 2026-11-13)' },
+      maxprepsExtraRows: { 'fa72c6cc-34dc-4bb4-a184-9c4efaa643d3': 'Gilroy, an Almaden Valley team in BVAL’s alignment (MaxPreps’ “Santa Teresa - South”, read 2026-12-24)' },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ table for this division also lists Gilroy, which plays in Almaden Valley, so its league records here can differ from ours. ${COMPUTED}`,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
@@ -97,8 +97,8 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
         bundledSha256: '16c96915204856d9f27705ca50b3486dd29528e749e0f22c190ffb83004131df',
         revisedOn: '10/14/26',
       },
-      maxprepsTeamCount: 4, maxprepsMissing: ['gilroy', 'oak-grove'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
-      knownCause: `MaxPreps has no Almaden Valley table: its “Santa Teresa - North” holds four of the division’s six teams and lists Gilroy and Oak Grove in other divisions, so its league records here can differ from ours. ${COMPUTED}`,
+      maxprepsTeamCount: 5, maxprepsMissing: ['gilroy'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
+      knownCause: `MaxPreps has no Almaden Valley table: its “Santa Teresa - North” holds five of the division’s six teams and lists Gilroy in another division, so its league records here can differ from ours. ${COMPUTED}`,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
@@ -114,10 +114,7 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
         bundledSha256: 'e15451db7e3957b7459935c6ed3abf817d2e93639f7c894857c21b1f63259174',
         revisedOn: '11/16/26',
       },
-      maxprepsTeamCount: 7, maxprepsMissing: ['mt-pleasant'],
-      maxprepsExtraRows: { 'b5c6ef6d-8399-41f6-99b5-2b536ea2b71a': 'Oak Grove, an Almaden Valley team in BVAL’s alignment (MaxPreps’ “West Valley”, read 2026-11-13)' },
-      reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ West Valley table lists Oak Grove, which plays in Almaden Valley, and keeps Mt. Pleasant in no league, so its league records here can differ from ours. ${COMPUTED}`,
+      maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },

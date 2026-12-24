@@ -117,6 +117,9 @@ describe('reported tables of the corpus divisions (all-2026-10-02 corpus)', () =
   const STANDINGS_DIR = path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'standings');
   // The divisions of the leagues the corpus was captured for (its manifest): the EAL came later.
   const leagues: readonly string[] = readManifest(corpusDir('all-2026-10-02')).leagues;
+  // The one difference between the captured tables and the config's: MaxPreps' Santa Teresa table of 2026-10-02 has no
+  // row for Prospect.
+  const NOT_IN_CAPTURE: Readonly<Record<string, readonly string[]>> = { 'santa-teresa': ['prospect'] };
 
   it('covers the six divisions of its four leagues', () => {
     expect(ALL_DIVISIONS.filter((d) => leagues.includes(d.leagueId)).length).toBe(6);
@@ -126,16 +129,17 @@ describe('reported tables of the corpus divisions (all-2026-10-02 corpus)', () =
     it(`${division.id}: every MaxPreps row resolves by GUID to a member of that division`, () => {
       const raw = JSON.parse(readFileSync(path.join(STANDINGS_DIR, `${division.id}.json`), 'utf8')) as unknown;
       const rows = StandingsResponseSchema.parse(raw).data;
-      expect(rows.length).toBe(division.maxprepsTeamCount);
+      const notInCapture = NOT_IN_CAPTURE[division.id] ?? [];
+      expect(rows.length).toBe(division.maxprepsTeamCount - notInCapture.length);
       const resolved = rows.map((row) => getTeamById(row.schoolId));
       for (const [i, team] of resolved.entries()) {
         expect(team, rows[i].schoolName).toBeDefined();
         expect(team!.division).toBe(division.id);
       }
-      // The members MaxPreps leaves out of its table are exactly the configured ones (Prospect).
+      // The members MaxPreps leaves out of its table are exactly the configured ones and those the capture lacks.
       const present = new Set(resolved.map((t) => t!.slug));
       const missing = teamsInDivision(division.id).filter((t) => !present.has(t.slug)).map((t) => t.slug);
-      expect(missing).toEqual([...division.maxprepsMissing]);
+      expect(missing).toEqual([...division.maxprepsMissing, ...notInCapture]);
       // Each row converts to a ReportedRecord without loss of the league numbers.
       for (const row of rows) {
         const r = toReportedRecord(row);

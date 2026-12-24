@@ -342,9 +342,8 @@ are the CCS committee’s call."), and the play-in card adds "Winner: <team> —
 run. The by-laws are a Google Doc. A league game counts when it matches a fixture; MaxPreps'
 `contestType` 2 and 4 (tournament, neutral) never count.
 
-**Known data gaps.** MaxPreps' Santa Teresa table leaves out **Prospect** (5 teams of 6) and counts
-four of Prospect's official league games as non-league, so MaxPreps' records differ from ours for
-that division; the cross-check there is records-only and shows the cause rather than an alarm. BVAL
+**Known data gaps.** None in MaxPreps' two tables: each holds its division's six teams (read 2026-12-24). The
+cross-check of Santa Teresa compares records only. BVAL
 revised both schedules after the research copy was made; a new revision is flagged but never
 applied automatically.
 

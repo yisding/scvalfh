@@ -226,10 +226,15 @@ describe('GP, LEFT and MAX', () => {
     expect(html, 'src/site/features/standings/standings-table/cells.tsx LeagueRecord †').toContain('score via si.com');
   });
 
-  it('never claims agreement for Santa Teresa or PCAL', () => {
-    const st = sd.buildStandingsPageView('bval').views.find((v) => v.division === 'santa-teresa')!;
-    expect(st.comparison.agreement, 'src/site/features/standings/division/comparison.ts').toBeNull();
-    expect(st.comparison.leftOut).toEqual(['MaxPreps’ table leaves out Prospect.']);
+  it('never claims agreement for a table that lacks a member, nor for PCAL', async () => {
+    const { comparisonOf } = await import('../../../../src/site/features/standings/division/comparison');
+    const { getDivision } = await import('../../../../src/catalog/leagues/leagues');
+    const { teamsInDivision } = await import('../../../../src/catalog/teams/teams');
+    const config = getDivision('santa-teresa');
+    const compare = (over: Partial<typeof config>) => comparisonOf({ ...config, ...over }, 'Santa Teresa', teamsInDivision('santa-teresa'), []);
+    const st = compare({ maxprepsTeamCount: 5, maxprepsMissing: ['prospect'], knownCause: 'Why it differs.' });
+    expect(st).toEqual({ agreement: null, knownCause: 'Why it differs.', leftOut: ['MaxPreps’ table leaves out Prospect.'], flag: false });
+    expect(compare({ maxprepsMissing: [] }).agreement).toBe('Our computed records match MaxPreps’ published Santa Teresa table for every team.');
     const pcal = sd.buildStandingsPageView('pcal').views[0];
     expect(pcal.comparison.agreement).toBeNull();
     expect(pcal.comparison.knownCause).toMatch(/^MaxPreps is missing some of PCAL’s official league games/);

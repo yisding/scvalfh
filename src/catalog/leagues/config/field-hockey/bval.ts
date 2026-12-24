@@ -51,8 +51,8 @@ export const BVAL: LeagueConfig = {
         bundledSha256: '5730fb6089f31d94abd2ebe7a3073114f3867eef731391c8dd113557b79d7303',
         revisedOn: '9/22/26',
       },
-      maxprepsTeamCount: 5, maxprepsMissing: ['prospect'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
-      knownCause: 'MaxPreps’ Santa Teresa table leaves out Prospect and counts four of Prospect’s official league games as non-league, so its records here differ from ours. This table is computed from BVAL’s official schedule.',
+      // MaxPreps' Santa Teresa table holds the division's six teams (read 2026-12-24).
+      maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in host' },
       ladderLine: { after: 1, label: 'Play-in host' },
     },

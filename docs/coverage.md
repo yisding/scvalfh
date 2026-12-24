@@ -178,9 +178,8 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   bval.org/girls-soccer/, the BVAL Basketball By-Laws (rev. 5/29/26: most wins is champion, six automatic CCS
   berths) and Girls Soccer By-Laws (rev. 3/10/25: 3-1-0 points, no overtime, six automatic berths).
 - **League games come from BVAL's schedules**, not MaxPreps' flag: MaxPreps' boys basketball tables do not
-  follow BVAL's four divisions (it has no Almaden Valley table, and puts Gilroy and Oak Grove in other divisions),
-  and it keeps three teams in no league (Mt. Pleasant in basketball, Gilroy and Willow Glen in girls soccer). Each
-  division's `knownCause` says so on /standings.
+  follow BVAL's four divisions (it has no Almaden Valley table: its "Santa Teresa - North" holds the other five teams,
+  and Gilroy is in its "Santa Teresa - South"; read 2026-12-24). The two divisions' `knownCause` says so on /standings.
 - **The schedules are bundles built by a script**: `SCVAL_SPORT=basketball pnpm build-bval-winter-fixtures` (or
   `soccer`) parses the `pandoc -t plain` text of each division's Google Doc
   (`tests/fixtures/official/source/bval-{basketball-boys,soccer-girls}-*.txt`) into
@@ -276,8 +275,8 @@ league's own schedule, which is not copied.
   Mission 8, Cypress 8, Santa Lucia 8 (a school's division can differ from its soccer one), ordered on the league
   record; eight berths (§1.9): the Gabilan's top four, the Mission's top two, the Cypress and Santa Lucia champions.
   Ties follow By-Laws §23.3 (head-to-head, then the record against the teams placed above and below, `record-vs-placed`;
-  CCS points and the coin flip are not computed). MaxPreps' PCAL tables follow an older alignment in most divisions
-  (`maxprepsMissing`, `maxprepsExtraRows`, `knownCause`). The field hockey registry's slugs are kept for the schools it
+  CCS points and the coin flip are not computed). MaxPreps' PCAL tables hold the same teams except girls soccer's
+  Gabilan and Santa Lucia (read 2026-12-24; `maxprepsMissing`, `maxprepsExtraRows`, `knownCause`). The field hockey registry's slugs are kept for the schools it
   holds (Carmel, Greenfield, Hollister, Monterey, Salinas, Santa Catalina, Stevenson); Marina is `marina-mariners`
   (field hockey's `marina` is Huntington Beach's), and Watsonville's St. Francis `st-francis-watsonville`. The WCAL's
   Saint Francis no longer carries the "St. Francis" spellings: that name is Watsonville's now.

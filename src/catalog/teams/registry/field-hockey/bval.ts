@@ -15,7 +15,7 @@ export const BVAL_SEEDS: readonly Seed[] = teamSeeds('field-hockey', 'bval', [
   { school: 'leigh', division: 'mt-hamilton', sblive: '458515-leigh-longhorns' },
   { school: 'leland', division: 'mt-hamilton', sblive: '459053-leland-chargers' },
   { school: 'willow-glen', division: 'mt-hamilton', sblive: '459057-willow-glen-rams' },
-  // ----- Santa Teresa (6; MaxPreps’ table omits Prospect) -----
+  // ----- Santa Teresa (6) -----
   { school: 'del-mar', division: 'santa-teresa', sblive: '458513-del-mar-dons' },
   { school: 'live-oak', division: 'santa-teresa', sblive: '458848-live-oak-acorns' },
   { school: 'prospect', division: 'santa-teresa', sblive: '458517-prospect-panthers' },
