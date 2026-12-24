@@ -1,7 +1,7 @@
 /**
  * The budgets of the club season's pages (DESIGN §41) and of the club pages that list their league teams (§17.7),
- * volleyball's build only: the other builds' /clubs pages have no line. Each is a multiple of `schedule`, the long list
- * of matches most of them are.
+ * volleyball's build only: field hockey's /clubs pages are in ./tournament-pages.ts, and the other builds' have no line.
+ * Each is a multiple of `schedule`, the long list of matches most of them are.
  */
 import { readdirSync } from 'node:fs';
 import path from 'node:path';

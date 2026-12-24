@@ -7,6 +7,7 @@ import { plural } from '../../../../core/words';
 import { getTeamSlugs } from '../../../../store/season/teams';
 import JsonLd from '../../../metadata/JsonLd';
 import { teamJsonLd } from '../../../metadata/structured-data';
+import { CLUB_LIST_TITLE } from '../../../shared/clubs/club-list-title';
 import LeagueHealthNote from '../../../ui/LeagueHealthNote';
 import SectionHeader from '../../../ui/SectionHeader';
 import { regionIdSuffix } from '../../../words/league-words';
@@ -243,7 +244,7 @@ export function TeamPage({ slug }: { slug: string }) {
             id="roster-heading"
             kicker="Roster"
             meta={rosterCount > 0 ? plural(rosterCount, 'player') : undefined}
-            action={HAS_RECRUITING ? { href: '/clubs', label: 'Club teams' } : undefined}
+            action={HAS_RECRUITING ? { href: '/clubs', label: CLUB_LIST_TITLE } : undefined}
           />
           <TeamRoster view={roster} />
         </section>

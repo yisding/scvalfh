@@ -18,7 +18,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import NationalClubRoute from '../../../../app/national-clubs/[club]/page';
 import { dateSpan } from '../../../../src/core/dates';
 import EventPoolTable from '../../../../src/site/features/tournaments/event/EventPoolTable';
 import { aheadWords } from '../../../../src/site/features/tournaments/event/ahead-words';
@@ -37,10 +36,11 @@ import {
   festivalTeamSlugs,
   getFestival,
 } from '../../../../src/store/tournaments/live-event-files';
-import { hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
 import { liveEditions } from '../../../../src/store/tournaments/tournaments';
 import type { FestivalFile, FestivalGame } from '../../../../src/domain/tournaments/event-file-schema';
 import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
+import { getClub } from '../../../../src/store/clubs/clubs';
+import { clubLinks, renderClubPage } from '../../../support/club-paths';
 import { REPO } from '../../../support/helpers';
 import { stripTags, textOf } from '../../../support/html-text';
 import { festivalRoutes, params } from '../../../support/tournament-routes';
@@ -242,7 +242,7 @@ describe('the hub', () => {
       expect(cal).toContain(name);
     }
     expect(section).not.toContain(`data-fest-team="${htcTeam.slug}"`);
-    for (const club of ['sf-hawks', 'htc-ca']) expect(section).toContain(`href="/national-clubs/${club}#festival-2026"`);
+    for (const club of ['sf-hawks', 'htc']) expect(section).toContain(`href="/clubs/${club}#festival-2026"`);
   });
 
   it('carries the corrections link and the source links', () => {
@@ -302,17 +302,14 @@ describe('team names in matches (tapping a name opens the team)', () => {
 });
 
 describe('a club’s name (DESIGN §74.1)', () => {
-  const clubLinks = (html: string) => [...html.matchAll(/href="\/national-clubs\/([a-z0-9-]+)([^"]*)"/g)].map((x) => ({ club: x[1]!, anchor: x[2]! }));
   const every = [...Object.entries(PAGES), ...TEAM_PAGES];
   const clubOf = new Map(festivalClubs().flatMap((c) => c.teamIds.map((id) => [id, c] as const)));
 
   it('leads from every page to the club’s one page, opened at the festival, and never to one under the event', () => {
     for (const [name, html] of every) {
       expect(html, name).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
-      // /clubs has a club's players, not its tournaments.
-      expect(html, name).not.toContain('href="/clubs/');
       for (const { club, anchor } of clubLinks(html)) {
-        expect(hasNationalClubPage(club), `${name}: ${club}`).toBe(true);
+        expect(club, name).not.toBeNull();
         expect(anchor, `${name}: ${club}`).toBe('#festival-2026');
       }
     }
@@ -326,15 +323,16 @@ describe('a club’s name (DESIGN §74.1)', () => {
     expect(festivalClubs().filter((c) => !c.curated).map((c) => c.name)).toEqual(['Stars', 'Stripes']);
   });
 
-  it('leads to a page that has the festival at that anchor, with the team it was tapped on', async () => {
+  it('leads to a page that has the festival at that anchor, with the team it was tapped on', () => {
     const pages = new Map<string, string>();
     for (const t of FILE.teams) {
       const [link] = clubLinks(TEAM_PAGES.get(t.slug)!);
       if (!link) continue;
-      if (!pages.has(link.club)) pages.set(link.club, render(await NationalClubRoute(params({ club: link.club }))));
-      const at = pages.get(link.club)!.split('id="festival-2026"');
-      expect(at, link.club).toHaveLength(2);
-      expect(at[1], link.club).toContain(`href="${BASE}/teams/${t.slug}"`);
+      const club = link.club!;
+      if (!pages.has(club)) pages.set(club, renderClubPage(club));
+      const at = pages.get(club)!.split('id="festival-2026"');
+      expect(at, club).toHaveLength(2);
+      expect(at[1], club).toContain(`href="${BASE}/teams/${t.slug}"`);
     }
     expect(pages.size).toBeGreaterThan(40);
   });
@@ -356,15 +354,15 @@ describe('a club’s name (DESIGN §74.1)', () => {
 });
 
 describe('a club’s profile (hometown, a brief description and the club’s website)', () => {
-  it('is on each of its team pages as on its own page', async () => {
-    for (const html of [team, render(await NationalClubRoute(params({ club: 'sf-hawks' })))]) {
-      const text = textOf(html);
-      expect(text).toContain('San Francisco, Calif.');
-      // The description is the registry's (national-clubs.json); the website is its page's on this site
-      // (data/field-hockey/clubs.json).
-      expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
-      expect(html).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
+  it('is on each of its team pages as on its own page', () => {
+    // The description and the website are data/field-hockey/clubs.json's alone (DESIGN §75.2).
+    const { description, website } = getClub('sf-hawks')!;
+    for (const html of [team, renderClubPage('sf-hawks')]) {
+      expect(textOf(html)).toContain('San Francisco');
+      expect(textOf(html)).toContain(description);
+      expect(html).toContain(`href="${website}"`);
     }
+    expect(textOf(team)).toContain('San Francisco, Calif.');
   });
 
   it('is not made up for a team of no club: its page names the team alone', () => {

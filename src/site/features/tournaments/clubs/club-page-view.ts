@@ -1,7 +1,7 @@
 /**
- * A club's tournament page, /national-clubs/<club> (DESIGN §59, §74.1, §74.3): what its teams play next, the titles it has
- * won, then every tournament on this site it entered, by season, with each team's record and how it did. One page for
- * every club, in California or not.
+ * A club at the tournaments, as its one page has it (ClubTournaments.tsx, DESIGN §74.1, §74.3, §75.1): what its teams play
+ * next, the titles it has won, then every tournament on this site it entered, by season, with each team's record and how
+ * it did.
  *
  * Which team is whose is src/store/tournaments/national-club-directory.ts' rule. What it says of a team is what the
  * team's own page or division page says (club-team-rows.ts). No player and no rating (§17.2, §44.1, §51.8).
@@ -9,14 +9,14 @@
  * The builder takes the page and the lookups as parameters, so a test feeds it its own.
  */
 import { compareNames } from '../../../../core/name-order';
-import { nationalClubPath, teamEditionKey, type NationalClubPage, type NationalTeam } from '../../../../domain/club-rating/national-club-teams';
+import { teamEditionKey, type NationalClubPage, type NationalTeam } from '../../../../domain/club-rating/national-club-teams';
 import { archiveEditionPath } from '../../../../domain/tournaments/archive-editions';
 import { archiveAddress, editionAnchor } from '../../../../domain/tournaments/editions';
 import { festivalEventOf } from '../../../../domain/tournaments/event-keys';
 import type { FestivalEventId } from '../../../../domain/tournaments/live-events';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
-import { teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
+import { clubPagePath, teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
 import { seriesName } from '../../../../store/tournaments/tournaments';
 import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
@@ -67,8 +67,6 @@ export interface ClubLinkModel {
 export interface NationalClubView extends ClubProfileModel {
   slug: string;
   name: string;
-  /** Its page of players, programs and sources, for one of this site's clubs. */
-  playersHref: string | null;
   /** A joint squad's clubs. */
   jointOf: ClubLinkModel[] | null;
   /** Its joint squads, each with the squad's other clubs. */
@@ -187,11 +185,10 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
     region: c.region ?? profile.region ?? (c.state ? stateName(c.state) : null),
     slug: c.slug,
     name: c.name,
-    playersHref: site === null ? null : `/clubs/${site}`,
-    jointOf: c.joint ? c.joint.members.map((m) => ({ name: nameOf(m), href: deps.hasPage(m) ? nationalClubPath(m) : null })) : null,
+    jointOf: c.joint ? c.joint.members.map((m) => ({ name: nameOf(m), href: deps.hasPage(m) ? clubPagePath(m) : null })) : null,
     squads: page.squads.map(({ squad }) => ({
       name: squad.name,
-      href: nationalClubPath(squad.slug),
+      href: clubPagePath(squad.slug),
       with: (squad.joint?.members ?? []).filter((m) => m !== c.slug).map(nameOf),
     })),
     programs: [...new Set(page.own.filter((t) => t.club !== c.slug).map((t) => nameOf(t.club)))],

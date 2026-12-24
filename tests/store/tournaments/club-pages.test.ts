@@ -16,8 +16,9 @@ import { rootClub, tieTeam } from '../../../src/domain/tournaments/national-club
 import type { PastDivision, PastEdition, PastTeam } from '../../../src/domain/tournaments/past-results-schema';
 import { archivedTeamClubPage, siteClubTournamentPage } from '../../../src/store/tournaments/club-pages';
 import { nationalArchive } from '../../../src/store/tournaments/national-club-archive';
-import { getNationalClubPage, siteClubsOfNational } from '../../../src/store/tournaments/national-club-directory';
+import { clubPagePath, getNationalClubPage, siteClubsOfNational } from '../../../src/store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../src/store/tournaments/national-clubs';
+import { clubOfPath } from '../../support/club-paths';
 
 const registry = getNationalClubs();
 const clubOf = (slug: string) => registry.clubs.find((c) => c.slug === slug)!;
@@ -30,8 +31,8 @@ interface Row {
 }
 const rows: Row[] = nationalArchive().flatMap((e) => e.divisions.flatMap((d) => d.teams.map((t) => ({ e, d, t, at: `${e.id} ${d.name} ${t.name}` }))));
 const link = ({ e, d, t }: Row) => archivedTeamClubPage(e, d.slug, t.key);
-/** The slug a link's page has: 'wc-eagles'. */
-const slugOf = (href: string) => /^\/national-clubs\/([a-z0-9-]+)#/.exec(href)![1]!;
+/** The registry club whose page a link leads to: 'wc-eagles'. */
+const slugOf = (href: string) => clubOfPath(href)!;
 
 /** The link of a team by its edition, its division's name and its own. */
 function teamAt(id: string, division: string, team: string) {
@@ -44,11 +45,11 @@ describe('archivedTeamClubPage', () => {
   it('leads to the club’s page at the event, by the event’s address and not its file’s id', () => {
     expect(teamAt('ncc-2026', 'U14 Girls', 'WC Eagles')).toEqual({ name: 'WC Eagles', href: '/national-clubs/wc-eagles#ncc-2026', california: false });
     // The festival's files are 'national-hockey-festival-…'; its pages are /tournaments/festival/….
-    expect(teamAt('national-hockey-festival-2025', 'U-14 Co-Ed', 'Hayward Hawks U14')!.href).toBe('/national-clubs/hayward-hawks#festival-2025');
+    expect(teamAt('national-hockey-festival-2025', 'U-14 Co-Ed', 'Hayward Hawks U14')!.href).toBe('/clubs/hayward-hawks#festival-2025');
     for (const r of rows) {
       const { series, edition } = archiveAddress(r.e);
       const to = link(r);
-      if (to) expect(to.href, r.at).toBe(`/national-clubs/${slugOf(to.href)}#${series}-${edition}`);
+      if (to) expect(to.href, r.at).toBe(`${clubPagePath(slugOf(to.href))}#${series}-${edition}`);
     }
   });
 
@@ -70,7 +71,7 @@ describe('archivedTeamClubPage', () => {
     const tied = rows.filter((r) => r.t.club !== null);
     expect(tied.some((r) => !isRatedArchiveDivision(r.e.id, r.d.name))).toBe(true);
     for (const r of tied) expect(siteClubsOfNational().get(slugOf(link(r)!.href)), r.at).toBe(r.t.club);
-    expect(teamAt('cal-cup-2026', 'U12 Mixed', 'Hayward Hawks')!.href).toBe('/national-clubs/hayward-hawks#cal-cup-2026');
+    expect(teamAt('cal-cup-2026', 'U12 Mixed', 'Hayward Hawks')!.href).toBe('/clubs/hayward-hawks#cal-cup-2026');
   });
 
   it('gives a joint squad’s team the squad’s page, not a member’s', () => {
@@ -121,9 +122,9 @@ describe('archivedTeamClubPage', () => {
 describe('siteClubTournamentPage', () => {
   const ncc = { id: 'ncc-2026', series: 'ncc' };
 
-  it('leads from a /clubs club to its tournament page at the event: HTC to HTC CA’s, a squad’s member to its own', () => {
-    expect(siteClubTournamentPage(ncc, 'htc')).toEqual({ name: 'HTC CA', href: '/national-clubs/htc-ca#ncc-2026', california: true });
-    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/national-clubs/rush#ncc-2026', california: true });
+  it('leads from a /clubs club to its one page at the event, a squad’s member to its own', () => {
+    expect(siteClubTournamentPage(ncc, 'htc')).toEqual({ name: 'HTC CA', href: '/clubs/htc#ncc-2026', california: true });
+    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/clubs/rush#ncc-2026', california: true });
     for (const [national, site] of siteClubsOfNational()) {
       if (getNationalClubPage(national)) expect(slugOf(siteClubTournamentPage(ncc, site)!.href), site).toBe(national);
     }

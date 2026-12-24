@@ -19,5 +19,8 @@ export const NAV_LABELS = {
   clubSeason: 'Club season',
   // The club tournaments and the clubs in them (DESIGN §57, §59): field hockey's.
   tournaments: 'Tournaments',
+  clubs: 'Clubs',
+  // The two lists of clubs (DESIGN §75.3): this site's own state's, at /clubs, and every other state's.
+  californiaClubs: 'California clubs',
   nationalClubs: 'National clubs',
 } as const;

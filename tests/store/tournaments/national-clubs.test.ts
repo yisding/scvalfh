@@ -104,9 +104,9 @@ describe('data/field-hockey/national-clubs.json', () => {
     }
   });
 
-  it('names a club of this site as its page at /clubs does, HTC’s California program apart', () => {
+  it('names a club of this site as its page at /clubs does (DESIGN §75.2)', () => {
     for (const c of raw.clubs) {
-      if (c.siteClub === undefined || c.programOf !== undefined || c.slug === 'htc-ca') continue;
+      if (c.siteClub === undefined || c.programOf !== undefined) continue;
       expect(c.name, c.slug).toBe(clubDisplayName(getClub(c.siteClub)!));
     }
   });
@@ -226,9 +226,15 @@ describe('a bad registry is refused', () => {
   });
 
   it('names a siteClub that is not a club on this site', () => {
-    expect(bad((f) => (at('htc-fhc')(f).siteClub = 'no-such-club'))).toThrow(
-      'national-clubs: htc-fhc names siteClub no-such-club, which is not a club in data/field-hockey/clubs.json',
+    expect(bad((f) => (at('sf-hawks')(f).siteClub = 'no-such-club'))).toThrow(
+      'national-clubs: sf-hawks names siteClub no-such-club, which is not a club in data/field-hockey/clubs.json',
     );
+  });
+
+  it('refuses a website or a description for a club /clubs has them for (DESIGN §75.2)', () => {
+    const said = 'sf-hawks\'s website and description are sf-hawks\'s in data/field-hockey/clubs.json';
+    expect(bad((f) => (at('sf-hawks')(f).website = 'https://example.org/'))).toThrow(said);
+    expect(bad((f) => (at('sf-hawks')(f).description = 'A club.'))).toThrow(said);
   });
 
   it('refuses a program of a program, or of no club', () => {

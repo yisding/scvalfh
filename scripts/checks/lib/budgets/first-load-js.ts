@@ -48,8 +48,9 @@ const ROUTES: readonly (readonly [route: string, base: BaselineName])[] = [
     '/tournaments/[series]/[edition]/[division]',
     '/tournaments/[series]/[edition]/teams/[team]',
   ]),
-  // The list of clubs holds one small client module, its find box; a club's page, the follow controls (DESIGN §74.3).
-  ...standingsSized(HAS_NATIONAL_CLUBS, ['/national-clubs', '/national-clubs/[club]']),
+  // The list of clubs holds one small client module, its find box; a club's page, the follow controls (DESIGN §74.3), at
+  // /clubs too (§75.1).
+  ...standingsSized(HAS_NATIONAL_CLUBS, ['/clubs', '/clubs/[slug]', '/national-clubs', '/national-clubs/[club]']),
   // A server page with no client module of its own (DESIGN §40). Where home is the club season, `/` is the same page.
   ...standingsSized(HAS_CLUB_HUB, ['/club-season']),
   // Server pages; the followed teams' page and the team page hold one small client module each (DESIGN §41.8).

@@ -3,7 +3,7 @@
  * (/tournaments/nitq/2026-27), which tracks the qualifiers weekend by weekend, and each site's pages
  * (/tournaments/nitq-<site>/2027/…), the festival family's (src/site/features/tournaments/event/pages/*) with the
  * site's own params, metadata, links, follow hooks and copy. Both print every 1st v 1st result, winner first; a division
- * page has its crossovers by what they decide; a club's name leads to its one page, /national-clubs/<club>.
+ * page has its crossovers by what they decide; a club's name leads to its one page (DESIGN §75.1).
  *
  * What a page must print is read here from the files (`resultOf`, `recordOf`), not from the views. The refresh
  * (.github/workflows/update-data-nitq.yml) runs this file as its non-blocking copy check, so a test here may depend on
@@ -20,7 +20,6 @@ import { generateStaticParams as divisionParamsRoute } from '../../../app/tourna
 import { generateStaticParams as clubsParamsRoute } from '../../../app/tournaments/[series]/[edition]/clubs/page';
 import { generateStaticParams as scheduleParamsRoute } from '../../../app/tournaments/[series]/[edition]/schedule/page';
 import { generateStaticParams as teamParamsRoute } from '../../../app/tournaments/[series]/[edition]/teams/[team]/page';
-import { NationalClubPage, nationalClubStaticParams } from '../../../src/site/features/tournaments/clubs/NationalClubPage';
 import NitqQualified, { placesRule } from '../../../src/site/features/tournaments/event/NitqQualified';
 import { ageBeside } from '../../../src/site/features/tournaments/event/team-row';
 import { CROSSOVERS_SUMMARY } from '../../../src/site/features/tournaments/event/division-view';
@@ -43,6 +42,8 @@ import { tournamentDataDay } from '../../../src/store/tournaments/data-day';
 import { NITQ_SEASON, nitqWeekends } from '../../../src/domain/tournaments/nitq-season';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { NITQ_SINGLE_SITE_SEGMENTS, clubPageRedirects, nitqLegacyRedirects, tournamentRedirects } from '../../../src/domain/tournaments/redirects';
+import { getNationalClubPages } from '../../../src/store/tournaments/national-club-directory';
+import { clubLinks, clubOfPath, isClubPath, renderClubPage } from '../../support/club-paths';
 import { textOf } from '../../support/html-text';
 import { festivalRoutes, nitqSeasonRoutes, params } from '../../support/tournament-routes';
 
@@ -166,8 +167,8 @@ const scheduleParams = () => sitesOf(scheduleParamsRoute());
 const clubsParams = () => sitesOf(clubsParamsRoute());
 const divisionParams = () => sitesOf(divisionParamsRoute());
 const teamParams = () => sitesOf(teamParamsRoute());
-/** The clubs with a tournament page. */
-const CLUB_PAGES = new Set(nationalClubStaticParams().map((p) => p.club));
+/** The clubs with a page of their tournaments, at /clubs or /national-clubs. */
+const CLUB_PAGES = new Set(getNationalClubPages().map((p) => p.club.slug));
 
 describe('params', () => {
   const slugs = nitqSites().map((s) => s.site.slug);
@@ -454,7 +455,6 @@ describe('the season view, on parts of the season', () => {
 describe('every NITQ page', () => {
   it('links clubs to their one page alone, opened at the site, and prints a club with none as plain text', () => {
     for (const [path, html] of PAGES) {
-      expect(html, path).not.toMatch(/href="\/clubs\//);
       expect(html, path).not.toMatch(/href="\/tournaments\/[^"/]+\/[^"/]+\/clubs\//);
     }
     for (const { site, key, file, base } of SITES) {
@@ -462,12 +462,12 @@ describe('every NITQ page', () => {
       const rows = new Map(page(`${base}/clubs`).split('data-fest-club="').slice(1).map((r) => [r.slice(0, r.indexOf('"')), r]));
       expect(rows.size, site.slug).toBe(festivalClubs(key).length);
       for (const c of festivalClubs(key)) {
-        const link = `href="/national-clubs/${c.page}#nitq-${site.slug}-2027"`;
+        const anchor = `#nitq-${site.slug}-2027`;
         for (const [at, html] of [['clubs', rows.get(c.slug)!], ...file.teams.filter((x) => ofTeam.get(x.id) === c.slug).map((x) => [x.slug, page(`${base}/teams/${x.slug}`)] as const)] as const) {
           expect(words(html), `${site.slug} ${at}`).toContain(words(c.name));
           // A team's page also names its pool's other clubs, so only a club's own row can hold no link.
-          if (c.page !== null) expect(html, `${site.slug} ${at}`).toContain(link);
-          else if (at === 'clubs') expect(html, `${site.slug} ${c.slug}`).not.toContain('href="/national-clubs/');
+          if (c.page !== null) expect(clubLinks(html), `${site.slug} ${at}`).toContainEqual({ club: c.page, anchor });
+          else if (at === 'clubs') expect(clubLinks(html), `${site.slug} ${c.slug}`).toEqual([]);
         }
       }
     }
@@ -478,10 +478,10 @@ describe('every NITQ page', () => {
     const clubPages = new Map<string, string>();
     /** The markup an address leads to; '' for an edition's page not rendered here, null for no page. */
     const target = (path: string): string | null => {
-      const club = path.startsWith('/national-clubs/') ? path.slice('/national-clubs/'.length) : null;
-      if (club === null) return PAGES.get(path) ?? (editions.has(path) ? '' : null);
-      if (!CLUB_PAGES.has(club)) return null;
-      if (!clubPages.has(club)) clubPages.set(club, render(createElement(NationalClubPage, { slug: club })));
+      if (!isClubPath(path)) return PAGES.get(path) ?? (editions.has(path) ? '' : null);
+      const club = clubOfPath(path);
+      if (club === null) return null;
+      if (!clubPages.has(club)) clubPages.set(club, renderClubPage(club));
       return clubPages.get(club)!;
     };
     const dead = new Set<string>();
@@ -848,8 +848,8 @@ describe('the event’s names as published on 2026-12-18', () => {
         FILE.teams.some((t) => t.slug === slug),
         slug,
       ).toBe(true);
-    expect(clubs).toContain('href="/national-clubs/sf-hawks#nitq-brighton-2027">SF Hawks</a>');
-    const club = render(createElement(NationalClubPage, { slug: 'sf-hawks' }));
+    expect(clubs).toContain('href="/clubs/sf-hawks#nitq-brighton-2027">SF Hawks</a>');
+    const club = renderClubPage('sf-hawks');
     const there = club.slice(club.indexOf('id="nitq-brighton-2027"'));
     for (const slug of ['u16-sf-hawks', 'u19-sf-hawks']) expect(there, slug).toContain(`href="${BASE}/teams/${slug}"`);
   });

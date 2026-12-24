@@ -7,33 +7,36 @@ import { plural } from '../../../../core/words';
 import { clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { NATIONAL_CLUBS_PATH } from '../../../../domain/club-rating/national-club-teams';
 import { getClubs } from '../../../../store/clubs/clubs';
-import { getNationalClubPages, siteClubsOfNational } from '../../../../store/tournaments/national-club-directory';
+import { getNationalOnlyPages, siteClubsOfNational } from '../../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import TournamentTabs from '../TournamentTabs';
+import { NAV_LABELS } from '../../../words/nav-labels';
 import { siteClubInfo } from '../event/site-clubs';
+import ClubLists from './ClubLists';
 import FindClub from './FindClub';
 import { buildNationalIndex, type SiteClubPlace } from './national-index-view';
 
 /**
- * /national-clubs (DESIGN §59, §74.3): every club with a team at the tournaments this site has pages for, from California
- * and across the country, with a box to find one. Each leads to the club's one tournament page
- * (NationalClubPage.tsx).
+ * /national-clubs (DESIGN §59, §74.3, §75.3): every club from another state with a team at the tournaments this site has
+ * pages for, with a box to find one, California's too. Each leads to the club's page (NationalClubPage.tsx). California's
+ * own list is /clubs, one switch away (ClubLists.tsx).
  *
  * Field hockey's alone (HAS_NATIONAL_CLUBS): another sport's build renders a 404 and links to none. Takes the root OG
- * card. Heading outline: h1 → h2 per state (California first, no state last).
+ * card. Heading outline: h1 → h2 per state (no state last).
  */
-const TITLE = 'National clubs';
+const TITLE = NAV_LABELS.nationalClubs;
 
 const siteClubs = (): SiteClubPlace[] =>
-  getClubs().map((c) => ({ slug: c.slug, name: clubDisplayName(c), town: c.city, region: siteClubInfo(c.slug)!.regionLabel }));
+  getClubs().map((c) => ({ slug: c.slug, name: clubDisplayName(c), town: c.city, names: [c.name, ...c.aliases, siteClubInfo(c.slug)!.regionLabel] }));
+
+const view = () => buildNationalIndex(getNationalOnlyPages(), getNationalClubs().clubs, { clubs: siteClubs(), of: siteClubsOfNational() });
 
 export function nationalIndexMetadata(): Metadata {
   if (!HAS_NATIONAL_CLUBS) return { title: 'Page not found' };
-  const n = getNationalClubPages().length;
-  const description = `The ${plural(n, 'club')} with teams at the club field hockey tournaments on this site, California first, then by state: what each plays next, its titles, and its teams’ records and finishes. Unofficial.`;
+  const description = `The ${plural(view().clubs, 'club')} from outside California with teams at the club field hockey tournaments on this site, by state: what each plays next, its titles, and its teams’ records and finishes. Unofficial.`;
   return {
     title: TITLE,
     description,
@@ -44,16 +47,22 @@ export function nationalIndexMetadata(): Metadata {
 
 export function NationalClubsIndexPage() {
   if (!HAS_NATIONAL_CLUBS) notFound();
-  const view = buildNationalIndex(getNationalClubPages(), getNationalClubs().clubs, { clubs: siteClubs(), of: siteClubsOfNational() });
+  const { groups, clubs, california } = view();
   return (
     <div className="pb-section-lg">
-      <PageHeader title={TITLE} meta={<span>{plural(view.clubs, 'club')} at the tournaments</span>}>
-        <TournamentTabs current="clubs" />
+      <PageHeader title={TITLE} meta={<span>{plural(clubs, 'club')}</span>}>
+        <TournamentTabs current="clubs" exact={false} />
       </PageHeader>
-      <FindClub elsewhere={view.elsewhere} />
+      <ClubLists current="national" />
+      <FindClub california={california} />
       <nav aria-label="States" data-club-browse="">
         <ul className="sx-linkrow">
-          {view.groups.map((g) => (
+          <li>
+            <Link href="/clubs" prefetch={false} className="sx-action">
+              California
+            </Link>
+          </li>
+          {groups.map((g) => (
             <li key={g.id}>
               <a href={`#${g.id}`} className="sx-action">
                 {g.heading}
@@ -62,7 +71,7 @@ export function NationalClubsIndexPage() {
           ))}
         </ul>
       </nav>
-      {view.groups.map((g) => (
+      {groups.map((g) => (
         <section key={g.id} aria-labelledby={g.id} className="sx-section" data-club-group="">
           <SectionHeader id={g.id} kicker={g.heading} meta={<span data-club-browse="">{plural(g.rows.length, 'club')}</span>} />
           <ul className="sx-auto m-0 list-none p-0">

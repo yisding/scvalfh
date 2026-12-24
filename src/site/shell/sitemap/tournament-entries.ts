@@ -5,6 +5,7 @@ import { type FestivalKey } from '../../../domain/tournaments/event-keys';
 import {
   NATIONAL_CLUBS_PATH,
   nationalClubPath,
+  type NationalClubPage,
   type NationalTeam,
 } from '../../../domain/club-rating/national-club-teams';
 import {
@@ -15,7 +16,7 @@ import {
   nitqSites,
 } from '../../../store/tournaments/live-event-files';
 import { archiveDivisionParams } from '../../../store/tournaments/archive';
-import { getNationalClubPages } from '../../../store/tournaments/national-club-directory';
+import { getNationalClubPage, getNationalOnlyPages, nationalPageOfSiteClub } from '../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../store/tournaments/national-clubs';
 import { builtEditions, builtSeries } from '../../../store/tournaments/tournaments';
 import { entry, latestOf, type SitemapEntry } from './entry';
@@ -77,15 +78,21 @@ export function tournamentEntries(): SitemapEntry[] {
 const teamStamp = (t: NationalTeam['team']) =>
   Date.parse(t.kind === 'live' ? getFestival(t.edition.festivalKey).fetchedAt : t.edition.capturedOn);
 
-/**
- * The national clubs' index and each club's page: the latest of the registry's check and the reads of the editions it
- * lists.
- */
+/** When what a club's page says of the tournaments last changed: the registry's check, or the latest read of an edition it lists. */
+const clubStamp = (p: NationalClubPage) =>
+  Math.max(Date.parse(getNationalClubs().checkedOn), ...[...p.own, ...p.squads.flatMap((q) => q.teams)].map((t) => teamStamp(t.team)));
+
+/** The same for one of this site's clubs, by its /clubs slug; 0 for a club with no team at a tournament here. */
+export function siteClubTournamentStamp(slug: string): number {
+  const national = nationalPageOfSiteClub(slug);
+  return national ? clubStamp(getNationalClubPage(national.slug)!) : 0;
+}
+
+/** The national clubs' index, then each page under it: this site's own clubs' are with /clubs (../sitemap-entries.ts). */
 export function nationalClubEntries(): SitemapEntry[] {
-  const pages = getNationalClubPages();
+  const pages = getNationalOnlyPages();
   if (pages.length === 0) return [];
-  const registryStamp = Date.parse(getNationalClubs().checkedOn);
-  const stamps = pages.map((p) => Math.max(registryStamp, ...[...p.own, ...p.squads.flatMap((q) => q.teams)].map((t) => teamStamp(t.team))));
+  const stamps = pages.map(clubStamp);
   return [
     entry(NATIONAL_CLUBS_PATH, latestOf(stamps), 'weekly', 0.5),
     ...pages.map((p, i) => entry(nationalClubPath(p.club.slug), new Date(stamps[i]!), 'weekly', 0.3)),

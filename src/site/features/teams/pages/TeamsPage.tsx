@@ -16,6 +16,7 @@ import TeamFinder from '../../../shared/search/TeamFinder';
 import SectionHeader from '../../../ui/SectionHeader';
 import TeamMonogram from '../../../ui/TeamMonogram';
 import YourTeamStar from '../../../ui/YourTeamStar';
+import { CLUB_LIST_TITLE } from '../../../shared/clubs/club-list-title';
 import { CLUB_FIND_TEAM_PATH } from '../../../shared/clubs/club-season-paths';
 import { buildTeamsByRegion, type TeamsLeagueGroup } from '../teams-index-view';
 
@@ -171,7 +172,7 @@ export function TeamsPage() {
             </li>
             <li>
               <Link href="/clubs" prefetch={false} className="sx-action">
-                Club teams
+                {CLUB_LIST_TITLE}
               </Link>
             </li>
             <li>
