@@ -4,7 +4,8 @@
  * no season totals go with.
  *
  *   - A copy (`copyOf`) comes off the season, which counts it a second time, and off the game, whose own stats nobody
- *     has. With `stats`, only those come off both.
+ *     has. With `stats`, only those come off both, and the box score says which the season does not count (`uncounted`),
+ *     so that a rate of one is over the games that are left (src/domain/players/stat-rates.ts).
  *   - A sum (`includes`) keeps what is left once the other games' box scores are taken out of it, and the season loses
  *     the second count of each. A line with nothing left is left out, and a box score with no line left is dropped.
  *
@@ -90,25 +91,40 @@ export function withBoxScoreFixes(
     if (fix.team !== team.slug || fix.level) continue;
     const done = applied(fix, stored);
     if (!done) continue;
-    for (const lines of done.twice) out = { ...out, ...withoutBox(out, lines, 'played') };
-    out = { ...out, games: replaced(out.games ?? [], fix.contestId, done.box) };
+    let held = true;
+    for (const lines of done.twice) {
+      const season = withoutBox(out, lines, 'played');
+      held &&= season !== null;
+      out = { ...out, ...season };
+    }
+    const box = done.box && 'stats' in fix && held ? { ...done.box, uncounted: fix.stats } : done.box;
+    out = { ...out, games: replaced(out.games ?? [], fix.contestId, box) };
     if (!done.box) misfiled.push(fix.contestId);
   }
   return { team: out, misfiled };
 }
 
-/** The JV teams with their entries applied to their box scores; a team none holds for is the same object. */
+/** A JV team with its entries applied to its box scores, and its `misfiled` contests, as `withBoxScoreFixes` has them. */
 export function withJvBoxScoreFixes<Team extends { slug: string; boxScores?: BoxScore[] }>(
-  teams: readonly Team[],
+  team: Team,
   fixes: readonly BoxScoreFix[] = BOX_SCORE_FIXES,
-): Team[] {
-  return teams.map((team) => {
-    const stored = new Map((team.boxScores ?? []).map((g) => [g.contestId, g]));
-    let boxScores = team.boxScores;
-    for (const fix of fixes) {
-      const done = fix.team === team.slug && fix.level === 'jv' ? applied(fix, stored) : null;
-      if (done && boxScores) boxScores = replaced(boxScores, fix.contestId, done.box);
-    }
-    return boxScores === team.boxScores ? team : { ...team, boxScores };
-  });
+): { team: Team; misfiled: string[] } {
+  const stored = new Map((team.boxScores ?? []).map((g) => [g.contestId, g]));
+  const misfiled: string[] = [];
+  let boxScores = team.boxScores;
+  for (const fix of fixes) {
+    const done = fix.team === team.slug && fix.level === 'jv' ? applied(fix, stored) : null;
+    if (!done || !boxScores) continue;
+    boxScores = replaced(boxScores, fix.contestId, done.box);
+    if (!done.box) misfiled.push(fix.contestId);
+  }
+  return { team: boxScores === team.boxScores ? team : { ...team, boxScores }, misfiled };
+}
+
+/**
+ * The first of `games`, `slug`'s varsity box scores, that an entry holds for. What it takes off the season is right only
+ * for season totals of the same read (scripts/refresh/fetch-player-stats.ts).
+ */
+export function listedBoxScore(slug: string, games: readonly BoxScore[], fixes: readonly BoxScoreFix[] = BOX_SCORE_FIXES): string | undefined {
+  return games.find((g) => fixes.some((f) => f.team === slug && !f.level && f.contestId === g.contestId && f.rowKey === g.rowKey))?.contestId;
 }

@@ -31,6 +31,7 @@ import { parseGameRows } from '../../../../src/ingest/sources/maxpreps/game-stat
 import { parsePlayerStats } from '../../../../src/ingest/sources/maxpreps/player-stats';
 import { isOutdated, readBoxScores, type BoxScoreSource } from '../../../../src/ingest/team-files/box-scores';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
+import { BOX_SCORE_FIXES, type BoxScoreFix } from '../../../../src/domain/corrections/box-scores';
 import { LEDGER_VIEW } from '../../../../src/domain/corrections/ledger';
 import { UNCOUNTED_CONTESTS } from '../../../../src/domain/players/duplicate-games';
 import { main } from '../../../../scripts/refresh/fetch-player-stats';
@@ -257,6 +258,48 @@ describe('scripts/refresh/fetch-player-stats.ts and box scores', () => {
     }
   });
 
+  it('keeps the last read of a team whole when a box score the corrections list may be older than the season totals read', async () => {
+    const dir = tmp();
+    const fixtures = path.join(dir, 'fixtures');
+    cpSync(FIXTURE_DIR, fixtures, { recursive: true });
+    const out = path.join(dir, 'player-stats.json');
+    const first = paloAlto(await build(fixtures, out, '2026-10-24T21:00:00.000Z'));
+    const [wrong, copyOf] = first.games!;
+    const fixes = BOX_SCORE_FIXES as BoxScoreFix[];
+    fixes.push({ team: 'palo-alto', contestId: wrong.contestId, rowKey: wrong.rowKey, copyOf: copyOf.contestId, why: 'It is the other game’s' });
+    /** The next run, with the file `name` holding `body`: what it printed, and Palo Alto as it wrote it. */
+    const runOver = async (name: string, body: string, ...extra: string[]) => {
+      const at = path.join(fixtures, name);
+      const captured = readFileSync(at, 'utf8');
+      writeFileSync(at, body);
+      const res = await runMain(main, ['--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--fetched-at', '2026-10-25T00:00:00.000Z', ...extra]);
+      writeFileSync(at, captured);
+      return { ...res, team: paloAlto(PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown)) };
+    };
+    const whole = { status: 'carried-forward', players: first.players, totals: first.totals, games: first.games, fetchedAt: first.fetchedAt };
+    const boxFile = `box-palo-alto-${wrong.contestId}.json`;
+    try {
+      const noTable = await runOver('game-stats-palo-alto.json', '{"status":500}');
+      expect([noTable.status, noTable.output]).toEqual([1, expect.stringContaining(`box score ${wrong.contestId} may be older than the season totals`)]);
+      expect(noTable.team).toMatchObject(whole);
+
+      // Its own read failing is no matter while its row in the table is the one it was read against.
+      const sameRow = await runOver(boxFile, '{"status":500}', '--all-box-scores');
+      expect([sameRow.status, sameRow.team.status]).toEqual([0, 'ok']);
+
+      // The row has moved: the coach may have corrected the game, and the totals with it.
+      const tableFile = path.join(fixtures, 'game-stats-palo-alto.json');
+      const table = JSON.parse(readFileSync(tableFile, 'utf8')) as { data: { groups: Array<{ subgroups: Array<{ stats: { rows: Array<{ columns: Array<{ value: string | null; href?: string | null }> }> } }> }> } };
+      table.data.groups[0].subgroups[0].stats.rows.find((r) => r.columns[1].href?.includes(wrong.contestId))!.columns[0].value += 'Z';
+      writeFileSync(tableFile, JSON.stringify(table));
+      const moved = await runOver(boxFile, '{"status":500}');
+      expect([moved.status, moved.team]).toEqual([1, expect.objectContaining({ ...whole, players: sameRow.team.players, games: sameRow.team.games, fetchedAt: sameRow.team.fetchedAt })]);
+    } finally {
+      fixes.pop();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('keeps the last read of a team whole when a box score of a game MaxPreps lists twice cannot be read', async () => {
     const dir = tmp();
     const fixtures = path.join(dir, 'fixtures');
@@ -278,6 +321,13 @@ describe('scripts/refresh/fetch-player-stats.ts and box scores', () => {
         expect(failed).toMatchObject({ status: 'carried-forward', players: first.players, totals: first.totals, games: first.games, fetchedAt: first.fetchedAt });
         writeFileSync(boxFile, body);
       }
+      // Nor when the per-game table is not: whether the totals still count the second row is not known then.
+      const tableFile = path.join(fixtures, 'game-stats-palo-alto.json');
+      const table = readFileSync(tableFile, 'utf8');
+      writeFileSync(tableFile, '{"status":500}');
+      const res = await runMain(main, ['--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--fetched-at', '2026-10-25T00:00:00.000Z']);
+      expect([res.status, res.output]).toEqual([1, expect.stringContaining(`box score ${second} may be older than the season totals`)]);
+      writeFileSync(tableFile, table);
       expect(paloAlto(await build(fixtures, out, '2026-10-25T01:00:00.000Z')).status).toBe('ok');
     } finally {
       delete duplicates[second];

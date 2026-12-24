@@ -56,14 +56,15 @@ const BASKETBALL: readonly BoxScoreFix[] = [
     contestId: '6d0cb56d-7651-41dd-98c8-6a4f1aa96d9a',
     rowKey: 'bc81dc0f',
     copyOf: '30325264-9bf4-4ae6-a2fb-3b0fe679b639',
-    stats: ['offensiveRebounds', 'defensiveRebounds', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers', 'personalFouls'],
-    why: 'Only the points and the shooting were changed for this game; every other count of every player is the box score of Dec 10',
+    stats: ['threePointAttempts', 'offensiveRebounds', 'defensiveRebounds', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers', 'personalFouls'],
+    why: 'Only the points, the makes and two players\' field goal and free throw attempts were changed for this game; every other count of every player, the three-point attempts among them, is the box score of Dec 10',
   },
 ];
 
 /**
  * A team serves about once for each point it wins, and passes about once for each serve its opponent lands, so a box
- * score's serves and receptions against the set scores on MaxPreps say which of two matches it is of.
+ * score's serves and receptions against the set scores on MaxPreps say which of two matches it is of. So do its attack
+ * errors, each a point for the opponent and seldom more than a third of the opponent's.
  */
 const VOLLEYBALL: readonly BoxScoreFix[] = [
   {
@@ -142,6 +143,13 @@ const VOLLEYBALL: readonly BoxScoreFix[] = [
     rowKey: '8acec966',
     copyOf: '69908c5e-7c71-4461-977d-68152b663e0c',
     why: 'All but a few cells are the box score of Sep 22 against the same school, whose 12 receptions fit the 17 points KIPP Navigate scored that day, not the 57 of Oct 8',
+  },
+  {
+    team: 'notre-dame-san-jose',
+    contestId: '635ac3e2-51c0-4605-8088-148e85692e78',
+    rowKey: '3a1f4372',
+    copyOf: '8f31b8a7-a4b9-45e5-9b1e-791a1b3367ff',
+    why: 'All but the sets is the box score of the next match of the day, against Kennedy, whose 57 points fit its 16 attack errors, where Alisal scored 26; and 80 attacks are more than the 76 rallies against Alisal',
   },
   {
     team: 'jefferson',

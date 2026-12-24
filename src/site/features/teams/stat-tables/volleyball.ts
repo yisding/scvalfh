@@ -3,7 +3,7 @@
  * played, not per game.
  */
 
-import { ATTACKS, hittingPercent } from '../../../../domain/players/stat-rates';
+import { ATTACKS, hittingPercent, overAttemptedGames } from '../../../../domain/players/stat-rates';
 import { byTotals, perAppearance, totalOf, type LineModel } from './line-tables';
 
 const perSet = (key: string) => perAppearance(key, 'setsPlayed');
@@ -22,7 +22,7 @@ export const VOLLEYBALL_LINE: LineModel = {
           key: 'hittingPercent', label: 'Hit%', title: 'Hitting percentage',
           needs: ['kills', 'attackErrors', 'attackAttempts'],
           value: (f) => hittingPercent(f.kills, f.attackErrors, f.attackAttempts),
-          of: ATTACKS,
+          over: (p, team) => overAttemptedGames(p, team, ATTACKS),
           derived: true, digits: 3,
         },
       ],

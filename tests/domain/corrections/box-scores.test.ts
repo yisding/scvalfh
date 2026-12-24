@@ -93,6 +93,7 @@ describe('the volleyball entries', () => {
     { team: 'priory', wrong: ['771ba181', '2026-09-22', 3, 75, 39], right: ['7b0815c4', '2026-10-13', 3, 75, 60] },
     { team: 'pioneer', wrong: ['a612b9dd', '2026-10-10', 3, 59, 53], right: ['4162f854', '2026-10-08', 3, 75, 54] },
     { team: 'mountain-view', wrong: ['5f99af2b', '2026-10-22', 3, 56, 75], right: ['6d6ea30b', '2026-10-15', 3, 75, 57] },
+    { team: 'notre-dame-san-jose', wrong: ['635ac3e2', '2026-09-12', 2, 50, 26], right: ['8f31b8a7', '2026-09-12', 3, 60, 57] },
     { team: 'sacred-heart-prep', wrong: ['950d2f10', '2026-10-03', 2, 37, 50], right: ['464e0f9a', '2026-10-03', 2, 50, 32] },
     { team: 'saratoga', wrong: ['5a5d1060', '2026-08-27', 5, 102, 106], right: ['e2086e14', '2026-09-08', 5, 95, 100] },
   ] as const)('$team $wrong.1: the set scores of the two matches are those the entry cites', ({ team, wrong, right }) => {

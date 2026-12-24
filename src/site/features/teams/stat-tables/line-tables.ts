@@ -5,7 +5,7 @@
  */
 
 import type { PlayerStatLine, TeamPlayerStats } from '../../../../domain/players/player-stats-schema';
-import { overAttemptedGames, perGameRate, type Attempted, type StatCounts } from '../../../../domain/players/stat-rates';
+import { overCountedGames, perGameRate, type StatCounts } from '../../../../domain/players/stat-rates';
 import { shownNameOf } from '../../../../store/players/rosters';
 import {
   type StatColumn,
@@ -40,8 +40,8 @@ export interface LineColumn extends StatColumn {
   needs: readonly string[];
   /** The cell's number, from a player's line. */
   value: (f: StatCounts) => number | null;
-  /** The makes and attempts a percentage is of: its line then counts only the games with attempts entered. */
-  of?: Attempted;
+  /** The line the cell reads, where not the season's: a rate's or a percentage's, over only the games it can be of. */
+  over?: (p: PlayerStatLine, team: Pick<TeamPlayerStats, 'players' | 'games'>) => StatCounts;
   /** Worked out here (a rate, a percentage) and printed to one decimal, rather than entered and printed whole. */
   derived?: boolean;
   /** The decimals a derived cell prints, where not one: a hitting percentage is '.214'. */
@@ -58,8 +58,9 @@ export interface LineModel {
 export const totalOf = (key: string): Pick<LineColumn, 'needs' | 'value'> => ({ needs: [key], value: (f) => f[key] ?? null });
 
 /** A column of a total over the games, or the sets, the player played. */
-export const perAppearance = (key: string, appearances: 'gamesPlayed' | 'setsPlayed'): Pick<LineColumn, 'needs' | 'value' | 'derived'> => ({
+export const perAppearance = (key: string, appearances: 'gamesPlayed' | 'setsPlayed'): Pick<LineColumn, 'needs' | 'over' | 'value' | 'derived'> => ({
   needs: [key, appearances],
+  over: (p, team) => overCountedGames(p, team, key, appearances),
   value: (f) => perGameRate(f[key], f[appearances]),
   derived: true,
 });
@@ -97,7 +98,7 @@ export function lineTables(
     const columns = spec.columns.filter((c) => c.needs.every((k) => tracked.has(k)));
     if (columns.length === 0) continue;
     const rows: StatRow[] = players.map((p, i) => {
-      const values = columns.map((c) => c.value(c.of ? overAttemptedGames(p, team, c.of) : (p.field as StatCounts)));
+      const values = columns.map((c) => c.value(c.over ? c.over(p, team) : (p.field as StatCounts)));
       return {
         key: p.careerId ?? `${p.shortName}-${i}`,
         name: shownNameOf(p.fullName, team.slug),

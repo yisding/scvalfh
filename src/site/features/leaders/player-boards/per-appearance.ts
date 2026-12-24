@@ -4,7 +4,7 @@
  */
 
 import type { FieldStatKey } from '../../../../domain/players/player-stats-schema';
-import { perGameRate } from '../../../../domain/players/stat-rates';
+import { overCountedGames, perGameRate } from '../../../../domain/players/stat-rates';
 import { oneDecimal } from '../../../shared/players/stat-table';
 import type { LeaderColumnSpec } from '../types';
 import { field, tenths, type PlayerBoardSpec, type PlayerEntry } from './board-spec';
@@ -38,7 +38,8 @@ interface AppearanceBoards {
 export function boardsOver(appearances: Appearances): AppearanceBoards {
   const { key: played, label, title, noun } = appearances;
   const playedColumn: PlayerColumn = { key: played, label, title, cell: field(played) };
-  const rateOf = (e: PlayerEntry, key: FieldStatKey) => perGameRate(e.player.field?.[key], e.player.field?.[played]);
+  const counted = (e: PlayerEntry, key: FieldStatKey) => overCountedGames(e.player, e.stats, key, played);
+  const rateOf = (e: PlayerEntry, key: FieldStatKey) => perGameRate(e.player.field?.[key], counted(e, key)[played]);
 
   /**
    * A rate board lists a player credited with at least half the appearances of their team's busiest player (rounded
@@ -71,6 +72,10 @@ export function boardsOver(appearances: Appearances): AppearanceBoards {
         },
       ],
       rankedBy: 2,
+      aside: (e) =>
+        counted(e, key)[played] === e.player.field?.[played]
+          ? null
+          : `A game of ${e.team.name}’s has another game’s ${words.statWord} on MaxPreps, so it is in the ${title.toLowerCase()} and not in the ${per.title.toLowerCase()}.`,
       lead: `${per.title} from the season totals the coach entered. A player needs at least half as many ${noun} as the teammate credited with the most.`,
       value: (e) => {
         const v = appearedEnough(e) ? rateOf(e, key) : null;

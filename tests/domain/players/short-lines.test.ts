@@ -29,6 +29,18 @@ describe('rosterPlayerOf', () => {
     expect(name('Maryjane Meza', '2', roster)).toBeNull();
   });
 
+  it('the one player on its number, when the last name is a letter from theirs and the initial is theirs', () => {
+    const squad = [p('Nora Whitfield', '4'), p('Nina Whitfeld-Ray', '6'), p('Tess Lunde', '9'), p('Olga Lunde', '9'), p('Ida Moss', '12')];
+    expect(name('N. Whitfeld', '4', squad)).toBe('Nora Whitfield');
+    expect(name('N. Whitfields', '4', squad)).toBe('Nora Whitfield');
+    expect(name('N. Whitfeld', null, squad), 'no number').toBeNull();
+    expect(name('N. Whitfeld', '7', squad), 'nobody’s number').toBeNull();
+    expect(name('K. Whitfeld', '4', squad), 'another initial').toBeNull();
+    expect(name('N. Whitfelds', '4', squad), 'two letters').toBeNull();
+    expect(name('T. Lundy', '9', squad), 'two players on the number').toBeNull();
+    expect(name('I. Mossi', '12', squad), 'a short name a letter from many').toBeNull();
+  });
+
   it('nobody, when two players answer to it', () => {
     expect(name('S. Li', null, [p('Sophia Li', null), p('Sara Li', null)])).toBeNull();
     expect(name('S. Li', '4', [p('Sophia Li', '4'), p('Sara Li', '9')])).toBe('Sophia Li');

@@ -211,6 +211,9 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
               ? ' The per-set figures and the hitting percentage are worked out here from those totals: a per-set figure is over the sets the player is credited with, and the hitting percentage is kills less errors over attempts, without the matches whose coach entered kills and no attempts.'
               : ' The per-game figures and the percentages are worked out here from those totals: a per-game figure is over the games the player is credited with, and a percentage leaves out games whose coach entered makes without attempts.'
             : ''}
+          {view.leavesGameOut
+            ? ' One game has another game’s figures on MaxPreps for some of these stats: they are not in the totals, and that game is not in their averages.'
+            : ''}
         </p>
         {view.goalkeepingEntered ? (
           <p className="mt-1 mb-0">

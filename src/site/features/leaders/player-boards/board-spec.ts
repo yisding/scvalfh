@@ -50,6 +50,8 @@ export interface PlayerBoardSpec {
   rankedBy: number;
   /** Said under the board before the coverage sentence. */
   lead: string;
+  /** A sentence under the board where a listed row's cells need one, said once however many rows need it. */
+  aside?: (e: PlayerEntry) => string | null;
   /** LeaderBoard.method: how a derived number is worked out. */
   method?: string;
   /** What the board ranks on, when it is not `stat` itself; null leaves the player off. */
