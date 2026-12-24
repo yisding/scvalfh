@@ -88,7 +88,7 @@ variable, the bundler folds the comparison and leaves the other sports' JSON out
    is the fold of its claims and those decisions.
 4. **Compute.** Standings, results and postseason state come from the games (`src/domain/`), not from a source's table.
 5. **Write and check.** The run writes `data/<sport>/snapshot.json`, a summary beside it and `claims.json`, the
-   pipeline's own memory for the next run. `tests/refresh` must pass on the new files before they are committed.
+   pipeline's own memory for the next run. `tests/refresh` must pass on a new file before it is committed.
 6. **Read.** `src/store/` validates each file once with its schema and answers questions: this team's games, that
    league's table.
 7. **Render.** A feature's view model turns the answers into what the page says; its components draw it; the route in
@@ -156,7 +156,7 @@ take out what only the prerender needs. [deployment.md](deployment.md) has the m
 
 | To change | Open |
 |---|---|
-| a league's points, tiebreaks, dates or postseason | its file in `src/catalog/leagues/config/`, with the by-law it cites; then [LEAGUE-RULES.md](LEAGUE-RULES.md) |
+| a league's points, tiebreaks, dates or postseason | its file in `src/catalog/leagues/config/`, with the by-law it cites; for a field hockey league, also [LEAGUE-RULES.md](LEAGUE-RULES.md) |
 | how a tie in the table is broken | `src/domain/standings/engine.ts` |
 | a team's name, colors or source ids | its league's file in `src/catalog/teams/registry/`; the school's address and mascot in `src/catalog/schools/` |
 | a wrong score, date or host | the sport's ledger in `src/domain/corrections/`, with a citation. Never a file in `data/` |

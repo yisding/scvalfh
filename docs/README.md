@@ -89,6 +89,19 @@ on a day, so their citations are not edited. Look them up here.
 | "Recruiting profiles" | [people/rosters.md](people/rosters.md); the rule is DATA-SOURCES §1.1 (j), in [data-sources/players.md](data-sources/players.md) |
 | "Sequoia's roster from the coach's sheet" | [research/soccer-and-basketball.md](research/soccer-and-basketball.md), the entry of 2026-12-19 |
 
+Only comments in the code cite these:
+
+| Cited as | Now |
+|---|---|
+| "Cloudflare Workers", "Start-up", "What the Worker ships", "How the sites deploy", "The vinext patch", "Deploy notes" | [deployment.md](deployment.md) |
+| "Local development", "Typecheck memory", "Tests" | [development.md](development.md) |
+| "Rolling a build to a new season", "Next-season bootstrap" | [season-rollover.md](season-rollover.md) |
+| "The NCVA league refresh", "The weekly volleyball roster check", "Turning the season over" | [operations/runbook.md](operations/runbook.md) |
+| "Known limitations" | [known-limitations.md](known-limitations.md) |
+| "JV games" | [jv-and-freshman.md](jv-and-freshman.md) |
+| "Hudl team pages" | [links-and-mascots.md](links-and-mascots.md#hudl-team-pages) |
+| "Elo-adjusted goals and points" | [ratings.md](ratings.md#elo-adjusted-goals-and-points) |
+
 ### Entries of the old README, by date
 
 All of these are bold entries in [research/soccer-and-basketball.md](research/soccer-and-basketball.md).

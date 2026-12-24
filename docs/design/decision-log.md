@@ -113,7 +113,7 @@
 grafts the ideas both judges flagged from `editorial` and `data-dense`, and resolves every
 weakness either judge named. Every weakness resolution is marked **[R-n]** and indexed in §13.
 
-**Verified stack in this repo** (`/home/yi/Code/scvalfh`): `next@16.4.6`,
+**Verified stack in this repo**: `next@16.4.6`,
 `tailwindcss@4.3.5`, React 19, TypeScript. Geist + Geist_Mono are present in
 `next/font/google`'s font data. No UI kit, no chart library — inline SVG and CSS only.
 One static JSON snapshot, rebuilt twice daily by cron (.github/workflows/update-data.yml).

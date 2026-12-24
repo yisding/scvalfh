@@ -123,7 +123,8 @@ On every pull request (`.github/workflows/ci.yml`):
   ([`scripts/checks/lib/copy-rules.ts`](scripts/checks/lib/copy-rules.ts));
 - the response contract over HTTP, and an accessibility pass in both themes at phone and desktop width.
 
-A data refresh runs the checks in `tests/refresh` on the files it fetched, and commits only if they pass.
+A data refresh runs the checks in `tests/refresh` on the files it fetched. A file they refuse is put back to its last good
+copy, and the rest is committed.
 
 ## Read next
 
@@ -131,7 +132,7 @@ A data refresh runs the checks in `tests/refresh` on the files it fetched, and c
 - [docs/development.md](docs/development.md): commands, environment variables, the kinds of test, how to write a comment
 - [docs/pipeline.md](docs/pipeline.md): how a run decides what to publish
 - [docs/standings.md](docs/standings.md) and [docs/LEAGUE-RULES.md](docs/LEAGUE-RULES.md): how a table is computed, and
-  each league's rules with citations
+  the rules of field hockey's leagues with citations
 - [docs/README.md](docs/README.md): everything else
 
 ## Sources
