@@ -84,7 +84,7 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-12-07', last: '2027-02-11' },
       official: {
         mode: 'none', scheduleUrl: AAA_SCHEDULE,
-        note: 'The AAA keeps its Division 2 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 2 teams from December 7, 2026 to February 11, 2027, the dates of the schedule’s double round robin of 12 games. The schedule has June Jordan forfeiting its first two and playing none of the rest, so each other team has one or two fewer games left than this table counts, and June Jordan has none.',
+        note: 'The AAA keeps its Division 2 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 2 teams from December 7, 2026 to February 11, 2027, the dates of the schedule’s double round robin of 12 games. The schedule has June Jordan forfeiting its first two and playing none of the rest, so each other team has one or two fewer games left than this table counts, and June Jordan has none. MaxPreps does not list every game on the schedule yet.',
       },
       // Read 2026-12-07: MaxPreps lists Ruth Asawa SOTA (as The Academy) in its Academic 1 table.
       maxprepsTeamCount: 6, maxprepsMissing: ['ruth-asawa-sota'], maxprepsExtraRows: {},

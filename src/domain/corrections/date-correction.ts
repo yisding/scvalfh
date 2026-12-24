@@ -28,13 +28,14 @@ export function pacificMidnightUtc(dateKey: string): string {
 /**
  * `game` on the day its fixture cites, and the citation: at the start the fixture gives, or, with none, at a time-TBA
  * local midnight and its UTC instant, consistent with every other time-TBA row. The result, sides and flags are
- * untouched; a league stamp whose own day the game has left reads 'rescheduled'. The same object with no override, or
- * where this one is already applied. With no start of its own the day alone says so: a school's calendar or a bracket
+ * untouched; a league stamp whose own day the game has left reads 'rescheduled'. The same object with no override, where
+ * this one is already applied, or where MaxPreps no longer has the start the override is for (`from`). With no start of its own the day alone says so: a school's calendar or a bracket
  * may since have given the game a time.
  */
 export function applyDateCorrection(game: Game, override: DateCorrection | undefined): Game {
   if (!override) return game;
   const applied = game.provenance.dateCorrection;
+  if (override.from !== undefined && !(applied?.maxprepsDateLocal ?? game.dateLocal).startsWith(override.from)) return game;
   const when =
     override.time === undefined
       ? { dateLocal: `${override.dateKey}T00:00:00`, dateUtc: pacificMidnightUtc(override.dateKey), dateKey: override.dateKey, isTimeTba: true }

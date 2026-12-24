@@ -271,6 +271,7 @@ const SOCCER_JV_CORRECTIONS: JvCorrections = {
     // (src/domain/games/cross-level.ts); Piedmont Hills' schedule has that day as "Milpitas (Scrimmage) 5pm/7pm", and
     // neither school lists a varsity game that day. A scrimmage is not a game.
     '25928dc0-6d17-4dc5-a075-ad3f7a0d9ad0': `Piedmont Hills v “Non JV Opponent”, Nov 17, 0-0: the JV half of Piedmont Hills’ scrimmage with Milpitas (${PIEDMONT_HILLS_SCHEDULE}: “Milpitas (Scrimmage) 5pm/7pm”), not a game`,
+    '338d97e1-dc0e-4bfa-a365-be26d84fa197': 'Overfelt at Evergreen Valley, Nov 23, 5-0: a scrimmage (MaxPreps’ own note on the row, “Pre-season scrimmage game”), not a game',
     // Second copies of a game, entered against another team.
     'b988705d-4b5d-47e4-996e-41724faa08b9': 'Mitty at “Non JV Opponent”, Dec 8 at Saint Francis’ field: a second copy of Mitty at Saint Francis that day (565598af, Mitty 1-0)',
     '2647e719-6a1f-4e0b-896d-b7642ab4810b': '“Fremont” at Andrew Hill, Dec 1: a second copy of Fremont at Andrew Hill that day (0916315a, Fremont 5-0), entered against another school called Fremont (03ae181a)',
@@ -322,6 +323,9 @@ const WCAL_BASKETBALL_JV_LEG = {
 
 const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
   excludedContestIds: {
+    '9eccee12-50bf-4c28-b28e-7c72ef9ac868': 'Westmoor at International, Nov 17: a scrimmage (MaxPreps’ own note on the row says so), not a game',
+    'ac8bd328-ce6f-4ca5-b380-af96b7b996e9': 'Wallenberg at International, Nov 19: a scrimmage (MaxPreps’ own note on the row says so), not a game',
+    '51fe8a94-450b-4857-bbe3-e8bdebe0b458': 'Hillsdale at Sacred Heart Prep, Nov 24, 39-35: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     // Second copies of a game, or a game entered against another school of a like name.
     'b5948603-fbfa-41c1-8742-ed51f3cc81a1': 'Serra at Bellarmine, Feb 5: a second copy of the same game at the same start (36b3e05e)',
     'de872f3d-2b18-4bf0-aac8-d0438ec0aae0': '“Live Oak” at Westmont, Dec 10 with no score: a second copy of Westmont v Live Oak at that hour (ffb7e654, Westmont 51-45), entered against another school called Live Oak (a983a09b)',
@@ -348,7 +352,7 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
     'f26a107d-548d-4db1-a565-111f5c34c752': {
       fromDateKey: '2027-02-03',
       dateKey: '2027-02-02',
-      source: 'The PCAL Mission schedule has North Salinas at Soledad on Tue Feb 2, JV at 5:30, as the game’s NFHS listing does',
+      source: 'the PCAL Mission schedule has North Salinas at Soledad on Tue Feb 2, JV at 5:30, as the game’s NFHS listing does',
     },
   },
   scoresWithheld: {
@@ -359,8 +363,19 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
   },
 };
 
+/** Matches of one division's schedule that MaxPreps has for the two JV teams alone. */
+const pcalJvMatches = (division: DivisionId, label: string, ids: readonly ContestId[]): NonNullable<JvCorrections['leagueGames']> =>
+  Object.fromEntries(ids.map((id) => [id, {
+    division,
+    source: `The PCAL’s ${label} volleyball schedule has the two schools that day; MaxPreps has no varsity match for it`,
+  }]));
+
 const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
   excludedContestIds: {
+    // Scrimmages. The varsity rows of the second and third evenings are rejected in the fixture ledger.
+    'ba2868ed-3757-4f6c-925e-98c20b03b07b': 'North Monterey County at Marina, Aug 21, 2-0: a scrimmage (MaxPreps’ own note on the row says so), not a match',
+    '2d541c3b-39ed-4688-b75b-07ac2424bc51': 'Rancho San Juan at Everett Alvarez, Aug 25, 2-0: a scrimmage, as MaxPreps’ note on the varsity row of that evening says (2c1b909d), not a match',
+    'd51cd1ef-eb89-4b59-b314-edc238ec00d3': 'Alisal at North Salinas, Aug 25: a scrimmage, as MaxPreps’ note on the varsity row of that evening says (22bde033), not a match',
     // Rows of a schedule since redrawn, never changed on MaxPreps and with no score.
     '5ac26a1b-ad1d-4e78-ba24-97b6e69e52a4': 'Willow Glen at Live Oak, Oct 22: both JV teams played other schools at that hour (7f5836cd, c6231554), and the pair’s two league matches were on Sep 22 and Oct 8',
     'b1166c81-2e17-4257-8d73-f559bd1d3660': 'Gunderson at Live Oak, Sep 15: the BVAL’s schedule has the pair on Oct 20 and Oct 26 only (b1e4532e, a3972ad1)',
@@ -368,10 +383,39 @@ const VOLLEYBALL_JV_CORRECTIONS: JvCorrections = {
   },
   opponentFixes: {},
   leagueGames: {
-    '456ef971-9a27-47cc-aff8-321a45794b09': {
-      division: 'cypress',
-      source: 'PCAL Cypress volleyball schedule: Pajaro Valley at Everett Alvarez, Tue Oct 20; MaxPreps has no varsity game for it',
-    },
+    ...pcalJvMatches('cypress', 'Cypress', [
+      '70c3b4cd-6c1b-4bba-8453-faa786a7988e',
+      'dd6275d7-0f35-4ac2-acf4-a932e08cdfd9',
+      'b78a6e54-fa96-4b0c-a636-feb43fdc5f4d',
+      '02976b0c-66b1-404c-af1d-19549bad34d0',
+      '263565c5-5b10-4332-be32-85d1c6731724',
+      '612f89eb-4e28-49d6-956e-740b149c8650',
+      '1664ac01-7b94-4d22-baf0-50f76017feff',
+      '12962514-67bf-4707-86e6-849777295ccd',
+      '52dce80a-dccd-4237-9d8d-ee7436f7be85',
+      'dfc9fc79-da7c-4ab5-bdc9-40328e3b7906',
+      '7b1b2090-2bee-4f5c-96f7-44bb123c0c4c',
+      'eed546b1-6443-450e-aefd-7ce39cb97539',
+      'be58f024-18f2-4a03-aa68-adc064f63f6f',
+      'b7f69d29-40cd-4b50-ab87-de5dcf5f933b',
+      '95b4483e-f6c1-44bf-b52e-48c1499e4b65',
+      'c0191406-f3ee-470b-85ba-053e672ad6b0',
+      'f9de0146-b1cf-4813-a99c-006441f11d51',
+      '15b00f55-b50c-4a2e-8d65-423467302d1d',
+      '980bf0a2-5a55-4b03-a759-80a0f1ad59ee',
+      '456ef971-9a27-47cc-aff8-321a45794b09',
+      'dffcdc8d-5e94-480c-b7be-5c69b8bec6c8',
+      'd68e9477-f239-4de7-84a9-6757ba0eec49',
+      'e619580e-201f-435b-89a9-6aaad4405260',
+      '5f2531a7-6c4b-49ee-9675-9ed20cf9041c',
+      '5b406198-3b32-4362-817a-eb5528e07118',
+      'd2b11046-8874-4fa2-b78f-024da5d06296',
+    ]),
+    ...pcalJvMatches('mission', 'Mission', [
+      'f41c4a16-16cf-4281-bfcd-36cddaf473fb',
+      'be26ed88-f409-4bb5-bcad-7b35dd6fae66',
+      'f03ad47a-5bcc-45d0-9ab0-af373d983832',
+    ]),
   },
 };
 
@@ -399,6 +443,12 @@ export const FRESHMAN_CORRECTIONS: JvCorrections = {
     'field-hockey': {},
     soccer: {},
     basketball: {
+      // Scrimmages: before Nov 19 the CCS calendar (src/catalog/sports/basketball.ts) allows nothing else, and Ann
+      // Sobrato's ticket pages call both of its games one.
+      '5d582028-c70d-4222-8bbb-75fbb43040b0': 'South San Francisco at Woodside, Nov 17: a scrimmage (MaxPreps’ own note on the row says so), not a game',
+      '7a0747cc-b8e7-403f-8dd4-a28e97625ea8': 'Los Altos at Gunn, Nov 17, with no score: the CCS calendar allows only scrimmages before Nov 19',
+      '0b93f378-59c5-4c71-bf91-ad8f73360d01': 'Watsonville at Ann Sobrato, Nov 17: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
+      '86cf4a02-64e8-4bd9-af4e-2f8278163e28': 'Westmont at Ann Sobrato, Nov 21: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
       '3752a404-1c5f-4b35-8deb-60834baeb7e9': 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',
     },
     volleyball: {},

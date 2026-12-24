@@ -19,7 +19,7 @@ const ONE = '00000000-0000-4000-8000-00000000c001';
 const OTHER = '00000000-0000-4000-8000-00000000c002';
 const SEASON = '26-27';
 
-const hosted = (slug: string | null, text: string | null = null, contestId = OTHER) => ({ contestId, home: { slug }, venue: { text } });
+const hosted = (slug: string | null, text: string | null = null, contestId = OTHER) => ({ contestId, site: 'home' as const, home: { slug }, venue: { text } });
 
 const TABLE: OffCampusTable = {
   notes: {
@@ -95,6 +95,10 @@ describe('offCampusProblems', () => {
     ]);
     expect(offCampusProblems([...answering.slice(0, 4), hosted('gunn', 'Gunn HS', ONE)], TABLE, SEASON)).toEqual([
       `mistakenNotes: ${ONE} has another host or note`,
+    ]);
+    // The first game made neutral: its page names no school, so the entry does nothing.
+    expect(offCampusProblems([{ ...answering[0], site: 'neutral' }, ...answering.slice(1)], TABLE, SEASON)).toEqual([
+      'notes: no fremont home game has the note "@ gunn hs"',
     ]);
   });
 });

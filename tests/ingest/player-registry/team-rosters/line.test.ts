@@ -115,16 +115,16 @@ describe('what a line shows', () => {
   });
 
   it("the official name read from the other list where it spells it so, and a last name of two words kept whole", () => {
-    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Zuri Stclair', official: 'Zuri St. Clair', basis: 'the player says so' }] as PlayerIdentity['names'];
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Ivy Stvrain', official: 'Ivy St. Vrain', basis: 'the player says so' }] as PlayerIdentity['names'];
     const { varsity } = publish({
-      varsity: [row('Zuri Stclair', { jersey: '7' }), row('Cy Park')],
-      listed: [{ firstName: 'Zuri', lastName: 'St. Clair', position: null }, { firstName: 'Cy', lastName: 'Park', position: null }],
+      varsity: [row('Ivy Stvrain', { jersey: '7' }), row('Cy Park')],
+      listed: [{ firstName: 'Ivy', lastName: 'St. Vrain', position: null }, { firstName: 'Cy', lastName: 'Park', position: null }],
       names,
     });
     expect(varsity.record).toBe('maxpreps');
-    const zuri = varsity.players[0];
-    expect(zuri).toMatchObject({ name: 'Zuri St. Clair', firstName: 'Zuri', lastName: 'St. Clair', listedAs: 'Zuri Stclair' });
-    expect(zuri.from.name).toEqual({ src: 'school-roster', url: SCHOOL });
+    const ivy = varsity.players[0];
+    expect(ivy).toMatchObject({ name: 'Ivy St. Vrain', firstName: 'Ivy', lastName: 'St. Vrain', listedAs: 'Ivy Stvrain' });
+    expect(ivy.from.name).toEqual({ src: 'school-roster', url: SCHOOL });
   });
 
   it("the official name read from the varsity page of a row the overlay moved to JV, the school's JV list spelling it otherwise", () => {
@@ -137,15 +137,15 @@ describe('what a line shows', () => {
   });
 
   it("MaxPreps' own spelling is listedAs where the school's list, which is the list of record, spells the name as shown", () => {
-    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Zuri Stclair', official: 'Zuri St. Clair', basis: 'the player says so' }] as PlayerIdentity['names'];
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Ivy Stvrain', official: 'Ivy St. Vrain', basis: 'the player says so' }] as PlayerIdentity['names'];
     const { jv } = publish({
       varsity: [row('Zed Quay')],
-      jv: [row('Zuri Stclair', { jersey: '4' }), row('Bea Ortiz', { jersey: '5' })],
-      schoolJv: [{ name: 'Zuri St. Clair' }, { name: 'Bea Ortiz' }, { name: 'Cy Park' }],
+      jv: [row('Ivy Stvrain', { jersey: '4' }), row('Bea Ortiz', { jersey: '5' })],
+      schoolJv: [{ name: 'Ivy St. Vrain' }, { name: 'Bea Ortiz' }, { name: 'Cy Park' }],
       names,
     });
     expect(jv.record).toBe('school');
-    expect(jv.players.map((l) => [l.name, l.listedAs])).toEqual([['Zuri St. Clair', 'Zuri Stclair'], ['Bea Ortiz', null], ['Cy Park', null]]);
+    expect(jv.players.map((l) => [l.name, l.listedAs])).toEqual([['Ivy St. Vrain', 'Ivy Stvrain'], ['Bea Ortiz', null], ['Cy Park', null]]);
   });
 
   it("the official name read from the season's JV page where the varsity list cuts the last name to its initial (Wilcox, PR #313 review)", () => {

@@ -18,7 +18,7 @@ import type { CifssConflictRow, DivisionHealth, LeagueHealth } from '../../../mo
 import type { Snapshot } from '../../../model/snapshot';
 import { applyDateCorrection } from '../../corrections/date-correction';
 import { applyHostCorrection } from '../../corrections/host-correction';
-import { EXCLUSIONS, LEDGER_VIEW } from '../../corrections/ledger';
+import { EXCLUSIONS, LEDGER_VIEW, rejectionOf } from '../../corrections/ledger';
 import { byDateThenId } from '../../games/game-order';
 import { withDuplicateUrls } from '../../games/game-urls';
 import { ccsBracketGames } from '../../postseason/ccs-bracket-games';
@@ -90,7 +90,7 @@ function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; no
   for (const id of [g.home.teamId, g.away.teamId]) {
     if (id !== null && id in EXCLUSIONS.ghostTeamIds) return { reason: 'ghost-team', note: EXCLUSIONS.ghostTeamIds[id] };
   }
-  const why = EXCLUSIONS.rejected[g.contestId];
+  const why = rejectionOf(g);
   return why === undefined ? null : { reason: 'excluded-by-config', note: why };
 }
 

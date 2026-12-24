@@ -87,7 +87,7 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
     },
     // The PAL's Ocean schedule (src/catalog/leagues/config/basketball/pal.ts cites it) has both South San Francisco v
     // Jefferson games; MaxPreps has neither, and has Jefferson's opponent of Feb 5 as "Non Varsity Opponent" (48be38b3, in
-    // `rejected`). When MaxPreps names the opponent on that row, both the rejection and the Feb 5 listing go.
+    // `standIns`): once MaxPreps names the opponent on that row, the row is the game and the listing gives way to it.
     {
       dateKey: '2027-01-15',
       home: 'south-san-francisco',
@@ -125,6 +125,37 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
       },
     },
+    // The AAA's schedule has all 13 of each Division 1 team's games, and MaxPreps every one but this.
+    {
+      dateKey: '2027-01-15',
+      home: 'oconnell',
+      away: 'kipp-sf',
+      sources: {},
+      listing: {
+        time: '17:30',
+        goals: null,
+        forfeitBy: null,
+        otPeriods: 0,
+        from: 'derived',
+        reportedOn: '2026-12-24',
+        note: 'On the AAA’s schedule; MaxPreps does not list the game',
+        source: 'The AAA’s boys basketball schedule (as of Dec 22, 2026) has KIPP at O’Connell at 5:30; MaxPreps lists no such game',
+        url: 'https://docs.google.com/spreadsheets/d/1h1MQxPAbtXUD-RFhWUPbFZvzyzoS0tQL-KGZbOOsAkI/edit',
+      },
+    },
+    // The WBAL's schedule has Crystal Springs at Priory once, on Feb 16, a day neither school has a time or a JV game
+    // for. MaxPreps has both levels on Feb 2 with times and streams, and the row for Feb 16 unchanged since July.
+    {
+      dateKey: '2027-02-02',
+      home: 'priory',
+      away: 'crystal-springs',
+      sources: {
+        maxpreps: '995e5998-086c-4b98-b591-4cc40e6b6ced',
+        maxprepsDuplicates: {
+          '8d47b524-de9a-485b-accf-24b89a4c63d1': 'Crystal Springs at Priory, Feb 16 with no time: the earlier day of their one WBAL game, now on Feb 2 at both levels (995e5998)',
+        },
+      },
+    },
     // St. Francis has two Mission rows each for its games with Monte Vista Christian and at Alisal that the PCAL's
     // schedule has once. St. Francis entered the Jan 12 game on Dec 22, 2026, and the NFHS Network has it on the school's
     // channel that night; the pair's other game, on Feb 3, is at Monte Vista Christian. The row for the Jan 13 game there
@@ -160,6 +191,7 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       sources: { maxpreps: 'f25cff42-9713-4897-84fb-808d878f7bcb' },
       date: {
         time: '15:30',
+        from: '2026-12-05T03:30',
         source: 'MaxPreps has 3:30 AM, an afternoon start entered as morning: the tournament’s other games that day start at 12:30, 2:00 and 5:00 PM',
       },
     },
@@ -170,6 +202,7 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       sources: { maxpreps: 'd2a51d06-7686-4a09-aec3-27138937c086' },
       date: {
         time: '18:30',
+        from: '2026-12-11T06:30',
         source: 'MaxPreps has 6:30 AM, an evening start entered as morning: the tournament’s other games that day start at 5:00 and 7:00 PM',
       },
     },
@@ -198,7 +231,7 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       away: 'ruth-asawa-sota',
       sources: {},
       listing: {
-        time: null,
+        time: '17:30',
         goals: { 'june-jordan': 0, 'ruth-asawa-sota': 1 },
         forfeitBy: 'june-jordan',
         otPeriods: 0,
@@ -265,7 +298,8 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
     },
     // The two Mission games of Rancho San Juan and St. Francis. The PCAL's schedule has the first at St. Francis and the
     // second a day later than MaxPreps, at Rancho San Juan; the NFHS Network has the first on St. Francis' channel, and
-    // Rancho San Juan has a ticket for the second (and one for the first). Read 2026-12-24.
+    // Rancho San Juan has a ticket for the second. Its ticket for the first is for its own gym too, so the page does not
+    // link it (data/broken-links.json). Read 2026-12-24.
     {
       dateKey: '2027-01-05',
       home: 'st-francis-watsonville',
@@ -283,7 +317,8 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       sources: { maxpreps: 'eb7f0479-687f-4322-897a-ec71753c822b' },
       date: {
         time: '19:00',
-        source: 'The PCAL’s Mission schedule has the game on Wed Jan 27, varsity at 7:00 PM, and Rancho San Juan’s ticket is for Jan 27 too; MaxPreps dates it Jan 26',
+        from: '2027-01-26T19:00',
+        source: 'the PCAL’s Mission schedule has the game on Wed Jan 27, varsity at 7:00 PM, and Rancho San Juan’s ticket is for Jan 27 too; MaxPreps dates it Jan 26',
       },
       host: {
         source: 'The PCAL’s Mission schedule has St. Francis at Rancho San Juan on Jan 27, and the ticket is Rancho San Juan’s own, for its gym; MaxPreps lists St. Francis as host',
@@ -467,6 +502,17 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       neutral: {
         source: 'A tournament game at Lynbrook High School, as MaxPreps’ own location note says (“Lynbrook HS (San Jose) Tournament”); MaxPreps lists Dublin as host',
         url: mp('ca/basketball/game/dublin-vs-homestead-cupertino/12-11-2026', 'f53fff6d-b2a2-476a-9a7a-c02ddbaa6b14'),
+      },
+    },
+    // The note on Woodside's game of the next day puts the tournament at Liberty High School.
+    {
+      dateKey: '2026-12-11',
+      home: 'woodside',
+      away: 'heritage',
+      sources: { maxpreps: 'f161eab1-d4ca-4d8f-87f1-b435654a63b4' },
+      neutral: {
+        source: 'A Stonebarger Tournament game, as MaxPreps’ own location note says (“Stonebarger Tourney”); MaxPreps lists Woodside as host',
+        url: mp('ca/basketball/game/heritage-brentwood-vs-woodside/12-11-2026', 'f161eab1-d4ca-4d8f-87f1-b435654a63b4'),
       },
     },
     {
@@ -894,20 +940,21 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
     },
   ],
   rejected: {
-    // "Varsity Opponent" is MaxPreps' stand-in for a varsity team it is not told (src/domain/games/cross-level.ts).
-    'c9979302-9b5f-40c0-afd7-e61bde6c56f0': 'Varsity Opponent at Silicon Valley International with no date: an empty slot, which MaxPreps stores as Jan 1, 1900',
     // The CCS calendar (src/catalog/sports/basketball.ts): scrimmages from Nov 16, sportsmanship games from Nov 19,
     // contests from Nov 23.
     '509d0eeb-c532-415b-9e40-140e72a224c1': 'El Camino at Woodside, Nov 18: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     'ed0d0a77-5a73-459d-bc42-5623eb2781d1': 'Los Altos at Woodside, Nov 16, with no score: the CCS calendar allows only scrimmages before Nov 19',
     '0a84edba-5bc4-43bb-a330-df45f945f00b': 'Los Altos at Gunn, Nov 17, with no score: the CCS calendar allows only scrimmages before Nov 19',
-    // The two games' listings are above.
-    '48be38b3-81d2-48b4-876c-6dbf95538a47': 'Jefferson v “Non Varsity Opponent”, Feb 5 at a place to be announced: the PAL’s schedule has South San Francisco v Jefferson that night',
     // The AAA's schedule as of Dec 22, 2026. Lincoln's own copy of the Jan 29 row (eadec33e) is deleted on MaxPreps.
     '9b16c1f0-4d4e-44f4-8876-df3b173737eb': 'Lincoln at Mission, Jan 29: the AAA’s schedule has Wallenberg at Mission at that hour (72e71112) and Lincoln and Mission only on Jan 8 and Feb 12',
     '93b2526f-0c39-42fe-bc64-b7d31cf7d171': 'June Jordan’s Jan 7 game with Burton: the AAA’s schedule marks every June Jordan game after its two forfeits as off',
     'f83713ae-95e0-481b-883f-240edbd3406a': 'June Jordan’s Jan 13 game at Sterne: the AAA’s schedule marks every June Jordan game after its two forfeits as off',
     '1c63347a-9ab2-47b4-9658-082b768a1354': 'June Jordan’s Feb 2 game at Burton: the AAA’s schedule marks every June Jordan game after its two forfeits as off',
     '33bd1e7c-8f9d-4262-b302-e7cd034403b8': 'June Jordan’s Feb 8 game with Sterne: the AAA’s schedule marks every June Jordan game after its two forfeits as off',
+  },
+  standIns: {
+    'c9979302-9b5f-40c0-afd7-e61bde6c56f0': 'Varsity Opponent at Silicon Valley International with no date: an empty slot, which MaxPreps stores as Jan 1, 1900',
+    // The game's listing is above.
+    '48be38b3-81d2-48b4-876c-6dbf95538a47': 'Jefferson v “Non Varsity Opponent”, Feb 5 at a place to be announced: the PAL’s schedule has South San Francisco v Jefferson that night',
   },
 };

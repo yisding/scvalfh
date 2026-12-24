@@ -309,7 +309,9 @@ export const VOLLEYBALL_LEDGER: FixtureLedger = {
         url: 'https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gam28fb634384',
       },
     },
-    // The PCAL's Gabilan schedule has Carmel at Pacific Grove on Oct 1 too.
+    // The PCAL's Gabilan schedule has Carmel at Pacific Grove on Oct 1 too. It has the return match, Oct 26, at Carmel,
+    // where MaxPreps has that one's varsity and JV rows at Pacific Grove (52da8127, e4c00068), with no stream or ticket to
+    // settle it: left as MaxPreps has it.
     {
       dateKey: '2026-10-01',
       home: 'pacific-grove',

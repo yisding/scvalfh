@@ -711,6 +711,19 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
     expect([moved.dateLocal, moved.dateUtc, moved.dateKey, moved.isTimeTba]).toEqual(['2026-11-02T18:15:00', '2026-11-03T02:15:00Z', '2026-11-02', false]);
   });
 
+  it('holds a day cited against a start of MaxPreps’ only while MaxPreps still has that start', () => {
+    const plain = normalizeGames(rows, { fetchedAt: at, dates: {} }).games.find((g) => g.contestId === id)!;
+    const cited = { dateKey: '2026-09-28', time: '18:15', from: '2026-09-25T16:00', source: 'the Section has it on Sep 28' };
+    const g = applyDateCorrection(plain, cited);
+    expect([g.dateLocal, g.provenance.dateCorrection?.maxprepsDateLocal]).toEqual(['2026-09-28T18:15:00', '2026-09-25T16:00:00']);
+    expect(applyDateCorrection(g, cited), 'a stored game keeps it').toBe(g);
+    // MaxPreps moves its row again, or takes the correction itself: the row's own start is the game's.
+    for (const dateLocal of ['2026-10-02T16:00:00', '2026-09-28T18:15:00']) {
+      const since = { ...plain, dateLocal, dateKey: dateLocal.slice(0, 10) };
+      expect(applyDateCorrection(since, cited)).toBe(since);
+    }
+  });
+
   it('leaves a time a calendar has since given a game whose fixture cites a day and no start', () => {
     const stored = normalizeGames(rows, { fetchedAt: at, dates }).games.find((g) => g.contestId === id)!;
     const timed = { ...stored, dateLocal: '2026-09-29T16:00:00', dateUtc: '2026-09-29T23:00:00Z', isTimeTba: false };

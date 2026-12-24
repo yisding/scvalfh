@@ -19,6 +19,7 @@ type Modules = {
   classify: typeof import('../../../src/domain/games/classify');
   leagues: typeof import('../../../src/catalog/leagues/leagues');
   teams: typeof import('../../../src/catalog/teams/teams');
+  crossLevel: typeof import('../../../src/domain/games/cross-level');
   slugs: typeof import('../../../src/domain/games/game-slug');
   builder: typeof import('../../support/game-builder');
 };
@@ -38,6 +39,7 @@ beforeAll(async () => {
     classify: await import('../../../src/domain/games/classify'),
     leagues: await import('../../../src/catalog/leagues/leagues'),
     teams: await import('../../../src/catalog/teams/teams'),
+    crossLevel: await import('../../../src/domain/games/cross-level'),
     slugs: await import('../../../src/domain/games/game-slug'),
     builder: await import('../../support/game-builder'),
   };
@@ -103,7 +105,10 @@ describe('the basketball fixture ledger', () => {
     const [first, second] = ['b38fe612-8ffa-4c82-b26c-9bff0fa09b10', 'eb7f0479-687f-4322-897a-ec71753c822b'];
     expect(byContest.get(first)).toMatchObject({ dateKey: '2027-01-05', home: 'st-francis-watsonville', away: 'rancho-san-juan' });
     expect(byContest.get(second)).toMatchObject({ dateKey: '2027-01-27', home: 'rancho-san-juan', away: 'st-francis-watsonville' });
-    const listed = m.builder.game({ home: 'st-francis-watsonville', away: 'rancho-san-juan', date: '2027-01-26', status: 'scheduled', contestId: second });
+    const listed = {
+      ...m.builder.game({ home: 'st-francis-watsonville', away: 'rancho-san-juan', date: '2027-01-26', status: 'scheduled', contestId: second }),
+      dateLocal: '2027-01-26T19:00:00',
+    };
     const g = m.hosts.applyHostCorrection(m.dates.applyDateCorrection(listed, m.ledger.LEDGER_VIEW.dates[second]));
     expect([g.dateLocal, g.home.slug, g.site]).toEqual(['2027-01-27T19:00:00', 'rancho-san-juan', 'home']);
     expect(g.provenance).toMatchObject({ dateCorrection: { maxprepsDateLocal: listed.dateLocal }, hostCorrection: { maxprepsHome: 'st-francis-watsonville', url: hosts[second].url } });
@@ -127,14 +132,32 @@ describe('the basketball fixture ledger', () => {
       ['2027-01-15T19:45:00', 'south-san-francisco', 'home', 'scheduled', 'ocean'],
       ['2027-02-05T19:45:00', 'south-san-francisco', 'neutral', 'scheduled', 'ocean'],
     ]);
-    // The row MaxPreps has for the second is Jefferson's, against no school.
-    expect(m.ledger.LEDGER_VIEW.rejected['48be38b3-81d2-48b4-876c-6dbf95538a47']).toMatch(/“Non Varsity Opponent”, Feb 5/);
+    // The row MaxPreps has for the second is Jefferson's, against no school: it is dropped until MaxPreps names one.
+    const row = m.builder.game({ home: 'jefferson', away: 'south-san-francisco', date: '2027-02-05', status: 'scheduled', contestId: '48be38b3-81d2-48b4-876c-6dbf95538a47' });
+    expect(m.ledger.rejectionOf({ ...row, away: { ...row.away, teamId: m.crossLevel.NON_VARSITY_OPPONENT_ID, slug: null } })).toMatch(/“Non Varsity Opponent”, Feb 5/);
+    expect(m.ledger.rejectionOf(row)).toBeUndefined();
+  });
+
+  it('lists KIPP San Francisco at O’Connell from the AAA’s schedule, a Division 1 game', () => {
+    const listed = m.ledger.LEDGER_VIEW.listed.filter((a) => a.away === 'kipp-sf');
+    const games = listed.map((a) => m.added.addedGame(a, '2026-12-24T15:00:00.000Z')!);
+    expect(games.map((g) => [g.dateLocal, g.home.slug, g.site, g.status, g.countsFor])).toEqual([
+      ['2027-01-15T17:30:00', 'oconnell', 'home', 'scheduled', 'aaa-d1'],
+    ]);
+  });
+
+  it('keeps one of the two rows for Crystal Springs at Priory, which the WBAL’s schedule has once: the one with a time', () => {
+    const { duplicates, byContest } = m.ledger.LEDGER_VIEW;
+    expect(duplicates['8d47b524-de9a-485b-accf-24b89a4c63d1']).toBe('995e5998-086c-4b98-b591-4cc40e6b6ced');
+    expect(byContest.get('995e5998-086c-4b98-b591-4cc40e6b6ced')).toMatchObject({ dateKey: '2027-02-02', home: 'priory', away: 'crystal-springs' });
   });
 
   it('reads the two morning starts as the afternoon and evening ones they are', () => {
     const start = (id: string) => {
       const f = m.ledger.LEDGER_VIEW.byContest.get(id)!;
-      return m.dates.applyDateCorrection(m.builder.game({ home: f.home, away: f.away, date: f.dateKey, league: false, contestId: id }), m.ledger.LEDGER_VIEW.dates[id]).dateLocal;
+      const cited = m.ledger.LEDGER_VIEW.dates[id];
+      const row = m.builder.game({ home: f.home, away: f.away, date: f.dateKey, league: false, contestId: id });
+      return m.dates.applyDateCorrection({ ...row, dateLocal: `${cited.from}:00` }, cited).dateLocal;
     };
     expect(start('f25cff42-9713-4897-84fb-808d878f7bcb')).toBe('2026-12-05T15:30:00');
     expect(start('d2a51d06-7686-4a09-aec3-27138937c086')).toBe('2026-12-11T18:30:00');

@@ -929,7 +929,7 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   - MaxPreps rows naming the wrong school, a reschedule's leftover row, and a stale Palomar row: left out
     or corrected in `src/domain/levels/jv-corrections.ts` (each entry names its evidence). Every correction is by
     contest id and reported unused once MaxPreps changes the row.
-  - MaxPreps rows with the two schools' sides the wrong way round (read 2026-12-24): 170 JV games and 3 freshman ones, by
+  - MaxPreps rows with the two schools' sides the wrong way round (read 2026-12-24): 169 JV games and 1 freshman one, by
     the game's NFHS channel, the league's schedule or the school's ticket page ([The host](../jv-and-freshman.md#jv-standings),
     `src/domain/levels/level-host-fixes.ts`).
   - **York** (MaxPreps e9a91bc8, si.com JV 456850 "York Falcons Junior Varsity", Monterey, linking

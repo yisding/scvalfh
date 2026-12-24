@@ -1,5 +1,6 @@
 /** Boys basketball's entries in the off-campus table (./shape.ts). Read 2026-12-24. */
 
+import type { ContestId } from '../../model/ids';
 import { aaaGames } from './aaa';
 import { mountainViewAtLosAltos } from './mountain-view';
 import type { OffCampusTable } from './shape';
@@ -7,30 +8,31 @@ import type { OffCampusTable } from './shape';
 /** The AAA's varsity schedule as of Dec 22, 2026: KIPP San Francisco, Sterne and Wallenberg host at halls in the city. */
 const AAA_SCHEDULE = 'https://docs.google.com/spreadsheets/d/1h1MQxPAbtXUD-RFhWUPbFZvzyzoS0tQL-KGZbOOsAkI/edit';
 
+/** Salinas High School's freshman tournament of Dec 3-5 and JV tournament of Dec 10-12: each game's NFHS event. */
+const atSalinas = (events: Readonly<Record<ContestId, string>>): OffCampusTable['games'] =>
+  Object.fromEntries(Object.entries(events).map(([id, event]) => [id, {
+    at: 'salinas',
+    source: 'The NFHS Network has this game on Salinas High School’s channel, as a tournament game',
+    url: `https://www.nfhsnetwork.com/events/salinas-high-school-salinas-ca-2/${event}`,
+  }]));
+
 export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
   notes: {
     'apostles-lutheran': { '@ herman intermediate 5955 blossom ave. san jose': { place: 'Herman Intermediate School' } },
     aptos: {
       // The day before, the same tournament's bracket has Aptos at Gilroy.
       '3rd and final game of gilroy tournament': 'gilroy',
-      'carmel high school': 'carmel',
       'gilroy high school': 'gilroy',
     },
     aragon: { 'game site: james lick hs': 'james-lick', 'game site: palo alto hs': 'palo-alto' },
-    bellarmine: {
-      'san leandro high school': { place: 'San Leandro High School' },
-      'simply basketball showcase @ san leandro hs': { place: 'San Leandro High School' },
-    },
     branham: { 'santa teresa high school': 'santa-teresa' },
     burlingame: { 'mills high school': 'mills' },
     capuchino: { '@ aragon high school': 'aragon' },
     carlmont: { '@ m-a': 'menlo-atherton' },
-    carmel: { 'pacific grove high school': 'pacific-grove' },
     ceiba: { '@ moreland notre dame': { place: 'Moreland Notre Dame School' }, 'watsonville high school, gym #2': 'watsonville' },
     chartwell: { '@monterey sports center': { place: 'Monterey Sports Center' } },
     'chesterton-st-james': { '@ nativity school 1250 laurel st. menlo park': { place: 'Nativity School, Menlo Park' } },
     'cindy-avitia': {
-      '@ kipp esperanza': 'kipp-esperanza',
       '@ overfelt hs 1835 cunningham ave. san jose': 'overfelt',
       'overfelt gym': 'overfelt',
       'overfelt gym - • 1835 cunningham ave, san jose…': 'overfelt',
@@ -71,16 +73,14 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
     // The NFHS Network has the game on Pajaro Valley's own channel.
     'pajaro-valley': { 'north salinas high school': null },
     palma: { 'salinas high school': 'salinas' },
-    riordan: { 'ohlone college': { place: 'Ohlone College' }, 'salesian hs - richmond': { place: 'Salesian High School, Richmond' } },
     'sacred-heart-cathedral': { usf: { place: 'University of San Francisco' } },
     salinas: { 'hollister high school': 'hollister' },
     saratoga: { 'los altos high school-los altos': 'los-altos' },
-    serra: { 'acalanes hs': { place: 'Acalanes High School' } },
     'sf-christian': {
       'all games played at pacific bay high school': 'pacific-bay-christian',
       'pacific bay christian': 'pacific-bay-christian',
     },
-    sobrato: { 'gilroy high school (bob hagen tournament)': 'gilroy', 'gilroy high school (bob hagen tournamwnt': 'gilroy' },
+    sobrato: { 'gilroy high school (bob hagen tournamwnt': 'gilroy' },
     'south-san-francisco': { 'el camino high school-south san francisco': 'el-camino-ssf' },
     // A church's gym; the note does not say which.
     sterne: { 'greek orthodox': null },
@@ -113,6 +113,26 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
         'The NFHS Network has this game on Menlo-Atherton High School’s channel, on a day of the Menlo-Atherton JV Tournament both teams played in',
       url: 'https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam62949ee4a7',
     },
+    ...atSalinas({
+      '1f0d41c4-3f35-4564-bb80-2ecb446f2a17': 'game7729396df',
+      'c57ece51-aef0-4d8a-9ca4-18061b40432f': 'gam02894f3749',
+      'a943a4ae-cd7d-41a4-a0f2-87d866990248': 'gam22c7ff797b',
+      '62a36de4-6781-4c1a-a44c-ea3308447a58': 'gamd75771ec86',
+      'c2d63c0e-1979-4bc9-bf78-6601b1a2ad63': 'gam21d7bca52d',
+      '12d1c80b-bf71-4f11-9123-ad627d5bf8a8': 'gam099687071e',
+      '6280f8d4-01e8-4ad4-9d7c-02163c1e1df8': 'gamfd397ff362',
+      '31964bb1-e491-4f76-8d82-0e5154515195': 'gam7393662125',
+      '7b1449ab-2416-42b7-a31d-6977c216003e': 'gam3debc8a24e',
+      'ec98535c-0c1c-4ce1-9cf2-bce3f867e963': 'gamf8950d9f47',
+      'd94f9f57-2b30-4768-ba58-51126aa91cf6': 'gam6290f27f6b',
+      '01db72a4-c979-4a34-bef3-bcd07d203b67': 'gam4fe4034069',
+    }),
+    // The varsity game and the JV game before it, the only league game MaxPreps has at Jefferson's gym.
+    ...Object.fromEntries(['4ab55d69-8bc8-4baa-9fa1-1e1df29aebce', '4b541835-6b72-46ed-a44c-3041e071eaaa'].map((id) => [id, {
+      at: null,
+      source: 'The PAL’s schedule has the place of this game still to be announced',
+      url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
+    }])),
     // A Saturday's freshman games are all at one school, another each week; MaxPreps has Gunn in two at this hour.
     '6ebb4224-1a40-4980-8971-d24d647a6969': {
       at: null,

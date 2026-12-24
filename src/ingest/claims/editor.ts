@@ -24,20 +24,20 @@ export function editorClaims(ledger: FixtureLedger, fetchedAt: string): EditorCl
   return ledger.fixtures.map((fixture) => ({ ref: fixtureKey(fixture), seenAt: fetchedAt, fixture }));
 }
 
-/** The slices of the ledger whose fixtures are `claims` and whose rejected rows are `rejected`: ledgerView of that ledger. */
-export function editorView(claims: readonly EditorClaim[], rejected: FixtureLedger['rejected']): EditorView {
-  return ledgerView({ fixtures: claims.map((c) => c.fixture), rejected });
+/** The slices of the ledger whose fixtures are `claims` and whose dropped rows are `ledger`'s: ledgerView of that ledger. */
+export function editorView(claims: readonly EditorClaim[], ledger: Pick<FixtureLedger, 'rejected' | 'standIns'>): EditorView {
+  return ledgerView({ fixtures: claims.map((c) => c.fixture), rejected: ledger.rejected, standIns: ledger.standIns });
 }
 
-/** What applyExclusions drops: the ghost teams' contests (DATA_QUALITY) and the editor's rejected and duplicate rows. */
+/** What applyExclusions drops: the ghost teams' contests (DATA_QUALITY) and the editor's dropped rows. */
 export function exclusionsOf(view: EditorView): Exclusions {
-  return { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: view.rejected };
+  return { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: view.rejected, standIns: view.standIns };
 }
 
 /** A ledger (default: this build's) as the editor's claims and their view, stamped `fetchedAt`. */
 export function ledgerEditor(fetchedAt: string, ledger: FixtureLedger = LEDGER): { claims: EditorClaim[]; view: EditorView } {
   const claims = editorClaims(ledger, fetchedAt);
-  return { claims, view: editorView(claims, ledger.rejected) };
+  return { claims, view: editorView(claims, ledger) };
 }
 
 /**

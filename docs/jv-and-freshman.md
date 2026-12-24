@@ -231,8 +231,9 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Cupertino of Sep 9 to Sep 11 (Homestead's weekly update). Basketball moves one, North Salinas at Soledad, from Feb 3 to
   Feb 2, by the PCAL's schedule and the game's NFHS listing, and withholds one score (`scoresWithheld`): MaxPreps' 42-21
   for Summit Shasta at South San Francisco of Dec 19 is of the first two quarters.
-  Basketball leaves out 9 rows, girls soccer 8 and volleyball 3: second copies, a game entered against a school of a
-  like name, and rows left over from a schedule since redrawn. Harbor's girls soccer game with "Fremont" of Dec 19,
+  Basketball leaves out 13 rows (and 5 freshman ones), girls soccer 9 and volleyball 6: second copies, a game entered
+  against a school of a like name, rows left over from a schedule since redrawn, and scrimmages, by MaxPreps' note, a
+  school's ticket or a day before the season's first. Harbor's girls soccer game with "Fremont" of Dec 19,
   entered against another school of the name, is Fremont's.
   Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
@@ -243,9 +244,9 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.
 - **The host** (`src/domain/levels/level-host-fixes.ts`, by contest id, applied first of the corrections by
-  `src/domain/levels/level-hosts.ts`): 170 JV games are at the other of the two schools than MaxPreps lists (read
-  2026-12-24): 130 in volleyball, 36 in field hockey, 3 in girls soccer and 1 in basketball, besides 3 freshman basketball
-  games. A stream is on the channel of the school that hosts and a school sells the tickets of its own gate, so either
+  `src/domain/levels/level-hosts.ts`): 169 JV games are at the other of the two schools than MaxPreps lists (read
+  2026-12-24): 129 in volleyball, 36 in field hockey, 3 in girls soccer and 1 in basketball, besides 1 freshman basketball
+  game. A stream is on the channel of the school that hosts and a school sells the tickets of its own gate, so either
   names the host. Each entry gives its evidence, which the game page prints: the NFHS stream, beside the varsity game of
   the day or the league's schedule where they say the same, or, with no stream, a schedule or a ticket page with the varsity
   game. Left as MaxPreps has them: a game whose ticket and stream name different schools, a tournament game (its ticket is

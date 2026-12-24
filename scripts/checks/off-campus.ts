@@ -1,8 +1,8 @@
 #!/usr/bin/env tsx
 /**
  * Prints the entries of one sport's off-campus table (src/domain/off-campus/) that no game of any level answers to: a
- * location note MaxPreps no longer has, a contest that is gone or has another host or note, a season that is over. A
- * refresh makes such an entry and nothing breaks by it, so this is a list to tidy the table by, not a gate.
+ * location note MaxPreps no longer has, a contest that is gone, is neutral or has another host or note, a season that is
+ * over. A refresh makes such an entry and nothing breaks by it, so this is a list to tidy the table by, not a gate.
  *
  *   SCVAL_SPORT=basketball pnpm off-campus            one line per entry; exit 0
  */

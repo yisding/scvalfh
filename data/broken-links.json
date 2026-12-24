@@ -2,7 +2,7 @@
   "builtBy": "Read on 2026-12-24 at the site owner’s request, by Claude Code and not by a script here: each stream and ticket link of the site’s games opened, and the schools’ own GoFan and NFHS Network lists searched for the games whose link failed. No script reads GoFan or writes this file.",
   "notes": [
     "dead: the page is gone. An NFHS Network event that redirects to the school’s page or answers 403 with “Looks like this page is taking a timeout”, and a GoFan event that opens only GoFan’s generic page (its record is deleted or archived). Each was read at least twice.",
-    "otherGame: the page is another opponent’s game, another day’s with another opponent, or another school’s for another game. A tournament’s own ticket on a game of that day is right. An event of the same two schools on another day is the right event: the date is in question, not the link.",
+    "otherGame: the page is another opponent’s game, another day’s with another opponent, or another school’s for another game, or a ticket for the visitor’s gym. A tournament’s own ticket on a game of that day is right. An event of the same two schools on another day is the right event: the date is in question, not the link.",
     "A GoFan title is weighed with the opponent the event’s own record names, which is right where the two differ.",
     "replacements: the game’s own event, found with both schools and the day on the school’s own list. A past game takes only a stream its channel lists.",
     "How to check the links again: DATA-SOURCES §1.19 (docs/data-sources/scores.md)."
@@ -120,6 +120,12 @@
           "contestId": "4fe00dc2-3e16-462c-871e-2298f54c5b19",
           "event": "7152397",
           "page": "Palo Alto’s frosh and JV tournament, its Dec 29 games; this game is Dec 28",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "b38fe612-8ffa-4c82-b26c-9bff0fa09b10",
+          "event": "7117877",
+          "page": "Rancho San Juan’s ticket for its own gym; the PCAL’s schedule and the NFHS Network have this game, of Jan 5, at St. Francis",
           "read": "2026-12-24"
         },
         {

@@ -63,11 +63,16 @@ export function mistakenNote(game: Hosted, table: OffCampusTable = OFF_CAMPUS): 
 
 /**
  * The entries no game answers to: a note MaxPreps no longer has, a contest that is gone or has another host or note, a
- * season that is over. `games` is every level's. Not a failure (a refresh makes them): `pnpm off-campus` prints them.
+ * season that is over. A neutral game answers to none: its page says so and prints no school. `games` is every level's. Not a failure (a refresh makes them): `pnpm off-campus` prints them.
  */
-export function offCampusProblems(games: readonly Hosted[], table: OffCampusTable = OFF_CAMPUS, season: string = SEASON_YEAR): string[] {
-  const noted = new Set(games.map((g) => `${g.home.slug}|${noteKey(g.venue.text ?? '')}`));
-  const byId = new Map(games.map((g) => [g.contestId, g]));
+export function offCampusProblems(
+  games: ReadonlyArray<Hosted & Pick<Game, 'site'>>,
+  table: OffCampusTable = OFF_CAMPUS,
+  season: string = SEASON_YEAR,
+): string[] {
+  const hosted = games.filter((g) => g.site !== 'neutral');
+  const noted = new Set(hosted.map((g) => `${g.home.slug}|${noteKey(g.venue.text ?? '')}`));
+  const byId = new Map(hosted.map((g) => [g.contestId, g]));
   const problems: string[] = [];
   for (const [host, notes] of Object.entries(table.notes)) {
     for (const note of Object.keys(notes)) if (!noted.has(`${host}|${note}`)) problems.push(`notes: no ${host} home game has the note "${note}"`);

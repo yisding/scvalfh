@@ -11,6 +11,7 @@
  * while its feed is not read.
  */
 
+import { rejectionOf } from '../../../domain/corrections/ledger';
 import { GUID_RE, isOfficialContestId } from '../../../domain/games/game-id';
 import { byDateThenId } from '../../../domain/games/game-order';
 import type { Game } from '../../../model/game';
@@ -174,11 +175,11 @@ export function matchMaxpreps(input: {
   return { view, decisions, dropped, unusedExclusions: excluded.unused, droppedByConfig: excluded.dropped.length + deduped.dropped.length, carried: carried.map((g) => g.contestId), games };
 }
 
-/** Whether the editor's ledger rejects the claim's contest today, or a side of it is a ghost team (applyExclusions' rule). */
+/** Whether the editor's ledger drops the claim's contest today, or a side of it is a ghost team (applyExclusions' rule). */
 function isExcludedNow(c: MaxprepsClaim, editor: EditorView): boolean {
   const exclusions = exclusionsOf(editor);
   return (
-    Object.hasOwn(exclusions.rejected, c.ref) ||
+    rejectionOf({ contestId: c.ref, home: c.game.home, away: c.game.away }, exclusions) !== undefined ||
     [c.game.home.teamId, c.game.away.teamId].some((id) => id !== null && Object.hasOwn(exclusions.ghostTeamIds, id))
   );
 }

@@ -78,7 +78,19 @@ export const SOCCER_OFF_CAMPUS: OffCampusTable = {
     },
   },
   seasons: {},
-  games: {},
+  games: {
+    // Two tournaments' last days, each on more than one school's field: no source says which field these two were on.
+    'aa1e6f16-b2b9-4c12-931d-000f3245e665': {
+      at: null,
+      source: 'A Silicon Valley Classic game, by its ticket; MaxPreps lists Castilleja as host and does not say whose field it was on',
+      url: 'https://gofan.co/event/7118610',
+    },
+    '91451c36-e982-4c00-a4be-25168c613013': {
+      at: null,
+      source: 'A Silicon Valley Christmas Cup game, by its ticket; MaxPreps lists Woodside as host and does not say whose field it was on',
+      url: 'https://gofan.co/event/7091689',
+    },
+  },
   mistakenNotes: {
     'c5396ff0-1b81-41d8-824d-733978f2bc27': sccalHome('scotts-valley', 'Scotts Valley', 'Aptos', 'aptos high school'),
     '12fe5acd-68ea-4c32-af85-b66545e69ee7': sccalHome('scotts-valley', 'Scotts Valley', 'Aptos', 'aptos high school'),

@@ -120,6 +120,12 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       '74b13238-caaf-49b1-8847-c5aac0495120', // Gabilan: Pacific Grove at Monte Vista Christian, on the schedule Oct 20, played Sep 9
       '5ae88f3d-06dc-456b-9baa-315fec5fa3a9', // Santa Lucia: Monterey Bay Academy at Trinity Christian, on the schedule Sep 3, listed Sep 1
     ],
+    // Santa Lucia: a third match of a pair whose two on the schedule are both on MaxPreps, on a day the schedule gives
+    // the two schools a bye. MaxPreps types each a league match.
+    nonLeagueGames: {
+      '448eebe3-9a43-45ed-a868-a15af3f1f21c': 'The PCAL’s schedule has Ceiba and Trinity Christian on September 28 and October 27 and gives both a bye on September 18, so this match counts in no table.',
+      '6c7c879a-282a-4778-834f-16f5e3de00e4': 'The PCAL’s schedule has Anzar and Trinity Christian on September 22 and October 19 and gives both a bye on October 6, so this match counts in no table.',
+    },
     matcher: 'two-phase',
     // BYLAWS §23.3 (RULES §1.9 sends every tie for a berth there), as in the winter builds: head-to-head, then the
     // record against the teams placed above and below; CCS points and the coin flip or blind draw are not computed.

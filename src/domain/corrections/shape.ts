@@ -60,9 +60,11 @@ export interface CanonicalFixture {
   /**
    * Cited where `dateKey` is not the day the linked source gives, or where its start time is wrong. `time` ('HH:MM',
    * Pacific) is the start `source` gives or shows; with none, no time is invented and the game reads "time TBA".
-   * `source` names the source, what it says, and what MaxPreps says.
+   * `source` names the source, what it says, and what MaxPreps says. `from` ('YYYY-MM-DDTHH:MM', Pacific) is the start
+   * MaxPreps had when the entry was written: with it, the entry holds only while MaxPreps still has that start, so a
+   * game MaxPreps moves again is shown where MaxPreps has it. A game still to be played needs one.
    */
-  date?: { source: string; time?: string };
+  date?: { source: string; time?: string; from?: string };
   /** Cited where `home` is the school MaxPreps lists as the visitor, or where MaxPreps has the game at a neutral site. */
   host?: FixtureCitation;
   /**
@@ -92,4 +94,10 @@ export interface FixtureLedger {
    * never a fixture.
    */
   rejected: Readonly<Record<ContestId, string>>;
+  /**
+   * MaxPreps contests that hold a place for a game, with why: against one of its stand-ins for a team it is not told
+   * (src/domain/games/cross-level.ts), where a listing above has the game or nothing says which it is. Dropped only
+   * while a side is a stand-in; once MaxPreps names both schools the row is the game, and a listing gives way to it.
+   */
+  standIns?: Readonly<Record<ContestId, string>>;
 }

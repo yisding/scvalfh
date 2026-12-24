@@ -6,7 +6,8 @@
  * stream or schedule does the same.
  *
  * Not here, because the sources disagree or only one weak one speaks: a game whose ticket and stream name different
- * schools, and a game only its varsity game places. A tournament's ticket proves nothing about one game's home side.
+ * schools, a game with a stream alone against the varsity game of the day, and a game only its varsity game places. A
+ * tournament's ticket or stream proves nothing about one game's home side.
  *
  * Each sport's table is a function, so a build makes the sentences of its own schools only.
  */
@@ -72,7 +73,6 @@ const fieldHockey = (): LevelHostFixes => ({
   'bfc5294b-9399-44c6-9199-15a596b46806': streamLinkAndVarsity('fallbrook', 'poway'),
   'e5cb6dd1-9995-4a50-9951-f90bb1bb228a': streamLinkAndVarsity('mitty', 'palo-alto'),
   '02d02bc4-28e5-42b7-bd6f-25f134d7c0d0': stream('canyon-crest-academy', 'scripps-ranch'),
-  '06cf48da-daec-4ad8-9809-8c50d26acd6d': stream('mission-vista', 'poway'),
   '634b8aa0-6b87-4fd6-94a7-b411b71fe06c': stream('cathedral-catholic', 'mt-carmel'),
   '9e78a8ba-6fce-4646-aefa-0188b5c1cb37': streamAndVarsity('davis', 'pleasant-valley'),
   '3a60bdbc-eb1d-46e1-b86d-089eba3bffb1': streamAndVarsity('fremont', 'prospect'),
@@ -89,6 +89,7 @@ const fieldHockey = (): LevelHostFixes => ({
   '467a50bf-71df-4ac7-898b-8cd9a82ab6d8': streamLinkAndVarsity('la-costa-canyon', 'san-marcos'),
   '87ee032e-f17e-4e14-83b7-07e3f82208a9': streamAndVarsity('eastlake', 'helix'),
   '26324981-d520-49f0-a32e-439f09232113': streamAndVarsity('cupertino', 'homestead'),
+  'e08f8a16-58e2-4878-80e3-cd5b75b80b2f': hostFix('cupertino', 'fremont', (host) => `${host}’s own schedule has the game at home, where the varsity game that day is too`),
   '7972ae3b-e531-4a7b-ad07-3c9426cc0f74': streamAndVarsity('la-costa-canyon', 'mt-carmel'),
   '9a2fb75b-1bc9-43d4-be04-5cc6adb5520a': streamAndVarsity('rancho-bernardo', 'san-marcos'),
 });
@@ -109,7 +110,6 @@ const basketball = (): LevelHostFixes => ({
  */
 const volleyball = (): LevelHostFixes => ({
   'a1223930-8995-419a-88ff-c4118ab74b83': stream('notre-dame-belmont', 'notre-dame-san-jose'),
-  'd51cd1ef-eb89-4b59-b314-edc238ec00d3': stream('alisal', 'north-salinas'),
   '97a659dc-1647-415d-a4ff-a2ac5bb3266d': stream('everett-alvarez', 'soledad'),
   '9abdb648-d47c-4a02-bb63-83051fd7bbab': streamAndVarsity('branham', 'harker'),
   'c56fbfd6-2a31-492d-9d55-01948cfcfb86': streamAndVarsity('castilleja', 'presentation'),
@@ -241,8 +241,6 @@ const volleyball = (): LevelHostFixes => ({
 });
 
 const freshmanBasketball = (): LevelHostFixes => ({
-  '0b93f378-59c5-4c71-bf91-ad8f73360d01': { wrongHome: 'watsonville', home: 'sobrato', source: 'Ann Sobrato’s own ticket page has the game at Ann Sobrato High School; MaxPreps lists Watsonville as the host' },
-  'c2d63c0e-1979-4bc9-bf78-6601b1a2ad63': stream('stevenson', 'salinas'),
   '7962cce1-ae8a-4f25-92ff-522af1f9e143': { wrongHome: 'hollister', home: 'salinas', source: 'The NFHS Network has the game on Salinas’ channel, and the PCAL’s schedule and the varsity game that day are at Salinas too; MaxPreps lists Hollister as the host' },
 });
 

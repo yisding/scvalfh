@@ -237,7 +237,8 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   City) `8396a0d3-8021-458d-b592-a5cb2c4a366d` has no league and team size 0; every contest with
   it is dropped.
 - **Excluded contests** (the fixture ledger, §4.1: a fixture's `sources.maxprepsDuplicates`, a second MaxPreps row
-  for a game that has one, and the ledger's `rejected` rows, which are no game): contests named by id with the reason. Two MCAL —
+  for a game that has one, the ledger's `rejected` rows, which are no game, and its `standIns`, rows against MaxPreps'
+  unnamed opponent): contests named by id with the reason. Two MCAL —
   `5b9ff911-a640-4947-b9fd-8a629e775b33` (Tamalpais vs the Crescent City ghost; duplicates
   Tamalpais vs Del Norte of San Diego) and `5cf5e3df-6e72-4f44-9b8d-e69da30b85c5` (Archie Williams
   at Marin Academy, Aug 18: not on the official schedule; a spurious unscored row); two Palomar
@@ -258,9 +259,12 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   Sep 12, a slot never played); `9829ee6a-f5cd-4515-ac97-618088b6ee82` (Midland at Oak Grove, Sep 16: the match was Oak
   Grove of Ojai's); and `c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484` (Monta Vista vs Mercy Burlingame, Sep 12, which the
   ledger lists instead as Mercy Burlingame's match with Monte Vista Christian, a reported result).
-  Nine boys basketball rows (read
-  2026-12-24): an undated slot, `c9979302-9b5f-40c0-afd7-e61bde6c56f0` ("Varsity Opponent" at Silicon Valley
-  International, stored as Jan 1, 1900); three rows from before the CCS calendar's first game,
+  Two older field hockey ones: `5c14da41-b4c8-412f-aff3-34c8b454af35` (Presentation at Willow Glen, Aug 31, a
+  scrimmage) and `e767ad95-30ad-4777-b1bb-0dac58d9db3f` (Southwest at El Capitan, Oct 30, a third row for a pair that
+  played twice). Two boys basketball stand-ins (read 2026-12-24), out while MaxPreps names no opponent:
+  `c9979302-9b5f-40c0-afd7-e61bde6c56f0` ("Varsity Opponent" at Silicon Valley International, stored as Jan 1, 1900) and
+  `48be38b3-81d2-48b4-876c-6dbf95538a47` (Jefferson's Feb 5 game with South San Francisco, which the ledger lists from
+  the PAL's schedule until then). Eight boys basketball rows (read 2026-12-24): three from before the CCS calendar's first game,
   `509d0eeb-c532-415b-9e40-140e72a224c1` (El Camino at Woodside, Nov 18, noted a scrimmage),
   `ed0d0a77-5a73-459d-bc42-5623eb2781d1` and `0a84edba-5bc4-43bb-a330-df45f945f00b` (Los Altos at Woodside and at Gunn, Nov
   16 and 17); `9b16c1f0-4d4e-44f4-8876-df3b173737eb` (Lincoln at Mission, Jan 29, where the AAA has Wallenberg at
