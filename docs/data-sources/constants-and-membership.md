@@ -264,8 +264,8 @@ County, Metro), which keep each value's provenance; they are alphabetical within
 Names are MaxPreps' `schoolName`, except Southwest, which MaxPreps and si.com call "Southwest SD"
 (kept as an alias and in its MaxPreps path). Mascots are MaxPreps', except Mission Vista's
 "Timberwolves", which neither MaxPreps nor si.com carries and which comes from the school's own site
-(mvhs.vistausd.org, 2026-10-06); Canyon Hills' "Rattlers " is trimmed, and si.com's other mascots for
-Clairemont (Chieftains) and Helix (Highlanders) are aliases. Colours come from the MaxPreps standings
+(mvhs.vistausd.org, 2026-10-06); Canyon Hills' "Rattlers " is trimmed, and si.com's other mascot for
+Clairemont (Chieftains) is an alias, as is the one in Helix's MaxPreps path (Scotties). Colours come from the MaxPreps standings
 row, or, for the 16 teams with no 2026-27 standings row (the five Orange County Sunset teams,
 Mt. Carmel, Rancho Bernardo, Patrick Henry, Hilltop, Southwest and the Valley six), from
 team-context's `schoolColor1`/`schoolColor2`, the same MaxPreps fields. Every si.com team id, slug

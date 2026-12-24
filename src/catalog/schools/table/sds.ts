@@ -252,8 +252,8 @@ export const SDS_SCHOOLS: readonly School[] = [
     shortName: 'Helix',
     abbr: 'HX',
     acronym: 'HHS',
-    // MaxPreps' mascot; si.com says Highlanders (its slug below), so both spellings are aliases.
-    mascot: 'Scotties',
+    // MaxPreps' mascot (read 2026-12-24) and si.com's; MaxPreps' path keeps 'scotties', and both spellings are aliases.
+    mascot: 'Highlanders',
     city: 'La Mesa',
     section: 'sds',
     colors: ['00824B', '454444'],
@@ -318,7 +318,8 @@ export const SDS_SCHOOLS: readonly School[] = [
     maxprepsPath: '/ca/la-jolla/la-jolla-vikings/',
     sbliveSchoolId: '12915',
     aliases: ['La Jolla', 'LA JOLLA', 'La Jolla High School', 'La Jolla Vikings'],
-    address: { street: '750 Nautilus St', city: 'La Jolla', region: 'CA', postalCode: '92037' },
+    // The street: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '799 Westbourne St', city: 'La Jolla', region: 'CA', postalCode: '92037' },
   },
   {
     id: 'c24601db-aee8-4989-ba5d-bfbf0a91b927',
@@ -601,7 +602,8 @@ export const SDS_SCHOOLS: readonly School[] = [
     // si.com school id from the team page's school.id: no school-logo URL was observed for it.
     sbliveSchoolId: '31992',
     aliases: ['Sage Creek', 'SAGE CREEK', 'Sage Creek High School', 'Sage Creek Bobcats', 'Sage Creek (Carlsbad)'],
-    address: { street: '3900 Cannon Road', city: 'Carlsbad', region: 'CA', postalCode: '92010' },
+    // The street: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '3900 Bobcat Blvd', city: 'Carlsbad', region: 'CA', postalCode: '92010' },
   },
   {
     id: 'a7064567-f2fe-442d-8200-34a28326d1b9',
@@ -641,7 +643,8 @@ export const SDS_SCHOOLS: readonly School[] = [
     // si.com school id from the team page's school.id: no school-logo URL was observed for it.
     sbliveSchoolId: '13021',
     aliases: ['San Marcos', 'SAN MARCOS', 'San Marcos High School', 'San Marcos Knights'],
-    address: { street: '1615 San Marcos Blvd', city: 'San Marcos', region: 'CA', postalCode: '92069' },
+    // The ZIP code: the California Department of Education's school directory (read 2026-12-24)
+    address: { street: '1615 San Marcos Blvd', city: 'San Marcos', region: 'CA', postalCode: '92078' },
   },
   {
     id: 'a1109c06-7436-4b72-a30e-459eb6d00925',

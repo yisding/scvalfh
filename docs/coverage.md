@@ -108,7 +108,9 @@ assembled by `src/catalog/teams/teams.ts`. A registry file lists a league's team
 the division, and what is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what
 is the school's (MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is
 written once, in `src/catalog/schools/table/` (one file per section; `src/catalog/teams/registry/seed.ts` `teamSeeds`
-joins the two, and `tests/catalog/teams/school-table.test.ts` holds them together). To add a team for a school the table
+joins the two, and `tests/catalog/teams/school-table.test.ts` holds them together). Where a section below says a league's
+cities and addresses are MaxPreps', a row whose comment names another source is the exception: the California Department
+of Education's school directory or the school's own site, read 2026-12-24. To add a team for a school the table
 has, add one entry to the sport's registry file; for a new school, add its record to its section's table file first. The
 CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2) and three at-large berths; the NCS holds no
 field hockey championship, so MCAL's own six-team tournament is its postseason; the Northern Section's EAL postseason is
