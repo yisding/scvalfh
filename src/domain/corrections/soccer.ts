@@ -1,7 +1,7 @@
 /**
  * Girls soccer's entries in the corrections ledger (./shape.ts): the tournament games MaxPreps lists at one school's
  * home though its own location note puts them at a third school's field, published at a neutral site
- * (./host-correction.ts). Read 2026-12-13.
+ * (./host-correction.ts), read 2026-12-13; and a game its note puts at the school it lists as the visitor.
  */
 
 import type { FixtureLedger } from './shape';
@@ -102,6 +102,18 @@ export const SOCCER_LEDGER: FixtureLedger = {
       neutral: {
         source: 'A tournament game at Saratoga High School, as MaxPreps’ own location note says (“Saratoga HS-Field 2”); MaxPreps lists Redwood (Larkspur) as host',
         url: mp('ca/soccer/girls/match/pacific-collegiate-santa-cruz-vs-redwood-larkspur/12-12-2026', '8a3deef9-9e04-4344-9a50-4190f8f2379e'),
+      },
+    },
+    // Pioneer at Lincoln (San Jose). MaxPreps made this row on Nov 24, with the new site, in place of one at Pioneer
+    // that it deleted (cd7b6ada); the JV game that day (2c3e20dd) is at Lincoln. Read 2026-12-24.
+    {
+      dateKey: '2026-12-08',
+      home: 'lincoln',
+      away: 'pioneer',
+      sources: { maxpreps: 'a4cedb60-2fbe-4ea7-9a1b-d79c6a56fe1f' },
+      host: {
+        source: 'MaxPreps’ own location note has it at Abraham Lincoln High School, where the JV teams played too; MaxPreps lists Pioneer as host',
+        url: mp('ca/soccer/girls/match/lincoln-san-jose-vs-pioneer-san-jose/12-8-2026', 'a4cedb60-2fbe-4ea7-9a1b-d79c6a56fe1f'),
       },
     },
   ],

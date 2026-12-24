@@ -292,7 +292,7 @@ describe('the SCVAL girls soccer official schedule', () => {
 });
 
 describe('the soccer fixture ledger', () => {
-  it('is this build’s ledger, and every fixture is a cited neutral site whose host MaxPreps lists', async () => {
+  it('is this build’s ledger, and every fixture is a cited neutral site or the host MaxPreps’ own note names', async () => {
     // Importing the ledger asserts it (src/domain/corrections/ledger.ts assertLedger), against the soccer registry.
     const ledger = await import('../../../src/domain/corrections/ledger');
     const { SOCCER_LEDGER } = await import('../../../src/domain/corrections/soccer');
@@ -300,8 +300,10 @@ describe('the soccer fixture ledger', () => {
     expect(() => ledger.assertLedger(SOCCER_LEDGER)).not.toThrow();
     for (const f of SOCCER_LEDGER.fixtures) {
       const id = f.sources.maxpreps!;
-      expect(ledger.LEDGER_VIEW.hosts[id], ledger.fixtureKey(f)).toEqual({ home: f.home, neutral: true, source: f.neutral!.source, url: f.neutral!.url });
-      expect(f.neutral!.url, ledger.fixtureKey(f)).toContain(`?c=${id}`);
+      const view = ledger.LEDGER_VIEW.hosts[id];
+      if (f.host) expect(view, ledger.fixtureKey(f)).toEqual({ home: f.home, source: f.host.source, url: f.host.url });
+      else expect(view, ledger.fixtureKey(f)).toEqual({ home: f.home, neutral: true, source: f.neutral!.source, url: f.neutral!.url });
+      expect(view.url, ledger.fixtureKey(f)).toContain(`?c=${id}`);
     }
   });
 });
