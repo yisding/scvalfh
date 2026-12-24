@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildRegistry } from '../../../src/ingest/player-registry/registry-build';
+import { buildRegistry } from '../../../src/ingest/player-registry/build/build-registry';
 import type { PlayerIdentity } from '../../../src/ingest/player-registry/registry-schema';
 import { currentSeasonSightings } from '../../../src/ingest/player-registry/registry-sources';
 import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters-build';

@@ -16,7 +16,9 @@ import { AccountsFileSchema, type AccountsFile } from '../../domain/players/acco
 import { buildClubPeople, type ClubPeople, type ClubPeopleInput, type ClubPersonAccounts } from './club-people';
 import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPeopleFile, type ClubPlayerRecord } from './club-people-schema';
 import { overlayPeople } from './overlay-join';
-import { buildRegistry, withoutClubPeople, type BuildInput, type Sighting } from './registry-build';
+import { buildRegistry } from './build/build-registry';
+import { withoutClubPeople } from './build/previous-registry';
+import type { BuildInput, Sighting } from './build/sightings';
 import {
   PlayerIdentitySchema,
   PlayersFileSchema,

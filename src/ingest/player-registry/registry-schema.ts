@@ -18,7 +18,7 @@
  *                JV 10 in the same autumn are two stints, not a disagreement.
  *   Observation  what one source said about that stint, kept as the source said it. A stint's own
  *                fields (`name`, `grade`, `jersey`, …) are computed from its observations by a fixed
- *                precedence (src/ingest/player-registry/registry-build.ts), and `conflicts` lists every observation
+ *                precedence (build/stints.ts), and `conflicts` lists every observation
  *                that says something else. Nobody types a conflict in.
  *
  * A class year is the one fact that belongs to the person and is checkable across seasons, so the
@@ -55,7 +55,7 @@ export const seasonYear = z.string().regex(/^\d{2}-\d{2}$/, 'expected a season y
  * 'club' is not a school's squad: a stint on a club (its `team` is the club's record in
  * data/<sport>/clubs.json, not a school), from the club's league roster, for a person on no school's
  * list (src/ingest/player-registry/club-people.ts, since 2026-12-14). Only that stage writes one; the school
- * resolver (src/ingest/player-registry/registry-build.ts) never reads one.
+ * resolver (build/previous-registry.ts) never reads one.
  */
 export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman', 'club'] as const;
 
@@ -181,7 +181,7 @@ export const StintSchema = z
  *   maxpreps-career  MaxPreps' career id (the `?careerid=` key; `careerProfileId` is the same
  *                    record's GUID, known once a roster page has listed the player)
  *   name             a name on one team's lists in one sport, for a player no MaxPreps career has
- *                    been tied to. `name` is the comparison key (src/ingest/player-registry/registry-build.ts
+ *                    been tied to. `name` is the comparison key (build/name-rules.ts
  *                    nameKey), not a spelling.
  *   club-roster      a name on one club's league rosters in one sport, for a person on no school's
  *                    list (src/ingest/player-registry/club-people.ts): `club` is the club's record, `name` the

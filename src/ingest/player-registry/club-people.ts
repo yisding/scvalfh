@@ -7,7 +7,7 @@
  * data/player-accounts.json, her high school as those pages give it in data/volleyball/club-people.json) follows her
  * by that id, as a school player's does.
  *
- * Built after the school registry (src/ingest/player-registry/registry-build.ts, which never reads a club stint) and appended to it
+ * Built after the school registry (build/build-registry.ts, which never reads a club stint) and appended to it
  * (src/ingest/player-registry/registry-file.ts `buildSettledRegistry`). Pure: every input is an argument.
  *
  * WHO IS A CLUB PERSON. A row of a club team's roster, of a club with a record (the copy's `clubSlugs`), that no club

@@ -1,6 +1,6 @@
 /**
  * The data files as the player registry reads them: each file's rows turned into sightings
- * (src/ingest/player-registry/registry-build.ts), one per row, saying only what that source says.
+ * (build/sightings.ts), one per row, saying only what that source says.
  *
  * Not sport-bound. Each file is read through a loose schema that takes the handful of fields the
  * registry uses and checks no slug against a team registry, so one run reads all three sports'
@@ -29,14 +29,15 @@
  *   history-<season>.json            one sighting per all-league row, by name, in that season
  *
  * A person's recruiting pages (data/player-accounts.json) are filed under her registry id, not under a row:
- * src/ingest/player-registry/registry-build.ts adds each page's class year to her record once the rows are resolved.
+ * build/recruiting-pages.ts adds each page's class year to her record once the rows are resolved.
  */
 
 import { z } from 'zod';
 
 import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type OverlayScope } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../../domain/names/placeholder-name';
-import { isShortName, type Sighting } from './registry-build';
+import { isShortName } from './build/name-rules';
+import type { Sighting } from './build/sightings';
 import { nameKey } from '../../domain/names/name-compare';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
 import { FreshmanSchoolListInput, JvSchoolListInput, VarsitySchoolListInput, freshmanSchoolList, jvSchoolList, varsitySchoolList, type SchoolList, type SchoolListLevel } from './school-lists';

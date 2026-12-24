@@ -6,7 +6,7 @@
  * data/player-accounts.json, data/<sport>/clubs.json and data/commitments.json name a person, whom
  * data/<sport>/player-index.json finds on this season's rows. Their loaders check every record against the row it
  * joins to (a class year a page states against the row's grade, above all). data/player-identity.json names MaxPreps careers and players' names, which the
- * registry build (src/ingest/player-registry/registry-build.ts) checks against every source the same way. The rows are rewritten
+ * registry build (src/ingest/player-registry/build/build-registry.ts) checks against every source the same way. The rows are rewritten
  * by every roster refresh: a coach drops a player, re-enters the roster under new athleteIds, corrects a spelling,
  * or fills in a grade the overlay had filled. Each of those makes a record that was right when it was written wrong
  * now, through no edit of the overlay.
@@ -49,7 +49,7 @@ export interface RosterDrift {
   /**
    * What the record joins on: for rosters-enrichment the MaxPreps athleteId; for the files filed by person
    * (player-accounts, clubs, commitments) the person's registry id; for player-identity the entry's list, sport
-   * and name (src/ingest/player-registry/registry-build.ts identityDriftKey).
+   * and name (src/ingest/player-registry/build/decisions.ts identityDriftKey).
    */
   key: string;
   /** What the roster now says that the record does not agree with. */

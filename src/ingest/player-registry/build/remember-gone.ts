@@ -1,0 +1,66 @@
+/**
+ * A season being rebuilt does not forget who was in it.
+ *
+ * A stint a previous build held for a pair this build reads in full, and that no source lists any more, is kept as it was
+ * and marked `gone`. A player with nothing else left is kept whole.
+ */
+
+import { isPlaceholderName } from '../../../domain/names/placeholder-name';
+import { nameKey } from '../../../domain/names/name-compare';
+import { identifierKey, type Player, type PlayerIdentifier, type Stint } from '../registry-schema';
+import type { Identities } from './assign-ids';
+import type { Draft } from './draft-players';
+import { byIdentifier, byLevel, byText, statementKey, stintKey } from './keys';
+import { isShortName } from './name-rules';
+import type { BuildScope } from './scope';
+
+/** Adds the lost stints to `drafts`: each to its player's heir, or to a draft of her own with the id she had. */
+export function rememberGone(drafts: Draft[], ids: Identities, previous: readonly Player[], scope: BuildScope): void {
+  // A stint whose rows are still in the sources, on whichever record, is not lost: when a join is undone the stint goes
+  // back to the other player, it does not vanish.
+  const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap((s) => s.observations.map((o) => statementKey(s, o)))));
+  for (const p of previous) {
+    if (neverAPerson(p)) continue;
+    const lost = p.stints
+      .filter((s) => scope.inFull(s.sport, s.season) && !s.observations.some((o) => stillListed.has(statementKey(s, o))))
+      // A recruiting page is no row's: it is added afresh (recruiting-pages.ts), never kept on a stint no source lists.
+      .map((s): Stint => ({ ...s, observations: s.observations.filter((o) => o.src !== 'profile'), gone: true }))
+      .filter((s) => s.observations.some((o) => o.name !== undefined));
+    if (lost.length === 0) continue;
+    const heir = ids.heirOf.get(p.id);
+    if (heir) addLost(heir, lost);
+    else keepWhole(p, lost, drafts, ids);
+  }
+}
+
+/** MaxPreps' "Player #4", which an older roster read spelled "null Player #4": there is nobody to remember. */
+const neverAPerson = (p: Player) => p.names.every((n) => isPlaceholderName(n.replace(/^null\s+/, '')));
+
+function addLost(heir: Draft, lost: readonly Stint[]): void {
+  const has = new Set(heir.stints.map(stintKey));
+  heir.stints.push(...lost.filter((s) => !has.has(stintKey(s))));
+  heir.stints.sort((a, b) => byText(a.season, b.season) || byText(a.sport, b.sport) || byText(a.team, b.team) || byLevel(a.level, b.level));
+}
+
+/**
+ * Nobody is her any more. She keeps her identifiers if they are free; if somebody else now holds one (a coach retyped
+ * another player over her row, and she is in no file to be told apart by), she is known from here on by her name on the
+ * teams she was on.
+ */
+function keepWhole(p: Player, lost: Stint[], drafts: Draft[], { idOf, formerIdsOf, knownBy }: Identities): void {
+  const taken = p.identifiers.some((i) => knownBy.has(identifierKey(i)));
+  const identifiers = taken ? namesOn(p, lost).filter((i) => !knownBy.has(identifierKey(i))) : p.identifiers;
+  if (identifiers.length === 0) return;
+  const ghost: Draft = { root: null, identifiers, primary: identifiers.map(identifierKey), secondary: [], spellings: p.names, stints: lost };
+  for (const k of ghost.primary) knownBy.set(k, ghost);
+  drafts.push(ghost);
+  idOf.set(ghost, p.id);
+  formerIdsOf.set(ghost, new Set(p.formerIds));
+}
+
+/** Each of her full names on each team of the stints given, as identifiers. */
+function namesOn(p: Player, stints: readonly Stint[]): PlayerIdentifier[] {
+  const names = p.names.filter((n) => !isShortName(n) && nameKey(n) !== '').map(nameKey);
+  const all = stints.flatMap(({ sport, team }) => names.map((name): PlayerIdentifier => ({ kind: 'name', sport, team, name })));
+  return [...new Map(all.map((i) => [identifierKey(i), i])).values()].sort(byIdentifier);
+}

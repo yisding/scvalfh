@@ -24,7 +24,7 @@
  * person, and BEFORE a season rollover overwrites the rosters (a season this file has seen stays in it; one
  * it has not is gone with the files).
  *
- * Ids are stable: a rebuild keeps every id the previous file gave (src/ingest/player-registry/registry-build.ts).
+ * Ids are stable: a rebuild keeps every id the previous file gave (src/ingest/player-registry/build/assign-ids.ts).
  *
  * WHAT IT WRITES beside the registry, every run:
  *   - data/<sport>/player-index.json, each sport's row → person index (src/domain/players/player-index-schema.ts):

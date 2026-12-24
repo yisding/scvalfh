@@ -31,7 +31,7 @@
  *      in the registry's order of the spellings. A spelling of any other kind (a misspelling, a short form) is never
  *      a nickname: the registry keeps it as an alias and no page shows it.
  *
- * Pure: the build calls it (src/ingest/player-registry/registry-build.ts, src/ingest/player-registry/club-people.ts), and the pages read the parts
+ * Pure: the build calls it (src/ingest/player-registry/build/player-records.ts, src/ingest/player-registry/club-people.ts), and the pages read the parts
  * through the rosters it writes (data/<sport>/team-rosters.json `shownName`).
  */
 

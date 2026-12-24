@@ -4,7 +4,7 @@
  *
  * A data refresh runs this file on the registry it just rebuilt (scripts/refresh/refresh-player-registry.sh), so it holds
  * only what a rebuild must keep whatever the rosters posted: ids, a rebuild that changes nothing, generated files
- * in step. The resolver's rules on made-up rows are tests/ingest/player-registry/registry-build.test.ts; the overlays' stamped player ids,
+ * in step. The resolver's rules on made-up rows are tests/ingest/player-registry/build; the overlays' stamped player ids,
  * which a refresh cannot rewrite, are tests/ingest/player-registry/overlay-stamps.test.ts; the import scan is tests/architecture/registry-internal.test.ts.
  *
  * The checks tolerate a registry that LAGS its sources (a weekly roster refresh can add a row before anyone runs
@@ -16,7 +16,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { REPO as ROOT } from '../../support/helpers';
-import { buildRegistry, type BuildInput } from '../../../src/ingest/player-registry/registry-build';
+import { buildRegistry } from '../../../src/ingest/player-registry/build/build-registry';
+import type { BuildInput } from '../../../src/ingest/player-registry/build/sightings';
 import {
   COMMITMENTS_FILE,
   PLAYER_ACCOUNTS_FILE,

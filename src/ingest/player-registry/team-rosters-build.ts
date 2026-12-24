@@ -521,7 +521,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
   };
 }
 
-/** What a position word means, by what it contains (src/ingest/player-registry/registry-build.ts positionCodes, kept in step by hand). */
+/** What a position word means, by what it contains (build/stints.ts positionCodes, kept in step by hand). */
 const POSITION_RULES: ReadonlyArray<[RegExp, string]> = [
   [/keep|goal|^gk$|^g$|guard|^pg$|^sg$/, 'G'],
   [/mid|^m$|^mf$|^cm$|^dm$|^am$|^cam$|^cdm$/, 'M'],

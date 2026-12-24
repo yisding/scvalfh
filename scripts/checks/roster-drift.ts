@@ -186,12 +186,13 @@ function report(o: Options, label: string, drift: readonly RosterDrift[], mine: 
 const IDENTITY_FILE = 'data/player-identity.json';
 
 /**
- * data/player-identity.json's drift: what the registry build (src/ingest/player-registry/registry-build.ts) finds no source for.
+ * data/player-identity.json's drift: what the registry build (src/ingest/player-registry/build/build-registry.ts) finds no source for.
  * An entry is the change's own unless the base has it exactly as it is.
  */
 async function identity(o: Options): Promise<number> {
   const { readBuildInput } = await import('../../src/ingest/player-registry/registry-file');
-  const { buildRegistry, identityDriftKey } = await import('../../src/ingest/player-registry/registry-build');
+  const { buildRegistry } = await import('../../src/ingest/player-registry/build/build-registry');
+  const { identityDriftKey } = await import('../../src/ingest/player-registry/build/decisions');
   const { describeDrift } = await import('../../src/domain/players/roster-drift');
   const drift: RosterDrift[] = [];
   buildRegistry(readBuildInput(process.cwd(), 'scripts/checks/roster-drift.ts'), { onDrift: (d) => drift.push(d) });
