@@ -16,7 +16,8 @@ import { buildRecruitingView } from '../../../src/site/features/recruiting/recru
 import { getJvProfilesFile } from '../../../src/store/levels/jv-profiles';
 import { getJvRoster, nameKey } from '../../../src/store/levels/jv-rosters';
 import { readAccountsFile } from '../../../src/ingest/player-registry/registry-file';
-import { classOf, getEnrichedTeamRoster, getRosterEnrichment, shownNameOf } from '../../../src/store/players/rosters';
+import { getEnrichedTeamRoster, getRosterEnrichment, shownNameOf } from '../../../src/store/players/rosters';
+import { classOf } from '../../../src/domain/players/class-years';
 import type { TeamSlug } from '../../../src/model/ids';
 import { REPO } from '../../support/helpers';
 import { textOf } from '../../support/html-text';

@@ -50,7 +50,8 @@ import {
   getCommitsFile,
   getCommittedPlayer,
 } from '../../../store/players/commits';
-import { effectiveGrade, getRosters } from '../../../store/players/rosters';
+import { getRosters } from '../../../store/players/rosters';
+import { effectiveGrade } from '../../../domain/players/class-years';
 import { SPORT_WORDS, commitAnchor, sportLabel } from '../../shared/players/commit-line';
 import { gradeWord } from '../../words/grade-word';
 import { OUTLETS, hostOf, numbered, pathOf, schoolName } from '../../words/source-hosts';

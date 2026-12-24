@@ -11,7 +11,7 @@
  * rebuilds it. Its facts are fixed; this contract only says what shape they must have.
  *
  * Separate from src/store/clubs/clubs.ts (the read API, which imports the file) so tests and scripts can parse
- * a file without loading one — the same split as src/domain/players/rosters-schema.ts / src/store/players/rosters.ts.
+ * a file without loading one.
  *
  * A tie is a `membership`: a person (her registry id, data/players.json) and a club. Since 2026-11-26 it names
  * no roster row; data/<sport>/player-index.json finds the person on this season's rows, and src/store/clubs/clubs.ts
@@ -347,7 +347,7 @@ export const AffiliationSourceSchema = z.object({
    * source's class year is one off the class year the row's grade gives, and the tie was made anyway on the owner's
    * decision (2026-11-25: a club's class year is often entered by the family, or the player plays up or down; and
    * 2026-12-14 for her own page, which the family keeps too: "one year off class year can still be linked").
-   * src/store/players/roster-join.ts then accepts that one year's difference for this source and no other.
+   * src/domain/players/roster-join.ts then accepts that one year's difference for this source and no other.
    */
   classYearDiffers: z.literal(true).optional(),
   /**
@@ -356,7 +356,7 @@ export const AffiliationSourceSchema = z.object({
    * grade gives and the team's own birth years admit the grade's (an 18- or 19-year gap, as the league-roster rule
    * reads them). The roster's class year is then the club's entry, wrong by its own team's ages, and the tie was made
    * on the owner's decision (2026-12-14: five Menlo-Atherton JV players, the class of 2030 by their grades, on a
-   * G2011/12 roster that gives each the class of 2028). src/store/players/roster-join.ts then accepts a row whose class those
+   * G2011/12 roster that gives each the class of 2028). src/domain/players/roster-join.ts then accepts a row whose class those
    * birth years admit, for this source; tests/data/club-rosters-file.test.ts holds the years to the kept team's name.
    */
   teamBirthYears: z.array(z.number().int().min(2000).max(2030)).min(1).max(2).optional(),

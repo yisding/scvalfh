@@ -30,17 +30,15 @@ import { dateWithYear, shortDate, toLocalTimestamp } from '../../../core/dates';
 import type { SummaryGroup } from '../../../domain/clubs/club-team-summary';
 import { summarizeClubTeams } from '../../../domain/clubs/club-team-summary';
 import { reporterPost } from '../../../domain/clubs/reporter-posts';
-import { PROFILE_HOSTS } from '../../../domain/players/rosters-schema';
+import { PROFILE_HOSTS } from '../../../domain/players/player-profile';
 import type { TeamSlug } from '../../../model/ids';
 import { getCommitsFile } from '../../../store/players/commits';
-import type {
-  MergedPlayer,
-  MergedTeamRoster,
-  OtherRosters,
-  RowConflict,
-  RowSourceKind,
-} from '../../../store/players/rosters';
-import { classOf, getEnrichedTeamRoster, getRosterSeason, sortedPlayers } from '../../../store/players/rosters';
+import type { MergedTeamRoster } from '../../../store/players/rosters';
+import type { MergedPlayer, RowConflict, RowSourceKind } from '../../../domain/players/roster-row';
+import type { OtherRosters } from '../../../domain/players/roster-overlay-schema';
+import { classOf } from '../../../domain/players/class-years';
+import { sortedPlayers } from '../../../domain/players/roster-row';
+import { getEnrichedTeamRoster, getRosterSeason } from '../../../store/players/rosters';
 import { playerAnchors, rowPositionWords } from '../../shared/players/player-anchors';
 import { PROFILE_ORDER, PROFILE_WORDS, profileLinks } from '../../shared/players/profile-links';
 import type { RosterProfileLink } from '../../shared/players/profile-links';
@@ -289,7 +287,7 @@ export interface RosterView {
   elsewhereSources: string[];
   /**
    * What other public sources showed for the current roster, as the enrichment file records it
-   * per team (src/store/players/rosters.ts `OtherRosters`). The empty state says only what this says: "none" is
+   * per team (src/domain/players/roster-overlay-schema.ts `OtherRosters`). The empty state says only what this says: "none" is
    * the one case that may claim no other source has a roster.
    */
   otherRosters: OtherRosters;

@@ -16,7 +16,7 @@
  */
 
 import { gradeWord } from '../../words/grade-word';
-import type { MergedPlayer } from '../../../store/players/rosters';
+import type { MergedPlayer } from '../../../domain/players/roster-row';
 import { positionFromText, positionWords } from '../../words/position-words';
 
 export type AnchorPlayer = Pick<MergedPlayer, 'key' | 'athleteIds' | 'fullName'>;

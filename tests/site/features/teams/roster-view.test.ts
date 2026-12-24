@@ -24,7 +24,9 @@ import {
   type RosterView,
 } from '../../../../src/site/features/teams/roster-view';
 import { profileLabel } from '../../../../src/site/shared/players/profile-links';
-import { classOf, getRosters, type MergedPlayer, type RowConflict } from '../../../../src/store/players/rosters';
+import { getRosters } from '../../../../src/store/players/rosters';
+import { classOf } from '../../../../src/domain/players/class-years';
+import { type MergedPlayer, type RowConflict } from '../../../../src/domain/players/roster-row';
 import { decodeEntities, stripTags, textOf } from '../../../support/html-text';
 
 /** A listed player with nothing but a name: each test adds the one thing it is about. */

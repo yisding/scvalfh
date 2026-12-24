@@ -369,7 +369,7 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
       if (!leagues.isSingleDivision(l.id)) continue;
       banned.push(`${l.shortName} Division`, ...l.divisions.map((d) => `${divisionLabel(d.id)} Division`));
     }
-    expect(banned, 'src/catalog/leagues/leagues.ts: single-division leagues').toEqual(
+    expect(banned, 'src/catalog/leagues/league-names.ts: single-division leagues').toEqual(
       expect.arrayContaining(['PCAL Division', 'MCAL Division', 'EAL Division']),
     );
     for (const s of all()) {

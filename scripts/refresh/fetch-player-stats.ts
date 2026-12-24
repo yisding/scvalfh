@@ -100,7 +100,7 @@ import {
   type PlayerStatsFile,
   type TeamPlayerStats,
 } from '../../src/domain/players/player-stats-schema';
-import { RostersSchema } from '../../src/domain/players/rosters-schema';
+import { RostersSchema } from '../../src/domain/players/roster-capture-schema';
 import { MaxPrepsClient } from '../../src/ingest/sources/maxpreps';
 import type { GameRow } from '../../src/ingest/sources/maxpreps-game-stats';
 import {

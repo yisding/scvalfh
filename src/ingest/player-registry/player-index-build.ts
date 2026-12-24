@@ -48,7 +48,7 @@ function careersOnRosters(rosters: TeamRostersFile): Map<string, Set<string>> {
  * careers, one a sport (Gilroy's Hailey Moncada, 2026-12-12: field hockey under one, soccer under the other); her
  * field hockey career page is hers, but it is no page of her soccer row, and it is neither a roster that stopped
  * listing her nor a link that was never hers, so it is no drift there either. A career no row lists any more is
- * none of these, and stays (drift, src/store/players/rosters.ts pagesForRow). `rosters` is every sport's team-rosters
+ * none of these, and stays (drift, src/domain/players/row-profiles.ts pagesForRow). `rosters` is every sport's team-rosters
  * as pnpm build-players writes them.
  */
 export function careerOfAnotherSport(rosters: ReadonlyMap<SportId, TeamRostersFile>, sport: SportId): (playerId: string, careerId: string) => boolean {

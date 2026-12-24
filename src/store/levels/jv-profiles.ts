@@ -16,7 +16,7 @@
  */
 import { getJvResearch } from '../players/player-index';
 import { getRosterEnrichment, getRosterSeason, getRosters } from '../players/rosters';
-import type { PlayerProfile } from '../../domain/players/rosters-schema';
+import type { PlayerProfile } from '../../domain/players/player-profile';
 import type { TeamSlug } from '../../model/ids';
 import { getJvRoster } from './jv-rosters';
 

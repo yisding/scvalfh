@@ -41,7 +41,9 @@ import {
   loadClubs,
   type ClubJoinRows,
 } from '../../src/store/clubs/clubs';
-import { classOf, classYearAgrees, getAllEnrichedRosters, getAllJvSquads, getRosters, type MergedPlayer } from '../../src/store/players/rosters';
+import { getAllEnrichedRosters, getAllJvSquads, getRosters } from '../../src/store/players/rosters';
+import { classOf, classYearAgrees } from '../../src/domain/players/class-years';
+import { type MergedPlayer } from '../../src/domain/players/roster-row';
 import { isHttpsUrl, isResearched } from '../../src/core/schema-primitives';
 import { loadProblems, REPO } from '../support/helpers';
 

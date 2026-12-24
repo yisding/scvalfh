@@ -4,7 +4,7 @@
  *
  * Separate from src/store/players/player-stats.ts (the read API, which imports the file) so
  * scripts/refresh/fetch-player-stats.ts can validate what it is about to write without importing what it
- * is about to overwrite — the same split as src/domain/players/rosters-schema.ts / src/store/players/rosters.ts.
+ * is about to overwrite.
  *
  * Player stats cover every registry team, all nine leagues and the five independents, like the rosters they join to: slugs
  * and team ids are checked against the 102-team registry, and the file holds exactly one entry per

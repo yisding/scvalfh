@@ -1,6 +1,6 @@
 /**
  * What a league's configuration has to satisfy, one function per numbered rule. `assertLeagues()` runs when
- * src/catalog/leagues/leagues.ts loads and throws on the first rule broken, so a config that contradicts itself stops
+ * src/catalog/leagues/assert-leagues.ts loads and throws on the first rule broken, so a config that contradicts itself stops
  * the build, the refresh and the tests.
  *
  * Nothing here reads the registry of teams. The rules that compare the two (7, and the slugs of 5) are in

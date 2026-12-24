@@ -21,7 +21,7 @@
  *   2. agree with every class year a source states: with the row's grade when it has one, else
  *      with each other, and be a class a high school roster of the season can hold (a player with
  *      no grade anywhere still gets one class year, or none)
- * Steps 1-2 for a row with a grade are src/store/players/roster-join.ts, shared with src/store/clubs/clubs.ts; only the
+ * Steps 1-2 for a row with a grade are src/domain/players/roster-join.ts, shared with src/store/clubs/clubs.ts; only the
  * no-grade half of step 2 is this module's, because /commits groups players by class year (commitClassOf) and a
  * club page shows none.
  *
@@ -44,14 +44,10 @@ import {
 import { goneFrom } from './player-index';
 import { SPORT_ID } from '../../catalog/sports/current';
 import { reportDrift } from '../../domain/players/roster-drift';
-import { joinToRoster, playerKey, type JoinTeam } from './roster-join';
-import {
-  classOf,
-  effectiveClassOf,
-  getAllEnrichedRosters,
-  getRosterSeason,
-  type MergedPlayer,
-} from './rosters';
+import { joinToRoster, playerKey, type JoinTeam } from '../../domain/players/roster-join';
+import { getAllEnrichedRosters, getRosterSeason } from './rosters';
+import { classOf, effectiveClassOf } from '../../domain/players/class-years';
+import { type MergedPlayer } from '../../domain/players/roster-row';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { TeamSlug } from '../../model/ids';
 
@@ -110,7 +106,7 @@ function loadAndJoin(
     noun: 'commitments',
     subject: (c) => c.college,
   });
-  // Step 3 for a row with no grade (src/store/players/roster-join.ts checked the rest): the sources must settle
+  // Step 3 for a row with no grade (src/domain/players/roster-join.ts checked the rest): the sources must settle
   // on one class year a high school roster of the season can hold, which commitClassOf shows. It reads the
   // row's grade, which a refresh can take away, so a commitment that
   // fails it is roster drift too: left out and reported, not thrown.
@@ -178,7 +174,7 @@ const sortName = (p: MergedPlayer) => p.lastName ?? p.fullName;
 
 /**
  * Display order (DESIGN §21.1): the earliest class first (class year unknown last), then school,
- * then the roster's own name order (src/store/players/rosters.ts sortedPlayers' byName). /commits, and the order
+ * then the roster's own name order (src/domain/players/roster-row.ts sortedPlayers' byName). /commits, and the order
  * a college's players are named in.
  */
 const ORDERED: readonly Commitment[] = [...file.commitments]

@@ -22,7 +22,8 @@ import { describe, expect, it } from 'vitest';
 import { buildRosterView } from '../../../src/site/features/teams/roster-view';
 import { nicknameInQuotes } from '../../../src/domain/names/nickname-quotes';
 import { namesWithParts, nicknameIn, plainName, settleNameParts, shownName, type PartsSpelling } from '../../../src/domain/names/name-parts';
-import { getEnrichedTeamRoster, shownByName, shownNameOf } from '../../../src/store/players/rosters';
+import { getEnrichedTeamRoster, shownNameOf } from '../../../src/store/players/rosters';
+import { shownByName } from '../../../src/domain/players/roster-row';
 import { PlayersFileSchema } from '../../../src/ingest/player-registry/registry-schema';
 
 const seen = (name: string, ...srcs: string[]): PartsSpelling[] => srcs.map((src) => ({ name, src, season: '26-27' }));

@@ -39,7 +39,7 @@ export type IndexAccountTuple = z.infer<typeof IndexAccountSchema>;
  * (accounts-schema.ts primaryFirst), so of several pages on a platform in a sport the primary is the one kept, and a
  * page that shares any of its sports with the primary goes with the others. A page whose sports are not given covers
  * every sport. A MaxPreps career page is the exception: each is kept, since a row shows only the page of its own
- * career (src/store/players/rosters.ts pagesForRow), so a person with two careers shows each on its own rows.
+ * career (src/domain/players/row-profiles.ts pagesForRow), so a person with two careers shows each on its own rows.
  */
 export function oneEachSite<T extends Pick<IndexAccountTuple, 0 | 2>>(pages: readonly T[]): T[] {
   const kept: T[] = [];

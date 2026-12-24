@@ -8,11 +8,21 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { AccountSchema, AccountsFileSchema, accountKeys, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../../../src/domain/players/accounts-schema';
+import {
+  AccountSchema,
+  AccountsFileSchema,
+  accountKeys,
+  maxPrepsCareerId,
+  primaryFirst,
+  primaryIssues,
+  type Account,
+  type AccountsFile,
+  isCareerPage,
+} from '../../../src/domain/players/accounts-schema';
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import { profileLinks } from '../../../src/site/shared/players/profile-links';
 import { rekeyAccounts, settlePrimaries } from '../../../scripts/refresh/build-players';
-import { accountsOfPerson, isCareerPage } from '../../../src/store/players/player-index';
+import { accountsOfPerson } from '../../../src/store/players/player-index';
 import { oneEachSite } from '../../../src/domain/players/player-index-schema';
 import { careerOfAnotherSport } from '../../../src/ingest/player-registry/player-index-build';
 import { readAccountsFile, teamRostersFile } from '../../../src/ingest/player-registry/registry-file';
@@ -240,7 +250,7 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     // A page in a sport of its own on the site still shows ("Hudl lacrosse profile").
     expect(oneEachSite([page(1, ['field-hockey']), page(2, ['field-hockey']), page(3, ['lacrosse'])])).toEqual([page(1, ['field-hockey']), page(3, ['lacrosse'])]);
     expect(oneEachSite([['ncsa', ncsa.url, ['field-hockey'], null], page(1, ['field-hockey'])])).toHaveLength(2);
-    // Each MaxPreps career page stays: a row shows the one of its own career (src/store/players/rosters.ts pagesForRow).
+    // Each MaxPreps career page stays: a row shows the one of its own career (src/domain/players/row-profiles.ts pagesForRow).
     const mp = (id: string): [string, string, null, null] => ['maxpreps', `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, null, null];
     expect(oneEachSite([mp('c1'), mp('c2'), page(1, null), page(2, ['soccer'])])).toEqual([mp('c1'), mp('c2'), page(1, null)]);
   });

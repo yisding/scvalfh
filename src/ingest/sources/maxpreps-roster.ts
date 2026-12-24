@@ -36,7 +36,8 @@ import { MaxPrepsError, NEXT_DATA_RE } from './maxpreps';
 import { recaseNameParts } from '../../domain/names/confirmed-spellings';
 import { SPORT_SEASON_ID, maxprepsJvTeamUrl, maxprepsLevelTeamUrl } from '../../catalog/sports/current-season';
 import { isPlaceholderRow } from '../../domain/names/placeholder-name';
-import { GRADE_CLASSES, type RosterPlayer, type TeamRoster } from '../../domain/players/rosters-schema';
+import { GRADE_CLASSES } from '../../domain/players/class-years';
+import { type RosterPlayer, type TeamRoster } from '../../domain/players/roster-capture-schema';
 import type { Team } from '../../model/team';
 
 // ---------------------------------------------------------------- the positional map
@@ -123,7 +124,7 @@ export const ROSTER_TABLE_OPTIONAL_HEADER = 'Weight';
 
 export type GradeClass = (typeof GRADE_CLASSES)[number];
 
-/** `classYear` ↔ `formattedClassYear`, as rendered (from src/domain/players/rosters-schema.ts GRADE_CLASSES). A 2026-27 senior is grade 12. */
+/** `classYear` ↔ `formattedClassYear`, as rendered (from src/domain/players/class-years.ts GRADE_CLASSES). A 2026-27 senior is grade 12. */
 export const GRADE_LABELS: Readonly<Record<number, GradeClass>> = Object.fromEntries(
   GRADE_CLASSES.map((label, i) => [i + 9, label]),
 );

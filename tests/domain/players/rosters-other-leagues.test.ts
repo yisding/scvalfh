@@ -28,7 +28,7 @@ import { describe, expect, it } from 'vitest';
 
 import { recaseName } from '../../../src/domain/names/confirmed-spellings';
 import { PlayerStatsFileSchema, type PlayerStatsFile } from '../../../src/domain/players/player-stats-schema';
-import { RostersSchema, type Rosters } from '../../../src/domain/players/rosters-schema';
+import { RostersSchema, type Rosters } from '../../../src/domain/players/roster-capture-schema';
 import { parsePlayerStats, joinToRoster } from '../../../src/ingest/sources/maxpreps-player-stats';
 import { parseRosterPage, parseRosterTable } from '../../../src/ingest/sources/maxpreps-roster';
 import { getTeamBySlug } from '../../../src/catalog/teams/teams';

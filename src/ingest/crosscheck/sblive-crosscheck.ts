@@ -35,7 +35,7 @@ import { sideJoinKey, unorderedPairKey } from '../../catalog/teams/team-keys';
 import type { BackfillRow, SbliveCrossCheck, ScoreConflictRow, SbliveOnlyRow } from '../../model/run-report';
 import type { Game } from '../../model/game';
 
-/** The same key `sblivePairKey` gives (src/catalog/teams/teams.ts sideJoinKey), so the two halves of the join agree exactly. */
+/** The same key `sblivePairKey` gives (src/catalog/teams/team-keys.ts sideJoinKey), so the two halves of the join agree exactly. */
 export function gamePairKey(game: Pick<Game, 'home' | 'away'>): string {
   return unorderedPairKey(sideJoinKey(game.home), sideJoinKey(game.away));
 }

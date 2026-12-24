@@ -20,7 +20,7 @@
  * file and shown nowhere: that is not drift, it is the season.
  *
  * Every tie must agree with every class year a source states, when the row has a grade (a player with no grade
- * anywhere has nothing to check): src/store/players/roster-join.ts, shared with src/store/players/commits.ts, whose check asks
+ * anywhere has nothing to check): src/domain/players/roster-join.ts, shared with src/store/players/commits.ts, whose check asks
  * more because /commits shows a class year; a club page never does.
  *
  * A roster refetch can break a tie that held when it was written: `pnpm fetch-rosters` changes a tied player's
@@ -43,8 +43,9 @@ import {
 import { bundledClubs } from '../bundled/clubs';
 import { goneFrom } from '../players/player-index';
 import { reportDrift } from '../../domain/players/roster-drift';
-import { joinToRoster, playerKey, type JoinTeam } from '../players/roster-join';
-import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from '../players/rosters';
+import { joinToRoster, playerKey, type JoinTeam } from '../../domain/players/roster-join';
+import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason } from '../players/rosters';
+import { type MergedPlayer } from '../../domain/players/roster-row';
 import type { TeamSlug } from '../../model/ids';
 import { bySport } from '../../catalog/sports/current';
 import { HAS_RECRUITING } from '../../catalog/sports/features';

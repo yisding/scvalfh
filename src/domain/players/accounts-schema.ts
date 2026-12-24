@@ -10,7 +10,7 @@
  * by MaxPreps athleteId, otherRosters' listed players by name, jv-profiles.json by the JV list's name), so a
  * new season's rows lost them and a two-sport player's were kept twice.
  *
- * The file is research, written by hand under the profile rule (src/domain/players/rosters-schema.ts PlayerProfileSchema:
+ * The file is research, written by hand under the profile rule (src/domain/players/player-profile.ts PlayerProfileSchema:
  * a page names the player and a sport, and the school or a class year that agrees with the roster plus a
  * hometown in the school's area). What a person decided goes here; nothing rebuilds it. `pnpm build-players`
  * keeps it keyed: it rewrites an id the registry has since retired (two records found to be one person) to the
@@ -29,7 +29,7 @@
  *      newest team or season, the latest activity); a page alone on its platform in every sport it names carries no
  *      mark. A MaxPreps career page is no exception (owner decision, 2026-12-15: "allow multiple claimed MaxPreps
  *      pages in the same way"): a person MaxPreps gave two careers may have both pages, one of them `primary`. A row
- *      still shows only the page of its own career (src/store/players/rosters.ts pagesForRow).
+ *      still shows only the page of its own career (src/domain/players/row-profiles.ts pagesForRow).
  *   4. an account names its sports, at least one (the sports the page shows the player in), except a MaxPreps
  *      career page, which covers every sport and names none; a MAX Field Hockey page is a field hockey page,
  *      a PrepSoccer, TopDrawerSoccer or SoccerWire page a soccer page, a Prep Hoops page a basketball page and a Prep Dig
@@ -50,7 +50,7 @@ import {
   PROFILE_PLATFORMS,
   SOCCERWIRE_PLAYER_PAGE,
   TOPDRAWERSOCCER_PLAYER_PAGE,
-} from './rosters-schema';
+} from './player-profile';
 import { calendarDateKey, httpsUrl, playerId } from '../../core/schema-primitives';
 import { SPORT_IDS } from '../../catalog/sports/current';
 
@@ -258,3 +258,8 @@ export const AccountsFileSchema = z
     });
   });
 export type AccountsFile = z.infer<typeof AccountsFileSchema>;
+
+/** Whether a MaxPreps career page is the page of the career `careerId` (its URL's `careerid`). */
+export function isCareerPage(url: string, careerId: string | null): boolean {
+  return careerId !== null && maxPrepsCareerId(url) === careerId;
+}

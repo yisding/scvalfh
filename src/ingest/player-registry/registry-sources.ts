@@ -74,7 +74,7 @@ export const EnrichmentInput = z.looseObject({
     z.looseObject({
       slug: text,
       otherRosters: VarsitySchoolListInput.optional(),
-      /** Another page's grade, positions or height for a player of the school's list (src/store/players/rosters.ts ListedFillSchema). */
+      /** Another page's grade, positions or height for a player of the school's list (src/domain/players/roster-overlay-schema.ts ListedFillSchema). */
       listedFills: z
         .array(
           z.looseObject({

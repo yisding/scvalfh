@@ -156,7 +156,7 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
 export function buildNotice(leagueId: LeagueId, views: DivisionView[]): StandingsPageView['notice'] {
   if (views.some((v) => v.leagueFinals > 0)) return null;
   // The start date is config's (validated, so always set) and the count is games played so far,
-  // the same two facts the home PhaseLead reads (src/catalog/leagues/leagues leaguePlayStarts, src/store/season/games
+  // the same two facts the home PhaseLead reads (src/catalog/leagues/league-rules leaguePlayStarts, src/store/season/games
   // getNonLeagueFinalsPlayed), so the two notices cannot disagree.
   const nonLeagueFinals = getNonLeagueFinalsPlayed(leagueId);
   return {

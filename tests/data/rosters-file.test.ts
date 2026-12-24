@@ -20,8 +20,9 @@ import {
   countRosters,
   rostersContentKey,
   type Rosters,
-} from '../../src/domain/players/rosters-schema';
-import { getEnrichedTeamRoster, getRosters, sortedPlayers } from '../../src/store/players/rosters';
+} from '../../src/domain/players/roster-capture-schema';
+import { getEnrichedTeamRoster, getRosters } from '../../src/store/players/rosters';
+import { sortedPlayers } from '../../src/domain/players/roster-row';
 import { jerseyOf, pendingRoster } from '../../src/ingest/sources/maxpreps-roster';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { TEAMS, teamsInLeague } from '../../src/catalog/teams/teams';

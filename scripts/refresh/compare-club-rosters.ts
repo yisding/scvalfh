@@ -45,7 +45,9 @@ import { CLUB_REGION_SITE_REGION, type ClubRegion } from '../../src/domain/clubs
 import { nameKey } from '../../src/domain/names/name-compare';
 import { regionOf } from '../../src/catalog/leagues/leagues';
 import { getTeamBySlug } from '../../src/catalog/teams/teams';
-import { effectiveClassOf, getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from '../../src/store/players/rosters';
+import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason } from '../../src/store/players/rosters';
+import { effectiveClassOf } from '../../src/domain/players/class-years';
+import { type MergedPlayer } from '../../src/domain/players/roster-row';
 import { DATA_DIR, SPORT_ID } from '../../src/catalog/sports/current';
 import { runCliIfMain } from '../lib/cli';
 

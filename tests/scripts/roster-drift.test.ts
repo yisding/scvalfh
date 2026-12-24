@@ -16,7 +16,8 @@ import { describe, expect, it } from 'vitest';
 import { publishTeamRosters } from '../../src/ingest/player-registry/registry-file';
 import type { RosterDrift } from '../../src/domain/players/roster-drift';
 import { formatTeamRosters } from '../../src/domain/players/team-rosters-schema';
-import { countRosters, type RosterEnrichment, type Rosters } from '../../src/domain/players/rosters-schema';
+import { countRosters, type Rosters } from '../../src/domain/players/roster-capture-schema';
+import { type RosterEnrichment } from '../../src/domain/players/roster-overlay-schema';
 import { REPO, runScript } from '../support/helpers';
 
 const DIR = path.join(REPO, 'data', 'field-hockey');

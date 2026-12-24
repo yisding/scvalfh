@@ -30,7 +30,7 @@ import {
   withoutNullPart,
 } from '../../../src/ingest/sources/maxpreps-roster';
 import { isPlaceholderName } from '../../../src/domain/names/placeholder-name';
-import { RostersSchema, countRosters } from '../../../src/domain/players/rosters-schema';
+import { RostersSchema, countRosters } from '../../../src/domain/players/roster-capture-schema';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../../../src/catalog/sports/current-season';
 import { TEAMS, getTeamBySlug, teamsInLeague } from '../../../src/catalog/teams/teams';
 import { FIXTURE_DIR } from '../../support/helpers';

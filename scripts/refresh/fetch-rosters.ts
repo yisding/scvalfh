@@ -83,7 +83,7 @@ import {
   rostersContentKey,
   type Rosters,
   type TeamRoster,
-} from '../../src/domain/players/rosters-schema';
+} from '../../src/domain/players/roster-capture-schema';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { FRESHMAN_SPORT_SEASON_ID, JV_SPORT_SEASON_ID, SEASON_YEAR, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { TEAMS } from '../../src/catalog/teams/teams';

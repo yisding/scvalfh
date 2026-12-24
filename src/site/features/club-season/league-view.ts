@@ -43,7 +43,7 @@ import { leagueRosters } from '../../../store/clubs/league-rosters';
 import { rosterOfRows, type LeagueRosters } from '../../../domain/clubs/league-rosters';
 import { clubPlayerIndex } from '../../../store/clubs/club-player-index';
 import { type ClubPlayerIndex, type ClubPersonView } from '../../../domain/clubs/club-player-index';
-import type { ProfilePlatform } from '../../../domain/players/rosters-schema';
+import type { ProfilePlatform } from '../../../domain/players/player-profile';
 import { nameKey } from '../../../domain/names/name-compare';
 import { nicknameInQuotes } from '../../../domain/names/nickname-quotes';
 import { getEnrichedTeamRoster } from '../../../store/players/rosters';

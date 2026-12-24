@@ -3,8 +3,7 @@
  * a Worker has no project filesystem (src/store/players/rosters.ts explains), and validated once at module scope
  * against src/domain/history/prior-season-schema.ts, so a bad file fails at import time rather than half-way
  * through a render. Kept apart from src/domain/history/prior-season-schema.ts so scripts/season/fetch-prior-season.ts,
- * which writes the file, never needs a valid one to run — the same split as src/domain/players/rosters-schema.ts /
- * src/store/players/rosters.ts.
+ * which writes the file, never needs a valid one to run.
  */
 
 import { bundledPriorSeason } from '../bundled/prior-season';

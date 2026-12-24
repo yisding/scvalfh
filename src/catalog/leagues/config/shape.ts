@@ -1,7 +1,7 @@
 /**
  * The league config's shape (SPEC §2.1): the types every region, section, league and division entry in
  * lib/league-config/ satisfies. Types only, but for SHOOTOUT_INFERENCES, the one value a type here is read
- * from (ShootoutInference); assertLeagues() in src/catalog/leagues/leagues.ts checks every section's shootout against it.
+ * from (ShootoutInference); assertLeagues() in src/catalog/leagues/assert-leagues.ts checks every section's shootout against it.
  */
 
 import type { CcsAutoQualifiers, CcsKeyDates, TournamentGame } from '../../../model/postseason';
@@ -240,7 +240,7 @@ export interface DivisionConfig {
          * Set where the league DOES publish a schedule that this site does not transcribe (soccer's WCAL, whose
          * composite PDF is replaced through the season, and WBAL, whose schedule pages are edited in place): the
          * page a reader can open. Copy then never says the league "publishes no schedule" or has no documents of
-         * its own (src/catalog/leagues/leagues.ts `publishesNoSchedule`); everything else about mode 'none' holds (no fixtures,
+         * its own (src/catalog/leagues/official-documents.ts `publishesNoSchedule`); everything else about mode 'none' holds (no fixtures,
          * league games read from MaxPreps' schedules).
          */
         scheduleUrl?: string;

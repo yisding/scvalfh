@@ -19,21 +19,23 @@ import {
   RosterConflictSchema,
   RosterEnrichmentSchema,
   type RosterEnrichment,
-  type Rosters,
-} from '../../../src/domain/players/rosters-schema';
-import {
   OtherRostersSchema,
-  classOf,
-  classYearAgrees,
-  effectiveClassOf,
-  effectiveGrade,
+  type OtherRosters,
+} from '../../../src/domain/players/roster-overlay-schema';
+import { type Rosters } from '../../../src/domain/players/roster-capture-schema';
+import {
   getAllEnrichedRosters,
   getEnrichedTeamRoster,
   getJvSquad,
   getRosterEnrichment,
-  listBehindGrade,
-  type OtherRosters,
 } from '../../../src/store/players/rosters';
+import {
+  classOf,
+  classYearAgrees,
+  effectiveClassOf,
+  effectiveGrade,
+  listBehindGrade,
+} from '../../../src/domain/players/class-years';
 import { VarsitySchoolListInput } from '../../../src/ingest/player-registry/school-lists';
 import { TEAMS } from '../../../src/catalog/teams/teams';
 import { REPO } from '../../support/helpers';

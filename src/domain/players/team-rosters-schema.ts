@@ -181,7 +181,7 @@ export const RosterLineSchema = z
   );
 export type RosterLine = z.infer<typeof RosterLineSchema>;
 
-/** MaxPreps' page states, as data/<sport>/rosters.json records them (src/domain/players/rosters-schema.ts TeamRosterStatus). */
+/** MaxPreps' page states, as data/<sport>/rosters.json records them (src/domain/players/roster-capture-schema.ts TeamRosterStatus). */
 export const LIST_STATUSES = ['ok', 'empty', 'carried-forward', 'error', 'pending'] as const;
 
 /** One source's list for a squad, as far as a page needs it. */

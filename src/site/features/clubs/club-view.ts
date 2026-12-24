@@ -572,7 +572,7 @@ export function buildClubPageView(slug: string): ClubPageView | null {
   const name = clubDisplayName(club);
 
   // Varsity and JV players together, a JV player marked JV. By last name (the roster's own name order,
-  // src/store/players/rosters.ts sortedPlayers' byName), then school, then varsity before JV.
+  // src/domain/players/roster-row.ts sortedPlayers' byName), then school, then varsity before JV.
   const ties = [
     ...getClubAffiliations(slug).map((a) => ({ a, jv: false })),
     ...getClubJvAffiliations(slug).map((a) => ({ a, jv: true })),

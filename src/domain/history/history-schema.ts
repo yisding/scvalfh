@@ -5,7 +5,7 @@
  *
  * Separate from src/store/history/history.ts (the read API, which imports and validates the file at module
  * scope) so scripts/season/build-history.ts can validate the file it is about to write without importing
- * the one it is about to overwrite — the same split as src/domain/players/rosters-schema.ts / src/store/players/rosters.ts.
+ * the one it is about to overwrite.
  */
 
 import { z } from 'zod';

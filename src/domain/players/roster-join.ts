@@ -5,7 +5,7 @@
  *
  * Every record must join to a row of its team at the level the caller gives rows for, and, when the row has a
  * grade, every class year a source states must be that grade's (or, where the row shows a corrected grade because
- * its list of record is a season behind, the class that list's own grade would mean: src/store/players/rosters.ts
+ * its list of record is a season behind, the class that list's own grade would mean: src/domain/players/class-years.ts
  * classYearAgrees). A club source marked `classYearDiffers` may be one year off that class year, and a league roster
  * that gives its team's birth years (`teamBirthYears`) any class those years admit (src/domain/clubs/clubs-schema.ts).
  *
@@ -18,8 +18,9 @@
  * one (src/store/clubs/clubs.ts).
  */
 
-import { classYearAgrees, type MergedPlayer } from './rosters';
-import { reportDrift } from '../../domain/players/roster-drift';
+import { classYearAgrees } from './class-years';
+import { type MergedPlayer } from './roster-row';
+import { reportDrift } from './roster-drift';
 
 /** The key a joined row is found by: team slug and the person's registry id. */
 export function playerKey(teamSlug: string, playerId: string): string {

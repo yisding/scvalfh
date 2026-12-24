@@ -81,7 +81,7 @@ import {
 import { droppedTeams, loadPreviousOrFail, prepareCapture, saveCapture, validateAssembled, writeIfChanged } from '../../src/ingest/team-files/team-file';
 import { readBoxScores, readGameRows, type BoxScoreSource } from '../../src/ingest/team-files/box-scores';
 import type { BoxScore } from '../../src/domain/players/player-stats-schema';
-import { RostersSchema } from '../../src/domain/players/rosters-schema';
+import { RostersSchema } from '../../src/domain/players/roster-capture-schema';
 import type { RosterJoinPlayer } from '../../src/ingest/sources/maxpreps-player-stats';
 import { byDateThenId } from '../../src/domain/games/game-order';
 import { localDateKey, monthDay } from '../../src/core/dates';

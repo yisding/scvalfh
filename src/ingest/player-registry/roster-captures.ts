@@ -1,6 +1,6 @@
 /**
  * Reading one sport's roster captures from disk, under their own contracts: MaxPreps' varsity and JV roster pages
- * (data/<sport>/rosters.json, jv-rosters.json: src/domain/players/rosters-schema.ts RostersSchema) and the schools' own
+ * (data/<sport>/rosters.json, jv-rosters.json: src/domain/players/roster-capture-schema.ts RostersSchema) and the schools' own
  * JV and freshman lists (jv-rosters-school-sites.json, freshman-rosters-school-sites.json: src/domain/levels/jv-site-rosters-schema.ts).
  *
  * For scripts and tests only. The site does not read a capture: it reads the rosters `pnpm build-players` publishes
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { validateData } from '../../core/schema-primitives';
 import { FreshmanSiteRostersFileSchema, JvSiteRostersFileSchema, type FreshmanSiteRostersFile, type JvSiteRostersFile } from '../../domain/levels/jv-site-rosters-schema';
 import { DATA_DIR } from '../../catalog/sports/current';
-import { RostersSchema, type Rosters } from '../../domain/players/rosters-schema';
+import { RostersSchema, type Rosters } from '../../domain/players/roster-capture-schema';
 
 const read = (root: string, name: string): unknown => JSON.parse(readFileSync(path.join(root, DATA_DIR, name), 'utf8'));
 

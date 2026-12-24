@@ -20,7 +20,7 @@ import {
   type RosterPlayer,
   type Rosters,
   type TeamRoster,
-} from '../../../src/domain/players/rosters-schema';
+} from '../../../src/domain/players/roster-capture-schema';
 import { SEASON_YEAR } from '../../../src/catalog/sports/current-season';
 import { stableStringify } from '../../../src/core/stable-json';
 import { TEAMS, teamsInLeague } from '../../../src/catalog/teams/teams';

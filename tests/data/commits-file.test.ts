@@ -41,8 +41,10 @@ import {
   getTeamCommitments,
   loadCommits,
 } from '../../src/store/players/commits';
-import { joinToRoster } from '../../src/store/players/roster-join';
-import { classOf, getAllEnrichedRosters, getAllJvSquads, getRosters, type MergedPlayer, type RowConflict } from '../../src/store/players/rosters';
+import { joinToRoster } from '../../src/domain/players/roster-join';
+import { getAllEnrichedRosters, getAllJvSquads, getRosters } from '../../src/store/players/rosters';
+import { classOf } from '../../src/domain/players/class-years';
+import { type MergedPlayer, type RowConflict } from '../../src/domain/players/roster-row';
 import { getTeamBySlug } from '../../src/catalog/teams/teams';
 import { loadProblems, REPO } from '../support/helpers';
 

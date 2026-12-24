@@ -699,7 +699,7 @@ export async function fetchPlayerStats(
 
 // ---------------------------------------------------------------- the roster join
 
-/** The roster fields the join reads (a subset of src/domain/players/rosters-schema.ts' RosterPlayer). */
+/** The roster fields the join reads (a subset of src/domain/players/roster-capture-schema.ts' RosterPlayer). */
 export interface RosterJoinPlayer {
   careerId: string | null;
   athleteId: string | null;

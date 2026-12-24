@@ -20,7 +20,7 @@ import { gradeWord } from '../../words/grade-word';
 import { getJvProfilesFile } from '../../../store/levels/jv-profiles';
 import { getFreshmanRoster } from '../../../store/levels/freshman-rosters';
 import { getJvRoster, type JvRoster } from '../../../store/levels/jv-rosters';
-import { sortedPlayers } from '../../../store/players/rosters';
+import { sortedPlayers } from '../../../domain/players/roster-row';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { TeamSlug } from '../../../model/ids';
 import { jvPlayerClubGroups, type RosterClubGroup } from '../../shared/players/club-lines';

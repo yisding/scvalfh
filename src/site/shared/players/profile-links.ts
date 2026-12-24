@@ -2,7 +2,7 @@
  * A player's recruiting pages as links, worded and ordered the same on every list that shows them.
  */
 
-import type { PlayerProfile, ProfilePlatform } from '../../../domain/players/rosters-schema';
+import type { PlayerProfile, ProfilePlatform } from '../../../domain/players/player-profile';
 import { SPORT_WORDS, sportLabel } from './commit-line';
 
 /** A row's link text, and how the footnote names the platform. */

@@ -5,7 +5,7 @@
  */
 
 import type { PriorSeason } from '../../../domain/history/prior-season-schema';
-import type { MergedPlayer } from '../../../store/players/rosters';
+import type { MergedPlayer } from '../../../domain/players/roster-row';
 import type { TeamPlayerStats } from '../../../domain/players/player-stats-schema';
 import type { Game } from '../../../model/game';
 import type { RegionId } from '../../../model/ids';

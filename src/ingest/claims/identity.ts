@@ -2,7 +2,7 @@
  * Fixture ids: this site's own name for a game, minted once from the claim that created the fixture and
  * never changed afterwards, even when a later run corrects the date. The id reads like a game slug,
  * `${dateKey}-${away}-at-${home}`, with each side by its registry slug or, for a school outside the registry, by
- * the name key the cross-source joins use (src/catalog/teams/teams.ts sideJoinKey). Two games of one pair on one day (a
+ * the name key the cross-source joins use (src/catalog/teams/team-keys.ts sideJoinKey). Two games of one pair on one day (a
  * doubleheader) are told apart by a `~2`, `~3` suffix in minting order. Never published. Pure.
  */
 

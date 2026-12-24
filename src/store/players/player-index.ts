@@ -10,18 +10,20 @@
  * The file is rewritten by `pnpm build-players` with the registry and the rosters.
  */
 
+import { SPORT_ID } from '../../catalog/sports/current';
+import { validateData } from '../../core/schema-primitives';
+import type { JvResearch } from '../../domain/players/accounts-schema';
+import type { CommitSport } from '../../domain/players/commits-schema';
+import type { PlayerIndexFile } from '../../domain/players/player-index-schema';
+import { PlayerIndexFileSchema, oneEachSite } from '../../domain/players/player-index-schema';
+import type { PlayerProfile, ProfilePlatform } from '../../domain/players/player-profile';
 import { bundledPlayerIndex } from '../bundled/player-index';
 import { readOverride } from '../data-file';
-import { validateData } from '../../core/schema-primitives';
-import { maxPrepsCareerId, type JvResearch } from '../../domain/players/accounts-schema';
-import { oneEachSite, PlayerIndexFileSchema, type PlayerIndexFile } from '../../domain/players/player-index-schema';
-import type { CommitSport } from '../../domain/players/commits-schema';
-import type { PlayerProfile, ProfilePlatform } from '../../domain/players/rosters-schema';
-import { SPORT_ID } from '../../catalog/sports/current';
 
 const MODULE = 'src/store/players/player-index.ts';
 
 const file: PlayerIndexFile = validateData('player-index', PlayerIndexFileSchema, readOverride(MODULE, 'SCVAL_PLAYER_INDEX', bundledPlayerIndex));
+
 if (file.sport !== SPORT_ID) throw new Error(`player-index is ${file.sport}'s, this build is ${SPORT_ID}'s`);
 
 const GONE = new Map(file.gone);
@@ -47,7 +49,7 @@ export function assertPlayerIndexSeason(season: string): void {
 }
 
 /**
- * A person's recruiting pages (data/player-accounts.json) as this build links them (src/domain/players/rosters-schema.ts
+ * A person's recruiting pages (data/player-accounts.json) as this build links them (src/domain/players/player-profile.ts
  * PlayerProfile): a page that shows her in this build's sport names no sport, any other names the first it shows
  * her in. In the file's order; [] for most people. With `shown`, only the pages a row shows: one a site and sport,
  * her primary (oneEachSite). The checks against a row (class year, MaxPreps career) are the caller's:
@@ -60,11 +62,6 @@ export function accountsOfPerson(playerId: string | null, opts: { shown?: boolea
     const sport = sports === null || sports.includes(SPORT_ID) ? undefined : (sports[0] as CommitSport);
     return { platform: platform as ProfilePlatform, url, classOf, note: null, ...(sport ? { sport } : {}) };
   });
-}
-
-/** Whether a MaxPreps career page is the page of the career `careerId` (its URL's `careerid`). */
-export function isCareerPage(url: string, careerId: string | null): boolean {
-  return careerId !== null && maxPrepsCareerId(url) === careerId;
 }
 
 /** Every recruiting page of this build's people, as this build links them (accountsOfPerson). */

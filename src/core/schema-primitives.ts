@@ -5,8 +5,8 @@
  * ten issues, each as `path: message`).
  *
  * One declaration each, so a dataset's validation messages and strictness never depend on which
- * file declared it: src/domain/snapshot/snapshot-schema.ts, src/domain/players/rosters-schema.ts, src/domain/players/player-stats-schema.ts,
- * src/domain/clubs/clubs-schema.ts, src/domain/players/commits-schema.ts, src/domain/history/history-schema.ts, src/domain/history/prior-season-schema.ts and
+ * file declared it: src/domain/snapshot/snapshot-schema.ts, src/domain/players/roster-capture-schema.ts,
+ * src/domain/players/player-stats-schema.ts, src/domain/clubs/clubs-schema.ts, src/domain/players/commits-schema.ts, src/domain/history/history-schema.ts, src/domain/history/prior-season-schema.ts and
  * src/ingest/official/official-schema.ts all import from here. A schema that deliberately differs keeps its own
  * declaration (commits' and clubs' calendar-strict `asOf` shapes, and their https-without-social-media
  * `sourceUrl`, which src/domain/clubs/clubs-schema.ts declares beside its banned hosts). SLUG_PATTERN and DATE_PATTERN are plain RegExps for the config and registry asserts

@@ -1,12 +1,13 @@
 /**
- * src/store/players/rosters.ts pagesForRow: which of a person's recruiting pages her row shows, and what it reports of the
+ * src/domain/players/row-profiles.ts pagesForRow: which of a person's recruiting pages her row shows, and what it reports of the
  * ones it leaves out. A page the roster no longer supports is roster drift (src/domain/players/roster-drift.ts): the row
  * loses that link and the build goes on, so one player leaving a MaxPreps roster never holds back a refresh.
  */
 import { describe, expect, it } from 'vitest';
 
-import { classOf, pagesForRow } from '../../../src/store/players/rosters';
-import type { PlayerProfile } from '../../../src/domain/players/rosters-schema';
+import { classOf } from '../../../src/domain/players/class-years';
+import { pagesForRow } from '../../../src/domain/players/row-profiles';
+import type { PlayerProfile } from '../../../src/domain/players/player-profile';
 
 const SEASON = '26-27';
 const career = (id: string): PlayerProfile => ({ platform: 'maxpreps', url: `https://www.maxpreps.com/ca/town/school/athletes/ann-lee/?careerid=${id}`, classOf: null, note: null });

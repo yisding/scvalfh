@@ -209,7 +209,7 @@ export function ledeWords(trackedTeams: number, c: RecruitingCounts): string {
 
 /**
  * A school's listed players in alphabetical order, by last name and then full name (the roster's byName,
- * src/store/players/rosters.ts sortedPlayers), not the roster's jersey order (owner's request, 2026-12-16). A row whose
+ * src/domain/players/roster-row.ts sortedPlayers), not the roster's jersey order (owner's request, 2026-12-16). A row whose
  * person the rosters do not hold by its key sorts by its shown name's last word.
  */
 function alphabetical<R extends { key: string; name: string }>(rows: readonly R[], people: ReadonlyMap<string, { lastName: string | null; fullName: string }>): R[] {

@@ -6,7 +6,7 @@
  *
  *   - data/<sport>/jv-rosters.json is each registry school's MaxPreps JV roster page (`<team URL>jv/roster/`,
  *     the JV sport season), rebuilt by `pnpm fetch-rosters --level jv` with the varsity roster's own
- *     parser and the same file contract (src/domain/players/rosters-schema.ts RostersSchema).
+ *     parser and the same file contract (src/domain/players/roster-capture-schema.ts RostersSchema).
  *   - data/<sport>/jv-rosters-school-sites.json is the JV lists the schools' own athletics sites (or the page
  *     a school links as its roster) publish for 2026-27, transcribed by hand with the date each was read
  *     and the evidence for its season (the posture of src/domain/levels/jv-school-sites.ts' JV results). Its contract is
@@ -33,7 +33,8 @@
  * only (both read 2026-11-06).
  */
 
-import { getJvSquad, type MergedPlayer, type RosterList, type TeamSquad } from '../players/rosters';
+import { getJvSquad, type RosterList, type TeamSquad } from '../players/rosters';
+import { type MergedPlayer } from '../../domain/players/roster-row';
 import type { TeamSlug } from '../../model/ids';
 
 /** One JV player as the team page lists them: the squad's row, whichever list it came from. */

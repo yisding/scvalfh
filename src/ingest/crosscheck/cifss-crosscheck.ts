@@ -13,7 +13,7 @@
  *     reschedule or a cancellation: a school's own widget row is often left behind) or the pipeline
  *     dropped one on purpose (`Snapshot.dropped`), or the row's note says it was a scrimmage.
  *
- * The join is `(date, unordered pair)` with src/catalog/teams/teams.ts sideJoinKey, as the si.com join is, then
+ * The join is `(date, unordered pair)` with src/catalog/teams/team-keys.ts sideJoinKey, as the si.com join is, then
  * the pair's nearest unmatched game within three days (a school that never moved its row after a
  * reschedule). A pair listed by both schools is one game; when their scores differ it agrees if
  * either matches MaxPreps and is set aside otherwise (`ambiguous`).

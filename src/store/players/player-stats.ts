@@ -30,7 +30,8 @@ import {
   type TeamPlayerStats,
 } from '../../domain/players/player-stats-schema';
 import { fold, nameKey } from '../../domain/names/name-compare';
-import { getEnrichedTeamRoster, type MergedPlayer } from './rosters';
+import { getEnrichedTeamRoster } from './rosters';
+import { type MergedPlayer } from '../../domain/players/roster-row';
 import type { TeamSlug } from '../../model/ids';
 
 function load(): PlayerStatsFile {

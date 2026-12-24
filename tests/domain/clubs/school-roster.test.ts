@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isBannedHost } from '../../../src/domain/clubs/clubs-schema';
-import { SchoolRosterSchema, getSchoolRoster } from '../../../src/store/players/rosters';
+import { getSchoolRoster } from '../../../src/store/players/rosters';
+import { SchoolRosterSchema } from '../../../src/domain/players/roster-overlay-schema';
 
 /** Every recruiting build's enrichment file: each team's `schoolRoster` is the school's own varsity roster page. */
 const SPORTS = ['field-hockey', 'soccer', 'basketball', 'volleyball'] as const;
