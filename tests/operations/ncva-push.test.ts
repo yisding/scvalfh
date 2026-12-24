@@ -219,7 +219,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(said).toContain('the next run reads the source again on top of it');
     });
 
-    it('never forces a push, and pushes only HEAD to the branch it was given (review S7)', () => {
+    it('never forces a push, and pushes only HEAD to the branch it was given', () => {
       const script = uncommented(readFileSync(path.join(REPO, 'scripts', 'refresh', 'ncva-push.sh'), 'utf8'));
       const pushes = [...script.matchAll(/^.*\bgit push\b.*$/gm)].map((m) => m[0].trim());
       expect(pushes).toEqual(['if git push origin "HEAD:${branch}"; then']);

@@ -249,7 +249,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) }).stdout).not.toContain('::warning');
     });
 
-    it('gates a changed file on the whole suite AND the volleyball Worker with its four checks, under ci\'s env (review S4)', () => {
+    it('gates a changed file on the whole suite AND the volleyball Worker with its four checks, under ci\'s env', () => {
       const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) });
       expect(r.outputs).toMatchObject({ state: 'written', commit: 'true', gate: 'passed' });
       expect(buildSteps(r)).toEqual(['build:cloudflare', 'assert:vinext --cloudflare', 'assert:budgets --vinext', 'assert:copy --vinext', 'assert:text-runs --vinext']);
@@ -270,7 +270,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(buildSteps(refresh({ committedCurrent: 'committed\n', status: status(true, ev('unchanged')) }))).toEqual([]);
     });
 
-    it('prints every log with workflow commands stopped, under a token no log can guess (review S3)', () => {
+    it('prints every log with workflow commands stopped, under a token no log can guess', () => {
       const injected = 'fetch-ncva: club MANGO TIDE\n::error title=injected::a club name ran a workflow command\n::warning::x';
       const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), log: injected, suiteLog: '::error::from a test\n', buildLog: '::error::from the build' });
       const lines = r.stdout.split('\n');
@@ -296,7 +296,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(again.stdout).not.toContain(`::stop-commands::${tokens[0]}`);
     });
 
-    it('reads no event, or an outcome it does not know, as a failure, never as all clear (review S5)', () => {
+    it('reads no event, or an outcome it does not know, as a failure, never as all clear', () => {
       const none = refresh({ status: status(true) });
       expect(none.outputs).toMatchObject({ state: 'failed', commit: 'false' });
       expect(none.reason).toContain('read no event');

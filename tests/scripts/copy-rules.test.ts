@@ -1,5 +1,5 @@
 /**
- * scripts/checks/lib/copy-rules.ts: the rules scripts/checks/assert-copy.ts holds every built page to — nothing
+ * scripts/checks/lib/copy/ and built-html.ts: the rules scripts/checks/assert-copy.ts holds every built page to — nothing
  * claims rosters or player stats are SCVAL-only now that they cover every league, no page shows
  * what data/field-hockey/clubs.json or data/commitments.json keeps but never renders (a record's basis, a source's
  * quote), and the five EAL claims no page makes (the umpires' grid called official, Davis or Bella

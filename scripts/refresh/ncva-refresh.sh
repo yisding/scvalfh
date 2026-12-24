@@ -44,7 +44,7 @@
 #      work tree holds no event file the run did not decide to commit.
 #
 # Every log (the fetch's, the suite's, the build's) is printed between `::stop-commands::<token>` and `::<token>::`, a
-# random token per run, so no name from the source is read by the runner as a workflow command (review S3). The one
+# random token per run, so no name from the source is read by the runner as a workflow command. The one
 # annotation is printed after the fetch's log, outside it: a `::warning` naming each event with a flag turned off by its
 # id and count only, each checked as digits.
 #
@@ -132,7 +132,7 @@ others="$(LC_ALL=C comm -23 <(printf '%s\n' "$written" | grep -v '^$' || true) <
 hidden="$(jq -r '[.events[].hidden[]] | join(", ")' "$status" 2> /dev/null || true)"
 change="$(jq -r '[.events[] | select(.outcome == "written") | "\(.key) \(.season): \(.scored) of \(.matches) matches scored"] | join("; ")' "$status" 2> /dev/null || true)"
 wchange="$(jq -r '[.events[] | select(.outcome == "written" and .flagsTurnedOff > 0) | "\(.key) \(.season): \(.withdrawal.scored) of \(.withdrawal.matches) matches scored"] | join("; ")' "$status" 2> /dev/null || true)"
-# Outcomes the fetch has no word for here (a new one, or none at all) are a failure, never a quiet run (review S5).
+# Outcomes the fetch has no word for here (a new one, or none at all) are a failure, never a quiet run.
 unknown="$(grep -vxE 'private|no-age-groups|unchanged|written|refused' <<< "$outcomes" | grep -v '^$' | LC_ALL=C sort -u | tr '\n' ' ' || true)"
 files="$(changed_files)"
 refused=false

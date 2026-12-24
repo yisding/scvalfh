@@ -33,7 +33,7 @@ const PAGE_TITLE = 'Club calendar';
  * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it
  * (`exact={false}`), and is a top-level route rather than /clubs/calendar because /clubs/<slug> is
  * the club pages' family, whose prerendered files are checked against the club slugs exactly
- * (scripts/checks/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
+ * (scripts/checks/lib/prerender/fixed-pages.ts). /clubs and every club page with an event link it. Not in
  * the nav (DESIGN §17.6); in the build with the club season's hub (/club-season, which prints the same list of coming
  * events) its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words
  * that name the sport or its sources come from src/site/features/club-calendar/calendar-words.ts. Takes the

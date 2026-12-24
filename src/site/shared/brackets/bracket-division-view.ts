@@ -8,7 +8,7 @@
 
 /**
  * One side of a card: a placed team with its number in the bracket (a bare numeral: the San Diego copy never
- * says "seed", scripts/checks/lib/copy-rules.ts SEED_CLAIM; null in a bracket with no seeds, the Tournament of Champions,
+ * says "seed", scripts/checks/lib/copy/league-claims.ts SEED_CLAIM; null in a bracket with no seeds, the Tournament of Champions,
  * whose lines then print none), or a place still to be decided, in words ("Winner of 8 v 9").
  * `name` is the full name the screen-reader sentence uses; the drawn line prints the registry's short name.
  */

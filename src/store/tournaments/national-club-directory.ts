@@ -145,7 +145,7 @@ let built: { teams: NationalTeam[]; pages: NationalClubPage[] } | null = null;
 
 /**
  * This build's teams and pages, from the live editions' files and the archive given: the gates pass the archive read
- * from the repository (scripts/checks/lib/prerender-expectations.ts), the pages this build's (`nationalArchive`).
+ * from the repository (scripts/checks/lib/prerender/expected-families.ts), the pages this build's (`nationalArchive`).
  */
 export function nationalTeamsAndPages(archive: readonly PastEdition[]): { teams: NationalTeam[]; pages: NationalClubPage[] } {
   if (!HAS_NATIONAL_CLUBS) return { teams: [], pages: [] };

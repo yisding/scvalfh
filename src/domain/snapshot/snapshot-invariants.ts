@@ -320,7 +320,7 @@ function checkAgainstConfig(s: z.infer<typeof SnapshotObject>, ctx: Ctx): void {
   // 11. game URLs (src/domain/games/game-urls.ts): each slug one game's, and an alias neither a slug in use (the redirect would
   // hide that game's page) nor two games'. A game with no slug is not refused here: src/domain/snapshot/snapshot-load.ts
   // names it (a file from before slugs, or a game a load step added), and the pipeline names every game it
-  // assembles (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf); scripts/checks/lib/prerender-expectations.ts fails a build
+  // assembles (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf); scripts/checks/lib/prerender/expected-families.ts fails a build
   // whose site has one.
   const slugs = new Map<string, number>();
   s.games.forEach((g, i) => {

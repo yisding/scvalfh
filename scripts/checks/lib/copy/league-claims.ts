@@ -240,7 +240,7 @@ export const SEED_CLAIM =
 // schools, NOT the all-sports Sunset League (an Orange County league with other members:
 // research-cifss.md §2a; si.com's Sunset table even carries a Los Alamitos 0-0 phantom), and no SoCal
 // league publishes the rules this site orders its tables by (orderScope 'site'). The non-CCS ban on
-// "at-large" / "automatic qualifier" (scripts/checks/assert-copy.ts forbidCcs) and SEED_CLAIM also cover
+// "at-large" / "automatic qualifier" (scripts/checks/lib/copy/check-league-pages.ts forbidCcs) and SEED_CLAIM also cover
 // the SoCal pages: assert-copy applies them by postseason kind.
 
 /**

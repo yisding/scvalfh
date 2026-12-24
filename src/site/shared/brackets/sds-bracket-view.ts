@@ -20,7 +20,7 @@ import {
  * src/site/shared/brackets/SdsBracket.tsx with the shared drawer (BracketView.tsx). Pure, so
  * tests/site/shared/brackets/sds-bracket.test.ts reads every word it prints.
  *
- * The words, all of them SEED_CLAIM-clean (scripts/checks/lib/copy-rules.ts; the ban covers every San Diego surface, and the
+ * The words, all of them SEED_CLAIM-clean (scripts/checks/lib/copy/league-claims.ts; the ban covers every San Diego surface, and the
  * Section's places print as bare numerals in parentheses, never with the word "seed"), with no "eliminat" and no
  * champion named (DESIGN §24.5):
  *   - a decided card: "Bishop's (1) beat Mission Bay (8) 4–1.", "… 2–1 in overtime.", "Canyon Crest Academy (8)

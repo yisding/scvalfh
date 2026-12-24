@@ -73,7 +73,7 @@ jobs:
     # 25), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a rebase that
     # moved the base, in "Push"; the reports.
     timeout-minutes: 210
-    # ONE bound for every run of the gate (scripts/refresh/ncva-gate.sh), before the commit and after a rebase (review S2). ci's
+    # ONE bound for every run of the gate (scripts/refresh/ncva-gate.sh), before the commit and after a rebase. ci's
     # gates job gives the suite, the typecheck and the lint 20 minutes together, and the suite took 11 to 13 minutes on a
     # shared machine (2026-12-12); its sport job gives the Worker build and
     # the four checks 30.

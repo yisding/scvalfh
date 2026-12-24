@@ -9,9 +9,8 @@ import { around, decodeEntities, sectionById } from '../built-html';
  * What the history page's `<main>` gets wrong about `leagues` (src/store/history/history.ts getHistoryLeagues),
  * one message per problem: every league has its `<section id="<league>">`; an available league has
  * an anchor for each division and every varsity row's league record, and never says
- * "No standings available"; an unavailable league has that one plain line (the page's `sx-empty` line since the
- * 2026-11-12 refresh; it was an "Unavailable" card) with its reason, and no table and
- * no champion, winner or award, since nothing official was read for it.
+ * "No standings available"; an unavailable league has that one plain line (the page's `sx-empty` line) with its reason,
+ * and no table and no champion, winner or award, since nothing official was read for it.
  */
 export function historyPageProblems(
   main: string,

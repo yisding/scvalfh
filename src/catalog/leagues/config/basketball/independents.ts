@@ -89,7 +89,7 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
       overtime: 'National Federation rules: a game level after four quarters goes to overtime until one team leads, so no game ends level',
       coChampions: 'no league names a champion; teams level at the top are shown level',
       stages: {
-        // Basketball has no tied game, so the copy never says "tie" (scripts/checks/lib/copy-rules.ts).
+        // Basketball has no tied game, so the copy never says "tie" (scripts/checks/lib/copy/other-sport-words.ts).
         'no-rule': 'No league exists, so no rule separates teams level in the table, and they are left level',
       },
     },

@@ -42,7 +42,7 @@ export interface TextRun {
   tags: string;
 }
 
-/** `html` without `<script>`, `<style>` and `<template>` elements and comments (scripts/checks/lib/copy-rules.ts withoutScripts). */
+/** `html` without `<script>`, `<style>` and `<template>` elements and comments (scripts/checks/lib/built-html.ts withoutScripts). */
 function withoutScripts(html: string): string {
   let out = html;
   for (let before = ''; before !== out; ) {

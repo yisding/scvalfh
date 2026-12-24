@@ -26,7 +26,7 @@ const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_TOURNAMENTS = 'https://sccal.org/sccal-tournaments/';
 const SCCAL_VOLLEYBALL_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Girls-Volleyball.pdf';
 const SCCAL_VOLLEYBALL_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XLV-BG-Volleyball.pdf';
-// The article is titled “Boys and Girls Volleyball”; the site names no other program (scripts/checks/lib/copy-rules.ts).
+// The article is titled “Boys and Girls Volleyball”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XLV – Volleyball';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 const TOURNAMENT = 'SCCAL Policy Section, Tournaments Format';

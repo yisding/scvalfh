@@ -31,7 +31,7 @@
  *
  * Copy: the only words this module writes are a not-yet-known place ("Winner of 8 v 9", "Winner of the
  * play-in"). Places print as bare numerals; the word "seed" is banned on San Diego surfaces
- * (scripts/checks/lib/copy-rules.ts SEED_CLAIM), and no champion is named here (DESIGN §24.5). Rendering is
+ * (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM), and no champion is named here (DESIGN §24.5). Rendering is
  * final-08's (components/playoffs/), not this module's.
  */
 

@@ -94,13 +94,13 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(inside.summary).not.toContain('read nothing');
   });
 
-  it('writes no ${{ }} expression into any run block: every value reaches a script through env (review S7)', () => {
+  it('writes no ${{ }} expression into any run block: every value reaches a script through env', () => {
     const scripts = runScripts(yml);
     expect(scripts.length).toBeGreaterThanOrEqual(6);
     for (const script of scripts) expect(script).not.toContain('${{');
   });
 
-  it('tells the issue a push that failed with no state of its own as failed, and gives the push step the refresh\'s state (review S7)', () => {
+  it('tells the issue a push that failed with no state of its own as failed, and gives the push step the refresh\'s state', () => {
     const PUSH = "PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}";
     expect(stepBody(yml, 'NCVA refresh issue')).toContain(PUSH);
     expect(stepBody(yml, 'Summary')).toContain(PUSH);
@@ -191,7 +191,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(final({ STATE: '' })).toMatchObject({ status: 1, out: expect.stringContaining('did not reach a verdict') });
     expect(final({ STATE: 'written', COMMIT: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the commit failed') });
     expect(final({ ISSUE: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the issue could not be written') });
-    // The timeouts (review S2): ONE bound for each part of the gate, set once on the job, so the gate before the commit and
+    // The timeouts: ONE bound for each part of the gate, set once on the job, so the gate before the commit and
     // the gate after a rebase run under the same bounds; the scripts' own defaults are the same numbers; each step holds
     // what it runs, and the job holds every step.
     const minutes = (s: string) => Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, s))![1]);

@@ -26,7 +26,7 @@ const SCCAL_SCHEDULES = 'https://sccal.org/sports-schedules/';
 const SCCAL_BYLAWS_PAGE = 'https://sccal.org/constitution-and-sport-by-laws/';
 const SCCAL_SOCCER_SCHEDULE = 'https://sccal.org/wp-content/uploads/pdf/2026-2027-SCCAL-Girls-Soccer.pdf';
 const SCCAL_SOCCER_BYLAWS = 'https://sccal.org/wp-content/uploads/pdf/ARTICLE-XL-BG-Soccer.pdf';
-// The article is titled “Boys and Girls Soccer”; the site names no other program (scripts/checks/lib/copy-rules.ts).
+// The article is titled “Boys and Girls Soccer”; the site names no other program (scripts/checks/lib/copy/other-sport-words.ts).
 const BYLAWS = 'SCCAL Article XL – Soccer';
 const POLICY = 'SCCAL Policy Section, Automatic Qualifiers to CCS';
 
