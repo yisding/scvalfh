@@ -39,6 +39,12 @@ export function ageBeside(name: string, division: string): string | null {
   return years !== undefined && new RegExp(`\\b(U-?${years}|${years}-?U)\\b`, 'i').test(name) ? null : division;
 }
 
+/** 'WC Eagles (U16)'; 'SF Hawks U16', whose name says it. */
+export function withAge(name: string, division: string): string {
+  const age = ageBeside(name, division);
+  return age === null ? name : `${name} (${age})`;
+}
+
 /** A live event's team as a row. */
 export function liveTeamRow(m: EventModel, teamId: string): OwnRow {
   const team = teamRef(m, teamId);

@@ -57,18 +57,18 @@ describe('the rule, on Brighton’s committed results', () => {
     ]);
     for (const d of divisions) {
       expect(d.teams.slice(0, 6).map((t) => t.how)).toEqual(['A', 'B', 'C', 'D', 'E', 'F'].map((p) => `1st in Pool ${p}`));
-      for (const t of d.teams.slice(6)) expect(t.how).toMatch(/^Won (2nd v 3rd|3rd v 2nd) crossover, \d+–\d+ v /);
+      for (const t of d.teams.slice(6)) expect(t.how).toMatch(/^Won the (2nd v 3rd|3rd v 2nd) crossover, \d+–\d+ v /);
     }
   });
 
   it('settles every team once the places are taken: SF Hawks U19 in, SF Hawks U16 (4th in its pool) not', () => {
     expect(qualifyStates(m).size).toBe(m.file.teams.length);
     const states = resultStates(m);
-    expect(states.get(teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', official: false, how: 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White' });
+    expect(states.get(teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', official: false, how: 'Won the 2nd v 3rd crossover, 4–1 v FDL U19 White' });
     expect(states.get(teamOf(m, 'SF Hawks U16', 1).id)).toEqual({ state: 'out', official: false, how: '4th in Pool E' });
     // U-19's one pool of four has no 4th v 4th crossover: its 4th is out once the 12 places are taken.
     expect(states.get(teamOf(m, 'Pinnacle Charcoal', 2).id)).toEqual({ state: 'out', official: false, how: '4th in Pool D' });
-    expect(states.get(teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', official: false, how: 'Lost 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
+    expect(states.get(teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', official: false, how: 'Lost the 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
   });
 
   it('counts a pool winner in before its 1st v 1st crossover is played, and a 2nd v 3rd side only once it is won', () => {

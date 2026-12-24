@@ -659,9 +659,9 @@ describe('who has qualified for the NIT, on a site’s own page (DESIGN §49.7, 
   it('every card and team page says whether its team qualified, and how', () => {
     expect(hub.match(/data-nit-qualify="qualified"/g)?.length).toBeGreaterThanOrEqual(24);
     const california = words(sectionOf(hub, 'california'));
-    expect(california).toContain('Qualified for the NIT · Won 2nd v 3rd crossover');
+    expect(california).toContain('Qualified for the NIT · Won the 2nd v 3rd crossover');
     expect(california).toContain('Did not qualify for the NIT · 4th in Pool E');
-    expect(words(team)).toContain('National Indoor Tournament Did not qualify · 4th in Pool E');
+    expect(words(team)).toContain('Qualifying Did not qualify for the National Indoor Tournament · 4th in Pool E');
   });
 
   it('settles nobody at a site no source gives a number for: Fitchburg with its pools and its crossovers played', () => {

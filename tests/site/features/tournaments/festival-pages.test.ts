@@ -490,7 +490,7 @@ describe('what a team page says is next', () => {
         const html = render(await routes.Team(params({ team: t.slug })));
         const qualified = html.includes('data-nit-qualify="qualified"');
         if (qualified) through += 1;
-        expect(fact(html, 'National Indoor Tournament'), t.slug).toMatch(qualified ? /^Qualified · (1st in Pool [A-Z]|Won 2nd v 3rd crossover, \d+–\d+ v .+)$/ : /^Did not qualify · .+/);
+        expect(fact(html, 'Qualifying'), t.slug).toMatch(qualified ? /^Qualified for the National Indoor Tournament · (1st in Pool [A-Z]|Won the 2nd v 3rd crossover, \d+–\d+ v .+)$/ : /^Did not qualify for the National Indoor Tournament · .+/);
         // Until its last day, by the day the files were read.
         const age = d.short as 'U16' | 'U19';
         const nitAhead = qualified && NITQ_SEASON.nit[age].end >= tournamentDataDay();

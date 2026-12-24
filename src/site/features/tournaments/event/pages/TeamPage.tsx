@@ -8,6 +8,7 @@ import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
 import { NOTHING_AHEAD, aheadWords } from '../ahead-words';
+import { withAge } from '../team-row';
 import { buildTeamView } from '../event-team-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
@@ -46,7 +47,7 @@ export function teamMetadata(event: FestivalKey, team: string): Metadata {
   if (!view) return { title: 'Team not found' };
   const info = festivalInfo(event);
   const { card } = view;
-  const title = `${card.team.name} (${card.team.divisionShort}) at the ${eventHeading(m)}`;
+  const title = `${withAge(card.team.name, card.team.divisionShort)} at the ${eventHeading(m)}`;
   const standing = card.record ? `${card.record}${card.place ? `, ${card.place.words} in ${card.team.poolName}` : ''}` : `${card.team.poolName}, no result yet`;
   const finals = m.file.games.some((g) => g.kind === 'placement') ? `, the pool table and the ${placementNouns(info).many}` : ' and the pool table';
   const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${eventHeading(m)}: ${standing}. Every game with time and field${finals}. Unofficial.`;
@@ -96,7 +97,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
       {/* The club's one-sentence description, as on its club page. */}
       {view.club.description ? <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">{view.club.description}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={festivalEventOf(event)} />
+        <FollowButton slug={card.team.slug} name={withAge(card.team.name, card.team.divisionShort)} event={festivalEventOf(event)} />
         {view.club.website ? (
           <ExternalLink href={view.club.website} className="sx-action">
             Club website
@@ -122,16 +123,16 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
         )}
         {card.qualify ? (
           <>
-            <dt className="text-ink-2">National Indoor Tournament</dt>
+            <dt className="text-ink-2">Qualifying</dt>
             <dd className="m-0 text-ink" data-nit-qualify={card.qualify.state}>
               {card.qualify.state === 'qualified' ? (
                 <>
-                  <strong className="font-semibold text-win-ink">Qualified</strong> · {card.qualify.how}
+                  <strong className="font-semibold text-win-ink">Qualified for the National Indoor Tournament</strong> · {card.qualify.how}
                 </>
               ) : card.qualify.state === 'out' ? (
-                `Did not qualify · ${card.qualify.how}`
+                `Did not qualify for the National Indoor Tournament · ${card.qualify.how}`
               ) : (
-                (card.qualify.how ?? 'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify')
+                (card.qualify.how ?? 'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify for the National Indoor Tournament')
               )}
             </dd>
           </>

@@ -22,7 +22,7 @@ import { buildClubIndexView } from '../../../../src/site/features/tournaments/ev
 import { clubProfile } from '../../../../src/site/features/tournaments/event/club-profile';
 import { liveOutcome } from '../../../../src/site/features/tournaments/event/live-outcome';
 import { cardOf, qualifyStates } from '../../../../src/site/features/tournaments/event/qualify-view';
-import { ageBeside, liveTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
+import { ageBeside, liveTeamRow, withAge } from '../../../../src/site/features/tournaments/event/team-row';
 import { buildDivisionView } from '../../../../src/site/features/tournaments/event/division-view';
 import {
   SHOOTOUT_WORDS,
@@ -884,6 +884,7 @@ describe('a team’s age group beside its name (ageBeside)', () => {
   it('is left out where the name says it, however it writes it, and kept where the name says another or less', () => {
     for (const [name, division] of [['SF Hawks U19', 'U19'], ['X-Calibur U-16 Steel', 'U16'], ['Mayhem 16U', 'U16'], ['Rye FHA u16', 'U16']] as const) expect(ageBeside(name, division), name).toBeNull();
     for (const [name, division] of [['WC Eagles', 'U16'], ['WC Eagles U16', 'U19'], ['Myto U14', 'U14 7v7'], ['Open Hawks', 'Open'], ['Club 1916', 'U16']] as const) expect(ageBeside(name, division), name).toBe(division);
+    expect([withAge('WC Eagles', 'U16'), withAge('SF Hawks U16', 'U16')]).toEqual(['WC Eagles (U16)', 'SF Hawks U16']);
   });
 });
 

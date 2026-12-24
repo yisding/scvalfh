@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ResultChip from '../../../shared/games/ResultChip';
 import FollowButton from './FollowButton';
 import { NOTHING_AHEAD, aheadWords } from './ahead-words';
+import { withAge } from './team-row';
 import { NowOrNext } from './LiveWords';
 import type { SideModel } from './model/sides';
 import type { TeamCardModel } from './model/team-card';
@@ -50,7 +51,7 @@ export function TeamCard({
             </span>
           </span>
         </Heading>{' '}
-        <FollowButton slug={team.slug} name={`${team.name} (${team.divisionShort})`} event={team.event} />
+        <FollowButton slug={team.slug} name={withAge(team.name, team.divisionShort)} event={team.event} />
       </div>
       <p className="m-0 text-cell text-ink-2">
         <Link href={team.divisionHref} prefetch={false} className="sx-link">

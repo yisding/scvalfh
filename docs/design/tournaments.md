@@ -682,10 +682,10 @@ reads the crossovers that way, for an event with `qualifying` (src/domain/tourna
   pool of four has no 4th v 4th crossover).
 
 **Where it shows.** (Revised by §74.4: a division page has no such section, its crossovers say it.) A "Qualified for the NIT" section right under the hub's status line (each age group's teams, pool
-winners first, each with how: "1st in Pool A", "Won 2nd v 3rd crossover, 4–1 v FDL U19 White"; how many of its 12
+winners first, each with how: "1st in Pool A", "Won the 2nd v 3rd crossover, 4–1 v FDL U19 White"; how many of its 12
 places are decided; USA Field Hockey's list linked, and the rule said in words), the same for one age group on its
 division page (`#qualified`, in its "On this page" row), a line on every team card ("Qualified for the NIT · …" in the
-win colour, or "Did not qualify for the NIT · …"), and an "NIT" row on the team page. The words carry the meaning; the
+win colour, or "Did not qualify for the NIT · …"), and a "Qualifying" row on the team page. The words carry the meaning; the
 colour repeats it. Until USA Field Hockey posts the site's list the section says the marks are unofficial. Nothing says
 "eliminated" or "champion" (§49.2).
 
@@ -1263,7 +1263,8 @@ page says only what its source states.
   `nitq` list of `data/field-hockey/national-clubs.json` too, so a team that comes back is tied when its site's schedule
   goes up. A program is at an event under its parent's name, and under the parent's entry where both are there.
 - **An age beside a team's name is left out where the name says it** (`ageBeside`,
-  `src/site/features/tournaments/event/team-row.ts`): "SF Hawks U16 0-2-2", not "… U16 0-2-2 U16".
+  `src/site/features/tournaments/event/team-row.ts`): "SF Hawks U16 0-2-2", not "… U16 0-2-2 U16"; a title is "SF Hawks U16 at
+  the …", not "SF Hawks U16 (U16)".
 - **One naming.** An edition is its series' name and its year ("National Club Championship 2026", "NIT Qualifier,
   Brighton, 2025–26"); the organizer's own title is in the page's About section alone. Ages are "U14"
   (`src/site/features/tournaments/archive/division-words.ts`). "California teams" is the one heading for them.

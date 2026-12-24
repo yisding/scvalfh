@@ -2,7 +2,9 @@ import Link from 'next/link';
 
 import ResultChip from '../../../shared/games/ResultChip';
 import type { SideModel } from './model/sides';
+import { FollowedName } from './ClubTeamRows';
 import type { TeamGameModel } from './model/team-games';
+import { ageBeside } from './team-row';
 import { LiveOnly } from './LiveWords';
 import { FEST_LIVE_OFF } from './live-window';
 
@@ -61,15 +63,12 @@ export function TeamGameList({
             <span>
               {showTeam ? (
                 <>
-                  <span data-fest-team={g.team.slug}>
+                  <FollowedName slug={g.team.slug}>
                     <Link href={g.team.href} prefetch={false} className="sx-link">
                       {g.team.name}
                     </Link>
-                    <span className="sx-pin-note" hidden>
-                      {' Following '}
-                    </span>
-                  </span>
-                  <span className="text-ink-2"> ({g.team.divisionShort})</span>{' '}
+                  </FollowedName>
+                  {ageBeside(g.team.name, g.team.divisionShort) ? <span className="text-ink-2"> ({g.team.divisionShort})</span> : null}{' '}
                 </>
               ) : null}
               <span className="text-ink-2">v </span>
