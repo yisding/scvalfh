@@ -1,7 +1,7 @@
 /**
- * src/site/features/playoffs/LeaguePairings.tsx asListed (DESIGN §32.4): once MaxPreps lists a pairing's game, the card and
- * its screen-reader sentence read as the game does — visitor first, 'at' the home side ('vs' at a neutral site) — and
- * "(host)" stays only where the config's host seat is the game's home side.
+ * src/site/features/playoffs/LeaguePairings.tsx asListed (DESIGN §32.4): once MaxPreps lists a pairing's game, the card
+ * and its screen-reader sentence read as the game does — visitor first, 'at' the home side ('vs' at a neutral site) —
+ * and "(host)" stays only where the config's host seat is the game's home side.
  */
 import { describe, expect, it } from 'vitest';
 

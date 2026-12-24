@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { Fragment, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 
-// From src/core/dates itself, not the words/plural re-export: that module's other helpers then stay out of this
-// client chunk, which sits within bytes of /teams' first-load budget (scripts/checks/assert-budgets.ts).
 import { plural, listWords } from '../../../core/words';
 import { usePinnedTeam } from '../../prefs/use-pinned-team';
 import { pinLabel } from '../../words/pin-label';
@@ -18,17 +16,16 @@ import {
 } from '../../../catalog/teams/team-search';
 
 /**
- * Find a team (DESIGN §15.1): a pure, zero-network matcher (src/catalog/teams/team-search.ts) over the pre-serialized
- * 102-team index the page passes in. Two modes:
+ * Find a team (DESIGN §15.1): a pure, zero-network matcher (src/catalog/teams/team-search.ts) over the
+ * pre-serialized index of every team that the page passes in. Two modes:
  *
  * - `filter` (/teams): the page's own server-rendered, grouped list IS the result list. This
- *   toggles `hidden` on its `[data-team-tile="<slug>"]` items (the standings tables' team rows, so
- *   no empty row is left for a screen reader) and on any `[data-team-group]` wrapper left with no
- *   visible team — the `ScheduleFilters` pattern; the component does not own the list — hides
- *   every `[data-hide-while-searching]` inside the list (a table's labelled ladder row, which means
- *   nothing between filtered rows) while a query is active, and hides `#hideWhileSearchingId` (the
- *   anchor switcher) while a query is typed. Empty query restores all.
- * - `pin` (home): renders its own results — up to `limit` teams in relevance order, then
+ *   toggles `hidden` on its `[data-team-tile="<slug>"]` items and on any `[data-team-group]` wrapper
+ *   left with no visible team — the `ScheduleFilters` pattern; the component does not own the list —
+ *   hides every `[data-hide-while-searching]` inside the list (what means nothing between filtered
+ *   items) while a query is active, and hides `#hideWhileSearchingId` (the anchor switcher) while a
+ *   query is typed. Empty query restores all.
+ * - `pin` (home): renders its own results — up to PIN_LIMIT teams in relevance order, then
  *   `Search all 102 on Teams` when more match. Each result is a `<button>` with NO aria-label:
  *   the visible short name and `<division heading> · <league short>` line sit inside a name that
  *   reads exactly like the pin tiles' (`pinLabel`, src/site/words/pin-label.ts: `Pin Leigh, Mt. Hamilton ·
@@ -54,15 +51,19 @@ import {
 export interface TeamFinderProps {
   index: SearchIndex;
   mode: 'filter' | 'pin';
-  /** filter mode: id of the server-rendered list container whose [data-team-tile] items and [data-team-group] wrappers are toggled. */
+  /**
+   * filter mode: id of the server-rendered list container whose [data-team-tile] items and [data-team-group] wrappers
+   * are toggled.
+   */
   listId?: string;
   /** filter mode: id of an element hidden while the query is non-empty (the /teams anchor switcher). */
   hideWhileSearchingId?: string;
   /** Default DEFAULT_FINDER_LABEL. */
   label?: string;
-  /** pin mode default 8. */
-  limit?: number;
-  /** pin mode: called after a result is pinned (the caller manages focus: FindYourTeam moves it to the pinned team's league tab). */
+  /**
+   * pin mode: called after a result is pinned (the caller manages focus: FindYourTeam moves it to the pinned team's
+   * league tab).
+   */
   onPin?: (slug: string, leagueId: string) => void;
   /** Cap the finder at 22rem: for a `ScopeBar` `end` slot. */
   compact?: boolean;
@@ -79,6 +80,9 @@ const RESULT_ROW = 'flex min-h-11 w-full items-center gap-2 border-b border-hair
 const RESULT_NAME = 'text-body font-medium text-ink';
 const RESULT_DETAIL = 'min-w-0 text-meta text-ink-2';
 
+const PIN_LIMIT = 8;
+const DEBOUNCE_MS = 250;
+
 /** The school's logo, drawn as it is (public/mascots/<slug>-24.webp, the file TeamMonogram picks). */
 function ResultLogo({ slug }: { slug: string }) {
   return (
@@ -94,8 +98,6 @@ function ResultLogo({ slug }: { slug: string }) {
     />
   );
 }
-const PIN_LIMIT = 8;
-const DEBOUNCE_MS = 250;
 
 /** The same "a query at all" rule as `searchTeams`: ≥ 2 characters raw and compact. */
 function isActiveQuery(query: string): boolean {
@@ -109,10 +111,9 @@ export function pinResultDetail(entry: TeamSearchEntry): string {
 }
 
 /**
- * The Southern California sections, spelled out (this is a client module: src/catalog/leagues/leagues stays out of the
- * bundle). A SoCal league's short name ('City', 'Metro', 'Valley') reads like a place, not a league, to a
- * NorCal reader searching all 102 teams, so its result line names the section too (DESIGN §24.3).
- * NorCal results keep today's line.
+ * The Southern California sections, spelled out (this is a client module: src/catalog/leagues/leagues.ts stays out of
+ * the bundle). A SoCal league's short name ('City', 'Metro', 'Valley') reads like a place, not a league, to a NorCal
+ * reader searching every team, so its result line names the section too.
  */
 const SOCAL_SECTION_WORDS: Readonly<Partial<Record<TeamSearchEntry['sectionShort'], string>>> = {
   SS: 'Southern Section',
@@ -238,8 +239,8 @@ export function PinResult({ entry, onPick }: { entry: TeamSearchEntry; onPick: (
 
 /**
  * One pin-mode result when this browser stores nothing (`localStorage` throws): pinning cannot
- * work, so the result is a plain link to the team page with the same visible text — never a pin
- * button that would leave an empty My-team box with no Unpin to recover from.
+ * work, so the result is a plain link to the team page with the same visible text — never a button
+ * whose choice would be lost.
  */
 export function TeamResultLink({ entry }: { entry: TeamSearchEntry }) {
   return (
@@ -273,7 +274,8 @@ function GroupResults({ groups, kickerId }: { groups: readonly GroupSearchEntry[
               prefetch={false}
               className={`sx-tap no-underline ${RESULT_ROW}`}
             >
-              {/* The space is for the page's plain text (a reader view, a copied selection); the flex row draws none. */}
+              {/* The space is for the page's plain text (a reader view, a copied selection); the flex row draws
+                  none. */}
               <span className={RESULT_NAME}>{group.label}</span>{' '}
               <span className={RESULT_DETAIL}>{group.detail}</span>
             </Link>
@@ -294,7 +296,6 @@ export function TeamFinder({
   listId,
   hideWhileSearchingId,
   label = DEFAULT_FINDER_LABEL,
-  limit = PIN_LIMIT,
   onPin,
   compact = false,
   placeholder = PLACEHOLDER,
@@ -315,7 +316,7 @@ export function TeamFinder({
   // pin mode with storage blocked: results are team-page links, not pin buttons.
   const linkResults = mode === 'pin' && ready && !available;
 
-  const view = useMemo(() => finderView(index, query, mode, limit), [index, query, mode, limit]);
+  const view = useMemo(() => finderView(index, query, mode), [index, query, mode]);
   const typing = query.trim() !== '';
 
   // The polite live region, debounced so a screen reader is not interrupted per keystroke.
@@ -324,7 +325,7 @@ export function TeamFinder({
     return () => clearTimeout(timer);
   }, [view.message]);
 
-  // filter mode: toggle the server-rendered tiles and their group wrappers in place. A DOM write
+  // filter mode: toggle the server-rendered items and their group wrappers in place. A DOM write
   // to elements this component does not own is exactly what an effect is for; no state is set.
   useEffect(() => {
     if (mode !== 'filter') return;
@@ -362,7 +363,7 @@ export function TeamFinder({
   }, [mode, listId, hideWhileSearchingId]);
 
   const pick = (entry: TeamSearchEntry) => {
-    // A failed write (storage blocked) changes nothing, so there is no pinned card to focus.
+    // A failed write (storage blocked) changes nothing, so the finder claims no pin.
     if (!pin(entry.slug, entry.leagueId)) return;
     setQuery('');
     onPin?.(entry.slug, entry.leagueId);

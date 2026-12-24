@@ -7,9 +7,10 @@
  * `generateMetadata` with a real param), on the corpus snapshot. Then the league list the site's
  * descriptions build from config (leaguesBySectionWords): every league, in config order, whatever the config holds.
  *
- * Then "Home is Scores" in this, field hockey's, build: `/schedule` is canonically `/` (src/catalog/sports/home.ts). The volleyball
- * build, where `/` is the club season's home, is tests/site/prefs/home-switch.test.ts's (and tests/site/features/club-season/club-season.test.ts's):
- * this file's corpus stub is field hockey's, so a volleyball block cannot live here.
+ * Then "Home is Scores" in this, field hockey's, build: `/schedule` is canonically `/` (src/catalog/sports/home.ts).
+ * The volleyball build, where `/` is the club season's home, is tests/site/prefs/home-switch.test.ts's (and
+ * tests/site/features/club-season/club-season.test.ts's): this file's corpus stub is field hockey's, so a volleyball
+ * block cannot live here.
  */
 
 import type { Metadata } from 'next';
@@ -85,7 +86,7 @@ describe('og:title (src/site/metadata/site.ts OG_BASE)', () => {
 });
 
 describe('<title> (search results show about 60 characters of it)', () => {
-  // The pages whose own words used to leave the sport to the site-name suffix, which a result cuts.
+  // The pages whose own words must name the sport: a result cuts the site-name suffix.
   const SPORT_PAGES = [
     'app/page.tsx',
     'app/game/[id]/page.tsx',

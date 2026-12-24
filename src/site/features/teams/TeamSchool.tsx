@@ -5,8 +5,8 @@ import type { Team } from '../../../model/team';
 
 /**
  * The team page's School block, in the rail before Other sports and Elsewhere: the school's campus street address
- * (src/catalog/schools/table, the one the game pages' Directions links read: src/catalog/schools/schools.ts) on two lines,
- * then a Map link to it (Google Maps, as every Directions link is). Every registry school has an address
+ * (src/catalog/schools/table, the one the game pages' Directions links read: src/catalog/schools/schools.ts) on two
+ * lines, then a Map link to it (Google Maps, as every Directions link is). Every registry school has an address
  * (src/catalog/teams/teams.ts throws at import on one without), so every team page has the block.
  *
  * It is the campus, not necessarily where the team plays (a school can play off campus), so the heading names the

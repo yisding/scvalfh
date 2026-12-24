@@ -22,13 +22,11 @@ export interface EventChromeProps {
   meta?: React.ReactNode;
   current: string;
   exact?: boolean;
-  /** Under the header: a page's own controls (the Follow button). */
-  children?: React.ReactNode;
   /** The event the page is of. */
   event: FestivalKey;
 }
 
-export function EventChrome({ title, meta, current, exact = true, children, event }: EventChromeProps) {
+export function EventChrome({ title, meta, current, exact = true, event }: EventChromeProps) {
   const m = eventModel(event);
   const chrome = buildChrome(m);
   return (
@@ -63,7 +61,6 @@ export function EventChrome({ title, meta, current, exact = true, children, even
         </p>{' '}
         <EventFreshness complete={chrome.complete} stamp={chrome.resultsStamp} url={freshnessUrl(m.base)} />
       </div>
-      {children}
     </>
   );
 }

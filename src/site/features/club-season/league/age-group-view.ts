@@ -59,8 +59,6 @@ export interface AgeGroupView {
   noStandings: string | null;
   rounds: RoundLinkView[];
   teamCount: number;
-  /** The matches of its public rounds, played or not. */
-  matchCount: number;
   /** Of those, the matches with a result. */
   resultCount: number;
 }
@@ -153,7 +151,6 @@ export function buildAgeGroupView(season: string, key: string, slug: string): Ag
       standingsRound: r.round.standingsRound,
     })),
     teamCount: rows.size,
-    matchCount: ag.rounds.filter((r) => r.shown).reduce((n, r) => n + r.matchCount, 0),
     resultCount: ag.rounds
       .filter((r) => r.shown)
       .reduce((n, r) => n + r.groups.reduce((k, g) => k + g.pools.reduce((j, p) => j + p.matches.filter((m) => m.one.sets !== null).length, 0), 0), 0),

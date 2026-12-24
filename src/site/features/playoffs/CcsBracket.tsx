@@ -16,9 +16,10 @@ function postedNotes(names: readonly string[]) {
 }
 
 /**
- * The CCS bracket (`#bracket`), the first thing under the league row (spec §5.6), in the form the snapshot gives
- * (ccs-bracket-view.ts): the brackets MaxPreps publishes whole; else one section per division, or per path while a game's
- * division is unproven, each drawn by the site's one bracket drawer; else one section saying the field is not seeded yet.
+ * The CCS bracket (`#bracket`), the first thing under the league row, in the form the snapshot gives
+ * (ccs-bracket-view.ts): the brackets MaxPreps publishes whole; else one section per division, or per path while a
+ * game's division is unproven, each drawn by the site's one bracket drawer; else one section saying the field is not
+ * seeded yet.
  *
  * A division's own id is the anchor its games link to (src/site/shared/brackets/bracket-link.ts).
  */

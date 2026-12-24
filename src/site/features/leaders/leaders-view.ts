@@ -1,8 +1,8 @@
 /**
- * The /leaders page (DESIGN §16, §23, §28): leaderboards over every covered league and the independents,
- * built once per region (NorCal, then SoCal: DESIGN §24.2, §24.3), derived from the two files the rest
- * of the site already reads. Pure, so tests can assert it over synthetic games (tests/site/features/leaders/leaders-view.test.ts)
- * and over the committed data (tests/site/features/leaders/leaders-view-live.test.ts).
+ * The /leaders page (DESIGN §16, §23, §28): leaderboards over every covered league and the independents, built once per
+ * region (NorCal, then SoCal), derived from the two files the rest of the site already reads. Pure, so tests can assert
+ * it over synthetic games (tests/site/features/leaders/leaders-view.test.ts) and over the committed data
+ * (tests/site/features/leaders/leaders-view-live.test.ts).
  *
  * This module only assembles; each part lives in its own:
  * - school-boards.ts: records, goals per game (raw and Elo-adjusted), goals allowed, clean sheets;
@@ -12,7 +12,7 @@
  *
  * Per region. Each region gets its own boards, minimums and notes (`RegionLeadersView`): a NorCal board
  * ranks NorCal teams and players, a SoCal board SoCal ones, and each board's ids carry the region's suffix
- * ('' for NorCal, so its anchors stay what they always were; '-socal' for SoCal: `#elo-rating-socal`), so
+ * ('' for NorCal, '-socal' for SoCal: `#elo-rating-socal`; DESIGN §24.1), so
  * the page can render both regions on one page (JavaScript off shows both) without a duplicate id. The two
  * regions' calendars and numbers of games differ too much for one minimum: San Diego's divisions play 6 to
  * 12 league games, the Sunset has no fixed schedule, and Metro South Bay's first league game is Oct 7.
@@ -104,7 +104,6 @@ function buildRegion(input: RegionInput): RegionLeadersView {
     playersId: `players${suffix}`,
     leagueCount: scope.leagues,
     independentCount: scope.independents,
-    scopeWords: scope.sectionWords,
     // A build that lists no players (the VAL's middle schools) has no player board and no note about one.
     players: LISTS_PLAYERS ? players.boards : [],
     schools: schools.boards,
@@ -151,11 +150,11 @@ export function buildLeadersView(sources?: LeaderSources): LeadersView {
       : buildEloBoard(regionTeams, table, { region, crossRegion: both ? crossRegion : null, fitTeams: teams.length });
     return buildRegion({ region, teams: regionTeams, stats, standings, games, rosters, elo, adjusted });
   });
-  return { regions, crossRegion, teamCount: teams.length, resultsThrough: lastFinal(games) };
+  return { regions, crossRegion, teamCount: teams.length };
 }
 
 /**
- * The page's one tab row. Each region's tabs go to its own suffixed anchors (DESIGN §24.3): `#schools`/`#players`
+ * The page's one tab row. Each region's tabs go to its own suffixed anchors: `#schools`/`#players`
  * for NorCal and `#schools-socal`/`#players-socal` for SoCal; the scope stylesheet shows the reader's pair. With
  * JavaScript off all four show, so each carries its region in sr-only text ('Teams, Southern California'): the same
  * visible words go to different boards. A build that lists no players (the VAL's middle schools) has the Teams boards

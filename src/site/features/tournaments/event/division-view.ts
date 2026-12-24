@@ -15,7 +15,6 @@ export interface DivisionViewModel {
   name: string;
   /** 'U19'. */
   short: string;
-  format: string;
   /** '11v11 · 55-minute games', '32 teams', '6 pools', '24 of 80 games final'. */
   facts: string[];
   teams: number;
@@ -47,7 +46,6 @@ export function buildDivisionView(slug: string, m: EventModel): DivisionViewMode
     slug,
     name: division.name,
     short: division.short,
-    format: division.format,
     facts: [
       // The game length only where the organizer states one (src/domain/tournaments/live-events.ts statedGameMinutes).
       m.event.statedGameWords
@@ -161,10 +159,10 @@ export function placementSummary(m: EventModel, division: FestivalDivision): str
 
 /**
  * The NITQ's crossovers in words (DESIGN §49), from the pairings and USA Field Hockey's indoor regulations: after pool
- * play, paired pools meet by place as TourneyMachine draws them ("Pools A and F Crossovers": 1st v 1st, 2nd v 3rd,
- * 3rd v 2nd, 4th v 4th), and "in the event of a tie during crossover competition, the teams will go directly to the
- * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion; which teams go on to the
- * NIT is the page's "Qualified for the NIT" section (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7).
+ * play, paired pools meet by place as TourneyMachine draws them ("Pools A and F Crossovers": 1st v 1st, 2nd v 3rd, 3rd
+ * v 2nd, 4th v 4th), and "in the event of a tie during crossover competition, the teams will go directly to the
+ * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion; which teams go on to the NIT
+ * is the page's "Qualified for the NIT" section (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7).
  */
 export function crossoversSummary(columns: readonly BracketColumnModel[]): string {
   // A2 v F3 and F2 v A3 both read "2nd v 3rd": said once, "both ways".

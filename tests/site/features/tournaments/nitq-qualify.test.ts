@@ -1,6 +1,6 @@
 /**
- * Who has qualified for the NIT (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7, §49.8): the rule read off the
- * results, on Brighton's committed results and copies of them; and USA Field Hockey's own lists
+ * Who has qualified for the NIT (src/site/features/tournaments/event/qualify-view.ts, DESIGN §49.7, §49.8): the rule
+ * read off the results, on Brighton's committed results and copies of them; and USA Field Hockey's own lists
  * (data/field-hockey/nitq-qualified.json), which override the rule once posted and which the rule must agree with on
  * every site committed. The refresh runs this file as its non-blocking copy check, so a site played to another format
  * warns there.

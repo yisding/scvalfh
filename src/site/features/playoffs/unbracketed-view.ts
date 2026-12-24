@@ -1,13 +1,14 @@
 /**
- * An unbracketed league's section of /playoffs (the EAL's Super Regional, `#eal`): its result in a sentence, its games by
- * day as MaxPreps lists them, and its bracket once config holds the day's game schedule.
+ * An unbracketed league's section of /playoffs (the EAL's Super Regional, `#eal`): its result in a sentence, its games
+ * by day as MaxPreps lists them, and its bracket once config holds the day's game schedule.
  *
- * The Northern Section publishes no format, no pairings and no bracket (Guidelines 2026-28 §IV), so without that schedule
- * nothing here draws a bracket or names a seed. The games are the ones src/domain/games/classify.ts tags
+ * The Northern Section publishes no format, no pairings and no bracket (Guidelines 2026-28 §IV), so without that
+ * schedule nothing here draws a bracket or names a seed. The games are the ones src/domain/games/classify.ts tags
  * 'league-postseason' (between two of the league's teams, from the event's first day on). A day is headed by the rounds
  * its games' own rows name, since MaxPreps writes the round in the location field ("Semi Final", "Championship Final";
- * src/domain/postseason/round-from-venue.ts) and one day can hold two; else by its date alone. MaxPreps enters the results
- * the day after (2025-11-01's on 2025-11-02; docs/DATA-SOURCES.md §1.4), which the sentence for an empty list says.
+ * src/domain/postseason/round-from-venue.ts) and one day can hold two; else by its date alone. MaxPreps enters the
+ * results the day after (2025-11-01's on 2025-11-02; docs/DATA-SOURCES.md §1.4), which the sentence for an empty list
+ * says.
  *
  * Pure: held by tests/site/features/playoffs/unbracketed-champion.test.ts and tests/site/routes/eal-views.test.ts.
  */
@@ -84,9 +85,9 @@ export function buildUnbracketedResults(leagueId: LeagueId, games: readonly Game
 
 /**
  * The tournament's result, once its final is played: 'Pleasant Valley won the Super Regional, beating Chico on 1 v 1s
- * after a 0–0 tie in the final on Sat Oct 31.' The final is the one game whose own row names it
- * (`roundFromLocation`: MaxPreps' 2026 row says "Super regional championship"), with a final score and a winner;
- * anything else (no such row, two of them, no clean W/L pair, a result conflict) gives null, and the page names no champion. `shootout` is the
+ * after a 0–0 tie in the final on Sat Oct 31.' The final is the one game whose own row names it (`roundFromLocation`:
+ * MaxPreps' 2026 row says "Super regional championship"), with a final score and a winner; anything else (no such row,
+ * two of them, no clean W/L pair, a result conflict) gives null, and the page names no champion. `shootout` is the
  * section's (SectionConfig.shootout: '1 v 1s', verified, for the Northern Section); null takes the generic words.
  */
 export function unbracketedChampion(
@@ -129,7 +130,9 @@ export interface UnbracketedLeague {
   ps: UnbracketedConfig;
   /** The result in a sentence, once the game its row calls the final is played. */
   champion: string | null;
-  /** The event drawn as a bracket, once config holds the day's game schedule; else null and `results` lists its games. */
+  /**
+   * The event drawn as a bracket, once config holds the day's game schedule; else null and `results` lists its games.
+   */
   bracket: { view: TournamentBracketView; basis: string; source: { label: string; url: string } } | null;
   results: UnbracketedResultsView;
   /** The games' block is drawn: a game is listed, or the event's first day has come and a sentence says none is. */

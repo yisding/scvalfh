@@ -48,7 +48,8 @@ function editionEntries(e: TournamentEdition): SitemapEntry[] {
   // The NITQ season's hub, and an announced event's one page (DESIGN §38).
   if (e.kind === 'season') return [entry(e.path, stamp, 'hourly', 0.6)];
   if (e.state === 'announced') return [entry(e.path, stamp, 'weekly', 0.6)];
-  // A live event's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37, §49.8, §54).
+  // A live event's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37, §49.8,
+  // §54).
   const key = e.festivalKey as FestivalKey;
   const results = new Date(liveStamp(key));
   return [
@@ -77,7 +78,10 @@ export function tournamentEntries(): SitemapEntry[] {
 const teamStamp = (t: NationalTeam['team']) =>
   Date.parse(t.kind === 'live' ? getFestival(t.edition.festivalKey).fetchedAt : t.edition.capturedOn);
 
-/** The national clubs' index and each club's page: the latest of the registry's check and the reads of the editions it lists. */
+/**
+ * The national clubs' index and each club's page: the latest of the registry's check and the reads of the editions it
+ * lists.
+ */
 export function nationalClubEntries(): SitemapEntry[] {
   const pages = getNationalClubPages();
   if (pages.length === 0) return [];

@@ -8,13 +8,12 @@ import ExternalLink from '../../ui/ExternalLink';
 import type { HealthDivision } from './views/health';
 
 /**
- * One league's data health on /about#health: how the last run went for THIS league,
- * in words — its state, the MaxPreps league pages and whether their tables were read (counting
- * member rows only, with the division's known cause when MaxPreps' table differs on purpose, such
- * as a row for a non-member), the team schedule feeds
- * (`12 of 12 current`), the official schedule (`<source>: <n> fixtures, <m> matched, upstream
- * unchanged|revised`), counted results, official results still missing, and contests dropped on
- * purpose. The pipeline's reasons are plain sentences and render verbatim.
+ * One league's data health on /about#health: how the last run went for THIS league, in words — its state, the MaxPreps
+ * league pages and whether their tables were read (counting member rows only, with the division's known cause when
+ * MaxPreps' table differs on purpose, such as a row for a non-member), the team schedule feeds (`12 of 12 current`),
+ * the official schedule (`<source>: <n> fixtures, <m> matched, upstream unchanged|revised`), counted results, official
+ * results still missing, and contests dropped on purpose. The pipeline's reasons are plain sentences and render
+ * verbatim.
  *
  * A division whose league publishes no schedule document (`official.mode: 'none'`, the EAL) says so
  * (`No official schedule document.`) and prints the config's note on where its league games come
@@ -34,9 +33,8 @@ export interface LeagueHealthCardProps {
   dropped: number;
   /** Source rows for this league that were stale or failed in the last run. */
   problems: ReadonlyArray<{ label: string; status: string; error?: string }>;
-  /** The league's region: the card's `data-region-scope` on /about (DESIGN §24.3). */
+  /** The league's region: the card's `data-region-scope` on /about. */
   region?: 'norcal' | 'socal';
-  className?: string;
 }
 
 const STATE_WORDS: Readonly<Record<LeagueRunState, string>> = {
@@ -90,7 +88,7 @@ function OfficialLine({
   );
 }
 
-export function LeagueHealthCard({ shortName, name, health, divisions, dropped, problems, region, className }: LeagueHealthCardProps) {
+export function LeagueHealthCard({ shortName, name, health, divisions, dropped, problems, region }: LeagueHealthCardProps) {
   const feeds = health.teamFeeds;
   const counted = health.divisions.reduce((n, d) => n + d.countedFinals, 0);
   const backfilled = health.divisions.reduce((n, d) => n + d.backfilled, 0);
@@ -103,7 +101,7 @@ export function LeagueHealthCard({ shortName, name, health, divisions, dropped, 
   return (
     <article
       data-region-scope={region}
-      className={['mt-6 min-w-0', className].filter(Boolean).join(' ')}
+      className="mt-6 min-w-0"
       aria-label={`${shortName} data health`}
     >
       <header>

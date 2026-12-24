@@ -24,8 +24,8 @@ export interface ClubLink {
 /**
  * The club's page at one event. An event can list the club twice (`siteClub`: HTC's East Coast team and California team
  * are separate clubs there). Each names itself when there are two, so the links say which is which, and the California
- * one comes first, as the event's own club pages order their siblings: a San Diego parent's first tap is HTC CA, not the
- * East Coast U16 team. The sort is stable, so the A–Z order holds within each group.
+ * one comes first, as the event's own club pages order their siblings: a San Diego parent's first tap is HTC CA, not
+ * the East Coast U16 team. The sort is stable, so the A–Z order holds within each group.
  */
 function atEvent(slug: string, event: 'festival' | 'shootingstar' | 'winterescape', name: string, californiaFirst: boolean): ClubLink[] {
   const clubs = festivalClubs(event).filter((c) => c.siteClub === slug);

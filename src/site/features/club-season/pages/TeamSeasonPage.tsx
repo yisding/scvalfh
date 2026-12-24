@@ -25,19 +25,20 @@ import type { TeamRowSchoolView } from '../league/team-season-roster';
  * each with her high school where a club link on this site's tracked rosters cites the team. One page per team with a
  * club record in the event file; a team without one has no page and is plain text wherever it is named.
  *
- * Privacy (DESIGN §43, an owner decision, which on this page replaces §17.2's "only tracked rows are named" and §41.4's
- * "never called the team's roster"): a player of the league roster is her two names as the NCVA
- * publishes them and her jersey number there (no birth date, no class; the kept copy holds none); a tracked player is
- * her row of this site, by its own spelling, with what the school's team page already shows (school, grade, position:
- * her school roster's, §43.5; her recruiting pages and commitment, §43.6). A player of no tracked roster also shows her own public SportsRecruits profile and the college it says
- * she has committed to, where her club's public player list names her (src/store/clubs/club-recruiting.ts), and the
- * evidence of a school link (its status and sources) is left to the club's page. Such a player is a person of the registry (a club person, src/ingest/player-registry/club-people.ts; §47) and her row also
- * shows the high school her own recruiting pages name, a school this site covers linking its page and any other by
- * name and town, with her recruiting pages, one a site (src/store/clubs/club-player-index.ts). The
+ * Privacy (DESIGN §43, which on this page replaces §17.2's "only tracked rows are named" and §41.4's
+ * "never called the team's roster"): a player of the league roster is her two names as the NCVA publishes them and her
+ * jersey number there (no birth date, no class; the kept copy holds none); a tracked player is her row of this site, by
+ * its own spelling, with what the school's team page already shows (school, grade, position: her school roster's,
+ * §43.5; her recruiting pages and commitment, §43.6). A player of no tracked roster also shows her own public
+ * SportsRecruits profile and the college it says she has committed to, where her club's public player list names her
+ * (src/store/clubs/club-recruiting.ts), and the evidence of a school link (its status and sources) is left to the
+ * club's page. Such a player is a person of the registry (a club person, src/ingest/player-registry/club-people.ts;
+ * §47) and her row also shows the high school her own recruiting pages name, a school this site covers linking its page
+ * and any other by name and town, with her recruiting pages, one a site (src/store/clubs/club-player-index.ts). The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
- * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
- * read), and each day of its matches links that day's page.
+ * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day
+ * pages read), and each day of its matches links that day's page.
  *
  * Heading outline: h1 (the team) → h2 Standing → h2 Matches (→ h3 per day) → h2 Roster. A team in two events of one
  * season (one team: one code, one page) has an h2 per event instead, each with its h3 Standing and h3 Matches (→ h4
@@ -67,7 +68,10 @@ export function teamSeasonMetadata(slug: string, season: string, team: string): 
   };
 }
 
-/** A tracked player's line under her name, as her school's roster words it: her school, then her grade and position on its roster. */
+/**
+ * A tracked player's line under her name, as her school's roster words it: her school, then her grade and position on
+ * its roster.
+ */
 function SchoolLine({ row }: { row: TeamPlayerView }) {
   return (
     <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
@@ -144,10 +148,10 @@ function CommitLine({ name, line }: { name: string; line: TeamCommitView }) {
 }
 
 /**
- * The team's roster (DESIGN §43, §43.6, §47), laid out as a school's (src/site/features/teams/TeamRoster.tsx): by jersey number,
- * each player her number and name, then, where this site has them, her high school with her grade and position there
- * (a club person's as her own pages name it), her college commitment and her own recruiting pages. What ties a player to her school is not shown here: the
- * club's page lists the pages behind each link.
+ * The team's roster (DESIGN §43, §43.6, §47), laid out as a school's (src/site/features/teams/TeamRoster.tsx): by
+ * jersey number, each player her number and name, then, where this site has them, her high school with her grade and
+ * position there (a club person's as her own pages name it), her college commitment and her own recruiting pages. What
+ * ties a player to her school is not shown here: the club's page lists the pages behind each link.
  */
 function Roster({ view }: { view: TeamView }) {
   const { roster } = view;
@@ -226,7 +230,9 @@ function Roster({ view }: { view: TeamView }) {
   );
 }
 
-/** 'Won 25, lost 1': the matches with a winner, from the team's side; null when none has one (a split match has none). */
+/**
+ * 'Won 25, lost 1': the matches with a winner, from the team's side; null when none has one (a split match has none).
+ */
 function recordWords(ev: TeamEventView): string | null {
   const results = ev.days.flatMap((d) => d.matches.map((m) => m.result));
   const won = results.filter((r) => r === 'Won').length;
@@ -249,7 +255,7 @@ function eventSections(ev: TeamEventView, prefix: string, level: 2 | 3): [ReactE
   const as = level === 3 ? { as: 'h3' as const } : {};
   const dayAs = level === 3 ? { as: 'h4' as const } : {};
   return [
-    // eslint-disable-next-line react/jsx-key -- spread into createElement's arguments: unkeyed, as written inline before
+    // eslint-disable-next-line react/jsx-key -- a fixed pair, spread into createElement's arguments: no list to key
       <section aria-labelledby={`${prefix}standing`} className="sx-section">
         <SectionHeader id={`${prefix}standing`} kicker="Standing" {...as} />
         <ul className="m-0 list-none p-0">
@@ -378,7 +384,7 @@ export async function TeamSeasonPage({ slug, season, team }: { slug: string; sea
       <Roster view={view} />
     </section>
   );
-  // The page's sections as the div's own children, one level, as the one-event page always had them.
+  // The page's sections are the div's own children, one level, however many events the season has.
   return createElement('div', { className: 'pb-section-lg' }, head, <div key="follow" className="sx-js-only mt-3">{follow}</div>, ...body, players);
 }
 

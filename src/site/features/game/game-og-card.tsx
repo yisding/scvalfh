@@ -25,7 +25,7 @@ import { dateWithYear, timeOfDayPT } from '../../../core/dates';
  * `Non-league`, `MCAL semifinal`), and a si.com score says `Score via si.com`.
  *
  * The record under each name is `GameSideModel.sub` from the same model, so it is the league
- * record AS OF this game (`recordAsOf`, G-1) — a card shared weeks later still shows the record
+ * record AS OF this game (`recordAsOf`) — a card shared weeks later still shows the record
  * that went with that score, exactly as the page does. A regular-season non-league game shows each
  * side's current league record instead.
  */
@@ -49,7 +49,7 @@ export function generateStaticParams(): Array<{ id: string }> {
  */
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  // buildGameView looks the slug up before any accessor that can throw (DESIGN §15.2).
+  // buildGameView looks the slug up before any accessor that can throw.
   const model = buildGameView(id);
   if (!model) notFound();
 

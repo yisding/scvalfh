@@ -1,6 +1,6 @@
 /**
- * The strings a link preview of a day is made of (src/site/features/schedule/day-summary.ts): its sentence and its card's
- * title. Every game is the shared builder's (tests/support/game-builder.ts), so no snapshot is read.
+ * The strings a link preview of a day is made of (src/site/features/schedule/day-summary.ts): its sentence and its
+ * card's title. Every game is the shared builder's (tests/support/game-builder.ts), so no snapshot is read.
  */
 
 import { describe, expect, it } from 'vitest';

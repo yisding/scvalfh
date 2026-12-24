@@ -1,25 +1,24 @@
 /**
- * The club team a school's roster row links (docs/design/club-season-plan.md, "Players
- * between school and club" and "Ready to build", item 7; DESIGN §17.4): for one tie of a player to a club, the teams of
- * the build's NCVA event files the tie's league rosters cite, each as the link a roster row's club line prints.
+ * The club team a school's roster row links (docs/design/club-season-plan.md, "Players between school and club";
+ * DESIGN §17.4): for one tie of a player to a club, the teams of the build's NCVA event files the tie's league rosters
+ * cite, each as the link a roster row's club line prints.
  *
  * Read from the join (src/domain/clubs/club-teams.ts `joinClubTeams`), over the ties the pages list (varsity and JV, as
- * src/site/features/club-season/league/team-players.ts feeds it) and `clubs.json`, never `club-rosters.json`. A link is given only when
- * the team's page exists: the cited team has a club record in its event file and that club is the tie's
- * (`clubAgrees`), so `teamPath` gives an address, and `teamParams` (src/site/features/club-season/league/entries.ts) lists it. A
- * tie with no such team has no link, and its club line is what it was.
+ * src/site/features/club-season/league/team-players.ts feeds it) and `clubs.json`, never `club-rosters.json`. A link is
+ * given only when the team's page exists: the cited team has a club record in its event file and that club is the tie's
+ * (`clubAgrees`), so `teamPath` gives an address, and `teamParams` (src/site/features/club-season/league/entries.ts)
+ * lists it. A tie with no such team has no link.
  *
  * The tie is looked up through the join's citations (one per league-roster source of a tie), not `byPlayer`: `byPlayer`
  * keeps one link per team per player, with the strongest tie's club, so a player with ties to two clubs that cite one
  * team would lose the agreeing tie's link. Both are the join's output; the citation names the tie.
  *
- * Gated by `clubTeamGroups` (src/catalog/sports/current.ts), the switch of the grouping this is the school's side of, and by the
- * event files themselves: `ncvaEvents()` is [] outside the volleyball build, so no other build links a team. Read at
- * build time inside a render, never at a module's top.
+ * Gated by `clubTeamGroups` (src/catalog/sports/features.ts), the switch of the grouping this is the school's side of,
+ * and by the event files themselves: `ncvaEvents()` is [] outside the volleyball build, so no other build links a team.
+ * Read at build time inside a render, never at a module's top.
  *
- * This module is a leaf of src/site/features/club-season/league/team-players.ts on purpose: it imports no page module, because
- * team-players imports club-view (which imports this). It keeps its own join, over the same inputs, so the cache is not
- * shared; the join over ~540 ties is milliseconds.
+ * It keeps its own join, over the inputs of src/site/features/club-season/league/team-players.ts, and imports no page
+ * module: team-players imports club-view, which imports this. The join over ~540 ties is milliseconds.
  */
 import { getClub, getJvClubAffiliations, getVarsityClubAffiliations } from '../../../store/clubs/clubs';
 import { type ClubAffiliation } from '../../../domain/clubs/clubs-schema';
@@ -32,7 +31,6 @@ import { HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/f
 
 interface Index {
   entries: readonly NcvaEventEntry[];
-  join: ClubTeamJoin;
   /** `<playerId>\n<club>` → the join's team citations of that tie. */
   byTie: Map<string, ClubTeamJoin['citations'][number][]>;
 }
@@ -51,7 +49,7 @@ function index(): Index | null {
     const k = `${c.playerId}\n${c.tieClub}`;
     byTie.set(k, [...(byTie.get(k) ?? []), c]);
   }
-  cache = { entries, join, byTie };
+  cache = { entries, byTie };
   return cache;
 }
 

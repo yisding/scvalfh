@@ -24,15 +24,14 @@ export interface ScopeBarProps {
   stamp?: React.ReactNode;
   /** A row of native selects (team, division), under everything. */
   end?: React.ReactNode;
-  className?: string;
 }
 
-export function ScopeBar({ region = true, league, stamp, end, className }: ScopeBarProps) {
+export function ScopeBar({ region = true, league, stamp, end }: ScopeBarProps) {
   const showRegion = region && !SINGLE_REGION;
   const leagueProps = league && league.leagues.length > 1 ? league : null;
   if (!showRegion && !leagueProps && !stamp && !end) return null;
   return (
-    <div className={['sx-scope sx-print-hide', className].filter(Boolean).join(' ')}>
+    <div className="sx-scope sx-print-hide">
       {leagueProps ? <LeagueSwitcher {...leagueProps} /> : null}
       {showRegion || stamp ? (
         <span className="sx-scope-util">

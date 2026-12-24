@@ -17,8 +17,8 @@ import { type AboutArchive, buildArchive } from './archive';
 /** A league's source card. */
 export interface LeagueSourceCard extends LeagueRulesEntry {
   /**
-   * No division of it publishes a schedule document (`official.mode: 'none'`: the EAL, the Southern California leagues):
-   * its card names where its rules come from and what stands in for a schedule, never "its own documents".
+   * No division of it publishes a schedule document (`official.mode: 'none'`: the EAL, the Southern California
+   * leagues): its card names where its rules come from and what stands in for a schedule, never "its own documents".
    */
   noDocument: boolean;
   /** Its divisions' `official.note`s, once each: where its league games come from instead. */

@@ -18,7 +18,7 @@ import { recordString } from '../../../domain/games/record-words';
 import { streakString } from '../../words/form-words';
 
 /**
- * The per-team OG card (DESIGN §1.1, §3.7).
+ * The per-team OG card.
  *
  * TEXT ONLY, like the root card: no logo file, no mascot image, no third-party request. The one
  * school-color concession is the monogram square, drawn with the cron's measured `onPrimary` ink —
@@ -30,18 +30,17 @@ import { streakString } from '../../words/form-words';
  * showing `0-0-0` — a shared link is the most damaging place to get the never-0-0 rule wrong
  * (DESIGN §5.3). Both game lines come from `gameHeadline`, which is built on `describeGame`, so
  * this image cannot disagree with the page it belongs to.
- */
-/**
- * `alt` is a static export, so it describes what every card CONTAINS rather than naming one team;
- * the per-team fact is in the OG title that sits beside it. A per-team alt would need
- * `generateImageMetadata`, which changes the image URL shape.
+ *
+ * Its `alt` (app/teams/[slug]/opengraph-image.tsx) is a static export, so it describes what every card CONTAINS rather
+ * than naming one team: a per-team alt would need `generateImageMetadata`, which changes the image URL shape. The
+ * per-team fact is in the OG title beside it.
  */
 
 export function generateStaticParams() {
   return getTeamSlugs().map((slug) => ({ slug }));
 }
 
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
       <div
@@ -56,9 +55,6 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
       <div style={{ display: 'flex', marginTop: 8, fontSize: 38, fontWeight: 600, color: OG.TEXT }}>
         {value}
       </div>
-      {note ? (
-        <div style={{ display: 'flex', marginTop: 4, fontSize: 20, color: OG.TEXT_2 }}>{note}</div>
-      ) : null}
     </div>
   );
 }

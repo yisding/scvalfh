@@ -13,11 +13,11 @@ import { otherEditions } from '../../../../src/site/features/tournaments/index/t
 
 /**
  * /tournaments/[series]/[edition] — one edition of a tournament (DESIGN §57.2, §58), by its kind: a live-family event's
- * hub (src/site/features/tournaments/event/pages/HubPage.tsx: where it stands, Your teams, California teams, latest results, up next,
- * divisions, clubs; DESIGN §35, §37, §49.8, §54), an announced event's pre-event page (UpcomingEventPage.tsx, DESIGN
- * §38), the NITQ season hub (NitqSeasonPage.tsx, DESIGN §49.8) or an archived edition's page
- * (src/site/features/tournaments/archive/pages/ArchiveEditionPage.tsx, DESIGN §44, §58), read at build time from its file. Field
- * hockey's alone (another sport's build has no edition and renders a 404). Takes the root OG card.
+ * hub (src/site/features/tournaments/event/pages/HubPage.tsx: where it stands, Your teams, California teams, latest
+ * results, up next, divisions, clubs; DESIGN §35, §37, §49.8, §54), an announced event's pre-event page
+ * (UpcomingEventPage.tsx, DESIGN §38), the NITQ season hub (NitqSeasonPage.tsx, DESIGN §49.8) or an archived edition's
+ * page (src/site/features/tournaments/archive/pages/ArchiveEditionPage.tsx, DESIGN §44, §58), read at build time from
+ * its file. Field hockey's alone (another sport's build has no edition and renders a 404). Takes the root OG card.
  */
 export const dynamicParams = false;
 

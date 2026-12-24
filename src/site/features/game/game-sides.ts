@@ -41,8 +41,6 @@ export interface GameSideModel {
   sub: string | null;
   /** Up to five LEAGUE results BEFORE this contest, oldest first (DESIGN §5.5). */
   formBefore: FormEntry[];
-  /** How many league games this side had played before this one — the form caption's subject. */
-  playedBefore: number;
   /** This game's result from this side, when it is a final. */
   outcome: Outcome | null;
   /** The side's own page on si.com, when the slug was verified upstream. */
@@ -72,11 +70,11 @@ export interface RecordAsOf {
 }
 
 /**
- * A side's LEAGUE record at this contest's point in the season (G-1).
+ * A side's LEAGUE record at this contest's point in the season.
  *
  * Never today's standing: a September final would read "7-0-0" for a team that was 2-0-0 that
- * afternoon. The cut is made the way `formBefore` makes
- * it — by position in the team's own league list, so a same-day doubleheader cannot leak — but it
+ * afternoon. The cut is made the way `formBefore` makes it — by position in the team's own league
+ * list, so a same-day doubleheader cannot leak — but it
  * is INCLUSIVE of this contest when it is a final: the scoreboard shows the result, so the record
  * beside it already contains it. Anything not yet decided cuts before it ("going in"). A contest
  * that does not count for the side's table (non-league or postseason) is not in that list, so it
@@ -138,7 +136,8 @@ function subFor(
   // DESIGN §8's missing-data line is for a team the sources have NOTHING for. Never 0-0-0.
   if (!standing?.hasReportedResults) return `No league results reported · ${unbroken}`;
   // Results exist, just none by this date — a first league game still to play. Saying "not
-  // reported" here read as missing data about a team that went on to post a record; FormGoingIn words the same case as "no league result before this date".
+  // reported" here would read as missing data about a team that went on to post a record. FormGoingIn words the same
+  // case as "no league result before this date".
   if (!record || record.gp === 0) return `No league results yet · ${unbroken}`;
   return `${recordString(record)} ${scope}`;
 }
@@ -171,29 +170,26 @@ export function recordsCaptionFor(
  * cannot leak the result of the game being viewed into the form that preceded it. A non-league
  * contest is not in that list, so it falls back to a strict date comparison.
  */
-function formBefore(game: Game, side: GameSide): { entries: FormEntry[]; playedBefore: number } {
-  if (!side.slug) return { entries: [], playedBefore: 0 };
-  const form = getTeamForm(side.slug);
-  if (!form) return { entries: [], playedBefore: 0 };
+function formBefore(game: Game, side: GameSide): FormEntry[] {
+  const form = side.slug ? getTeamForm(side.slug) : undefined;
+  if (!form) return [];
   const index = form.leagueGames.findIndex((g) => g.contestId === game.contestId);
   const before =
     index >= 0
       ? form.leagueGames.slice(0, index)
       : form.leagueGames.filter((g) => g.date < game.dateKey);
   const decided = before.filter((g) => g.outcome !== null);
-  const entries: FormEntry[] = decided.slice(-5).map((g) => ({
+  return decided.slice(-5).map((g) => ({
     outcome: g.outcome as Outcome,
     href: hrefOfContest(g.contestId),
     opponent: g.opponent,
     date: monthDay(g.date),
   }));
-  return { entries, playedBefore: decided.length };
 }
 
 export function sideModel(game: Game, side: GameSide, view: SideView, display: GameDisplay): GameSideModel {
   const team = side.slug ? getTeamBySlug(side.slug) : undefined;
   const standing = side.slug ? getStandingFor(side.slug) : undefined;
-  const { entries, playedBefore } = formBefore(game, side);
   const outcome: Outcome | null =
     display.kind !== 'final'
       ? null
@@ -209,8 +205,7 @@ export function sideModel(game: Game, side: GameSide, view: SideView, display: G
     team,
     standing,
     sub: subFor(recordAsOf(game, side), team, standing),
-    formBefore: entries,
-    playedBefore,
+    formBefore: formBefore(game, side),
     outcome,
     sbliveUrl: team?.external.sbliveGamesUrl,
     view,

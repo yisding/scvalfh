@@ -1,8 +1,8 @@
 /**
  * The day pages and the hub's league blocks over a copy of the committed file with results withheld (DESIGN §41.3,
- * §41.9; docs/MULTI-SPORT.md, item 5a's review): a day whose matches are all in hidden rounds is named nowhere, and with
- * the event's flag off no day, standing or place is. Its own file: each case reloads the league modules, and sharing a
- * worker with club-league.test.ts took it past the memory the machine gives one.
+ * §41.9; docs/design/club-season-plan.md, "Ready to build", item 5a): a day whose matches are all in hidden rounds is
+ * named nowhere, and with the event's flag off no day, standing or place is. Its own file: each case reloads the league
+ * modules, and sharing a worker with club-league.test.ts took it past the memory the machine gives one.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,9 @@ const RAW_FILE = path.join(REPO, 'data/volleyball/ncva-power-league-2025-26.json
 const rawFile = (): Raw => JSON.parse(readFileSync(RAW_FILE, 'utf8'));
 const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-/** Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go. */
+/**
+ * Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go.
+ */
 function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): Raw {
   if (eventOff) f.event.resultsPublic = false;
   for (const r of f.rounds) if (rounds.has(r.id)) r.resultsPublic = false;
@@ -109,7 +111,8 @@ describe('the day pages and the hub with results withheld', () => {
       const t = textOf(renderToStaticMarkup(createElement(w.dayPage.DayPage, { season: p.season, date: p.date })));
       expect(t).not.toContain(heading);
     }
-    // A card gives no place or standing in any wording: it has the fields of its team page's head and a day, nothing else.
+    // A card gives no place or standing in any wording: it has the fields of its team page's head and a day, nothing
+    // else.
     const cards = w.yours.hubFollow(w.list).cards;
     expect(cards.length).toBeGreaterThan(0);
     for (const c of cards) expect(Object.keys(c).sort()).toEqual(['day', 'entry', 'facts', 'former', 'href', 'name', 'slug']);

@@ -43,17 +43,17 @@ export function aboutMetadata(): Metadata {
  *
  * It is the one home of method text (DESIGN §33): the other pages link its anchors and say none of it themselves. The
  * anchors are stable: `#standings`, `#rules-<league>` (the standings footnotes'), `#ratings`, `#playoffs`, `#updates`,
- * `#corrections`, `#sources`, `#jv`, and `#recruiting` with its `#clubs-coverage`, `#clubs-matched`, `#commits-coverage`
- * and `#commits-matched`.
+ * `#corrections`, `#sources`, `#jv`, and `#recruiting` with its `#clubs-coverage`, `#clubs-matched`,
+ * `#commits-coverage` and `#commits-matched`.
  *
  * The page is a composition: ../about-view.ts reads the data once and works out the sentences more than one section
  * shares; each `<section>` is a server component under ../sections/, in page order, taking its slice of the view.
  *
  * Layout (DESIGN §33): the title with the long Updated line under it (the one page that shows it there), a
- * three-sentence summary, then, from 1024, the sections beside a rail that holds the section index; below 1024 the index
- * is a row of links between the summary and the first section. One index in the DOM, placed by the grid. Under the
- * title, the region switch (`ScopeBar` with no league row and no stamp, as on /leaders): each league's source, rules,
- * health and cross-check block carries its region's `data-region-scope`.
+ * three-sentence summary, then, from 1024, the sections beside a rail that holds the section index; below 1024 the
+ * index is a row of links between the summary and the first section. One index in the DOM, placed by the grid. Under
+ * the title, the region switch (`ScopeBar` with no league row and no stamp, as on /leaders): each league's source,
+ * rules, health and cross-check block carries its region's `data-region-scope`.
  */
 export function AboutPage() {
   // A build read from a league's own site (the VAL) has an About of its own: nothing here is MaxPreps' or a section's.

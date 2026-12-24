@@ -1,9 +1,9 @@
 /**
- * The /leaders player boards, over data/<sport>/player-stats.json, and the notes under them. A player's numbers are what
- * the team page shows: season totals as the coach entered them on MaxPreps, plus the goals and saves the coach wrote in
- * game notes instead (src/domain/players/note-stats.ts). Their grade and position are the team page's roster row's
- * (src/store/players/rosters.ts, joined on the stat line's athleteId), in the roster's words; a player the join misses
- * shows neither. The section says whose stats are missing and whose totals are behind the scores.
+ * The /leaders player boards, over data/<sport>/player-stats.json, and the notes under them. A player's numbers are
+ * what the team page shows: season totals as the coach entered them on MaxPreps, plus the goals and saves the coach
+ * wrote in game notes instead (src/domain/players/note-stats.ts). Their grade and position are the team page's roster
+ * row's (src/store/players/rosters.ts, joined on the stat line's athleteId), in the roster's words; a player the join
+ * misses shows neither. The section says whose stats are missing and whose totals are behind the scores.
  *
  * Which boards there are is the sport's (`Sport.stats.model`): player-boards/goals.ts, basketball.ts, volleyball.ts.
  */

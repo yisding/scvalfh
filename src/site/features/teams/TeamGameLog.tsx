@@ -15,8 +15,6 @@ export interface TeamGameLogProps {
   perspective: TeamSlug;
   /** The one line printed when there is no game at all. */
   emptyHeading?: string;
-  /** @deprecated One line only; ignored. */
-  emptyBody?: string;
 }
 
 export function TeamGameLog({ games, perspective, emptyHeading = 'No games listed' }: TeamGameLogProps) {

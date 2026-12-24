@@ -24,9 +24,9 @@ import EventGameList from '../EventGameList';
 import { eventModel } from '../model/build-model';
 
 /**
- * A live event's own page (/tournaments/festival/2026; DESIGN §35, §37, §57): "How are our teams doing?" One page for the
- * four live events; what an event lacks its data leaves out, and its own rules are in ../AboutResults.tsx. Static like
- * every page: a new score is a new deploy.
+ * A live event's own page (/tournaments/festival/2026; DESIGN §35, §37, §57): "How are our teams doing?" One page for
+ * the four live events; what an event lacks its data leaves out, and its own rules are in ../AboutResults.tsx. Static
+ * like every page: a new score is a new deploy.
  *
  * Source order is reading order: where the event stands (from the file's statuses, never the clock); "Your
  * teams", every team's card shipped hidden and shown by the followed-team stylesheet (the hub's own sheet,

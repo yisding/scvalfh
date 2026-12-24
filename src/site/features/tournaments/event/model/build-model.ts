@@ -1,4 +1,6 @@
-/** Builds an event's model (event-model.ts): from any file and clubs, or once per tournament from the committed ones. */
+/**
+ * Builds an event's model (event-model.ts): from any file and clubs, or once per tournament from the committed ones.
+ */
 import type {
   FestivalDivision,
   FestivalFile,

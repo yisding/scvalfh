@@ -62,7 +62,8 @@ function EditionList({ editions, showName }: { editions: readonly EditionSummary
       {editions.map((e) => (
         <li key={e.path} className="min-w-0 border-b border-hairline py-3">
           <h3 className="m-0 text-body font-semibold">
-            {/* A heading that is a link is a standalone target: 24px tall (WCAG 2.5.8, scripts/checks/a11y-axe.mjs). */}
+            {/* A heading that is a link is a standalone target: 24px tall (WCAG 2.5.8,
+                scripts/checks/a11y-axe.mjs). */}
             <Link href={e.path} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
               {showName ? e.name : e.label}
             </Link>

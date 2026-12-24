@@ -1,7 +1,6 @@
 /**
- * The club season in the volleyball build (docs/design/club-season-plan.md, owner,
- * 2026-12-06; DESIGN §34, §40): the club season's hub, /club-season, rendered at `/` while the build's home is the
- * club season, and /club-calendar.
+ * The club season in the volleyball build (DESIGN §34, §40): the club season's hub, /club-season, rendered at `/` while
+ * the build's home is the club season, and /club-calendar.
  *
  * The hub: one hidden h1 that starts with the site name, the "High school season" block first (its four links),
  * then the season's calendar and the local clubs, nothing of a client component. `/` and /club-season print one
@@ -9,15 +8,15 @@
  * scores, `/` is the score view again and /club-season is still the hub at its own canonical address, linked from
  * /club-calendar. Another build renders it as a 404.
  *
- * /club-calendar is on there since 2026-12-06, from data/volleyball/club-events.json
- * (the NCVA's girls' events, DATA-SOURCES §1.18): it renders, names its own sport and sources, and passes
- * volleyball's copy rule (scripts/checks/lib/copy/other-sport-words.ts NO_TIES_SPORT_CLAIMS) in the unit run. Field hockey's page reads as it
- * did: the two sentences whose sport words now come from src/site/features/club-calendar/calendar-words.ts are held to their
- * old words here, and tests/site/features/clubs/club-calendar-view.test.ts holds the rest of it, untouched.
+ * /club-calendar there is data/volleyball/club-events.json (the NCVA's girls' events, DATA-SOURCES §1.18): it renders,
+ * names its own sport and sources, and passes volleyball's copy rule (scripts/checks/lib/copy/other-sport-words.ts
+ * NO_TIES_SPORT_CLAIMS) in the unit run. Of field hockey's page, the two sentences whose sport words come from
+ * src/site/features/club-calendar/calendar-words.ts are pinned here, and
+ * tests/site/features/clubs/club-calendar-view.test.ts holds the rest.
  *
- * The volleyball build is loaded with the home page's switch forced each way (tests/support/home-build.ts): the calendar does
- * not read it, so it reads the same whichever way the switch stands. Structural only: no event, date or count of the
- * file is pinned here; tests/data/club-events-file.test.ts holds the file.
+ * The volleyball build is loaded with the home page's switch forced each way (tests/support/home-build.ts): the
+ * calendar does not read it, so it reads the same whichever way the switch stands. Structural only: no event, date or
+ * count of the file is pinned here; tests/data/club-events-file.test.ts holds the file.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -110,7 +109,6 @@ function texts(html: string, tag: string): string[] {
   return [...html.matchAll(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`, 'g'))].map((m) => textOf(m[0]).trim());
 }
 
-/** The hrefs of the links inside the first `<section …>` whose attributes contain `marker`. */
 /** One section of the page, from its marker to its end. */
 function section(html: string, marker: string): string {
   const start = html.indexOf(marker);
@@ -171,8 +169,9 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
   });
 
   it('has the high school season first, then "Your teams", this season’s leagues, the season calendar, the other seasons’ leagues and the local clubs', async () => {
-    // The league blocks (DESIGN §41.9): one per event file, linking each age group's page and each day of play. A league
-    // of the page's own season sits above the calendar; another season's (last season's results) below it (DESIGN §46.2).
+    // The league blocks (DESIGN §41.9): one per event file, linking each age group's page and each day of play. A
+    // league of the page's own season sits above the calendar; another season's (last season's results) below it
+    // (DESIGN §46.2).
     const leagues = (await import('../../../../src/site/features/club-season/league/hub-view')).hubLeagues();
     expect(leagues.length).toBeGreaterThan(0);
     const current = leagues.filter((l) => l.season === view.span).map((l) => l.title);
@@ -375,9 +374,9 @@ describe('src/site/features/club-season', () => {
     expect(files.length).toBeGreaterThan(0);
     const client = files.filter((f) => /^['"]use client['"]/m.test(readFileSync(path.join(root, f), 'utf8'))).map((f) => f.split(path.sep).join('/')).sort();
     expect(client).toEqual(['follow/FindClubTeam.tsx', 'follow/FollowTeamButton.tsx', 'follow/PruneFollows.tsx', 'follow/use-club-follows.ts']);
-    // The hub and the day page are server pages: nothing under pages/ or league/ imports a client module, so their first-load JS is the shell's.
-    // The team page and the followed teams' page import theirs (the Follow control, the pruning piece) inside a branch the
-    // bundler folds on the build, so no other build carries a chunk for either.
+    // The hub and the day page are server pages: nothing under pages/ or league/ imports a client module, so their
+    // first-load JS is the shell's. The team page and the followed teams' page import theirs (the Follow control, the
+    // pruning piece) inside a branch the bundler folds on the build, so no other build carries a chunk for either.
     for (const f of files.filter((f) => /^(pages|league)\//.test(f))) {
       const code = readFileSync(path.join(root, f), 'utf8');
       expect(code, f).not.toMatch(/from '[^']*(FollowTeamButton|use-club-follows|PruneFollows|FindClubTeam)'/);

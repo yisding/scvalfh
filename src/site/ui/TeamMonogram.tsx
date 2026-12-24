@@ -5,16 +5,15 @@ import type { Team } from '../../model/team';
  * A school's logo (DESIGN §7.1, §12.4; §33): the real file, drawn straight on the page. No tile, no
  * border, no padding, no filter, in either theme; a corner a quarter of its side (`img.sx-monogram`).
  *
- * The mascot is MaxPreps' own school logo, downloaded once by `pnpm fetch-mascots` into
- * public/mascots/ and served from this site, so no page makes a third-party image request and
- * none depends on MaxPreps being up. Every registry team has a file for every tile size at 1× and
- * 2× (src/catalog/schools/mascots.ts, tests/catalog/schools/mascots.test.ts), so the browser never resamples one: `src` is the 1×
- * file and `srcSet` the 2× one. Each file is an opaque square (most on white), so on the dark page
- * and on the band it is its own small square.
+ * The mascot is MaxPreps' own school logo, downloaded once by `pnpm fetch-mascots` into public/mascots/ and served from
+ * this site, so no page makes a third-party image request and none depends on MaxPreps being up. Every registry team
+ * has a file for every tile size at 1× and 2× (src/catalog/schools/mascots.ts, tests/catalog/schools/mascots.test.ts),
+ * so the browser never resamples one: `src` is the 1× file and `srcSet` the 2× one. Each file is an opaque square (most
+ * on white), so on the dark page and on the band it is its own small square.
  *
- * Sizes in use: 24 (game rows, tables, log rows, brackets, finder results, leaders), 32 (a league
- * champion on its playoffs page), 56 (the game header), 64 (the team header; CSS draws it at 48px below 768). A school this
- * site does not track keeps GhostMonogram's letters.
+ * Sizes in use: 24 (game rows, tables, log rows, brackets, finder results, leaders), 32 (a league champion on its
+ * playoffs page), 56 (the game header), 64 (the team header; CSS draws it at 48px below 768). A school this site does
+ * not track keeps GhostMonogram's letters.
  */
 export interface TeamMonogramProps {
   /** `slug` names the files; `name` is the accessible name when the tile is not decorative. */
@@ -23,7 +22,6 @@ export interface TeamMonogramProps {
   size?: MascotTileSize;
   /** Default true → an empty alt, because the school name is adjacent. */
   decorative?: boolean;
-  className?: string;
 }
 
 /**
@@ -45,13 +43,12 @@ export function TeamMonogram({
   team,
   size = 24,
   decorative = true,
-  className,
 }: TeamMonogramProps) {
   return (
     // A static, pre-sized square from public/: next/image would add a loader and markup for nothing.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={['sx-monogram', className].filter(Boolean).join(' ')}
+      className="sx-monogram"
       src={mascotFile(team.slug, size)}
       srcSet={`${mascotFile(team.slug, size * 2)} 2x`}
       width={size}

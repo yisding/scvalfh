@@ -54,7 +54,8 @@ function FestivalAbout({ resultsUrl, infoUrl, minutes }: { resultsUrl: string; i
  * tournament's TourneyMachine pages: its JSON feed is closed), what the qualifier is (USA Field Hockey's NITQ page) and
  * USA Field Hockey's indoor regulations as they bear on the pages: game length (E.b), points and the tiebreak order
  * (D.a, D.b), a crossover level at the end (D.b.viii). How a team goes on to the NIT is the "Qualified for the NIT"
- * section's (src/site/features/tournaments/event/qualify-view.ts): 12 per age group per site, as USA Field Hockey's lists show.
+ * section's (src/site/features/tournaments/event/qualify-view.ts): 12 per age group per site, as USA Field Hockey's
+ * lists show.
  */
 function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; infoUrl: string; rulesUrl: string | null }) {
   return (
@@ -87,7 +88,9 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
   );
 }
 
-/** Performance Sport Events' page for the showcase: its divisions, schedule and the list of college coaches attending. */
+/**
+ * Performance Sport Events' page for the showcase: its divisions, schedule and the list of college coaches attending.
+ */
 const WINTER_ESCAPE_PSE_URL = 'https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/';
 
 /**

@@ -1,7 +1,7 @@
 /**
- * /club-season/your-teams as words and links (DESIGN §41.8, §41.9): one card for every team with a page, shipped hidden,
- * and what the stylesheet needs to reveal the followed ones. A card says only what the team's own page shows. Held by
- * tests/site/features/club-season/{club-hub,club-withheld}.test.ts.
+ * /club-season/your-teams as words and links (DESIGN §41.8, §41.9): one card for every team with a page, shipped
+ * hidden, and what the stylesheet needs to reveal the followed ones. A card says only what the team's own page shows.
+ * Held by tests/site/features/club-season/{club-hub,club-withheld}.test.ts.
  */
 import { dateWithYear } from '../../../../core/dates';
 import { ageGroupTitle, teamPath } from '../../../../domain/club-season/addresses';
@@ -17,9 +17,14 @@ import { stampLine } from './league-words';
 
 export interface HubTeamCard {
   slug: string;
-  /** The team's follow entry, `<season>/<slug>`: its `data-club-card` and its React key (a slug alone repeats across seasons). */
+  /**
+   * The team's follow entry, `<season>/<slug>`: its `data-club-card` and its React key (a slug alone repeats across
+   * seasons).
+   */
   entry: string;
-  /** The entries of the slugs the team had earlier in its season (what a stored list may still hold), no current one. */
+  /**
+   * The entries of the slugs the team had earlier in its season (what a stored list may still hold), no current one.
+   */
   former: string[];
   /** The name as the team's page heads it (with its code when a club-mate of the season shares it). */
   name: string;
@@ -57,9 +62,10 @@ export function teamDayFor(days: readonly string[], readDay: string): { label: s
 /**
  * The hub's "Your teams": a hidden card for each team with a page, and what the stylesheet needs to show one. One card
  * per team and season whatever events hold it (the team page's own rule, `seasonTeams`), named by the page's title. A
- * card says only what the team's own page shows: no standing (the page's standing line has its own gate), and a day only
- * when a shown match of the team is on it, so a hidden round or an event whose flag is off gives no day and a team with
- * no match none (DESIGN §41.9: a card was 497 B with a place; without it, and with the short date, it is under 300 B).
+ * card says only what the team's own page shows: no standing (the page's standing line has its own gate), and a day
+ * only when a shown match of the team is on it, so a hidden round or an event whose flag is off gives no day and a team
+ * with no match none (DESIGN §41.9: a card was 497 B with a place; without it, and with the short date, it is under 300
+ * B).
  */
 export function hubFollow(entries: readonly NcvaEventEntry[] = leagueEntries()): HubFollow {
   const teams: ClubFollowTeam[] = [];
@@ -103,10 +109,11 @@ export function hubFollow(entries: readonly NcvaEventEntry[] = leagueEntries()):
 }
 
 /**
- * What the "Your teams" page prints: the cards, and the stamp of the oldest file they were read from; null where the build
- * has no league. A card's day is chosen against its own team's read, so where the cards were read on more than one day
- * (a second file read at another time) every card's label says its own: 'Next day of play when read on Jan 3, 2027:', so no
- * card says "when read" of a read the page does not name. Cards all read on one day carry the plain label.
+ * What the "Your teams" page prints: the cards, and the stamp of the oldest file they were read from; null where the
+ * build has no league. A card's day is chosen against its own team's read, so where the cards were read on more than
+ * one day (a second file read at another time) every card's label says its own: 'Next day of play when read on Jan 3,
+ * 2027:', so no card says "when read" of a read the page does not name. Cards all read on one day carry the plain
+ * label.
  */
 export function yourTeamsView(entries: readonly NcvaEventEntry[] = leagueEntries()): (HubFollow & { stamp: string }) | null {
   if (entries.length === 0) return null;

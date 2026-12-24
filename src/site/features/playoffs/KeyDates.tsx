@@ -24,14 +24,13 @@ export interface KeyDatesProps {
   seeded?: boolean;
   /** getToday(): a date before it is drawn grey. */
   today?: string;
-  className?: string;
 }
 
-export function KeyDates({ keyDates, leagueDates = [], confirmed, seeded = false, today, className }: KeyDatesProps) {
+export function KeyDates({ keyDates, leagueDates = [], confirmed, seeded = false, today }: KeyDatesProps) {
   const rows = keyDateRows(keyDates, leagueDates, undefined, seeded);
 
   return (
-    <div className={className}>
+    <div>
       <DateList rows={rows} today={today} />
       {/* Who hosts comes from config (CCS.highSeedHostsThrough), worded by ccsHostingSentence, so the footer can
           never contradict the calendar the page cites. The calendar carries the entries deadline, the three rounds

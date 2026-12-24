@@ -1,15 +1,15 @@
 /**
  * One division's CCS qualification table: who holds an automatic berth, the play-in place or an at-large place if the
- * season ended today, where the ladder line falls, and what a tie leaves unsettled (DESIGN §3.8).
+ * season ended today, where the ladder line falls, and what a tie leaves unsettled (DESIGN §32.2).
  *
  * Every CCS league qualifies by its own ladder, stated in config: SCVAL's first three per division plus a 4th-place
- * play-in, BVAL's Mt. Hamilton 1st-3rd plus a play-in at the Santa Teresa champion, PCAL's top two. There is no merged 1-16
- * order, because no rule ranks a De Anza team against a Mt. Hamilton team: one table per division, always.
+ * play-in, BVAL's Mt. Hamilton 1st-3rd plus a play-in at the Santa Teresa champion, PCAL's top two. There is no merged
+ * 1-16 order, because no rule ranks a De Anza team against a Mt. Hamilton team: one table per division, always.
  *
- * Some ties no by-law step this site can compute will break (SCVAL Article VI §7's coin flip, BVAL §6f, PCAL §23.3's blind
- * draw). Those teams stay level, and the consequences are derived, never assumed: a shared last automatic place means more
- * teams than berths, a shared play-in place leaves the play-in unsettled, a shared at-large place means several candidates.
- * Pure: held by tests/site/features/playoffs/projection-view.test.ts.
+ * Some ties no by-law step this site can compute will break (SCVAL Article VI §7's coin flip, BVAL §6f, PCAL §23.3's
+ * blind draw). Those teams stay level, and the consequences are derived, never assumed: a shared last automatic place
+ * means more teams than berths, a shared play-in place leaves the play-in unsettled, a shared at-large place means
+ * several candidates. Pure: held by tests/site/features/playoffs/projection-view.test.ts.
  */
 
 import { getDivision, leagueOfDivision } from '../../../catalog/leagues/leagues';

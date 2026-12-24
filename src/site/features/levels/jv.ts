@@ -42,7 +42,8 @@ export function jvDiffersNote(game: Game): string | null {
   // A MaxPreps final tied in a sport with no ties (src/domain/levels/tied-scores.ts): what it was and what is shown.
   const tied = getJvLevelScoreNote(game);
   if (tied) return tied;
-  // A MaxPreps score that was the varsity game's (src/domain/levels/jv-copied-scores.ts): what it was and what is shown.
+  // A MaxPreps score that was the varsity game's (src/domain/levels/jv-copied-scores.ts): what it was and what is
+  // shown.
   const copied = getJvCopiedScoreNote(game);
   if (copied) return copied;
   const conflict = game.provenance.scoreConflict;
@@ -66,13 +67,18 @@ function jvRow(game: Game): LevelRow {
   };
 }
 
-/** York for Santa Catalina's JV slot (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS), for a side outside the registry. */
+/**
+ * York for Santa Catalina's JV slot (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS), for a side outside the registry.
+ */
 function slotTeam(side: GameSide): JvSlotTeam | undefined {
   const registered = side.slug !== null && getTeamBySlug(side.slug) !== undefined;
   return registered ? undefined : jvOutsideTeamByMaxprepsId(side.teamId);
 }
 
-/** A slot team and whose slot it plays, a listing no source has yet, a score reported differently, a cross-level opponent. */
+/**
+ * A slot team and whose slot it plays, a listing no source has yet, a score reported differently, a cross-level
+ * opponent.
+ */
 function jvNotes(game: Game, crossLevel: string | null): string[] {
   const slot = slotTeam(game.away) ?? slotTeam(game.home);
   const differs = jvDiffersNote(game);

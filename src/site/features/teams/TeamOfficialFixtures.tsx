@@ -15,7 +15,7 @@ import { fixtureOpponent } from './team-schedule';
  * Fixtures that exist in the league's official schedule and in NO data source (DATA-SOURCES §1.3, §3.1).
  *
  * This is how the site tells the truth about a hole instead of hiding it: a fixture MaxPreps never
- * published (and si.com could not fill under owner decision D2) lives here, rendered from the
+ * published (and si.com could not fill, DATA-SOURCES §5.2) lives here, rendered from the
  * data, never hard-coded. The schedule link and the `scheduled per <SHORT>` copy come from config
  * (src/catalog/leagues/leagues.ts), never from a division id in this file.
  *

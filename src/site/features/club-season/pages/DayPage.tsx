@@ -11,18 +11,18 @@ import { DayMatchList } from '../league/DayParts';
 import { LeagueHead } from '../league/LeagueParts';
 
 /**
- * /club-season/<season>/day/<date> — one Pacific day of play (DESIGN §41.7; docs/design/club-season-plan.md, item
- * 5b): the matches of the local clubs' teams, by event, age group and site, in the order played. One page covers every
- * event of the season played that day. It says plainly that it lists the teams that have a page on this site and links
- * the age groups' pages, which hold every match; each team links to its page and each match's round and pool to the
- * round's page.
+ * /club-season/<season>/day/<date> — one Pacific day of play (DESIGN §41.7): the matches of the local clubs' teams, by
+ * event, age group and site, in the order played. One page covers every event of the season played that day. It says
+ * plainly that it lists the teams that have a page on this site and links the age groups' pages, which hold every
+ * match; each team links to its page and each match's round and pool to the round's page.
  *
- * Followed teams (DESIGN §41.8): a card per team playing that day ships hidden, in a section that is hidden until a followed team is stamped
- * (so a reader who follows nothing sees none of it), and a stylesheet generated for the day's teams reveals a card for a followed one, before first paint (src/site/features/club-season/follow); a followed team's name in a
- * row is starred and bold the same way. The page is the same HTML for every reader and holds no client module.
+ * Followed teams (DESIGN §41.8): a card per team playing that day ships hidden, in a section that is hidden until a
+ * followed team is stamped (so a reader who follows nothing sees none of it), and a stylesheet generated for the day's
+ * teams reveals a card for a followed one, before first paint (../follow); a followed team's name in a row is starred
+ * and bold the same way. The page is the same HTML for every reader and holds no client module.
  *
- * Heading outline: h1 (the day) → h2 Teams you follow (shown once a team is followed) → h2 per event → h3 per age group → h4 per site. Takes the root
- * OG card. Volleyball's alone (HAS_CLUB_LEAGUE).
+ * Heading outline: h1 (the day) → h2 Teams you follow (shown once a team is followed) → h2 per event → h3 per age group
+ * → h4 per site. Takes the root OG card. Volleyball's alone (HAS_CLUB_LEAGUE).
  */
 export function dayMetadata(season: string, date: string): Metadata {
   const view = buildDayView(season, date);
@@ -87,7 +87,8 @@ export function DayPage({ season, date }: { season: string; date: string }) {
             </nav>
           ) : null}
           {e.ageGroups.length > 1 ? (
-            // The day is long (the busiest is 535 matches): a way down to each age group's matches on this page (DESIGN §46.4).
+            // The day is long (the busiest is 535 matches): a way down to each age group's matches on this page (DESIGN
+            // §46.4).
             <nav aria-label={`${e.title}: this day’s matches, by age group`} className="sx-print-hide">
               <p className="sx-note mt-3 mb-0">On this page:</p>
               <ul className="sx-linkrow">

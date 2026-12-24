@@ -87,7 +87,7 @@ const rateText = (goals: number, games: number) => rate(goals, games).toFixed(BA
 
 /** Win percentage, then more wins, then goal difference; the name orders what is left. */
 function recordBoard(
-  spec: { id: string; title: string; navLabel: string; record: (l: SchoolLine) => ComputedRecord; min: number; unitWord: string; note: string },
+  spec: { id: string; title: string; record: (l: SchoolLine) => ComputedRecord; min: number; unitWord: string; note: string },
   lines: readonly SchoolLine[],
   scope: BoardScope,
 ): LeaderBoard {
@@ -96,7 +96,6 @@ function recordBoard(
     {
       id: spec.id,
       title: spec.title,
-      navLabel: spec.navLabel,
       meta: `At least ${plural(min, unitWord)}`,
       sorted: lines
         .filter((l) => record(l).gp >= min)
@@ -128,7 +127,7 @@ function recordBoard(
  * games (cross-multiplied: no float compare).
  */
 function rateBoard(
-  spec: { id: string; title: string; navLabel: string; side: 'gf' | 'ga'; min: number; note: string },
+  spec: { id: string; title: string; side: 'gf' | 'ga'; min: number; note: string },
   lines: readonly SchoolLine[],
   scope: BoardScope,
 ): LeaderBoard {
@@ -144,7 +143,6 @@ function rateBoard(
     {
       id: spec.id,
       title: spec.title,
-      navLabel: spec.navLabel,
       meta: `At least ${plural(min, 'game')}`,
       sorted: played
         .filter((l) => !scored || l.gf > 0)
@@ -185,7 +183,6 @@ function marginBoard(lines: readonly SchoolLine[], min: number, scope: BoardScop
     {
       id: 'best-margin',
       title: 'Best average margin',
-      navLabel: 'Margin',
       meta: `At least ${plural(min, 'game')}`,
       sorted: [...played].sort(
         (a, b) => rate(diff(b), b.goalGames) - rate(diff(a), a.goalGames) || b.goalGames - a.goalGames || byName(a.team.name, b.team.name),
@@ -224,10 +221,10 @@ function marginBoard(lines: readonly SchoolLine[], min: number, scope: BoardScop
   );
 }
 /**
- * The `#adjusted-goals` board: goals per game against an average team (src/domain/ratings/adjusted-scoring.ts), over the
- * games the Elo board counts and past its minimum `min`, with the raw rate over the same games beside it.
- * Ranked on the adjusted rate as printed (two places), then more games, as the raw goals board splits
- * equal rates; a school that has not scored is never listed.
+ * The `#adjusted-goals` board: goals per game against an average team (src/domain/ratings/adjusted-scoring.ts), over
+ * the games the Elo board counts and past its minimum `min`, with the raw rate over the same games beside it. Ranked on
+ * the adjusted rate as printed (two places), then more games, as the raw goals board splits equal rates; a school that
+ * has not scored is never listed.
  */
 function adjustedGoalsBoard(
   teams: readonly Team[],
@@ -245,7 +242,6 @@ function adjustedGoalsBoard(
     {
       id: 'adjusted-goals',
       title: 'Most Elo-adjusted goals per game',
-      navLabel: 'Adjusted goals',
       meta: `At least ${plural(min, 'game')}`,
       sorted: lines
         .filter((l) => l.a.games >= min && l.a.goals > 0)
@@ -316,7 +312,6 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
       {
         id: 'best-record',
         title: 'Best record',
-        navLabel: 'Record',
         record: (l) => l.overall,
         min: overallMin.min,
         unitWord: 'game',
@@ -331,7 +326,6 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
       {
         id: 'best-league-record',
         title: 'Best league record',
-        navLabel: 'League record',
         record: (l) => l.league,
         min: leagueMin.min,
         unitWord: 'league game',
@@ -348,7 +342,6 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
     {
       id: `most-${SCORE_UNITS}`,
       title: `Most ${SCORE_UNITS} per game`,
-      navLabel: BASKETBALL ? 'Points scored' : 'Goals',
       side: 'gf',
       min: overallMin.min,
       note: `${SCORE_UNITS_TITLE} scored in every completed game, divided by the games played. Equal rates are split by more games played. Forfeits count in records but not in ${SCORE_UNITS}, so a forfeit is left out of both numbers here.`,
@@ -360,7 +353,6 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
     {
       id: `fewest-${SCORE_UNITS}-allowed`,
       title: `Fewest ${SCORE_UNITS} allowed per game`,
-      navLabel: `${SCORE_UNITS_TITLE} allowed`,
       side: 'ga',
       min: overallMin.min,
       note: `${SCORE_UNITS_TITLE} ${BASKETBALL ? 'allowed' : 'conceded'} in every completed game, divided by the games played. Equal rates are split by more games played.`,
@@ -384,7 +376,6 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
       {
         id: 'school-clean-sheets',
         title: 'Most clean sheets',
-        navLabel: 'Clean sheets',
         meta: `From all ${plural(lines.length, 'team')}`,
         sorted: lines
           .filter((l) => l.cleanSheets > 0)

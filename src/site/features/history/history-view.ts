@@ -8,9 +8,9 @@
  *   "Defense" all read "Defense", "GK" and "Goalie" read "Goalkeeper";
  * - an award title says "of the Year" the same way in both leagues ("GK of the Year" and "Goalie of
  *   the Year" are both "Goalkeeper of the Year");
- * - an overall award ("St Ignatius- Olivia Van de Braak", "Leaya Cleary Los Gatos 12", "Trishna
- *   Sinha, Goalie, Lynbrook", "Elle Obenour, Leigh, Midfield") is split into the same player,
- *   position, grade and school a team-list line has, so it reads and links like one.
+ * - an overall award ("St Ignatius- Jane Doe", "Jane Doe Los Gatos 12", "Jane Doe, Goalie,
+ *   Lynbrook", "Jane Doe, Leigh, Midfield") is split into the same player, position, grade and
+ *   school a team-list line has, so it reads and links like one.
  *
  * Splitting an overall award is not guesswork: the school is the one spelling of a school in the
  * league (its registry name or an alias, the longest match, as whole words), a lone 9-12 is the

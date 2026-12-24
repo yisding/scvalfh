@@ -22,8 +22,8 @@ import type { RegionId } from '../../../../../model/ids';
  * The page of an announced tournament whose schedule is not out yet (DESIGN §38, §57). One page, not a live event's
  * family of six: there are no teams, pools or games to show until TourneyMachine has them. It says so first, then what
  * the organizer has posted (dates, place, divisions, the format, game hours), the site's clubs entered
- * (data/field-hockey/club-events.json's Northern California entrants, and any club the registry names from its own page),
- * where the schedule will appear, and the sources, each quoted.
+ * (data/field-hockey/club-events.json's Northern California entrants, and any club the registry names from its own
+ * page), where the schedule will appear, and the sources, each quoted.
  *
  * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 the clubs
  * entered, headed by where they all are (`clubsHeading`; when any) → h2 About this page. Field hockey's alone:

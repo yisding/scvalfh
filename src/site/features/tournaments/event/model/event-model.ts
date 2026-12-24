@@ -3,8 +3,8 @@
  * team, a field (DESIGN §35). The same model serves the four live events (src/domain/tournaments/live-events.ts); what
  * differs between them is read from `event`, never from a name.
  *
- * Everything comes from the file passed in, never from the clock. Words kept from the feed: team, pool and division names,
- * and the placement games' sources.
+ * Everything comes from the file passed in, never from the clock. Words kept from the feed: team, pool and division
+ * names, and the placement games' sources.
  */
 import type {
   FestivalDivision,
@@ -20,7 +20,10 @@ import type { FestivalClub } from '../../../../../domain/tournaments/event-clubs
 export interface EventModel {
   /** The event (src/domain/tournaments/live-events.ts): its URL base, names and refresh facts. */
   event: FestivalEventInfo;
-  /** The event's URL base, its edition's address ('/tournaments/festival/2026'): every href the views build starts with it. */
+  /**
+   * The event's URL base, its edition's address ('/tournaments/festival/2026'): every href the views build starts with
+   * it.
+   */
   base: string;
   file: FestivalFile;
   divisionByKey: ReadonlyMap<number, FestivalDivision>;
@@ -72,7 +75,6 @@ export interface TeamRef {
   /** 'U19', 'U14 Co-Ed'. */
   divisionShort: string;
   poolName: string;
-  clubSlug: string;
   clubName: string;
   clubHref: string;
 }
@@ -93,7 +95,6 @@ export function teamRef(m: EventModel, teamId: string): TeamRef {
     divisionHref: divisionHref(division.slug, m.base),
     divisionShort: division.short,
     poolName: m.poolById.get(team.poolId)!.name,
-    clubSlug,
     clubName: club.name,
     clubHref: clubHref(clubSlug, m.base),
   };

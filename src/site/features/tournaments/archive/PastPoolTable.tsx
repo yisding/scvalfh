@@ -3,9 +3,10 @@ import TeamTieLinks from './TeamTieLinks';
 
 /**
  * A pool's table on an archived edition's division page (DESIGN §44, §58), in the markup of the festival's
- * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking, a rank shared ("=2",
- * "tied 2" to a screen reader) only between neighbours level on every figure printed. Columns as the festival's: #,
- * Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a dash.
+ * (src/site/features/tournaments/event/EventPoolTable.tsx): rows in the source's order, which is its ranking, a rank
+ * shared ("=2", "tied 2" to a screen reader) only between neighbours level on every figure printed. Columns as the
+ * festival's: #, Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a
+ * dash.
  *
  * Each row is its team's anchor (`id`), the target of a club page's link. A team of a club on this site is bold
  * (`.sx-self`) with the club's name under it, linked to the club page; a joint squad of clubs here (DESIGN §51.3) too,

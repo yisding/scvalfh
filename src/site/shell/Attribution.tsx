@@ -31,12 +31,11 @@ export interface AttributionProps {
   snapshotAt: string;
   /** The instant staleness is measured against (the build instant). */
   now?: string;
-  className?: string;
 }
 
-export function Attribution({ snapshotAt, now, className }: AttributionProps) {
+export function Attribution({ snapshotAt, now }: AttributionProps) {
   return (
-    <footer className={['sx-foot sx-print-hide', className].filter(Boolean).join(' ')}>
+    <footer className="sx-foot sx-print-hide">
       <div className="sx-foot-inner">
         <ul className="sx-foot-index" id="site-index">
           {FOOTER_LINKS.map((item) => (

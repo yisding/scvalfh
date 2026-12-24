@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * What the site keeps in this browser, and the whole storage layer for it (see /about#a11y). Nothing here is ever written
- * by following a URL (DESIGN §15.3):
+ * What the site keeps in this browser, and the whole storage layer for it (see /about#a11y). Nothing here is ever
+ * written by following a URL (DESIGN §15.3):
  *
  * - `scvalfh.theme`: the Light/Dark choice (theme-script.ts);
  * - `scvalfh.pinnedTeam`: the pinned team's slug (use-pinned-team.ts);
@@ -14,8 +14,8 @@ import { useSyncExternalStore } from 'react';
  *   and by remembering a league;
  * - followed teams (follow-list.ts), written by a Follow control: one list per live event in field hockey's build
  *   (`scvalfh.festivalTeams` and its siblings, src/site/features/tournaments/event/event-follow-script.ts) and
- *   `scvalfh.clubTeams` in volleyball's (src/site/features/club-season/follow/follow-script.ts). An event's pages and the
- *   "Your teams" page also drop entries of teams they no longer have.
+ *   `scvalfh.clubTeams` in volleyball's (src/site/features/club-season/follow/follow-script.ts). An event's pages and
+ *   the "Your teams" page also drop entries of teams they no longer have.
  *
  * `useSyncExternalStore`, not `useState` + `useEffect`: the server snapshot is "nothing stored", so the first paint
  * matches the HTML with no flash and no hydration mismatch, and a change made in one tab reaches the others through

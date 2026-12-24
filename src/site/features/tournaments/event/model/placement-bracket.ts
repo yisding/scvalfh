@@ -1,7 +1,7 @@
 /**
- * A division's placement games as TourneyMachine draws them, in columns by source pool. A placement game is never called
- * a championship: the feed does not say which one is, so each is named by the places it draws on (`finalLabel`). Held by
- * tests/site/features/tournaments/{event-model,winterescape-pages}.test.ts.
+ * A division's placement games as TourneyMachine draws them, in columns by source pool. A placement game is never
+ * called a championship: the feed does not say which one is, so each is named by the places it draws on (`finalLabel`).
+ * Held by tests/site/features/tournaments/{event-model,winterescape-pages}.test.ts.
  */
 import { listWords, ordinal } from '../../../../../core/words';
 import type { FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
@@ -9,7 +9,7 @@ import type { FestivalEventInfo } from '../../../../../domain/tournaments/live-e
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
 import { whenET } from '../event-time';
 import type { EventModel } from './event-model';
-import { divisionHref, fieldName, gameAnchor } from './event-model';
+import { fieldName, gameAnchor } from './event-model';
 import { push } from './push';
 import { SHOOTOUT_WORDS, fedLabel, isShootoutTie, sidesOf } from './sides';
 import type { SideModel } from './sides';
@@ -47,7 +47,6 @@ export interface PlacementGameModel {
   number: string;
   /** 'game-b3'. */
   anchor: string;
-  href: string;
   status: FestivalGame['status'];
   /** 'Sat 9:00 AM ET'. */
   when: string;
@@ -60,12 +59,10 @@ export interface PlacementGameModel {
 }
 
 export function placementGame(m: EventModel, game: FestivalGame): PlacementGameModel {
-  const division = m.divisionByKey.get(game.divisionKey)!;
   return {
     key: game.key,
     number: game.number,
     anchor: gameAnchor(game.number),
-    href: `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}`,
     status: game.status,
     when: whenET(game.startUtc),
     field: fieldName(m, game.fieldId),
@@ -85,9 +82,9 @@ export interface BracketColumnModel {
 }
 
 /**
- * A column's title from its games' source pools: two pools → 'Pool R v Pool S'; one → 'Pool A'; more → 'Pool R, S and T'.
- * `paired` false: no game of the column pairs two pools (the Winter Escape U12's, each pool playing among itself), so
- * two pools read 'Pools A and B', never 'v'.
+ * A column's title from its games' source pools: two pools → 'Pool R v Pool S'; one → 'Pool A'; more → 'Pool R, S and
+ * T'. `paired` false: no game of the column pairs two pools (the Winter Escape U12's, each pool playing among itself),
+ * so two pools read 'Pools A and B', never 'v'.
  */
 export function columnTitle(poolNames: readonly string[], paired = true): string {
   if (poolNames.length === 2 && paired) return `${poolNames[0]} v ${poolNames[1]}`;

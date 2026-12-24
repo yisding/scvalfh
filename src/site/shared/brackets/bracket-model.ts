@@ -1,27 +1,27 @@
 /**
  * Turning `snapshot.playoffs` (and the CCS seeds, when the owner file has them) into the rounds a bracket
- * can render — pure, and still cautious about what it claims. Rewritten 2026-10-30 (plan final-06), the
- * first version to be exercised against a real bracket: the 2025 CCS championship (its fourteen MaxPreps rows
- * in data/field-hockey/prior-season.json and its sixteen seeds in data/field-hockey/history-brackets-2025-26.json) is rebuilt on 2026's
- * dates in tests/fixtures/ccs/bracket-2025.ts, and tests/site/shared/brackets/bracket-model.test.ts holds this model to it.
+ * can render — pure, and cautious about what it claims. It is held to a real bracket: the 2025 CCS championship
+ * (its fourteen MaxPreps rows in data/field-hockey/prior-season.json and its sixteen seeds in
+ * data/field-hockey/history-brackets-2025-26.json), rebuilt on 2026's dates in tests/fixtures/ccs/bracket-2025.ts
+ * (tests/site/shared/brackets/bracket-model.test.ts).
  *
- * WHAT THE SNAPSHOT CARRIES NOW. `playoffs.games` is the `Game[]` src/store/postseason/ccs-bracket.ts derives: every game
- * tagged 'ccs' that is dated in the bracket or that MaxPreps marks published. Since 2026-10-29 a game can
- * carry `Game.bracket` (src/ingest/sources/maxpreps/games.ts): MaxPreps' `bracketName`, 'Division 1' / 'Division 2' for the CCS,
- * which is the division label the feed gives and nothing else does (`Game.leagueDivision` is a LEAGUE
- * division, meaningless for a field drawn from SCVAL, BVAL and PCAL). Seeds come only from the owner file
- * (src/store/postseason/ccs-bracket.ts getCcsSeeds; null until it is filled). The CCS's own two divisions are `format.ccsDivisions`
- * and are always called "CCS Division 1" / "CCS Division 2" in copy, never a bare "Division 1" that could be
- * read as a league division. So:
+ * WHAT THE SNAPSHOT CARRIES. `playoffs.games` is the `Game[]` src/store/postseason/ccs-bracket.ts derives: every
+ * game tagged 'ccs' that is dated in the bracket or that MaxPreps marks published. A game can carry `Game.bracket`
+ * (src/ingest/sources/maxpreps/games.ts): MaxPreps' `bracketName`, 'Division 1' / 'Division 2' for the CCS, which
+ * is the division label the feed gives and nothing else does (`Game.leagueDivision` is a LEAGUE division,
+ * meaningless for a field drawn from SCVAL, BVAL and PCAL). Seeds come only from the owner file
+ * (src/store/postseason/ccs-bracket.ts getCcsSeeds; null while it is empty). The CCS's own two divisions are
+ * `format.ccsDivisions` and are always called "CCS Division 1" / "CCS Division 2" in copy, never a bare
+ * "Division 1" that could be read as a league division. So:
  *
  *  - **A game's division is proved, never guessed, in this order**: `game.bracket.name` when it names a CCS
  *    division; else the seeds list that holds one of its sides; else the connected component the game is in
  *    (a single-elimination bracket is a tree, so two divisions are two components once games are joined on
  *    the teams they share) when that component holds a game whose division is known; else unknown. Paths are
- *    one per known division, in config order, named `CCS Division 1` / `CCS Division 2`. Games whose division
- *    is unknown render as before: two independent components become `Bracket 1` / `Bracket 2`; anything else
- *    (one component, more components than divisions, a game with no identifiable team) is ONE path named
- *    `CCS bracket`, which is what today's eight unseeded quarterfinals would give (pinned by the tests).
+ *    one per known division, in config order, named `CCS Division 1` / `CCS Division 2`. Of the games whose
+ *    division is unknown, two independent components become `Bracket 1` / `Bracket 2`; anything else (one
+ *    component, more components than divisions, a game with no identifiable team) is ONE path named
+ *    `CCS bracket`, as eight unseeded quarterfinals are.
  *  - **Rounds are WINDOWS on the three key dates**, not exact dates: before the quarterfinals' date is
  *    'other' (a published game MaxPreps lists early, named by its date), [quarterfinals, semifinals) is the
  *    quarterfinals, [semifinals, finals) the semifinals, the finals' date and after the final. A quarterfinal
@@ -58,7 +58,9 @@ export interface SeedSide {
   name: string;
 }
 
-/** A side that is not known yet: the winner of the game between two seeded sides ('Winner of 1 v 8'), higher seed first. */
+/**
+ * A side that is not known yet: the winner of the game between two seeded sides ('Winner of 1 v 8'), higher seed first.
+ */
 export interface WinnerOfSide {
   winnerOf: [SeedSide, SeedSide];
 }
@@ -74,10 +76,6 @@ export function isWinnerOf(side: PairingSide): side is WinnerOfSide {
   return 'winnerOf' in side;
 }
 
-export function isTbd(side: PairingSide): side is TbdSide {
-  return 'tbd' in side;
-}
-
 export function isSeedSide(side: PairingSide): side is SeedSide {
   return 'seed' in side;
 }
@@ -91,7 +89,9 @@ export interface BracketGame {
   when: string;
 }
 
-/** A slot no game fills yet, drawn from the seeds: the top side is the visitor (the lower seed), the bottom the host. */
+/**
+ * A slot no game fills yet, drawn from the seeds: the top side is the visitor (the lower seed), the bottom the host.
+ */
 export interface BracketPairing {
   kind: 'pairing';
   id: string;
@@ -410,7 +410,10 @@ function earliest(games: Game[]): string {
 
 // ---------------------------------------------------------------- public
 
-/** The CCS's two eight-team divisions as copy: 'CCS Division 1'. Always prefixed so it is never read as a league division. */
+/**
+ * The CCS's two eight-team divisions as copy: 'CCS Division 1'. Always prefixed so it is never read as a league
+ * division.
+ */
 export function ccsDivisionLabels(playoffs: Pick<CcsPlayoffs, 'format'>): string[] {
   return playoffs.format.ccsDivisions.map((d) => `CCS ${d.name}`);
 }
@@ -476,7 +479,6 @@ export function buildBrackets(playoffs: CcsPlayoffs, seeds: CcsSeeds | null = nu
 }
 
 export interface PendingRound {
-  key: RoundKey;
   name: string;
   dateKey: string;
   dateLabel: string;

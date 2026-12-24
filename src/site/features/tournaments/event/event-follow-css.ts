@@ -1,10 +1,11 @@
 import { FOLLOW_CONFIG, type FollowEventId } from './event-follow-script';
 
 /**
- * The followed teams, the CSS half (DESIGN §35; the pattern of src/site/prefs/league-scope-css.ts). The head
- * script stamps `<html data-fest-follow="slug slug">` before first paint (src/site/features/tournaments/event/event-follow-script.ts);
- * the event's layout renders this sheet, so a followed team is marked in the first paint of every event
- * page and after every client-side navigation, with no React and no hydration.
+ * The followed teams, the CSS half (DESIGN §35; the pattern of src/site/prefs/league-scope-css.ts). The head script
+ * stamps `<html data-fest-follow="slug slug">` before first paint
+ * (src/site/features/tournaments/event/event-follow-script.ts); the event's layout renders this sheet, so a followed
+ * team is marked in the first paint of every event page and after every client-side navigation, with no React and no
+ * hydration.
  *
  * Markup hooks, all in the `data-fest-*` namespace so the site's pinned-team rules (`data-team-slug`) never
  * touch them:

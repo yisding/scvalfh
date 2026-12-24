@@ -19,11 +19,12 @@ import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../../../catalog/sports/feat
  * and national events of the build's data/<sport>/club-events.json, as their organizers' own pages listed them on the
  * file's `capturedAt` day, which the header prints.
  *
- * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it (`exact={false}`), and is
- * a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered files
- * are checked against the club slugs exactly (scripts/checks/lib/prerender/fixed-pages.ts). Not in the nav (DESIGN
- * §17.6); with a club season's hub, its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words that name the sport or
- * its sources come from ../calendar-words.ts. Takes the root OG card; nothing on it is a client component.
+ * It sits under the Clubs tab of the recruiting family's tab row, lit as a club page lights it (`exact={false}`), and
+ * is a top-level route rather than /clubs/calendar because /clubs/<slug> is the club pages' family, whose prerendered
+ * files are checked against the club slugs exactly (scripts/checks/lib/prerender/fixed-pages.ts). Not in the nav
+ * (DESIGN §17.6); with a club season's hub, its link row leads there too. Field hockey's and volleyball's: another
+ * sport's build renders it as a 404. The words that name the sport or its sources come from ../calendar-words.ts. Takes
+ * the root OG card; nothing on it is a client component.
  *
  * Heading outline: the h1, then "Under way", one h2 per month with an event coming up (each event an h3), "Dates not
  * announced yet", "Where club fixtures are posted", "Earlier in 2026" and "How this list is made".

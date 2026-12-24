@@ -25,8 +25,8 @@ export interface HealthDivision {
   /** Why there is no table (src/domain/standings/cross-check.ts crossCheckSkipReason); null when there is one. */
   skipReason?: string | null;
   /**
-   * The division's standings rows that carry MaxPreps' reported record: the member rows its table matched, read this run
-   * or carried. Counted from the standings rather than taken from the stored `reportedRows`, which can count a row
+   * The division's standings rows that carry MaxPreps' reported record: the member rows its table matched, read this
+   * run or carried. Counted from the standings rather than taken from the stored `reportedRows`, which can count a row
    * MaxPreps lists for a school that is no member (EAL: Red Bluff).
    */
   memberRows: number;
@@ -40,7 +40,10 @@ export interface HealthDivision {
         revisedOn: string | null;
       }
     | {
-        /** No schedule of the league's is read: it publishes none (EAL, the Sunset, the San Diego leagues), or one this site does not copy (`published`). */
+        /**
+         * No schedule of the league's is read: it publishes none (EAL, the Sunset, the San Diego leagues), or one this
+         * site does not copy (`published`).
+         */
         mode: 'none';
         /** `DivisionConfig.official.note`: where its league games come from instead. */
         note: string;

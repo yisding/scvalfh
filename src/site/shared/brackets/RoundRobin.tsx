@@ -8,9 +8,9 @@ import { recordWords, type RoundRobinView } from './round-robin-view';
 
 /**
  * A CCS division played as a round robin (src/site/shared/brackets/round-robin-view.ts: boys basketball's Open
- * Division), on /playoffs and /history/2025-26: one section (`#ccs-open-division-round-robin`, the anchor its games' "Bracket"
- * link lands on), each pool a small table of records in the markup of the site's compact standings table and its
- * games, each linking its game page when the snapshot holds it. A server component.
+ * Division), on /playoffs and /history/2025-26: one section (`#ccs-open-division-round-robin`, the anchor its games'
+ * "Bracket" link lands on), each pool a small table of records in the markup of the site's compact standings table and
+ * its games, each linking its game page when the snapshot holds it. A server component.
  */
 export default function RoundRobin({ view }: { view: RoundRobinView }) {
   return (

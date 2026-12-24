@@ -96,12 +96,12 @@ function LeagueGroup({ group, first }: { group: TeamsLeagueGroup; first: boolean
  * live on /standings; each league's heading links its own.
  *
  * **Every team**: league membership is the registry's list from each league's official schedule, not the feed's rows,
- * and dropping a school because a source has no data for it is the single worst bug this site could ship (DESIGN §12.1,
- * R-6).
+ * and dropping a school because a source has no data for it is the single worst bug this site could ship (DESIGN
+ * §12.1).
  *
  * The finder comes first under the title: this is also where the header's team search lands (`?q=`). With JavaScript it
- * toggles `hidden` on the server-rendered items (`[data-team-tile]`) and on any `[data-team-group]` wrapper left with no
- * visible team, and hides the league row while a query is typed. Without JavaScript the finder is not painted
+ * toggles `hidden` on the server-rendered items (`[data-team-tile]`) and on any `[data-team-group]` wrapper left with
+ * no visible team, and hides the league row while a query is typed. Without JavaScript the finder is not painted
  * (`sx-js-only`) and the list IS the page; the league row's `#<league>` anchors work either way.
  *
  * Regions (DESIGN §24.3): one `<div id="norcal|socal" data-region-scope>` per region inside `#team-list`, and the

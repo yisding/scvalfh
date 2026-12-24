@@ -36,7 +36,9 @@ export const REPORT_LINK: SiteLink = { href: DATA_CORRECTIONS_URL, label: NAV_LA
 
 export interface TopLink extends SiteLink {
   srSuffix?: string;
-  /** The link's other own page: `['/']` on the link whose page the home page is (src/catalog/sports/home.ts homeExact). */
+  /**
+   * The link's other own page: `['/']` on the link whose page the home page is (src/catalog/sports/home.ts homeExact).
+   */
   exact?: readonly string[];
 }
 
@@ -62,7 +64,9 @@ export const TOP_LINKS: readonly TopLink[] = [
   ...(HOME_IS_CLUB_SEASON ? [topLink(CLUB_SEASON)] : []),
 ];
 
-/** The More sheet's first row, above the reader's team: the club season's, while it is this build's home (DESIGN §40). */
+/**
+ * The More sheet's first row, above the reader's team: the club season's, while it is this build's home (DESIGN §40).
+ */
 export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
   ? { ...CLUB_SEASON, exact: homeExact(CLUB_SEASON.href) }
   : undefined;

@@ -1,7 +1,7 @@
 /**
  * `src/site/features/commits/commit-view.ts` and /commits over the committed data/commitments.json,
- * data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json (DATA-SOURCES §1.1j3, DESIGN §21), plus the team
- * roster's commitment line.
+ * data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json (DATA-SOURCES §1.1j3, DESIGN §21), plus
+ * the team roster's commitment line.
  *
  * The page makes promises a test can hold it to:
  *   - privacy: only players on the tracked varsity rosters are named, by the roster's spelling, and
@@ -436,7 +436,7 @@ describe('the pages that link /commits', () => {
       for (const c of file.commitments.filter((x) => x.teamSlug === slug)) {
         expect(html).toContain(`href="/commits#${commitAnchor(c)}"`);
       }
-      // The roster no longer explains its lines (DESIGN §33: method text lives on /about only).
+      // The roster does not explain its lines (DESIGN §33: method text lives on /about only).
       expect(textOf(html)).not.toContain('Commitment lines');
       expect(commitmentLeaks(html, file, { publicTerms: PUBLIC_TERMS })).toEqual([]);
     }

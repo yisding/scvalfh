@@ -27,8 +27,6 @@ export interface DayLine {
   /** '7', a genuine '0', or an en dash — never coerced. */
   awayGlyph: string;
   homeGlyph: string;
-  awayWinner: boolean;
-  homeWinner: boolean;
   /** FINAL · SCORE NOT REPORTED · 4:00 PM · TIME TBA */
   statusLabel: string;
   showScores: boolean;
@@ -46,8 +44,6 @@ export function dayLines(games: readonly Game[]): DayLine[] {
       homeName: shortNameOf(game.home.slug, game.home.name),
       awayGlyph: display.away.glyph,
       homeGlyph: display.home.glyph,
-      awayWinner: display.away.weight === 'winner',
-      homeWinner: display.home.weight === 'winner',
       statusLabel: display.statusLabel,
       showScores: display.showScores,
       isNonLeague: display.isNonLeague,
@@ -100,7 +96,7 @@ function stateSentences(counts: ScheduleCounts): string[] {
 
 /**
  * The day page's `<meta name="description">` (and og:description). A day with games in one region only
- * keeps daySummary's sentence word for word, so a NorCal-only day reads as it always has. A day with
+ * keeps daySummary's sentence word for word. A day with
  * games in both regions says each region's count and its finals, NorCal first (REGIONS order), as the
  * page's header badges do: "Girls varsity field hockey on Wednesday, September 30, 2026. NorCal: 6
  * games; Los Gatos 4, Saratoga 1 · …. SoCal: 9 games; …." A region's count is every game with a side

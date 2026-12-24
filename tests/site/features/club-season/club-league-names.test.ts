@@ -77,7 +77,8 @@ describe('a club team’s name on a phone', () => {
       // Every round's head is marked, so the stylesheet can take it out of the stacked table's first line.
       const heads = [...a.html.matchAll(/<th scope="col" class="sx-col-round relative"><span aria-hidden="true">([^<]*)<\/span>/g)].map((m) => m[1]);
       expect(heads.length, `${a.path}: round heads`).toBe(a.columns);
-      // Every round cell of a stacked table names its round, in the head's order; a table that keeps its columns names none.
+      // Every round cell of a stacked table names its round, in the head's order; a table that keeps its columns names
+      // none.
       const cells = [...a.html.matchAll(/<td class="sx-num" data-r="([^"]*)">/g)].map((m) => m[1]);
       expect(cells.length, `${a.path}: round cells with data-r`).toBe(stacked ? a.columns * a.teams : 0);
       for (let i = 0; i < cells.length; i += 1) expect(cells[i], `${a.path}: cell ${i}`).toBe(heads[i % a.columns]);
@@ -116,7 +117,8 @@ describe('a club team’s name on a phone', () => {
     for (const [name, html] of [...ageGroups.map((a) => [a.path, a.html] as const), ['a round', roundHtml] as const, ['a day', dayHtml] as const]) {
       for (const table of html.match(/<table class="sx-table[^"]*"/g) ?? []) expect(table, name).toBe('<table class="sx-table sx-clubtable"');
       for (const list of html.match(/<div class="sx-gamelist[^"]*"/g) ?? []) expect(list, name).toContain('sx-club-games');
-      // A team's name in a table: the block that holds it has no clipping class. (The club under it, drawn from 768px, still ends in an ellipsis.)
+      // A team's name in a table: the block that holds it has no clipping class. (The club under it, drawn from 768px,
+      // still ends in an ellipsis.)
       for (const cell of html.match(/<th scope="row" class="sx-col-team"><span class="[^"]*"/g) ?? []) {
         expect(cell, name).not.toMatch(/text-ellipsis|overflow-hidden|whitespace-nowrap|truncate/);
       }

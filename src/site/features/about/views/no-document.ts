@@ -1,8 +1,8 @@
 /**
  * The leagues that publish no schedule or standings, in the sentences /about#contact and /about#not-affiliated both
  * print: what stands in for a league's own files is its section's rules document, which is rules, not a record of
- * results. Leagues only: a group of independents publishes nothing because there is no league to publish it, and its card
- * says so.
+ * results. Leagues only: a group of independents publishes nothing because there is no league to publish it, and its
+ * card says so.
  */
 
 import { getLeague, getSection, isIndependentLeague, regionOf } from '../../../../catalog/leagues/leagues';

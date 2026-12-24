@@ -15,14 +15,14 @@ import {
 } from './bracket-division-view';
 
 /**
- * The San Diego Section's published brackets as the shared bracket model (plan final-08, 2026-10-30): src/domain/postseason/sds-bracket.ts
- * LiveBracketDivision → bracket-division-view.ts BracketDivisionView, drawn on /playoffs#sds-bracket by
- * src/site/shared/brackets/SdsBracket.tsx with the shared drawer (BracketView.tsx). Pure, so
+ * The San Diego Section's published brackets as the shared bracket model: LiveBracketDivision
+ * (src/domain/postseason/sds-bracket.ts) → BracketDivisionView (bracket-division-view.ts), drawn on
+ * /playoffs#sds-bracket by SdsBracket.tsx with the shared drawer (BracketView.tsx). Pure, so
  * tests/site/shared/brackets/sds-bracket.test.ts reads every word it prints.
  *
- * The words, all of them SEED_CLAIM-clean (scripts/checks/lib/copy/league-claims.ts; the ban covers every San Diego surface, and the
- * Section's places print as bare numerals in parentheses, never with the word "seed"), with no "eliminat" and no
- * champion named (DESIGN §24.5):
+ * The words, all of them SEED_CLAIM-clean (scripts/checks/lib/copy/league-claims.ts; the ban covers every San Diego
+ * surface, and the Section's places print as bare numerals in parentheses, never with the word "seed"), with no
+ * "eliminat" and no champion named (DESIGN §24.5):
  *   - a decided card: "Bishop's (1) beat Mission Bay (8) 4–1.", "… 2–1 in overtime.", "Canyon Crest Academy (8)
  *     and Torrey Pines (1) drew 1–1; Canyon Crest Academy won the shootout." (MaxPreps keeps the level score and
  *     marks the shootout's winner W, src/model/game.ts Decider 'SO'; it stores no tally), and "Bonita Vista (5) beat
@@ -49,8 +49,8 @@ function sideView(slot: LiveBracketSlot): BracketSideView {
 
 /**
  * "Torrey Pines (1)", "the winner of Poway v Canyon Crest", "the winner of 1 v 8/9", "a team to be decided": a side
- * inside a sentence. A place named by its two schools (src/domain/postseason/sds-bracket.ts tbdText: "Poway or Canyon Crest") reads as
- * the winner of their game.
+ * inside a sentence. A place named by its two schools (src/domain/postseason/sds-bracket.ts tbdText: "Poway or
+ * Canyon Crest") reads as the winner of their game.
  */
 function sideWords(side: BracketSideView): string {
   if (!isTbdSide(side)) return `${side.name} (${side.seed})`;

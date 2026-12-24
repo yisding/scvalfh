@@ -1,7 +1,7 @@
 /**
- * A level below varsity as its pages read it: where its games come from, the words and addresses it goes by, and what
- * a game of it counts for. The lists (level-list-view.ts, LevelGameList.tsx, LevelHubParts.tsx, LevelCalendar.tsx) and the
- * game page (level-game-view.ts, pages/LevelGamePage.tsx) are written once over a Level; jv.ts and freshman.ts each
+ * A level below varsity as its pages read it: where its games come from, the words and addresses it goes by, and what a
+ * game of it counts for. The lists (level-list-view.ts, LevelGameList.tsx, LevelHubParts.tsx, LevelCalendar.tsx) and
+ * the game page (level-game-view.ts, pages/LevelGamePage.tsx) are written once over a Level; jv.ts and freshman.ts each
  * fill one in, and what only the JV has stays in files named for it.
  *
  * This module holds types and words, so a page of one level never loads the other's data.
@@ -23,7 +23,9 @@ export interface LevelRow {
   game: Game;
   /** A sentence under the row: "si.com has Santa Clara 0, Monta Vista 4; MaxPreps’ score is shown.", or null. */
   differsNote: string | null;
-  /** Show the league / non-league chip: false where the level keeps no table, or cannot tell what the game counts for. */
+  /**
+   * Show the league / non-league chip: false where the level keeps no table, or cannot tell what the game counts for.
+   */
   chips: boolean;
   /** Draw the non-league rule: the game is classified non-league. */
   nonLeague: boolean;
@@ -52,7 +54,9 @@ export interface LevelSource {
   hrefOf(game: Pick<Game, 'contestId'>): string | undefined;
 }
 
-/** What a game counts for: the Details rail's label, the sentence under it, and the one the meta description ends with. */
+/**
+ * What a game counts for: the Details rail's label, the sentence under it, and the one the meta description ends with.
+ */
 export interface CountsAs {
   label: Words;
   detail: string;
@@ -70,7 +74,9 @@ export interface LevelGameRules {
   countsAs(game: Game): CountsAs;
   /** Sentences a reader must not miss; `crossLevel` is the one about an opponent from another level, or null. */
   notes(game: Game, crossLevel: string | null): string[];
-  /** The source's score cannot be this game's and no other source has one, so the page shows none and `notes` says why. */
+  /**
+   * The source's score cannot be this game's and no other source has one, so the page shows none and `notes` says why.
+   */
   scoreWithheld(game: Game): boolean;
 }
 
@@ -95,7 +101,9 @@ export interface Level {
   /** The data file's own Pacific date, never the wall clock; '' when the build has no file. */
   today(): string;
   row(game: Game): LevelRow;
-  /** The level's block on a day page (`jv`, `jv-socal`, `freshman`), or null when none can hold a game of the league. */
+  /**
+   * The level's block on a day page (`jv`, `jv-socal`, `freshman`), or null when none can hold a game of the league.
+   */
   dayAnchor(league: LeagueId | undefined): string | null;
   readonly gamePage: LevelGameRules;
 }

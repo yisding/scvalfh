@@ -23,8 +23,8 @@ import { game } from '../../../support/game-builder';
 import { final2026SnapshotRaw, stubFinal2026Snapshot } from '../../../support/helpers';
 import { finalizeResults } from '../../../support/list-steps';
 
-// The sentences read the site's data (src/site/shared/games/describe-game.ts imports src/store/season/), so they are loaded after the
-// stub: no module here reads the committed snapshot.
+// The sentences read the site's data (src/site/shared/games/describe-game.ts imports src/store/season/), so they are
+// loaded after the stub: no module here reads the committed snapshot.
 stubFinal2026Snapshot();
 let describeGame: typeof import('../../../../src/site/shared/games/describe-game').describeGame;
 let resultSentence: typeof import('../../../../src/site/shared/games/result-sentence').resultSentence;
@@ -104,7 +104,7 @@ describe('a second source’s score against a level score with the winner marked
       certainty: 'confirmed',
       basis: 'MaxPreps lists 0-0 and marks Escondido the winner; si.com and cifsshome.org record 1-0, the level score with the one goal a shootout winner is credited',
     });
-    // The views now say what the record says: the tag, and "in a shootout".
+    // The views say what the record says: the tag, and "in a shootout".
     expect(tiebreakRuleOf(g).inference).toBe('verified');
     expect(describeGame(g).deciderTag).toBe('SO');
     expect(describeGame(g).sentence).toBe('Escondido 0, El Capitan 0, final; Escondido won in a shootout.');
@@ -138,7 +138,7 @@ describe('a second source’s score against a level score with the winner marked
     expect(g.shootout).toBeNull();
   });
 
-  // A tally read on an earlier pass follows its evidence (PR #127 review): finalizing a stored game again with a
+  // A tally read on an earlier pass follows its evidence: finalizing a stored game again with a
   // changed score re-reads the tally, and with the evidence gone the tally goes too. A recorded tally stays.
   it('re-reads a tally it read before when the evidence changes or goes', () => {
     const base = game({ home: 'vista', away: 'escondido', hs: 0, as: 0, results: MARKED_HOME });
@@ -225,7 +225,8 @@ describe('weighing the sources: every one of them is wrong now and then', () => 
     expect([back.home.score, back.away.score, back.provenance.adjudicated]).toEqual([0, 1, undefined]);
   });
 
-  // Westview 0, Poway 0 on MaxPreps, marked a tie (Aug 22); cifsshome.org has Westview 1-0 and Westview's box score a goal.
+  // Westview 0, Poway 0 on MaxPreps, marked a tie (Aug 22); cifsshome.org has Westview 1-0 and Westview's box score a
+  // goal.
   it('gives a tie its winner when two sources have one', () => {
     const tie = game({ home: 'westview', away: 'poway', hs: 0, as: 0, league: false, contestTypes: { home: 2, away: 2 } });
     const g = finalizeResult(tie, { cifss: cifss(1, 0), box: boxFor(tie, { westview: { goals: 1 } }) });
@@ -352,7 +353,7 @@ describe('a result recorded from a better source (the fixture ledger’s results
 
 describe('a winner a source names with no score (a fixture’s result with no goals)', () => {
   // The San Diego Open final, Sat Nov 14: Canyon Hills v Bishop's, as MaxPreps first listed it, with no score. The
-  // ledger carries no result for it (the owner's 1-0 was withdrawn, 2026-11-16); the correction here is the test's own.
+  // ledger carries no result for it; the correction here is the test's own.
   const id = '10a472ed-c57c-4874-ae7b-295d7f032db6';
   const pending = game({ home: 'bishops', away: 'canyon-hills', league: false, date: '2026-11-14', status: 'score-pending', contestId: id });
   const corrections: ResultCorrections = {
@@ -380,7 +381,7 @@ describe('a winner a source names with no score (a fixture’s result with no go
     expect(g.provenance.reportedWinner, 'the score stands on its own').toBeUndefined();
     const gone = applyResultCorrection(marked, {});
     expect([gone.home.result, gone.away.result, gone.provenance.reportedWinner]).toEqual([null, null, undefined]);
-    // A game stored with an earlier, scored correction: the winner-only correction undoes it first (PR #152 review).
+    // A game stored with an earlier, scored correction: the winner-only correction undoes it first.
     const scoredBefore = applyResultCorrection(pending, { [id]: { goals: { bishops: 3, 'canyon-hills': 1 }, otPeriods: 0, shootout: null, source: 'a report', url: null } });
     expect([scoredBefore.status, scoredBefore.home.score]).toEqual(['final', 3]);
     const reworked = applyResultCorrection(scoredBefore, corrections);
@@ -419,7 +420,8 @@ describe('what the data audit of 2026-11-13 found', () => {
     expect(LEDGER_VIEW.results['ca27178a-9f11-46c0-9397-8289585bdb76'].shootout).toEqual({ 'pleasant-valley': 3, chico: 2 });
   });
 
-  // Pleasant Valley 6, Lassen 1 on MaxPreps (Sep 16): Pleasant Valley's scorers total 7, Lassen's goalkeeper conceded 7.
+  // Pleasant Valley 6, Lassen 1 on MaxPreps (Sep 16): Pleasant Valley's scorers total 7, Lassen's goalkeeper conceded
+  // 7.
   it('takes the figure the two teams’ own box scores agree on over MaxPreps’', () => {
     const mp = game({ home: 'pleasant-valley', away: 'lassen', hs: 6, as: 1 });
     const g = finalizeResult(mp, { box: boxFor(mp, { 'pleasant-valley': { goals: 7 }, lassen: { goals: 1, goalsAgainst: 7 } }) });
@@ -486,7 +488,7 @@ describe('the finished 2026 season, as the loader records it', () => {
   });
 });
 
-describe('a corrected score that is not a shootout says where it is from (PR #127 review)', () => {
+describe('a corrected score that is not a shootout says where it is from', () => {
   it('prints the correction’s source on the game page', async () => {
     // The game page of the finished 2026 season (src/store/season/ is stubbed above; the view is loaded after it).
     const { buildGameViewOf } = await import('../../../../src/site/features/game/game-view');
@@ -496,7 +498,7 @@ describe('a corrected score that is not a shootout says where it is from (PR #12
   }, 120_000);
 });
 
-describe('a correction against a stored game (PR #127 review)', () => {
+describe('a correction against a stored game', () => {
   const ID = 'stored-correction-test';
   const base = { ...game({ home: 'homestead', away: 'cupertino', hs: 1, as: 1 }), contestId: ID };
   const correction = (homestead: number, source: string): ResultCorrections => ({

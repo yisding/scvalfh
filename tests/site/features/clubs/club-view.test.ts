@@ -1,6 +1,7 @@
 /**
  * `src/site/features/clubs/club-view.ts` and the clubs routes (/clubs, /clubs/[slug]) over the committed
- * data/field-hockey/clubs.json, data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json (DATA-SOURCES §1.1j2, DESIGN §17).
+ * data/field-hockey/clubs.json, data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json
+ * (DATA-SOURCES §1.1j2, DESIGN §17).
  *
  * The pages make promises a test can hold them to:
  *   - privacy: only players on the tracked varsity rosters are named, by the roster's spelling, and
@@ -366,7 +367,8 @@ describe('buildClubPageView (/clubs/[slug])', () => {
   });
 
   it('links the page most programs were read from once, under the list, and keeps a row’s own link only when it differs', () => {
-    // The shared page is the one most programs cite (two or more), and a row has a link exactly when its page is another.
+    // The shared page is the one most programs cite (two or more), and a row has a link exactly when its page is
+    // another.
     for (const { slug, view } of views) {
       const c = club(slug);
       expect(view.programs.map((p) => p.name), slug).toEqual(c.programs.map((p) => p.name));

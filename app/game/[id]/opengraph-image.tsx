@@ -3,7 +3,7 @@ import { OG_SIZE } from '../../../src/site/metadata/og-theme';
 
 /**
  * The card, its params and its rules: src/site/features/game/game-og-card.tsx. The Worker loads this
- * file when it starts, so it imports that one only when it is needed (docs/deployment.md, "Cloudflare Workers", "Start-up").
+ * file when it starts, so it imports that one only when it is needed (docs/deployment.md, "Start-up").
  */
 export const alt = `${SITE_NAME} — game score card`;
 export const size = OG_SIZE;

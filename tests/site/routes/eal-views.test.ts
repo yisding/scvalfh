@@ -1,5 +1,5 @@
 /**
- * The league pages on the EAL corpus (spec D5, D8, D9, D21, D23, D26): `/standings/eal`, the
+ * The league pages on the EAL corpus: `/standings/eal`, the
  * `/standings` EAL block, `/schedule/eal`, the EAL parts of `/about` (its source card, its generated
  * rules, its health card, the Postseason paragraph, and two claims about the San Diego Section the page must
  * never make) and `/history/2025-26#eal`.
@@ -43,7 +43,7 @@ let scheduleHtml: string;
 let aboutHtml: string;
 let historyHtml: string;
 
-/** CCS concepts and seed words no EAL view may carry (spec D21, D10). */
+/** CCS concepts and seed words no EAL view may carry. */
 const BANNED = /\bCCS\b|at-large|automatic qualifier|\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i;
 
 /** The inner HTML of the first element carrying `id`, up to its matching close tag. */
@@ -112,7 +112,7 @@ describe('/standings/eal', () => {
     expect(text, 'src/site/features/standings/StandingsNotes.tsx').not.toMatch(/Official schedule|Scheduled per EAL/);
   });
 
-  it('words the rank rule and the order legend for a league that publishes no standings (D26)', () => {
+  it('words the rank rule and the order legend for a league that publishes no standings', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
     expect(v.rankRule, 'src/site/features/standings/rule-words.ts rankRule').toBe(
       'EAL decides its title on points (NS Guidelines §VII.C.2) and publishes no standings; this site orders the whole table by the same points.',
@@ -157,7 +157,7 @@ describe('/standings/eal', () => {
     expect(text, 'app/standings/[league]/page.tsx legend').not.toMatch(/2px rule|heavier line/);
   });
 
-  it('lists every league game past its date with no counted result, in words that never say "official" (D23)', () => {
+  it('lists every league game past its date with no counted result, in words that never say "official"', () => {
     const today = data.getToday();
     const expected = data
       .getGames({ division: LEAGUE })
@@ -313,9 +313,8 @@ describe('/about, the EAL parts', () => {
     expect(text, 'app/about/page.tsx disclaimer').toContain(
       'each league’s own standings (or, for the EAL, which publishes none, the scores its schools report for seeding under the Northern Section’s Field Hockey Guidelines) are always the source of truth',
     );
-    // The commitments research ran in rounds that did not cover the same teams (2026-10-03 and
-    // 2026-10-04 for the four older leagues; a field-hockey-only sweep on 2026-10-04 for the EAL),
-    // so the coverage paragraph prints no single research date (as the clubs one beside it).
+    // The commitments research ran in rounds that did not cover the same teams, so the coverage paragraph prints no
+    // single research date (as the clubs one beside it).
     const coverage = textOf(byId(aboutHtml, 'commits-coverage'));
     expect(coverage, 'app/about/page.tsx #commits-coverage').toContain(
       'It was researched by hand with the club pages’ matching rule, each commitment checked twice when it was added, and is not part of the twice-daily update.',
@@ -324,15 +323,14 @@ describe('/about, the EAL parts', () => {
   });
 
   it('never credits the San Diego conferences with the Section’s documents, nor says a shootout decided a level San Diego win', () => {
-    // Review 2026-10-06, once the Southern California leagues joined: the 2025 bracket sheet is the San Diego
-    // Section's, not City's, North County's and Metro's; and a level San Diego final MaxPreps marks as won is
-    // counted as the flagged team's win without a claim about what decided it.
+    // The 2025 bracket sheet is the San Diego Section's, not City's, North County's and Metro's; and a level San Diego
+    // final MaxPreps marks as won is counted as the flagged team's win without a claim about what decided it.
     const text = textOf(aboutHtml).replace(/\s+/g, ' ');
     expect(text, 'app/about/page.tsx history').not.toMatch(/what [^.]*City, North County and Metro did publish officially/);
     expect(text, 'app/about/page.tsx level finals').not.toMatch(/San Diego Section teams that MaxPreps marks as won was decided/);
   });
 
-  it('shows "No official schedule document." and the D23 Missing row on the EAL health card', () => {
+  it('shows "No official schedule document." and the Missing row on the EAL health card', () => {
     const card = /<article[^>]*aria-label="EAL data health"[^>]*>([\s\S]*?)<\/article>/.exec(aboutHtml)?.[1] ?? '';
     const text = textOf(card);
     const division = leagues.getDivision(LEAGUE);
@@ -388,7 +386,7 @@ describe('/history/2025-26#eal', () => {
     expect(getHistorySeason()).toBe('2025-26');
     const section = byId(historyHtml, LEAGUE);
     const text = textOf(section);
-    // The unavailable card is one plain line under the league's heading now (UI refresh, spec 5.6).
+    // The unavailable card is one plain line under the league's heading.
     expect(text, 'app/history/[season]/page.tsx #eal').toContain('No standings available');
     expect(section).toContain('<p class="sx-empty">No standings available</p>');
     expect(text).toContain('The EAL published no 2025-26 final standings of its own.');

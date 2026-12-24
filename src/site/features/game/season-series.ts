@@ -1,6 +1,6 @@
 /**
- * The two schools' meetings this season on a game's page: the games, the sentence that says who leads, and the league's own
- * head-to-head rule when the game counts for a table.
+ * The two schools' meetings this season on a game's page: the games, the sentence that says who leads, and the league's
+ * own head-to-head rule when the game counts for a table.
  *
  * SERVER-ONLY: reads src/store/season.
  */

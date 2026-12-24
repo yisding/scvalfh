@@ -12,7 +12,6 @@ import { nextOfficialFixture, outcomeOf } from './team-schedule';
 /** One such opponent. */
 export interface UnbeatenOpponent {
   slug: TeamSlug;
-  name: string;
   shortName: string;
   /** League record against this opponent, from our point of view. */
   record: Record3;
@@ -70,7 +69,6 @@ export function buildUnbeaten(team: Team, leagueLog: Game[], today: string): Unb
       const nextFixture = nextOfficialFixture(officialOnly, today);
       return {
         slug: opponent.slug,
-        name: opponent.name,
         shortName: opponent.shortName,
         record,
         played,

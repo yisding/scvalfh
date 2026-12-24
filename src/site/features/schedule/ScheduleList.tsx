@@ -34,7 +34,6 @@ export interface ScheduleListProps {
   groups: readonly { date: string; games: Game[] }[];
   /** A league-scoped list (`/schedule/<league>`): other leagues' sides carry their league's name. */
   scopeLeague?: LeagueId | null;
-  className?: string;
   id?: string;
 }
 
@@ -56,12 +55,12 @@ function notesKinds(games: readonly Game[]): boolean {
   return kinds.size > 1 || kinds.has('postseason');
 }
 
-export function ScheduleList({ groups, scopeLeague = null, className, id }: ScheduleListProps) {
-  // The date BottomTabBar's Scores tab aims at on this league's list (F-1a): one helper for both.
+export function ScheduleList({ groups, scopeLeague = null, id }: ScheduleListProps) {
+  // The date BottomTabBar's Scores tab aims at on this league's list: one helper for both.
   const landing = getScoresLandingDate(scopeLeague ? { league: scopeLeague } : {});
   const landingDay = landing ? dayNumber(landing) : null;
   return (
-    <div id={id} className={['mt-4', className].filter(Boolean).join(' ')}>
+    <div id={id} className="mt-4">
       {groups.map((group) => (
         <section
           key={group.date}

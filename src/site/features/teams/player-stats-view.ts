@@ -1,8 +1,8 @@
 /**
- * The team page's player stats section (DATA-SOURCES §1.1k), over data/<sport>/player-stats.json, for every team of every league.
- * What the section holds is its sport's (`Sport.stats.model`): stat-tables/goals.ts (scoring, more, goalkeeping cards),
- * stat-tables/basketball.ts and stat-tables/volleyball.ts (tables of one line per player). Each player's row links to the
- * roster row it joins.
+ * The team page's player stats section (DATA-SOURCES §1.1k), over data/<sport>/player-stats.json, for every team of
+ * every league. What the section holds is its sport's (`Sport.stats.model`): stat-tables/goals.ts (scoring, more,
+ * goalkeeping cards), stat-tables/basketball.ts and stat-tables/volleyball.ts (tables of one line per player). Each
+ * player's row links to the roster row it joins.
  */
 
 import { SPORT } from '../../../catalog/sports/current';
@@ -52,7 +52,10 @@ const NO_GOAL_TABLES: GoalTables = {
   goalkeepingEntered: false,
 };
 
-/** `#player-jane-doe`, the row's facts and its shown name, for a line whose athleteId joins a roster row (src/site/shared/players/player-anchors.ts). */
+/**
+ * `#player-jane-doe`, the row's facts and its shown name, for a line whose athleteId joins a roster row
+ * (src/site/shared/players/player-anchors.ts).
+ */
 function rosterLink(roster: ReadonlyMap<string, RosterEntry>): PlayerLink {
   return (p) => {
     const entry = p.athleteId === null ? undefined : roster.get(p.athleteId);

@@ -14,12 +14,12 @@ import type { ClubIndexRow } from './clubs-index-view';
  *
  * In volleyball's build each club gains its teams in the NCVA league (`league`: "21 teams in the NCVA Girls Power
  * League 2025-26"), a line of its entry, or in brackets after its name in the line of clubs with no tied player
- * (DESIGN §17.7: "each row gaining its teams in the league"). Absent in every other build.
+ * (DESIGN §17.7). Absent in every other build.
  *
- * The name link is the main way into every club page, so it is 44px tall on a touch screen. It
- * carries `prefetch={false}` for the reason every per-row link does (tests/ui/prefetch-policy):
- * Next would otherwise download each club page as the list scrolls into view. Nothing here is
- * nowrap: the full names, HTC's long city and the school list must reflow at 320px.
+ * The name link is the main way into every club page, so it is 44px tall on a touch screen. It carries
+ * `prefetch={false}` for the reason every per-row link does (tests/architecture/prefetch-policy.test.ts): Next would
+ * otherwise download each club page as the list scrolls into view. Nothing here is nowrap: the full names, HTC's long
+ * city and the school list must reflow at 320px.
  */
 export interface ClubListProps {
   clubs: ClubIndexRow[];
@@ -50,13 +50,13 @@ export function ClubList({ clubs }: ClubListProps) {
               {' '}
               <span className="block text-cell text-ink">{club.countLine}</span>{' '}
               {/* Volleyball's: the club's teams in the NCVA league, one line per event, in a fragment of its own, so an
-                  entry with none is the very tree it always was (another build's pages stay byte for byte what they
-                  were). */}
+                  entry with none carries nothing of it. */}
               {club.league ? (
                 <>
-                  {/* No "Schools:" line here (DESIGN §46.5): in a build with the league's teams (`league` is set, though
-                      it may be empty) an entry is found by its name and area, and the schools' names (up to fifteen a club) made the list thirteen phone screens long.
-                      The club's page lists every player with her school. */}
+                  {/* No "Schools:" line here (DESIGN §46.5): in a build with the league's teams (`league` is set,
+                      though it may be empty) an entry is found by its name and area, and the schools' names (up to
+                      fifteen a club) made the list thirteen phone screens long. The club's page lists every player with
+                      her school. */}
                   {club.league.map((line) => (
                     <Fragment key={line}>
                       {' '}

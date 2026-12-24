@@ -1,8 +1,8 @@
 /**
- * The day-ahead head script (src/site/features/schedule/day-behind.ts): once the reader's Pacific date is past the snapshot's,
- * `<html data-day-behind data-day-ahead="k">`, `/` and `/schedule` open on the latest game day up to the reader's,
- * and a click on a link to either goes there too. While `/` is the club season's home (src/catalog/sports/home.ts HOME_IS_SCORES
- * false, volleyball's build; DESIGN §40) only `/schedule` does.
+ * The day-ahead head script (src/site/features/schedule/day-behind.ts): once the reader's Pacific date is past the
+ * snapshot's, `<html data-day-behind data-day-ahead="k">`, `/` and `/schedule` open on the latest game day up to the
+ * reader's, and a click on a link to either goes there too. While `/` is the club season's home
+ * (src/catalog/sports/home.ts HOME_IS_SCORES false, volleyball's build; DESIGN §40) only `/schedule` does.
  */
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
@@ -305,8 +305,9 @@ describe('the head script while `/` is the club season’s home (homeIsScores fa
   });
 
   // The layout is the one place the build's home reaches the script, and the parameter defaults to true, so a dropped
-  // or hard-coded argument type-checks. Read from its source, as tests/site/features/tournaments/event-follow.test.ts reads the festival's
-  // head script; tests/site/prefs/home-switch.test.ts holds HOME_IS_SCORES to SPORT_HOME in every build.
+  // or hard-coded argument type-checks. Read from its source, as tests/site/features/tournaments/event-follow.test.ts
+  // reads the festival's head script; tests/site/prefs/home-switch.test.ts holds HOME_IS_SCORES to SPORT_HOME in every
+  // build.
   it('is given the build’s home by src/site/shell/RootShell.tsx', () => {
     const layout = readFileSync(path.join(REPO, 'src', 'site', 'shell', 'RootShell.tsx'), 'utf8');
     expect(layout).toContain("import { HOME_IS_SCORES } from '../../catalog/sports/home';");

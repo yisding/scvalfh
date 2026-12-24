@@ -34,7 +34,7 @@ export interface TeamEloView {
   /** Its place in the board's top 10, as the board prints it; null when the board does not list it. */
   boardPlace: { rank: number; tied: boolean } | null;
   /**
-   * Its region's board on /leaders (DESIGN §24.2): `/leaders#elo-rating` for a NorCal team,
+   * Its region's board on /leaders: `/leaders#elo-rating` for a NorCal team,
    * `/leaders#elo-rating-socal` for a SoCal one. The rating itself is from the one fit over every team.
    */
   boardHref: string;

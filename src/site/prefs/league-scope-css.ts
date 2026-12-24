@@ -1,6 +1,6 @@
 /**
- * The remembered league, the CSS half (DESIGN §15.3). `src/site/shell/RootShell.tsx` renders this as an UNLAYERED
- * inline `<style>` in `<head>`: Tailwind cannot generate a selector per (league id × attribute)
+ * The remembered league, the CSS half (DESIGN §15.3). src/site/shell/RootShell.tsx renders this as an
+ * UNLAYERED inline `<style>` in `<head>`: Tailwind cannot generate a selector per (league id × attribute)
  * pair, and an unlayered rule outranks every `@layer`, utilities included, so the pre-paint state
  * always wins over a component's own classes.
  *
@@ -35,8 +35,8 @@
  *                          marks the target's blocks `data-region-open` (REGION_OPEN) instead.
  * - the /teams lift: while the finder on /teams is searching (`search[data-searching]`, a sibling of
  *                          `#team-list`, src/site/shared/search/TeamFinder.tsx), both regions' team lists
- *                          show, so a match the live region announces is never a hidden tile
- *                          (design-review UI §6). Scoped to `[data-teams-page]` so the home finder,
+ *                          show, so a match the live region announces is never a hidden tile.
+ *                          Scoped to `[data-teams-page]` so the home finder,
  *                          which also sets `data-searching`, lifts nothing. Placed after the hide rules
  *                          and more specific than both (an id), so it needs no `!important`.
  *

@@ -2,12 +2,12 @@
  * A jersey number beside a player's name, as the rosters and stat tables print it, that reads and copies as words.
  *
  * The number sits in its own box (a flex item, or a span with a margin), so no space separates it from the name in
- * the text: a screen reader heard "Number5" and a copy on a phone gave "5Lauren McLinden". Two things fix that, and
+ * the text: a screen reader heard "Number5" and a copy on a phone gave "5Jane Doe". Two things fix that, and
  * neither moves anything on the screen:
  *   - the screen-reader label ends in a no-break space ("Number 5"), which is never collapsed the way an ordinary
  *     trailing space inside the hidden label is;
  *   - a real space follows the number in a zero-width box (`CopySpace`), kept by `white-space: pre`, so a selection
- *     copies "5 Lauren McLinden".
+ *     copies "5 Jane Doe".
  *
  * Renders a fragment: the caller keeps its own wrapper (`sx-num`, the column width, the margin).
  */
@@ -30,11 +30,9 @@ export interface JerseyNumberProps {
   number: string | null;
   /** Marks printed right after the number (the † of a number from another source). */
   after?: ReactNode;
-  /** What a screen reader says when there is no number; default "No number listed". */
-  missingWords?: string;
 }
 
-export function JerseyNumber({ number, after, missingWords = 'No number listed' }: JerseyNumberProps) {
+export function JerseyNumber({ number, after }: JerseyNumberProps) {
   return (
     <>
       {number ? (
@@ -44,7 +42,7 @@ export function JerseyNumber({ number, after, missingWords = 'No number listed' 
           {after}
         </>
       ) : (
-        <MissingValue words={missingWords} />
+        <MissingValue words="No number listed" />
       )}
       <CopySpace />
     </>

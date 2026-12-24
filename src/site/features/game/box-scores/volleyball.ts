@@ -1,6 +1,6 @@
 /**
- * Volleyball's box score on the game page (`Sport.stats.model` 'volleyball'), most kills first. Its score is sets won, which
- * no entry adds up to, so there is no note beside it.
+ * Volleyball's box score on the game page (`Sport.stats.model` 'volleyball'), most kills first. Its score is sets won,
+ * which no entry adds up to, so there is no note beside it.
  */
 
 import { count, type BoxColumn, type LineBox } from './line-tables';

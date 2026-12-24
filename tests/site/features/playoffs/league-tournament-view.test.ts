@@ -1,7 +1,8 @@
 /**
- * The league-tournament view (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8 `/playoffs/<league>`; MCAL):
+ * The league-tournament view, `/playoffs/<league>` (DESIGN §3.8; the MCAL's, docs/LEAGUE-RULES.md, "MCAL"):
  * `buildTournamentView` in src/site/features/playoffs/league-tournament-view.ts over the ENGINE's output
- * (src/domain/standings/engine.ts computeStandings → src/domain/postseason/league-tournament buildLeagueTournament), and the rendered page.
+ * (src/domain/standings/engine.ts computeStandings → src/domain/postseason/league-tournament buildLeagueTournament),
+ * and the rendered page.
  *
  * The synthetic seasons run through the real standings engine, so the shared 6th the table shows
  * (`resolvedBy: 'play-in'`) and the play-in pair the bracket uses are the engine's own, not a
@@ -96,8 +97,8 @@ function view(games: readonly Game[], phase: SeasonPhase = 'regular'): { v: Tour
     teamOf: (slug) => getTeamBySlug(slug),
     lastPlace: ps.lastSpot!.place,
     ladderLine: getDivision(DIV).ladderLine,
-    // As the page passes it (src/site/features/playoffs/tournament-league.ts): the slug makes the final "at" when Redwood
-    // is in it, and the address is the site school's (src/catalog/schools/table).
+    // As the page passes it (src/site/features/playoffs/tournament-league.ts): the slug makes the final "at" when
+    // Redwood is in it, and the address is the site school's (src/catalog/schools/table).
     finalSite: { ...ps.finalSite!, address: schoolAddress(ps.finalSite!.slug) },
   });
   return { v, p, rows };
@@ -325,13 +326,13 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
   it('shows the header, the NCS note, seeds 1-6 with the tournament line and the bracket', async () => {
     const t = text();
     expect(t, PAGE).toContain('MCAL tournament');
-    // The title has no line under it (spec §5: no sentence under a title). The league, the field and the round
+    // The title has no line under it. The league, the field and the round
     // dates are the metadata description's, which is read alone in a search result.
     expect(html.match(/<h1[\s>]/g)?.length, PAGE).toBe(1);
     expect(t, PAGE).not.toContain('Marin County Athletic League · 6 teams');
     const meta = await page.generateMetadata({ params: Promise.resolve({ league: 'mcal' }) } as never);
     expect(meta.description, PAGE).toContain('Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct 30');
-    // The link is its words alone: the trailing arrow is retired (DESIGN §33).
+    // The link is its words alone: no trailing arrow (DESIGN §33).
     expect(t, PAGE).toContain('CCS playoffs (SCVAL, BVAL, PCAL)');
     expect(t, PAGE).not.toContain('CCS playoffs (SCVAL, BVAL, PCAL) →');
     expect(t, PAGE).toContain('Not a section playoff');

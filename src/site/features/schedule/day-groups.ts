@@ -1,12 +1,12 @@
 /**
- * A day's games as the Scores page lists them: by region, then by league or postseason event (DESIGN §15.2, §24.3).
+ * A day's games as the Scores page lists them: by region, then by league or postseason event (DESIGN §24.2, §31.7).
  *
- * A league's group counts its league games and its postseason games apart (`MCAL · 1 postseason game`, `SCVAL · 2 league
- * games · 1 postseason game`; the league clause is dropped at zero). A postseason game no league owns (a San Diego playoff
- * game across conferences, a CCS game across leagues, a Tournament of Champions game) is filed under its event, named by
- * `postseasonTagOf(game)` ("Tournament of Champions · 1"), after the league groups and before "Non-league · N". Never "N
- * league games" for a game that counts for no table. tests/site/features/schedule/day-groups.test.ts holds it on built
- * games.
+ * A league's group counts its league games and its postseason games apart (`MCAL · 1 postseason game`,
+ * `SCVAL · 2 league games · 1 postseason game`; the league clause is dropped at zero). A postseason game no league owns
+ * (a San Diego playoff game across conferences, a CCS game across leagues, a Tournament of Champions game) is filed
+ * under its event, named by `postseasonTagOf(game)` ("Tournament of Champions · 1"), after the league groups and before
+ * "Non-league · N". Never "N league games" for a game that counts for no table.
+ * tests/site/features/schedule/day-groups.test.ts holds it on built games.
  */
 
 import { DEFAULT_REGION, REGIONS } from '../../../catalog/leagues/config/sections';
@@ -59,7 +59,10 @@ function groupBracket(games: readonly Game[]): { href: string; label: string } |
   return league && / bracket$/.test(label) ? { href: `/playoffs#${league}-bracket`, label } : null;
 }
 
-/** The league a game belongs to on a day page: its counted division's league, else its postseason league (never an event's). */
+/**
+ * The league a game belongs to on a day page: its counted division's league, else its postseason league (never an
+ * event's).
+ */
 function gameLeague(game: Game): LeagueId | null {
   if (game.countsFor !== null) return findDivision(game.countsFor)?.leagueId ?? null;
   if (eventOf(game) !== null) return null;
@@ -80,7 +83,7 @@ export interface DayGroup {
   leagueId: LeagueId | null;
   games: Game[];
   /** The games' shared place on /playoffs ('CCS bracket' at `#ccs-division-2`), linked from the group's header. */
-  bracket: { href: string; label: string } | null;
+  bracket: { href: string } | null;
   /** The round every game of the group is, as its bracket heads it ('Semifinals'); null when they share none. */
   round?: string | null;
 }
@@ -96,7 +99,7 @@ function groupRound(games: readonly Game[]): string | null {
 const EVENT_RANK: Readonly<Record<string, number>> = { ccs: 0, 'section-playoffs': 1, 'outside-tournament': 2 };
 
 /**
- * One day's games grouped by league (DESIGN §15.2), config order, then one group per postseason event no
+ * One day's games grouped by league, config order, then one group per postseason event no
  * league owns (`CCS · 4`, `San Diego Section playoffs · 3`, `Tournament of Champions · 1`), then
  * `Non-league · <n>` for the rest. A game appears exactly once: in the league whose table it counts for (or
  * whose postseason it is), in its event's group, otherwise under Non-league.
@@ -204,7 +207,7 @@ export interface DayRegion {
   name: string;
   /** 'NorCal' | 'SoCal': the header badges and the description. */
   shortName: string;
-  /** '' for NorCal, '-socal' for SoCal (the DESIGN §24.3 id rule). */
+  /** '' for NorCal, '-socal' for SoCal (the id suffix rule of DESIGN §24.1). */
   idSuffix: '' | '-socal';
   /** dayGroups over the block's games; a group id the other block can repeat ('non-league') takes idSuffix. */
   groups: DayGroup[];

@@ -1,8 +1,10 @@
 /**
- * `/clubs/<slug>` and `/clubs` with the club's teams in the NCVA league, in the volleyball build (DESIGN §17.7, "Ready to build", item 6; DESIGN §17.7), rendered from the committed files:
+ * `/clubs/<slug>` and `/clubs` with the club's teams in the NCVA league, in the volleyball build (DESIGN §17.7),
+ * rendered from the committed files:
  *
- *   - every club page: one h1, no heading level skipped, the volleyball copy rule, no player in its title or description,
- *     its players' lists never called a team's roster, every link to a team season page a page the build makes;
+ *   - every club page: one h1, no heading level skipped, the volleyball copy rule, no player in its title or
+ *     description, its players' lists never called a team's roster, every link to a team season page a page the build
+ *     makes;
  *   - a club with many league teams, a club with one, a club with tracked players and no league team, a club with
  *     league teams and no tracked player: each team of the club in the event files is listed and linked, under its age
  *     group, with the read's stamp;
@@ -16,8 +18,8 @@
  *   - /clubs: each club's own entry holds its own count of teams, and the note the file's counts;
  *   - another build's club pages show none of it.
  *
- * tests/site/routes/club-page-league-events.test.ts holds the copies of the file: a round hidden, the event's flag off, two
- * events in one season, twins, age groups of one oldest age. Structural: no count of the files is pinned.
+ * tests/site/routes/club-page-league-events.test.ts holds the copies of the file: a round hidden, the event's flag off,
+ * two events in one season, twins, age groups of one oldest age. Structural: no count of the files is pinned.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -71,8 +73,9 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
     ({ leagueOf } = await import('../../../../src/domain/club-season/league-index'));
 
-    // The gate's own exemptions (scripts/checks/lib/copy/printed-names.ts printedNames): a league team's or club's name, and what a club's
-    // own site says of itself (its description, programs and pages: a club that also runs a boys' program).
+    // The gate's own exemptions (scripts/checks/lib/copy/printed-names.ts printedNames): a league team's or club's
+    // name, and what a club's own site says of itself (its description, programs and pages: a club that also runs a
+    // boys' program).
     const { getClubsFile } = await import('../../../../src/store/clubs/clubs');
     properNouns = [
       ...ncvaEvents().flatMap((e) => e.file.teams.flatMap((t) => [t.name, t.club ?? ''])),
@@ -139,7 +142,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
       expect(c.html).toMatch(/<h2[^>]*>\d{4}-\d{2} teams<\/h2>/);
       expect(c.html).toContain('href="/club-season/');
     }
-    // A club with tracked players and no league team: the page it always had, its players under the club.
+    // A club with tracked players and no league team: no teams section, its players under the club.
     expect(tiesNoTeam.view).toBeNull();
     expect(tiesNoTeam.html).not.toMatch(/\d{4}-\d{2} teams/);
     expect(tiesNoTeam.html).not.toContain('No team page');
@@ -282,7 +285,8 @@ describe('the club pages with their league teams in the volleyball build', () =>
         const expected: string[] = [];
         for (const { entry, team } of r.teams) {
           for (const row of team.rows) {
-            // The index's lines: the places the age group page prints (the site's where the NCVA gives no points, DESIGN §41.12).
+            // The index's lines: the places the age group page prints (the site's where the NCVA gives no points,
+            // DESIGN §41.12).
             const inAg = leagueOf(entry.file).ageGroups.find((a) => a.ageGroup.id === row.ageGroupId)?.standings ?? [];
             if (inAg.length === 0) continue;
             const line = inAg.find((x) => x.team === row.id);

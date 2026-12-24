@@ -1,6 +1,6 @@
 /**
- * "New scores are in" (DESIGN §35.7): the poll behind src/site/features/tournaments/event/EventFreshness.tsx, in an import-free
- * leaf so the server chrome can share its attribute name and a test can drive it without a browser.
+ * "New scores are in" (DESIGN §35.7): the poll behind src/site/features/tournaments/event/EventFreshness.tsx, in an
+ * import-free leaf so the server chrome can share its attribute name and a test can drive it without a browser.
  *
  * Why a content stamp and not HTTP validators: ncfh.net (vinext on Cloudflare Workers) sends neither an ETag nor a
  * Last-Modified on its prerendered pages (HEAD and GET, HTTP/1.1 and 2, every encoding), so

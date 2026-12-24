@@ -1,8 +1,8 @@
 /**
- * The schedule and scores pages (DESIGN §15.2, §33): league scoping (`/schedule/<league>`),
- * `/schedule` as the Scores page for today (date bar, calendar anchors, region and league scopes), the
- * `ScheduleFilters` props per league, the timeline rail's chips and the fixture statuses. A day's grouping
- * (`/scores/[date]`) is tests/site/features/schedule/day-groups.test.ts and tests/site/features/schedule/scores-day.test.ts.
+ * The schedule and scores pages (DESIGN §15.2, §33): league scoping (`/schedule/<league>`), `/schedule` as the Scores
+ * page for today (date bar, calendar anchors, region and league scopes), the `ScheduleFilters` props per league, the
+ * timeline rail's chips and the fixture statuses. A day's grouping (`/scores/[date]`) is
+ * tests/site/features/schedule/day-groups.test.ts and tests/site/features/schedule/scores-day.test.ts.
  *
  * League-specific values run on the all-2026-10-02 CORPUS snapshot: SCVAL_SNAPSHOT is
  * set before src/store/season/ is imported (dynamic imports after `vi.resetModules()`). Every assertion
@@ -257,7 +257,8 @@ describe('the timeline rail’s today chip (src/site/features/schedule/TimelineR
     // Today first (DESIGN §33), then the rest in date order; one row of links, no glyphs.
     expect(rail.map((c) => c.kind)).toEqual(['today', 'up', 'down']);
     expect(rail.map((c) => c.label)).toEqual(['Today', 'Sep 1', 'Oct 30']);
-    // Hidden once the reader's clock is past the snapshot's day (src/site/features/schedule/day-behind.ts); no other chip is.
+    // Hidden once the reader's clock is past the snapshot's day (src/site/features/schedule/day-behind.ts); no other
+    // chip is.
     const { TimelineRail } = await import('../../../../src/site/features/schedule/TimelineRail');
     const html = renderToStaticMarkup(createElement(TimelineRail, { dates: ['2026-09-01', '2026-10-06', '2026-10-30'], today: '2026-10-06', leagueId: 'scval' }));
     expect([...html.matchAll(/<li data-day-current-only="">\s*<a [^>]*data-rail-kind="([^"]+)"/g)].map((m) => m[1])).toEqual(['today']);
@@ -350,8 +351,8 @@ describe('fixture status and slate records (UI pass, league-aware)', () => {
   });
 
   it('an upcoming league game prints no pre-game record at all, so never 0-0-0', async () => {
-    // DESIGN §33: a row is a status, two names (seed, star) and the scores. The league records that
-    // used to sit beside the names of an upcoming league game are on the standings table instead.
+    // DESIGN §33: a row is a status, two names (seed, star) and the scores. The league records of
+    // an upcoming league game's teams are on the standings table.
     const { GameRow } = await import('../../../../src/site/shared/games/GameRow');
     const { recordWords } = await import('../../../../src/domain/games/record-words');
     const today = data.getToday();
@@ -372,7 +373,8 @@ describe('fixture status and slate records (UI pass, league-aware)', () => {
     }
     expect(checked, 'a side with a record was checked').toBeGreaterThan(0);
     expect(html).not.toContain(' in league');
-    // A record is three numbers; so is the date in a game link's slug and in a <time>, which are not on the page as text.
+    // A record is three numbers; so is the date in a game link's slug and in a <time>, which are not on the page as
+    // text.
     expect(text).not.toMatch(/\b\d+-\d+-\d+\b/);
     expect(text).not.toContain('0-0-0');
     const nonLeague = upcoming.find((g) => g.countsFor === null);

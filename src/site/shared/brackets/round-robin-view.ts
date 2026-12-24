@@ -7,10 +7,10 @@ import type { ContestId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 
 /**
- * A CCS division played as a round robin, not a bracket (2026-11-29): boys basketball's Open Division, whose teams
- * play three pool games each (the CCS 2026-27 Playoff Calendar: Fri Feb 19, Mon Feb 22, Wed Feb 24) before its
- * final. MaxPreps lists the pool games under a bracket of their own ('Open Division - Pool Play'), whose page is no
- * bracket tree, so src/ingest/sources/maxpreps/tournament.ts reads nothing from it; the games themselves come from the team
+ * A CCS division played as a round robin, not a bracket: boys basketball's Open Division, whose teams play
+ * three pool games each (the CCS 2026-27 Playoff Calendar: Fri Feb 19, Mon Feb 22, Wed Feb 24) before its final.
+ * MaxPreps lists the pool games under a bracket of their own ('Open Division - Pool Play'), whose page is no bracket
+ * tree, so src/ingest/sources/maxpreps/tournament.ts reads nothing from it; the games themselves come from the team
  * feeds (this season) or the archive (data/basketball/history-brackets-2025-26.json `roundRobins`). Pure, so
  * tests/site/shared/brackets/round-robin-view.test.ts reads every word it prints.
  *
@@ -57,7 +57,6 @@ export interface RoundRobinGame {
   /** 'Riordan 80, Serra 61' (the winner first), or 'Serra at Riordan' before a result. */
   words: string;
   href: string | null;
-  final: boolean;
 }
 
 export interface RoundRobinPool {
@@ -80,7 +79,6 @@ export interface RoundRobinView {
   name: string;
   /** 'Round robin, 8 teams in two pools'. */
   meta: string;
-  url: string | null;
   pools: RoundRobinPool[];
   final: RoundRobinFinal | null;
 }
@@ -142,14 +140,15 @@ function poolsOf(games: readonly RoundRobinGameInput[]): RoundRobinGameInput[][]
 }
 
 function rowsOf(games: readonly RoundRobinGameInput[]): RoundRobinRow[] {
-  const rows = new Map<string, RoundRobinRow & { scored: boolean }>();
-  const row = (side: RoundRobinGameInput['home']) => {
+  const rows = new Map<string, RoundRobinRow>();
+  const row = (side: RoundRobinGameInput['home']): RoundRobinRow => {
     const key = sideKey(side);
-    if (!rows.has(key)) {
-      const team = side.teamId === null ? undefined : getTeamById(side.teamId);
-      rows.set(key, { slug: team?.slug ?? null, name: sideName(side), wins: 0, losses: 0, difference: null, scored: false });
-    }
-    return rows.get(key) as RoundRobinRow & { scored: boolean };
+    const known = rows.get(key);
+    if (known) return known;
+    const team = side.teamId === null ? undefined : getTeamById(side.teamId);
+    const fresh: RoundRobinRow = { slug: team?.slug ?? null, name: sideName(side), wins: 0, losses: 0, difference: null };
+    rows.set(key, fresh);
+    return fresh;
   };
   for (const g of games) {
     const home = row(g.home);
@@ -162,9 +161,9 @@ function rowsOf(games: readonly RoundRobinGameInput[]): RoundRobinRow[] {
       away.difference = (away.difference ?? 0) + g.away.score - g.home.score;
     }
   }
-  return [...rows.values()]
-    .sort((x, y) => y.wins - x.wins || x.losses - y.losses || (y.difference ?? 0) - (x.difference ?? 0) || x.name.localeCompare(y.name))
-    .map(({ slug, name, wins, losses, difference }) => ({ slug, name, wins, losses, difference }));
+  return [...rows.values()].sort(
+    (x, y) => y.wins - x.wins || x.losses - y.losses || (y.difference ?? 0) - (x.difference ?? 0) || x.name.localeCompare(y.name),
+  );
 }
 
 function gameOf(g: RoundRobinGameInput): RoundRobinGame {
@@ -178,7 +177,7 @@ function gameOf(g: RoundRobinGameInput): RoundRobinGame {
         ? `${sideName(w)} ${w.score}, ${sideName(l)} ${l.score}`
         : `${sideName(w)} beat ${sideName(l)}; no score was posted`;
   }
-  return { key: g.contestId, dateLabel: shortDate(g.date), words, href: g.href, final: g.winner !== null };
+  return { key: g.contestId, dateLabel: shortDate(g.date), words, href: g.href };
 }
 
 /**
@@ -244,7 +243,6 @@ export function roundRobinView(input: {
     id,
     name: `CCS ${input.name}`,
     meta: `Round robin, ${teams} teams${poolWords}${final ? ', then a final' : ''}`,
-    url: input.url,
     pools,
     final,
   };

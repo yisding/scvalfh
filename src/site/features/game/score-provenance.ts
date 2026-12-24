@@ -5,22 +5,19 @@
 
 import { sideOutcome } from '../../../domain/games/score';
 import { resolveResult } from '../../../domain/results/resolve-result';
-import type { BackfillProvenance, Game } from '../../../model/game';
+import type { Game } from '../../../model/game';
 import type { ScoreConflictRow } from '../../../model/run-report';
 import { getSbliveCrossCheck } from '../../../store/season/source-report';
 
-/** An off-site link for this contest. `accent` marks the one primary pill. */
+/** An off-site link for this contest. */
 export interface GameLink {
   href: string;
   label: string;
-  accent?: boolean;
 }
 
 export interface GameConflict {
   /** The ready-to-render sentence written by the pipeline (both numbers are in it). */
   note: string;
-  /** What MaxPreps published, when it published anything. */
-  maxpreps: { home: number; away: number } | null;
   /** What si.com published. */
   sblive: { home: number; away: number };
   sbliveUrl: string | null;
@@ -28,13 +25,15 @@ export interface GameConflict {
 }
 
 /**
- * The source line: shown whenever the published score is not MaxPreps' own, si.com's (owner decision D2) or the
+ * The source line: shown whenever the published score is not MaxPreps' own, si.com's (DATA-SOURCES §5.2) or the
  * San Diego Section's, from its bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts).
  */
 export interface GameSourceLine {
-  /** `Score via High School on SI (si.com): <rule note>.` · `Score via the CIF San Diego Section's bracket sheet: <note>.` */
+  /**
+   * `Score via High School on SI (si.com): <rule note>.` ·
+   * `Score via the CIF San Diego Section's bracket sheet: <note>.`
+   */
   text: string;
-  rule: BackfillProvenance['rule'] | null;
   sbliveUrl: string | null;
   maxprepsUrl: string | null;
   /** The Section's bracket sheet, for a score or a game from it. */
@@ -44,8 +43,8 @@ export interface GameSourceLine {
 }
 
 /**
- * A final's result links (`GameModel.resultLinks`). The accent pill is the source the score came
- * from: si.com's game page when the published score is si.com's (D2), the Section's bracket sheet when it is
+ * A final's result links (`GameModel.resultLinks`). The first is the source the score came
+ * from: si.com's game page when the published score is si.com's, the Section's bracket sheet when it is
  * the San Diego Section's, else the MaxPreps box score.
  */
 export function resultLinksFor(game: Game): GameLink[] {
@@ -54,19 +53,18 @@ export function resultLinksFor(game: Game): GameLink[] {
   const sbliveScored = game.provenance.scores === 'sblive';
   const sheetScored = game.provenance.scores === 'cifsds-sheet';
   if (sbliveScored && game.urls.sblive) {
-    links.push({ href: game.urls.sblive, label: 'si.com game', accent: true });
+    links.push({ href: game.urls.sblive, label: 'si.com game' });
   }
   if (sheetScored && game.urls.cifsds) {
-    links.push({ href: game.urls.cifsds, label: 'CIF-SDS bracket', accent: true });
+    links.push({ href: game.urls.cifsds, label: 'CIF-SDS bracket' });
   }
   if (game.urls.maxpreps) {
     // Beside a si.com or Section score, MaxPreps' contest page carries no score (or a wrong one): it is the
-    // contest page, not "the box score", and never the accent pill.
-    links.push(
-      sbliveScored || sheetScored
-        ? { href: game.urls.maxpreps, label: 'MaxPreps game' }
-        : { href: game.urls.maxpreps, label: 'MaxPreps box score', accent: true },
-    );
+    // contest page, not "the box score".
+    links.push({
+      href: game.urls.maxpreps,
+      label: sbliveScored || sheetScored ? 'MaxPreps game' : 'MaxPreps box score',
+    });
   }
   if (game.urls.nfhsStream) links.push({ href: game.urls.nfhsStream, label: 'NFHS stream' });
   // The Hudl TV broadcast's page carries the replay once the game is over (src/store/season/hudl-streams.ts).
@@ -85,8 +83,8 @@ export function hasResultConflict(g: Game): boolean {
  */
 export function resultConflictNoteFor(game: Game): string | null {
   if (!hasResultConflict(game)) return null;
-  // The stored note (src/ingest/crosscheck/sblive-crosscheck.ts, src/ingest/crosscheck/cifss-crosscheck.ts) spells "MaxPreps' " with a straight
-  // apostrophe; the page's copy is curly, notes already in the snapshot included.
+  // The stored note (src/ingest/crosscheck/sblive-crosscheck.ts, src/ingest/crosscheck/cifss-crosscheck.ts) spells
+  // "MaxPreps' " with a straight apostrophe; the page's copy is curly, notes already in the snapshot included.
   const note = (game.provenance.resultConflict as string)
     .trim()
     .replace(/[.\s]+$/, '')
@@ -111,13 +109,10 @@ export function conflictFor(game: Game): GameConflict | null {
   const row: ScoreConflictRow | undefined = getSbliveCrossCheck()?.conflicts.find(
     (c) => c.contestId === game.contestId,
   );
-  // Rule 5 (plain disagreement): the cross-check row holds both values and MaxPreps' stands. Rule 4
-  // (si.com published over a clearly wrong MaxPreps row): MaxPreps' value is in the backfill record.
-  const maxpreps = row?.maxpreps ?? game.provenance.backfill?.maxpreps ?? null;
   // The stored note is rule 5's ("MaxPreps' score stands"). Where the recorded result reads the two scores
-  // together instead (the other score published, or its extra goals read as the shootout: src/domain/results/result.ts), or
-  // the fixture ledger records the result from another source, that sentence would contradict the page, so this one
-  // states the two scores and points at the reading.
+  // together instead (the other score published, or its extra goals read as the shootout:
+  // src/domain/results/resolve-result.ts), or the fixture ledger records the result from another source, that sentence
+  // would contradict the page, so this one states the two scores and points at the reading.
   // What MaxPreps lists: the score an adjudication or a correction replaced, else the published one.
   const current = game.home.score !== null && game.away.score !== null ? { home: game.home.score, away: game.away.score } : null;
   const mp = game.provenance.adjudicated?.maxpreps ?? (game.provenance.resultCorrection ? game.provenance.resultCorrection.maxpreps : current);
@@ -127,7 +122,6 @@ export function conflictFor(game: Game): GameConflict | null {
     : onGame.note;
   return {
     note,
-    maxpreps,
     sblive: row?.sblive ?? onGame.sblive,
     sbliveUrl: row?.sbliveUrl ?? game.urls.sblive ?? null,
     maxprepsUrl: row?.maxprepsUrl ?? game.urls.maxpreps,
@@ -145,7 +139,6 @@ export function sourceFor(game: Game): GameSourceLine | null {
     const head = game.status === 'final' ? 'Score via the CIF San Diego Section’s bracket sheet' : 'Listed on the CIF San Diego Section’s bracket sheet';
     return {
       text: note ? `${head}: ${note}.` : `${head}.`,
-      rule: null,
       sbliveUrl: null,
       maxprepsUrl: game.urls.maxpreps,
       sheetUrl: game.urls.cifsds ?? null,
@@ -158,7 +151,6 @@ export function sourceFor(game: Game): GameSourceLine | null {
     text: note
       ? `Score via High School on SI (si.com): ${note}.`
       : 'Score via High School on SI (si.com).',
-    rule: game.provenance.backfill?.rule ?? null,
     sbliveUrl: game.urls.sblive ?? null,
     maxprepsUrl: game.urls.maxpreps,
     sheetUrl: null,

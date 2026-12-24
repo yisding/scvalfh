@@ -12,10 +12,11 @@ import type { TeamPageParts } from './team-page-view';
 import { ARCHIVE_PATH } from '../../../catalog/sports/current-season';
 
 /**
- * The team page's Elsewhere block, last in the rail (DESIGN §33): one row of links to the team's
- * pages on MaxPreps, si.com and Hudl's fan site (data/<sport>/hudl-teams.json, src/store/links/hudl-teams.ts), its program's official Instagram account and its JV team's where
- * data/field-hockey/instagram.json has them (src/store/links/instagram.ts), its league's official
- * schedule where the league publishes one, and the way to report an error; then last season in one line.
+ * The team page's Elsewhere block, last in the rail (DESIGN §33): one row of links to the team's pages on MaxPreps,
+ * si.com and Hudl's fan site (data/<sport>/hudl-teams.json, src/store/links/hudl-teams.ts), its program's official
+ * Instagram account and its JV team's where data/field-hockey/instagram.json has them (src/store/links/instagram.ts),
+ * its league's official schedule where the league publishes one, and the way to report an error; then last season in
+ * one line.
  */
 export function TeamElsewhere({
   team,
@@ -27,7 +28,10 @@ export function TeamElsewhere({
   officialSchedule,
 }: {
   team: Team;
-  /** The division's own official schedule and the league's short name; a league that publishes none (the EAL) has no link. */
+  /**
+   * The division's own official schedule and the league's short name; a league that publishes none (the EAL) has no
+   * link.
+   */
   officialSchedule?: { href: string; leagueShort: string } | null;
 } & Pick<TeamPageParts, 'sblive' | 'history' | 'historySize' | 'historyScope' | 'historyTied'>) {
   const hudl = getTeamHudl(team.slug);

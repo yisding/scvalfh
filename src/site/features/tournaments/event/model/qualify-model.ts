@@ -1,4 +1,7 @@
-/** Where a team stands on the way to the National Indoor Tournament, for a team's card and pages. ../qualify-view.ts decides it. */
+/**
+ * Where a team stands on the way to the National Indoor Tournament, for a team's card and pages. ../qualify-view.ts
+ * decides it.
+ */
 
 export type QualifyState = 'qualified' | 'out' | 'open';
 

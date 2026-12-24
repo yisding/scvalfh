@@ -2,15 +2,15 @@
  * The `#elo-rating` board (DESIGN §20; `#elo-rating-socal` for SoCal), the last school board on /leaders
  * and the one each team page reads its place from, so the two cannot disagree.
  *
- * Elo is ONE fit over every registry team (src/domain/ratings/ratings.ts computeRatings, unchanged): each region's board
+ * Elo is ONE fit over every registry team (src/domain/ratings/ratings.ts computeRatings): each region's board
  * shows its own teams' numbers from that one table, so a NorCal and a SoCal rating are on one scale. What
  * links the two regions is the finals between them, few so far, so the board's method says how many (this
  * season's from the snapshot, last season's from data/field-hockey/prior-season.json, both counted at build time, never
  * typed in). The board's minimum counts the games its fit counts this season, by the rule of
  * ranking.ts eloMinimum (half the median, no 1-game floor, and none at all until the median rated team has 6
  * counted games: until then the board ranks every rated team, last season's starts included); a team under it is
- * still rated on its own page, as provisional. The ratings start from last season's (data/field-hockey/prior-season.json); synthetic sources without one start every team at
- * average.
+ * still rated on its own page, as provisional. The ratings start from last season's; synthetic sources without a prior
+ * season start every team at average.
  */
 
 import { getSnapshot } from '../../../store/season/snapshot';
@@ -49,7 +49,10 @@ export const ELO_SCALE =
       `${ELO_BASE} is an average team and ${ELO_PER_GOAL} Elo points is about one ${SCORE_UNIT} of winning margin`;
 /** 'goal margin', or 'scoring margin' where a 'point margin' would be read as Elo points. */
 export const MARGIN_WORDS = SCORE_UNIT === 'goal' ? 'goal margin' : 'scoring margin';
-/** The sport's note on constants not fitted to finished seasons (src/catalog/sports/shape.ts `provisionalNote`), with its leading space, or ''. */
+/**
+ * The sport's note on constants not fitted to finished seasons (src/catalog/sports/shape.ts `provisionalNote`), with
+ * its leading space, or ''.
+ */
 const PROVISIONAL_NOTE = SPORT.ratings.provisionalNote === null ? '' : ` ${SPORT.ratings.provisionalNote}`;
 
 export interface EloBoardView {
@@ -59,7 +62,10 @@ export interface EloBoardView {
   ratingBySlug: Map<TeamSlug, TeamRating>;
   /** The season the ratings start from ("2025-26"); null when every team starts at average. */
   seededFrom: string | null;
-  /** The board's minimum: half the median of its rated teams' counted games (0 included), rounded up; 0 while that median is under 6. */
+  /**
+   * The board's minimum: half the median of its rated teams' counted games (0 included), rounded up; 0 while that
+   * median is under 6.
+   */
   minimum: { min: number; median: number };
   /** "Del Mar (1)": teams that have played this season but fewer than the minimum, fewest first. */
   below: string[];
@@ -67,10 +73,10 @@ export interface EloBoardView {
 
 /**
  * The finals that link the two regions on the Elo scale: this season's that the fit counts
- * (src/domain/ratings/ratings.ts ratingGames: finals with a score between two registry teams, forfeits left out) between
- * a NorCal and a SoCal team, and last season's (data/field-hockey/prior-season.json) between two registry teams of
- * different regions, as the fit's starts read them. Teams outside the configured leagues have no region
- * and count in neither.
+ * (src/domain/ratings/ratings.ts ratingGames: finals with a score between two registry teams, forfeits left out)
+ * between a NorCal and a SoCal team, and last season's (data/field-hockey/prior-season.json) between two registry teams
+ * of different regions, as the fit's starts read them. Teams outside the configured leagues have no region and count in
+ * neither.
  */
 export function crossRegionFinals(
   teams: readonly Team[],
@@ -101,7 +107,7 @@ export function crossRegionFinals(
  * The Elo board of `teams` (one region's, or every team for a single-board caller), read off `table`, the
  * ONE fit over every registry team: a board never refits, so its numbers are the unified table's and a
  * NorCal and a SoCal rating can be compared. The minimum is the board's own teams'. `region` sets the
- * board's id suffix and caption scope (default NorCal, today's `#elo-rating`); `crossRegion`, when given,
+ * board's id suffix and caption scope (default NorCal, `#elo-rating`); `crossRegion`, when given,
  * adds the sentence that says how few finals link the regions. getEloBoard is the bundled instance.
  */
 export function buildEloBoard(
@@ -131,7 +137,6 @@ export function buildEloBoard(
     {
       id: 'elo-rating',
       title: 'Highest Elo rating',
-      navLabel: 'Elo rating',
       // With no minimum yet, the board ranks every rated team, those rated from last season alone included.
       meta: minimum.min > 0 ? `At least ${plural(minimum.min, 'game')}` : 'Preseason ratings included',
       sorted: lines
@@ -183,9 +188,9 @@ export function getCrossRegionFinals(): CrossRegionFinals {
 }
 
 /**
- * One region's Elo board over the bundled snapshot and prior season (src/domain/ratings/ratings.ts getRatings: the one
+ * One region's Elo board over the bundled snapshot and prior season (src/store/season/ratings.ts getRatings: the one
  * fit over every team), built once per process: what /leaders prints for the region and what each of its
- * team pages reads its place from. Defaults to NorCal, the board `/leaders#elo-rating` has always been.
+ * team pages reads its place from. Defaults to NorCal, the board at `/leaders#elo-rating`.
  */
 export function getEloBoard(region: RegionId = 'norcal'): EloBoardView {
   let view = bundledBoards.get(region);
@@ -202,7 +207,7 @@ export function getEloBoard(region: RegionId = 'norcal'): EloBoardView {
 }
 
 /**
- * The Elo board a team's page reads its place from: its own region's (DESIGN §24.2). Its board link is
+ * The Elo board a team's page reads its place from: its own region's (DESIGN §20.2). Its board link is
  * `/leaders#elo-rating` for NorCal and `/leaders#elo-rating-socal` for SoCal (`board.id`).
  */
 export function getEloBoardForTeam(team: Pick<Team, 'league'>): EloBoardView {

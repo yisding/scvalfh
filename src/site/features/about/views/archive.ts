@@ -16,13 +16,17 @@ import {
 export interface AboutArchive {
   season: string;
   available: Array<{ id: LeagueId; entry: AvailableLeagueHistory }>;
-  /** What each available league's documents are ("SCVAL’s two PDFs", "BVAL’s standings sheet and all-league documents"). */
+  /**
+   * What each available league's documents are ("SCVAL’s two PDFs", "BVAL’s standings sheet and all-league documents").
+   */
   sourceDocs: string[];
   /** The leagues we found no official final standings for (not the groups of independents, DESIGN §24.9). */
-  unavailableLeagues: Array<{ id: LeagueId; entry: UnavailableLeagueHistory }>;
+  unavailableLeagues: Array<{ id: LeagueId }>;
   /** The groups of independents, said apart (src/store/history/history.ts `historyGroupsSentence`), or null. */
   groupsSentence: string | null;
-  /** The unavailable leagues that published something officially (MCAL's all-league team, the San Diego bracket sheet). */
+  /**
+   * The unavailable leagues that published something officially (MCAL's all-league team, the San Diego bracket sheet).
+   */
   publishedOnly: Array<{ id: LeagueId; entry: UnavailableLeagueHistory }>;
   /** Those documents by publisher ('MCAL', 'the San Diego Section'), each keyed by URL, once. */
   publishers: Map<string, Map<string, string>>;

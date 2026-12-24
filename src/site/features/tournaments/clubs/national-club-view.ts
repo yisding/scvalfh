@@ -2,11 +2,12 @@
  * The views of /national-clubs and /national-clubs/<club> (DESIGN §59): every club of the national club registry with
  * a team at a tournament this site has pages for, and one page per club with its tournaments, newest first.
  *
- * Which team is whose is src/store/tournaments/national-club-directory.ts' rule. What a page says about a team is what the team's own
- * page says: a live edition's record and pool place from the festival views (src/site/features/tournaments/event/qualify-view.ts
- * `cardOf`, as the team page prints them), an archived edition's record and finish from the archive's
- * (src/site/features/tournaments/archive/team-results.ts `teamRecord`, `finishWords`). Nothing is computed that those pages do
- * not print. No player and no rating: these pages are about clubs and their teams (§17.2, §44.1, §51.8).
+ * Which team is whose is src/store/tournaments/national-club-directory.ts' rule. What a page says about a team is what
+ * the team's own page says: a live edition's record and pool place from the festival views
+ * (src/site/features/tournaments/event/qualify-view.ts `cardOf`, as the team page prints them), an archived edition's
+ * record and finish from the archive's (src/site/features/tournaments/archive/team-results.ts `teamRecord`,
+ * `finishWords`). Nothing is computed that those pages do not print. No player and no rating: these pages are about
+ * clubs and their teams (§17.2, §44.1, §51.8).
  *
  * The builders take the pages and the club lookups as parameters, so the tests feed them their own; the pages call
  * them with this build's.
@@ -14,7 +15,7 @@
 
 import { eventModel } from '../event/model/build-model';
 import { cardOf } from '../event/qualify-view';
-import { siteClubInfo, type SiteClubLookup } from '../event/site-clubs';
+import { siteClubInfo } from '../event/site-clubs';
 import { editionWhen } from '../archive/edition-view';
 import { datesWithYear } from '../../../words/date-spans';
 import { finishWords, recordWords, teamRecord } from '../archive/team-results';
@@ -61,7 +62,10 @@ export interface NationalIndexView {
   clubs: number;
 }
 
-/** Whether a club is a California one as the registry has it: its state, its flag, or its page among this site's clubs (all Californian). */
+/**
+ * Whether a club is a California one as the registry has it: its state, its flag, or its page among this site's clubs
+ * (all Californian).
+ */
 export function isCaliforniaClub(c: Pick<NationalClub, 'state' | 'california' | 'siteClub'>): boolean {
   return c.state === 'CA' || c.california === true || c.siteClub !== undefined;
 }
@@ -124,7 +128,7 @@ export interface NationalTeamRow {
   /** The program the team is of, for a club's program's team ('Omega Blue'). */
   program: string | null;
   /** A joint squad's team on a member club's page: the squad, and its other clubs, linked to their pages here. */
-  squad: { name: string; href: string; with: ClubLink[] } | null;
+  squad: { with: ClubLink[] } | null;
 }
 
 export interface NationalEditionView {
@@ -149,7 +153,6 @@ export interface SiteLink {
 }
 
 export interface NationalClubView {
-  slug: string;
   name: string;
   /** Its hometown as the registry has it, else its state's name, else null. */
   where: string | null;
@@ -177,7 +180,6 @@ export interface NationalViewDeps {
   hasPage: (slug: string) => boolean;
   /** The /clubs clubs a joint squad is of (src/store/tournaments/national-club-directory.ts siteClubsOfSquad). */
   squadSiteClubs: (squad: string) => string[];
-  site?: SiteClubLookup;
 }
 
 function liveRow(t: Extract<NationalTeam['team'], { kind: 'live' }>): Omit<NationalTeamRow, 'program' | 'squad'> {
@@ -233,7 +235,6 @@ function teamOrder(t: NationalTeam['team']): [number, string] {
 }
 
 export function buildNationalClubView(page: NationalClubPage, deps: NationalViewDeps): NationalClubView {
-  const site = deps.site ?? siteClubInfo;
   const c = page.club;
   const nameOf = (slug: string) => deps.club(slug)?.name ?? slug;
   // A squad's other club, linked to its page here, or to the squad's when it has none of its own.
@@ -258,8 +259,6 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
         program,
         squad: squad
           ? {
-              name: squad.name,
-              href: nationalClubPath(squad.slug),
               with: (squad.joint?.members ?? []).filter((m) => m !== c.slug).map((m) => linkOf(m, squad.slug)),
             }
           : null,
@@ -281,12 +280,11 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
 
   const siteSlugs = c.joint ? deps.squadSiteClubs(c.slug) : c.siteClub ? [c.siteClub] : [];
   const siteLinks = siteSlugs.flatMap((s) => {
-    const info = site(s);
+    const info = siteClubInfo(s);
     return info ? [{ name: info.name, href: info.href }] : [];
   });
 
   return {
-    slug: c.slug,
     name: c.name,
     where: c.region ?? (c.state ? stateName(c.state) : null),
     website: c.website ?? null,

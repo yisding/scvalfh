@@ -13,8 +13,9 @@ import type { NoPostseasonGroup } from './no-postseason-view';
 
 /**
  * One region's leagues with no postseason of their own (no-postseason-view.ts). An outside tournament their section's
- * schools play (the Tournament of Champions, DESIGN §24.13) is the postseason its leagues share, so it is one section of
- * its own, its games first, with each league's section after it; a league with no such tournament gets its section alone.
+ * schools play (the Tournament of Champions, DESIGN §24.13) is the postseason its leagues share, so it is one section
+ * of its own, its games first, with each league's section after it; a league with no such tournament gets its section
+ * alone.
  */
 export default function NoPostseasonLeagues({ groups }: { groups: readonly NoPostseasonGroup[] }) {
   return (
@@ -43,9 +44,9 @@ export default function NoPostseasonLeagues({ groups }: { groups: readonly NoPos
 }
 
 /**
- * One league whose section runs no championship of the sport (`#sunset`, the target of the nav and the league row). With
- * the section's outside tournament it says which of its teams play in it and which do not, links the Blue Book for why
- * CIF runs none, and links the tournament's games; without one it is the config's note and its source. The LA
+ * One league whose section runs no championship of the sport (`#sunset`, the target of the nav and the league row).
+ * With the section's outside tournament it says which of its teams play in it and which do not, links the Blue Book for
+ * why CIF runs none, and links the tournament's games; without one it is the config's note and its source. The LA
  * independents add the group's own note (schools in no league, whose table is their games against each other). No seed
  * and no bracket.
  */

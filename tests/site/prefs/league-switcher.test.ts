@@ -67,7 +67,7 @@ describe.each([
 });
 
 /**
- * Both regions (DESIGN §24.3; design-review UI §3): each section list carries its region as
+ * Both regions (DESIGN §24.3): each section list carries its region as
  * `data-region-scope` in scope and anchor mode, and there is no wrapper element around a region (it
  * would make the region one flex item).
  */
@@ -173,8 +173,6 @@ describe('RegionSwitcher', () => {
   it('is JS-only and has a polite live region', () => {
     expect(html).toContain('sx-js-only');
     expect(html).toContain('role="status" aria-live="polite"');
-    // `separated` is accepted and draws nothing.
-    expect(renderToStaticMarkup(createElement(RegionSwitcher, { separated: true }))).toBe(html);
     expect(renderToStaticMarkup(createElement(RegionSwitcher, { label: 'Show region' }))).toContain(
       'aria-label="Show region"',
     );

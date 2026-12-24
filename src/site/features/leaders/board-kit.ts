@@ -28,9 +28,9 @@ export const num = (v: number | null): LeaderCell => ({ text: statText(v) });
 export const names = (teams: readonly Team[]) => teams.map((t) => t.name);
 
 /**
- * Said on both adjusted boards when src/domain/ratings/adjusted-scoring.ts's goal model did not converge and so adjusted
- * nothing (it has converged on every day replayed): a board titled "Elo-adjusted" must not then read as if
- * it had been.
+ * Said on both adjusted boards when src/domain/ratings/adjusted-scoring.ts's goal model did not converge and so
+ * adjusted nothing (it has converged on every day replayed): a board titled "Elo-adjusted" must not then read as if it
+ * had been.
  */
 export const UNADJUSTED_NOTE =
   ' The goal model did not settle on this build’s data, so no game is weighed here: every schedule factor is 1.00.';
@@ -40,7 +40,6 @@ export interface SchoolBoardSpec<L extends { team: Team }> {
   /** The unsuffixed anchor: 'best-record'. */
   id: string;
   title: string;
-  navLabel: string;
   meta: string;
   /** Best first, already filtered to the schools that qualify. */
   sorted: readonly L[];
@@ -60,7 +59,6 @@ export function schoolBoard<L extends { team: Team }>(spec: SchoolBoardSpec<L>, 
     id: `${spec.id}${scope.suffix}`,
     kind: 'school',
     title: spec.title,
-    navLabel: spec.navLabel,
     meta: spec.meta,
     caption: `${spec.title}, schools in ${scope.leagues}, this season`,
     columns: spec.columns.map(({ key, label, title }) => ({ key, label, title })),

@@ -1,6 +1,6 @@
 /**
  * The copy-honesty checklist (DESIGN §15.8) over every league's VIEW MODELS, i.e. the values the
- * Stage C builders hand to the pages (the built HTML is checked separately by
+ * builders hand to the pages (the built HTML is checked separately by
  * scripts/checks/assert-copy.ts):
  *
  *   src/site/features/standings/standings-page-view.ts   buildStandingsPageView(league) (division views
@@ -14,7 +14,7 @@
  *  2. no /eliminat/i;
  *  3. in every view of a league outside the Central Coast Section (MCAL, EAL and the four SoCal
  *     leagues: Sunset, City, North County, Metro): no "automatic
- *     qualifier", "at-large", "CCS Division", "CCS picture", no BerthMeter label ("holds <n> of
+ *     qualifier", "at-large", "CCS Division", "CCS picture", no berth-meter label ("holds <n> of
  *     16"), and "CCS" only in the `CCS playoffs (SCVAL, BVAL, PCAL) →` link or as a bare tag value;
  *  4. a missing score is never "0-0": no "0-0" in the model of a game that is not final;
  *  5. no division label on a single-division league ("PCAL Division", "MCAL Division",
@@ -31,14 +31,13 @@
  *     never "rules require" in a view of a league whose table order is this site's own
  *     (orderScope 'site': every SoCal league).
  *
- * League-specific data comes from the offline corpora (SCVAL_SNAPSHOT =
- * corpusSnapshotPath(...) before src/store/season/ is imported), so a live fetch cannot move it. The
- * all-2026-10-02 corpus holds four leagues' data; the EAL is in it but frozen with no games of its
- * own. So a second collection runs over the EAL corpus (EAL_CORPUS, a fresh module graph): /standings/eal, /schedule/eal and the /playoffs EAL card as
- * rendered, the EAL team pages (view model and rendered page) and every game model, where the postseason line and kicker, the
- * 1 v 1 note, the missing banner and the membership note carry real EAL data. Every expect message
- * starts with the PRODUCING module, e.g. `src/site/features/teams/team-view.ts: team page tamalpais`, so the
- * orchestrator routes a failure to its owner.
+ * League-specific data comes from the offline corpora (SCVAL_SNAPSHOT = corpusSnapshotPath(...) before
+ * src/store/season/ is imported), so a live fetch cannot move it. The all-2026-10-02 corpus holds four leagues' data;
+ * the EAL is in it but frozen with no games of its own. So a second collection runs over the EAL corpus (EAL_CORPUS, a
+ * fresh module graph): /standings/eal, /schedule/eal and the /playoffs EAL card as rendered, the EAL team pages (view
+ * model and rendered page) and every game model, where the postseason line and kicker, the 1 v 1 note, the missing
+ * banner and the membership note carry real EAL data. Every expect message starts with the PRODUCING module, e.g.
+ * `src/site/features/teams/team-view.ts: team page tamalpais`, so the orchestrator routes a failure to its owner.
  */
 
 import { createElement, type ReactElement } from 'react';
@@ -257,11 +256,10 @@ function expectNone(subject: Subject, rule: string, test: (s: string) => boolean
 
 /**
  * The league rules' and postseason citations that mention co-champions (src/catalog/leagues/config/<sport>/<league>.ts
- * `rules.citations`, e.g. the EAL's "a tie for first means co-champions (§VII.C)", and
- * `postseason.citations`, e.g. the San Diego Section's "not co-champions or tri-champions"). A builder that quotes one in a footnote
- * states the rule; the co-champion rule is about declaring them, so these are taken out of a value
- * before it is read. Citations only: a label such as `coChampionsLabel` ('EAL co-champions') is what
- * a declaration prints, so it is never taken out.
+ * `rules.citations`, e.g. the EAL's "a tie for first means co-champions (§VII.C)", and `postseason.citations`, e.g. the
+ * San Diego Section's "not co-champions or tri-champions"). A builder that quotes one in a footnote states the rule;
+ * the co-champion rule is about declaring them, so these are taken out of a value before it is read. Citations only: a
+ * label such as `coChampionsLabel` ('EAL co-champions') is what a declaration prints, so it is never taken out.
  */
 function coChampionConfigText(...configs: Leagues[]): string[] {
   const out = new Set<string>();

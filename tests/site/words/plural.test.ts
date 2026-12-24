@@ -1,7 +1,4 @@
-/**
- * Real plurals in count copy: src/site/words/plural.ts, which replaced the '1 league games' /
- * '1 games' templates.
- */
+/** Count copy says a real plural (src/core/words.ts `plural`): '1 league game', never '1 league games'. */
 import { describe, expect, it } from 'vitest';
 
 import { formStripName, gameWord } from '../../../src/site/words/form-words';

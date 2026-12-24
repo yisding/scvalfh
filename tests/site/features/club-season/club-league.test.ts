@@ -1,11 +1,10 @@
 /**
- * The NCVA league's pages in the volleyball build (DESIGN §41; docs/design/club-season-plan.md, item 5a): every
- * age group page, every round page and every team season page the build prerenders, rendered here from the committed
- * event file.
+ * The NCVA league's pages in the volleyball build (DESIGN §41): every age group page, every round page and every team
+ * season page the build prerenders, rendered here from the committed event file.
  *
  *   - one h1 a page; no heading level skipped;
- *   - the volleyball copy rule (scripts/checks/lib/copy/other-sport-words.ts) over what each page shows and its title and description, with
- *     the league's proper nouns the gate itself exempts;
+ *   - the volleyball copy rule (scripts/checks/lib/copy/other-sport-words.ts) over what each page shows and its title
+ *     and description, with the league's proper nouns the gate itself exempts;
  *   - the stamp on every page, and no "Live";
  *   - a team page's title and description name no player of its roster (every player the league roster names, DESIGN
  *     §43, not only the tracked ones), its players are headed "Roster", and it names no coach or work assignment;
@@ -16,15 +15,16 @@
  * Then the committed file changed as the fetch would change it, the loader stubbed (each case its own describe):
  *
  *   - a round hidden that a later public round's seats name: no place or outcome of it on any page;
- *   - the event's flag off: every team page says its matches and standing are not shown, and promises none, and
+ *   - the event's flag off: every team page says its matches and standing are not shown, and promises none, and the
+ *     prerender gate (scripts/checks/lib/prerender/club-season-pages.ts) holds a team page to the not-shown note, not
+ *     to a count it does not print;
  *   - one season with two events holding the same teams: one page a team, an h2 per event, the players once.
- *     with the event's flag off, the prerender gate (scripts/checks/lib/prerender/club-season-pages.ts) holds a team page to the
- *     not-shown note, not to a count it does not print.
  *
- * More states of the file, the pull request's review's, are tests/site/features/club-season/club-league-states.test.ts (a file of their own,
- * so one test worker does not hold every reshaped league at once).
+ * More states of the file are in club-league-states.test.ts (a file of their own, so one test worker does not hold
+ * every reshaped league at once).
  *
- * Structural only: no count of the file is pinned (tests/data/ncva-club-season-data.test.ts holds the file's invariants).
+ * Structural only: no count of the file is pinned (tests/data/ncva-club-season-data.test.ts holds the file's
+ * invariants).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -73,8 +73,8 @@ describe('the NCVA league pages in the volleyball build', () => {
     const day = await import('../../../../src/site/features/club-season/pages/DayPage');
     const dayView = await import('../../../../src/site/features/club-season/league/day-view');
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
-    // The gate's own exemption (scripts/checks/lib/copy/printed-names.ts ncvaNames): a team or club name the rule would hit.
-    // And its other one, since a tracked player's row prints what her school's roster does (DESIGN §43.6): her own
+    // The gate's own exemption (scripts/checks/lib/copy/printed-names.ts ncvaNames): a team or club name the rule would
+    // hit. And its other one, since a tracked player's row prints what her school's roster does (DESIGN §43.6): her own
     // profile in another sport ("SportsRecruits basketball profile") is a fact about her, not this site's copy.
     const { everyAccount } = await import('../../../../src/store/players/player-index');
     const { profileLabel } = await import('../../../../src/site/shared/players/profile-links');
@@ -204,7 +204,8 @@ describe('the NCVA league pages in the volleyball build', () => {
     for (const p of view.teamParams()) pointsOf(view.buildTeamView(p.slug, p.season, p.team, ''), shown);
     expect(shown.length).toBeGreaterThan(0);
     for (const s of shown) expect(s).toMatch(/^(?:\d{1,2}-\d{1,2}|score mistyped at the source)(?:, (?:\d{1,2}-\d{1,2}|score mistyped at the source))*$/);
-    // A page's own words can hold three-digit ranges ('Seeds 96-128'): on the pages, look for the mistyped sets themselves.
+    // A page's own words can hold three-digit ranges ('Seeds 96-128'): on the pages, look for the mistyped sets
+    // themselves.
     const mistyped = view
       .leagueEntries()
       .flatMap((e) => e.file.matches.flatMap((m) => m.points))
@@ -250,7 +251,8 @@ describe('the NCVA league pages in the volleyball build', () => {
         for (const m of matches) expect(m.day, `${where} ${m.key}`).toBeNull();
       }
     }
-    // The committed league has both kinds, and pools whose own matches fall on two days (18/17 League, Qualifier Round 2).
+    // The committed league has both kinds, and pools whose own matches fall on two days (18/17 League, Qualifier Round
+    // 2).
     expect(multi).toBeGreaterThan(0);
     expect(single).toBeGreaterThan(0);
     expect(splitPools).toBeGreaterThan(0);
@@ -339,7 +341,9 @@ const RAW_FILE = path.join(REPO, 'data/volleyball/ncva-power-league-2025-26.json
 const rawFile = (): Raw => JSON.parse(readFileSync(RAW_FILE, 'utf8'));
 const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-/** Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go. */
+/**
+ * Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go.
+ */
 function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): Raw {
   if (eventOff) f.event.resultsPublic = false;
   for (const r of f.rounds) if (rounds.has(r.id)) r.resultsPublic = false;
@@ -378,7 +382,10 @@ function restoreLoader() {
   restoreBuild();
 }
 
-/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any other page. */
+/**
+ * A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any
+ * other page.
+ */
 async function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
   const html = new Map<string, string>();
   for (const page of pagesToRead) {

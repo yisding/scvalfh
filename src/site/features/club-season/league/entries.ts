@@ -1,14 +1,15 @@
 /**
- * What the NCVA league pages exist for: the build's event files, and the addresses of their age groups, rounds and teams
- * (DESIGN §41; docs/design/club-season-plan.md, item 5a).
+ * What the NCVA league pages exist for: the build's event files, and the addresses of their age groups, rounds and
+ * teams (DESIGN §41).
  *
- * The files are read through src/store/club-season/ncva.ts at build time, so every function here is called from a render,
- * `generateStaticParams` or `generateMetadata`, never at a module's top. Outside the volleyball build, and on the Worker,
- * there is no file: every params list is [] and every view null, so the routes prerender nothing and 404
+ * The files are read through src/store/club-season/ncva.ts at build time, so every function here is called from a
+ * render, `generateStaticParams` or `generateMetadata`, never at a module's top. Outside the volleyball build, and on
+ * the Worker, there is no file: every params list is [] and every view null, so the routes prerender nothing and 404
  * (HAS_CLUB_LEAGUE).
  *
- * A team has a season page only where its `clubSlug` names a record of the clubs file (`clubHasRecord`, the one check of
- * every producer of a team address). Held by tests/site/features/club-season/club-league{,-states}.test.ts.
+ * A team has a season page only where its `clubSlug` names a record of the clubs file (`clubHasRecord`, the one check
+ * of every producer of a team address). Held by tests/site/features/club-season/club-league.test.ts and
+ * club-league-states.test.ts.
  */
 import { HAS_CLUB_LEAGUE } from '../../../../catalog/sports/features';
 import { leagueOf } from '../../../../domain/club-season/league-index';
@@ -19,7 +20,10 @@ import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema'
 import { ncvaEventFile, ncvaEvents } from '../../../../store/club-season/ncva';
 import { getClub } from '../../../../store/clubs/clubs';
 
-/** A team in one event of a season. A team (its code) in two events of a season is one team, so pages take a list of these. */
+/**
+ * A team in one event of a season. A team (its code) in two events of a season is one team, so pages take a list of
+ * these.
+ */
 export interface TeamInEvent {
   entry: NcvaEventEntry;
   team: NcvaTeam;
@@ -34,7 +38,9 @@ export function entryOf(season: string, key: string): NcvaEventEntry | undefined
   return HAS_CLUB_LEAGUE ? ncvaEventFile(key, season) : undefined;
 }
 
-/** Whether a club slug has a record in the clubs file: the check every team address passes (`teamPath`, DESIGN §41.1). */
+/**
+ * Whether a club slug has a record in the clubs file: the check every team address passes (`teamPath`, DESIGN §41.1).
+ */
 export function clubHasRecord(clubSlug: string): boolean {
   return getClub(clubSlug) !== undefined;
 }
@@ -71,8 +77,8 @@ export function teamParams(): { slug: string; season: string; team: string }[] {
 }
 
 /**
- * Every team with a page (`teamPath` with `clubHasRecord`: a `clubSlug` with no record in the clubs file has none), once a
- * season and club whatever events hold it, with its events, in the registry's order.
+ * Every team with a page (`teamPath` with `clubHasRecord`: a `clubSlug` with no record in the clubs file has none),
+ * once a season and club whatever events hold it, with its events, in the registry's order.
  */
 export function seasonTeams(entries: readonly NcvaEventEntry[]): { season: string; found: TeamInEvent[] }[] {
   const seen = new Set<string>();

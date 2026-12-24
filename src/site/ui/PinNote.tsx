@@ -8,7 +8,7 @@ import Link from 'next/link';
  * pinned-team head script (src/site/prefs/pinned-team-script.ts, run from src/site/shell/RootShell.tsx's
  * `<head>`; then src/site/prefs/PinnedTeamMarks.tsx after a client navigation) sets
  * `[data-pinned]` on the matching row, and app/globals.css displays the note inside that row
- * only. The accent rule beside a pinned row is then never the only thing saying "this is your
+ * only. The star beside a pinned row is then never the only thing saying "this is your
  * team" (WCAG 1.3.1): the note leads the row link's accessible name, before the school.
  *
  * It sits inside an `sr-only` span, so it is heard, never seen.

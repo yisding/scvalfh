@@ -1,15 +1,15 @@
 /**
- * The chrome of the build whose home is the club season (docs/MULTI-SPORT.md, "The home page and the high school
- * season", owner, 2026-12-06; DESIGN §40): the header gains "Club season", last, and the More sheet a first row for
- * it, above the reader's team; the home page lights the link whose page it is (src/catalog/sports/home.ts homeExact, passed to the
+ * The chrome of the build whose home is the club season (DESIGN §40; docs/design/club-season-plan.md, "The home page
+ * and the high school season"): the header gains "Club season", last, and the More sheet a first row for it, above the
+ * reader's team; the home page lights the link whose page it is (src/catalog/sports/home.ts homeExact, passed to the
  * client NavLink and MoreMenu as `exact`), so on `/` Club season is the lit header link, no phone tab is lit and the
- * More cell is. The header's and the phone bar's Scores, Standings, Playoffs and Teams are unchanged, and so is the
- * footer's index: the plan adds the club season to the header and the More sheet only.
+ * More cell is. The header's and the phone bar's Scores, Standings, Playoffs and Teams are the other builds', and so is
+ * the footer's index: only the header and the More sheet gain the club season.
  *
- * The volleyball build is loaded with the switch forced each way (tests/support/home-build.ts), so both states stay tested
- * whichever way it stands: with it set back to the scores (the August rollover) the chrome is the six links and the
- * sheet of before. The default (field hockey) build is held to the chrome it had. Structural only: no team, league or
- * date of a season is pinned.
+ * The volleyball build is loaded with the switch forced each way (tests/support/home-build.ts), so both states stay
+ * tested whichever way it stands: with it set back to the scores (the August rollover) the chrome is the six links and
+ * the sheet without the row. The default (field hockey) build is held to its own chrome. Structural only: no team,
+ * league or date of a season is pinned.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -83,8 +83,8 @@ function renderAt(pathname: string, element: React.ReactElement): string {
 
 /**
  * The phone bar as rendered on `/` where home is Scores: the Scores tab is the one current tab (BottomTabBar passes
- * NavLink its `exact`, src/catalog/sports/home.ts homeExact; its href carries the landing date as a fragment) and the More cell is not
- * lit. Rendered, so it reads what BottomTabBar itself passes, not an `exact` the test builds.
+ * NavLink its `exact`, src/catalog/sports/home.ts homeExact; its href carries the landing date as a fragment) and the
+ * More cell is not lit. Rendered, so it reads what BottomTabBar itself passes, not an `exact` the test builds.
  */
 function expectScoresTabLitOnHome(bar: typeof DefaultBottomTabBar): void {
   const html = renderAt('/', createElement(bar, {}));
@@ -125,7 +125,7 @@ describe('the volleyball build with the club season its home', () => {
     expect(b.links.TOP_LINKS.map((l) => l.label)).toEqual([...SIX, 'Club season']);
     expect(b.links.TOP_LINKS.at(-1)).toEqual({ href: '/club-season', label: 'Club season', exact: ['/'] });
     expect(b.links.TABS).toEqual(b.links.TOP_LINKS.slice(0, 4).map(({ href, label }) => ({ href, label })));
-    // The four keep pointing where they point, and none is the home page's link any more.
+    // The four keep pointing where they point, and none is the home page's link.
     expect(b.links.TABS.map((t) => t.href)).toEqual(['/schedule', '/standings', '/playoffs', '/teams']);
     for (const link of b.links.TOP_LINKS.slice(0, -1)) expect(link.exact, link.label).toBeUndefined();
   });

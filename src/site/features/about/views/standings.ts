@@ -1,4 +1,6 @@
-/** /about#standings (src/site/features/about/sections/StandingsSection.tsx): which leagues' tables follow which rule. */
+/**
+ * /about#standings (src/site/features/about/sections/StandingsSection.tsx): which leagues' tables follow which rule.
+ */
 
 import { getLeague } from '../../../../catalog/leagues/leagues';
 import { crossCheckSkipReason } from '../../../../domain/standings/cross-check';

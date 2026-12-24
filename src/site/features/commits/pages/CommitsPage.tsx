@@ -29,20 +29,20 @@ export function commitsMetadata(): Metadata {
 }
 
 /**
- * /commits — "Who here has committed to play in college, and where?" (DESIGN §21.1, DATA-SOURCES §1.1j3): players on the tracked
- * varsity rosters that a public page says have committed to (or signed with) a college team, in the build's sport or
- * any other. A 404 in the VAL's middle school build.
+ * /commits — "Who here has committed to play in college, and where?" (DESIGN §21.1, DATA-SOURCES §1.1j3): players on
+ * the tracked varsity rosters that a public page says have committed to (or signed with) a college team, in the build's
+ * sport or any other. A 404 in the VAL's middle school build.
  *
  * Regions (DESIGN §21.8): each region's commitments sit in one `<div id="norcal|socal" data-region-scope>`, so a reader
  * sees their own half; without JavaScript both render, NorCal first. Each block opens with the region's count sentence:
  * a region with no commitment shows only that. Under the tabs, the region switch (`ScopeBar` with no league row and no
  * stamp, as on /leaders); the footer and the More sheet carry it too.
  *
- * Heading outline: the h1, then, in each region's block, one h2 per class year (`#norcal-class-2027`, the earliest class
- * first) and the h2 "Colleges" (`#norcal-colleges`, one row per college, `#norcal-college-<slug>`). How commitments are
- * matched is said once, on /about (`/about#commits-matched`), which the last line links. A team page's commitment line
- * links the player's row (`#<team slug>-<athleteId>`, src/site/shared/players/commit-line.ts commitAnchor), which opens
- * its block when that region is hidden (`:has(:target)`).
+ * Heading outline: the h1, then, in each region's block, one h2 per class year (`#norcal-class-2027`, the earliest
+ * class first) and the h2 "Colleges" (`#norcal-colleges`, one row per college, `#norcal-college-<slug>`). How
+ * commitments are matched is said once, on /about (`/about#commits-matched`), which the last line links. A team page's
+ * commitment line links the player's row (`#<team slug>-<athleteId>`, src/site/shared/players/commit-line.ts
+ * commitAnchor), which opens its block when that region is hidden (`:has(:target)`).
  *
  * Lists, not tables. The page is not in the nav (DESIGN §21.4): /teams, every team page's roster where a player has a
  * commitment, and /about link it.

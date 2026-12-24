@@ -1,9 +1,10 @@
 /**
- * The Valley Athletic League's middle school girls soccer build (SCVAL_SPORT=val-soccer; docs/MULTI-SPORT.md): the
- * first build whose primary source is not MaxPreps but the league's own TeamSideline site (src/ingest/pipeline/primary.ts).
- * Its sport switch, its league, its registry and its level words. This file sets the switch before importing anything
- * that reads it, and vitest runs each test file in its own module graph. Its pipeline, run offline from the recorded
- * corpus, is tests/ingest/pipeline/val-soccer.test.ts; what its committed files must hold is tests/refresh/live-data.test.ts's.
+ * The Valley Athletic League's middle school girls soccer build (SCVAL_SPORT=val-soccer; docs/sports/val-soccer.md):
+ * the first build whose primary source is not MaxPreps but the league's own TeamSideline site
+ * (src/ingest/pipeline/primary.ts). Its sport switch, its league, its registry and its level words. This file sets the
+ * switch before importing anything that reads it, and vitest runs each test file in its own module graph. Its pipeline,
+ * run offline from the recorded corpus, is tests/ingest/pipeline/val-soccer.test.ts; what its committed files must hold
+ * is tests/refresh/live-data.test.ts's.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 

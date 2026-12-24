@@ -20,13 +20,13 @@ import LeagueTournament from '../LeagueTournament';
 import { titleSentence, tournamentLeague, tournamentView } from '../tournament-league';
 
 /**
- * /playoffs/<league> — a league's own tournament (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8): "MCAL tournament — who do we play?". Only the
- * leagues whose postseason is their own tournament have this page (tournament-league.ts); a CCS league's is /playoffs.
+ * /playoffs/<league> — a league's own tournament: "MCAL tournament — who do we play?" (DESIGN §15.2). Only the leagues
+ * whose postseason is their own tournament have this page (tournament-league.ts); a CCS league's is /playoffs.
  *
  * In order: the champion once the final has a winner, the bracket and the seeds (seeds first while they are projected),
  * the section's note on why it holds no championship, and how the tournament works, with the league's citations.
  *
- * Inside `<main>` this page carries no CCS concept (DESIGN §15.8): "CCS" appears only in the `CCS playoffs (…)` link. The
+ * Inside `<main>` this page carries no CCS concept: "CCS" appears only in the `CCS playoffs (…)` link. The
  * league, field and round dates are the metadata description's alone, since on the page the bracket says them.
  */
 
@@ -35,10 +35,10 @@ function roundDate(ps: TournamentConfig, round: string): string | null {
 }
 
 /**
- * The description's first sentence: 'Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct 30'
- * while the picture is projected; once the tournament is under way, the next round's matchups ('… · Final Fri Oct 30, 4 PM
- * PT at Tamalpais: 3 Redwood at 1 Tamalpais') and, after the final, the champion (src/domain/postseason/league-tournament.ts
- * tournamentHeadline).
+ * The description's first sentence: 'Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct
+ * 30' while the picture is projected; once the tournament is under way, the next round's matchups ('… · Final Fri Oct
+ * 30, 4 PM PT at Tamalpais: 3 Redwood at 1 Tamalpais') and, after the final, the champion
+ * (src/domain/postseason/league-tournament.ts tournamentHeadline).
  */
 function tournamentLine(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig): string {
   const headline = tournamentHeadline(getLeagueTournament(summary.id), config);

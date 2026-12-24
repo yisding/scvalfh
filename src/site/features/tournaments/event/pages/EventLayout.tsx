@@ -17,15 +17,15 @@ import { buildEventFollowCss } from '../event-follow-css';
 
 /**
  * Every page of an event (DESIGN §35, §37), as EditionLayout below renders it for the festival family's events: the
- * followed-team stylesheet, generated from the event's team slugs (src/site/features/tournaments/event/event-follow-css.ts), which turns
- * the head script's `<html data-fest-follow>` (Shooting Star: `data-star-follow`) stamp into stars and bold names
- * before first paint; the client cleanup of followed slugs the event no longer has; and, while the file has a game in
- * progress, the clock that lets the pages call it "Live" only during the event's 10-minute refreshes
- * (src/site/features/tournaments/event/live-window.ts). Only the event's pages carry
- * these, so no other route's HTML or first-load JS grows. Another sport's build renders the pages as 404s and this
- * adds nothing.
+ * followed-team stylesheet, generated from the event's team slugs
+ * (src/site/features/tournaments/event/event-follow-css.ts), which turns the head script's `<html data-fest-follow>`
+ * (Shooting Star: `data-star-follow`) stamp into stars and bold names before first paint; the client cleanup of
+ * followed slugs the event no longer has; and, while the file has a game in progress, the clock that lets the pages
+ * call it "Live" only during the event's 10-minute refreshes (src/site/features/tournaments/event/live-window.ts). Only
+ * the event's pages carry these, so no other route's HTML or first-load JS grows. Another sport's build renders the
+ * pages as 404s and this adds nothing.
  *
- * Below the 48rem breakpoint the site's bottom chrome is hidden (an owner decision): the fixed tab bar
+ * Below the 48rem breakpoint the site's bottom chrome is hidden: the fixed tab bar
  * (Scores, Standings, Playoffs, Teams, More) and the footer's index read as the event's own sections on a phone.
  * The body and scroll padding that cleared the tab bar go with it. Both stay in the HTML; the header's wordmark
  * still leads back to the site, and the event's pages credit their source in EventChrome's
@@ -74,10 +74,10 @@ export function EventLayout({ event, children }: { event: OwnEvent; children: Re
 }
 
 /**
- * Every NITQ page (DESIGN §49.8): the season hub and each site's. The phone chrome rule. The season's sites share one follow list, but no page
- * carries every site's slugs: a site's layout (NitqSiteLayout) marks its own teams, and the season hub marks the
- * teams it lists. So the stale-follow cleanup, which needs every slug the season has, is left out: a followed team
- * that withdraws simply marks nothing.
+ * Every NITQ page (DESIGN §49.8): the season hub and each site's. The phone chrome rule. The season's sites share one
+ * follow list, but no page carries every site's slugs: a site's layout (NitqSiteLayout) marks its own teams, and the
+ * season hub marks the teams it lists. So the stale-follow cleanup, which needs every slug the season has, is left out:
+ * a followed team that withdraws simply marks nothing.
  */
 export function NitqLayout({ children }: { children: React.ReactNode }) {
   if (!HAS_FESTIVAL) return children;
@@ -89,7 +89,10 @@ export function NitqLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** One NITQ site's pages (/tournaments/nitq-<site>/2027/…): its followed-team marks, and the live clock while a game is in progress. */
+/**
+ * One NITQ site's pages (/tournaments/nitq-<site>/2027/…): its followed-team marks, and the live clock while a game is
+ * in progress.
+ */
 export function NitqSiteLayout({ site, children }: { site: string; children: React.ReactNode }) {
   const key: FestivalKey = `nitq/${site}`;
   if (!HAS_FESTIVAL || !hasFestival(key)) return children;

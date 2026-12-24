@@ -1,7 +1,7 @@
 /**
  * The /leaders view model (DESIGN §16, §23, §28): what src/site/features/leaders/leaders-view.ts builds and
- * src/site/features/leaders/pages/LeadersPage.tsx and LeaderBoardTable render. Types only, so every board module can share
- * them without importing the page's assembly.
+ * src/site/features/leaders/pages/LeadersPage.tsx and LeaderBoardTable render. Types only, so every board module can
+ * share them without importing the page's assembly.
  */
 
 import type { PriorSeason } from '../../../domain/history/prior-season-schema';
@@ -106,8 +106,6 @@ export interface LeaderBoard {
   kind: 'player' | 'school';
   /** "Most points" */
   title: string;
-  /** The board's link in its section's index: "Points", "Elo rating". */
-  navLabel: string;
   /** Beside the heading: "From 27 teams", "At least 5 games". */
   meta: string;
   /** The table's caption, for a screen reader. */
@@ -166,8 +164,6 @@ export interface RegionLeadersView {
   leagueCount: number;
   /** The region's independents (teams in no league): 0 NorCal, 5 SoCal. */
   independentCount: number;
-  /** "NorCal’s five leagues", "SoCal’s four leagues and five independents": each section's scope. */
-  scopeWords: string;
   players: LeaderBoard[];
   schools: LeaderBoard[];
   /** Under the player boards: whose stats are missing or carried forward. */
@@ -184,7 +180,7 @@ export interface RegionLeadersView {
   resultsThrough: string | null;
 }
 
-/** The finals that put NorCal and SoCal teams on one Elo scale (DESIGN §24.2), counted at build time. */
+/** The finals that put NorCal and SoCal teams on one Elo scale (DESIGN §24.7), counted at build time. */
 export interface CrossRegionFinals {
   /** This season's finals the Elo fit counts between a NorCal and a SoCal team. */
   thisSeason: number;
@@ -203,8 +199,6 @@ export interface LeadersView {
   crossRegion: CrossRegionFinals;
   /** Every team (99). */
   teamCount: number;
-  /** "Fri Oct 2": the last day with a final anywhere, or null before the first one. */
-  resultsThrough: string | null;
 }
 
 /** A team's roster rows, as far as a leaderboard reads them. */
@@ -231,6 +225,9 @@ export interface LeaderSources {
    * every player's row links the team page's stats section.
    */
   rosters?: readonly RosterSource[];
-  /** The goal model's Newton iterations (src/domain/ratings/adjusted-scoring.ts), 100 if left out: a test caps it to see the fallback. */
+  /**
+   * The goal model's Newton iterations (src/domain/ratings/adjusted-scoring.ts), 100 if left out: a test caps it to see
+   * the fallback.
+   */
   goalModelIterations?: number;
 }

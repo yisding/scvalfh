@@ -1,39 +1,27 @@
-import { leagueOfDivision } from '../../../../catalog/leagues/leagues';
 import type { TeamSlug } from '../../../../model/ids';
 
 import ExternalLink from '../../../ui/ExternalLink';
-import { orderHead } from '../../../../domain/standings/order';
 import { articleFor, membershipSource } from '../../../words/membership-words';
-import { AGAINST_WORDS, DIFF_ABBR, FOR_WORDS, RECORD_NOUN_WORDS, SCORE_UNIT } from '../../../words/score-words';
 
 import { tableName } from './cells';
-import type { StandingsTableProps } from './types';
+import type { StandingsRowData } from './types';
 
 /**
- * The table's notes, split by where they belong:
- *  - `legend`: what is the same under every table (the difference column and the ordering rule's
- *    citation), so a page prints it once, at its foot or on /about;
- *  - `specific`: shared-place notes, the no-results team, `standing.mismatch` flags and the
- *    caller's `footnotes` — facts about THIS division. StandingsTable prints them as its one note.
+ * The facts a table's rows need explained under it, one note each: why a place is shared, a team with
+ * no results, a row MaxPreps publishes differently (`standing.mismatch`).
  *
- * `statedElsewhere`: teams whose MaxPreps difference the caller's Notes block already states in
- * its comparison list (StandingsNotes). Their `standing.mismatch` note is left out, so one fact is
- * not said twice in one list in two wordings.
+ * `statedElsewhere`: teams whose MaxPreps difference the Notes block already states in its comparison
+ * list (StandingsNotes). Their mismatch note is left out, so one fact is not said twice in one list in
+ * two wordings.
  */
-export function collectStandingsNotes(
-  props: Pick<StandingsTableProps, 'rows' | 'gdDomain' | 'division' | 'variant' | 'footnotes'> & {
-    statedElsewhere?: readonly TeamSlug[];
-  },
-): { legend: React.ReactNode[]; specific: React.ReactNode[] } {
-  const legend: React.ReactNode[] = [];
-  const specific: React.ReactNode[] = [];
-  const { rows, division, variant } = props;
-  if (variant !== 'archive') {
-    legend.push(
-      `${DIFF_ABBR} = league ${FOR_WORDS} minus ${AGAINST_WORDS}. A real 0 shows as 0; a score we do not have shows as an em dash. Forfeits count in the ${RECORD_NOUN_WORDS} record, not in the ${SCORE_UNIT} columns.`,
-    );
-    legend.push(`${orderHead(leagueOfDivision(division).rules)}: ${leagueOfDivision(division).rules.citations.points}.`);
-  }
+export function collectStandingsNotes({
+  rows,
+  statedElsewhere,
+}: {
+  rows: readonly StandingsRowData[];
+  statedElsewhere?: readonly TeamSlug[];
+}): React.ReactNode[] {
+  const notes: React.ReactNode[] = [];
   // One note per TIED GROUP, not one per team: Cupertino's note and Homestead's note describe
   // the same coin flip. The note already cites Article VI §7, so it renders verbatim.
   const sharedGroups = new Map<string, React.ReactNode>();
@@ -48,7 +36,7 @@ export function collectStandingsNotes(
       </>,
     );
   }
-  for (const note of sharedGroups.values()) specific.push(note);
+  for (const note of sharedGroups.values()) notes.push(note);
   for (const row of rows) {
     if (!row.standing.hasReportedResults) {
       // A league with no documents of its own (`official.mode: 'none'`) publishes no alignment, so
@@ -63,14 +51,14 @@ export function collectStandingsNotes(
           : source.kind === 'official'
             ? `is in the official ${table} alignment`
             : `is ${articleFor(table)} ${table} team (${source.source})`;
-      specific.push(
+      notes.push(
         `${row.team.name} ${is} but has no results in the source table — no record is invented for them.`,
       );
     }
-    if (row.standing.mismatch && !props.statedElsewhere?.includes(row.team.slug)) {
+    if (row.standing.mismatch && !statedElsewhere?.includes(row.team.slug)) {
       // The pipeline's detail ("overall record 3-2-3 vs MaxPreps 3-3-2") has no full stop.
       const detail = row.standing.mismatchDetail?.replace(/\.?$/, '.');
-      specific.push(
+      notes.push(
         <>
           <span aria-hidden="true">&dagger;</span>
           <span className="sr-only"> Flagged:</span> {row.team.name}:{' '}
@@ -83,6 +71,5 @@ export function collectStandingsNotes(
       );
     }
   }
-  for (const extra of props.footnotes ?? []) specific.push(extra);
-  return { legend, specific };
+  return notes;
 }

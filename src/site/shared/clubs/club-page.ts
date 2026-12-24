@@ -2,9 +2,9 @@
  * What one club's page shows (/clubs/[slug]), as data: src/site/features/clubs/club-view.ts builds it, and
  * src/site/features/club-season/club-league-view.ts takes out the players it lists under a league team.
  *
- * It has no place for a source's `quote`, an affiliation's `basis` or `confidence`, or a stated school or class year: the
- * quote and the basis are for maintainers and can name people who are not players here, and a mark of confidence on each
- * row is not built (DESIGN §17.6).
+ * It has no place for a source's `quote`, an affiliation's `basis` or `confidence`, or a stated school or class year:
+ * the quote and the basis are for maintainers and can name people who are not players here, and a mark of confidence on
+ * each row is not built (DESIGN §17.6).
  */
 
 import type { AffiliationStatus } from '../../../domain/clubs/clubs-schema';
@@ -55,7 +55,6 @@ export interface ClubProgramsSource extends ClubSourceLink {
 }
 
 export interface ClubPageView {
-  slug: string;
   /** The display name: the h1. */
   name: string;
   /** The full name under it, when the display name is a short one. */

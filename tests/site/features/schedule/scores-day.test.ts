@@ -1,5 +1,5 @@
 /**
- * `/scores/[date]` keeps the regions apart (DESIGN §24.3; owner decision, 2026-10-06): a NorCal block
+ * `/scores/[date]` keeps the regions apart (DESIGN §24.3): a NorCal block
  * (`#norcal`, h2 "Northern California"), then, only on a day that has one, the NorCal vs SoCal block
  * (`#between-regions`, in both regions' views), then the SoCal block (`#socal`), each region's league
  * groups and Non-league group inside it as strips (h3s); a region with no game keeps its block with one
@@ -46,7 +46,8 @@ let renderDay: (date: string) => Promise<string>;
 let describeDay: (date: string) => Promise<string>;
 
 beforeAll(async () => {
-  // After stubFinal2026Snapshot's own beforeAll (which resets the modules) and before src/store/levels/jv.ts is first read.
+  // After stubFinal2026Snapshot's own beforeAll (which resets the modules) and before src/store/levels/jv.ts is first
+  // read.
   vi.stubEnv('SCVAL_JV', path.join(path.dirname(FINAL_2026_SNAPSHOT), 'jv-august.json'));
   data = await importSeason();
   day = { ...(await import('../../../../src/site/features/schedule/day-summary')), ...(await import('../../../../src/site/features/schedule/day-groups')) };

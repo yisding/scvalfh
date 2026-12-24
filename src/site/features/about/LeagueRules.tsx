@@ -50,7 +50,7 @@ function GeneratedRules({ league }: { league: LeagueConfig }) {
   const unit = rules.gamesWord;
   // Only a league without a schedule document reaches the contest-type branch (EAL, the Sunset; SCVAL,
   // the other contest-type league, is quoted by QuotedRules instead). A San Diego league counts every game
-  // between two members of a division ('membership', DESIGN §24.5), whatever MaxPreps' flag says.
+  // between two members of a division ('membership', DESIGN §24.1), whatever MaxPreps' flag says.
   const postseasonNoun =
     postseason.kind === 'unbracketed-tournament' || postseason.kind === 'section-playoffs'
       ? `${postseason.name} games`
@@ -232,7 +232,7 @@ function GeneratedPostseason({ league }: { league: LeagueConfig }) {
   }
 }
 
-/** SCVAL's by-laws, quoted verbatim (unchanged from the single-league site). */
+/** SCVAL's by-laws, quoted verbatim. */
 function QuotedRules({ league }: { league: LeagueConfig }) {
   const stages = league.rules.citations.stages;
   const qualification = league.postseason.kind === 'ccs-ladder' ? league.postseason.citation : '';

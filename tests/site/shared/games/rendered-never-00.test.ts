@@ -3,12 +3,9 @@
  *
  * tests/site/shared/games/render-score.test.ts already walks the §5.2 table at helper level. This file closes
  * the other half by rendering the real components a route is built from, over the real snapshot,
- * with `react-dom/server` — no browser, no `next build`. Four page stages each verified this from
- * a scratchpad script and asked for it to be committed (see scratchpad/notes/page-{home,teams,
- * schedule,game}.md); this is that test.
+ * with `react-dom/server` — no browser, no `next build`.
  *
- * Since the 2026-11-12 refresh (DESIGN §33) a game with no score renders NO score cell at all (the
- * two en dashes are gone with the old row), which makes the first direction stricter, not looser.
+ * A game with no score renders NO score cell at all (DESIGN §33), so the first direction is strict.
  *
  * It asserts the rule in BOTH directions, which is the only way it means anything: a non-final
  * game renders no numeric score anywhere, AND a genuine 0-0 final still renders two zeros. A
@@ -17,7 +14,7 @@
  * Multi-league (DESIGN §15.2): every walk covers every configured league. The rule runs twice.
  * Over the bundled data/field-hockey/snapshot.json (replaced twice a day by the data cron) it asserts
  * per-game INVARIANTS only — loops that pass trivially when a set is empty, because a day with no
- * score-pending game (every score entered, or backfilled by D2 rule 3) or no 0-0 final is a normal day.
+ * score-pending game (every score entered, or backfilled from si.com) or no 0-0 final is a normal day.
  * The two-direction PROOF — that the sets exist and the rule bites on them — runs over the offline
  * all-2026-10-02 corpus, which has score-pending games, scheduled games and 0-0 finals (src/store/season/
  * is re-imported after SCVAL_SNAPSHOT points at it). Every assertion message names the module
@@ -135,7 +132,7 @@ function defineRule(name: string, get: () => Rendered, proof: boolean) {
 
     it('gives every score-pending game NO score cell and the words: not zeros, and not dashes either', () => {
       // DESIGN §33: the score column holds scores and nothing else, so a game with no score has no
-      // cell at all (the two en dashes are gone). What it says instead: "No score" in the status
+      // cell at all. What it says instead: "No score" in the status
       // slot, and "score not reported" in the row link's name.
       const { r, pending } = sets();
       for (const game of pending) {

@@ -1,6 +1,6 @@
 /**
  * The two-region leaders card (src/site/features/standings/og-region-card.tsx), shared by the root OG card and
- * the /standings card (DESIGN §24.3; design-review UI §7): nine league rows in two region columns
+ * the /standings card (DESIGN §24.3): nine league rows in two region columns
  * must fit 1200×630 even when every division's leader line is at its longest.
  *
  * The fit is MEASURED, not estimated: each card is rendered by the same `ImageResponse` the routes use
@@ -129,10 +129,8 @@ describe('the two-region leaders card (src/site/features/standings/og-region-car
           .map((t) => t.shortName)
           .sort((a, b) => b.length - a.length);
         return {
-          division: d.id,
           heading: d.heading,
-          teams: [names[0], names[1] ?? names[0], names[2] ?? names[0]].map((name) => ({ name, record: '9-9-9', pts: 99 })),
-          tiedAtTop: true,
+          teams: [names[0], names[1] ?? names[0], names[2] ?? names[0]].map((name) => ({ name, pts: 99 })),
         };
       });
     });

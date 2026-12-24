@@ -1,5 +1,5 @@
 /**
- * The timeline rail's re-aiming under a filter (src/site/features/schedule/rail-targets.ts, F-21).
+ * The timeline rail's re-aiming under a filter (src/site/features/schedule/rail-targets.ts).
  *
  * The rule: while groups are hidden, every chip that stays visible must jump to a group that is
  * still shown — `up` to the first, `down` to the last, a month to its first shown day, `Today` to

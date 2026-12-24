@@ -41,7 +41,7 @@ export function Profiles({ row }: { row: Pick<RecruitingLineRow, 'name' | 'profi
  * A roster item's lines under the name: the facts (a caller's own), then the commitment, club and profile lines,
  * each a block. A space goes before each, for the page's plain text (a search snippet, a copied list): the lines
  * are blocks, so the space is never drawn, but without it a crawler that reads the text without the layout runs
- * one line into the next ("SophomoreDefenseDahlia Stanford's Hudl profile").
+ * one line into the next ("SophomoreDefenseJane Doe's Hudl profile").
  */
 export function RecruitingLines({ row, facts }: { row: RecruitingLineRow; facts: React.ReactNode }) {
   return (
@@ -91,12 +91,11 @@ export function Clubs({ row }: { row: RecruitingLineRow }) {
             // an atomic inline, so a line could otherwise start with it.
             const punctuation = j < group.clubs.length - 1 ? ',' : i < row.clubs.length - 1 ? <>&nbsp;&middot;</> : null;
             const clubLink = (
-              /* `prefetch={false}`: a link per row, to a static page (tests/ui/prefetch-policy). */
-              /* `title`: hovering the club shows the player's team there ("ECNL G2008/09"), when a
-                  source names one. It never gates a value: the club's page, which the link opens,
-                  lists the team on the player's row. Not beside a team link (volleyball): the tie's free-text team
-                  is often another season's than the one linked ("15-1" beside "2025-26: Panda 16-1"), and the
-                  link says its own season. */
+              // `prefetch={false}`: a link per row, to a static page (tests/architecture/prefetch-policy.test.ts).
+              // `title`: hovering the club shows the player's team there ("ECNL G2008/09"), when a source names one.
+              // It never gates a value: the club's page, which the link opens, lists the team on the player's row.
+              // Not beside a team link (volleyball): the tie's free-text team is often another season's than the one
+              // linked ("15-1" beside "2025-26: Panda 16-1"), and the link says its own season.
               <Link href={club.href} prefetch={false} title={club.teamLinks ? undefined : (club.team ?? undefined)} className="sx-action whitespace-nowrap">
                 {/* One span, so inline-flex cannot trim the space after the sr-only name. */}
                 <span>
@@ -111,11 +110,11 @@ export function Clubs({ row }: { row: RecruitingLineRow }) {
               <span key={club.slug}>
                 {j > 0 ? ' ' : null}
                 {club.teamLinks ? (
-                  /* Volleyball's build: the club's link, then each NCVA team her league roster cites, the season said in the
-                      text ("(2025-26: Vision 17 Blue)": last season's team is never worded as this season's). Its own span,
-                      so a line can break between the club and the team, and the link wraps in it (`whitespace-normal`): a
-                      team's name runs to 41 characters, past a 320px row. The punctuation follows the last team, inside the
-                      nowrap span, as the club link's does. */
+                  /* Volleyball's build: the club's link, then each NCVA team her league roster cites, the season said
+                      in the text ("(2025-26: Vision 17 Blue)": last season's team is never worded as this season's).
+                      Its own span, so a line can break between the club and the team, and the link wraps in it
+                      (`whitespace-normal`): a team's name runs to 41 characters, past a 320px row. The punctuation
+                      follows the last team, inside the nowrap span, as the club link's does. */
                   <>
                     <span className="whitespace-nowrap">{clubLink}</span>
                     {club.teamLinks.map((team, k) => (
@@ -160,8 +159,8 @@ export function Commitment({ row }: { row: RecruitingLineRow }) {
         {line.label}:
       </span>
       &nbsp;
-      {/* `prefetch={false}`: a link per row, to a static page (tests/ui/prefetch-policy). */}
-      {/* Not nowrap, unlike a club name: a college without a short name shows its official one
+      {/* `prefetch={false}`: a link per row, to a static page (tests/architecture/prefetch-policy.test.ts).
+          Not nowrap, unlike a club name: a college without a short name shows its official one
           ("University of North Carolina at Chapel Hill"), which must wrap at 320px. */}
       <Link href={line.college.href} prefetch={false} className="sx-action">
         {/* One span, so inline-flex cannot trim the space after the sr-only name. */}

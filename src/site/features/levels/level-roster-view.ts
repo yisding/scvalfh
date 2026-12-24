@@ -1,16 +1,17 @@
 /**
- * A team page's JV roster section: the school's JV list from src/store/levels/jv-rosters.ts (the fuller of the
- * school's own athletics site's and MaxPreps' JV roster page, each row's blanks filled from the other), in the
- * varsity roster's order and words, less the players on the varsity roster the page shows above it, with the JV
- * players' own recruiting pages (data/player-accounts.json, on the rows as src/store/players/rosters.ts serves them)
- * linked as the varsity roster links its players', and the youth clubs a public page ties them to
- * (data/<sport>/clubs.json `jvAffiliations`, in the varsity roster's club-line words). JV players stay apart from varsity otherwise:
- * nothing here feeds the varsity roster or the commitments, which are built from the varsity rosters alone.
+ * A team page's JV roster section: the school's JV list from src/store/levels/jv-rosters.ts (the fuller of the school's
+ * own athletics site's and MaxPreps' JV roster page, each row's blanks filled from the other), in the varsity roster's
+ * order and words, less the players on the varsity roster the page shows above it, with the JV players' own recruiting
+ * pages (data/player-accounts.json, on the rows as src/store/players/rosters.ts serves them) linked as the varsity
+ * roster links its players', and the youth clubs a public page ties them to (data/<sport>/clubs.json `jvAffiliations`,
+ * in the varsity roster's club-line words). JV players stay apart from varsity otherwise: nothing here feeds the
+ * varsity roster or the commitments, which are built from the varsity rosters alone.
  *
- * The freshman roster section (buildTeamFreshmanRosterView) is the same view one level down: the school's freshman
- * list from src/store/levels/freshman-rosters.ts, less the players on the varsity and JV rosters above it, in sections by
+ * The freshman roster section (buildTeamFreshmanRosterView) is the same view one level down: the school's freshman list
+ * from src/store/levels/freshman-rosters.ts, less the players on the varsity and JV rosters above it, in sections by
  * the school's own freshman team where it fields two (Mitty's "Freshman A" and "Freshman B"). Its rows link the
- * players' own recruiting pages where data/player-accounts.json has them; no club line (clubs.json ties JV players only).
+ * players' own recruiting pages where data/player-accounts.json has them; no club line (clubs.json ties JV players
+ * only).
  *
  * SERVER-ONLY: reads src/store/levels/jv-rosters, which imports the data files.
  */
@@ -75,13 +76,16 @@ export interface LevelRosterView {
    */
   other: { words: string; url: string | null; count: number; shown: 'fuller' | 'tie' | 'chose' } | null;
   /**
-   * Players the source lists who are on a roster above: not repeated (src/store/levels/jv-rosters.ts). For the JV, the varsity
-   * roster; for the freshman team, the varsity and JV rosters.
+   * Players the source lists who are on a roster above: not repeated (src/store/levels/jv-rosters.ts). For the JV, the
+   * varsity roster; for the freshman team, the varsity and JV rosters.
    */
   onVarsity: number;
   /** The platforms the rows' profile links go to, for the footnote ("SportsRecruits"); [] when none. */
   profilePlatforms: string[];
-  /** When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, whose players no full round has searched for one by one (Saint Francis' girls soccer freshmen were, on 2026-12-22). */
+  /**
+   * When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, whose players no full round has
+   * searched for one by one (Saint Francis' girls soccer freshmen were, on 2026-12-22).
+   */
   profilesCheckedOn: string | null;
   /** A later day some JV profiles were added without a full round, or null. */
   profilesAddedOn: string | null;
@@ -92,7 +96,10 @@ export function buildTeamJvRosterView(slug: TeamSlug): LevelRosterView | null {
   return squadView(slug, 'jv', getJvRoster(slug));
 }
 
-/** The freshman roster section for a registry school, or null when no source lists its freshman players (or the build has no freshman level). */
+/**
+ * The freshman roster section for a registry school, or null when no source lists its freshman players (or the build
+ * has no freshman level).
+ */
 export function buildTeamFreshmanRosterView(slug: TeamSlug): LevelRosterView | null {
   return squadView(slug, 'freshman', getFreshmanRoster(slug));
 }

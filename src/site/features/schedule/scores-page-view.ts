@@ -1,7 +1,7 @@
 /**
- * The date bar of the score pages (app/scores/[date]/page.tsx, `/schedule`, and `/` where home is Scores: src/catalog/sports/home.ts)
- * and the day's count in words.
- * Pure: the page passes every game date, the selected day and `getToday()`.
+ * The date bar of the score pages (app/scores/[date]/page.tsx, `/schedule`, and `/` where home is Scores:
+ * src/catalog/sports/home.ts) and the day's count in words. Pure: the page passes every game date, the selected day and
+ * `getToday()`.
  */
 
 import { gameWord } from '../../words/form-words';

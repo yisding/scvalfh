@@ -33,13 +33,12 @@ export interface OutsideTournamentProps {
   bracket?: React.ReactNode;
   /** The leagues' sections, drawn after the tournament's. */
   children?: React.ReactNode;
-  className?: string;
 }
 
-export function OutsideTournament({ view, id, bracket, children, className }: OutsideTournamentProps) {
+export function OutsideTournament({ view, id, bracket, children }: OutsideTournamentProps) {
   return (
     <>
-      <section id={id} aria-labelledby={`${id}-heading`} className={['sx-section', className].filter(Boolean).join(' ')}>
+      <section id={id} aria-labelledby={`${id}-heading`} className="sx-section">
         <SectionHeader id={`${id}-heading`} kicker={view.name} meta={view.dates} />
         <div id={`${id}-games`} className="sx-target">
           {bracket ? (

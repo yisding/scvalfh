@@ -22,8 +22,6 @@ import { spaced } from '../ui/spaced';
  */
 export interface PageHeaderProps {
   title: React.ReactNode;
-  /** Appended inside the h1 as sr-only text (e.g. " — scores, standings and the CCS playoff picture"). */
-  srTitle?: string;
   /** Score pages (home included): the h1 is sr-only and the header renders nothing visible. */
   titleHidden?: boolean;
   /** ONE plain line under the title (team: "SCVAL De Anza"). Not prose, not a list of facts. */
@@ -38,23 +36,10 @@ export interface PageHeaderProps {
   stamp?: boolean;
   /** The page's controls (ScopeBar, tabs), rendered under the header. */
   children?: React.ReactNode;
-  className?: string;
-  /**
-   * @deprecated accepted until pages migrate; rendered as a plain 14px line UNDER the title (never a
-   * kicker above it). It is still drawn because /clubs/[slug] passes its only link back to /clubs here.
-   */
-  eyebrow?: React.ReactNode;
-  /** @deprecated accepted until pages migrate; rendered as a plain 14px line. */
-  description?: React.ReactNode;
-  /** @deprecated accepted until pages migrate. */
-  aside?: React.ReactNode;
-  /** @deprecated accepted until pages migrate. */
-  asideClassName?: string;
 }
 
 export function PageHeader({
   title,
-  srTitle,
   titleHidden = false,
   meta,
   figures,
@@ -62,33 +47,21 @@ export function PageHeader({
   lead,
   stamp = false,
   children,
-  className,
-  eyebrow,
-  description,
-  aside,
-  asideClassName,
 }: PageHeaderProps) {
   if (titleHidden) {
     return (
       <>
-        <h1 className="sr-only">
-          {title}
-          {srTitle ? <span className="sr-only">{srTitle}</span> : null}
-        </h1>
+        <h1 className="sr-only">{title}</h1>
         {children}
       </>
     );
   }
   return (
-    <header className={['sx-pagehead', lead ? 'sx-teamhead' : null, className].filter(Boolean).join(' ')}>
+    <header className={['sx-pagehead', lead ? 'sx-teamhead' : null].filter(Boolean).join(' ')}>
       {lead}
-      <h1 className="m-0 text-h1 text-ink">
-        {title}
-        {srTitle ? <span className="sr-only">{srTitle}</span> : null}
-      </h1>
+      <h1 className="m-0 text-h1 text-ink">{title}</h1>
       {end ? <div className="sx-pagehead-end">{end}</div> : null}
       {meta || stamp ? (
-        // A <div>, not a <p>: un-migrated pages still pass a paragraph of their own as `meta`.
         <div className="sx-pagehead-meta">
           {/* Spaced: the line is a flex row, which draws no space between its items (src/site/ui/spaced.ts). */}
           {spaced(meta)}
@@ -106,9 +79,6 @@ export function PageHeader({
           ))}
         </dl>
       ) : null}
-      {eyebrow ? <p className="sx-dateline">{eyebrow}</p> : null}
-      {description ? <p className="sx-dateline">{description}</p> : null}
-      {aside ? <div className={asideClassName}>{aside}</div> : null}
       {children}
     </header>
   );

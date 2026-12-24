@@ -3,7 +3,6 @@
  * src/store/clubs/clubs.ts.
  */
 
-import { dateWithYear } from '../../../core/dates';
 import { listWords, plural } from '../../../core/words';
 import {
   CLUB_REGIONS,
@@ -34,7 +33,10 @@ export interface ClubIndexRow {
   href: string;
   /** The display name. */
   name: string;
-  /** The full name (only when a short name is displayed) and the city: "San Francisco Youth Field Hockey Club · San Francisco". */
+  /**
+   * The full name (only when a short name is displayed) and the city: "San Francisco Youth Field Hockey Club · San
+   * Francisco".
+   */
   subline: string | null;
   current: number;
   /** Earlier, or listed without a date that makes them current. */
@@ -45,7 +47,8 @@ export interface ClubIndexRow {
   schools: string[];
   /**
    * The club's teams in each NCVA event the build shows ('21 teams in the NCVA Girls Power League 2025-26'), added by
-   * /clubs in volleyball's build (src/site/features/club-season/club-league-view.ts clubIndexLeagueLines); absent in every other.
+   * /clubs in volleyball's build (src/site/features/club-season/club-league-view.ts clubIndexLeagueLines); absent in
+   * every other.
    */
   league?: string[];
 }
@@ -69,13 +72,21 @@ export interface ClubsIndexView {
   researched: boolean;
   /** The regions that have a club, in CLUB_REGIONS order; clubs in getClubs() order (DESIGN §17.5). */
   regions: ClubRegionGroup[];
-  /** The searched areas (src/store/clubs/clubs.ts SEARCHED_REGIONS) with no club, as headings: ['Peninsula', 'Central Coast']. */
+  /**
+   * The searched areas (src/store/clubs/clubs.ts SEARCHED_REGIONS) with no club, as headings: ['Peninsula', 'Central
+   * Coast'].
+   */
   regionsWithoutClubs: string[];
   /** "This list has no club based on the Peninsula or the Central Coast."; null when every area has one. */
   regionsWithoutClubsSentence: string | null;
-  /** Regions that hold a club but were not searched for clubs (not in SEARCHED_REGIONS; `elsewhere` apart), as headings. */
+  /**
+   * Regions that hold a club but were not searched for clubs (not in SEARCHED_REGIONS; `elsewhere` apart), as headings.
+   */
   regionsNotSearched: string[];
-  /** "The Sacramento area and the North State were not searched for every club, so other clubs may be based there."; null when there is none. */
+  /**
+   * "The Sacramento area and the North State were not searched for every club, so other clubs may be based there.";
+   * null when there is none.
+   */
   regionsNotSearchedSentence: string | null;
   /** The tracked rosters: rosters.json's teams, 49 today. */
   trackedTeams: number;
@@ -84,11 +95,6 @@ export interface ClubsIndexView {
   schoolCount: number;
   clubCount: number;
   clubsWithPlayers: number;
-  /**
-   * "Oct 3, 2026": the file's capturedAt, the day of the first sweep. A later sweep added ties
-   * without moving it (data/field-hockey/clubs.json notes[5]), so the page does not date the checks by it.
-   */
-  capturedOn: string;
   /**
    * The club seasons a "current" tie comes from: the file's roster season and the one before it,
    * "2025-26 or 2026-27" for "26-27" (notes[3]).
@@ -176,7 +182,6 @@ export function buildClubsIndexView(): ClubsIndexView {
     schoolCount,
     clubCount: clubs.length,
     clubsWithPlayers: withPlayers.length,
-    capturedOn: dateWithYear(file.capturedAt),
     currentSeasons: currentSeasons(file.season),
   };
 }

@@ -11,8 +11,8 @@ import { getPastMissing } from '../../../../store/tournaments/past-results';
 import type { ArchiveSeriesGroup } from './tournaments-view';
 
 /**
- * The archive's part of the tournaments index (DESIGN §44, §58.3), what /club-results showed until it moved here: last
- * season's editions by where they are played (Northern California, Southern California, the national events), newest
+ * The archive's part of the tournaments index (DESIGN §44, §58.3), where /club-results redirects: last season's
+ * editions by where they are played (Northern California, Southern California, the national events), newest
  * first in each, each with its dates, its size, its champions, the teams of clubs on this site and how they finished,
  * and its divisions' links; the clubs with teams in it, each linked to its club page's results; the events whose last
  * edition published no results we could find; how the results were gathered. Then (MoreResultsSection) the

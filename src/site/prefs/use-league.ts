@@ -6,7 +6,7 @@ import { ALL_LEAGUES, LEAGUE_KEY, PREFS_RESTAMP, REGION_KEY, REGION_OF, STAMPLES
 import { PINNED_TEAM_KEY } from './pinned-team-script';
 import type { LeagueId, RegionId } from '../../model/ids';
 
-import { UNAVAILABLE, notifyStore, subscribeStore, useIsHydrated, useStoredValue, writeStored } from './local-store';
+import { notifyStore, subscribeStore, useIsHydrated, writeStored } from './local-store';
 
 /**
  * The remembered league and region, the client half (DESIGN §15.3, §24.3).
@@ -17,24 +17,20 @@ import { UNAVAILABLE, notifyStore, subscribeStore, useIsHydrated, useStoredValue
  * server snapshot of `null` (league) and `'norcal'` (region), so the hydrating render matches the
  * static HTML exactly and React re-renders once afterwards. Neither hook reads storage for the value:
  * the stamp has already applied the precedence (a stored league beats a stored region beats a pin),
- * and reading storage here would be a second, drifting copy of it (design-review UI §5).
+ * and reading storage here would be a second, drifting copy of it.
  *
  * The league is WRITTEN only by `setLeague` (a home scope chip, a "Show <SHORT> here" button) and
  * by pinning a team (`usePinnedTeam().pin`); the region by `setRegion` (the region switcher) and by
  * `setLeague`, which writes the league's region alongside it. Following a URL or a link-mode chip
- * never writes either. This module is the region's whole client state: the RegionSwitcher lives in
- * the existing LeagueSwitcher.tsx, so the toggle adds no client module (first-load JS, DESIGN §24.3).
+ * never writes either. This module is the region's whole client state, and RegionSwitcher lives in
+ * LeagueSwitcher.tsx: the toggle is no client module of its own (first-load JS, DESIGN §24.3).
  */
-
-export type LeagueFocus = 'panel' | 'card';
 
 export interface EffectiveLeague {
   /** The effective league, or null (none stored, `'all'`, before hydration, or JS-free render). */
   league: LeagueId | null;
   /** false during SSR and the hydrating render. Buttons that write stay disabled until true. */
   ready: boolean;
-  /** false when localStorage threw: switching still works for this page view, nothing is saved. */
-  available: boolean;
 }
 
 export interface EffectiveRegion {
@@ -42,8 +38,6 @@ export interface EffectiveRegion {
   region: RegionId;
   /** false during SSR and the hydrating render. The region buttons stay disabled until true. */
   ready: boolean;
-  /** false when localStorage threw: switching still works for this page view, nothing is saved. */
-  available: boolean;
 }
 
 function readStamp(): LeagueId | null {
@@ -85,36 +79,14 @@ function subscribe(onChange: () => void): () => void {
 export function useEffectiveLeague(): EffectiveLeague {
   const league = useSyncExternalStore(subscribe, readStamp, () => null);
   const ready = useIsHydrated();
-  const available = useStoredValue(LEAGUE_KEY) !== UNAVAILABLE;
-  return { league, ready, available };
+  return { league, ready };
 }
 
 /** The effective region, read from the `<html data-region>` stamp (server snapshot `'norcal'`). */
 export function useEffectiveRegion(): EffectiveRegion {
   const region = useSyncExternalStore<RegionId>(subscribe, readRegionStamp, () => STAMPLESS_REGION);
   const ready = useIsHydrated();
-  const available = useStoredValue(REGION_KEY) !== UNAVAILABLE;
-  return { region, ready, available };
-}
-
-/**
- * Move focus after a write (WCAG 2.4.3), one frame after the attribute changed so the target is
- * rendered: `'panel'` → the league panel's header `#league-<id>`, `'card'` → `#my-team-heading`.
- * `SectionHeader` puts the id on its wrapper and takes no tabIndex prop, so the wrapper is given
- * `tabindex="-1"` here (programmatically focusable, still out of the tab ring).
- */
-export function focusAfterWrite(focus: LeagueFocus | undefined, leagueId: LeagueId | null): void {
-  if (!focus) return;
-  const id = focus === 'card' ? 'my-team-heading' : leagueId ? `league-${leagueId}` : null;
-  if (!id) return;
-  const run = () => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-    el.focus();
-  };
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
-  else run();
+  return { region, ready };
 }
 
 /** Stamp `<html data-league>` (or remove it for `'all'`) without writing storage. */
@@ -141,7 +113,8 @@ function stampRegion(region: RegionId): void {
 
 /**
  * A league's region, from the prefs script's `window.__sxRegionOf` (the one copy of the map; no
- * client module imports src/catalog/leagues/leagues). null for `'all'`, an unknown id, or when the script never ran.
+ * client module imports src/catalog/leagues/leagues.ts). null for `'all'`, an unknown id, or when the script never
+ * ran.
  */
 function regionOfLeague(id: LeagueId | typeof ALL_LEAGUES | null): RegionId | null {
   if (id === null || id === ALL_LEAGUES) return null;
@@ -159,23 +132,20 @@ function regionOfLeague(id: LeagueId | typeof ALL_LEAGUES | null): RegionId | nu
  * Remember a league (or `'all'`): sets/removes `html[data-league]` AND, for a league, sets/removes
  * `html[data-region]` from that league's region in the same tick, so the scope stylesheet swaps the
  * panels and the region at once (pinning a SoCal team from the NorCal view never leaves the page
- * with its league panel inside a hidden region: design-review UI §5). Then writes `scvalfh.league`
- * and, for a league, `scvalfh.region`, which notifies every subscriber; and only then, with
- * `opts.focus`, moves focus to the new panel's header (`'panel'`) or the My-team header (`'card'`).
- * Without `opts.focus` focus is left where it is (the scope chips keep it; they stay rendered).
- * `'all'` leaves the region alone: the All chip means every league of the region on screen.
+ * with its league panel inside a hidden region). Then writes `scvalfh.league` and, for a league,
+ * `scvalfh.region`, which notifies every subscriber. Focus is left where it is: the scope chips stay
+ * rendered. `'all'` leaves the region alone: the All chip means every league of the region on screen.
  *
  * Works with storage blocked: the stamps are made before the writes, and a failed write only means
  * nothing is remembered (re-running the prefs script here would read empty storage and undo them).
  */
-export function setLeague(id: LeagueId | typeof ALL_LEAGUES, opts?: { focus?: LeagueFocus }): void {
+export function setLeague(id: LeagueId | typeof ALL_LEAGUES): void {
   const region = regionOfLeague(id);
   stampLeague(id);
   if (region !== null) stampRegion(region);
   // Notifies every subscriber (after the stamps, so they read the new attributes).
   writeStored(LEAGUE_KEY, id);
   if (region !== null) writeStored(REGION_KEY, region);
-  focusAfterWrite(opts?.focus, id === ALL_LEAGUES ? null : id);
 }
 
 /**
@@ -200,9 +170,8 @@ function restamp(): void {
  * choice, and the prefs script treats a stored `'all'` as "never derive a league from the pin". With
  * the key removed, the stored region decides, and the pinned team's league comes back as soon as the
  * reader returns to its region: pin Leigh (BVAL), tap SoCal, tap NorCal, and the BVAL panel is back,
- * also after a reload (review 2026-10-06; tests/site/prefs/use-league-region.test.ts). A league of the chosen
- * region is kept, and an explicit `'all'` is never touched (it stamps no league, so nothing is
- * dropped).
+ * also after a reload (tests/site/prefs/use-league-region.test.ts). A league of the chosen region is
+ * kept, and an explicit `'all'` is never touched (it stamps no league, so nothing is dropped).
  *
  * Then, only when every write succeeded, the prefs script re-stamps from storage, so the pin-derived
  * league reappears by the script's one precedence rather than a second copy of it here, and the store

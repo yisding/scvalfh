@@ -1,11 +1,10 @@
 /**
- * `src/site/shared/brackets/PlayoffBracket.tsx` rendered (the first render test of the live CCS bracket, plan
- * final-06, 2026-10-30), on the 2025 championship rebuilt on 2026's dates with 2025's seeds
- * (tests/fixtures/ccs/bracket-2025.ts): the seed digits, the `TBD` and `Winner of 1 v 8` slots, the winner's
- * 600-weight line with its 2px `--sx-text` inset rule, every named game card's link to its game page, and
- * what an unplayed card says (date and time or "time TBA", the location without MaxPreps' "@ ", the Tickets
- * and NFHS stream pills). The component reads the registry through src/store/season/ for the mascot tiles; nothing
- * here depends on the bundled snapshot's games.
+ * `src/site/shared/brackets/PlayoffBracket.tsx` rendered, on the 2025 championship rebuilt on 2026's dates with 2025's
+ * seeds (tests/fixtures/ccs/bracket-2025.ts): the seed digits, the `TBD` and `Winner of 1 v 8` slots, the winner's
+ * 600-weight line with its 2px `--sx-text` inset rule, every named game card's link to its game page, and what an
+ * unplayed card says (date and time or "time TBA", the location without MaxPreps' "@ ", the Tickets and NFHS stream
+ * pills). The component reads the registry through src/store/season/ for the mascot tiles; nothing here depends on the
+ * bundled snapshot's games.
  */
 
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -41,7 +40,7 @@ const GAMES = ccsGames2025();
 const SEEDS = ccsSeeds2025();
 
 function render(path: BracketPath): string {
-  return renderToStaticMarkup(createElement(PlayoffBracket, { path, headingLevel: 'h4' }));
+  return renderToStaticMarkup(createElement(PlayoffBracket, { path }));
 }
 
 function paths(games: Game[], seeds = SEEDS): BracketPath[] {
@@ -100,7 +99,7 @@ describe('PlayoffBracket on the 2025 championship', () => {
     expect(text, COMPONENT).toContain('Final');
   });
 
-  it('marks the winner’s line data-won and the other data-lost, and nothing else (spec §5.6): no inline style, no star', () => {
+  it('marks the winner’s line data-won and the other data-lost, and nothing else: no inline style, no star', () => {
     // Seven games, one winner and one loser each.
     expect(html.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-won=""/g)?.length, COMPONENT).toBe(7);
     expect(html.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-lost=""/g)?.length, COMPONENT).toBe(7);
@@ -181,7 +180,8 @@ describe('PlayoffBracket before the games exist', () => {
     const text = textOf(html);
     const upcoming = ties(html).filter((t) => t.startsWith('" data-state="upcoming"'));
     expect(upcoming, COMPONENT).toHaveLength(2);
-    // The round's heading carries the day; the cell carries the time where a score will be (never a score, never a dash).
+    // The round's heading carries the day; the cell carries the time where a score will be (never a score, never a
+    // dash).
     expect(text, COMPONENT).toContain(`Quarterfinals, ${shortDate(requireCcs().keyDates.quarterfinals)}`);
     const cellOf = (g: Game) => upcoming.find((t) => t.includes(gameHref(g)))!;
     expect(cellOf(ticketed), COMPONENT).toContain('<span class="sx-num sx-tie-time" aria-hidden="true">4:00 PM</span>');

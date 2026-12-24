@@ -1,6 +1,6 @@
 /**
- * The roster's disagreements as the list states them: where a source differs from the value shown, the line says what each
- * says (DESIGN §9: trust comes from showing the disagreement, not from silently picking a side).
+ * The roster's disagreements as the list states them: where a source differs from the value shown, the line says what
+ * each says (DESIGN §9: trust comes from showing the disagreement, not from silently picking a side).
  */
 
 import { PROFILE_HOSTS } from '../../../domain/players/player-profile';
@@ -114,7 +114,10 @@ export interface RosterConflictLine {
    * from `source`, `other` is what the list shows, and `listWords` names that list.
    */
   listOverruled: boolean;
-  /** true where the list of record names the player twice: `other` is what its other row says, and `listWords` names the list. */
+  /**
+   * true where the list of record names the player twice: `other` is what its other row says, and `listWords` names the
+   * list.
+   */
   listTwice: boolean;
   listWords: string | null;
 }

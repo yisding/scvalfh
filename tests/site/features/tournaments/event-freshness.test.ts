@@ -1,9 +1,9 @@
 /**
- * "New scores are in" (DESIGN §35.7; src/site/features/tournaments/event/freshness-poll.ts, EventFreshness.tsx): ncfh.net sends no
- * ETag or Last-Modified, so the poll compares the scores stamp every festival page prints (`data-fest-stamp`, the
- * committed file's fetchedAt) instead. Here: the stamp is on the rendered pages, including the one polled, and the
- * poll, driven with a fake fetch, clock and tab, asks the right page, says so once on a change and otherwise keeps
- * quiet, and never polls when it cannot tell.
+ * "New scores are in" (DESIGN §35.7; src/site/features/tournaments/event/freshness-poll.ts, EventFreshness.tsx):
+ * ncfh.net sends no ETag or Last-Modified, so the poll compares the scores stamp every festival page prints
+ * (`data-fest-stamp`, the committed file's fetchedAt) instead. Here: the stamp is on the rendered pages, including the
+ * one polled, and the poll, driven with a fake fetch, clock and tab, asks the right page, says so once on a change and
+ * otherwise keeps quiet, and never polls when it cannot tell.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -81,7 +81,8 @@ function fakeBrowser(bodies: Array<string | Error>, visible = true) {
 describe('the scores stamp on the pages', () => {
   it('every festival page prints the stamp of the results, the polled page included', async () => {
     expect(FRESHNESS_URL).toBe('/tournaments/festival/2026/clubs');
-    // A literal in the import-free leaf: the festival's club index under its edition's base (src/domain/tournaments/editions.ts).
+    // A literal in the import-free leaf: the festival's club index under its edition's base
+    // (src/domain/tournaments/editions.ts).
     expect(FRESHNESS_URL).toBe(freshnessUrl(FESTIVAL_EVENTS.festival.base));
     const clubs = renderToStaticMarkup(await ClubsPage());
     const hub = renderToStaticMarkup(await FestivalPage());

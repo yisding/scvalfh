@@ -16,9 +16,9 @@ import { LEAGUES_PROPER, isIndependentLeague } from '../../../../catalog/leagues
 import { ordersByRecord } from '../../../../domain/standings/order';
 
 /**
- * /standings — "Where does everyone stand?" (DESIGN §15.2, §15.7, §33): every division of every league as a COMPACT
- * table. Per region, a grid of leagues (`sx-auto`): a league with several divisions takes a whole row and sets them side
- * by side, a single-division one takes one column. How the order is worked out is on /about, linked once at the end.
+ * /standings — "Where does everyone stand?" (DESIGN §15.2, §33): every division of every league as a COMPACT table. Per
+ * region, a grid of leagues (`sx-auto`): a league with several divisions takes a whole row and sets them side by side,
+ * a single-division one takes one column. How the order is worked out is on /about, linked once at the end.
  *
  * Anchors resolve with no JavaScript: `#ccs`/`#ncs`/`#ns`/`#ss`/`#sds` (an empty marker at the top of each section's
  * first league), every league id, every division id, and `#norcal`/`#socal` (the region wrappers, DESIGN §24.3: a
@@ -26,37 +26,14 @@ import { ordersByRecord } from '../../../../domain/standings/order';
  * division id equals its league id (PCAL, EAL) has ONE element carrying the id.
  *
  * Heading outline: h1, then each league an h2 (its short name, with "Full standings" to its own page), then each
- * division an h3 inside its strip (omitted for a single-division league). Static: nothing from `Date.now()`.
+ * division an h3 inside its strip (omitted for a single-division league). A league whose schools are not all in its
+ * section (the EAL) or whose name could be mistaken (the Sunset) carries its membership note under its table.
+ *
+ * Static: nothing from `Date.now()`.
  */
 const BY_RECORD = LEAGUES_PROPER.length > 0 && LEAGUES_PROPER.every((l) => ordersByRecord(l.rules));
 const ORDERED_ON = BY_RECORD ? 'league record' : 'points (3 a win, 1 a tie)';
 
-/**
- * /standings — "Where does everyone stand?" (DESIGN §15.2, §15.7, §33): every division of every
- * league as a COMPACT table (place, team, W-L-T, Pts, and Last 5 where the table is wide enough).
- *
- * Layout. Under the title: the league row (anchor tabs, the region switch, the short "Updated"
- * stamp). Then, per region, a grid of leagues (`sx-auto`: one column on a phone, two from 768, three
- * at 1280). A league with several divisions takes a whole row and sets its divisions side by side,
- * each under its own strip; a single-division league takes one column, so three of them sit in one
- * row at 1280. Nothing is stretched across the page and no row ends in a blank third.
- *
- * Anchors keep resolving with no JavaScript and no redirect: `#de-anza` and `#el-camino` are real
- * elements here, as are `#ccs`/`#ncs`/`#ns`/`#ss`/`#sds` (an empty marker at the top of each section's
- * first league), every league id and every division id, and `#norcal`/`#socal` (the region wrappers,
- * DESIGN §24.3: a deep link into the hidden region opens it,
- * src/site/prefs/league-scope-css.ts). A single-division league whose division id equals its
- * league id (PCAL, EAL) has ONE element carrying the id; every id on the page is unique.
- *
- * Heading outline: h1, then each league an h2 (its short name, with "Full standings" to the league's
- * own page), then each division an h3 inside its strip (omitted for a single-division league). A
- * league whose schools are not all in its section (the EAL) or whose name could be mistaken (the
- * Sunset) carries its membership note under its table. A division with no ladder line (the EAL)
- * draws none.
- *
- * How the order is worked out is on /about; this page links it once, at the end.
- * Static: no search params, nothing derived from `Date.now()`.
- */
 export function standingsMetadata(): Metadata {
   const { leaders, throughDate } = buildStandingsOverviewView();
   const summary = leaders

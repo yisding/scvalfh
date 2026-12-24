@@ -26,13 +26,7 @@ export interface DivisionRowModel {
   href: string;
   /** 'U19'. */
   short: string;
-  /** 'U-19 Girls 11v11'. */
-  name: string;
   format: string;
-  teams: number;
-  pools: number;
-  finals: number;
-  games: number;
   /** '6 pools · 32 teams · 24 of 80 games final'. */
   facts: string;
   hasBracket: boolean;
@@ -73,10 +67,6 @@ export interface HubViewModel {
   dates: string;
   /** 'Day 2 of 3 · 143 of 295 games final' / 'Final results' / 'Starts Thu Nov 26, 8:00 AM ET'. */
   status: string;
-  complete: boolean;
-  /** 'Thu 3:42 PM ET · 12:42 PM PT'. */
-  stamp: string;
-  fetchedAt: string;
   resultsUrl: string;
   infoUrl: string;
   /** Every team, for the hidden "Your teams" cards. */
@@ -119,19 +109,17 @@ export function divisionRows(m: EventModel): DivisionRowModel[] {
       slug: d.slug,
       href: divisionHref(d.slug, m.base),
       short: d.short,
-      name: d.name,
       format: d.format,
-      teams,
-      pools: d.pools.length,
-      finals,
-      games: games.length,
       facts: [plural(teams, 'team'), plural(d.pools.length, 'pool'), `${finals} of ${plural(games.length, 'game')} final`].join(' · '),
       hasBracket: games.some((g) => g.kind === 'placement'),
     };
   });
 }
 
-/** The California clubs' teams, Northern then Southern: by this site's club region where it has the club, else the curated flag. */
+/**
+ * The California clubs' teams, Northern then Southern: by this site's club region where it has the club, else the
+ * curated flag.
+ */
 export function californiaGroups(m: EventModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): CaliforniaGroupModel[] {
   const groups: CaliforniaGroupModel[] = [
     { id: 'norcal', heading: 'Northern California', clubs: [] },
@@ -158,8 +146,8 @@ function californiaClub(m: EventModel, club: FestivalClub, info: ReturnType<Site
 }
 
 export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo): HubViewModel {
-  const { tournament, games, teams, fetchedAt } = m.file;
-  const { text, complete } = statusLine(m);
+  const { tournament, games, teams } = m.file;
+  const { text } = statusLine(m);
   const { latest, next } = latestAndNext(m.file);
   const slotOf = (startUtc: string | null): SlotModel<GameRowModel> | null => {
     if (!startUtc) return null;
@@ -175,9 +163,6 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
     venue: (tournament.venues ?? [tournament.venue]).map((v) => v.name).join(' and '),
     dates: dateSpan(tournament.startDate, tournament.endDate),
     status: text,
-    complete,
-    stamp: stampWords(fetchedAt),
-    fetchedAt,
     resultsUrl: tournament.resultsUrl,
     infoUrl: tournament.infoUrl,
     cards: teams.map((t) => cardOf(m, t.id)),
@@ -194,12 +179,7 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
 
 /** The chrome every page of an event shares: the event's name, where and when, and how fresh its scores are. */
 export interface EventChromeModel {
-  name: string;
-  place: string;
-  dates: string;
   stamp: string;
-  /** The committed file's fetchedAt: when the scores were last checked. */
-  fetchedAt: string;
   /** A stamp of the results alone (festivalResultsStamp), printed as `data-fest-stamp` for the freshness poll. */
   resultsStamp: string;
   resultsUrl: string;
@@ -210,11 +190,7 @@ export interface EventChromeModel {
 export function buildChrome(m: EventModel): EventChromeModel {
   const { tournament, fetchedAt } = m.file;
   return {
-    name: tournament.name,
-    place: eventPlace(tournament),
-    dates: dateSpan(tournament.startDate, tournament.endDate),
     stamp: stampWords(fetchedAt),
-    fetchedAt,
     resultsStamp: festivalResultsStamp(m.file),
     resultsUrl: tournament.resultsUrl,
     complete: statusLine(m).complete,

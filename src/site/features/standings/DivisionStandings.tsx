@@ -7,11 +7,10 @@ import MissingResultsBanner from './MissingResultsBanner';
 import StandingsNotes from './StandingsNotes';
 import { collectStandingsNotes } from './standings-table/notes';
 import StandingsTable from './standings-table/StandingsTable';
-import type { StandingsTableProps } from './standings-table/types';
 import type { DivisionView } from './division/division-view';
 
 /**
- * One division's section on a league's standings (DESIGN §15.7, §33), in this order: the h2
+ * One division's section on a league's standings (DESIGN §33), in this order: the h2
  * (the division: "De Anza"), the league's health note, the ONE-line missing-results link, the table,
  * the dagger's footnote when a counted score came from si.com, then the division's notes as a plain
  * list and its source links. The `id` is the `#<division>` anchor target; `html { scroll-padding-top }`
@@ -24,9 +23,8 @@ import type { DivisionView } from './division/division-view';
  * not current to the league's latest game day (a league game was played with no score yet, or an
  * official result is missing). A table that is up to date says nothing.
  *
- * ONE table (the foundation's responsive one, `data-full`, capped at 47rem): which columns show is
- * the table's own width's business, so there is no phone/desktop twin. It is passed `notes="none"`;
- * its division-specific notes are collected here once and go into the list below it.
+ * ONE table (StandingsTable's `full` variant): which columns show is the table's own width's business, so
+ * there is no phone/desktop twin. The notes its rows need are collected here and go into the list below it.
  *
  * Qualification is in the table: the labelled green line. A league with no postseason (the Sunset)
  * says so in one line under its table, from config, with its source.
@@ -37,34 +35,15 @@ export interface DivisionStandingsProps {
   showHealth?: boolean;
   /** The first section of its column: 20px above instead of 40px. */
   first?: boolean;
-  className?: string;
 }
 
-export function DivisionStandings({ view, showHealth = false, first = false, className }: DivisionStandingsProps) {
-  const table: Omit<StandingsTableProps, 'variant' | 'className'> = {
-    division: view.division,
-    rows: view.rows,
-    gdDomain: view.gdDomain,
-    caption: view.caption,
-    footnotes: view.footnotes,
-    ...(view.sourceUrl ? { sourceUrl: view.sourceUrl } : {}),
-    notes: 'none',
-    context: view.context,
-    // GP is drawn only while some team still has league games to play.
-    columns: ['gp'],
-    // The dagger marks a row only in a `full` division (DATA-SOURCES §2): elsewhere MaxPreps differs for a
-    // known reason, which the notes state instead of a mark on every row.
-    flaggedSlugs: view.comparison.flag ? view.mismatches.map((m) => m.slug) : [],
-    ...(view.berthRuleAfter === undefined ? {} : { berthRuleAfter: view.berthRuleAfter }),
-  };
-  // `footnotes` go last in the notes, so they are left out of the table's own list here.
+export function DivisionStandings({ view, showHealth = false, first = false }: DivisionStandingsProps) {
+  const differing = view.mismatches.map((m) => m.slug);
   // A team the comparison list below already names (it prints its items unless MaxPreps agrees)
   // keeps only that sentence: the table's mismatch line would repeat it in other words.
-  const { specific } = collectStandingsNotes({
-    ...table,
-    variant: 'desktop',
-    footnotes: [],
-    statedElsewhere: view.comparison.agreement ? [] : view.mismatches.map((m) => m.slug),
+  const tableNotes = collectStandingsNotes({
+    rows: view.rows,
+    statedElsewhere: view.comparison.agreement ? [] : differing,
   });
   // Not current to the latest game day: something was played, or was due, that the table lacks.
   const behind = view.throughDate !== null && (view.pendingLeagueGames > 0 || view.missing.length > 0);
@@ -74,7 +53,7 @@ export function DivisionStandings({ view, showHealth = false, first = false, cla
       id={view.division}
       aria-labelledby={`${view.division}-heading`}
       data-first={first ? '' : undefined}
-      className={['sx-section', className].filter(Boolean).join(' ')}
+      className="sx-section"
     >
       <SectionHeader
         id={`${view.division}-heading`}
@@ -84,12 +63,23 @@ export function DivisionStandings({ view, showHealth = false, first = false, cla
       />
       {showHealth ? <LeagueHealthNote leagueId={view.leagueId} className="mb-3" /> : null}
       <MissingResultsBanner text={view.missingBanner} targetId={view.missingId} className="mb-2" />
-      <StandingsTable {...table} variant="desktop" />
+      <StandingsTable
+        variant="full"
+        division={view.division}
+        rows={view.rows}
+        caption={view.caption}
+        context={view.context}
+        // The † marks a row only in a division whose MaxPreps table should equal ours (`reportedTrust: 'full'`,
+        // division/comparison.ts): elsewhere it differs for a known reason, which the notes state instead of a mark on
+        // every row.
+        flaggedSlugs={view.comparison.flag ? differing : []}
+        berthRuleAfter={view.berthRuleAfter}
+      />
       {view.backfillFootnote ? <p className="sx-note">{view.backfillFootnote}</p> : null}
       <StandingsNotes
         divisionLabel={view.label}
         rows={view.rows}
-        tableNotes={specific}
+        tableNotes={tableNotes}
         mismatches={view.mismatches}
         comparison={view.comparison}
         missingId={view.missingId}

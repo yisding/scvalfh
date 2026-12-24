@@ -1,10 +1,10 @@
 /**
- * "Live" on the tournament pages (src/site/features/tournaments/event/live-window.ts, LiveWords.tsx, EventLiveWindow.tsx; owner
- * decision 2026-12-03): a game the feed has in progress is called live only while the event's 10-minute refreshes are
- * running (src/domain/tournaments/event-crons.ts shortRefreshWindows), by the reader's clock. Here: the clock, driven with a
- * fake browser; that every live word and in-progress score ships hidden behind `data-fest-live-only`, beside the words
- * that stand without it; that the stylesheet shows one or the other; and that the committed events, once over, carry
- * no clock and no live word at all.
+ * "Live" on the tournament pages (src/site/features/tournaments/event/live-window.ts, LiveWords.tsx,
+ * EventLiveWindow.tsx): a game the feed has in progress is called live only while the
+ * event's 10-minute refreshes are running (src/domain/tournaments/event-crons.ts shortRefreshWindows), by the reader's
+ * clock. Here: the clock, driven with a fake browser; that every live word and in-progress score ships hidden behind
+ * `data-fest-live-only`, beside the words that stand without it; that the stylesheet shows one or the other; and that
+ * the committed events, once over, carry no clock and no live word at all.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

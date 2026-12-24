@@ -6,8 +6,8 @@ import { getToday } from '../../src/store/season/snapshot';
 import { HOME_IS_SCORES } from '../../src/catalog/sports/home';
 
 /**
- * `/schedule` — the Scores page for today's Pacific date (DESIGN §33; src/site/features/schedule/ScoreDay.tsx): the page
- * `/` renders in every build whose home is Scores. In the volleyball build, while `/` is the club season's home
+ * `/schedule` — the Scores page for today's Pacific date (DESIGN §33; src/site/features/schedule/ScoreDay.tsx): the
+ * page `/` renders in every build whose home is Scores. In the volleyball build, while `/` is the club season's home
  * (src/catalog/sports/home.ts; DESIGN §40), it is the score view's own address, with the first-visit block "Find your
  * team" that `/` carries elsewhere. A league's whole season is `/schedule/<league>`.
  *
@@ -21,11 +21,11 @@ export function generateMetadata(): Metadata {
 
 export default async function SchedulePage() {
   if (HOME_IS_SCORES) return <ScoreDay date={getToday()} />;
-  // While `/` is the club season's home this is today's score view's one address, and the first-visit block comes
-  // with it (DESIGN §40). Only the volleyball build has that home (src/catalog/sports/home.ts throws in a build with no club season's
-  // hub), and the block is imported inside a branch the bundler folds on the literal, so its script stays out of
-  // `/schedule` in every build whose home is Scores, which never renders it (tests/site/prefs/home-switch.test.ts holds the import;
-  // the budget row is above the leak's weight).
+  // While `/` is the club season's home this is the one address of today's score view, and the first-visit block
+  // comes with it (DESIGN §40). Only the volleyball build has that home (src/catalog/sports/home.ts throws in a build
+  // with no club season's hub), and the block is imported inside a branch the bundler folds on the literal, so its
+  // script stays out of `/schedule` in every build whose home is Scores, which never renders it
+  // (tests/site/prefs/home-switch.test.ts holds the import: `/schedule`'s budget is too wide to catch the leak).
   if (process.env.SCVAL_SPORT === 'volleyball') {
     const { default: ScheduleFindYourTeam } = await import('../../src/site/features/home/ScheduleFindYourTeam');
     return <ScoreDay date={getToday()} before={<ScheduleFindYourTeam />} />;

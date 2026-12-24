@@ -1,7 +1,7 @@
 /**
- * A side's box score in a sport with one line per player and no goalkeepers: a column's kinds, and the builder that lays a
- * sport's two tables (basketball.ts, volleyball.ts) over the entries. Two tables of at most five columns each, so they fit
- * 320px without a scroller (DESIGN §10.8).
+ * A side's box score in a sport with one line per player and no goalkeepers: a column's kinds, and the builder that
+ * lays a sport's two tables (basketball.ts, volleyball.ts) over the entries. Two tables of at most five columns each,
+ * so they fit 320px without a scroller (DESIGN §10.8).
  */
 
 import type { StatColumn, StatRow, StatTable } from '../../../shared/players/stat-table';
@@ -46,9 +46,9 @@ export interface LineBox {
 }
 
 /**
- * One of a side's tables: every player the coach entered a line for, in the sport's order (then MaxPreps'), the same in both
- * tables. Unlike a goals sport's scoring table, a player with a line of zeros stays: they played, and a 0-for-4 night is
- * part of the box score.
+ * One of a side's tables: every player the coach entered a line for, in the sport's order (then MaxPreps'), the same in
+ * both tables. Unlike a goals sport's scoring table, a player with a line of zeros stays: they played, and a 0-for-4
+ * night is part of the box score.
  */
 export function lineTable(box: Entries, spec: readonly BoxColumn[], order: LineBox['order']): StatTable | null {
   const tracked = new Set<string>(box.tracked.field);

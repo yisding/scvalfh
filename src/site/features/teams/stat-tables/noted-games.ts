@@ -1,7 +1,7 @@
 /**
- * Goals, assists and saves a coach wrote in MaxPreps' game note rather than on the stats sheet. The store adds them to the
- * MaxPreps numbers (src/domain/players/note-stats.ts); here every line they changed is marked, and each noted game is
- * listed with the note as written, so a reader can tell the two sources apart.
+ * Goals, assists and saves a coach wrote in MaxPreps' game note rather than on the stats sheet. The store adds them to
+ * the MaxPreps numbers (src/domain/players/note-stats.ts); here every line they changed is marked, and each noted game
+ * is listed with the note as written, so a reader can tell the two sources apart.
  */
 
 import { shortDate } from '../../../../core/dates';

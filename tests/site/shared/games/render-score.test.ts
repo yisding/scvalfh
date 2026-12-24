@@ -176,7 +176,7 @@ describe('§5.2 row 4b — an EAL 1 v 1 win (decider SO, no tally stored)', () =
   });
 
   it('says what SO means in plain words everyone reads (StatusLabel)', async () => {
-    // The decider is no longer an abbreviation with a hidden expansion: the words are the visible
+    // The decider is no abbreviation with a hidden expansion: the words are the visible
     // text, so a screen reader and a sighted reader get the same thing.
     const { StatusLabel } = await import('../../../../src/site/shared/games/StatusLabel');
     const html = renderToStaticMarkup(createElement(StatusLabel, { display: describeGame(eal('W')), showChips: false }));
@@ -448,7 +448,8 @@ describe('chips — league, postseason and source (DESIGN §15.2)', () => {
     expect(tag('ccs', null).postseasonTag).toBe('CCS');
     expect(tag('ccs', null).isNonLeague).toBe(false);
     expect(tag('other', null).postseasonTag).toBeNull();
-    // A league kind always carries its league (src/domain/games/classify.ts); the chip never derives one from the kind string.
+    // A league kind always carries its league (src/domain/games/classify.ts); the chip never derives one from the kind
+    // string.
     expect(tag('scval-crossover', null).postseasonTag).toBeNull();
   });
   it('prints no postseason chip word wider than one line of the 80px lead column (StatusLabel)', () => {
@@ -533,8 +534,7 @@ describe('rendered rows and the scoreboard (GameRow, ScoreBoard: UI pass, league
     const { ScoreBoard } = await import('../../../../src/site/features/game/ScoreBoard');
     const html = renderToStaticMarkup(createElement(ScoreBoard, { game: nonMember() }));
     expect(html, 'src/site/features/game/ScoreBoard.tsx home side').toContain('href="/teams/homestead"');
-    // In the tab order: the pill row above the board is gone (UI refresh, spec 5.3), so the board's
-    // own team links are the keyboard route to each team.
+    // In the tab order: the board's own team links are the keyboard route to each team.
     expect(html).toMatch(/<a class="sx-teamlink"[^>]*href="\/teams\/homestead"/);
     expect(html).not.toContain('tabindex="-1"');
     expect(html.match(/<a\b/g)?.length, 'only the registry side links').toBe(1);
@@ -570,7 +570,8 @@ describe('rendered rows and the scoreboard (GameRow, ScoreBoard: UI pass, league
     });
     const html = renderToStaticMarkup(createElement(GameRow, { game: sb }));
     expect(html, 'src/site/shared/games/GameRow.tsx sentence').toContain('SCVAL league game.');
-    // The link is the game's slug (src/domain/games/game-id.ts gameHref), whatever kind of id it has: never the id itself.
+    // The link is the game's slug (src/domain/games/game-id.ts gameHref), whatever kind of id it has: never the id
+    // itself.
     expect(html, 'src/site/shared/games/GameRow.tsx gameHref').toMatch(/href="\/game\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+-at-[a-z0-9-]+"/);
     expect(html).not.toContain('href="/game/sblive');
     const nl = renderToStaticMarkup(createElement(GameRow, { game: nonMember() }));
@@ -800,7 +801,8 @@ describe('the one game row (GameRow, GameList)', () => {
 
   it('`GameList` wraps its list in `sx-gamelist`, renders rows as <li>, and keeps the order it is given', async () => {
     const { GameList } = await import('../../../../src/site/shared/game-list/GameList');
-    // Each with its own slug, as the snapshot's games have: the link is the slug, and two of these share a day and a pair.
+    // Each with its own slug, as the snapshot's games have: the link is the slug, and two of these share a day and a
+    // pair.
     const a = final(2, 1, { contestId: 'c-a', slug: '2026-09-10-c-a' });
     const b = game({ contestId: 'c-b', slug: '2026-09-20-c-b', dateKey: '2026-09-20', dateLocal: '2026-09-20T15:00:00' });
     const c = game({ contestId: 'c-c', slug: '2026-09-10-c-c', status: 'live' });

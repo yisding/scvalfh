@@ -7,7 +7,7 @@ import MissingValue from '../../ui/MissingValue';
 import TeamMonogram from '../../ui/TeamMonogram';
 
 /**
- * The 2025-26 archive standings table (spec §5.6): the site's plain table (`.sx-table`), final records
+ * The 2025-26 archive standings table: the site's plain table (`.sx-table`), final records
  * only, no form strip: the source carries no game-level data, only a final W-L(-T) line per school.
  *
  * Columns: place, team (logo and name, a link to the team page for a school this site follows),
@@ -19,7 +19,7 @@ import TeamMonogram from '../../ui/TeamMonogram';
  * and a row that has none still shows a dash there. Overall answers to the table's own width
  * (`sx-col-mid`: it is dropped under 20rem, a 320px phone). `place` is the source's own finish order,
  * not a value recomputed by this site; a tied place prints on each row that shares it. With `champion`, the
- * name of each row placed 1st is bold and followed by the plain label "Champion" (it was a card above the table).
+ * name of each row placed 1st is bold and followed by the plain label "Champion".
  */
 
 /** A record the source left out: a dash for the eye, words for a screen reader. */

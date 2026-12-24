@@ -25,7 +25,9 @@ const PLATFORM_WORDS = {
 
 const isSportsRecruits = (host: string) => host === 'sportsrecruits.com' || host.endsWith('.sportsrecruits.com');
 
-/** Which club's own site a URL is on: every club with a website, by clubSiteKey (a host, or a site on a shared host). */
+/**
+ * Which club's own site a URL is on: every club with a website, by clubSiteKey (a host, or a site on a shared host).
+ */
 const CLUB_BY_SITE: ReadonlyMap<string, Club> = new Map(
   getClubs().flatMap((c) => (c.website ? [[clubSiteKey(c.website), c] as const] : [])),
 );
@@ -44,9 +46,9 @@ function outlet(url: string): { label: string; inSentence: string } {
 }
 
 /**
- * A club-site source, relative to the club whose page shows it: this club's own site, another
- * club's (Bridget Schilb's earlier Fly club rests on NorCal Impact's page for her), or a host no
- * club record names (say, Fly's old sanjosefly.com).
+ * A club-site source, relative to the club whose page shows it: this club's own site, another club's
+ * (its page for a player can be the source of her earlier club), or a host no club record names (a
+ * site a club has left).
  */
 function clubSite(url: string, pageClub: Club): { owner: Club | null; roster: boolean } {
   const owner = CLUB_BY_SITE.get(clubSiteKey(url)) ?? null;

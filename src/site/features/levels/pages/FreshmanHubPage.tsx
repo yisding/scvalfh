@@ -23,7 +23,7 @@ import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubPar
  * freshman game (`#<league>`): its latest freshman results and next freshman games, a link to its whole freshman
  * season (`/freshman/<league>`), and its schools with freshman games, each linked to its team page's freshman section.
  *
- * No tables: the site keeps no freshman standings (the owner's decision), so the hub is games and records only. For the
+ * No tables: the site keeps no freshman standings, so the hub is games and records only. For the
  * same reason it is linked from /jv and from every team page with freshman games, not from the top navigation. A build
  * without the level (field hockey, volleyball, the VAL) renders this route as a 404.
  */

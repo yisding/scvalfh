@@ -5,7 +5,9 @@ import { useEffect } from 'react';
 import { pruneFollows } from './follow-script';
 import { useClubFollows } from './use-club-follows';
 
-/** A card as the page carries it: `data-club-card` (the team's current entry) and `data-club-former` (its earlier ones). */
+/**
+ * A card as the page carries it: `data-club-card` (the team's current entry) and `data-club-former` (its earlier ones).
+ */
 export interface PageCard {
   entry: string;
   former: string[];
@@ -20,11 +22,11 @@ function cardsOnPage(): PageCard[] {
 }
 
 /**
- * The effect's rule, with no hook and no DOM, so tests/site/features/club-season/club-follow.test.ts holds its gating: nothing is read or
- * written before the stored list has been read (`ready`) or when storage is unavailable; otherwise the list AS STORED
- * WHEN IT WRITES (`update`, the hook's read-change-write) is pruned against the page's cards and written back only when
- * that changes it. Not the list it rendered with: a follow another tab stored between that render and the effect would
- * be dropped. Returns whether it wrote.
+ * The effect's rule, with no hook and no DOM, so tests/site/features/club-season/club-follow.test.ts holds its gating:
+ * nothing is read or written before the stored list has been read (`ready`) or when storage is unavailable; otherwise
+ * the list AS STORED WHEN IT WRITES (`update`, the hook's read-change-write) is pruned against the page's cards and
+ * written back only when that changes it. Not the list it rendered with: a follow another tab stored between that
+ * render and the effect would be dropped. Returns whether it wrote.
  */
 export function pruneOnPage(state: {
   ready: boolean;
@@ -46,7 +48,8 @@ export function pruneOnPage(state: {
  */
 export function PruneFollows() {
   const { follows, ready, available, update } = useClubFollows();
-  // The list is read again where it is written; `key` runs the effect again whenever the list changes (another tab's write too).
+  // The list is read again where it is written; `key` runs the effect again whenever the list changes (another tab's
+  // write too).
   const key = follows.join(' ');
   useEffect(() => {
     pruneOnPage({ ready, available, cards: cardsOnPage, update });

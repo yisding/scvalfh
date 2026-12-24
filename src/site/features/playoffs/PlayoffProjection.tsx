@@ -20,7 +20,7 @@ import {
 import { splitStatusLabel } from '../../words/status-label';
 
 /**
- * One division's projected CCS qualification (spec §5.6; DESIGN §3.8), for any CCS league: a plain
+ * One division's projected CCS qualification (DESIGN §32.2), for any CCS league: a plain
  * table of who is in, under the division's strip. Rendered only until CCS seeds its field; after
  * that the bracket is the answer and the page draws no projection.
  *
@@ -49,8 +49,6 @@ export interface PlayoffProjectionProps {
    * league's name twice, never a division label for PCAL).
    */
   heading: string;
-  /** @deprecated There is no per-division meter: the labelled line in the table says who is in. Ignored. */
-  meterNote?: string | null;
   /** 'through Sep 29', or 'so far' before this division has a league result. */
   asOfLabel: string;
   /** Deep link to this division's full league table. */

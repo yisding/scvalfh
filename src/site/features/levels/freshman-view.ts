@@ -1,7 +1,8 @@
 /**
  * The freshman level's lists: a team page's "Freshman games" section, a day page's freshman block, each league's part
  * of the /freshman hub, its team index and its calendar at /freshman/<league>. They are the shared lists
- * (level-list-view.ts) over the freshman level; a school or a league with no freshman game is left out, never shown empty.
+ * (level-list-view.ts) over the freshman level; a school or a league with no freshman game is left out, never shown
+ * empty.
  *
  * SERVER-ONLY: reads src/store/levels/freshman, which imports the sport's freshman.json where there is one.
  */
@@ -34,7 +35,7 @@ export function buildTeamFreshmanView(slug: TeamSlug): TeamLevelView | null {
   if (!team || !entry) return null;
   const games = getFreshmanGamesForTeam(slug);
   if (games.length === 0) return null;
-  return { teamName: team.name, ...teamList(FRESHMAN, games, team.id), maxprepsUrl: entry.maxprepsScheduleUrl };
+  return { ...teamList(FRESHMAN, games, team.id), maxprepsUrl: entry.maxprepsScheduleUrl };
 }
 
 /** One day's freshman games; with `league`, only those with a side in that league. */

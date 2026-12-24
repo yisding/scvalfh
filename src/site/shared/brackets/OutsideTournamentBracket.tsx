@@ -20,12 +20,11 @@ export interface OutsideTournamentBracketProps {
   basis: string;
   /** The document the pairings come from, when there is one. */
   source?: { label: string; url: string } | null;
-  className?: string;
 }
 
-export function OutsideTournamentBracket({ view, name, idPrefix, basis, source, className }: OutsideTournamentBracketProps) {
+export function OutsideTournamentBracket({ view, name, idPrefix, basis, source }: OutsideTournamentBracketProps) {
   return (
-    <div id={`${idPrefix}-bracket`} className={['sx-target', className].filter(Boolean).join(' ')}>
+    <div id={`${idPrefix}-bracket`} className="sx-target">
       <BracketView division={view.division} label={`${name} bracket`} anchorPrefix={`${idPrefix}-`} />
       <p className="sx-note">
         {basis}

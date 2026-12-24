@@ -22,6 +22,7 @@ import type { CrossCheckGroup } from './views/cross-check';
  * column repeated it and made the table wider than a 320px screen. A plain `.sx-table` (untinted
  * head over the ink rule, DESIGN §33), no box around it.
  */
+
 /**
  * A row's field name in this sport's words: src/domain/standings/cross-check.ts names the scored columns 'league goals
  * for' / 'league goals against', which a basketball or volleyball page prints with its own unit ('league points

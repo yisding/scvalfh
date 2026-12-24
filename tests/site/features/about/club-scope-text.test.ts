@@ -1,9 +1,8 @@
 /**
- * The club season's scope and "not affiliated" text (docs/design/club-season-plan.md,
- * item 8; DESIGN §42.4): on the volleyball build the NCVA, USA Volleyball and TM2Sign join the "Unofficial, not
- * affiliated" text, and the scope note, the site description and /about say the site also follows the club season.
- * Every other build's text stays word for word what it was, which this suite pins sport by sport (each build is its
- * own module graph, so each is imported fresh under its SCVAL_SPORT).
+ * The club season's scope and "not affiliated" text (DESIGN §42.4): on the volleyball build the NCVA, USA Volleyball
+ * and TM2Sign join the "Unofficial, not affiliated" text, and the scope note, the site description and /about say the
+ * site also follows the club season. Every other build's text has none of it, which this suite pins word for word,
+ * sport by sport (each build is its own module graph, so each is imported fresh under its SCVAL_SPORT).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -41,7 +40,7 @@ async function load(sport: string) {
 }
 
 const CLUB_WORDS = /NCVA|USA Volleyball|TM2Sign|club season|Power League|clubs/;
-/** Every other build's text and markup as it was before item 8, before the club season (review S6). */
+/** Every other build's text and markup, with no club season in it. */
 const BEFORE = (
   JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/club-scope-text-before.json'), 'utf8')) as {
     builds: Record<string, { SOURCE_LINE: string; SITE_DESCRIPTION: string; SITE_SCOPE_NOTE: string; disclaimer: string; notAffiliated: string | null }>;
@@ -61,21 +60,20 @@ describe('the volleyball build', () => {
     expect(site.SOURCE_LINE).toBe(
       'Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
     );
-    // One "or", before the last name (review S6).
+    // One "or", before the last name.
     expect(site.SOURCE_LINE.match(/\bor\b/g)).toHaveLength(1);
     expect(disclaimer).toMatch(/, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign\. Records are computed/);
     expect(notAffiliated).toContain(
       'MaxPreps, Sports Illustrated, the Northern California Volleyball Association (NCVA), USA Volleyball and TM2Sign; none of them endorses or operates this site.',
     );
     expect(notAffiliated).toContain('On the club season pages, the NCVA’s own results and standings are the source of truth');
-    // Club names appear on its pages, so the marks are the clubs' too (review S6).
+    // Club names appear on its pages, so the marks are the clubs' too.
     expect(notAffiliated).toContain('All team names, colors and marks belong to their respective schools and clubs.');
   });
 
   it('says in the scope note, the description and /about that the site also follows the club season', async () => {
     const { site, scope } = await load('volleyball');
-    // The schools' part (since 2026-12-13 the whole CCS, the AAA and the independents) still ends with its opponents
-    // sentence; the club season follows it.
+    // The schools' part ends with its opponents sentence; the club season follows it.
     expect(site.SITE_SCOPE_NOTE).toMatch(
       /^Covers the CIF Central Coast Section \(.*\)[^.]*\. Other teams appear only as opponents\. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public\.$/,
     );
@@ -84,7 +82,7 @@ describe('the volleyball build', () => {
     expect(site.SITE_DESCRIPTION).toMatch(
       /independents\. Also the club season, the NCVA’s Girls Power League\. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial\.$/,
     );
-    // True whatever the month (review S6): no cadence (the league is read only in its window), and nothing promised
+    // True whatever the month: no cadence (the league is read only in its window), and nothing promised
     // "in full".
     expect(site.SITE_DESCRIPTION).not.toMatch(/twice daily|daily|hourly|in full/);
     expect(site.SITE_SCOPE_NOTE).not.toMatch(/in full/);
@@ -98,7 +96,7 @@ describe('the volleyball build', () => {
 
 describe('every other build is unchanged', () => {
   for (const sport of ['field-hockey', 'soccer', 'basketball', 'val-soccer']) {
-    it(`${sport}: no club season, and its text and markup byte for byte as before the club season (review S6)`, async () => {
+    it(`${sport}: no club season, and its text and markup byte for byte the pinned ones`, async () => {
       const { site, disclaimerHtml, notAffiliatedHtml, disclaimer, scope, notAffiliated } = await load(sport);
       const before = BEFORE[sport];
       expect(site.CLUB_SEASON_BODIES).toEqual([]);

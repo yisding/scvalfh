@@ -17,7 +17,6 @@ export interface TeamGameModel {
   number: string;
   kind: FestivalGame['kind'];
   status: FestivalGame['status'];
-  startUtc: string;
   /** 'Thu'. */
   day: string;
   /** '8:00 AM'. */
@@ -62,7 +61,6 @@ export function teamGame(m: EventModel, game: FestivalGame, teamId: string): Tea
     number: game.number,
     kind: game.kind,
     status: game.status,
-    startUtc: game.startUtc,
     day: weekdayET(game.startUtc),
     time: clockET(game.startUtc),
     when: whenET(game.startUtc),

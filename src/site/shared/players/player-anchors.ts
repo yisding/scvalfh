@@ -34,7 +34,10 @@ function nameSlug(name: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-/** The grade and position(s) the team page's roster prints for a player ("Senior", "Forward / Midfield"), only those it has. */
+/**
+ * The grade and position(s) the team page's roster prints for a player ("Senior", "Forward / Midfield"), only those it
+ * has.
+ */
 export function playerFacts(p: Pick<MergedPlayer, 'grade' | 'positions' | 'positionsInWords'>): string[] {
   const facts: string[] = [];
   if (p.grade !== null) facts.push(gradeWord(p.grade));
@@ -43,13 +46,19 @@ export function playerFacts(p: Pick<MergedPlayer, 'grade' | 'positions' | 'posit
   return facts;
 }
 
-/** A row's position(s) in the site's words: MaxPreps' codes, or a school list's own words read through the same vocabulary. */
+/**
+ * A row's position(s) in the site's words: MaxPreps' codes, or a school list's own words read through the same
+ * vocabulary.
+ */
 export function rowPositionWords(p: Pick<MergedPlayer, 'positions' | 'positionsInWords'>): string | null {
   if (p.positions.length === 0) return null;
   return p.positionsInWords ? (positionFromText(p.positions.join(' / ')) ?? p.positions.join(' / ')) : positionWords(p.positions);
 }
 
-/** What a stat line joined to a varsity roster row reads from it: the row's `id`, its grade and position, and the name it shows. */
+/**
+ * What a stat line joined to a varsity roster row reads from it: the row's `id`, its grade and position, and the name
+ * it shows.
+ */
 export interface RosterEntry {
   anchor: string;
   facts: string[];

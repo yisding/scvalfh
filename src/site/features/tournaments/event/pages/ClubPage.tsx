@@ -27,9 +27,9 @@ import { eventModel } from '../model/build-model';
 
 /**
  * /tournaments/<series>/<edition>/clubs/<club>: one club at a live event (DESIGN §35, §37), what a parent juggling
- * several teams on twelve fields needs. A Follow-all control, a summary of every team (pool, record, place, next game or
- * last result), every game of every team merged by day and time, then one section per team: its games, its pool table
- * with the club's teams marked, and where its final pool place sends it.
+ * several teams on twelve fields needs. A Follow-all control, a summary of every team (pool, record, place, next game
+ * or last result), every game of every team merged by day and time, then one section per team: its games, its pool
+ * table with the club's teams marked, and where its final pool place sends it.
  *
  * One static page per club (src/store/tournaments/live-event-files.ts festivalClubSlugs). A club that is also a club
  * page on this site (data/field-hockey/clubs.json) links to it, and a curated club to its national page (DESIGN §59).

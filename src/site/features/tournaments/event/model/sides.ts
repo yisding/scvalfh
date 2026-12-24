@@ -1,7 +1,7 @@
 /**
  * The two sides of a game: who plays, who holds the place now, or the slot alone, by how far the source pool has got. A
- * placement game level at the end is "Tied — shoot-out" with no winner where the event's rules send it to one (regs D.4):
- * the feed has no shoot-out field. Held by tests/site/features/tournaments/event-model.test.ts.
+ * placement game level at the end is "Tied — shoot-out" with no winner where the event's rules send it to one (regs
+ * D.4): the feed has no shoot-out field. Held by tests/site/features/tournaments/event-model.test.ts.
  */
 import { ordinal } from '../../../../../core/words';
 import type { FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
@@ -10,7 +10,7 @@ import { teamRef } from './event-model';
 import { poolComplete, poolHasResults, tieAt } from './pools';
 
 /**
- * Where a side of a game stands (spec §6):
+ * Where a side of a game stands:
  * - `team`: a pool game's team, or a placement side TourneyMachine has filled;
  * - `pool-complete`: an unfilled placement side whose source pool has played every game, with one team alone at
  *   that place in the final pool table (no full tie with a neighbour: tieAt);
@@ -28,7 +28,10 @@ export interface SideModel {
   slot: string | null;
   /** What a line prints first: the team's name, else the slot. */
   name: string;
-  /** The score figure for a live or final game (a live game's shows only as its "Live" does: live-window.ts); undefined when there is none to print. */
+  /**
+   * The score figure for a live or final game (a live game's shows only as its "Live" does: live-window.ts); undefined
+   * when there is none to print.
+   */
   score?: string;
   result: 'won' | 'lost' | null;
 }

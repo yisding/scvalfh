@@ -106,7 +106,7 @@ describe('single-division leagues have no division label', () => {
     expect(pcal, 'app/standings/[league]/page.tsx pcal: id').toContain('id="pcal"');
   });
 
-  it('never calls a team of a league with no documents "official" when it has no results (EAL, D23)', async () => {
+  it('never calls a team of a league with no documents "official" when it has no results (EAL)', async () => {
     // The all-2026-10-02 corpus does not fetch the EAL, so all six EAL rows have no results.
     const rows = data.getStandings('eal');
     expect(rows.length, 'src/store/season/standings.ts getStandings(eal)').toBe(6);
@@ -124,13 +124,10 @@ describe('single-division leagues have no division label', () => {
     const { collectStandingsNotes } = await import('../../../../src/site/features/standings/standings-table/notes');
     const [first] = data.getStandings('pcal');
     const team = data.getTeamById(first.teamId)!;
-    const { specific } = collectStandingsNotes({
-      division: 'pcal',
+    const notes = collectStandingsNotes({
       rows: [{ team, standing: { ...first, hasReportedResults: false } }],
-      gdDomain: 1,
-      variant: 'desktop',
     });
-    expect(specific, 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes (pcal)').toContain(
+    expect(notes, 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes (pcal)').toContain(
       `${team.name} is in the official PCAL alignment but has no results in the source table — no record is invented for them.`,
     );
   });
@@ -180,7 +177,6 @@ describe('missing official results and postponed rows', () => {
       context: base.context,
       missing: [row('missing', '2026-09-09'), row('postponed', '2026-09-16')],
       backfilledGames: 0,
-      gdDomain: 10,
       throughDate: '2026-09-30',
       leagueFinals: 10,
       pendingLeagueGames: 0,
@@ -375,7 +371,7 @@ describe('status chips, rank rule and level reason (UI pass, from config)', () =
   });
 });
 
-describe('OG card rows (standings-view.ts leaderClause over standings-page-view.ts leaderLine: the root and /standings cards)', () => {
+describe('OG card rows (leader-lines.ts leaderClause over standings-page-view.ts leaderLine: the root and /standings cards)', () => {
   const SV = 'src/site/features/standings/leader-lines.ts leaderClause';
   it('names each division leader with points, co-leaders capped at two', () => {
     const row = (id: string) => {
@@ -387,10 +383,8 @@ describe('OG card rows (standings-view.ts leaderClause over standings-page-view.
     expect(row('bval'), `${SV}: OG BVAL`).toBe('Mt. Hamilton: Christopher 6 pts · Santa Teresa: Prospect & Westmont 6 pts');
     expect(row('pcal'), `${SV}: OG PCAL`).toBe('Stevenson 18 pts');
     const line = (names: string[]) => ({
-      division: 'de-anza',
       heading: null,
-      teams: names.map((name) => ({ name, record: '4-0-0', pts: 12 })),
-      tiedAtTop: names.length > 1,
+      teams: names.map((name) => ({ name, pts: 12 })),
     });
     expect(view.leaderClause([line(['A', 'B', 'C', 'D'])]), `${SV}: OG co-leaders`).toBe('A & B +2 12 pts');
     expect(view.leaderClause([line(['A', 'B'])]), `${SV}: OG co-leaders`).toBe('A & B 12 pts');
@@ -426,7 +420,7 @@ describe('the preseason notice (standings-page-view.ts buildNotice, DESIGN §8)'
   });
 });
 
-describe('the ladder line (standings-view.ts ladderLineAfter)', () => {
+describe('the ladder line (ladder-line.ts ladderLineAfter)', () => {
   const LL = 'src/site/features/standings/ladder-line.ts ladderLineAfter';
   const rows = (...places: Array<number | null>) =>
     places.map((place) => ({ ranked: place !== null, place: place ?? 0 }));
@@ -441,7 +435,7 @@ describe('the ladder line (standings-view.ts ladderLineAfter)', () => {
   });
 });
 
-describe('Southern California tables (standings-view.ts, DESIGN §24.5)', () => {
+describe('Southern California tables (division/division-view.ts, DESIGN §24.5)', () => {
   const SV = 'src/site/features/standings/division/division-view.ts';
 
   it('a ‘site’ league says the order is this site’s points, never that its rules require it', () => {
@@ -473,7 +467,7 @@ describe('Southern California tables (standings-view.ts, DESIGN §24.5)', () => 
     );
     const html = await renderLeague('sunset');
     expect(html, 'src/site/features/standings/DivisionStandings.tsx Sunset: no Left/Max').not.toMatch(/>Left<\/th>|>Max<\/th>/);
-    // No column legend any more (DESIGN §33): neither column exists, so nothing explains them.
+    // No column legend (DESIGN §33): neither column exists, so nothing explains them.
     expect(textOf(html)).not.toMatch(/\bLEFT\b|\bMAX\b/);
     // No postseason: one line under the table, from config, with its source; whose order it is, once.
     expect(textOf(html)).toContain(sunset.noPostseason!.note);
@@ -502,7 +496,7 @@ describe('Southern California tables (standings-view.ts, DESIGN §24.5)', () => 
     const text = textOf(await renderLeague('north-county'));
     expect(text).toContain('MaxPreps publishes no table for this division, so there is nothing to compare these records with.');
     expect(text).not.toMatch(/at-large|automatic qualifier|lowest-seeded|eliminat/i);
-    // With no MaxPreps table, no "MaxPreps’ table leaves out" line (review 2026-10-06): the six Valley
+    // With no MaxPreps table, no "MaxPreps’ table leaves out" line: the six Valley
     // slugs stay in maxprepsMissing for the count invariant, and the no-table sentence alone speaks.
     expect(valley.comparison.leftOut, `${SV} Valley leftOut`).toEqual([]);
     expect(text).not.toMatch(/MaxPreps’ table leaves out (Escondido|Mission Hills|Sage Creek|San Pasqual|Vista|Westview)\./);

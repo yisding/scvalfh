@@ -1,9 +1,9 @@
 /**
- * A live event's view builders (src/site/features/tournaments/event/*-view.ts and model/; DESIGN §35) over the committed
- * data/field-hockey/festival.json and the festival's clubs in national-clubs.json, and over copies of the file edited in memory: what a
- * pool table ranks, who fills a placement game's side at each stage of its source pool, how a level placement
- * game reads, which slot is "latest" and which "up next" (from statuses, never the clock), how clubs group, and
- * the clock words.
+ * A live event's view builders (src/site/features/tournaments/event/*-view.ts and model/; DESIGN §35) over the
+ * committed data/field-hockey/festival.json and the festival's clubs in national-clubs.json, and over copies of the
+ * file edited in memory: what a pool table ranks, who fills a placement game's side at each stage of its source pool,
+ * how a level placement game reads, which slot is "latest" and which "up next" (from statuses, never the clock), how
+ * clubs group, and the clock words.
  *
  * The committed file moves while the event is on (a refresh is a commit), so assertions on it are structural;
  * the stages are pinned on edited copies.
@@ -68,7 +68,7 @@ function finalize(g: FestivalGame, score: [number, number] = [1, 0]): void {
 
 /**
  * Give a pool's teams records that put each alone at its line of TourneyMachine's order (points falling by 3 a
- * place), so a test of a settled place does not hang on today's records, where most places are still level.
+ * place), so a test of a settled place does not hang on the committed records, where most places are level.
  */
 function separate(f: FestivalFile, poolId: string): void {
   const pool = f.divisions.flatMap((d) => d.pools).find((p) => p.id === poolId)!;
@@ -193,7 +193,7 @@ describe('pool tables', () => {
   });
 });
 
-describe('a placement game’s sides (spec §6)', () => {
+describe('a placement game’s sides', () => {
   it('is only the slot before its source pool has a result', () => {
     const m = edited((f) => poolGamesOf(f, SOURCE.poolId).forEach((g) => ((g.status = 'scheduled'), (g.score = null))));
     const side = sidesOf(m, m.file.games.find((g) => g.key === P.key)!)[0];
@@ -300,7 +300,7 @@ describe('the bracket columns', () => {
     expect(bracketColumns(M, u10.key).map((c) => c.title)).toEqual(['Pool A']);
   });
 
-  // Owner decision, 2026-11-26: no knockout bracket; finals between the same places of paired pools, or by place
+  // No knockout bracket: finals between the same places of paired pools, or by place
   // within one pool.
   it('names each Saturday game by the places it draws on', () => {
     const game = (a: number, b: number) => ({ sides: [{ source: { place: a } }, { source: { place: b } }] }) as never;
@@ -314,7 +314,7 @@ describe('the bracket columns', () => {
     ]);
   });
 
-  // Checked against USA Field Hockey, not only TourneyMachine (owner ask, 2026-11-26): the regulations' "crossover
+  // Checked against USA Field Hockey, not only TourneyMachine: the regulations' "crossover
   // competition" and shoot-out (D.4), and Pool Champion medals per pool or per pair of pools (the 2024 recap).
   it('says in words that there is no knockout bracket, what decides a champion, and which pools have no finals', () => {
     expect(buildDivisionView('u19', M)!.finalsSummary).toBe(

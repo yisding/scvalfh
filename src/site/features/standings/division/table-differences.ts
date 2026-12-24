@@ -1,7 +1,7 @@
 /**
- * Where a division's table and MaxPreps' differ, one item per fact: a team's differences together, and a reciprocal place
- * swap (A 1st and B 2nd here, the other way round there) as one item naming both teams. DifferenceSentences.tsx words
- * them.
+ * Where a division's table and MaxPreps' differ, one item per fact: a team's differences together, and a reciprocal
+ * place swap (A 1st and B 2nd here, the other way round there) as one item naming both teams. DifferenceSentences.tsx
+ * words them.
  */
 
 import type { Standing } from '../../../../model/standings';

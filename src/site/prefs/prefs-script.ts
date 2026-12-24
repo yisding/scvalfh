@@ -1,9 +1,8 @@
 /**
- * The remembered league and region, pass one: stamp `<html>` BEFORE first paint (DESIGN §15.3;
- * DESIGN §24.3).
+ * The remembered league and region, pass one: stamp `<html>` BEFORE first paint (DESIGN §15.3, §24.3).
  *
- * A SEPARATE inline `<head>` script, beside the theme stamp and today's pinned-team marker script
- * (src/site/prefs/pinned-team-script.ts, unchanged). It stamps five attributes on `<html>`:
+ * A separate inline `<head>` script, beside the theme stamp and the pinned-team marker script
+ * (src/site/prefs/pinned-team-script.ts). It stamps five attributes on `<html>`:
  *
  * - `data-js`         — always, first: JS is running, so `.sx-js-only` controls (the team finder,
  *                       the scope chips, the region switcher) are shown from the first paint with
@@ -15,10 +14,9 @@
  *                       Absent means NorCal, so a JS-free render, a blocked storage and a first
  *                       visit all read as NorCal and nothing NorCal-only ever has to be stamped.
  * - `data-pin`        — the pinned slug, when it is a known slug.
- * - `data-pin-stale`  — when a pin is stored but is no longer a known slug, so the My-team slot can
- *                       say "That team is no longer in the data" instead of vanishing.
+ * - `data-pin-stale`  — when a pin is stored but is no longer a known slug.
  *
- * The region's precedence (DESIGN §24.3, design-review UI §5): a valid stored league wins and
+ * The region's precedence (DESIGN §24.3): a valid stored league wins and
  * the region is ITS region (so a stored `city` with a stored `norcal` still stamps SoCal: the league
  * is the more specific act); else a valid stored region `scvalfh.region`, with the pin's league as
  * the effective league only when the pin is in that region; else a valid pin (region and league
@@ -29,9 +27,9 @@
  * The script also leaves `window.__sxRegionOf(leagueId)` behind: the ONE copy of the league→region
  * map the client needs. `setLeague` (src/site/prefs/use-league.ts) calls it to stamp `data-region` in
  * the same tick as `data-league`, so pinning a team of the other region never leaves the page with a
- * league panel inside a hidden region; and no client bundle carries the map or imports src/catalog/leagues/leagues
- * (tests/architecture/client-boundary.test.ts). The map ships as `R={"socal":"sunset city north-county
- * metro"}`: only the non-default regions, their leagues space-joined.
+ * league panel inside a hidden region; and no client bundle carries the map or imports
+ * src/catalog/leagues/leagues.ts (tests/architecture/client-boundary.test.ts). The map ships as
+ * `R={"socal":"sunset city north-county metro"}`: only the non-default regions, their leagues space-joined.
  *
  * The generated stylesheet (src/site/prefs/league-scope-css.ts) keys off those attributes, so the
  * right home panel is the one painted first: CLS 0, no reordering, and with JS off or storage
@@ -51,9 +49,9 @@
  * target sits in a block of the other region is also dropped from the URL, so a reload or a shared
  * link opens the region the reader chose. The next fragment navigation (a jump link, back, forward)
  * is a new deep link and removes the attribute (`hashchange`, and `popstate` for Back or Forward
- * across paths, which restores a `:target` without a hashchange). It lives here, not in the switcher's client module,
- * because /teams has no first-load JS to spare (scripts/checks/assert-budgets.ts) and every page already
- * runs this script.
+ * across paths, which restores a `:target` without a hashchange). It lives here, not in the switcher's
+ * client module, because /teams has no first-load JS to spare (scripts/checks/assert-budgets.ts) and
+ * every page already runs this script.
  *
  * The client-side deep link (`data-region-open`, REGION_OPEN). A `<Link>` to another page's fragment
  * (`/leaders#players-socal` on a SoCal team page, `/playoffs#sunset` on /about) is a client-side
@@ -72,8 +70,8 @@
  *
  * The stamp function is also kept on `window[PREFS_RESTAMP]`, so a `storage` event from another tab
  * can re-run EXACTLY this validation (ids, slug map, stale pin, region precedence) instead of a
- * second copy of it. React drops an inline <script> rendered inside <body>, so src/site/shell/RootShell.tsx
- * renders it in <head> with `dangerouslySetInnerHTML`; `<html>` already carries `suppressHydrationWarning`.
+ * second copy of it. React drops an inline <script> rendered inside <body>, so
+ * src/site/shell/RootShell.tsx renders it in <head> with `dangerouslySetInnerHTML`.
  */
 
 import { PINNED_TEAM_KEY } from './pinned-team-script';
@@ -95,8 +93,8 @@ export const REGION_KEY = 'scvalfh.region';
 
 /**
  * The region an absent `data-region` means: NorCal, the first-visit view and the JS-free reading
- * order (src/catalog/leagues/config/sections.ts DEFAULT_REGION, which this client-safe module cannot import; the root layout
- * passes that constant as `defaultRegion` and the script throws at build time if they differ).
+ * order. DEFAULT_REGION in src/catalog/leagues/config/sections.ts, which this client-safe module cannot
+ * import; the root layout passes that constant as `defaultRegion` and the build throws if they differ.
  */
 export const STAMPLESS_REGION = 'norcal';
 

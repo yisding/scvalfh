@@ -1,7 +1,8 @@
 /**
- * Following festival teams (DESIGN §35 §7): the head script (src/site/features/tournaments/event/event-follow-script.ts), run as the
- * browser runs it, in a `node:vm` context with a fake `localStorage` and `<html>`; its size; its agreement with
- * the client's own parser; and the generated stylesheet (src/site/features/tournaments/event/event-follow-css.ts).
+ * Following festival teams (DESIGN §35 §7): the head script
+ * (src/site/features/tournaments/event/event-follow-script.ts), run as the browser runs it, in a `node:vm` context with
+ * a fake `localStorage` and `<html>`; its size; its agreement with the client's own parser; and the generated
+ * stylesheet (src/site/features/tournaments/event/event-follow-css.ts).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -31,9 +32,9 @@ class FakeHtml {
 }
 
 /**
- * The script the root layout ships (src/site/shell/RootShell.tsx), built the same way: the festival's follow stamp and notice
- * close, then Shooting Star Thanksgiving's (DESIGN §37), the National Indoor Tournament Qualifier season's (DESIGN §49.8)
- * and the NFHCA Winter Escape Showcase's (DESIGN §54), from the committed files.
+ * The script the root layout ships (src/site/shell/RootShell.tsx), built the same way: the festival's follow stamp and
+ * notice close, then Shooting Star Thanksgiving's (DESIGN §37), the National Indoor Tournament Qualifier season's
+ * (DESIGN §49.8) and the NFHCA Winter Escape Showcase's (DESIGN §54), from the committed files.
  */
 const CLOSES = eventNoticeCloses(getFestival().tournament);
 const STAR_CLOSES = eventNoticeCloses(getFestival('shootingstar').tournament);
@@ -156,7 +157,7 @@ describe('the head script', () => {
     expect(css).toContain(`html[${FEST_OVER_ATTR}] [data-festival-notice] { display: none; }`);
     const layout = readFileSync(path.join(REPO, 'src', 'site', 'shell', 'RootShell.tsx'), 'utf8');
     // The club league's head script takes the festival's place in the tree (no build has both), so a build with
-    // neither renders the same children as before (DESIGN §41.8).
+    // neither has nothing there (DESIGN §41.8).
     expect(layout).toContain(
       '{HAS_FESTIVAL ? (\n          <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} />\n        ) : HAS_CLUB_LEAGUE ? (\n          <script dangerouslySetInnerHTML={{ __html: CLUB_HEAD_SCRIPT }} />\n        ) : null}',
     );

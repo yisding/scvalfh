@@ -15,20 +15,18 @@ import type { LeagueId, TeamSlug } from '../../model/ids';
  *
  * `prefetch={false}` on every nav link, deliberately. Every route on this site is STATIC, and
  * Next 16's default `auto` prefetches a static route in full — data included — the moment the link
- * enters the viewport. The nav is in the viewport on every page, so the phone that opens the home
- * page and never navigates was pulling 21 route payloads (149 KB transferred, 2.1 MB decoded)
- * on top of a 21 KB document, /schedule's own being 1.28 MB. The framework answer is
- * `partialPrefetching`, which requires `cacheComponents`, which this project keeps off
- * (BUILD-BRIEF). Navigation still fetches on click; what is gone is the speculative download of
- * the whole site from every page.
+ * enters the viewport. The nav is in the viewport on every page, so a phone that opened the home
+ * page and never navigated would pull every section's payload (measured: 21 routes, 149 KB
+ * transferred, on top of a 21 KB document). The framework answer is `partialPrefetching`, which
+ * requires `cacheComponents`, which this project keeps off. Navigation still fetches on click.
  *
- * The price of that is a gap between the tap and the new page (the route payload is fetched on
- * click), and on a slow phone network that gap read as "the tap did not register". So the tapped
+ * The price of that is a gap between the tap and the new page, which on a slow phone network reads
+ * as "the tap did not register". So the tapped
  * item answers at once, in two steps: `:active` greys it under the finger (120ms, --sx-dur-tap),
  * and `useLinkStatus()` marks its label `data-pending`, which globals.css draws exactly like the
  * current item (700, the accent bar), until the route commits. `aria-current` does NOT move early —
  * it describes where the reader IS, and that only changes when the history entry does. A
- * globals.css rule keyed on `nav:has([data-pending])` returns the old item to rest meanwhile, so one
+ * globals.css rule keyed on `nav:has([data-pending])` returns the current item to rest meanwhile, so one
  * item is lit at a time.
  *
  * `useLinkStatus()` only works in a DESCENDANT of the `<Link>` (node_modules/next/dist/docs/
@@ -53,7 +51,10 @@ export interface NavLinkProps {
    * only the path part is compared with the current route.
    */
   href: string;
-  /** 'tab' is the phone-bar item (52px tall, as wide as its word plus a share of the spare width); 'top' is the header link. */
+  /**
+   * 'tab' is the phone-bar item (52px tall, as wide as its word plus a share of the spare width); 'top' is the header
+   * link.
+   */
   variant: 'tab' | 'top';
   label: string;
   /** Visually hidden words after the label (History: ' (2025-26 final standings)'). */
@@ -63,9 +64,9 @@ export interface NavLinkProps {
   /** `{ slug: league }` for every team, so `/teams/<slug>` has a page league. */
   slugLeague?: Readonly<Record<TeamSlug, LeagueId>>;
   /**
-   * Other paths that are this link's own page: `['/']` on the link whose page the home page is (src/catalog/sports/home.ts
-   * homeExact, passed by the server bars). Scores in a build whose home is the score view, Club season in the build
-   * whose home is the club season's hub (DESIGN §40).
+   * Other paths that are this link's own page: `['/']` on the link whose page the home page is
+   * (src/catalog/sports/home.ts homeExact, passed by the server bars). Scores in a build whose home is the score view,
+   * Club season in the build whose home is the club season's hub (DESIGN §40).
    */
   exact?: readonly string[];
 }
@@ -99,8 +100,9 @@ function activeState(
   exact?: readonly string[],
 ): ActiveState {
   const path = pathOf(href);
-  // `exact`: the paths that ARE the link's own page without being its href. The home page is one link's own page;
-  // which one is the build's (src/catalog/sports/home.ts), so the server bars pass it and the link lights on `/` in both bars.
+  // `exact`: the paths that ARE the link's own page without being its href. The home page is one link's own page; which
+  // one is the build's (src/catalog/sports/home.ts), so the server bars pass it and the link lights on `/` in both
+  // bars.
   if (pathname === path || exact?.includes(pathname)) return 'page';
   if (Object.values(leagueHrefs ?? {}).some((h) => h !== undefined && pathOf(h) === pathname)) {
     return 'page';

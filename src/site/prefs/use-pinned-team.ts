@@ -14,19 +14,19 @@ import {
   useStoredValue,
   writeStored,
 } from './local-store';
-import { focusAfterWrite, setLeague, type LeagueFocus } from './use-league';
+import { setLeague } from './use-league';
 
 /**
- * The one optional personalization: pin a team (DESIGN §1 decision 5, §7.12; DESIGN §15.3).
+ * The one optional personalization: pin a team (DESIGN §1 decision 5, §7.12).
  *
  * `localStorage`, no account, no cookie, nothing leaves the browser. `ready` is false until after
  * hydration, so a server-rendered fallback never flashes the wrong state: the caller reserves the
- * card's height and the content swaps once storage has been read — CLS 0 in all three cases
- * (pinned, unpinned, storage blocked).
+ * space and the content swaps once storage has been read — CLS 0 in all three cases (pinned,
+ * unpinned, storage blocked).
  *
- * The pin is mirrored on `<html>` as `data-pin` (the slug) — stamped before first paint by the prefs
- * script (src/site/prefs/prefs-script.ts) and kept in step here — because the score view's
- * scope stylesheet reserves the My-team slot from it.
+ * The pin is mirrored on `<html>` as `data-pin` (the slug), stamped before first paint by the prefs
+ * script (src/site/prefs/prefs-script.ts) and kept in step here: app/globals.css reads it to reveal
+ * the note that another team is chosen (PinControl.tsx) at first paint.
  *
  * Pinning a team ALSO remembers its league (`setLeague(leagueId)`): pinning is one of the three
  * writes DESIGN §15.3 allows. Unpinning leaves the league alone.
@@ -37,17 +37,12 @@ import { focusAfterWrite, setLeague, type LeagueFocus } from './use-league';
  * dismisses it.
  */
 
-export interface PinOptions {
-  /** `'card'` → focus `#my-team-heading`; `'panel'` → the pinned team's league panel header. */
-  focus?: LeagueFocus;
-}
-
 export interface UnpinOptions {
   /**
    * `'auto'` (DESIGN §15.3): one frame later, focus the unpinned team's tile when it is rendered (the
    * first rendered `[data-team-slug="<slug>"]` that is, or contains, a link or button), else
-   * `unpinFallbackTarget()` (the slot's finder, the first-visit finder, or its heading). A function
-   * returns the element to focus instead. Omitted: focus is left alone.
+   * `unpinFallbackTarget()` (the first-visit finder, or its heading). A function returns the element
+   * to focus instead. Omitted: focus is left alone.
    */
   focus?: 'auto' | (() => HTMLElement | null | undefined);
 }
@@ -62,10 +57,10 @@ export interface PinnedTeamState {
   /** A stored slug that is no longer in the snapshot. It has been cleared from storage. */
   stalePin: string | null;
   /**
-   * Pin `slug`; with `leagueId` also remember that league (DESIGN §15.3 write 3). Returns false — and
+   * Pin `slug`; with `leagueId` also remember that league (DESIGN §15.3). Returns false — and
    * changes nothing — when storage is unavailable.
    */
-  pin: (slug: string, leagueId?: LeagueId, opts?: PinOptions) => boolean;
+  pin: (slug: string, leagueId?: LeagueId) => boolean;
   unpin: (opts?: UnpinOptions) => void;
   /** Pin, or unpin when `slug` is already the pin. */
   toggle: (slug: string, leagueId?: LeagueId) => void;
@@ -113,10 +108,9 @@ function isRendered(el: Element): boolean {
 
 /**
  * Whether an unpinned team's tile is close enough to take focus: at least partly inside the current
- * viewport, which holds the My-team card the reader just used. A tile further away (Home's league
- * panel sits ~1,300–1,800px below the My-team card) would drag the page there, so the caller takes
- * `unpinFallbackTarget()` instead — the finder right under the heading the reader just used.
- * Unmeasurable (no `getBoundingClientRect`) counts as near, the old behaviour.
+ * viewport, which holds the control the reader just used. Focus on a tile further away would drag
+ * the page there, so the caller takes `unpinFallbackTarget()` instead. An element that cannot be
+ * measured (no `getBoundingClientRect`) counts as near.
  */
 export function isNearViewport(el: Element): boolean {
   if (typeof el.getBoundingClientRect !== 'function') return true;
@@ -129,17 +123,16 @@ export function isNearViewport(el: Element): boolean {
 /**
  * Where focus goes after an unpin when the team's own tile is not rendered (DESIGN §15.3, WCAG 2.4.3):
  * the first-visit block's finder (`[data-scope="none"]`, shown when no league is remembered); else
- * that block's heading (`#find-your-team`, or its SoCal copy
- * `#find-your-team-socal` if a region block repeats it — whichever is rendered — made programmatically
- * focusable). Every lookup takes the first RENDERED match, so the hidden region's copy is never chosen.
+ * that block's heading, made programmatically focusable (`#find-your-team`, or its SoCal copy
+ * `#find-your-team-socal` where a region block repeats it). Every lookup takes the first RENDERED
+ * match, so the hidden region's copy is never chosen.
  * Used by `focus: 'auto'`.
  */
 export function unpinFallbackTarget(): HTMLElement | null {
   const field = [...document.querySelectorAll<HTMLElement>('[data-scope="none"] input[type="search"]')].find(isRendered);
   if (field) return field;
-  // The heading of the region on screen: NorCal keeps today's id, a SoCal copy of a repeated id
-  // takes the `-socal` suffix (DESIGN §24.3 id rule). `getElementById` alone returns the first
-  // copy, which is display:none in the SoCal view (design-review UI §1), so take the first RENDERED.
+  // The heading of the region on screen: the SoCal copy of a repeated id takes the `-socal` suffix
+  // (DESIGN §24.1, the id suffix rule), and the other region's copy is `display: none`.
   for (const id of ['find-your-team', 'find-your-team-socal']) {
     const heading = document.getElementById(id);
     if (heading && isRendered(heading)) {
@@ -182,17 +175,16 @@ function focusAfterUnpin(slug: string | null, focus: UnpinOptions['focus']): voi
 /**
  * Pin `slug` (the work behind `usePinnedTeam().pin`). Storage is written FIRST: when it throws
  * (a private window, blocked site data) nothing else happens — no `html[data-pin]` stamp, no
- * remembered league, no focus move — and this returns false, so the caller can fall back to a
- * plain team link instead of leaving an empty My-team box with nothing to unpin.
+ * remembered league — and this returns false, so the caller can fall back to a plain team link and
+ * the page never claims a pin it could not store.
  */
-export function pinTeam(slug: string, leagueId?: LeagueId, opts?: PinOptions): boolean {
+export function pinTeam(slug: string, leagueId?: LeagueId): boolean {
   if (!writeStored(PINNED_TEAM_KEY, slug)) return false;
   stampPin(slug);
   setStale(null);
   // writeStored notified before the stamp; notify again so subscribers read the new attribute.
   notifyStore();
   if (leagueId) setLeague(leagueId);
-  focusAfterWrite(opts?.focus, leagueId ?? null);
   return true;
 }
 
@@ -216,10 +208,7 @@ export function usePinnedTeam(knownSlugs?: readonly string[]): PinnedTeamState {
     writeStored(PINNED_TEAM_KEY, null);
   }, [isStale, stored]);
 
-  const pin = useCallback(
-    (slug: string, leagueId?: LeagueId, opts?: PinOptions) => pinTeam(slug, leagueId, opts),
-    [],
-  );
+  const pin = useCallback((slug: string, leagueId?: LeagueId) => pinTeam(slug, leagueId), []);
 
   const unpin = useCallback((opts?: UnpinOptions) => {
     const previous = readStored(PINNED_TEAM_KEY);

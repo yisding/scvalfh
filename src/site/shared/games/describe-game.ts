@@ -10,8 +10,8 @@
  * and the /leaders school boards' goal totals (src/site/features/leaders/school-boards.ts).
  *
  * Deviation from DESIGN §5.2: the data model has no `cancelled` status, because MaxPreps contestState 1 (Deleted) rows
- * are dropped rather than stored (DATA-SOURCES §5.1). The cancelled branch is reachable only if a source adds the status; it
- * is kept so the §5.2 table stays implemented end to end.
+ * are dropped rather than stored (docs/data-sources/scores.md, the `contestState` table). The cancelled branch is
+ * reachable only if a source adds the status; it is kept so the §5.2 table stays implemented end to end.
  */
 
 import { SPORT_TIEBREAK_TAG } from '../../../catalog/sports/deciders';
@@ -87,16 +87,18 @@ export interface GameDisplay {
    * decided the game (SectionConfig.shootout.words through `shootoutPhrases(…).decidedOn`): 'decided
    * on 1 v 1s' for an EAL game (the Northern Section's 1 v 1s, the string StatusLabel has always
    * read). Resolved here, on the server, because StatusLabel is client-safe and cannot read the
-   * registry; the home My-team card carries it through its slim marks. null whenever `deciderTag` is not
-   * the tiebreak tag, so null for every San Diego Section game (its inference is 'unverified').
+   * registry. null whenever `deciderTag` is not the tiebreak tag, so null for every San Diego Section
+   * game (its inference is 'unverified').
    */
   shootoutLabel: string | null;
-  /** '(4–3 SO)', '(4–3 PK)' in the soccer build: a stored tally (today only from the San Diego Section's bracket sheet). */
+  /**
+   * '(4–3 SO)', '(4–3 PK)' in the soccer build: a stored tally (only the San Diego Section's bracket sheet gives one).
+   */
   shootoutText: string | null;
   /**
-   * Non-league carries the word, a 2px rule and (in MarginStrip) an outline column. From
-   * `countsFor` (DESIGN §15.2): a game that counts for no division table and is not a postseason
-   * game. A postseason game carries `postseasonTag` instead.
+   * Non-league carries the word and a 2px rule (DESIGN §5.4): a game that counts for no division
+   * table (`countsFor`) and is not a postseason game. A postseason game carries `postseasonTag`
+   * instead.
    */
   isNonLeague: boolean;
   /** The league chip (`SCVAL`, `BVAL`, …) of a counted game: the league of `countsFor`. null otherwise. */
@@ -107,13 +109,13 @@ export interface GameDisplay {
    */
   postseasonTag: string | null;
   /**
-   * 'si.com' when D2 published si.com's score (`provenance.scores === 'sblive'`): the † marker. 'school site'
-   * for a JV score from a school's own athletics site (src/domain/levels/jv-school-sites.ts), and 'CIF-SDS' for a San Diego
+   * 'si.com' when the site publishes si.com's score (`provenance.scores === 'sblive'`): the † marker. 'school site' for
+   * a JV score from a school's own athletics site (src/domain/levels/jv-school-sites.ts), and 'CIF-SDS' for a San Diego
    * Section playoff score from the Section's bracket sheet (src/ingest/crosscheck/sds-sheet-results.ts), each marked †
    * with its own words (sourceMarkWords).
    */
   sourceMark: SourceMark | null;
-  /** A forfeit is excluded from GF/GA/GD and from MarginStrip; the row prints a dagger. */
+  /** A forfeit is excluded from GF/GA/GD; the row prints a dagger. */
   isForfeit: boolean;
   /** true ⇒ render the two score cells. false ⇒ the time/label takes the column. */
   showScores: boolean;
@@ -257,8 +259,9 @@ export function describeGame(game: Game, perspective?: Perspective | null): Game
         statusLabel: 'SCORE NOT REPORTED',
         statusTone: 'ink-3',
         // A game only the league's schedule has (src/domain/results/fixture-games.ts): no source has listed it at all.
-        // or one recorded from another official source with no score (the fixture ledger’s listings, src/domain/corrections/), whose own note says what is known.
-        // A winner a source names with no score (the fixture ledger’s result, src/domain/corrections/, `goals` null): who won, and from where.
+        // or one recorded from another official source with no score (the fixture ledger’s listings,
+        // src/domain/corrections/), whose own note says what is known. A winner a source names with no score (the
+        // fixture ledger’s result, src/domain/corrections/, `goals` null): who won, and from where.
         note: game.provenance.reportedWinner
           ? reportedWinnerNote(game, game.provenance.reportedWinner.source)
           : !isOfficialContestId(game.contestId) ? UNREPORTED_NOTE : game.official ? OFFICIAL_ONLY_NOTE : 'No source has published the score.',
@@ -325,7 +328,7 @@ export function describeCancelled(game: Game, note: string | null = null): GameD
  * true when a game's status label IS its own clock time ("4:00 PM", "TIME TBA") — every
  * scheduled game. A row, a card, a log line or the scoreboard that already prints the time then
  * has nothing left to say in the status slot but the NL tag; printing the label as well read
- * "3:30 PM … 3:30 PM". One definition, so GameRow, GameCard, GameLogRow and ScoreBoard cannot
+ * "3:30 PM … 3:30 PM". One definition, so GameRow, GameLogRow and ScoreBoard cannot
  * drift apart on what counts as "a time".
  */
 export function statusLabelIsTime(game: Game, statusLabel: string): boolean {

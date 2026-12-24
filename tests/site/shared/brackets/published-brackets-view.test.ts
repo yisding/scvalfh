@@ -1,9 +1,9 @@
 /**
  * src/site/shared/brackets/published-brackets-view.ts: the published brackets as the drawer's rounds, read off the
- * pages the volleyball corpus captured (tests/fixtures/corpus/volleyball-2026-11-14: the CCS championship and three
- * of the CIF State divisions it holds, as they stood on Nov 14, 2026, when the corpus was recaptured with the WCAL
- * and the WBAL). A volleyball build's registry decides which
- * teams are ours, so this file sets the switch before importing anything that reads it (tests/catalog/sports/volleyball.test.ts).
+ * pages the volleyball corpus captured (tests/fixtures/corpus/volleyball-2026-11-14: the CCS championship and three of
+ * the CIF State divisions it holds, as they stood on Nov 14, 2026, when the corpus was recaptured with the WCAL and the
+ * WBAL). A volleyball build's registry decides which teams are ours, so this file sets the switch before importing
+ * anything that reads it (tests/catalog/sports/volleyball.test.ts).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -93,7 +93,7 @@ describe('which brackets are drawn', () => {
   const teamsOf = (v: TournamentBracketsView, id: string) =>
     new Set(v.brackets.find((b) => b.id === id)?.rounds[0].ties.flatMap((t) => t.lines.map((l) => l.name)));
   // A stranger's schools all print by MaxPreps' name; ours print by the registry's, which for Lincoln (in the
-  // volleyball build with the AAA since 2026-12-13) adds the city.
+  // volleyball build, with the AAA) adds the city.
   const byMaxPrepsName = (names: Set<string>) => new Set([...names].map((n) => (n === 'Lincoln SF' ? 'Lincoln' : n)));
 
   it('draws a CIF division with none of ours: the half MaxPreps puts first, the NorCal regional', () => {
@@ -180,10 +180,10 @@ describe('a CCS division', () => {
         { slug: 'milpitas', name: 'Milpitas', seed: 4, score: 2, result: 'lost', open: false },
       ],
     });
-    // The Open Division final was between two WCAL teams, in the registry since 2026-11-14.
+    // The Open Division final was between two WCAL teams, both in the registry.
     expect(bracket('ccs-open-division').rounds[2].ties[0].lines.map((l) => [l.slug, l.name])).toEqual([['saint-francis', 'Saint Francis'], ['mitty', 'Mitty']]);
-    // A school outside the build's leagues prints by MaxPreps' name, with no slug: since 2026-12-13
-    // the whole CCS is in the volleyball build, so it is a CIF State bracket's Sac-Joaquin school.
+    // A school outside the build's leagues prints by MaxPreps' name, with no slug: the whole CCS is in the
+    // volleyball build, so it is a CIF State bracket's Sac-Joaquin school.
     const outside = drawn.brackets.flatMap((b) => b.rounds.flatMap((r) => r.ties.flatMap((t) => t.lines))).find((l) => l.name === 'Nevada Union');
     expect(outside).toMatchObject({ slug: null, name: 'Nevada Union' });
   });

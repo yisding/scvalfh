@@ -1,7 +1,7 @@
 /**
- * One CCS league's block of /playoffs, read from the store and config: each division's qualification table, the league's
- * deciding games and their dates, and its own date on the CCS calendar. The tables' rules are projection-view.ts's and the
- * games' pairings-view.ts's; this module resolves teams and standings for them.
+ * One CCS league's block of /playoffs, read from the store and config: each division's qualification table, the
+ * league's deciding games and their dates, and its own date on the CCS calendar. The tables' rules are
+ * projection-view.ts's and the games' pairings-view.ts's; this module resolves teams and standings for them.
  */
 
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
@@ -100,12 +100,12 @@ export interface LeagueBlock {
     asOf: string;
     projection: DivisionProjection;
   }>;
-  meterNote: string | null;
   pairings: PairingView[];
   pairingDate: string | null;
   /**
-   * The too-early sentence (src/domain/standings/picture.ts) while the league's table may not speak for its postseason yet
-   * (src/store/season/postseason.ts isPlayoffPictureReady): /playoffs prints it in place of the qualification tables. Null once it may.
+   * The too-early sentence (src/domain/standings/picture.ts) while the league's table may not speak for its postseason
+   * yet (src/store/season/postseason.ts isPlayoffPictureReady): /playoffs prints it in place of the qualification
+   * tables. Null once it may.
    */
   pictureNote: string | null;
 }
@@ -113,31 +113,19 @@ export interface LeagueBlock {
 export function leagueBlock(summary: LeagueSummary): LeagueBlock {
   const config = getLeague(summary.id);
   const projection = getPlayoffProjection(summary.id);
-  // Each division's automatic places, for the meter note: read with its projection, not carried in the block.
-  const aqPlaces: number[] = [];
-  const divisions = summary.divisions.map((d) => {
-    const facts = ladderFactsFor(d.id);
-    aqPlaces.push(facts.aqPlaces);
-    return {
-      id: d.id,
-      heading: d.heading ?? 'League table',
-      // A single-division league whose division id equals the league id: ONE element carries it.
-      anchor: d.id === summary.id ? undefined : d.id,
-      asOf: asOfPhrase(getLastLeagueResultDate({ division: d.id })),
-      projection: buildDivisionProjection(d.id, d.heading ?? summary.shortName, projectionRows(projection, d.id), facts),
-    };
-  });
-  const aqs = [...new Set(aqPlaces)];
-  const meterNote =
-    divisions.length > 1 && aqs.length === 1 && aqs[0] > 0
-      ? `${aqs[0]} per division qualify automatically.`
-      : null;
+  const divisions = summary.divisions.map((d) => ({
+    id: d.id,
+    heading: d.heading ?? 'League table',
+    // A single-division league whose division id equals the league id: ONE element carries it.
+    anchor: d.id === summary.id ? undefined : d.id,
+    asOf: asOfPhrase(getLastLeagueResultDate({ division: d.id })),
+    projection: buildDivisionProjection(d.id, d.heading ?? summary.shortName, projectionRows(projection, d.id), ladderFactsFor(d.id)),
+  }));
   const pairings = pairingViewsFor(summary.id);
   return {
     summary,
     config,
     divisions,
-    meterNote,
     pairings,
     pictureNote: isPlayoffPictureReady(summary.id) ? null : pictureNotYetSentence(summary.shortName),
     // 'Fri Oct 30', or 'Thu Oct 29 – Fri Oct 30' when the games are spread over days (the SCVAL crossovers).

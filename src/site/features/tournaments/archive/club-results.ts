@@ -10,7 +10,6 @@ export interface ClubResultRow {
   key: string;
   edition: string;
   editionHref: string;
-  when: string;
   division: string;
   team: string;
   teamHref: string;

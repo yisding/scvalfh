@@ -12,8 +12,8 @@ import { titleSentence, tournamentLeague, tournamentView } from './tournament-le
 
 /**
  * One league tournament's section of /playoffs (`#mcal`; the VAL's): the whole tournament under prefixed ids
- * (`mcal-bracket`, `mcal-seeds`, `mcal-qf-1`), the title sentence once it is won, why it is the league's postseason, and
- * the link to its own page, /playoffs/<league>, for the rules.
+ * (`mcal-bracket`, `mcal-seeds`, `mcal-qf-1`), the title sentence once it is won, why it is the league's postseason,
+ * and the link to its own page, /playoffs/<league>, for the rules.
  */
 export default function TournamentLeagueSection({ league }: { league: LeagueSummary }) {
   const found = tournamentLeague(league.id);

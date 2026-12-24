@@ -63,10 +63,9 @@ function applyTheme(theme: Theme, followDevice: boolean) {
 export interface ThemeToggleProps {
   /** 'text' (default) is the footer's text button; 'row' is a More-sheet list row (the sheet styles it). */
   face?: 'text' | 'row';
-  className?: string;
 }
 
-export function ThemeToggle({ face = 'text', className }: ThemeToggleProps) {
+export function ThemeToggle({ face = 'text' }: ThemeToggleProps) {
   const hydrated = useIsHydrated();
   const stored = useStoredValue(THEME_STORAGE_KEY);
   const osDark = useSyncExternalStore(subscribeOsScheme, osIsDark, serverOsIsDark);
@@ -80,7 +79,7 @@ export function ThemeToggle({ face = 'text', className }: ThemeToggleProps) {
       data-theme-toggle=""
       disabled={!hydrated}
       onClick={() => applyTheme(next, next === device)}
-      className={['sx-js-only', face === 'text' ? 'sx-textbtn' : null, className].filter(Boolean).join(' ')}
+      className={['sx-js-only', face === 'text' ? 'sx-textbtn' : null].filter(Boolean).join(' ')}
     >
       {next === 'dark' ? 'Dark mode' : 'Light mode'}
     </button>

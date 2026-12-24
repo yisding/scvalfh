@@ -16,15 +16,14 @@ export interface UnbracketedResultsProps {
   view: UnbracketedResultsView;
   /** The league id ('eal'): prefixes each day heading's id, so the ids stay unique on /playoffs. */
   idPrefix: string;
-  className?: string;
 }
 
-export function UnbracketedResults({ view, idPrefix, className }: UnbracketedResultsProps) {
+export function UnbracketedResults({ view, idPrefix }: UnbracketedResultsProps) {
   if (view.empty !== null) {
-    return <p className={['sx-empty', className].filter(Boolean).join(' ')}>{view.empty}</p>;
+    return <p className="sx-empty">{view.empty}</p>;
   }
   return (
-    <div className={className}>
+    <div>
       {view.days.map((day) => (
         <section key={day.dateKey} aria-labelledby={`${idPrefix}-results-${day.dateKey}`}>
           <SectionHeader

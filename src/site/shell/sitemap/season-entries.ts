@@ -1,3 +1,9 @@
+/**
+ * The season's days and games. A date page and a game page take the latest content stamp of the games they are built
+ * from (src/domain/snapshot/content-dates.ts): the pipeline's own `contentChangedAt` where it is set, else MaxPreps'
+ * stamp, and the stamps of the contests that left them (`contentRemovals`: a deleted or moved game changes the pages it
+ * leaves). So a September final stops "changing" twice a day.
+ */
 import {
   gamePageInputs,
   latestContentDate,
@@ -12,13 +18,6 @@ import { getGameDates, getGames, getOfficialFixtures } from '../../../store/seas
 import { getFetchedAt } from '../../../store/season/snapshot';
 import { getContentRemovals } from '../../../store/season/source-report';
 import { entry, type SitemapEntry } from './entry';
-
-/**
- * The season's days and games. A date page and a game page take the latest content stamp of the games they are built from
- * (src/domain/snapshot/content-dates.ts): the pipeline's own `contentChangedAt` where it is set, else MaxPreps' stamp, and
- * the stamps of the contests that left them (`contentRemovals`: a deleted or moved game changes the pages it leaves). So
- * a September final stops "changing" twice a day.
- */
 
 /** Built from the day's varsity and JV games and the games behind an upcoming row's records. */
 export function scoreDayEntries(): SitemapEntry[] {
@@ -52,8 +51,8 @@ export function gameEntries(): SitemapEntry[] {
 }
 
 /**
- * When a JV page last changed: the later of the JV file and the snapshot, since src/store/levels/jv.ts classifies the JV
- * games against the varsity snapshot's games and official fixtures, so either can change the page.
+ * When a JV page last changed: the later of the JV file and the snapshot, since src/store/levels/jv.ts classifies the
+ * JV games against the varsity snapshot's games and official fixtures, so either can change the page.
  */
 export function jvStamp(): Date {
   return new Date(Math.max(Date.parse(getJvFetchedAt()), Date.parse(getFetchedAt())));

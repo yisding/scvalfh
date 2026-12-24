@@ -1,6 +1,6 @@
 /**
- * The words and ids that say which teams a /leaders board covers (DESIGN §24.2, §24.3), from
- * src/catalog/leagues/leagues.ts config, never typed in. The team pages read these too (the Elo disclosure, the
+ * The words and ids that say which teams a /leaders board covers (DESIGN §29, §24.9), from the league
+ * config (src/catalog/leagues/leagues.ts), never typed in. The team pages read these too (the Elo disclosure, the
  * board link's id suffix), so they live apart from the page's assembly.
  */
 
@@ -65,8 +65,6 @@ export interface RegionScope {
   leagues: number;
   independents: number;
   board: BoardScope;
-  /** "NorCal’s five leagues", "SoCal’s four leagues and five independents": a section's scope. */
-  sectionWords: string;
 }
 
 export function regionScope(region: RegionId): RegionScope {
@@ -86,6 +84,5 @@ export function regionScope(region: RegionId): RegionScope {
       leagues: single ?? `all ${numberWord(leagues)} ${config.shortName} leagues${andIndependents}`,
       independents,
     },
-    sectionWords: single ?? `${config.shortName}’s ${numberWord(leagues)} leagues${andIndependents}`,
   };
 }

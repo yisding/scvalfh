@@ -1,12 +1,11 @@
 /**
  * `setRegion` (src/site/prefs/use-league.ts) against the real prefs script (DESIGN §24.3).
  *
- * The 2026-10-06 review found that a NorCal → SoCal → NorCal round trip lost the pinned team's
- * league for good: setRegion wrote `scvalfh.league = 'all'` when the stamped league was in the other
- * region, and the prefs script reads a stored `'all'` as "never derive a league from the pin". It now
- * REMOVES the key, so the stored region decides, and re-runs the script's own precedence. These cases
- * run the exact script string in a `node:vm` context whose `window`, `document` and `localStorage` are
- * the globals use-league.ts reads, then drive `setRegion` the way the region switcher does.
+ * A NorCal → SoCal → NorCal round trip must keep the pinned team's league. When the stamped league is in the other
+ * region, setRegion REMOVES `scvalfh.league`, so the stored region decides, and re-runs the script's own precedence;
+ * writing `'all'` there would lose the league for good, since the prefs script reads a stored `'all'` as "never derive
+ * a league from the pin". These cases run the exact script string in a `node:vm` context whose `window`, `document` and
+ * `localStorage` are the globals use-league.ts reads, then drive `setRegion` the way the region switcher does.
  */
 import vm from 'node:vm';
 

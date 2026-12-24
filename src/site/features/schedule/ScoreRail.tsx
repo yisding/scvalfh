@@ -60,11 +60,9 @@ function LeagueRail({ league }: { league: LeagueSummary }) {
           <StandingsTable
             division={division.division}
             rows={division.rows}
-            gdDomain={0}
             variant="mini"
             caption={division.caption}
             berthRuleAfter={division.ladderLine?.after}
-            notes="none"
           />
         </Fragment>
       ))}
@@ -108,11 +106,9 @@ export function ScoreRail() {
                   <StandingsTable
                     division={division.division}
                     rows={division.rows}
-                    gdDomain={0}
                     variant="mini"
                     caption={division.caption}
                     limit={TOP}
-                    notes="none"
                   />
                 </Fragment>
               ))}

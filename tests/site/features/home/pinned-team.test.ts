@@ -5,8 +5,7 @@
  * - With storage blocked, `pinTeam` changes nothing (no `html[data-pin]`, no remembered league)
  *   and returns false, so the finder never claims a pin it could not store.
  * - After an unpin with "All" remembered, focus goes to the first-visit finder (or its heading),
- *   never `<body>`. The home My-team slot (`.sx-myteam-slot`, `#my-team-heading`) is retired
- *   (DESIGN §33), so nothing here names it.
+ *   never `<body>`.
  * - An element far off screen is not "near": an unpin never jumps the page to it.
  * - After a pin from "Find your team" (which hides the block), focus goes to the team's league tab,
  *   else to the main landmark.

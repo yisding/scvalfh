@@ -1,6 +1,6 @@
 /**
- * src/site/features/playoffs/section-playoffs-view.ts: the San Diego Section's playoffs in words, on each day of its week,
- * with no seed word but the meeting's own name.
+ * src/site/features/playoffs/section-playoffs-view.ts: the San Diego Section's playoffs in words, on each day of its
+ * week, with no seed word but the meeting's own name.
  */
 
 import { describe, expect, it } from 'vitest';

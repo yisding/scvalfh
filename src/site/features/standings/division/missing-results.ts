@@ -1,7 +1,7 @@
 /**
- * The league results a table lacks, in words: past fixtures with no counted result, postponed ones, and the finals whose
- * score came from si.com. A league with no schedule document (`official.mode: 'none'`, the EAL) has only the games
- * MaxPreps marks as its own, so no sentence calls them "official".
+ * The league results a table lacks, in words: past fixtures with no counted result, postponed ones, and the finals
+ * whose score came from si.com. A league with no schedule document (`official.mode: 'none'`, the EAL) has only the
+ * games MaxPreps marks as its own, so no sentence calls them "official".
  */
 import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
 import { monthDay } from '../../../../core/dates';
@@ -20,7 +20,7 @@ export interface MissingRowView {
   matchup: string;
   /** `Sep 4 Hollister at Carmel` — the two above, as one line. */
   text: string;
-  /** `si.com reports A x-y B; not counted: <note>` when si.com has a score D2 did not publish. */
+  /** `si.com reports A x-y B; not counted: <note>` when si.com has a score this site did not publish. */
   sbliveNote: string | null;
   /**
    * The game page when a contest exists (score pending, live, postponed, or any row of a league with

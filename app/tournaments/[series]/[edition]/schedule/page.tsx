@@ -5,8 +5,8 @@ import { festivalKeyOfParams, liveEditionParams } from '../../../../../src/store
 
 /**
  * /tournaments/[series]/[edition]/schedule — every game of a live-family edition by day and time slot, with "Only my
- * teams" (DESIGN §35, §57.2). The page is src/site/features/tournaments/event/pages/SchedulePage.tsx, shared by every event. Takes
- * the root OG card.
+ * teams" (DESIGN §35, §57.2). The page is src/site/features/tournaments/event/pages/SchedulePage.tsx, shared by every
+ * event. Takes the root OG card.
  */
 export const dynamicParams = false;
 

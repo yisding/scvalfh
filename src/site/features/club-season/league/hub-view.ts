@@ -4,9 +4,10 @@
  * each age group's standings as the NCVA gives them.
  *
  * Everything is said as of the read, never the build's clock or the reader's (DESIGN §34.2), and no block says "Live"
- * (DESIGN §39): the stamp says how old the scores are. A league with no public result still has a block (its listed days,
- * no links), so the hub reads the same the week a new league lands. The states are `leagueState` of
- * src/domain/club-season/club-day.ts. Held by tests/site/features/club-season/club-hub.test.ts over files built in memory.
+ * (DESIGN §39): the stamp says how old the scores are. A league with no public result still has a block (its listed
+ * days, no links), so the hub reads the same the week a new league lands. The states are `leagueState` of
+ * src/domain/club-season/club-day.ts. Held by tests/site/features/club-season/club-hub.test.ts over files built in
+ * memory.
  */
 import { shortDate } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
@@ -32,7 +33,10 @@ export interface HubDayLink {
 }
 
 export interface HubFocus {
-  /** Said as of the read: 'Day of play when read', 'Next day of play when read', 'Most recent day of play when read', 'Last day of play', 'First day of play', 'First day with public results when read', 'Next day listed when read'. */
+  /**
+   * Said as of the read: 'Day of play when read', 'Next day of play when read', 'Most recent day of play when read',
+   * 'Last day of play', 'First day of play', 'First day with public results when read', 'Next day listed when read'.
+   */
   label: string;
   day: HubDayLink;
 }
@@ -93,11 +97,12 @@ export const WITHHELD_WORDS = 'The NCVA had not made every round’s results pub
 
 /**
  * The sentence that says where a league stands. `range` is its days as 'Jan 10 to May 10, 2026' (null when none are
- * listed); a league with no public result counts the days still ahead of its read, one that is finished the days played.
+ * listed); a league with no public result counts the days still ahead of its read, one that is finished the days
+ * played.
  */
 export function leagueStatusWords(state: LeagueState, range: string | null): string {
-  // Every sentence is about the read ("when the scores were read"): the file is rewritten only when a shown fact changes,
-  // so a reader may come days later and nothing here may say "now", "yet" or "ahead" of the reader.
+  // Every sentence is about the read ("when the scores were read"): the file is rewritten only when a shown fact
+  // changes, so a reader may come days later and nothing here may say "now", "yet" or "ahead" of the reader.
   const withheld = state.withheld ? ` ${WITHHELD_WORDS}` : '';
   switch (state.kind) {
     case 'no-results': {
@@ -133,7 +138,8 @@ function focusOf(season: string, state: LeagueState): HubFocus[] {
     case 'no-results':
       return state.next ? [{ label: 'Next day listed when read', day: link(state.next) }] : [];
     case 'before':
-      // With a round withheld, an earlier day of that round may exist: the first day of the block is the first with public results.
+      // With a round withheld, an earlier day of that round may exist: the first day of the block is the first with
+      // public results.
       return state.next ? [{ label: state.withheld ? 'First day with public results when read' : 'First day of play', day: link(state.next) }] : [];
     case 'day-of-play':
       return [
@@ -157,9 +163,9 @@ function focusOf(season: string, state: LeagueState): HubFocus[] {
  * read. A round whose results are not public (`withheld`) is told to the state from the rounds' flags alone, whatever
  * days its matches are on (round existence is public on the age group pages; its days are not): the state then never
  * says the league is finished, and the block names only the days with a page, since naming a listed day with no page
- * would tell whether a withheld round plays on it. With the event's flag off the pages name no day at all. Were
- * the state told only of a day that holds withheld matches alone, the words would depend on, and give away, how a
- * withheld round's matches are laid out over the days.
+ * would tell whether a withheld round plays on it. With the event's flag off the pages name no day at all. If the state
+ * were told only of a day that holds withheld matches alone, the words would depend on, and give away, how a withheld
+ * round's matches are laid out over the days.
  */
 export function entryState(entry: NcvaEventEntry): LeagueState {
   const league = leagueOf(entry.file);

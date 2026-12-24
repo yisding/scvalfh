@@ -37,7 +37,6 @@ export interface TimelineRailProps {
   today: string;
   /** The page's league: its postseason chip ends the rail. */
   leagueId: LeagueId;
-  className?: string;
 }
 
 interface Marker {
@@ -163,7 +162,7 @@ function postseasonChip(leagueId: LeagueId): { label: string; href: string; sr: 
         sr: `CCS playoffs, ${longDate(ccsFirstDay(requireCcs().keyDates))} to ${longDate(ccsLastDay(requireCcs().keyDates))}`,
       };
     case 'section-playoffs':
-      // 'Section playoffs Nov 2–14' (DESIGN §24.3): short enough for the rail; the spoken form names it in full.
+      // 'Section playoffs Nov 2–14': short enough for the rail; the spoken form names it in full.
       return {
         label: `Section playoffs ${dateSpan(ps.dates.first, ps.dates.last)}`,
         href: `/playoffs#${league.id}`,
@@ -174,12 +173,12 @@ function postseasonChip(leagueId: LeagueId): { label: string; href: string; sr: 
   }
 }
 
-export function TimelineRail({ dates, today, leagueId, className }: TimelineRailProps) {
+export function TimelineRail({ dates, today, leagueId }: TimelineRailProps) {
   const chip = postseasonChip(leagueId);
   const markers = buildMarkers(dates, today);
   if (markers.length === 0) return null;
   return (
-    <nav aria-label="Jump to a date" className={['sx-print-hide', className].filter(Boolean).join(' ')}>
+    <nav aria-label="Jump to a date" className="sx-print-hide">
       <ul className="sx-linkrow">
         {markers.map((marker) => (
           // `relative`: the sr-only name inside the link needs a positioned ancestor of its own, or

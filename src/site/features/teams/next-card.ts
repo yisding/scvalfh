@@ -1,6 +1,6 @@
 /**
- * The team page's NEXT card: the next contest, else the next fixture only the league's schedule has, else a crossover or
- * play-in the team is seated in, else what its season has left. Everything the card prints is derived here, so
+ * The team page's NEXT card: the next contest, else the next fixture only the league's schedule has, else a crossover
+ * or play-in the team is seated in, else what its season has left. Everything the card prints is derived here, so
  * TeamNextGame.tsx stays presentational.
  */
 
@@ -12,7 +12,7 @@ import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { monthDay, shortDate, timeOfDayPT } from '../../../core/dates';
 import { ordinal } from '../../../core/words';
 import { recordString } from '../../../domain/games/record-words';
-import type { Game, OfficialFixture, Outcome } from '../../../model/game';
+import type { Game, OfficialFixture } from '../../../model/game';
 import type { LeagueId } from '../../../model/ids';
 import type { Team } from '../../../model/team';
 import { getHeadToHead } from '../../../store/season/head-to-head';
@@ -35,7 +35,6 @@ import {
 /** The latest earlier final against the next opponent, worded from this team's side. */
 export interface EarlierMeeting {
   contestId: string;
-  outcome: Outcome;
   /** 'Earlier: lost 0–7 at home, Sep 10' */
   text: string;
 }
@@ -86,9 +85,12 @@ export type NextCard =
   | (NextOpponent & { kind: 'pairing'; pairing: PendingPairing })
   | {
       kind: 'none';
-      /** 'No more games on Archbishop Mitty’s published schedule.' (noMoreGamesSentence; MyTeamCard prints the same words inline, keeping src/site/words/no-more-games out of its bundle). */
+      /** 'No more games on Archbishop Mitty’s published schedule.' (noMoreGamesSentence). */
       heading: string;
-      /** The league's end-of-season sentence (the team's own crossover or play-in, once played) and when the next game comes. */
+      /**
+       * The league's end-of-season sentence (the team's own crossover or play-in, once played) and when the next game
+       * comes.
+       */
       body: string;
     };
 
@@ -181,11 +183,10 @@ export function earlierMeeting(
     const phrases = shootoutPhrases(rule.words, rule.inference);
     const level = `a level ${mine.glyph}\u2013${theirs.glyph} score`;
     const what = outcome === 'W' ? `${phrases.wonOn} on ${level}` : `lost on ${level}`;
-    return { contestId: game.contestId, outcome, text: `Earlier: ${what} ${where}, ${monthDay(game.dateLocal)}` };
+    return { contestId: game.contestId, text: `Earlier: ${what} ${where}, ${monthDay(game.dateLocal)}` };
   }
   return {
     contestId: game.contestId,
-    outcome,
     text: `Earlier: ${verb} ${mine.glyph}\u2013${theirs.glyph}${decider} ${where}, ${monthDay(game.dateLocal)}`,
   };
 }

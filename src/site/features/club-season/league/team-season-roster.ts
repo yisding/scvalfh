@@ -1,7 +1,7 @@
 /**
- * The "Roster" of a club team's season page (DESIGN §43, an owner decision): every player the NCVA's league roster of the
- * team names, by the two names the kept copy holds and with her number there (src/store/clubs/league-rosters.ts), and with
- * them the tracked players of team-players.ts, each in place of the roster row that is hers.
+ * The "Roster" of a club team's season page (DESIGN §43): every player the NCVA's league roster of
+ * the team names, by the two names the kept copy holds and with her number there (src/store/clubs/league-rosters.ts),
+ * and with them the tracked players of team-players.ts, each in place of the roster row that is hers.
  *
  * A player with no such link is a number and a name, with what her own recruiting pages say of her where the club
  * people's index has them. No coach, official or staff member and no work assignment is shown anywhere. Held by
@@ -26,7 +26,9 @@ import type { TeamInEvent } from './entries';
 import type { TeamCommitView, TeamPlayerView } from './team-players';
 import { bySortKeys, trackedPlayers } from './team-players';
 
-/** One line of a team's roster: a player the league roster names, or a tracked player whose club link cites the team. */
+/**
+ * One line of a team's roster: a player the league roster names, or a tracked player whose club link cites the team.
+ */
 export interface TeamRosterRowView {
   key: string;
   /**
@@ -39,11 +41,17 @@ export interface TeamRosterRowView {
    * roster does not list. A tracked player's is the club roster's number, never her high school's.
    */
   number: string | null;
-  /** Her row on this site (school, grade, school position) when a club link ties her to the team; null for any other player. */
+  /**
+   * Her row on this site (school, grade, school position) when a club link ties her to the team; null for any other
+   * player.
+   */
   player: TeamPlayerView | null;
   /** Her college commitment, where a public page gives one (DESIGN §43.6); null for most rows. */
   commitment: TeamCommitView | null;
-  /** Her own recruiting pages, in the school rosters' order and words ("NCSA profile", "SportsRecruits profile"); [] for most rows. */
+  /**
+   * Her own recruiting pages, in the school rosters' order and words ("NCSA profile", "SportsRecruits profile"); [] for
+   * most rows.
+   */
   profiles: RosterProfileLink[];
   /**
    * The high school a club person's own recruiting pages say she attends (DESIGN §47); null for a tracked player (her
@@ -60,7 +68,10 @@ export interface TeamRowSchoolView {
   href: string | null;
   /** The covered school's slug (its monogram); null for any other. */
   slug: string | null;
-  /** 'Pleasanton, CA', as her pages give it, for a school this site does not cover; null where they give none, and for a covered one. */
+  /**
+   * 'Pleasanton, CA', as her pages give it, for a school this site does not cover; null where they give none, and for a
+   * covered one.
+   */
   place: string | null;
   /**
    * Her class (graduation year) as her pages give it, null where they give none: shown with the school, since no
@@ -83,7 +94,9 @@ export interface TeamRosterView {
   numberChars: number;
   /** Whether this site's copy of the league's rosters has one for the team. */
   kept: boolean;
-  /** 'Roster as of Dec 12, 2026, from the NCVA’s team roster on TM2Sign.', or what stands in for it; null with no copy. */
+  /**
+   * 'Roster as of Dec 12, 2026, from the NCVA’s team roster on TM2Sign.', or what stands in for it; null with no copy.
+   */
   stamp: string | null;
 }
 
@@ -123,8 +136,9 @@ export function seasonRoster(
   });
   // A player of no tracked roster: her own recruiting page and commitment, where her club's public player list gives
   // them under the roster's name (src/store/clubs/club-recruiting.ts); a name of a tracked player's is never looked up.
-  // Since DESIGN §47 she is also a club person of the registry: what her own pages give (her high school, her pages, her
-  // commitment) is found by her roster and name in the club people's index (src/store/clubs/club-player-index.ts), first.
+  // Since DESIGN §47 she is also a club person of the registry: what her own pages give (her high school, her pages,
+  // her commitment) is found by her roster and name in the club people's index (src/store/clubs/club-player-index.ts),
+  // first.
   const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
   const found = recruitingOf(recruiting, team.clubSlug, classesOfTeam(season, ages), roster.players.map((p) => p.name));
   const rows = [

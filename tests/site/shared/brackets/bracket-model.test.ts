@@ -1,12 +1,11 @@
 /**
  * `src/site/shared/brackets/bracket-model.ts` — the CCS bracket from `playoffs.games` (which carries MaxPreps'
- * bracket name since 2026-10-29) and the seeds of the owner file (src/store/postseason/ccs-bracket.ts getCcsSeeds).
+ * bracket name) and the seeds of the owner file (src/store/postseason/ccs-bracket.ts getCcsSeeds).
  *
- * Two corpora. The first is the real one: the 2025 CCS championship's fourteen rows rebuilt on 2026's dates
- * with 2025's sixteen seeds (tests/fixtures/ccs/bracket-2025.ts) — the first bracket this model has ever been
- * run against (plan final-06, 2026-10-30). The second is synthetic: games with no bracket name and no seed,
- * which pin today's unproven behaviour (connected components, one 'CCS bracket' path). Nothing here reads the
- * bundled snapshot, so live fetches cannot break it.
+ * Two corpora. The first is the real one: the 2025 CCS championship's fourteen rows rebuilt on 2026's dates with 2025's
+ * sixteen seeds (tests/fixtures/ccs/bracket-2025.ts). The second is synthetic: games with no bracket name and no seed,
+ * which pin the fallback behaviour (connected components, one 'CCS bracket' path). Nothing here reads the bundled
+ * snapshot, so live fetches cannot break it.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -126,7 +125,8 @@ describe('the 2025 CCS championship on 2026’s dates (tests/fixtures/ccs/bracke
     expect(cards(d1, 'Quarterfinals').map((c) => (c.kind === 'game' ? [c.seeds.home, c.seeds.away] : null)), MODEL).toEqual([
       [1, 8], [4, 5], [3, 6], [2, 7],
     ]);
-    // Semifinals: the game holding the lowest of {1, 8, 4, 5} first (St. Ignatius v Saint Francis), then Los Gatos v Mitty.
+    // Semifinals: the game holding the lowest of {1, 8, 4, 5} first (St. Ignatius v Saint Francis), then Los Gatos v
+    // Mitty.
     expect(cards(d1, 'Semifinals').map(sides), MODEL).toEqual([
       ['st-ignatius', 'saint-francis'],
       ['los-gatos', 'mitty'],
@@ -137,7 +137,8 @@ describe('the 2025 CCS championship on 2026’s dates (tests/fixtures/ccs/bracke
       ['carmel', 'willow-glen'],
       ['stevenson', 'presentation'],
     ]);
-    // The finals and their winners: Los Gatos 3-0 (neutral, Los Altos HS) and Valley Christian 1-0 (at Gilroy HS, MaxPreps 'home').
+    // The finals and their winners: Los Gatos 3-0 (neutral, Los Altos HS) and Valley Christian 1-0 (at Gilroy HS,
+    // MaxPreps 'home').
     const finals = paths.map((p) => cards(p, 'Final')[0]);
     expect(finals.map((c) => (c.kind === 'game' ? c.game.site : null)), MODEL).toEqual(['neutral', 'home']);
     expect(finals.map((c) => (c.kind === 'game' ? (c.game.home.score! > c.game.away.score! ? c.game.home.slug : c.game.away.slug) : null))).toEqual([

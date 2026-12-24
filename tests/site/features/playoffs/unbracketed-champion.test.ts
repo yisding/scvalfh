@@ -1,8 +1,8 @@
 /**
- * unbracketedChampion (src/site/features/playoffs/unbracketed-view.ts): the result line of an unbracketed league's card on
- * /playoffs (the EAL's Super Regional), read from the one game whose own row names the final ("Super regional
- * championship"). The games are the shared builder's (tests/support/game-builder.ts): two semifinals and a final, tagged as
- * src/domain/games/classify.ts tags a game between two EAL teams in the Super Regional's window.
+ * unbracketedChampion (src/site/features/playoffs/unbracketed-view.ts): the result line of an unbracketed league's card
+ * on /playoffs (the EAL's Super Regional), read from the one game whose own row names the final ("Super regional
+ * championship"). The games are the shared builder's (tests/support/game-builder.ts): two semifinals and a final,
+ * tagged as src/domain/games/classify.ts tags a game between two EAL teams in the Super Regional's window.
  */
 import { describe, expect, it } from 'vitest';
 

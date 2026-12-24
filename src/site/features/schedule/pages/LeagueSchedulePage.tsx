@@ -35,11 +35,11 @@ import { SPORT, SPORT_AUDIENCE } from '../../../../catalog/sports/current';
  *     Ctrl-F finds any team on any day with JavaScript disabled.
  *  2. **`content-visibility: auto` on each date group** (`.sx-dategroup`) keeps that from costing layout and paint for
  *     the groups that are off screen.
- *  3. **Filters are a client component over the already-rendered list**, inside `<Suspense>`, and they never touch search
- *     params, which is what keeps this page static (DESIGN decision 7).
+ *  3. **Filters are a client component over the already-rendered list**, inside `<Suspense>`, and they never touch
+ *     search params, which is what keeps this page static (DESIGN decision 7).
  *
- * Nothing on this site is marked LIVE: a game MaxPreps marks in progress renders as scheduled, and `/about#updates` says
- * so in plain words.
+ * Nothing on this site is marked LIVE: a game MaxPreps marks in progress renders as scheduled, and `/about#updates`
+ * says so in plain words.
  */
 
 /** The `<title>`'s words: 'SCVAL schedule and results'; for the LA independents, 'LA teams: schedule and results'. */

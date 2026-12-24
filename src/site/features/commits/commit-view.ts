@@ -1,12 +1,12 @@
 /**
- * The college commitments page (/commits) and the team roster's commitment line (DATA-SOURCES §1.1j3,
- * DESIGN §21), derived from src/store/players/commits.ts. Pure, so tests/site/features/commits/commit-view.test.ts can assert it
- * over the real files; every word the page or a roster line prints about a commitment is chosen
- * here, in one module.
+ * The college commitments page (/commits) and the team roster's commitment line (DATA-SOURCES §1.1j3, DESIGN §21),
+ * derived from src/store/players/commits.ts. Pure, so tests/site/features/commits/commit-view.test.ts can assert it
+ * over the real files; every word the page or a roster line prints about a commitment is chosen here, in one module.
  *
  * What the page promises, and this module enforces (the clubs pages' posture, DESIGN §17.2):
  *   - only rows on the tracked varsity rosters are named: every commitment joined a non-JV row of
- *     data/field-hockey/rosters.json at load (src/store/players/commits.ts), and is shown under that row's own spelling;
+ *     data/field-hockey/rosters.json at load (src/store/players/commits.ts), and is shown under that row's own
+ *     spelling;
  *   - `quote`, `basis`, `confidence`, `statedSchool` and `statedClassYear` never reach a view type:
  *     the quote and the basis are for maintainers and can name people who are not players here;
  *   - a commitment is never worded as more than its sources say: "Committed" unless a source says
@@ -34,7 +34,6 @@ import type {
   CollegeProgram,
   CommitSource,
   CommitSport,
-  CommitStatus,
   Commitment,
   SocialPlatform,
 } from '../../../domain/players/commits-schema';
@@ -90,7 +89,10 @@ const PLATFORM_NAMES: Record<SocialPlatform, string> = {
   threads: 'Threads',
 };
 
-/** Which club's own site a URL is on: every club of data/field-hockey/clubs.json with a website, by clubSiteKey (a host, or a site on a shared host). */
+/**
+ * Which club's own site a URL is on: every club of data/field-hockey/clubs.json with a website, by clubSiteKey (a host,
+ * or a site on a shared host).
+ */
 const CLUB_BY_SITE: ReadonlyMap<string, string> = new Map(
   getClubs().flatMap((c) => (c.website ? [[clubSiteKey(c.website), clubDisplayName(c)] as const] : [])),
 );
@@ -195,7 +197,6 @@ export interface CommitRow {
   };
   /** statusWords(): "Committed, as of Jun 2026". */
   status: string;
-  statusKind: CommitStatus;
   /** Every page the commitment rests on, each URL once, in the file's order. */
   sources: CommitSourceLink[];
 }
@@ -262,13 +263,11 @@ export interface CommitsView {
   /** The tracked rosters: rosters.json's teams, 49 today. */
   trackedTeams: number;
   playerCount: number;
-  schoolCount: number;
-  collegeCount: number;
   /** "Oct 3, 2026": when the research was done. */
   capturedOn: string;
   /**
-   * Whether the commits file holds research (src/core/schema-primitives.ts isResearched): false for a placeholder no round
-   * has filled yet, which no page dates.
+   * Whether the commits file holds research (src/core/schema-primitives.ts isResearched): false for a placeholder no
+   * round has filled yet, which no page dates.
    */
   researched: boolean;
 }
@@ -293,7 +292,6 @@ function commitRow(c: Commitment): CommitRow {
       division: DIVISION_WORDS[program.division],
     },
     status: statusWords(c),
-    statusKind: c.status,
     sources: numbered(sources.map((s) => ({ label: sourceLabel(s, college), url: s.url }))),
   };
 }
@@ -389,8 +387,6 @@ export function buildCommitsView(): CommitsView {
     regions,
     trackedTeams,
     playerCount: commitments.length,
-    schoolCount: new Set(commitments.map((c) => c.teamSlug)).size,
-    collegeCount: new Set(commitments.map((c) => c.college)).size,
     capturedOn: dateWithYear(file.capturedAt),
     researched: isResearched(file.notes, file.commitments.length),
   };

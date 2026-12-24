@@ -1,12 +1,13 @@
 /**
- * The home page's switch (src/catalog/sports/home-switch.ts SPORT_HOME, src/catalog/sports/home.ts; docs/MULTI-SPORT.md, "The home page and the
- * high school season", owner, 2026-12-06; DESIGN §40). `/` is the score day view in every build but volleyball's,
- * where from December 2026 to the August rollover it is the club season's hub, and today's score view is /schedule.
+ * The home page's switch (src/catalog/sports/home-switch.ts SPORT_HOME, src/catalog/sports/home.ts; DESIGN §40;
+ * docs/design/club-season-plan.md, "The home page and the high school season"). `/` is the score day view in every
+ * build but volleyball's, where from December 2026 to the August rollover it is the club season's hub, and today's
+ * score view is /schedule.
  *
  * The helpers as plain functions, for both homes; each build's committed value, named once (COMMITTED_HOME, the one
  * line that changes when the switch is set back); then the volleyball build with the home forced each way
- * (tests/support/home-build.ts), so what each state renders stays tested whichever way the switch stands; and field hockey's
- * build as it was. Structural only: no team, count or date of a season.
+ * (tests/support/home-build.ts), so what each state renders stays tested whichever way the switch stands; and field
+ * hockey's build. Structural only: no team, count or date of a season.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -24,7 +25,8 @@ import { repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, mustEx
 import { textOf } from '../../support/html-text';
 
 /**
- * Each build's home as committed. Volleyball's entry is the one test line that changes with SPORT_HOME (docs/season-rollover.md).
+ * Each build's home as committed. Volleyball's entry is the one test line that changes with SPORT_HOME
+ * (docs/season-rollover.md).
  */
 const COMMITTED_HOME: Record<SportId, SportHome> = {
   'field-hockey': 'scores',
@@ -120,7 +122,10 @@ interface Rendered {
   listed: (path: string) => import('next').MetadataRoute.Sitemap[number] | undefined;
 }
 
-/** The href of the link whose text is `label`, found by its text (the 404's links are `sx-action`, the error page's `sx-btn`). */
+/**
+ * The href of the link whose text is `label`, found by its text (the 404's links are `sx-action`, the error page's
+ * `sx-btn`).
+ */
 function linkHref(html: string, label: string): string | undefined {
   return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].find((m) => textOf(m[2]).trim() === label)?.[1].match(/ href="([^"]+)"/)?.[1];
 }

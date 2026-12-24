@@ -27,7 +27,10 @@ export function LevelCalendar({ level, view }: { level: Level; view: LevelCalend
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** The jump links over the calendar: the next date with a game, and each month's first (`#d-<date>`), as on the league's varsity schedule. */
+/**
+ * The jump links over the calendar: the next date with a game, and each month's first (`#d-<date>`), as on the league's
+ * varsity schedule.
+ */
 export function CalendarJumpLinks({ view }: { view: LevelCalendarView }) {
   const months = view.days.reduce<Array<{ key: string; name: string; first: string }>>((out, day) => {
     const key = day.dateKey.slice(0, 7);

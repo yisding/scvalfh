@@ -7,17 +7,13 @@ import ExternalLink from './ExternalLink';
  *
  * - default, a SECTION head (`.sx-kicker`): the heading (an h2 is 22px in the condensed face, from
  *   the base rule), an optional fact beside it, and an optional action link pushed to the right.
- *   There is no rule above or below it: space separates sections, lines only separate rows. The
- *   `kicker` prop and the `.sx-kicker` / `.sx-kicker-rule` names are historical.
+ *   There is no rule above or below it: space separates sections, lines only separate rows.
  * - `strip`, a GROUP head inside a section (`.sx-strip`): a 36px tint strip with the name at the
  *   left (15px/700) and, together at the right end, the fact (`meta`: "Semifinals", "3 games") and
  *   one link (`action`: "Bracket"). For a competition on a day, a division's table in a rail or an
  *   overview, a date in a long list, a leaders board.
  *
  * Pass `meta` only when it is a fact the heading lacks; never one that restates the content.
- *
- * Sizes (default face): `section` (h2), the h3 style for `as="h3"` / `as="h4"`, `lg` (= section),
- * `label` (a 13px in-block label).
  */
 export interface SectionHeaderProps {
   /** "Latest scores": sentence case, rendered as written. */
@@ -39,8 +35,6 @@ export interface SectionHeaderProps {
   action?: { href: string; label: string; external?: boolean };
   /** 'h4' takes the h3 style: a round inside a section that is itself an h3 (the MCAL tournament on /playoffs). */
   as?: 'h2' | 'h3' | 'h4';
-  /** Defaults to `section`, or the h3 style when `as="h3"`. */
-  size?: 'section' | 'lg' | 'label';
   /** An id for a `#de-anza` style anchor target. */
   id?: string;
   /**
@@ -52,10 +46,8 @@ export interface SectionHeaderProps {
 }
 
 const HEADING = {
-  section: 'm-0 text-section text-ink',
+  h2: 'm-0 text-section text-ink',
   h3: 'm-0 text-lead text-ink',
-  lg: 'm-0 text-title text-ink',
-  label: 'm-0 text-micro font-semibold text-ink-2',
 } as const;
 
 export function SectionHeader({
@@ -63,7 +55,6 @@ export function SectionHeader({
   meta,
   action,
   as,
-  size,
   id,
   strip = false,
   className,
@@ -98,14 +89,13 @@ export function SectionHeader({
       </div>
     );
   }
-  const headingClass = HEADING[size ?? (Heading === 'h2' ? 'section' : 'h3')];
   return (
     <div className={['sx-kicker', className].filter(Boolean).join(' ')} id={id}>
       {/* The heading and its meta wrap TOGETHER, inside their own box, and the action sits beside
           that box: when all three overflow a phone row, the meta drops under the heading and the
           action stays on the heading's line. DOM order: heading, meta, rule, action. */}
       <div>
-        <Heading className={headingClass}>{kicker}</Heading>
+        <Heading className={Heading === 'h2' ? HEADING.h2 : HEADING.h3}>{kicker}</Heading>
         {meta ? <span className="text-cell font-normal text-ink-2">{meta}</span> : null}
       </div>
       <span className="sx-kicker-rule" aria-hidden="true" />

@@ -138,7 +138,7 @@ describe('contrast floors', () => {
     for (const tokens of [light, darkToggle]) {
       expect(ratio(tokens, '--sx-focus', '--sx-surface')).toBeGreaterThanOrEqual(MARK_FLOOR);
       expect(ratio(tokens, '--sx-focus', '--sx-bg')).toBeGreaterThanOrEqual(MARK_FLOOR);
-      // The meter's fill must read against its own track (BerthMeter, DESIGN §6.6).
+      // The accent must read against its own wash (DESIGN §6.6).
       expect(ratio(tokens, '--sx-accent', '--sx-accent-wash')).toBeGreaterThanOrEqual(MARK_FLOOR);
     }
   });

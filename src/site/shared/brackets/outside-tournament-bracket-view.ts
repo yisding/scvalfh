@@ -1,14 +1,14 @@
 /**
  * An event's bracket from its game schedule (the 'unbracketed-tournament' kind's `bracket`,
- * src/catalog/leagues/config/shape.ts: the EAL's Super Regional), joined to the games the site holds and shaped for the shared drawer
- * (bracket-division-view.ts BracketDivisionView → BracketView.tsx → Bracket.tsx), as the San Diego
+ * src/catalog/leagues/config/shape.ts: the EAL's Super Regional), joined to the games the site holds and shaped for the
+ * shared drawer (bracket-division-view.ts BracketDivisionView → BracketView.tsx → Bracket.tsx), as the San Diego
  * Section's brackets are (sds-bracket-view.ts). Pure: the page hands the league's games down.
  *
- * Each bracket game's sides are resolved in playing order (a team, or the winner or loser of an earlier game),
- * then joined to the one listed game between those two teams on its day. The winner is the game's (the higher
- * score, or the marked side of a level final), or, for a game listed with no score, the side its source says won
- * (the W and L a listing in the fixture ledger, src/domain/corrections/, carries). So a card can show who went through with no score, and
- * the next round still fills in; a card whose winner no source names stays open, and what depends on it reads
+ * Each bracket game's sides are resolved in playing order (a team, or the winner or loser of an earlier game), then
+ * joined to the one listed game between those two teams on its day. The winner is the game's (the higher score, or the
+ * marked side of a level final), or, for a game listed with no score, the side its source says won (the W and L a
+ * listing in the fixture ledger, src/domain/corrections/, carries). So a card can show who went through with no score,
+ * and the next round still fills in; a card whose winner no source names stays open, and what depends on it reads
  * "Winner of …". The tree is the first round, the semifinals and the final; the third- and fifth-place games are
  * returned apart (`placement`), since they hang off no line of it. No seed is printed.
  */
@@ -219,8 +219,9 @@ export function tournamentBracketView(
 /**
  * Where one team finished in an event drawn from its schedule (the EAL's Super Regional, the Tournament of Champions),
  * read off the same resolved games as its bracket: its latest game with a known winner, by playing order. Null while
- * the team has played no such game. A team page's postseason line reads it (src/site/features/playoffs/team-postseason-line.ts),
- * so the line follows the results on every data refresh with no copy to edit by hand.
+ * the team has played no such game. A team page's postseason line reads it
+ * (src/site/features/playoffs/team-postseason-line.ts), so the line follows the results on every data refresh with no
+ * copy to edit by hand.
  */
 export interface EventFinish {
   round: TournamentBracketGame['round'];

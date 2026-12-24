@@ -13,31 +13,32 @@ const READS_SBLIVE = LEAGUES.some((l) => l.sblive.backfill);
 /**
  * The source blocks of a game page.
  *
- * `GameSourceLine` is owner decision D2's transparency rule on one contest: when the published score
+ * `GameSourceLine` is the transparency rule of DATA-SOURCES §5.2 on one contest: when the published score
  * is High School on SI's (si.com) — MaxPreps had no contest for an official fixture, had the
  * contest with no score, or its row was clearly wrong — the page says so, with the rule's own note:
  * `Score via High School on SI (si.com): <rule note>.` A San Diego Section playoff score from the Section's
- * bracket sheet (MaxPreps had no contest, or no score) says so the same way, and links the sheet. Both sources are linked, but a link that is
- * already one of the final's result links in DETAILS (`GameModel.resultLinks`) is not repeated here.
+ * bracket sheet (MaxPreps had no contest, or no score) says so the same way, and links the sheet. Both
+ * sources are linked, but a link that is already one of the final's result links in DETAILS
+ * (`GameModel.resultLinks`) is not repeated here.
  *
- * `SourceDisagreement` is the site's credibility mechanism applied to one contest (DESIGN §9): when MaxPreps and si.com publish different numbers we show which one we publish and
- * why, say so on the page, and link both sources so a reader can check. It sits directly under the
- * scoreboard, because a disagreement buried in a footer is a disagreement hidden.
+ * `SourceDisagreement` is the site's credibility mechanism applied to one contest (DESIGN §9): when
+ * MaxPreps and si.com publish different numbers we show which one we publish and why, say so on the
+ * page, and link both sources so a reader can check. It sits directly under the scoreboard, because a
+ * disagreement buried in a footer is a disagreement hidden.
  *
- * `GameElsewhere` is the cross-check method sentence for one game. Since DESIGN §33 method text lives
- * on /about and the game page does NOT render this block; each school's pages on the two sources
- * moved to DETAILS (GameDetails). It is kept because the sentence is the one place the league-aware
- * wording is written and tested (D23, D24). Each link has one home (DETAILS), except in this file's
- * two disagreement notes: SourceDisagreement cites both sources' pages and ResultFlagConflict
- * MaxPreps' page beside their sentences.
+ * `GameElsewhere` is the cross-check method sentence for one game. No page renders it: method text
+ * lives on /about, and each school's pages on the two sources are in DETAILS (GameDetails). The
+ * component holds the one league-aware wording of the sentence, and its tests. Each link has one home
+ * (DETAILS), except in this file's two disagreement notes: SourceDisagreement cites both sources'
+ * pages and ResultFlagConflict MaxPreps' page beside their sentences.
  *
  * The cross-check sentence follows the game's league config: a game counted in a division with no
- * official schedule (`official.mode` 'none', spec D23), or a league-postseason game or a game between
+ * official schedule (`official.mode` 'none'), or a league-postseason game or a game between
  * two members of a league none of whose divisions has one, is "a league game", never "an official" one,
  * and a game between two teams of a section that ends a level game with a shootout
  * (SectionConfig.shootout: the EAL's 1 v 1s; the San Diego Section's shootout, which covers a game
- * between two of its conferences too) adds the backfill's D24 exception: a level si.com score is
- * never used there.
+ * between two of its conferences too) adds the backfill's exception (src/ingest/crosscheck/backfill.ts):
+ * a level si.com score is never used there.
  */
 
 export interface GameSourceLineProps {
@@ -48,12 +49,12 @@ export interface GameSourceLineProps {
 export function GameSourceLine({ model, className }: GameSourceLineProps) {
   const { source } = model;
   if (!source) return null;
-  // Each link has one home (F-71c): a source page that is already a result pill stays there.
-  const pills = new Set(model.resultLinks.map((link) => link.href));
-  const sbliveUrl = source.sbliveUrl && !pills.has(source.sbliveUrl) ? source.sbliveUrl : null;
+  // Each link has one home: a source page that is already one of the final's result links stays there.
+  const resultHrefs = new Set(model.resultLinks.map((link) => link.href));
+  const sbliveUrl = source.sbliveUrl && !resultHrefs.has(source.sbliveUrl) ? source.sbliveUrl : null;
   const maxprepsUrl =
-    source.maxprepsUrl && !pills.has(source.maxprepsUrl) ? source.maxprepsUrl : null;
-  const sheetUrl = source.sheetUrl && !pills.has(source.sheetUrl) ? source.sheetUrl : null;
+    source.maxprepsUrl && !resultHrefs.has(source.maxprepsUrl) ? source.maxprepsUrl : null;
+  const sheetUrl = source.sheetUrl && !resultHrefs.has(source.sheetUrl) ? source.sheetUrl : null;
   return (
     <aside
       className={['sx-inset max-w-prose text-ink', className].filter(Boolean).join(' ')}
@@ -150,22 +151,21 @@ export function ResultFlagConflict({ model, className }: SourceDisagreementProps
 
 export interface GameElsewhereProps {
   model: GameModel;
-  className?: string;
 }
 
-export function GameElsewhere({ model, className }: GameElsewhereProps) {
+export function GameElsewhere({ model }: GameElsewhereProps) {
   const { display, away, home } = model;
   // The cross-check sentence is about a SCORE, so it only belongs on a game that has one.
   const isFinal = display.kind === 'final';
   if (!isFinal) return null;
-  // D24 (src/ingest/crosscheck/backfill.ts): the section BOTH sides are teams of, when it ends a level game with a shootout
-  // (keyed on the section, as src/ingest/sources/maxpreps/games.ts keys decider 'SO'). Lookups here never throw: the snapshot
-  // schema checks a tag's league id only for shape, so an id no longer configured reads as no league (and
-  // the page renders) rather than failing the build.
+  // The backfill's exception (src/ingest/crosscheck/backfill.ts): the section BOTH sides are teams of, when it ends a
+  // level game with a shootout (keyed on the section, as src/ingest/sources/maxpreps/games.ts keys decider 'SO').
+  // Lookups here never throw: the snapshot schema checks a tag's league id only for shape, so an id no longer
+  // configured reads as no league (and the page renders) rather than failing the build.
   const pairLeague =
     home.team && away.team && home.team.league === away.team.league ? (findLeague(home.team.league) ?? null) : null;
   const shootout = shootoutSectionOf(model.game);
-  // D23: a game with no schedule document behind it has league games, but no official ones. A
+  // A game with no schedule document behind it has league games, but no official ones. A
   // counted game reads its division; any other reads the league of its league-postseason tag (the
   // EAL Super Regional), else the league both sides belong to, when none of its divisions has one.
   const tag = model.game.postseason;
@@ -176,7 +176,7 @@ export function GameElsewhere({ model, className }: GameElsewhereProps) {
       ? findDivision(model.division)?.official.mode === 'none'
       : ownLeague !== null && ownLeague.divisions.every((d) => d.official.mode === 'none');
   const leagueGame = unscheduled ? 'a league game' : 'an official league game';
-  // One string, so a page outside both cases renders the same markup as before.
+  // One string, so a page outside both cases renders one text node.
   const crossCheck = !READS_SBLIVE
     ? // A build that reads no si.com page (volleyball: every league's `sblive.backfill` is off) has no second
       // score to publish; its one cross-check is the Sections' own widget, listed on /about.
@@ -184,8 +184,8 @@ export function GameElsewhere({ model, className }: GameElsewhereProps) {
     : `Scores come from MaxPreps and are cross-checked against High School on SI (si.com). When MaxPreps has no result for ${leagueGame}, or its row is clearly wrong, we publish si.com\u2019s score and mark it; when both have a score and disagree, we publish MaxPreps\u2019 and show the disagreement rather than choosing quietly.` +
     (shootout?.shootout
       ? ` A level si.com score between two ${shootoutGroupName(shootout)} teams is not used: a varsity game there${
-          // The SDFHOA procedures do not cover invitational tournaments (SectionConfig.shootout.
-          // coversTournaments false), where San Diego games have ended level; the EAL's sentence is unchanged.
+          // The SDFHOA procedures do not cover invitational tournaments (SectionConfig.shootout.coversTournaments
+          // false), where San Diego games have ended level; the EAL's cover every game.
           shootout.shootout.coversTournaments ? '' : ' outside a tournament'
         } is ${
           // The rule, not this game: 'decided by a shootout' whatever the section's inference.
@@ -194,7 +194,7 @@ export function GameElsewhere({ model, className }: GameElsewhereProps) {
       : '');
 
   return (
-    <section className={className} aria-labelledby="game-sources-kicker">
+    <section aria-labelledby="game-sources-kicker">
       <SectionHeader kicker="About this score" as="h2" id="game-sources-kicker" />
       <p className="sx-note">{crossCheck}</p>
     </section>

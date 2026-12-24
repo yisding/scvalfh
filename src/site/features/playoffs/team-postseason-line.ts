@@ -1,7 +1,7 @@
 /**
- * The team card's postseason copy (DESIGN §15.8): one label, one sentence, a link and the honesty line for a
- * team's postseason, by its league's postseason kind. Read by the team view (src/site/features/teams/team-view.ts,
- * which wraps it in its pairing- and bracket-aware lines). Server-only: it reads the snapshot through src/store/season/games.
+ * The team page's postseason copy: one label, one sentence, a link and the honesty line for a team's postseason, by its
+ * league's postseason kind. Read by src/site/features/teams/postseason-line.ts, which wraps it in its pairing- and
+ * bracket-aware lines. Server-only: it reads the snapshot through src/store/season/games.
  */
 
 import { getGames } from '../../../store/season/games';
@@ -106,13 +106,13 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
 
   switch (ps.kind) {
     case 'section-playoffs': {
-      // The San Diego Section's playoffs (Green Book 2026-27 Bylaw 2000.1): the Section places teams from its
-      // power rankings, so a league place is no route except 1st (a designated champion's play-in). The
-      // sentence is the config's one qualification line, then the team's own playoff division from the
-      // Section's 2026 Divisions sheet; never the EAL's "top N" template, and no seed.
-      // Once the Section's brackets are published (data/field-hockey/sds-brackets-2026.json), a team in none of them is out of the
-      // playoffs: the line says so, rather than a qualification rule that no longer decides anything. A team in a bracket
-      // reads its bracket game instead (src/site/features/teams/postseason-line.ts bracketAwareLine).
+      // The San Diego Section's playoffs (Green Book 2026-27 Bylaw 2000.1): the Section places teams from its power
+      // rankings, so a league place is no route except 1st (a designated champion's play-in). The sentence is the
+      // config's one qualification line, then the team's own playoff division from the Section's 2026 Divisions sheet;
+      // never the EAL's "top N" template, and no seed. Once the Section's brackets are published
+      // (data/field-hockey/sds-brackets-2026.json), a team in none of them is out of the playoffs: the line says so,
+      // since the qualification rule decides nothing then. A team in a bracket reads its bracket game instead
+      // (src/site/features/teams/postseason-line.ts bracketAwareLine).
       const seeding = league.keyDates.find((d) => d.id === 'seeding-meeting');
       if (SDS_BRACKETS_FILE.divisions.length > 0 && (!seeding || getToday() >= seeding.date)) {
         const placed = SDS_BRACKETS_FILE.divisions.flatMap(sdsDivisionTeams);
@@ -150,8 +150,9 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       const qualifiers = numberWord(ps.qualifiers);
       const byes = ps.byes.length === 2 ? `${ps.byes[0]}-${ps.byes[1]}` : ps.byes.join(', ');
       // The table's words while the picture is projected from it; once the tournament is seeded or under way, the
-      // team's own outcome from the results (src/domain/postseason/league-tournament.ts tournamentOutcome: in the final, lost in the
-      // semifinal, champion…, DESIGN §24.13). The optional play-in clause is dropped once its day has passed.
+      // team's own outcome from the results (src/domain/postseason/league-tournament.ts tournamentOutcome: in the
+      // final, lost in the semifinal, champion…, DESIGN §24.13). The optional play-in clause is dropped once its day
+      // has passed.
       const projection = getLeagueTournament(league.id);
       const playInClause = playIn && getToday() <= playIn.date ? ` (a play-in ${shortDate(playIn.date)} only if needed)` : '';
       const ladder = {
@@ -185,9 +186,10 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         const words = eventFinishCopy(finish, team.slug, ps.name, shootoutWords(league.id));
         return { ...words, href: postseasonHref(league), linkText: 'Postseason', caveat: RESULTS_CAVEAT };
       }
-      // The rule and the dates, never a bracket or a seed (DESIGN §22); past tense once the event's last day has passed.
-      // The field is the league's published words where its rules give them (the AAA's: two divisions' top places),
-      // else the top N; "every <league> team is one of the N" only where the field takes every team (the EAL's).
+      // The rule and the dates, never a bracket or a seed (DESIGN §22); past tense once the event's last day has
+      // passed. The field is the league's published words where its rules give them (the AAA's: two divisions' top
+      // places), else the top N; "every <league> team is one of the N" only where the field takes every team (the
+      // EAL's).
       const field = ps.published ? ps.published.field : `The top ${numberWord(ps.qualifiers)} schools`;
       const everyone = league.divisions.every((d) => unbracketedQualifiersOf(ps, d.id) >= d.expectedTeams);
       if (getToday() > ps.dates.last) {
@@ -201,7 +203,8 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
           caveat: null,
         };
       }
-      // Where the field takes every team (the EAL's), being in it is no projection: the label stands before the picture opens.
+      // Where the field takes every team (the EAL's), being in it is no projection: the label stands before the picture
+      // opens.
       const open = ready || everyone;
       return {
         label: open ? playoffOutcomeLabel(row.division, statuses) : label,
@@ -218,7 +221,8 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
     }
     case 'ccs-ladder': {
       // A final play-in is the team's outcome, its own label and sentence ('Won the play-in', 'Lost the play-in';
-      // src/domain/postseason/play-in-outcomes.ts); a final crossover keeps the ladder's label and adds its result to the sentence.
+      // src/domain/postseason/play-in-outcomes.ts); a final crossover keeps the ladder's label and adds its result to
+      // the sentence.
       const outcome = ccsOutcomeFor(team.slug, { pairings: getLeaguePairings(league.id) });
       if (outcome?.kind === 'play-in' && outcome.label) {
         return {
@@ -229,9 +233,10 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
           caveat: CCS_RESULTS_CAVEAT,
         };
       }
-      // Once CCS has seeded the field (the seed file, data/field-hockey/ccs-bracket-2026.json, is filled), a team in none of its
-      // divisions is out of the playoffs: the line says so instead of an at-large hope the committee has already
-      // settled. A team in the field reads its bracket game instead (src/site/features/teams/postseason-line.ts bracketAwareLine).
+      // Once CCS has seeded the field (the seed file, data/field-hockey/ccs-bracket-2026.json, is filled), a team in
+      // none of its divisions is out of the playoffs: the line says so instead of an at-large hope the committee has
+      // already settled. A team in the field reads its bracket game instead (src/site/features/teams/postseason-line.ts
+      // bracketAwareLine).
       const seeds = getToday() >= requireCcs().keyDates.seedingMeeting.slice(0, 10) ? getCcsSeeds() : null;
       if (seeds && !seeds.divisions.some((d) => d.seeds.some((x) => x.slug === team.slug))) {
         const field = seeds.divisions.reduce((n, d) => n + d.seeds.length, 0);
@@ -245,10 +250,11 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       }
       const crossover = ps.pairings.find((p) => p.tag === 'scval-crossover');
       const playIn = ps.pairings.find((p) => p.tag === 'bval-play-in');
-      // The crossover sentence is for a team those games are about: an automatic berth (the crossover orders
-      // them), the 4th-place play-in, or the 5th-place at-large candidate. A team below that (SCVAL 'out', 6th or
-      // lower) has no game left that changes its place, so it reads the
-      // ladder's own words instead (src/catalog/leagues/config/field-hockey/scval.ts SCVAL rung 'No automatic berth'; DESIGN §15.8 "never eliminat…").
+      // The crossover sentence is for a team those games are about: an automatic berth (the crossover orders them), the
+      // 4th-place play-in, or the 5th-place at-large candidate. A team below that (SCVAL 'out', 6th or lower) has no
+      // game left that changes its place, so it reads the ladder's own words instead
+      // (src/catalog/leagues/config/field-hockey/scval.ts SCVAL rung 'No automatic berth'; DESIGN §15.8 "never
+      // eliminat…").
       const candidate = statuses.some((s) => s === 'aq' || s === 'play-in' || s === 'at-large');
       let sentence: string;
       if (!ready) {
@@ -265,7 +271,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       } else if (statuses[0] === 'no-aq-route' || statuses[0] === 'out') {
         sentence = 'No automatic berth; at-large berths are the CCS committee’s call.';
       } else {
-        // An automatic-berth place (BVAL Mt. Hamilton 1-3, PCAL 1-2): the spec gives no league sentence.
+        // An automatic-berth place (BVAL Mt. Hamilton 1-3, PCAL 1-2): no league states a sentence of its own for it.
         sentence = `${league.shortName}’s automatic CCS berths go by final place; CCS seeds the field on ${shortDate(requireCcs().keyDates.seedingMeeting)}.`;
       }
       return {

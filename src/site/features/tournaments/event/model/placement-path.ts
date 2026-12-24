@@ -1,6 +1,7 @@
 /**
  * Where each finishing place of a team's pool sends it: "If 2nd in Pool K: plays Pool L 2nd", with the team's place now
- * marked, and the games those games feed. Held by tests/site/features/tournaments/{event-model,winterescape-pages}.test.ts.
+ * marked, and the games those games feed. Held by
+ * tests/site/features/tournaments/{event-model,winterescape-pages}.test.ts.
  */
 import { ordinal } from '../../../../../core/words';
 import type { FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
@@ -57,7 +58,10 @@ export interface PathEntryModel {
   place: number;
   /** '2nd'. */
   placeWord: string;
-  /** The team holds this place in the table now (or finished there), or shares it in a full tie (PlaceModel.first … last). */
+  /**
+   * The team holds this place in the table now (or finished there), or shares it in a full tie (PlaceModel.first …
+   * last).
+   */
   current: boolean;
   /** What marks a current entry: 'Now 2nd.', or 'Tied for 1st now.' across a full tie; null for the others. */
   nowWords: string | null;
@@ -72,8 +76,6 @@ export interface PlacementPathModel {
   /** One entry per place its pool feeds into a placement game, in place order. Empty: the pool feeds none. */
   entries: PathEntryModel[];
   bracketHref: string;
-  /** The link's word: 'Finals', or the NITQ's 'Crossovers' (src/domain/tournaments/live-events.ts placementNouns). */
-  placementTitle: string;
   /** The same games in a sentence: 'finals', 'crossovers', 'placement games'. */
   placementMany: string;
   /**
@@ -154,7 +156,6 @@ export function placementPath(m: EventModel, teamId: string): PlacementPathModel
         return { place: p, placeWord: ordinal(p), current, nowWords, games };
       }),
     bracketHref: `${divisionHref(division.slug, m.base)}#bracket`,
-    placementTitle: placementNouns(m.event).title,
     placementMany: placementNouns(m.event).many,
     tieDecider: m.event.tiebreak === 'points' ? 'the order the event staff post' : 'the head-to-head result or a shoot-out',
   };

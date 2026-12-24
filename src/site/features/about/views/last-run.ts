@@ -1,4 +1,6 @@
-/** What the most recent update took from si.com, and how each of its sources answered (/about#backfills, #freshness). */
+/**
+ * What the most recent update took from si.com, and how each of its sources answered (/about#backfills, #freshness).
+ */
 
 import { gameHref } from '../../../../domain/games/game-id';
 import type { BackfillRow, SourceStatus } from '../../../../model/run-report';

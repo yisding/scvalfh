@@ -9,19 +9,17 @@ import { EM_DASH } from '../../core/words';
  * It renders a bare fragment, so a caller keeps its own wrapper (`sx-num`, `text-ink-3`) and the
  * markup inside stays `<span aria-hidden="true">—</span><span class="sr-only">…</span>`. The
  * words are the caller's, and they differ on purpose: "not recorded" for a stat, "not published"
- * for a record the source left out, "not ranked" for a place, "no goal differential" for GD.
+ * for a record the source left out, "not ranked" for a place.
  */
 export interface MissingValueProps {
   /** What a screen reader says in the dash's place, e.g. "not recorded". */
   words: string;
-  /** Default an em dash; the goal-difference cells use `· —`, a dot on the zero rule. */
-  glyph?: string;
 }
 
-export function MissingValue({ words, glyph }: MissingValueProps) {
+export function MissingValue({ words }: MissingValueProps) {
   return (
     <>
-      <span aria-hidden="true">{glyph ?? EM_DASH}</span>
+      <span aria-hidden="true">{EM_DASH}</span>
       <span className="sr-only"> {words}</span>
     </>
   );

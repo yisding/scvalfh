@@ -28,7 +28,8 @@ export default function NotFound() {
           the way on is three plain links, not a second set of buttons. */}
       <ul className="sx-linkrow">
         <li>
-          {/* Today's score view: `/`, or /schedule while `/` is the club season's home (src/catalog/sports/home.ts). */}
+          {/* Today's score view: `/`, or /schedule while `/` is the club season's home
+              (src/catalog/sports/home.ts). */}
           <Link href={TODAY_SCORES_PATH} prefetch={false} className="sx-action">
             {NAV_LABELS.scores}
           </Link>

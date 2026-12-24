@@ -38,7 +38,9 @@ export function teamTie(t: Pick<PastTeam, 'club' | 'joint'>): TeamTie | null {
   return slugs.length > 0 ? { clubs: slugs.map(clubLink), joint: t.club === null } : null;
 }
 
-/** "Northern California clubs’ teams" only when every club is one; "California clubs’ teams" when each is in the state. */
+/**
+ * "Northern California clubs’ teams" only when every club is one; "California clubs’ teams" when each is in the state.
+ */
 export function localTeamsHeading(clubs: ReadonlyArray<Pick<ClubLink, 'siteRegion'>>): string {
   if (clubs.every((c) => c.siteRegion === 'norcal')) return 'Northern California clubs’ teams';
   if (clubs.every((c) => c.siteRegion !== null)) return 'California clubs’ teams';

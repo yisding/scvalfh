@@ -23,19 +23,18 @@ export interface FollowButtonProps {
   name: string;
   /** Which event's list: each event keeps its own (event-follow-script.ts). */
   event: FollowEventId;
-  className?: string;
 }
 
-export function FollowButton({ slug, name, event, className }: FollowButtonProps) {
+export function FollowButton({ slug, name, event }: FollowButtonProps) {
   const { follows, ready, available, full, set } = useEventFollows(event);
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set([slug], on));
   if (ready && !available) {
-    return <FollowUnavailable className={className} />;
+    return <FollowUnavailable />;
   }
   const on = ready && follows.includes(slug);
   return (
-    <span className={['sx-js-only inline-flex flex-wrap items-center gap-x-3', className].filter(Boolean).join(' ')}>
+    <span className="sx-js-only inline-flex flex-wrap items-center gap-x-3">
       {' '}
       {on ? (
         <span className="sx-pinstate">

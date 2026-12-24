@@ -1,7 +1,7 @@
 /**
- * src/site/ui/JerseyNumber.tsx: a jersey number beside a name reads "Number 5" and copies as "5 Lauren McLinden".
- * The number is its own box, so nothing in the text separated it from the name: a phone's copy gave
- * "5Lauren McLinden" and the hidden label's trailing space collapsed ("Number5").
+ * src/site/ui/JerseyNumber.tsx: a jersey number beside a name reads "Number 5" and copies as "5 Jane Doe".
+ * The number is its own box, so nothing in the text separates it from the name: without the component's two
+ * spaces a phone's copy gives "5Jane Doe" and the hidden label's trailing space collapses ("Number5").
  */
 
 import { readFileSync } from 'node:fs';

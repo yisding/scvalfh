@@ -8,7 +8,7 @@ import { sdsBracketIntro, sdsBracketView } from './sds-bracket-view';
 
 /**
  * The San Diego Section's brackets on /playoffs (`#sds-bracket`, the first thing in the SoCal block once
- * they exist: spec §5.6, bracket-first).
+ * they exist; DESIGN §31.5).
  *
  * Drawn only from the Section's PUBLISHED bracket (data/field-hockey/sds-brackets-2026.json, transcribed from its
  * Championship Brackets sheet after the seeding meeting; src/domain/postseason/sds-bracket.ts joins MaxPreps' results
@@ -19,8 +19,8 @@ import { sdsBracketIntro, sdsBracketView } from './sds-bracket-view';
  * size beside it) drawn by the shared drawer (BracketView.tsx →
  * src/site/shared/brackets/Bracket.tsx), then one line under the last: where the brackets come from, the day
  * they were read, the sheet's link. The words are src/site/shared/brackets/sds-bracket-view.ts's: bare
- * numerals, never a seed word (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego surface), no
- * "eliminat", no champion named, no CCS word. A server component: it reads the registry and must stay
+ * numerals, never a seed word (scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego
+ * surface), no "eliminat", no champion named, no CCS word. A server component: it reads the registry and must stay
  * out of any client bundle (tests/architecture/client-boundary.test.ts).
  */
 export interface SdsBracketProps {
@@ -28,13 +28,12 @@ export interface SdsBracketProps {
   source: { label: string; url: string; retrievedOn: string };
   /** getToday(): a card whose day has passed with no result says so. */
   today: string;
-  className?: string;
 }
 
-export function SdsBracket({ divisions, source, today, className }: SdsBracketProps) {
+export function SdsBracket({ divisions, source, today }: SdsBracketProps) {
   if (divisions.length === 0) return null;
   return (
-    <section id="sds-bracket" aria-label="The Section’s brackets" className={className}>
+    <section id="sds-bracket" aria-label="The Section’s brackets">
       {divisions.map((division, index) => {
         const view = sdsBracketView(division, today);
         return (

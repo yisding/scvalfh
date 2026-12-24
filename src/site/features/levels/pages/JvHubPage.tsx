@@ -25,8 +25,8 @@ import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubPar
  * /jv — "Where does our JV stand, how did it do, and when does it play?" The JV hub: every league's JV tables,
  * computed (src/domain/levels/jv-standings.ts) and unofficial, one section per league (`#scval`, …), one block per
  * division (`#de-anza`, …); under them the league's latest JV results and next JV games, a link to its whole JV season
- * (`/jv/<league>`), and every school's JV team. Each league's section carries its region's `data-region-scope`
- * (DESIGN §24.3), so the reader's region shows; a deep link into the other region opens it
+ * (`/jv/<league>`), and every school's JV team. Each league's section carries its region's `data-region-scope`,
+ * so the reader's region shows; a deep link into the other region opens it
  * (src/site/prefs/league-scope-css.ts).
  *
  * Its own page rather than a section of `/standings/<league>`: those pages carry the varsity tables at their weight
@@ -48,7 +48,8 @@ export function JvHubPage() {
         league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs: leagueHrefs(null) }}
         stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
       />
-      {/* The freshman level's hub (girls soccer and boys basketball): linked from here, not from the top navigation. */}
+      {/* The freshman level's hub (girls soccer and boys basketball): linked from here, not from the top
+          navigation. */}
       {hasFreshmanLevel() ? (
         <ul className="sx-linkrow">
           <li>

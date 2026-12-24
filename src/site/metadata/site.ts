@@ -1,9 +1,8 @@
 /**
- * The site's identity and shared metadata: its origin (SITE_URL), the branding strings (SITE_NAME,
- * SITE_WORDMARK, SITE_SHORT_NAME, SITE_DESCRIPTION, SITE_SCOPE_NOTE), the corrections thread
- * (DATA_CORRECTIONS_URL), the league list the site's descriptions name (leaguesBySectionWords) and
- * the openGraph defaults every route repeats (OG_BASE, ROOT_OG_ALT, ROOT_OG_IMAGE). Nothing here renders. Server-only: it reads the league
- * config and the team registry.
+ * The site's identity and shared metadata: its origin (SITE_URL), the branding strings (SITE_NAME, SITE_WORDMARK,
+ * SITE_SHORT_NAME, SITE_DESCRIPTION, SITE_SCOPE_NOTE), the corrections thread (DATA_CORRECTIONS_URL), the league list
+ * the site's descriptions name (leaguesBySectionWords) and the openGraph defaults every route repeats (OG_BASE,
+ * ROOT_OG_ALT, ROOT_OG_IMAGE). Nothing here renders. Server-only: it reads the league config and the team registry.
  */
 import type { Metadata } from 'next';
 
@@ -36,10 +35,10 @@ import { programName } from '../../catalog/sports/sites';
 export const SITE_URL: string = (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
 /**
- * The program as a title names it: 'Field Hockey' (a girls' sport only here, so the gender goes unsaid),
- * 'Girls Soccer' (a sport with a boys' program too). src/catalog/sports/sites.ts programName: programTitle, which the links
- * to the other sports' sites name them by, puts the VAL's league before it, which this build's own name says in its
- * head instead (SITE_HEAD).
+ * The program as a title names it: 'Field Hockey' (a girls' sport only here, so the gender goes unsaid), 'Girls Soccer'
+ * (a sport with a boys' program too). src/catalog/sports/sites.ts programName: programTitle, which the links to the
+ * other sports' sites name them by, puts the VAL's league before it, which this build's own name says in its head
+ * instead (SITE_HEAD).
  */
 const PROGRAM_TITLE = programName(SPORT_ID);
 
@@ -88,7 +87,7 @@ export const SITE_SHORT_NAME = `${SITE_HEAD.short} ${SPORT.abbr}`;
  * The organizations behind the club season a build also follows (DESIGN §42.4), in the order the "not affiliated"
  * text names them after the school season's: the league's own body, its national body and the site that publishes
  * its results. Volleyball's: the NCVA (USA Volleyball's Northern California region) runs the Girls Power League on
- * TM2Sign (DATA-SOURCES §1.18). [] on a build with no club league (`HAS_CLUB_LEAGUE`), whose text is unchanged.
+ * TM2Sign (DATA-SOURCES §1.18). [] on a build with no club league (`HAS_CLUB_LEAGUE`).
  */
 export const CLUB_SEASON_BODIES: readonly { readonly short: string; readonly full: string }[] = HAS_CLUB_LEAGUE
   ? [
@@ -101,8 +100,8 @@ export const CLUB_SEASON_BODIES: readonly { readonly short: string; readonly ful
 /**
  * The club season in one sentence, for the scope note and the site description (DESIGN §42.4): what it is and
  * which seasons a reader finds, promising nothing the files do not hold. Last season's league is the archive file;
- * this season's is shown once the NCVA makes its results public (until then its file does not exist, item 8). null
- * on a build with no club league.
+ * this season's is shown once the NCVA makes its results public (until then its file does not exist). null on a build
+ * with no club league.
  */
 const CLUB_SEASON_SCOPE: string | null = HAS_CLUB_LEAGUE
   ? 'The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public.'
@@ -196,15 +195,14 @@ function sectionCoverage(section: SectionConfig, leagues: readonly LeagueConfig[
 }
 
 /**
- * The site's meta description (root layout, manifest), one clause per region in REGIONS order, so NorCal
- * leads (the brand and the focus are NorCal; DESIGN §24.1): "Scores,
- * standings, schedules and playoff pictures for the 49 NorCal girls varsity field hockey teams in SCVAL,
- * BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section), and for the 53 Southern California teams
- * in Sunset (Southern Section), City, North and Metro (San Diego Section) and three Southern Section
- * independents. Rebuilt twice daily from MaxPreps; unofficial." The counts are the registry's (TEAMS by its league's region), the league
- * lists leaguesBySectionWords('short', region): a team or league added in the config changes the
- * sentence. The lead region carries the full noun phrase under its short name, the brand's word; the
- * second names its region in full.
+ * The site's meta description (root layout, manifest), one clause per region in REGIONS order, so NorCal leads (the
+ * brand and the focus are NorCal; DESIGN §24.1): "Scores, standings, schedules and playoff pictures for the 49 NorCal
+ * girls varsity field hockey teams in SCVAL, BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section), and for the 53
+ * Southern California teams in Sunset (Southern Section), City, North and Metro (San Diego Section) and three Southern
+ * Section independents. Rebuilt twice daily from MaxPreps; unofficial." The counts are the registry's (TEAMS by its
+ * league's region), the league lists leaguesBySectionWords('short', region): a team or league added in the config
+ * changes the sentence. The lead region carries the full noun phrase under its short name, the brand's word; the second
+ * names its region in full.
  */
 export const SITE_DESCRIPTION = (() => {
   const clauses = REGIONS.map((region, i) => {
@@ -236,7 +234,7 @@ export const SITE_DESCRIPTION = (() => {
  *
  * The volleyball build adds one sentence after it, the club season (CLUB_SEASON_SCOPE, DESIGN §42.4): "The club
  * season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes
- * them public." Every other build's note is unchanged.
+ * them public." Every other build's note ends without it.
  */
 export const SITE_SCOPE_NOTE = (() => {
   const parts = SECTIONS.flatMap((section, i) => {
@@ -266,12 +264,11 @@ export const ROOT_OG_ALT = `${SITE_NAME} — ${SEASON_YEARS_DISPLAY} standings, 
 /**
  * The `openGraph` fields every page has to repeat.
  *
- * Next REPLACES the whole `openGraph` object at the nearest segment that declares one — it does
- * not merge its keys (node_modules/next/dist/docs/01-app/03-api-reference/04-functions/
- * generate-metadata.md, "Overwriting fields" (#overwriting-fields): "All `openGraph` fields from
- * `app/layout.js` are **replaced** …"). A page that declared nothing but `url` therefore shipped
- * with no og:type, no og:site_name and no og:locale at all, which is eight of the ten route
- * families. Spread this first and override what differs (/game/[id] is `type: 'article'`).
+ * Next REPLACES the whole `openGraph` object at the nearest segment that declares one — it does not merge its keys
+ * (node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-metadata.md, "Overwriting fields"
+ * (#overwriting-fields): "All `openGraph` fields from `app/layout.js` are **replaced** …"). A page that declares
+ * nothing but `url` would ship with no og:type, no og:site_name and no og:locale at all. Spread this first and override
+ * what differs (/game/[id] is `type: 'article'`).
  *
  * og:title never carries the site-name suffix: `siteName` (og:site_name) names the site on every
  * page, so the title is the page's own (`Season leaders`, `MCAL tournament`, a team's record; the
@@ -290,7 +287,7 @@ export const OG_BASE = {
 
 /**
  * The root card, for the routes with NO `opengraph-image.tsx` of their own: /schedule, /teams,
- * /playoffs, /leaders, /about and /history/2025-26. Without it those pages carried
+ * /playoffs, /leaders, /about and /history/2025-26. Without it those pages would carry
  * `twitter:card=summary_large_image` and no image of any kind. /clubs, /clubs/[slug] and /commits
  * take it too: there is no clubs or commitments card (DESIGN §17.6, §21.6).
  *

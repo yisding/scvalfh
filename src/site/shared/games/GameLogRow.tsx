@@ -16,8 +16,8 @@ import { gameKind } from './game-kind';
 
 import type { GameBaseProps } from './props';
 
-/** `GameLogRowBody` only: the row IS the page being viewed (the season series on /game/[id]). */
 export type GameLogRowProps = GameBaseProps & {
+  /** The row IS the page being viewed (the season series on /game/[id]). */
   isThisGame?: boolean;
   /**
    * One more tag after the status and its chips, with its sentence for a screen reader: a JV row listed from
@@ -27,44 +27,35 @@ export type GameLogRowProps = GameBaseProps & {
 };
 
 /**
- * A team-perspective log line (DESIGN §33): `Nov 7 [W] 2-0 vs Gilroy`, and a note only when there
- * is something to add. ONE row for a team page's schedule AND the /game/[id] season series, so the
- * two lists cannot drift apart. The series renders its own `<Link>` (or, for the game being
- * viewed, an `aria-current` band) around `GameLogRowBody` with `gameLogRowClass`; a team log uses
- * `GameLogRow`, which is exactly that link.
- *
- * `.sx-logrow` (app/globals.css) is the grid, with FIXED columns so the result column is one
+ * The log row's grid (`.sx-logrow`, app/globals.css), with FIXED columns so the result column is one
  * vertical line down the schedule: the date, the W/L/T chip (an empty cell for a game still to
  * play), the score (mine first) or the start time (`data-time`), the opponent with its logo
- * (`vs` / `at`), and a note. Below 1024 the note drops under the opponent.
- *
- * ONE `sr-only` sentence, led by the date, inside the date cell (the cells are counted by the
- * stylesheet, so there is no extra first child), and everything visual behind `aria-hidden`: the
- * link's accessible name is the sentence.
- *
- * The note says only what the row has not said: `Postponed`, `Score not reported`, the decider
- * (`OT`), the †, `Non-league` or the postseason round, `this game`, a caller's extra tag.
+ * (`vs` / `at`), and a note. Below 1024 the note drops under the opponent. A JV list, a team's next
+ * game and an official fixture take the same class, so their columns line up with the log's.
  */
-/** The log row's class, shared with the team page's JV list (src/site/features/levels/LevelTeamLog.tsx). The name is historical. */
 export const GAME_LOG_ROW_GRID = WIDE_SCORES ? 'sx-logrow sx-logrow-wide' : 'sx-logrow';
 
-export function gameLogRowClass(game: Game, className?: string): string {
-  // The non-league rule is `display.isNonLeague` (DESIGN §15.2): neither counted for a league table
-  // nor postseason. A postseason game is neither league nor NL, so it takes no rule.
-  const nonLeague = gameKind(game) === 'non-league';
-  return [
-    GAME_LOG_ROW_GRID,
-    nonLeague ? 'sx-nonleague' : null,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+/**
+ * The row's classes for one game: a non-league game is marked, a postseason game (neither league nor non-league) is
+ * not.
+ */
+export function gameLogRowClass(game: Game): string {
+  return gameKind(game) === 'non-league' ? `${GAME_LOG_ROW_GRID} sx-nonleague` : GAME_LOG_ROW_GRID;
 }
 
 /**
- * The row's contents, for a host that supplies its own wrapper. `isThisGame` (the season series,
- * on the game's own page) adds a "this game" tag and leads the sentence with "This game."; the
- * host then renders a non-link `aria-current="page"` band instead of a link to itself.
+ * A team-perspective log line (DESIGN §33): `Nov 7 [W] 2-0 vs Gilroy`, and a note only when there
+ * is something to add. ONE row for a team page's schedule AND the /game/[id] season series, so the
+ * two lists cannot drift apart. This is the row's contents; the host wraps them in an element with
+ * `gameLogRowClass`: a link (`GameLogRow`), or, for the game being viewed (`isThisGame`), a non-link
+ * `aria-current="page"` band.
+ *
+ * ONE `sr-only` sentence, led by the date, inside the date cell (the cells are counted by the
+ * stylesheet, so there is no extra first child), and everything visual behind `aria-hidden`: the
+ * link's accessible name is the sentence. `isThisGame` leads it with "This game."
+ *
+ * The note says only what the row has not said: `This game`, `Postponed`, `Score not reported`, the
+ * decider (`OT`), the †, `Non-league` or the postseason round, a caller's extra tag.
  */
 export function GameLogRowBody({
   game,
@@ -142,12 +133,12 @@ export function GameLogRowBody({
 }
 
 /** A team page's game-log row: the whole row is one link to the game page. */
-export function GameLogRow({ game, className, ...rest }: GameBaseProps) {
+export function GameLogRow({ game, ...rest }: GameBaseProps) {
   return (
     <Link
       href={gameHref(game)}
       prefetch={false}
-      className={`sx-tap no-underline ${gameLogRowClass(game, className)}`}
+      className={`sx-tap no-underline ${gameLogRowClass(game)}`}
     >
       <GameLogRowBody game={game} {...rest} />
     </Link>

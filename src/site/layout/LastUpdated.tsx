@@ -36,7 +36,6 @@ export interface LastUpdatedProps {
   variant?: 'dateline' | 'stamp' | 'strip' | 'time';
   /** Every league's season is over: an old stamp is the final update, not a failing one. */
   seasonComplete?: boolean;
-  className?: string;
 }
 
 const STALE_AFTER_HOURS = 36;
@@ -52,7 +51,7 @@ export function shortStamp(at: string, now?: string): string {
   return `${long.slice(0, long.indexOf(' '))} ${time}`;
 }
 
-export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false, className }: LastUpdatedProps) {
+export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false }: LastUpdatedProps) {
   const time = <time dateTime={at}>{formatStamp(at)}</time>;
 
   if (variant === 'strip') {
@@ -72,11 +71,9 @@ export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false
     );
   }
 
-  const cls = ['sx-stamp', className].filter(Boolean).join(' ');
-
   if (variant === 'time') {
     return (
-      <span className={cls}>
+      <span className="sx-stamp">
         Updated <time dateTime={at}>{shortStamp(at, now)}</time>
       </span>
     );
@@ -84,7 +81,7 @@ export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false
 
   if (variant === 'stamp') {
     return (
-      <span className={cls}>
+      <span className="sx-stamp">
         <Link href="/about#updates" prefetch={false}>
           Updated {time}
         </Link>
@@ -93,7 +90,7 @@ export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false
   }
 
   return (
-    <span className={cls}>
+    <span className="sx-stamp">
       Updated {time}
     </span>
   );

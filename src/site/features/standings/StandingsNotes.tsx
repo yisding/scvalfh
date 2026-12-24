@@ -7,7 +7,7 @@ import { differencesByTeam, pairSwaps } from './division/table-differences';
 import type { StandingsRowData } from './standings-table/types';
 
 /**
- * A division's notes (DESIGN §9, §8, §33, §15.7): a plain list under the table that holds every
+ * A division's notes (DESIGN §9, §33): a plain list under the table that holds every
  * fact specific to THIS division, always visible, and nothing when there is nothing to say.
  *
  *  1. The table's own notes: shared places, the team with no results, any `standing.mismatch`.
@@ -39,7 +39,7 @@ export interface StandingsNotesProps {
    * percentages differ). Without them the sentences make no win-percentage claim.
    */
   rows?: readonly StandingsRowData[];
-  /** `collectStandingsNotes(...).specific` without the footnotes. */
+  /** What `collectStandingsNotes()` returns. */
   tableNotes?: React.ReactNode[];
   mismatches: MismatchNote[];
   comparison: ComparisonView;
@@ -49,7 +49,9 @@ export interface StandingsNotesProps {
   postponed: MissingRowView[];
   /** Division-specific footnotes, printed last. */
   footnotes?: string[];
-  /** The MaxPreps league table for this division; absent when MaxPreps publishes none (the San Diego Section's Valley). */
+  /**
+   * The MaxPreps league table for this division; absent when MaxPreps publishes none (the San Diego Section's Valley).
+   */
   sourceUrl?: string;
   /**
    * Why there is no MaxPreps table to link (`crossCheckSkipReason`: 'MaxPreps publishes no table for this
@@ -60,9 +62,11 @@ export interface StandingsNotesProps {
   officialSchedule: { href: string; label: string } | null;
   /** `Scheduled per <SHORT>`, or `League games as MaxPreps marks them (<SHORT> publishes no schedule)`. */
   scheduledPer: string;
-  /** `<SHORT> ranks by points (<citation>), and so do we.` or the EAL's title-only wording (rule-words.ts `rankRuleText`). */
+  /**
+   * `<SHORT> ranks by points (<citation>), and so do we.` or the EAL's title-only wording (rule-words.ts
+   * `rankRuleText`).
+   */
   rankRule: string;
-  className?: string;
 }
 
 export function StandingsNotes({
@@ -81,7 +85,6 @@ export function StandingsNotes({
   officialSchedule,
   scheduledPer,
   rankRule,
-  className,
 }: StandingsNotesProps) {
   const items = pairSwaps(differencesByTeam(mismatches));
   const hasList =
@@ -96,7 +99,7 @@ export function StandingsNotes({
     officialSchedule === null;
   if (!hasList && !sourceUrl && !officialSchedule) return null;
   return (
-    <div className={className}>
+    <div>
       {hasList ? (
         <ul aria-label={`Notes: ${divisionLabel}`} className="sx-note list-none space-y-1 p-0">
           {tableNotes.map((note, i) => (
@@ -125,7 +128,7 @@ export function StandingsNotes({
               </ul>
             </li>
           ) : null}
-          {/* Agreement comes ONLY from the view's comparison (DESIGN §15.7): an empty mismatch list
+          {/* Agreement comes ONLY from the view's comparison: an empty mismatch list
               is not agreement where MaxPreps leaves a team out or is informational only. */}
           {comparison.agreement ? <li>{comparison.agreement}</li> : null}
           {comparison.knownCause ? <li>{comparison.knownCause}</li> : null}

@@ -1,6 +1,6 @@
 /**
  * `recordAsOf` (src/site/features/game/game-sides.ts) — the scoreboard sub-line is the league record AT
- * the game, not today's (G-1).
+ * the game, not today's.
  *
  * Built from the all-2026-10-02 CORPUS snapshot, like the other game-view tests, so
  * the run is deterministic and a frozen league on the live snapshot cannot make standings and games
@@ -123,7 +123,7 @@ describe('recordAsOf', () => {
         if (!side.team || !computed || computed.gp === 0) continue;
         const scope =
           divisionHeading(side.team.division) ?? leagues.leagueOfDivision(side.team.division).shortName;
-        // An August non-league final once read "No league results yet" on both sides.
+        // Never "No league results yet" beside an August non-league final.
         expect(side.sub, game.contestId).toBe(`${fmt.recordString(computed)} ${scope}`);
         checked += 1;
       }

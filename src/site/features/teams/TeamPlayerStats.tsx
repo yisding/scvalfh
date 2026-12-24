@@ -109,7 +109,8 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
   // keeps the cells.
   const goalieLabels = [...new Set(view.goalies.flatMap((g) => g.stats.map((x) => x.label)))];
   const goalieColumns = goalieLabels.length > 0 && goalieLabels.length <= 4 ? goalieLabels : null;
-  // A phone shows those heads short: the legend spells them out too, after the field tables' (GP once, if both have it).
+  // A phone shows those heads short: the legend spells them out too, after the field tables' (GP once, if both have
+  // it).
   const shown = new Set(legend.map((l) => l.split(' ')[0]));
   for (const label of goalieColumns ?? []) {
     const short = GOALIE_SHORT[label];
@@ -118,8 +119,9 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
 
   return (
     <div>
-      {/* Groups in two columns from 1024 (the section spans the page there; a short group sits under another), each table capped so the
-          numbers stay near the names; each group is headed by a strip, as every group of rows is. */}
+      {/* Groups in two columns from 1024 (the section spans the page there; a short group sits under another), each
+          table capped so the numbers stay near the names; each group is headed by a strip, as every group of rows
+          is. */}
       <div className="lg:columns-2 lg:gap-x-10 [&>div]:mb-6 [&>div]:break-inside-avoid">
         {view.scoring ? (
           <div>

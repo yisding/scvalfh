@@ -331,7 +331,7 @@ describe('the index takes over the archive’s hub', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     const jump = hub.slice(hub.indexOf('aria-label="On this page"'), hub.indexOf('</nav>', hub.indexOf('aria-label="On this page"')));
     for (const id of ['#current', '#coming', '#last-season', '#by-club', '#more-results']) expect(jump).toContain(`href="${id}"`);
-    // The old hub's anchors: each region and each edition.
+    // The anchors of /club-results, which redirects here: each region and each edition.
     for (const id of ['norcal', 'socal', 'national', 'cal-cup-2026', 'sunshine-showcase-2026']) expect(hub).toContain(`id="${id}"`);
   });
 

@@ -5,7 +5,7 @@ import { Children, Fragment, isValidElement, type ReactNode } from 'react';
  * layout does the visual spacing. The layout draws none of these spaces (a flex or grid container drops a space
  * between its items; a line break swallows one before a block), but the page's plain text needs them: a search
  * engine's snippet, a copied selection and a reader without the stylesheet otherwise run the pieces together
- * ("Dahlia StanfordSophomoreDefense"). `scripts/checks/assert-text-runs.ts` holds the built pages to it.
+ * ("Jane DoeSophomoreDefense"). `scripts/checks/assert-text-runs.ts` holds the built pages to it.
  *
  * Nulls are dropped first, so no space is doubled; a fragment's items are spread (callers pass several spans in
  * one), and an array (a `.map()`) is flattened.

@@ -40,13 +40,12 @@ import { SINGLE_REGION } from './single-region';
  * Regions (DESIGN §24.3). In `scope` and `anchor` mode each section list carries
  * `data-region-scope="<its region>"`, so the scope stylesheet shows only the effective region's
  * lists once JS has run (both, NorCal first, without it). The attribute sits on the lists themselves,
- * never on a wrapper. `link` mode is handed
- * one region's chips (src/site/prefs/league-chips.ts, the page league's region) and stamps no
- * scope: its lists must show whichever region the reader last chose.
+ * never on a wrapper. `link` mode is handed one region's chips (src/site/prefs/league-chips.ts, the page
+ * league's region) and stamps no scope: its lists must show whichever region the reader last chose.
  *
  * `RegionSwitcher` (below) is the NorCal/SoCal control. It lives in this module and keeps its state
  * in src/site/prefs/use-league.ts on purpose: every page that renders it already ships both, so the
- * toggle adds no client module to first-load JS (design-review UI budgets §2).
+ * toggle adds no client module to first-load JS (DESIGN §24.6).
  */
 export interface LeagueSwitcherProps {
   mode: 'scope' | 'link' | 'anchor';
@@ -60,7 +59,6 @@ export interface LeagueSwitcherProps {
   label: string;
   /** scope and link modes: a leading "All" chip. */
   includeAll?: boolean;
-  className?: string;
 }
 
 /**
@@ -78,9 +76,9 @@ const SECTION_NAMES: Readonly<Record<SectionConfig['shortName'], string>> = {
 };
 
 /**
- * The two regions' words, spelled out for the same reason (src/catalog/leagues/config/sections.ts REGIONS: `shortName` on the
- * buttons, `name` in the live-region sentence). `Record<RegionId, …>` makes a new region a compile
- * error here. NorCal first: the default view and the JS-free reading order.
+ * The two regions' words, spelled out for the same reason (src/catalog/leagues/config/sections.ts REGIONS:
+ * `shortName` on the buttons, `name` in the live-region sentence). `Record<RegionId, …>` makes a new region
+ * a compile error here. NorCal first: the default view and the JS-free reading order.
  */
 const REGION_WORDS: Readonly<Record<RegionId, { shortName: string; name: string }>> = {
   norcal: { shortName: 'NorCal', name: 'Northern California' },
@@ -137,7 +135,7 @@ function SectionLists({
   ));
 }
 
-function ScopeSwitcher({ leagues, label, includeAll, className }: LeagueSwitcherProps) {
+function ScopeSwitcher({ leagues, label, includeAll }: LeagueSwitcherProps) {
   const { league, ready } = useEffectiveLeague();
   const { region } = useEffectiveRegion();
   const [said, setSaid] = useState('');
@@ -167,7 +165,7 @@ function ScopeSwitcher({ leagues, label, includeAll, className }: LeagueSwitcher
   };
 
   return (
-    <div role="group" aria-label={label} className={['sx-js-only sx-chips', className].filter(Boolean).join(' ')}>
+    <div role="group" aria-label={label} className="sx-js-only sx-chips">
       {includeAll ? button(ALL_LEAGUES, 'All') : null}
       <SectionLists leagues={leagues} regionScoped chip={(l) => button(l.id, l.shortName)} />
       <span role="status" aria-live="polite" className="sr-only">
@@ -177,7 +175,7 @@ function ScopeSwitcher({ leagues, label, includeAll, className }: LeagueSwitcher
   );
 }
 
-function LinkSwitcher({ mode, leagues, current, hrefs = {}, label, includeAll, className }: LeagueSwitcherProps) {
+function LinkSwitcher({ mode, leagues, current, hrefs = {}, label, includeAll }: LeagueSwitcherProps) {
   const chip = (id: string, text: string) => {
     const href = hrefs[id];
     if (!href) return null;
@@ -198,7 +196,7 @@ function LinkSwitcher({ mode, leagues, current, hrefs = {}, label, includeAll, c
   };
 
   return (
-    <nav aria-label={label} className={['sx-print-hide sx-chips', className].filter(Boolean).join(' ')}>
+    <nav aria-label={label} className="sx-print-hide sx-chips">
       {includeAll && mode === 'link' ? chip(ALL_LEAGUES, 'All') : null}
       <SectionLists leagues={leagues} regionScoped={mode === 'anchor'} chip={(l) => chip(l.id, l.shortName)} />
     </nav>
@@ -215,8 +213,6 @@ export interface RegionSwitcherProps {
   className?: string;
   /** The group's accessible name. Default 'Region'. */
   label?: string;
-  /** @deprecated Draws nothing. */
-  separated?: boolean;
 }
 
 /**

@@ -4,18 +4,19 @@ import type { SummaryGroup } from '../../../domain/clubs/club-team-summary';
 import { plural } from '../../../core/words';
 
 /**
- * A school's players by club and team, after the roster's list and its legend (volleyball's build; DESIGN §17.8;
- * docs/design/club-season-plan.md, item 7). One line of links per group: "2025-26 teams", newest season first, each
- * team linking its page with how many of the roster's players are on it, then "Clubs with no team page": the clubs of
- * players whose current tie has no team with a page here, linking the club's page. The season heads its group, so last
- * season's team is never worded as this season's; the rule and the counts are src/domain/clubs/club-team-summary.ts. A team's
- * name and a count only, never a place, a score or a schedule. Server component; every class was already in the stylesheet.
+ * A school's players by club and team, after the roster's list and its legend (volleyball's build; DESIGN §17.8).
+ * One line of links per group: "2025-26 teams", newest season first, each team linking its page with how many of the
+ * roster's players are on it, then "Clubs with no team page": the clubs of players whose current tie has no team with
+ * a page here, linking the club's page. The season heads its group, so last season's team is never worded as this
+ * season's; the rule and the counts are src/domain/clubs/club-team-summary.ts. A team's name and a count only, never
+ * a place, a score or a schedule.
  *
  * Its own `<section aria-labelledby>`, so the h3 holds the summary and nothing that follows it (the Recruiting link,
- * the coaches, the sources): the legend that explains the list's marks stays directly under the list, and this follows it.
+ * the coaches, the sources): the legend that explains the list's marks stays directly under the list, and this follows
+ * it.
  *
- * The links are `sx-action` (28px, 44px on touch), as the roster rows' own, in the `sx-linkrow` flex line; `whitespace-normal`
- * lets a long team name (41 characters) wrap inside its link on a 320px screen.
+ * The links are `sx-action` (28px, 44px on touch), as the roster rows' own, in the `sx-linkrow` flex line;
+ * `whitespace-normal` lets a long team name (41 characters) wrap inside its link on a 320px screen.
  */
 export function ClubTeamSummary({ groups }: { groups: readonly SummaryGroup[] }) {
   return (

@@ -21,10 +21,9 @@
  *     word capitalized;
  *   - null when nothing is left ("AFC", "Bay Area Surf"): the row prints no team.
  *
- * The data file keeps its own wording: this is display only, so a source's spelling is still there
- * for a maintainer, and a tie added by hand later is printed in the same shape without an edit.
- * tests/site/words/club-team-words.test.ts holds every `clubTeam` in data/soccer/clubs.json to one shape, with examples of
- * the wordings sources have used.
+ * The data file keeps its own wording: this is display only, so a source's spelling is still there for a maintainer,
+ * and a tie added by hand later is printed in the same shape without an edit. tests/site/words/club-team-words.test.ts
+ * holds every `clubTeam` in data/soccer/clubs.json to one shape, with examples of the wordings sources have used.
  */
 
 /** A league, as matched in a source's wording, and how a page names it. Order matters: RL before ECNL. */
@@ -47,7 +46,10 @@ const LEAGUES: ReadonlyArray<readonly [RegExp, string]> = [
  */
 const BIRTH_YEARS = /(?<![\w/'])(?:G|')?((?:19|20)?\d{2})(?:\/((?:19|20)?\d{2}))?G?(?![\w/])/gi;
 
-/** What else marks a team's age and is not printed: an age group (U17, U15G) or a pair of them (U17/U18G), and "Girls"/"G" standing alone. */
+/**
+ * What else marks a team's age and is not printed: an age group (U17, U15G) or a pair of them (U17/U18G), and
+ * "Girls"/"G" standing alone.
+ */
 const AGE_WORDS = /\bU-?\d{2}G?(?:\/U-?\d{2}G?)?\b|\b\d{2}U\b|\bGirls\b|\bG\b/gi;
 
 const fullYear = (y: string) => (y.length === 4 ? Number(y) : 2000 + Number(y));

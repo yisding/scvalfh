@@ -18,17 +18,19 @@ import UnbracketedLeagueSection from '../UnbracketedLeagueSection';
 import { playoffsPageModel, type PlayoffsPageModel } from '../playoffs-page-view';
 
 /**
- * /playoffs — "Are we in, and who do we play?" (DESIGN §3.8, §24.4): every league's postseason under the
- * league row, whose tabs are anchors to the leagues' sections, one block per region. A section's bracket, once it exists,
- * is the first thing in its region's block; a league's projection is drawn only until the seeding meeting.
+ * /playoffs — "Are we in, and who do we play?" (DESIGN §32.2, §24.4): every league's postseason under the league row,
+ * whose tabs are anchors to the leagues' sections, one block per region. A section's bracket, once it exists, is the
+ * first thing in its region's block; a league's projection is drawn only until the seeding meeting.
  *
- * NorCal (`#norcal`): the CCS bracket, one section per CCS league, the at-large paragraph, the key dates, one section per
- * league tournament (MCAL's), one per unbracketed league (the EAL's), the leagues with no postseason. SoCal (`#socal`): the
- * San Diego Section's playoffs, then the leagues with no postseason. The scope stylesheet hides a region's block whole, so
- * a league is always drawn in its own region's. No SoCal sentence says "at-large", "automatic qualifier" or "seed".
+ * NorCal (`#norcal`): the CCS bracket, one section per CCS league, the at-large paragraph, the key dates, one section
+ * per league tournament (MCAL's), one per unbracketed league (the EAL's), the leagues with no postseason. SoCal
+ * (`#socal`): the San Diego Section's playoffs, then the leagues with no postseason. The scope stylesheet hides a
+ * region's block whole, so a league is always drawn in its own region's. No SoCal sentence says "at-large", "automatic
+ * qualifier" or "seed".
  *
- * There is no merged 1-16 order: no rule ranks a De Anza team against a Mt. Hamilton team, and the CCS committee seeds by
- * criteria this site cannot compute. A build with no CCS block (the VAL) has its leagues' own tournaments and nothing else.
+ * There is no merged 1-16 order: no rule ranks a De Anza team against a Mt. Hamilton team, and the CCS committee seeds
+ * by criteria this site cannot compute. A build with no CCS block (the VAL) has its leagues' own tournaments and
+ * nothing else.
  */
 
 const PAGE_TITLE = 'Playoffs';
@@ -43,7 +45,9 @@ export function playoffsMetadata(): Metadata {
   };
 }
 
-/** The league row: each tab lands on its league's section; the region switch and the short Updated stamp sit at its end. */
+/**
+ * The league row: each tab lands on its league's section; the region switch and the short Updated stamp sit at its end.
+ */
 function LeagueRow({ hrefs }: { hrefs: PlayoffsPageModel['hrefs'] }) {
   return (
     <ScopeBar

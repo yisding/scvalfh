@@ -1,7 +1,7 @@
 /**
- * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57) rendered on the committed data: their params and metadata, the
- * hooks the follow script, stylesheet and filter key off, the hub's order, and the copy rules every page keeps
- * (no "eliminat…", no missing score printed as a zero, nothing undefined).
+ * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57) rendered on the committed data:
+ * their params and metadata, the hooks the follow script, stylesheet and filter key off, the hub's order, and the copy
+ * rules every page keeps (no "eliminat…", no missing score printed as a zero, nothing undefined).
  */
 
 import { readFileSync } from 'node:fs';
@@ -132,7 +132,7 @@ describe('the hub', () => {
     expect(hub).toContain('[data-fest-card=');
   });
 
-  it('runs in the order the spec gives', () => {
+  it('runs in its order: your teams, California, latest, up next, divisions, clubs, about', () => {
     const at = (id: string) => hub.indexOf(`id="${id}"`);
     const order = ['your-teams', 'california', 'latest', 'up-next', 'divisions', 'clubs', 'about'].filter((id) => at(id) >= 0);
     expect(order.map(at)).toEqual([...order.map(at)].sort((a, b) => a - b));
@@ -177,7 +177,7 @@ describe('a division page', () => {
   });
 });
 
-describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the team)', () => {
+describe('team names in matches (tapping a name opens the team)', () => {
   it('every game list is a festival list, whose team names are links to team pages', () => {
     for (const [name, html] of Object.entries({ hub, schedule, u19, u16 })) {
       const lists = html.match(/<div class="sx-gamelist[^"]*"/g) ?? [];
@@ -220,7 +220,7 @@ describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the
   });
 });
 
-describe('a club page’s profile (owner ask, 2026-11-26: hometown, a brief description and the club’s website)', () => {
+describe('a club page’s profile (hometown, a brief description and the club’s website)', () => {
   it('prints the hometown in its header, its one-line description and a "Club website" link', async () => {
     const page = render(await ClubPage(params({ club: 'sf-hawks' })));
     const text = stripTags(page);
@@ -236,7 +236,7 @@ describe('a club page’s profile (owner ask, 2026-11-26: hometown, a brief desc
     expect(page).not.toContain('Club website');
   });
 
-  it('a team page carries its club’s hometown, description and website too (owner ask: every team page)', async () => {
+  it('a team page carries its club’s hometown, description and website too', async () => {
     const page = render(await TeamPage(params({ team: 'u16-san-francisco-hawks' })));
     const text = stripTags(page);
     expect(text).toContain('San Francisco, Calif.');
@@ -341,7 +341,7 @@ describe('the layout', () => {
     expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>[\s\S]*href="\/tournaments"[\s\S]*href="\/tournaments\/festival"[\s\S]*<\/nav>[\s\S]*<p>child<\/p>/);
   });
 
-  it('hides the tab bar and footer below the 48rem breakpoint (owner ask: on a phone they read as the festival’s)', async () => {
+  it('hides the tab bar and footer below the 48rem breakpoint (on a phone they read as the festival’s)', async () => {
     const html = render((await FestivalLayout({ children: null })) as React.ReactElement);
     expect(html).toContain('@media not all and (min-width:48rem){.sx-tabbar,.sx-foot{display:none}');
     expect(html).toContain('body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}');

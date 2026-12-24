@@ -32,8 +32,8 @@ import TeamSplits from '../TeamSplits';
 import TeamUnbeaten from '../TeamUnbeaten';
 
 /**
- * The page's one tab row and its one sticky bar, on the page's own paper. Full-bleed on a phone, so rows scrolling under
- * it are covered edge to edge. Plain in-page anchors, no scroll-spy, so none is ever marked current.
+ * The page's one tab row and its one sticky bar, on the page's own paper. Full-bleed on a phone, so rows scrolling
+ * under it are covered edge to edge. Plain in-page anchors, no scroll-spy, so none is ever marked current.
  */
 function TeamTabs() {
   return (
@@ -83,12 +83,10 @@ function TeamRail({ view, parts }: { view: TeamPageView; parts: TeamPageParts })
         <StandingsTable
           division={table.division}
           rows={table.rows}
-          gdDomain={0}
           variant="mini"
           caption={table.caption}
           berthRuleAfter={table.ladderLine?.after}
           self={team.slug}
-          notes="none"
         />
         <ul className="sx-linkrow">
           <li>
@@ -163,8 +161,8 @@ function TeamSchedule({ view, schedule }: { view: TeamPageView; schedule: TeamPa
  * /teams/[slug] — "How is MY team doing?" (DESIGN §33). There is ONE source order at every width, so the DOM order
  * matches the visual order at every breakpoint:
  *
- *  - the header (`TeamIdentity`): logo, the name as the h1, the league and division, the record as figures, the pin state
- *    and the short Updated stamp; then the tab row, and the league's health note only while its data is behind;
+ *  - the header (`TeamIdentity`): logo, the name as the h1, the league and division, the record as figures, the pin
+ *    state and the short Updated stamp; then the tab row, and the league's health note only while its data is behind;
  *  - main column: Next game, Schedule; the rail: the division's standings with this team's row bold, the last 5 games,
  *    the postseason picture, the opponents not beaten yet, the Elo rating, the school, its other sports, Elsewhere;
  *  - then one column again, full width: JV games, freshman games, player stats, roster, JV roster, freshman roster. The
@@ -172,9 +170,9 @@ function TeamSchedule({ view, schedule }: { view: TeamPageView; schedule: TeamPa
  *    comes before the long lists.
  *
  * A team with no results still gets this whole page: the header without figures, the schedule and every empty line
- * (DESIGN §8). `#player-stats` and `#roster` are on every team page in a build that lists players: each prints one honest
- * line when it has nothing. The postseason block's anchor is `#postseason` in every league, so an MCAL page carries no
- * CCS concept inside `<main>` (DESIGN §15.8).
+ * (DESIGN §8). `#player-stats` and `#roster` are on every team page in a build that lists players: each prints one
+ * honest line when it has nothing. The postseason block's anchor is `#postseason` in every league, so an MCAL page
+ * carries no CCS concept inside `<main>`.
  */
 export function TeamPage({ slug }: { slug: string }) {
   const view = buildTeamPageView(slug);
@@ -193,7 +191,7 @@ export function TeamPage({ slug }: { slug: string }) {
 
       <div className="sx-cols">
         <div className="min-w-0">
-          <TeamNextGame card={view.nextCard} teamName={team.name} league={view.league} bracketHref={parts.bracketHref} />
+          <TeamNextGame card={view.nextCard} league={view.league} bracketHref={parts.bracketHref} />
           <TeamSchedule view={view} schedule={parts.schedule} />
         </div>
         <TeamRail view={view} parts={parts} />

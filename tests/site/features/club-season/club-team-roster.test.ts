@@ -1,23 +1,20 @@
 /**
- * A club team's roster on its season page in the volleyball build (DESIGN §43; owner decision, 2026-12-13: "list the
- * full roster, not just the players that are associated with high schools we cover. If we know the player's high
- * school list it"): every team page the build makes, rendered from the committed event file and the committed copy of
- * the league's rosters (data/volleyball/club-rosters.json, src/store/clubs/league-rosters.ts).
+ * A club team's roster on its season page in the volleyball build (DESIGN §43): the whole team, with a player's high
+ * school where it is known. Every team page the build makes, rendered from the committed event file and the committed
+ * copy of the league's rosters (data/volleyball/club-rosters.json, src/store/clubs/league-rosters.ts).
  *
  *   - the roster is the league roster's players and the tracked players whose club links cite the team, each once: a
  *     tracked player takes the place of the roster row that is hers and is never listed twice;
  *   - a tracked player keeps her row of this site (her school's link, her grade and position on its roster) without
- *     the link's status or sources, which the club's page lists (DESIGN §43.6; owner decision, 2026-12-13: "I don't
- *     really want to see a bunch of evidence for the school link on the roster"); any other player is her jersey
- *     number and name, and no grade;
- *   - the list is in jersey-number order, as a school's roster is (§43.6: "Order them by jersey number, not name");
- *   - a player's own recruiting pages and college commitment are shown under her name (§43.6: "I want to see
- *     recruiting pages and commits"): a tracked player's are her school row's, any other player's those the club
- *     people's index files under her (DESIGN §47, src/store/clubs/club-player-index.ts), then her club's public list's,
- *     by the rule of src/domain/clubs/club-recruiting.ts;
+ *     the link's status or sources, which the club's page lists (DESIGN §43.6); any other player is her jersey number
+ *     and name, and no grade;
+ *   - the list is in jersey-number order, as a school's roster is (§43.6);
+ *   - a player's own recruiting pages and college commitment are shown under her name (§43.6): a tracked player's are
+ *     her school row's, any other player's those the club people's index files under her (DESIGN §47,
+ *     src/store/clubs/club-player-index.ts), then her club's public list's, by the rule of
+ *     src/domain/clubs/club-recruiting.ts;
  *   - any other player's high school is the one her own pages name (§47), a covered school linking its page;
- *   - a number is the league roster's, a tracked player's her roster row's (the owner's second decision of
- *     2026-12-13: "add the high school position and the jersey number too"; DESIGN §43.5);
+ *   - a number is the league roster's, a tracked player's her roster row's (DESIGN §43.5);
  *   - the section's count is the list's, and the count "with a high school listed" the tracked players';
  *   - a page with a roster says when and where it was read; one with none says so, and why;
  *   - the club page's lists under each team stay the tracked players' (`teamSeasonPlayers`);
@@ -140,7 +137,8 @@ describe('a club team’s roster in the volleyball build', () => {
       const tracked = roster.rows.filter((r) => r.player !== null);
       expect(tracked.map((r) => r.player!.key).sort(), p.path).toEqual(players.map((x) => x.key).sort());
       expect(roster.withSchool, p.path).toBe(players.length);
-      // The plain rows are roster rows, each a name the roster has (a nickname in quotes), in no more copies than the roster has it.
+      // The plain rows are roster rows, each a name the roster has (a nickname in quotes), in no more copies than the
+      // roster has it.
       const plain = roster.rows.filter((r) => r.player === null).map((r) => r.name);
       const have = new Map<string, number>();
       for (const k of kept.players) have.set(nicknameInQuotes(k.name), (have.get(nicknameInQuotes(k.name)) ?? 0) + 1);

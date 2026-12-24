@@ -38,9 +38,9 @@ import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../../catalog/sports/current
  * multi-division league has a division bar on a phone, sticky under the 48px top bar, so the page sets
  * `--sx-sticky-top: 6rem` for the table heads there. Last, the caveats and the links (PageFoot).
  *
- * The LA independents (DESIGN §24.10) get the same page: their table counts their games against each other, and the title
- * names the group, since its short name is an adjective. Following this URL never writes the remembered league (the
- * league row is in link mode).
+ * The LA independents (DESIGN §24.10) get the same page: their table counts their games against each other, and the
+ * title names the group, since its short name is an adjective. Following this URL never writes the remembered league
+ * (the league row is in link mode).
  */
 export function leagueStandingsMetadata(league: string): Metadata {
   const summary = getLeagueSummary(league);
@@ -81,7 +81,8 @@ function NextGames({ date, games, league }: { date: string; games: readonly Game
             <Link
               href={scoresDayHref(date, getToday())}
               prefetch={false}
-              // Today's address here means the snapshot's day, not the reader's (src/site/features/schedule/day-behind.ts).
+              // Today's address here means the snapshot's day, not the reader's
+              // (src/site/features/schedule/day-behind.ts).
               data-keep-day=""
               // A 36px target with a mouse, 44px on touch (the strip grows with it).
               className="inline-flex min-h-9 items-center pointer-coarse:min-h-11"
@@ -106,7 +107,10 @@ function NextGames({ date, games, league }: { date: string; games: readonly Game
   );
 }
 
-/** The caveats a reader of the table needs, then one row of links: the method, the playoffs, JV, last season, the league's own sites. */
+/**
+ * The caveats a reader of the table needs, then one row of links: the method, the playoffs, JV, last season, the
+ * league's own sites.
+ */
 function PageFoot({ caveats, playoffs, league }: { caveats: readonly string[]; playoffs: string | null; league: LeagueSummary }) {
   return (
     <div className="mt-10">

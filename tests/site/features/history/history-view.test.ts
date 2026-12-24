@@ -1,8 +1,8 @@
 /**
  * `src/site/features/history/history-view.ts` and `AwardsBlock` over the committed
- * data/field-hockey/history-2025-26.json: every award line on /history/2025-26 reads one way (player, then
- * school · grade · position, as the roster and /leaders print a player), in the site's words, with
- * the school linked, whatever the document wrote ("St Ignatius- Olivia Van de Braak", "Leaya Cleary Los Gatos 12", "GK", "Midfiled").
+ * data/field-hockey/history-2025-26.json: every award line on /history/2025-26 reads one way (player, then school ·
+ * grade · position, as the roster and /leaders print a player), in the site's words, with the school linked, whatever
+ * the document wrote ("St Ignatius- Jane Doe", "Jane Doe Los Gatos 12", "GK", "Midfiled").
  */
 
 import { createElement } from 'react';
@@ -125,7 +125,7 @@ describe('overall awards', () => {
   it('fills a grade from the same document first, then this season’s roster, and never against it', () => {
     const scval = blocks.find((b) => b.division === 'el-camino')!;
     const monisha = overallAwards('scval', scval.awards).find((o) => o.winner?.player === 'Monisha Preetham')!;
-    // "Monisha Preetham, Monta Vista": her first-team line gives Midfield, 12th grade.
+    // The award names the player and her school alone: her first-team line gives Midfield, 12th grade.
     expect(monisha.winner).toMatchObject({ position: 'Midfield', year: 12, school: 'Monta Vista' });
     // A player no roster lists has no grade to give, and neither has a value with no school.
     expect(rosterYear('st-ignatius', 'Nobody Of This Name')).toBeNull();
@@ -179,7 +179,7 @@ describe('AwardsBlock', () => {
   it('prints school · grade · position, the grade a word, as the roster and /leaders do', () => {
     const deAnza = blocks.find((b) => b.division === 'de-anza')!;
     const html = renderToStaticMarkup(createElement(AwardsBlock, { awards: deAnza.awards, levelLabel: 'Varsity' }));
-    // Sophie Ghosh, Saint Ignatius, Midfield, 12 in the document.
+    // Saint Ignatius, Midfield, 12 in the document.
     expect(html).toMatch(
       /Sophie Ghosh<\/span> <span[^>]*><a [^>]*>St\. Ignatius<\/a><span>\u00a0· <span class="whitespace-nowrap">Senior<\/span><\/span><span>\u00a0· <span class="whitespace-nowrap">Midfield<\/span><\/span><\/span>/,
     );
@@ -241,7 +241,8 @@ describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN §24
     const { default: HistoryPage } = await import('../../../../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));
     expect(html).toMatch(/<section id="toc" data-region-scope="socal"/);
-    // No tab of its own in the league row (its tabs are leagues): the Sunset's and the LA independents' sections link it.
+    // No tab of its own in the league row (its tabs are leagues): the Sunset's and the LA independents' sections link
+    // it.
     for (const id of ['sunset', 'independents']) expect(sectionById(html, id), `#${id} points to #toc`).toContain('href="#toc"');
     // The heading carries the dates; the bracket is `#toc-bracket`, the third-place game a card under the final.
     expect(html).toMatch(/id="toc-heading"><div><h2 [^>]*>Tournament of Champions<\/h2><span [^>]*>Oct 21–25<\/span>/);

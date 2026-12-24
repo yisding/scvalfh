@@ -1,5 +1,5 @@
 /**
- * The pre-paint theme stamp (DESIGN §7.14, build checklist step 2).
+ * The pre-paint theme stamp (DESIGN §7.14).
  *
  * A blocking inline script in <head> writes `data-theme` on <html> before first paint, so an
  * explicit Light/Dark choice never flashes the other theme and never causes layout shift. Reading
@@ -21,7 +21,10 @@
  */
 export const THEME_STORAGE_KEY = 'scvalfh.theme';
 
-/** `--sx-band` (the header band) in each mode (app/globals.css): the layout's theme-color metas and both scripts read it. */
+/**
+ * `--sx-band` (the header band) in each mode (app/globals.css): the layout's theme-color metas and both scripts read
+ * it.
+ */
 export const THEME_COLOR = { light: '#0c1b33', dark: '#0c1c3a' } as const;
 
 /** The id of the media-less theme-color meta an explicit choice adds. */

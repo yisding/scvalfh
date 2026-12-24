@@ -1,7 +1,7 @@
 /**
  * A freshman final MaxPreps lists level in a sport with no ties (basketball): the score is withheld
- * (src/domain/levels/tied-scores.ts), and the freshman pages must say why wherever the game is shown. The game page puts
- * the sentence among its notes and leaves out the status line that would contradict it; a team page's "Freshman
+ * (src/domain/levels/tied-scores.ts), and the freshman pages must say why wherever the game is shown. The game page
+ * puts the sentence among its notes and leaves out the status line that would contradict it; a team page's "Freshman
  * games" prints it under the row, as the JV list does.
  *
  * No committed file need hold such a game: the file here is the committed basketball file's teams with one built

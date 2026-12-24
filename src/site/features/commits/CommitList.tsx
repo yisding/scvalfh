@@ -32,7 +32,8 @@ function Row({ row }: { row: CommitRow }) {
       <span className="block text-body font-semibold text-ink">{row.name}</span>
       {' '}
       <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
-        {/* `prefetch={false}`: one link per row, to a static team page (tests/ui/prefetch-policy). */}
+        {/* `prefetch={false}`: one link per row, to a static team page
+            (tests/architecture/prefetch-policy.test.ts). */}
         {spaced([
           <Link key="school" href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
             <SchoolFace school={row.school} />

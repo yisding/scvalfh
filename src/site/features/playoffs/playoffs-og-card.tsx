@@ -36,7 +36,8 @@ export default async function Image({ params }: { params: Promise<{ league: stri
   if (!found) notFound();
   const { summary, ps } = found;
   const projection = getLeagueTournament(league);
-  // Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): no seed list, the card says so.
+  // Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): no seed list, the
+  // card says so.
   const early = projection.status === 'projected' && !isPlayoffPictureReady(league);
   const seeds = (early ? [] : projection.seeds).map((s) => ({
     seed: s.seed,
@@ -52,7 +53,8 @@ export default async function Image({ params }: { params: Promise<{ league: stri
       return out;
     }, [])
     .map((r) => `${ROUND_TITLES[r.round]} ${shortDate(r.date)}${r.round === 'final' ? `${atFinalSite(ps)}` : ''}`);
-  // The champion or the next round first (src/domain/postseason/league-tournament.ts tournamentHeadline), else the seeds' caption.
+  // The champion or the next round first (src/domain/postseason/league-tournament.ts tournamentHeadline), else the
+  // seeds' caption.
   const headline = tournamentHeadline(projection, getLeague(summary.id));
   const sub = headline.champion
     ? `Champion: ${headline.champion.replace(/\.$/, '')}`

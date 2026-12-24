@@ -3,7 +3,10 @@
  * components share it (src/site/shared/games/describe-game.ts sets `sourceMark`; StatusLabel and ScoreBoard print it).
  */
 
-/** The source a † names: si.com (owner decision D2), a school's athletics site (JV), the San Diego Section's bracket sheet. */
+/**
+ * The source a † names: si.com (DATA-SOURCES §5.2), a school's athletics site (JV), the San Diego Section's bracket
+ * sheet.
+ */
 export type SourceMark = 'si.com' | 'school site' | 'CIF-SDS';
 
 /** The words a † stands for: its title, its screen-reader text and the scoreboard's legend. */

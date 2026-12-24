@@ -36,9 +36,9 @@ export function clubsMetadata(): Metadata {
 }
 
 /**
- * /clubs — "Which clubs do players here play for?" (DESIGN §17.1, DATA-SOURCES §1.1j2): the clubs of the build's clubs.json and,
- * for each, how many players on the tracked rosters a public page ties to it, current and earlier stated apart, and
- * from which schools. A 404 in the VAL's middle school build.
+ * /clubs — "Which clubs do players here play for?" (DESIGN §17.1, DATA-SOURCES §1.1j2): the clubs of the build's
+ * clubs.json and, for each, how many players on the tracked rosters a public page ties to it, current and earlier
+ * stated apart, and from which schools. A 404 in the VAL's middle school build.
  *
  * Heading outline: the h1, then one h2 per region that has a club (src/domain/clubs/clubs-schema.ts CLUB_REGIONS).
  * Within a region, the clubs with the most tied players come first (DESIGN §17.5), and the clubs with none are one line
@@ -47,12 +47,11 @@ export function clubsMetadata(): Metadata {
  *
  * Regions (DESIGN §24.12): each region's section carries its half of the site's `data-region-scope`
  * (CLUB_REGION_SITE_REGION), so a reader sees the clubs of their own half; `elsewhere` shows under both, and without
- * JavaScript every section renders, NorCal's first. Under the tabs, the region switch (`ScopeBar` with no league row and
- * no stamp, as on /leaders) and a link to /club-calendar (DESIGN §34).
+ * JavaScript every section renders, NorCal's first. Under the tabs, the region switch (`ScopeBar` with no league row
+ * and no stamp, as on /leaders) and a link to /club-calendar (DESIGN §34).
  *
- * In volleyball's build (DESIGN §17.7, item 6) each club gains its teams in the
- * NCVA league, and one line per event after the regions counts the league's clubs with no record here, which are not
- * listed.
+ * In volleyball's build (DESIGN §17.7) each club gains its teams in the NCVA league, and one line per event after the
+ * regions counts the league's clubs with no record here, which are not listed.
  *
  * The page is not in the nav; /teams, every team page's roster and /about link it.
  */
@@ -83,7 +82,7 @@ export function ClubsPage() {
       {view.clubCount > 0 ? <ScopeBar /> : null}
       {HAS_CLUB_LEAGUE ? (
         // Volleyball's (DESIGN §46.5): the way to a team, then a jump to each area, since the list is thirteen phone
-        // screens long. A branch of its own, so every other build renders the very tree it always did.
+        // screens long. A branch of its own, so every other build's page carries nothing of it.
         <>
           <ul className="sx-linkrow">
             <li>
@@ -129,7 +128,8 @@ export function ClubsPage() {
         </ul>
       ) : null}
 
-      {/* A build whose clubs file holds no club yet (src/core/schema-primitives.ts isResearched): one plain line, as /commits has. */}
+      {/* A build whose clubs file holds no club yet (src/core/schema-primitives.ts isResearched): one plain line, as
+          /commits has. */}
       {view.clubCount === 0 ? <p className="sx-empty mt-4">No club is listed yet.</p> : null}
 
       {view.regions.map((region, i) => (
@@ -145,9 +145,8 @@ export function ClubsPage() {
         </section>
       ))}
 
-      {/* The league's notes go in one fragment with the last link row, so a build with none renders the very tree it
-          always did (an empty list is a child of its own in the RSC payload, and every other build's pages stay byte
-          for byte what they were). */}
+      {/* The league's notes go in one fragment with the last link row, so a build with none carries nothing of them:
+          an empty list is a child of its own in the RSC payload. */}
       {notes.length > 0 ? (
         <>
           {notes.map((note) => (

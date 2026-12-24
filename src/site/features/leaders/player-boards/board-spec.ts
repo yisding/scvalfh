@@ -41,7 +41,6 @@ export interface StatTeam {
 export interface PlayerBoardSpec {
   id: string;
   title: string;
-  navLabel: string;
   /** The stat in a sentence: "assists", "clean sheets". */
   statWord: string;
   /** Who can lead it: "player" or "goalkeeper". */

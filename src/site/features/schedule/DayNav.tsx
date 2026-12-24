@@ -20,10 +20,9 @@ import { dateBarView, dayCountWords } from './scores-page-view';
  * a step arrow each side and the Calendar button, whose panel is the season's month grids.
  *
  * A cell is three lines: the weekday ("Today" on the snapshot's own day; once the reader's Pacific date is past it,
- * that cell reads its weekday and the reader's day, when it is a cell, reads "Today": src/site/features/schedule/day-behind.ts),
- * the date, and the number
- * of games that day in the reader's region. Today's cell links to today's score view (src/catalog/sports/home.ts TODAY_SCORES_PATH:
- * `/`, or `/schedule` while `/` is the club season's home).
+ * that cell reads its weekday and the reader's day, when it is a cell, reads "Today": day-behind.ts), the date, and the
+ * number of games that day in the reader's region. Today's cell links to today's score view
+ * (src/catalog/sports/home.ts TODAY_SCORES_PATH: `/`, or `/schedule` while `/` is the club season's home).
  *
  * The count follows the league tab, as the day's groups below do: one count line for the All tab
  * (`data-scope="none"`, the region's games) and one per league of the region (`data-scope="<league>"`,
@@ -129,13 +128,15 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
                 >
                   {cell.today ? (
                     /* The weekday instead once the reader's clock is past the snapshot's day (data-day-behind,
-                       src/site/features/schedule/day-behind.ts): a build no refresh has replaced must not call yesterday "Today". */
+                       src/site/features/schedule/day-behind.ts): a build no refresh has replaced must not call
+                       yesterday "Today". */
                     <>
                       <span data-day-current-only="">Today</span>{' '}
                       <span data-day-behind-only="">{weekday}</span>
                     </>
                   ) : ahead !== null ? (
-                    /* "Today" instead once the reader's Pacific date is this cell's (html[data-day-ahead="<ahead>"]). */
+                    /* "Today" instead once the reader's Pacific date is this cell's
+                       (html[data-day-ahead="<ahead>"]). */
                     <>
                       <span data-day-wd="">{weekday}</span>{' '}
                       <span data-day-td="">Today</span>

@@ -44,7 +44,9 @@ export function startDay(start: string): string {
   return monthDay(toLocalTimestamp(start));
 }
 
-/** Why an age group has no standings, in one wording for its page and its teams' pages: a round still hidden, or none. */
+/**
+ * Why an age group has no standings, in one wording for its page and its teams' pages: a round still hidden, or none.
+ */
 export function noStandingsWords(roundHidden: boolean): string {
   return roundHidden
     ? 'No standings yet: the NCVA publishes an age group’s standings only once every one of its rounds has public results.'
@@ -113,7 +115,10 @@ export function setsWords(side: Pick<SideView, 'mine' | 'theirs'>): string | nul
   return `${side.mine.sets}-${side.theirs.sets}`;
 }
 
-/** Words in place of a set's points when a side is over 99 (a source typing error such as 23-252, which the file keeps as stated). */
+/**
+ * Words in place of a set's points when a side is over 99 (a source typing error such as 23-252, which the file keeps
+ * as stated).
+ */
 export const MISTYPED_SET_WORDS = 'score mistyped at the source';
 
 /**

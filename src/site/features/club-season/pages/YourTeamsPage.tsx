@@ -13,13 +13,13 @@ import { plural } from '../../../../core/words';
 /**
  * /club-season/your-teams — the club teams the reader follows (DESIGN §41.8). One page for the one list a browser keeps
  * (its entries, each a team in a season, across seasons), so one address per reader. A card for every team with a page
- * ships hidden, and a stylesheet generated from the teams (aliases included) shows the followed ones before first paint;
- * the page is the same HTML for every reader. A list that holds only teams this build has no card for (stale entries)
- * shows a line saying so in place of the cards. Two client pieces: PruneFollows renders nothing (it drops stored
- * entries this build does not have and rewrites a former slug's entry to its team's current one), and FindClubTeam is
- * "Find a team" (DESIGN §46.1), a search over the page's own cards with a Follow control on each result. `noindex` and not in
- * the sitemap: it is a view of one browser's list, with nothing of its own for a search engine. Volleyball's alone
- * (HAS_CLUB_LEAGUE): another build renders a 404, as the hub does.
+ * ships hidden, and a stylesheet generated from the teams (aliases included) shows the followed ones before first
+ * paint; the page is the same HTML for every reader. A list that holds only teams this build has no card for (stale
+ * entries) shows a line saying so in place of the cards. Two client pieces: PruneFollows renders nothing (it drops
+ * stored entries this build does not have and rewrites a former slug's entry to its team's current one), and
+ * FindClubTeam is "Find a team" (DESIGN §46.1), a search over the page's own cards with a Follow control on each
+ * result. `noindex` and not in the sitemap: it is a view of one browser's list, with nothing of its own for a search
+ * engine. Volleyball's alone (HAS_CLUB_LEAGUE): another build renders a 404, as the hub does.
  *
  * A card says only what the team's page shows and where its next or most recent day is: the name (with its code when a
  * club-mate of the season shares it), the age groups, the club (and the season when the build has several), the day.

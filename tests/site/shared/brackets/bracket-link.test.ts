@@ -1,8 +1,8 @@
 /**
  * Playoff games link to their place in the bracket (2026-11-03): src/site/shared/brackets/bracket-link.ts (the anchor),
  * src/site/shared/brackets/bracket-place.ts (the game page's "Where it stands"), and the team page's bracket-aware
- * postseason line. On the frozen snapshot of the finished 2026 season (tests/support/helpers.ts stubFinal2026Snapshot), which
- * holds every kind of postseason game; the committed snapshot holds none once a new season starts. The checks are
+ * postseason line. On the frozen snapshot of the finished 2026 season (tests/support/helpers.ts stubFinal2026Snapshot),
+ * which holds every kind of postseason game; the committed snapshot holds none once a new season starts. The checks are
  * structural: every link lands on an id /playoffs draws exactly once, and the sentences keep their shape.
  */
 
@@ -73,9 +73,9 @@ describe('getBracketLink', () => {
   it('names each event’s own bracket, and no CCS word off a CCS game', () => {
     for (const g of postseason) {
       const { label } = getBracketLink(g)!;
-      // The Tournament of Champions publishes no bracket; the site draws one from its results (owner, 2026-11-14).
+      // The Tournament of Champions publishes no bracket; the site draws one from its results.
       if (g.postseason?.kind === 'outside-tournament') expect(label, LINK).toBe('Tournament of Champions bracket');
-      // The EAL's Super Regional is drawn as a bracket from its game schedule (owner, 2026-11-14).
+      // The EAL's Super Regional is drawn as a bracket from its game schedule.
       if (g.postseason?.kind === 'league-postseason') expect(label, LINK).toBe('Super Regional bracket');
       if (g.postseason?.kind !== 'ccs') expect(label, LINK).not.toMatch(/\bCCS\b/);
       expect(label, LINK).not.toMatch(SEED_CLAIM);
@@ -124,7 +124,7 @@ describe('the team page’s postseason line once the bracket is drawn', () => {
   });
 });
 
-describe('getBracketPlace on a decided CCS quarterfinal (Codex review, 2026-11-03)', () => {
+describe('getBracketPlace on a decided CCS quarterfinal', () => {
   // A quarterfinal played 3–1 for the home side whose MaxPreps flags say the opposite: the score decides.
   async function placeWith(seeded: boolean) {
     vi.resetModules();

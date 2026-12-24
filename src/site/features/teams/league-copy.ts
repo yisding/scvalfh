@@ -1,6 +1,6 @@
 /**
- * The league facts and the end-of-season sentences a team page writes into its copy, all from config, the day and (for a
- * league tournament) how far it has got.
+ * The league facts and the end-of-season sentences a team page writes into its copy, all from config, the day and (for
+ * a league tournament) how far it has got.
  */
 
 import { ccsLastDay, requireCcs } from '../../../catalog/leagues/config/sections';
@@ -10,7 +10,7 @@ import { leaguePlayEnds, pairingWindow } from '../../../catalog/leagues/league-r
 import { SPORT } from '../../../catalog/sports/current';
 import { dateSpan, shortDate } from '../../../core/dates';
 import { pairingDatesLabel } from '../../../domain/standings/ladder';
-import type { LeagueId, SectionId } from '../../../model/ids';
+import type { LeagueId } from '../../../model/ids';
 import type { LeagueTournamentProjection } from '../../../model/postseason';
 import { SDS_BRACKETS_FILE } from '../../../store/postseason/sds-brackets-file';
 
@@ -19,9 +19,6 @@ export interface TeamLeagueCopy {
   id: LeagueId;
   /** 'SCVAL' */
   shortName: string;
-  /** 'Santa Clara Valley Athletic League' */
-  name: string;
-  section: SectionId;
   postseasonKind: PostseasonConfig['kind'];
   /**
    * The name of the league's own postseason event ('MCAL tournament' is `${short} tournament`;
@@ -29,26 +26,21 @@ export interface TeamLeagueCopy {
    * whose event is CCS's, and for a league with no postseason (the Sunset).
    */
   postseasonName: string | null;
-  /** 'division' (SCVAL, BVAL) | 'league' (PCAL, MCAL, EAL): the noun for a game in this team's table. */
-  gamesWord: 'division' | 'league';
   /**
    * How a game becomes a league game here (`rules.classification`): the official schedule, MaxPreps' league
    * flag ('contest-type': the EAL, the Sunset), or every game between two division members ('membership':
    * the San Diego leagues), so an empty league log says the right thing.
    */
   classification: LeagueRules['classification'];
-  /** 'Article VI §1 (double round robin; …)' */
-  doubleRoundRobin: string;
-  /** The last official league date ('2026-10-28'). */
-  leaguePlayEnds: string;
   /**
    * `The SCVAL league season ends Wed Oct 28 and the SCVAL crossover is Fri Oct 30.` — the end-of-season
-   * sentence of TeamNextGame (DESIGN §15.8).
+   * sentence of TeamNextGame.
    */
   seasonEndSentence: string;
   /**
-   * `CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.` | `We will list a playoff game as soon as MCAL posts the
-   * bracket.` | `We will not guess a bracket: the Super Regional’s format and site are not published yet.`
+   * `CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.` | `We will list a playoff game as
+   * soon as MCAL posts the bracket.` | `We will not guess a bracket: the Super Regional’s format and site are not
+   * published yet.`
    */
   bracketSentence: string;
 }
@@ -75,12 +67,7 @@ export function leagueCopy(
   const base = {
     id: league.id,
     shortName: league.shortName,
-    name: league.name,
-    section: league.sectionId,
-    gamesWord: league.rules.gamesWord,
     classification: league.rules.classification,
-    doubleRoundRobin: league.rules.citations.doubleRoundRobin,
-    leaguePlayEnds: ends,
   };
   const ended = `The ${league.shortName} league season ${past ? 'ended' : 'ends'} ${shortDate(ends)}`;
   switch (ps.kind) {
@@ -153,8 +140,9 @@ export function leagueCopy(
       };
     }
     case 'no-postseason': {
-      // The Sunset and the LA independents: their postseason is the Tournament of Champions (CIF-SS holds
-      // none, Blue Book 2011.1, 3500.2), and the note says so. Both end with the Section's last allowable contest (leaguePlay.last).
+      // The Sunset and the LA independents: their postseason is the Tournament of Champions (CIF-SS holds none, Blue
+      // Book 2011.1, 3500.2), and the note says so. Both end with the Section's last allowable contest
+      // (leaguePlay.last).
       return {
         ...base,
         postseasonKind: ps.kind,
@@ -171,11 +159,12 @@ export function leagueCopy(
     }
     case 'section-playoffs': {
       // The San Diego Section draws its brackets after its seeding meeting (config keyDates), and this site
-      // projects no seed (DESIGN §24.3), so the sentence says when the brackets come, nothing more.
+      // projects no seed (DESIGN §24.4), so the sentence says when the brackets come, nothing more.
       const seeding = league.keyDates.find((d) => d.id === 'seeding-meeting');
       const when = seeding ? ` after its ${shortDate(seeding.date)} seeding meeting` : '';
-      // Past tense once the last finals day has passed; once the brackets are transcribed (data/field-hockey/sds-brackets-2026.json)
-      // they are on the playoffs page, so the sentence points there rather than promising them.
+      // Past tense once the last finals day has passed; once the brackets are transcribed
+      // (data/field-hockey/sds-brackets-2026.json) they are on the playoffs page, so the sentence points there rather
+      // than promising them.
       const over = today !== undefined && today > ps.dates.last;
       const drawn = SDS_BRACKETS_FILE.divisions.length > 0 && today !== undefined && (!seeding || today >= seeding.date);
       return {

@@ -27,7 +27,6 @@ export interface PoolRowView {
 }
 
 export interface GameSideView {
-  key: string | null;
   name: string;
   href: string | null;
   seed: number | null;
@@ -118,7 +117,6 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
   const pooled = new Set(d.pools.flatMap((p) => p.rows.map((r) => r.team)));
   const gameView = (g: PastGame, i: number): GameView => {
     const sides = g.sides.map((s, si) => ({
-      key: s.team,
       name: s.team ? team.get(s.team)!.name : s.label,
       href: s.team ? `#${teamAnchor({ key: s.team })}` : null,
       seed: s.seed,

@@ -1,7 +1,7 @@
 /**
- * The team page's postseason line: the league picture's (src/site/features/playoffs/team-postseason-line.ts), pointed at the
- * pairing cards while the team has a crossover or play-in to play, and replaced by its own game once it is in a drawn
- * bracket.
+ * The team page's postseason line: the league picture's (src/site/features/playoffs/team-postseason-line.ts), pointed
+ * at the pairing cards while the team has a crossover or play-in to play, and replaced by its own game once it is in a
+ * drawn bracket.
  */
 
 import { getTeamBySlug } from '../../../catalog/teams/teams';
@@ -16,11 +16,11 @@ import { getTeamPostseasonLine, type TeamPostseasonLine } from '../playoffs/team
 import { inOpenPairing } from './team-schedule';
 
 /**
- * The postseason line once the team is in a drawn bracket: a CCS or San Diego Section game of its, the
- * next one still to play or else its latest, names the round, the game and what comes next, and the link goes to the
- * team's card (src/site/shared/brackets/bracket-place.ts): "CCS Division 2 quarterfinal · 5 v 4: at Homestead, Sat Nov 7,
- * 10:00 AM PT. The winner plays Leigh or Santa Clara in the semifinal, Wed Nov 11." Before a bracket exists, or for
- * any other postseason, the line is the accessor's.
+ * The postseason line once the team is in a drawn bracket: a CCS or San Diego Section game of its, the next one still
+ * to play or else its latest, names the round, the game and what comes next, and the link goes to the team's card
+ * (src/site/shared/brackets/bracket-place.ts): "CCS Division 2 quarterfinal · 5 v 4: at Homestead, Sat Nov 7, 10:00 AM
+ * PT. The winner plays Leigh or Santa Clara in the semifinal, Wed Nov 11." Before a bracket exists, or for any other
+ * postseason, the line is the accessor's.
  *
  * Once the team's run is over (its latest bracket game is final, none is still to play) the label is its finish,
  * read from the results on every refresh: 'CCS Division 1 champion' / 'CCS Division 1 runner-up' /

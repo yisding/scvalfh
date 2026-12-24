@@ -1,8 +1,7 @@
 /**
- * The NCVA league's pages over states of the committed file that a new season will pass through (DESIGN §41; the
- * pull request's automated review of item 5a), the file reshaped as the fetch would leave it and the loader stubbed,
- * each case its own describe. The committed file's own pages are tests/site/features/club-season/club-league.test.ts; these sit apart so one
- * test worker does not hold every reshaped league at once.
+ * The NCVA league's pages over states of the committed file that a new season will pass through (DESIGN §41), the file
+ * reshaped as the fetch would leave it and the loader stubbed, each case its own describe. The committed file's own
+ * pages are club-league.test.ts; these sit apart so one test worker does not hold every reshaped league at once.
  *
  *   - every match of a team in a hidden round, the event's flag on: the not-shown note and no count, and the
  *     prerender gate (scripts/checks/lib/prerender/club-season-pages.ts) holds the page to exactly that;
@@ -32,12 +31,15 @@ type Entry = import('../../../../src/domain/club-season/ncva-event-files').NcvaE
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Raw = any;
 
-// The four helpers below are tests/site/features/club-season/club-league.test.ts's, copied (a test file cannot import another's).
+// The four helpers below are tests/site/features/club-season/club-league.test.ts's, copied (a test file cannot import
+// another's).
 const RAW_FILE = path.join(REPO, 'data/volleyball/ncva-power-league-2025-26.json');
 const rawFile = (): Raw => JSON.parse(readFileSync(RAW_FILE, 'utf8'));
 const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-/** Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go. */
+/**
+ * Hides rounds as the fetch does: their matches lose sets, points, winner and loser; their age groups' standings go.
+ */
 function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): Raw {
   if (eventOff) f.event.resultsPublic = false;
   for (const r of f.rounds) if (rounds.has(r.id)) r.resultsPublic = false;
@@ -76,7 +78,10 @@ function restoreLoader() {
   restoreBuild();
 }
 
-/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any other page. */
+/**
+ * A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any
+ * other page.
+ */
 async function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
   const html = new Map<string, string>();
   for (const page of pagesToRead) {
@@ -171,7 +176,7 @@ describe('one season with two events, the first with its results held back and a
       ...view.ageGroupParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}`),
       ...view.roundParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}/${p.round}`),
       ...paths.map((p) => `/${p}`),
-      // A club's own page (item 6: the samples take two of them), made for every record of the clubs file.
+      // A club's own page (the samples take two of them), made for every record of the clubs file.
       ...(await import('../../../../src/store/clubs/clubs')).getClubSlugs().map((slug) => `/clubs/${slug}`),
     ]);
     const { samples } = leagueSamples();
@@ -303,8 +308,9 @@ describe('a player whose ties at two clubs both cite the team', () => {
     type Clubs = typeof import('../../../../src/store/clubs/clubs');
     const actual = await vi.importActual<Clubs>('../../../../src/store/clubs/clubs');
     const { rosterTeamId } = await import('../../../../src/domain/clubs/tm2-roster-address');
-    // Her tie cites a team of the archive. A second tie of hers, at another club and current, cites the same row id on a
-    // roster of a season no event file holds, with a source of its own: the join reads it as no team, so the page must too.
+    // Her tie cites a team of the archive. A second tie of hers, at another club and current, cites the same row id on
+    // a roster of a season no event file holds, with a source of its own: the join reads it as no team, so the page
+    // must too.
     const ties = actual.getVarsityClubAffiliations();
     const isRoster = (s: (typeof ties)[number]['sources'][number]) => s.kind === 'league-roster' && rosterTeamId(s.url) !== null;
     const first = ties.find((t) => t.sources.some(isRoster))!;

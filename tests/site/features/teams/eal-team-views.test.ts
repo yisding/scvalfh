@@ -1,8 +1,8 @@
 /**
- * The team, game and /teams pages on the EAL corpus (spec D5, D7, D9): a Davis page with its Super
+ * The team, game and /teams pages on the EAL corpus: a Davis page with its Super
  * Regional picture and no CCS concept or seed word, the 9/28 Chico-Davis game decided on 1 v 1s,
  * the 9/2 Pleasant Valley game whose three overtime periods the EAL's rules rule out, the game page's
- * cross-check paragraph (no "official" schedule, D23; the 1 v 1 exception, D24), a Super
+ * cross-check paragraph (no "official" schedule; the 1 v 1 exception), a Super
  * Regional game, and the membership note under the EAL heading on /teams.
  *
  * The EAL has no official schedule (`official.mode: 'none'`), so a team page links none; its
@@ -56,7 +56,7 @@ let withTag: Loaded;
 let tagged: Game;
 let taggedFinal: Game;
 
-/** CCS concepts and seed words no EAL view may carry (spec D21, D10). */
+/** CCS concepts and seed words no EAL view may carry. */
 const BANNED = /\bCCS\b|at-large|automatic qualifier|\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i;
 
 async function load(snapshotPath: string): Promise<Loaded> {
@@ -114,10 +114,10 @@ beforeAll(async () => {
   const path0 = corpusSnapshotPath(EAL_CORPUS);
   eal = await load(path0);
 
-  // A copy of the corpus in which one scheduled EAL league game is tagged a Super Regional game:
-  // no league game is that late in the capture, so the row is given MaxPreps' playoff type (4) and the
-  // tag the pipeline writes for it. The tag has to be the config's own: a snapshot whose tags differ
-  // from the current config is reclassified on load (src/domain/snapshot/migrations/reclassify.ts needsReclassification).
+  // A copy of the corpus in which one scheduled EAL league game is tagged a Super Regional game: no league game is that
+  // late in the capture, so the row is given MaxPreps' playoff type (4) and the tag the pipeline writes for it. The tag
+  // has to be the config's own: a snapshot whose tags differ from the current config is reclassified on load
+  // (src/domain/snapshot/migrations/reclassify.ts needsReclassification).
   const snap = JSON.parse(readFileSync(path0, 'utf8')) as Snapshot;
   const target = snap.games.find(
     (g) => g.status === 'scheduled' && g.countsFor !== null && g.home.slug === 'chico' && g.away.slug === 'lassen',
@@ -292,9 +292,9 @@ describe('the 9/2 Pleasant Valley at Chico game page (MaxPreps: 1-0 in three ove
   });
 });
 
-describe('the cross-check paragraph (src/site/features/game/GameSources.tsx GameElsewhere, spec D23, D24)', () => {
-  // DESIGN §33: the game page no longer carries a per-page method paragraph, so the sentence is rendered from
-  // the component, as tests/site/features/game/game-view.test.ts does. The wording is still GameElsewhere's, whole.
+describe('the cross-check paragraph (src/site/features/game/GameSources.tsx GameElsewhere)', () => {
+  // DESIGN §33: the game page carries no method paragraph, so the sentence is rendered from the component, as
+  // tests/site/features/game/game-view.test.ts does. The wording is GameElsewhere's, whole.
   /** The paragraph's last sentence, in the section its kicker labels. */
   function elsewhereText(html: string): string {
     const at = html.indexOf('aria-labelledby="game-sources-kicker"');
@@ -312,8 +312,8 @@ describe('the cross-check paragraph (src/site/features/game/GameSources.tsx Game
     expect(text, 'src/site/features/game/GameSources.tsx').toContain(
       'When MaxPreps has no result for a league game, or its row is clearly wrong, we publish si.com’s score and mark it;',
     );
-    expect(text, 'src/site/features/game/GameSources.tsx: no official schedule (D23)').not.toMatch(/\bofficial\b/i);
-    expect(text, 'src/site/features/game/GameSources.tsx: the D24 exception').toContain(
+    expect(text, 'src/site/features/game/GameSources.tsx: no official schedule').not.toMatch(/\bofficial\b/i);
+    expect(text, 'src/site/features/game/GameSources.tsx: the level-score exception').toContain(
       `A level si.com score between two ${league.shortName} teams is not used: a varsity game there is decided on 1 v 1s, and si.com does not say who won them.`,
     );
   });
@@ -332,7 +332,7 @@ describe('the cross-check paragraph (src/site/features/game/GameSources.tsx Game
     expect(game, 'the EAL corpus has a non-league final of an EAL team').toBeDefined();
     const text = elsewhereText(eal.renderElsewhere(game!.contestId));
     expect(text, 'src/site/features/game/GameSources.tsx').toContain('When MaxPreps has no result for an official league game,');
-    expect(text, 'src/site/features/game/GameSources.tsx: D24 needs two members').not.toContain('1 v 1s');
+    expect(text, 'src/site/features/game/GameSources.tsx: the exception needs two members').not.toContain('1 v 1s');
   });
 
   it('on a Super Regional final between two members: "a league game", never "official", plus the 1 v 1 exception', async () => {
@@ -343,8 +343,8 @@ describe('the cross-check paragraph (src/site/features/game/GameSources.tsx Game
     expect(league.rules.leagueOvertime, 'src/catalog/leagues/config/field-hockey/eal.ts leagueOvertime').toBe('shootout');
     const text = elsewhereText(withTag.renderElsewhere(taggedFinal.contestId));
     expect(text, 'src/site/features/game/GameSources.tsx').toContain('When MaxPreps has no result for a league game,');
-    expect(text, 'src/site/features/game/GameSources.tsx: no official schedule (D23)').not.toMatch(/\bofficial\b/i);
-    expect(text, 'src/site/features/game/GameSources.tsx: the D24 exception').toContain(
+    expect(text, 'src/site/features/game/GameSources.tsx: no official schedule').not.toMatch(/\bofficial\b/i);
+    expect(text, 'src/site/features/game/GameSources.tsx: the level-score exception').toContain(
       `A level si.com score between two ${league.shortName} teams is not used`,
     );
   });

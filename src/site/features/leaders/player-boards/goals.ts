@@ -2,8 +2,9 @@
  * The player boards of a sport that counts goals (`Sport.stats.model` 'goals'): points, goals, Elo-adjusted points,
  * assists, saves and clean sheets.
  *
- * Elo-adjusted points (src/domain/ratings/adjusted-scoring.ts) are a player's points times their team's schedule factor,
- * so only a player whose team is past the Elo board's minimum is ranked: a factor from two games is mostly noise.
+ * Elo-adjusted points (src/domain/ratings/adjusted-scoring.ts) are a player's points times their team's schedule
+ * factor, so only a player whose team is past the Elo board's minimum is ranked: a factor from two games is mostly
+ * noise.
  */
 
 import { notedKinds } from '../../../../domain/players/note-stats';
@@ -30,7 +31,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'most-points',
     title: 'Most points',
-    navLabel: 'Points',
     statWord: 'points',
     who: ['player', 'players'],
     stat: { block: 'field', key: 'points' },
@@ -45,7 +45,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'player-goals',
     title: 'Most goals',
-    navLabel: 'Goals',
     statWord: 'goals',
     who: ['player', 'players'],
     stat: { block: 'field', key: 'goals' },
@@ -59,7 +58,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'adjusted-points',
     title: 'Most Elo-adjusted points',
-    navLabel: 'Adjusted points',
     statWord: 'points',
     who: ['player', 'players'],
     stat: { block: 'field', key: 'points' },
@@ -92,7 +90,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'most-assists',
     title: 'Most assists',
-    navLabel: 'Assists',
     statWord: 'assists',
     who: ['player', 'players'],
     stat: { block: 'field', key: 'assists' },
@@ -106,7 +103,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'most-saves',
     title: 'Most saves',
-    navLabel: 'Saves',
     statWord: 'saves',
     who: ['goalkeeper', 'goalkeepers'],
     stat: { block: 'goalkeeping', key: 'saves' },
@@ -134,7 +130,6 @@ export const GOAL_PLAYER_BOARDS: PlayerBoardSpec[] = [
   {
     id: 'most-clean-sheets',
     title: 'Most clean sheets',
-    navLabel: 'Keeper clean sheets',
     statWord: 'clean sheets',
     who: ['goalkeeper', 'goalkeepers'],
     stat: { block: 'goalkeeping', key: 'shutouts' },

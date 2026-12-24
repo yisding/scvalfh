@@ -19,7 +19,9 @@ export interface GamePageView {
    * quarterfinal · 7 v 2` is the bracket's name (the link), the round, and the two seeds, which the board prints.
    */
   competition: { name: string; href: string | null; round: string | null };
-  /** The two seeds of a seeded bracket's game, which the board prints after the names; null when the round names none. */
+  /**
+   * The two seeds of a seeded bracket's game, which the board prints after the names; null when the round names none.
+   */
   seeds: { away: number; home: number } | null;
   /** What the winner plays next, a section of its own when a later round exists; a final's is a note instead. */
   nextRound: { sentence: string; href: string; label: string } | null;
@@ -28,7 +30,9 @@ export interface GamePageView {
   fresh: boolean;
 }
 
-/** `SCVAL · De Anza` → `SCVAL De Anza`; `City · City Western` → `City Western` (the division already names its league). */
+/**
+ * `SCVAL · De Anza` → `SCVAL De Anza`; `City · City Western` → `City Western` (the division already names its league).
+ */
 function leagueWords(contextLabel: string): string {
   const [league, division] = contextLabel.split(' · ');
   if (!division) return contextLabel;
@@ -53,7 +57,8 @@ export function buildGamePageView(id: string): GamePageView | null {
   const model = buildGameView(id);
   if (!model) return null;
   const { game, display } = model;
-  // A postseason game's place in its bracket: its round in words, what its winner plays next, and its card on /playoffs.
+  // A postseason game's place in its bracket: its round in words, what its winner plays next, and its card on
+  // /playoffs.
   const place = getBracketPlace(game);
   const seeds = / · (\d+) v (\d+)$/.exec(place?.round ?? '');
   // A final's `next` says who won ("X won CCS Division 1."): a note under the board, not a next round.

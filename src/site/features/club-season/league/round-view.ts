@@ -69,7 +69,6 @@ export interface RoundView {
   /** The round's days, each with its day page: 'Saturday, January 31, 2026', or two of them. */
   days: { heading: string; href: string }[];
   groups: GroupView[];
-  matchCount: number;
   /** The round before and after it in the age group, with a page. */
   prev: { name: string; href: string } | null;
   next: { name: string; href: string } | null;
@@ -152,7 +151,6 @@ export function buildRoundView(season: string, key: string, ageGroupSlugParam: s
         pools: g.pools.map((p) => poolView(league, season, p, withDay)),
       };
     }),
-    matchCount: round.matchCount,
     prev: link(ag.rounds.slice(0, i).reverse().find((r) => r.shown)),
     next: link(ag.rounds.slice(i + 1).find((r) => r.shown)),
   };

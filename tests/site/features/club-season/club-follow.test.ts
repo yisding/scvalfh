@@ -1,8 +1,8 @@
 /**
- * Following club teams (src/site/features/club-season/follow; DESIGN §41.8): the pre-paint head script run for real in a
- * `node:vm` context against a fake `localStorage` and `<html>`, its agreement with `parseFollowList`, the list rules a
- * team with a former slug needs (every entry a season and a slug), the generated stylesheet, the Follow control's every
- * state rendered, and the pruning piece's gating.
+ * Following club teams (src/site/features/club-season/follow; DESIGN §41.8): the pre-paint head script run for real in
+ * a `node:vm` context against a fake `localStorage` and `<html>`, its agreement with `parseFollowList`, the list rules
+ * a team with a former slug needs (every entry a season and a slug), the generated stylesheet, the Follow control's
+ * every state rendered, and the pruning piece's gating.
  */
 import vm from 'node:vm';
 import { createElement } from 'react';
@@ -168,7 +168,7 @@ describe('the follow stylesheet', () => {
   });
 
   it('hides an empty state once anything is followed, with or without cards (the hub has none)', () => {
-    // The first version wrote the empty state's rule only beside the cards, so the hub's sentence never left.
+    // The rule cannot depend on the cards: the hub has the sentence and none of them.
     for (const opts of [{ empty: true }, { empty: true, cards: true }, { marks: false, empty: true, yours: true }]) {
       expect(buildClubFollowCss([], opts), JSON.stringify(opts)).toContain(`html[${CLUB_FOLLOW_ATTR}] [data-club-empty]{display:none!important}`);
     }
@@ -269,7 +269,8 @@ describe('the pruning piece’s gating (PruneFollows)', () => {
     });
     vi.stubGlobal('document', { documentElement: { setAttribute: () => {}, removeAttribute: () => {} } });
     try {
-      // The page rendered with ['…aaa', '…gone']; before its effect ran, another tab followed '…bbb' (and stored a bare slug).
+      // The page rendered with ['…aaa', '…gone']; before its effect ran, another tab followed '…bbb' (and stored a bare
+      // slug).
       store.set(CLUB_FOLLOW_KEY, '2026-27/g16aaa1nc 2026-27/gone 2026-27/g16bbb1nc g16ccc1nc');
       expect(pruneOnPage({ ready: true, available: true, cards: () => cards, update: updateFollows })).toBe(true);
       expect(store.get(CLUB_FOLLOW_KEY)).toBe('2026-27/g16aaa1nc 2026-27/g16bbb1nc');

@@ -39,7 +39,10 @@ const SLUG_LEAGUE: Readonly<Record<string, string>> = Object.fromEntries(
  * (the pin is a slug in localStorage, so the name cannot be server-rendered).
  */
 const TEAM_NAMES: Readonly<Record<string, string>> = Object.fromEntries(getTeams().map((t) => [t.slug, t.shortName]));
-/** `{ league: region }`, from the config (src/catalog/leagues/leagues.ts regionOf): the prefs script ships the non-default part. */
+/**
+ * `{ league: region }`, from the config (src/catalog/leagues/leagues.ts regionOf): the prefs script ships the
+ * non-default part.
+ */
 const LEAGUE_REGION: Readonly<Record<string, string>> = Object.fromEntries(LEAGUE_IDS.map((id) => [id, regionOf(id)]));
 const PREFS_SCRIPT = buildPrefsScript({
   leagueIds: LEAGUE_IDS,
@@ -63,14 +66,15 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
 /** The followed club teams' head script (DESIGN §41.8): the volleyball build's, which has the club league's pages. */
 const CLUB_HEAD_SCRIPT = HAS_CLUB_LEAGUE ? clubFollowHeadScript() : '';
 // The club script takes the festival script's place in the head (so a build with neither renders what it did before the
-// club league): a build with both would lose one of them, so it fails here, at build time, and not silently on the site.
+// club league): a build with both would lose one of them, so it fails here, at build time, and not silently on the
+// site.
 if (HAS_FESTIVAL && HAS_CLUB_LEAGUE) throw new Error('src/site/shell/RootShell.tsx: a build with both the festival and the club league needs both head scripts');
 
 /**
- * The day-ahead head script (src/site/features/schedule/day-behind.ts): once the reader's Pacific date is past the snapshot's,
- * the date bar's "Today" moves to the reader's day and today's score view (src/catalog/sports/home.ts) opens on the latest game day up
- * to it, so a build a failed refresh left up stops calling yesterday "Today". Not once every league's season is over:
- * the updates stop on purpose then, as the stale strip's do (LastUpdated.tsx).
+ * The day-ahead head script (src/site/features/schedule/day-behind.ts): once the reader's Pacific date is past the
+ * snapshot's, the date bar's "Today" moves to the reader's day and today's score view (src/catalog/sports/home.ts)
+ * opens on the latest game day up to it, so a build a failed refresh left up stops calling yesterday "Today". Not once
+ * every league's season is over: the updates stop on purpose then, as the stale strip's do (LastUpdated.tsx).
  */
 const DAY_AHEAD_SCRIPT =
   getSitePhase() === 'complete'
@@ -98,13 +102,13 @@ export default function RootShell({ children, fontVariables }: { children: React
         <script dangerouslySetInnerHTML={{ __html: PINNED_TEAM_SCRIPT }} />
         {/* The followed festival teams (DESIGN §35): stamps data-fest-follow on <html> before first
             paint, so /festival's stylesheet marks them in the first paint and after every client-side
-            navigation; see src/site/features/tournaments/event/event-follow-script.ts. It also stamps data-fest-over once the
-            reader's clock is past the home page notice's window, which hides the notice without a rebuild
-            (src/site/features/home/EventNotice.tsx). Field hockey's build only. */}
+            navigation; see src/site/features/tournaments/event/event-follow-script.ts. It also stamps
+            data-fest-over once the reader's clock is past the home page notice's window, which hides the notice
+            without a rebuild (src/site/features/home/EventNotice.tsx). Field hockey's build only. */}
         {/* The followed club teams (DESIGN §41.8), the volleyball build's: stamps data-club-follow on <html> before
             first paint, so the hub's and the day pages' stylesheets reveal and mark them in the first paint and after
-            every client-side navigation (src/site/features/club-season/follow/follow-script.ts). It takes the festival's
-            place in the tree (no build has both), so a build with neither renders the same children as before. */}
+            every client-side navigation (src/site/features/club-season/follow/follow-script.ts). It takes the festival
+            script's place in the tree: no build has both. */}
         {HAS_FESTIVAL ? (
           <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} />
         ) : HAS_CLUB_LEAGUE ? (
@@ -117,8 +121,7 @@ export default function RootShell({ children, fontVariables }: { children: React
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
         {/* ~1 KB, blocking: once the reader's Pacific day is past the snapshot's (no refresh has landed since),
             stamps data-day-behind and data-day-ahead, moves "Today" to the reader's day and sends today's
-            score view there
-            (src/site/features/schedule/day-behind.ts). */}
+            score view there (src/site/features/schedule/day-behind.ts). */}
         {DAY_AHEAD_SCRIPT ? <script dangerouslySetInnerHTML={{ __html: DAY_AHEAD_SCRIPT }} /> : null}
         {/* Unlayered on purpose: it must outrank every @layer, utilities included. Tailwind
             cannot generate one selector per league id (src/site/prefs/league-scope-css.ts);

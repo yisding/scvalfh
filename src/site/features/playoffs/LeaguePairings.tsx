@@ -5,7 +5,7 @@ import PlayInCard, { type PlayInSide } from './PlayInCard';
 import { pairingSentence, type PairingView, type SeatView } from './pairings-view';
 
 /**
- * A CCS league's postseason pairings from config (DESIGN §3.8): SCVAL's four Oct 30 crossover
+ * A CCS league's postseason pairings from config (DESIGN §31.2): SCVAL's four Oct 30 crossover
  * games (#4 v #4 is the play-in for the SCVAL 7th automatic berth) and BVAL's Oct 31 play-in, where
  * the Santa Teresa champion hosts Mt. Hamilton #4.
  *
@@ -15,7 +15,6 @@ import { pairingSentence, type PairingView, type SeatView } from './pairings-vie
  */
 export interface LeaguePairingsProps {
   pairings: readonly PairingView[];
-  className?: string;
 }
 
 function toSide(seat: SeatView): PlayInSide {
@@ -44,7 +43,8 @@ function purposeOf(label: string, title: string): string | null {
 
 /**
  * The pairing as MaxPreps lists its game, when it does and one seat holds the home team: seats in visitor-home order,
- * the game's joiner, and the host mark only where the config's host seat is the home side. Unchanged otherwise.
+ * the game's joiner, and the host mark only where the config's host seat is the home side. Otherwise the pairing
+ * itself.
  */
 export function asListed(p: PairingView): PairingView {
   const homeSlug = p.game?.home.slug ?? null;
@@ -64,12 +64,12 @@ export function asListed(p: PairingView): PairingView {
   };
 }
 
-export function LeaguePairings({ pairings, className }: LeaguePairingsProps) {
+export function LeaguePairings({ pairings }: LeaguePairingsProps) {
   if (pairings.length === 0) return null;
   const single = pairings.length === 1;
   return (
     // Rows on hairlines; a set of pairings is two columns from 1024px, and a lone one keeps to one column's width.
-    <ol className={['sx-list', single ? 'lg:max-w-[calc(50%-1.25rem)]' : 'lg:grid lg:grid-cols-2 lg:gap-x-10', className].filter(Boolean).join(' ')}>
+    <ol className={['sx-list', single ? 'lg:max-w-[calc(50%-1.25rem)]' : 'lg:grid lg:grid-cols-2 lg:gap-x-10'].filter(Boolean).join(' ')}>
       {pairings.map((p) => {
         const view = asListed(p);
         const [a, b] = view.seats;

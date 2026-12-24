@@ -24,13 +24,19 @@ import { useClubFollows } from './use-club-follows';
  * Plain props only (tests/architecture/client-boundary.test.ts).
  */
 export interface FollowTeamButtonProps {
-  /** The team's follow entries (`<season>/<slug>`), the current one first, then those of its `formerSlugs` in that season. */
+  /**
+   * The team's follow entries (`<season>/<slug>`), the current one first, then those of its `formerSlugs` in that
+   * season.
+   */
   aliases: readonly string[];
   /** 'Live Wire 16', the team: the button's accessible name ends with it. */
   name: string;
 }
 
-/** What the control shows for a state of the stored list: no hook, so tests/site/features/club-season/club-follow.test.ts renders every state. */
+/**
+ * What the control shows for a state of the stored list: no hook, so
+ * tests/site/features/club-season/club-follow.test.ts renders every state.
+ */
 export interface FollowTeamViewProps extends FollowTeamButtonProps {
   follows: readonly string[];
   ready: boolean;

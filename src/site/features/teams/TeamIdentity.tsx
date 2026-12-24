@@ -30,6 +30,7 @@ import type { TeamPageView } from './team-view';
  * The logo is the school's mascot, self-hosted from public/mascots/: no image is ever requested
  * from a third party.
  */
+
 /**
  * The rule for one slug, or null for anything that is not a registry slug. Slugs are
  * `[a-z0-9-]+` (the prefs script holds `data-pin` to the same pattern), so the value needs no CSS

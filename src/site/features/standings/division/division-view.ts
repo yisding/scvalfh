@@ -1,20 +1,20 @@
-import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
 /**
  * One division's full table on /standings/<league> (DESIGN §15.7): its rows, the words around them and its notes.
  *
- * Pure: records come in (standings, teams, cross-check rows, per-row context, missing results) and strings and arrays go
- * out, so a test can run it over any snapshot. League facts (headings, ladders, citations, official sources, the
+ * Pure: records come in (standings, teams, cross-check rows, per-row context, missing results) and strings and arrays
+ * go out, so a test can run it over any snapshot. League facts (headings, ladders, citations, official sources, the
  * cross-check trust) come from config, never from a map keyed by division id. What it decides is a by-law:
  *
  *  - src/domain/standings/engine.ts has ranked the rows; nothing here sorts them again.
  *  - A league with no fixed schedule (`gamesPerTeam` null: the Sunset) has no "of N", so no LEFT or MAX column.
  *  - Places can be SHARED (a coin flip, a blind draw, a play-in), so the ladder line is counted, not assumed.
- *  - A division label is rendered only through `divisionHeading()`: a single-division league has none, and MaxPreps' own
- *    table names are never a string here.
+ *  - A division label is rendered only through `divisionHeading()`: a single-division league has none, and MaxPreps'
+ *    own table names are never a string here.
  */
 import { comparisonOf, mismatchNotes } from './comparison';
-import { statusCaveatOf, statusGroupsOf } from './status-band';
+import { type StatusGroup, postseasonLinks, statusGroupsOf } from './status-band';
 import { standingsRows } from '../standings-rows';
+import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
 import { getDivision, getLeague, leagueStandingsUrl, regionOf } from '../../../../catalog/leagues/leagues';
 import { divisionHeading } from '../../../../catalog/leagues/league-names';
 import { shortDate } from '../../../../core/dates';
@@ -34,13 +34,10 @@ import type { StandingsRowData } from '../standings-table/types';
 import type { ComparisonView, MismatchNote } from './comparison';
 import type { MissingRowView } from './missing-results';
 import { backfillFootnoteText, missingBannerText, missingIntroText, missingRowView } from './missing-results';
-import type { StatusGroup } from './status-band';
-import { postseasonLinks } from './status-band';
 
 export interface DivisionView {
   division: DivisionId;
   leagueId: LeagueId;
-  leagueShort: string;
   /** `divisionHeading(division)`: null for a single-division league. */
   heading: string | null;
   /** The section kicker: the heading, or `League table` for a single-division league. */
@@ -49,11 +46,8 @@ export interface DivisionView {
   label: string;
   rows: StandingsRowData[];
   context: ReadonlyMap<TeamId, StandingContext>;
-  gdDomain: number;
-  /** The table's `<caption>`: visually hidden in every variant. */
+  /** The table's `<caption>`, visually hidden. */
   caption: string;
-  /** The section heading's meta line. */
-  meta: string;
   /** Division-specific notes (pending games, no league results yet), visible in the Notes block. */
   footnotes: string[];
   /** Generic sentences, printed once per page. */
@@ -66,30 +60,20 @@ export interface DivisionView {
   /** `CCS qualifying, as things stand` / `MCAL tournament, as things stand` / `Super Regional, as things stand`. */
   statusHeading: string;
   /**
-   * The band's lead sentence, from config: the San Diego Section's `qualificationLine` (who the Section
-   * places, and the one place a league table decides). null for every other kind.
+   * The San Diego Section's `qualificationLine`, from config: who the Section places, and the one place a league table
+   * decides. null for every other postseason kind.
    */
   statusIntro: string | null;
-  /**
-   * A league with no postseason (the Sunset): the band is replaced by this note (`postseason.note`) and
-   * its source link; null for every other league, which draws its band.
-   */
+  /** A league with no postseason (the Sunset): `postseason.note` and its source link; null for every other league. */
   noPostseason: { note: string; sourceLabel: string; sourceUrl: string } | null;
-  /**
-   * The league has a fixed number of league games per team (`gamesPerTeam` set): GP reads "6/12" and
-   * LEFT and MAX are shown. false for the Sunset: GP is the bare count and LEFT and MAX are not drawn.
-   */
+  /** The league has a fixed number of league games per team (`gamesPerTeam` set); false for the Sunset. */
   fixedSchedule: boolean;
-  /** Why a ladder line is not settled, when a shared place straddles two rungs. */
-  statusCaveat: string | null;
   /**
    * `/playoffs#<league>` for a CCS league or an unbracketed tournament (its card on /playoffs),
    * `/playoffs/<league>` for a league tournament.
    */
   playoffsHref: string;
   playoffsLinkText: string;
-  /** Teams with no reported results — named, never ranked. */
-  unrankedTeams: string[];
   mismatches: MismatchNote[];
   comparison: ComparisonView;
   /** Rows of kind 'missing', then the postponed ones (listed after them, never counted). */
@@ -143,14 +127,14 @@ export interface DivisionViewInput {
   missing: readonly MissingOfficialResult[];
   /** Counted finals of this division whose score came from si.com. */
   backfilledGames: number;
-  gdDomain: number;
   /** dateKey of the most recent league game with a published result. */
   throughDate: string | null;
   leagueFinals: number;
   pendingLeagueGames: number;
   /**
-   * src/store/season/postseason.ts `isPlayoffPictureReady(league)`: false while too few league games are in for the table to speak for the
-   * postseason, so the table draws no qualification line and groups no team under a status. Default true.
+   * src/store/season/postseason.ts `isPlayoffPictureReady(league)`: false while too few league games are in for the
+   * table to speak for the postseason, so the table draws no qualification line and groups no team under a status.
+   * Default true.
    */
   pictureReady?: boolean;
 }
@@ -227,17 +211,14 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   return {
     division: input.division,
     leagueId: league.id,
-    leagueShort: league.shortName,
     heading,
     kicker: heading ?? 'League table',
     label,
     rows,
     context: input.context,
-    gdDomain: input.gdDomain,
     caption: through
       ? `${words}, league games only, through ${through}. Computed from published results; unofficial.`
       : `${words}. No league game has been reported yet.`,
-    meta: through ? `League games only · through ${through}` : 'League games only · none played yet',
     footnotes: footnotesOf(input.pendingLeagueGames, input.leagueFinals),
     legendNotes: legendNotesOf(league, line, berthRuleAfter, pictureReady),
     ...(berthRuleAfter ? { berthRuleAfter } : {}),
@@ -250,10 +231,8 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
         ? { note: postseason.note, sourceLabel: postseason.sourceLabel, sourceUrl: postseason.sourceUrl }
         : null,
     fixedSchedule: config.gamesPerTeam !== null,
-    statusCaveat: statusCaveatOf(league, ranked, pictureReady),
     playoffsHref: links.href,
     playoffsLinkText: links.linkText,
-    unrankedTeams: rows.filter((r) => !r.standing.hasReportedResults).map((r) => r.team.name),
     mismatches,
     comparison: comparisonOf(config, label, input.teams, mismatches),
     missing,

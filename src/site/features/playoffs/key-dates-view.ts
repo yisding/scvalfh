@@ -1,9 +1,10 @@
 /**
- * The key dates of /playoffs as rows: every CCS date, each CCS league's own postseason date among them, and the words that
- * say where a round is played. Read by KeyDates.tsx; DateList.tsx draws the rows, the San Diego Section's calendar's too.
+ * The key dates of /playoffs as rows: every CCS date, each CCS league's own postseason date among them, and the words
+ * that say where a round is played. Read by KeyDates.tsx; DateList.tsx draws the rows, the San Diego Section's
+ * calendar's too.
  *
- * Who hosts comes from config (`CcsConfig.highSeedHostsThrough`), so the list and the sentence under it cannot disagree.
- * Pure: held by tests/site/features/playoffs/key-dates-view.test.ts.
+ * Who hosts comes from config (`CcsConfig.highSeedHostsThrough`), so the list and the sentence under it cannot
+ * disagree. Pure: held by tests/site/features/playoffs/key-dates-view.test.ts.
  */
 
 import { CCS, requireCcs } from '../../../catalog/leagues/config/sections';

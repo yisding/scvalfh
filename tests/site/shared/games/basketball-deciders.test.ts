@@ -1,7 +1,8 @@
 /**
- * Overtime and level finals in the basketball build (`SCVAL_SPORT=basketball`): overtime periods are played until one team
- * leads, so every period is counted and no game ends level (src/catalog/sports/basketball.ts `scoring`).
- * The modules read the sport at import, so they are imported after the switch (as tests/ingest/official/basketball.test.ts does).
+ * Overtime and level finals in the basketball build (`SCVAL_SPORT=basketball`): overtime periods are played until one
+ * team leads, so every period is counted and no game ends level (src/catalog/sports/basketball.ts `scoring`). The
+ * modules read the sport at import, so they are imported after the switch (as tests/ingest/official/basketball.test.ts
+ * does).
  */
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -49,7 +50,10 @@ function final(hs: number, as: number, over: Partial<Game> = {}, ot = 0): Game {
   return { ...m.builder.game({ home: 'homestead', away: 'cupertino', hs, as, ot, league: false, postseason: null }), ...over };
 }
 
-/** A MaxPreps final row between the same two schools (a field hockey capture, re-pointed: the row shape is the sport's too). */
+/**
+ * A MaxPreps final row between the same two schools (a field hockey capture, re-pointed: the row shape is the sport's
+ * too).
+ */
 function finalRow(home: number, away: number, location: string | null): ScheduleRow {
   const template = m.helpers.allScheduleRows().find(
     (r) =>

@@ -1,7 +1,8 @@
 /**
- * What the JV and freshman lists share (src/site/features/levels/list-steps.ts): a list's days, the hub's two windows and its
- * row cap, a team's next game and a list's counts. The levels' own pages are tested over the committed files
- * (tests/refresh/jv-hub.test.ts, tests/refresh/freshman-pages.test.ts); these are the rules both rest on, over built games.
+ * What the JV and freshman lists share (src/site/features/levels/list-steps.ts): a list's days, the hub's two windows
+ * and its row cap, a team's next game and a list's counts. The levels' own pages are tested over the committed files
+ * (tests/refresh/jv-hub.test.ts, tests/refresh/freshman-pages.test.ts); these are the rules both rest on, over built
+ * games.
  */
 import { describe, expect, it } from 'vitest';
 

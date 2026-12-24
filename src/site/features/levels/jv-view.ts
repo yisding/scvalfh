@@ -30,8 +30,6 @@ export interface TeamJvView extends TeamLevelView {
   slot: { name: string; note: string } | null;
   /** Whose side the rows read from: the school, or its slot team by MaxPreps id. */
   perspective: Perspective;
-  /** The MaxPreps source's status for this school in the latest run. */
-  status: 'ok' | 'carried-forward' | 'error' | 'pending';
   sbliveUrl: string | null;
   /** What an empty section says. */
   emptyHeading: string;
@@ -52,14 +50,12 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
   const slot = jvSlotTeamFor(slug);
   if (slot) {
     return {
-      teamName: team.name,
       slot: {
         name: slot.name,
         note: `${slot.source} These are ${slot.name}’s ${SECOND_LEVEL.short} games, each result from ${slot.name}’s side.`,
       },
       perspective: { teamId: slot.maxprepsTeamId },
       ...teamList(JV, getJvGamesForOutsideTeam(slot.maxprepsTeamId), slot.maxprepsTeamId),
-      status,
       maxprepsUrl: slot.maxprepsJvScheduleUrl,
       sbliveUrl: slot.sbliveJvGamesUrl,
       emptyHeading: `${team.name} fields no ${SECOND_LEVEL.short} team, and no ${slot.name} ${SECOND_LEVEL.short} game is listed yet.`,
@@ -67,11 +63,9 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
     };
   }
   return {
-    teamName: team.name,
     slot: null,
     perspective: slug,
     ...teamList(JV, getJvGamesForTeam(slug), team.id),
-    status,
     maxprepsUrl: entry.maxprepsScheduleUrl,
     sbliveUrl: entry.sbliveUrl,
     ...emptyWords(team.name, status),
@@ -79,7 +73,10 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
 }
 
 /** Why a school's own JV list is empty: the read failed, has not run, or the source lists nothing. */
-function emptyWords(teamName: string, status: TeamJvView['status']): Pick<TeamJvView, 'emptyHeading' | 'emptyBody'> {
+function emptyWords(
+  teamName: string,
+  status: 'ok' | 'carried-forward' | 'error' | 'pending',
+): Pick<TeamJvView, 'emptyHeading' | 'emptyBody'> {
   const jv = SECOND_LEVEL.short;
   switch (status) {
     case 'error':

@@ -10,11 +10,11 @@ import { useIsHydrated, useStoredValue } from '../prefs/local-store';
 import { PINNED_TEAM_KEY } from '../prefs/pinned-team-script';
 
 /**
- * The phone bar's fifth cell (DESIGN §33): a native `<details>` whose summary is the "More" tab and
- * whose panel is a sheet above the bar, over a scrim that covers the page and the header. The sheet
- * is ONE list: the club season's row (in the build whose home it is, DESIGN §40), the reader's team (when one is
- * pinned), the sections the four tabs do not hold, the corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it,
- * the long Updated text.
+ * The phone bar's fifth cell (DESIGN §33): a native `<details>` whose summary is the "More" tab and whose panel is a
+ * sheet above the bar, over a scrim that covers the page and the header. The sheet is ONE list: the club season's row
+ * (in the build whose home it is, DESIGN §40), the reader's team (when one is pinned), the sections the four tabs do
+ * not hold, the corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it, the
+ * long Updated text.
  *
  * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on
  * Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
@@ -27,7 +27,10 @@ export interface MoreMenuLink {
   label: string;
   /** Opens in a new tab (the corrections thread). */
   external?: boolean;
-  /** Other paths that are the row's own page: `['/']` on the club season's row while it is home (src/catalog/sports/home.ts homeExact). */
+  /**
+   * Other paths that are the row's own page: `['/']` on the club season's row while it is home
+   * (src/catalog/sports/home.ts homeExact).
+   */
   exact?: readonly string[];
 }
 
@@ -53,7 +56,10 @@ const under = (pathname: string, root: string) => pathname === root || pathname.
 
 const hasOwn = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 
-/** Whether the More cell is the lit one: a route the sheet leads to, or the lead row's other own page (`/` for the club season's). */
+/**
+ * Whether the More cell is the lit one: a route the sheet leads to, or the lead row's other own page (`/` for the club
+ * season's).
+ */
 export function moreIsCurrent(pathname: string, lead?: MoreMenuLink): boolean {
   return MORE_ROUTES.some((root) => under(pathname, root)) || (lead?.exact?.includes(pathname) ?? false);
 }
@@ -119,8 +125,9 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
           </button>
         </div>
         <ul>
-          {/* The club season's row, above the reader's team, while it is the build's home (DESIGN §40). The sheet's
-              CSS keeps its rule under this row when the pinned row after it is hidden (globals.css, `li[hidden]:first-child`). */}
+          {/* The club season's row, above the reader's team, while it is the build's home (DESIGN §40). The sheet's CSS
+              keeps its rule under this row when the pinned row after it is hidden (globals.css,
+              `li[hidden]:first-child`). */}
           {lead ? (
             <li>
               <Link href={lead.href} prefetch={false} aria-current={moreRowCurrent(pathname, lead)}>
@@ -143,7 +150,8 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
                   alt=""
                 />
                 {teamNames?.[pinned]}
-                {/* For the page's plain text (a reader view, a copied selection): the row is flex, which draws no space. */}{' '}
+                {/* For the page's plain text (a reader view, a copied selection): the row is flex, which draws no
+                    space. */}{' '}
                 <span className="sx-pin-words">Your team</span>
               </Link>
             ) : null}

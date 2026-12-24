@@ -3,14 +3,14 @@ import Link from 'next/link';
 import type { PoolTableModel } from './model/pools';
 
 /**
- * A pool's table (DESIGN §35 §6), in the markup of the site's compact standings table (`.sx-tablewrap` /
- * `.sx-table`; src/site/features/standings/CompactStandingsTable.tsx): rows in TourneyMachine's order, its rank (points,
- * then wins, goal difference, goals for: regs D.2) except that teams level on all four are listed alphabetically
- * until the event staff fill the placement sides; the feed has no head-to-head or shoot-out result to break them. So
- * such rows share one rank, printed '=1' ("tied 1" to a screen reader), and none of them is called 1st. The rank
- * prints only once the pool has a result, before that the order is the seeding. Columns answer to the table's own width so it fits a 360px
- * phone: #, Team, W, L, T, GD and Pts always; GP, GF and GA from 24rem (`.sx-col-wide`); the team's club under
- * its name from 768px.
+ * A pool's table (DESIGN §35 §6), in the markup of the site's compact standings table (`.sx-tablewrap` / `.sx-table`;
+ * src/site/features/standings/CompactStandingsTable.tsx): rows in TourneyMachine's order, its rank (points, then wins,
+ * goal difference, goals for: regs D.2) except that teams level on all four are listed alphabetically until the event
+ * staff fill the placement sides; the feed has no head-to-head or shoot-out result to break them. So such rows share
+ * one rank, printed '=1' ("tied 1" to a screen reader), and none of them is called 1st. The rank prints only once the
+ * pool has a result; before that the order is the seeding. Columns answer to the table's own width, so it fits a 360px
+ * phone: #, Team, W, L, T, GD and Pts always; GP, GF and GA from 24rem (`.sx-col-wide`); the team's club under its name
+ * from 768px.
  *
  * A followed team is bold with the star (`data-fest-team`); the page's own team(s) are bold as `.sx-self`.
  */

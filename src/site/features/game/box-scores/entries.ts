@@ -1,11 +1,12 @@
 /**
  * A side's box score for one game with what the game note adds: the entries its tables are built from.
  *
- * Some coaches write goals, assists and saves in MaxPreps' note for the game instead of the box score. The game page adds
- * what the team page adds, exactly: the credits src/domain/players/note-stats.ts keeps after its guards (a name on one
- * roster only, no more goals or assists than the side scored, nothing the coach also entered for the game, nothing that
- * cannot be checked, and no noted goal at all for a team whose entries and notes together pass its goals scored). Each is
- * added to the player's line, or to a line of its own (a side with no box score can have a table from its note alone).
+ * Some coaches write goals, assists and saves in MaxPreps' note for the game instead of the box score. The game page
+ * adds what the team page adds, exactly: the credits src/domain/players/note-stats.ts keeps after its guards (a name on
+ * one roster only, no more goals or assists than the side scored, nothing the coach also entered for the game, nothing
+ * that cannot be checked, and no noted goal at all for a team whose entries and notes together pass its goals scored).
+ * Each is added to the player's line, or to a line of its own (a side with no box score can have a table from its note
+ * alone).
  */
 
 import type { NoteCredit } from '../../../../domain/players/note-stats';

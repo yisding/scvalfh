@@ -220,7 +220,8 @@ export function NationalClubPage({ slug }: { slug: string }) {
           {season.editions.map((e) => (
             <div key={e.key} className="mt-4">
               <h3 className="m-0 text-body font-semibold">
-                {/* A heading that is a link is a standalone target: 24px tall (WCAG 2.5.8, scripts/checks/a11y-axe.mjs). */}
+                {/* A heading that is a link is a standalone target: 24px tall (WCAG 2.5.8,
+                    scripts/checks/a11y-axe.mjs). */}
                 <Link href={e.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
                   {e.name}
                 </Link>

@@ -7,7 +7,10 @@ import { CLUB_FOLLOWS, withFollow } from './follow-script';
 
 /** The followed club teams (DESIGN §41.8), the client half (src/site/prefs/use-follow-list.ts). */
 export interface ClubFollows extends FollowListState {
-  /** Follow (`on`) or unfollow a team by its entries (`<season>/<slug>`), current first; returns false, changing nothing, when storage is unavailable or full. */
+  /**
+   * Follow (`on`) or unfollow a team by its entries (`<season>/<slug>`), current first; returns false, changing
+   * nothing, when storage is unavailable or full.
+   */
   set: (aliases: readonly string[], on: boolean) => boolean;
   /**
    * Rewrite the list as stored when called (the "Your teams" page's pruning): `change` gets the stored list, read and

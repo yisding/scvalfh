@@ -13,8 +13,8 @@ import type { GameDisplay, SideView } from './describe-game';
  * parts (shootout, competition, venue), and the sr-only sentences for the game's kind and the
  * records. GameRow renders them in its own grid.
  *
- * SERVER-ONLY: NON_MEMBER_NOTE counts the registry through src/catalog/teams/teams. Every consumer is a server
- * component; nothing on the client imports this module.
+ * SERVER-ONLY: NON_MEMBER_NOTE counts the registry through src/catalog/teams/teams. Every consumer is a
+ * server component; nothing on the client imports this module.
  */
 
 /** The ghost monogram's words (a tooltip; the monogram itself is decorative). */
@@ -43,15 +43,10 @@ export function statusWords(display: Pick<GameDisplay, 'statusLabel'>): string {
 /**
  * The competition of a game, for a row in a list that is NOT grouped by competition: its round
  * (`SCVAL crossover`), else the word `Non-league`; '' for a league game. `showChips` false (a list
- * under a competition's own strip, a bracket) leaves it out. The `seeds` argument is historical:
- * seeds are printed after each name (`#7`), never as a "7 v 2" line.
+ * under a competition's own strip, a bracket) leaves it out. Seeds are not part of it: they are
+ * printed after each name (`#7`), never as a "7 v 2" line.
  */
-export function gameMetaText(
-  display: Pick<GameDisplay, 'postseasonTag' | 'isNonLeague'>,
-  showChips: boolean,
-  seeds?: { away: number | null; home: number | null },
-): string {
-  void seeds;
+export function gameMetaText(display: Pick<GameDisplay, 'postseasonTag' | 'isNonLeague'>, showChips: boolean): string {
   if (!showChips) return '';
   return display.postseasonTag ?? (display.isNonLeague ? 'Non-league' : '');
 }
@@ -123,21 +118,15 @@ export function GameStatus({
   game,
   display,
   showDate = false,
-  extra,
-  className,
 }: {
   game: Game;
   display: GameDisplay;
   showDate?: boolean;
-  /** One more second-line item (Home's ResultRow puts the competition here). */
-  extra?: string;
-  className?: string;
 }) {
   const state = rowState(display);
   const second = [
     state === 'final' ? deciderWord(game, display) : null,
     showDate ? monthDay(game.dateLocal) : null,
-    extra || null,
   ].filter(Boolean);
   const first =
     state === 'upcoming' ? (
@@ -155,7 +144,7 @@ export function GameStatus({
       </span>
     );
   return (
-    <span className={['sx-game-status', className].filter(Boolean).join(' ')} aria-hidden="true">
+    <span className="sx-game-status" aria-hidden="true">
       {/* The space is for the page's plain text ("Final Oct 3"); the status is a flex column, which draws none. */}
       {first}{' '}
       {second.length > 0 || display.sourceMark !== null ? (

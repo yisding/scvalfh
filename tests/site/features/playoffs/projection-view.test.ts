@@ -1,10 +1,12 @@
 /**
- * src/site/features/playoffs/projection-view.ts: the per-division CCS ladder projection for every CCS league (DESIGN §3.8).
+ * src/site/features/playoffs/projection-view.ts: the per-division CCS ladder projection for every CCS league (DESIGN
+ * §3.8).
  *
- * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it
- * before src/store/season/ is imported, so a live refresh cannot break them. On that snapshot De Anza's 3rd place is shared (Los Altos, Valley Christian),
- * El Camino's 4th straddles the play-in and at-large places, Santa Teresa's champions are level (Prospect, Westmont) and
- * Mt. Hamilton's 4th is shared: every by-law consequence of an uncomputable tiebreak shows up at once.
+ * Values are asserted on the all-2026-10-02 corpus snapshot, loaded by pointing SCVAL_SNAPSHOT at it before
+ * src/store/season/ is imported, so a live refresh cannot break them. On that snapshot De Anza's 3rd place is shared
+ * (Los Altos, Valley Christian), El Camino's 4th straddles the play-in and at-large places, Santa Teresa's champions
+ * are level (Prospect, Westmont) and Mt. Hamilton's 4th is shared: every by-law consequence of an uncomputable tiebreak
+ * shows up at once.
  */
 
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -156,7 +158,7 @@ describe('buildDivisionProjection — SCVAL', () => {
     expect(p.notes[0], VIEW).toContain('official alignment');
   });
 
-  it('never calls the teams of a league with no documents an "official alignment" (EAL, D23)', async () => {
+  it('never calls the teams of a league with no documents an "official alignment" (EAL)', async () => {
     // The all-2026-10-02 corpus does not fetch the EAL, so its rows have no results.
     const rows: ProjectionRow[] = data.getTeams('eal').map((team) => ({
       team,

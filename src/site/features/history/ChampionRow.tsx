@@ -5,10 +5,9 @@ import { spaced } from '../../ui/spaced';
 import type { Team } from '../../../model/team';
 
 /**
- * A champion as one row (spec §5.6; it was a card): the logo, the name (a link to the team page when
- * the school is one this site follows), the plain label that says of what ("Division 1 champion"),
- * then how the final went. `prefetch={false}`: every route is static, and Next's `auto` would download
- * each linked team page as the row scrolls into view.
+ * A champion as one row: the logo, the name (a link to the team page when the school is one this site follows), the
+ * plain label that says of what ("Division 1 champion"), then how the final went. `prefetch={false}`: every route is
+ * static, and Next's `auto` would download each linked team page as the row scrolls into view.
  */
 export default function ChampionRow({
   team,

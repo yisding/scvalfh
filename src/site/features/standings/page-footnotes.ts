@@ -1,6 +1,6 @@
 /**
- * The footnotes under a league's last table (DESIGN §15.7): its points and tiebreak rules with their citations, and the
- * games-played gap when the teams are not level on games.
+ * What a league's table needs said about it: its points and tiebreak rules with their citations, and the games-played
+ * gap when the teams are not level on games (DESIGN §15.7), printed under the league's last table.
  */
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { getLeague } from '../../../catalog/leagues/leagues';
@@ -59,8 +59,8 @@ function chainCitations(league: LeagueConfig, stages: readonly TiebreakStage[]):
 }
 
 /**
- * `PTS: <citations.points>. Ties: <chain in words> (<citations>).` — the rules footnote under a
- * league's last table (DESIGN §15.7). A league with chains by points-bucket (PCAL) names each.
+ * `PTS: <citations.points>. Ties: <chain in words> (<citations>).` — a league's points and tiebreak rules in one line.
+ * A league with chains by points-bucket (PCAL) names each.
  */
 export function rulesFootnote(leagueId: LeagueId): string {
   const league = getLeague(leagueId);
@@ -105,12 +105,10 @@ function unevenOrderSentence(league: LeagueConfig): string {
 /**
  * The games-played sentence of the uneven-GP footnote (DESIGN §15.7), or null when every team with results
  * has played within one game of the others. With a fixed schedule (`scheduled` = DivisionConfig.gamesPerTeam)
- * it is the sentence the standings page has always printed: 'Teams have played between 9 and 12 of 16
- * league games, so points favour teams that have played more.' A league with no fixed schedule
- * (gamesPerTeam null: the Sunset, whose ten teams meet 0, 1 or 2 times and play only the games MaxPreps
- * marks as league games) has no "of N" to say; its sentence says what the gap is instead
- * (DESIGN §24.5). The rest of the footnote — how the table is ordered — is unevenGpFootnote's
- * below, which reads this.
+ * it reads 'Teams have played between 9 and 12 of 16 league games, so points favour teams that have played
+ * more.' A league with no fixed schedule (gamesPerTeam null: the Sunset, whose ten teams meet 0, 1 or 2
+ * times) has no "of N" to say; its sentence says what the gap is instead. The rest of the footnote, how
+ * the table is ordered, is unevenGpFootnote's below, which reads this.
  */
 export function unevenGamesSentence(
   leagueId: LeagueId,
@@ -135,7 +133,6 @@ export function unevenGamesSentence(
  * others. MCAL adds its incomplete-schedule rule; a league whose points decide only its title (EAL)
  * does not say its rules require the order, and a 'site' league says the order is the site's. A league
  * with no fixed schedule (`scheduled` null: the Sunset) gets unevenGamesSentence's no-"of N" variant.
- * (The table has no LEFT or MAX column since DESIGN §33, so the footnote explains neither.)
  */
 export function unevenGpFootnote(
   leagueId: LeagueId,

@@ -80,7 +80,10 @@ export interface RosterCommitLine {
   sport: string | null;
 }
 
-/** null for a row without a MaxPreps athleteId (or a listed row's key) or a player no source says has committed — most rows. */
+/**
+ * null for a row without a MaxPreps athleteId (or a listed row's key) or a player no source says has committed — most
+ * rows.
+ */
 export function playerCommitLine(teamSlug: TeamSlug, playerId: string): RosterCommitLine | null {
   const c = getPlayerCommitment(teamSlug, playerId);
   if (c === null) return null;

@@ -3,8 +3,8 @@
 import { usePinnedTeam } from './use-pinned-team';
 
 /**
- * "Your team" on a team page's header (DESIGN §33, §15.3). Choosing a team also remembers
- * its league (`leagueId`), one of the three writes of `scvalfh.league` the spec allows.
+ * "Your team" on a team page's header (DESIGN §33). Choosing a team also remembers its league
+ * (`leagueId`), one of the three acts that write `scvalfh.league` (DESIGN §15.3).
  *
  * The control says the STATE and offers the ACTION as two different things, so it can never read as
  * a pressed or a disabled button:
@@ -13,9 +13,9 @@ import { usePinnedTeam } from './use-pinned-team';
  *    name is "Remove as your team"). No `aria-pressed`, no filled state.
  *
  * `label` is the team's pin label, built by the caller with `pinLabel()` from src/site/words/pin-label.ts
- * (`Pin Leigh, Mt. Hamilton · BVAL`), so this module never reaches the registry or the league config
- * (the client boundary, tests/architecture/client-boundary.test.ts). It names the team in the button's accessible name after the
- * visible words (WCAG 2.5.3).
+ * (`Pin Leigh, Mt. Hamilton · BVAL`), so this client module never reaches the registry or the league
+ * config (tests/architecture/client-boundary.test.ts). It names the team in the button's accessible name
+ * after the visible words (WCAG 2.5.3).
  *
  * The control stays `invisible` until the stored choice has been read, so it never shows the wrong
  * state. Without JS the whole control is `sx-js-only`. When `localStorage` is unavailable the
@@ -34,7 +34,6 @@ export interface PinControlProps {
   label: string;
   /** Every slug in the snapshot, so a stale pin can be detected and cleared. */
   knownSlugs?: readonly string[];
-  className?: string;
 }
 
 /** 'Pin Leigh, Mt. Hamilton · BVAL' → 'Leigh, Mt. Hamilton · BVAL'. */
@@ -47,7 +46,6 @@ export function PinControl({
   leagueId,
   label,
   knownSlugs,
-  className,
 }: PinControlProps) {
   const { pinned, ready, available, stalePin, toggle } = usePinnedTeam(knownSlugs);
   const isPinned = ready && pinned === slug;
@@ -57,7 +55,7 @@ export function PinControl({
   if (ready && !available) {
     return (
       <span
-        className={['inline-flex h-11 items-center text-meta text-ink-2', className].filter(Boolean).join(' ')}
+        className="inline-flex h-11 items-center text-meta text-ink-2"
       >
         This browser is not storing your team.
       </span>
@@ -65,7 +63,7 @@ export function PinControl({
   }
 
   return (
-    <span className={['sx-js-only inline-flex flex-wrap items-center gap-x-3', className].filter(Boolean).join(' ')}>
+    <span className="sx-js-only inline-flex flex-wrap items-center gap-x-3">
       {isPinned ? (
         <span className="sx-pinstate" data-pinned="true">
           <span className="sx-pin-note" aria-hidden="true" />

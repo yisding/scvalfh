@@ -1,6 +1,6 @@
 /**
- * What a varsity game counts for, in words (GameDetails "Counts as"): a league game's division and points rule, or none.
- * A postseason game's words are game-postseason.ts.
+ * What a varsity game counts for, in words (GameDetails "Counts as"): a league game's division and points rule, or
+ * none. A postseason game's words are game-postseason.ts.
  */
 
 import { leagueOfDivision } from '../../../catalog/leagues/leagues';

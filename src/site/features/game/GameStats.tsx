@@ -9,13 +9,12 @@ import { buildGameStatsView, type GameStatsLookup, type GameStatsModel } from '.
  * (src/site/features/game/game-stats-view.ts says what is shown and why). Renders nothing for a game with
  * no table to show, so the page's grid row collapses (pages/GamePage.tsx).
  *
- * The tables are the team page's (src/site/shared/players/StatsTable.tsx StatsTable): at most five
- * numeric columns, so they fit 320px without a scroller (DESIGN §10.8), each head an abbreviation
- * a screen reader hears in full and the legend spells out. Each side's tables sit under a strip. The goalkeeping table's name column says
- * "Player", as every one does: coaches list field players in MaxPreps' goalkeeping table too. The
- * two sides sit side by side from 768px, away first, like the scoreboard. A row a game note added
- * to carries the team page's mark (an asterisk, "includes a game note" to a screen reader), and the
- * note itself is quoted under the tables.
+ * The tables are the team page's (src/site/shared/players/StatsTable.tsx StatsTable): at most five numeric columns, so
+ * they fit 320px without a scroller (DESIGN §10.8), each head an abbreviation a screen reader hears in full and the
+ * legend spells out. Each side's tables sit under a strip. The goalkeeping table's name column says "Player", as every
+ * one does: coaches list field players in MaxPreps' goalkeeping table too. The two sides sit side by side from 768px,
+ * away first, like the scoreboard. A row a game note added to carries the team page's mark (an asterisk, "includes a
+ * game note" to a screen reader), and the note itself is quoted under the tables.
  */
 export interface GameStatsProps {
   model: GameStatsModel;

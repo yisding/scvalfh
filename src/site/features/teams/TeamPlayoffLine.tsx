@@ -6,17 +6,17 @@ import ExternalLink from '../../ui/ExternalLink';
 import type { TeamPageView } from './team-view';
 
 /**
- * Where this team stands in its league's postseason picture (DESIGN §15.8): the CCS ladder for SCVAL,
- * BVAL and PCAL, the MCAL tournament for MCAL, the Super Regional for the EAL. The copy is `getTeamPostseasonLine(slug)` from
- * src/site/features/playoffs/team-postseason-line.ts — the same accessor the home page's pinned card uses — so the two cannot disagree:
+ * Where this team stands in its league's postseason picture: the CCS ladder for SCVAL, BVAL and PCAL, the MCAL
+ * tournament for MCAL, the Super Regional for the EAL. The copy is the team view's `teamPostseasonLine`
+ * (postseason-line.ts):
  *
  * - a CCS league: the ladder label, then the league's sentence (the SCVAL crossover date, BVAL's
  *   Oct 31 play-in, or "No automatic berth; …"), and `CCS playoffs →`;
  * - MCAL: the ladder label and the tournament format, `MCAL tournament →`. No CCS sentence, no
  *   berth meter and no CCS bracket link: the North Coast Section holds no field hockey
- *   championship, so a CCS concept on an MCAL page would be false (DESIGN §15.8);
+ *   championship, so a CCS concept on an MCAL page would be false;
  * - the EAL: the status chip (a Super Regional place or outside the top six) and the Super
- *   Regional's dates and what is not published, from src/store/season/snapshot.ts. No CCS sentence, no CCS link and
+ *   Regional's dates and what is not published, from its config. No CCS sentence, no CCS link and
  *   no bracket, because none is published.
  * - the Sunset and the LA independents ('no-postseason'): the chip 'In the Tournament of Champions' or
  *   'Not in the Tournament of Champions' and the league's note (the tournament is their postseason; CIF-SS
@@ -31,7 +31,7 @@ import type { TeamPageView } from './team-view';
  * there is one, is the page's Next game row (with its own "Bracket" link) and a line of the
  * schedule; it is not repeated here.
  *
- * A team with no results is never placed by merit: the accessor returns null and the block reads
+ * A team with no results is never placed by merit: the line is null and the block reads
  * `No results reported yet.` Every status is a WRITTEN WORD (DESIGN §7.11). Nothing here is
  * official, and the line that says so (`caveat`) prints only where something is projected: under a
  * CCS ladder and a league tournament still read from the table, never under a San Diego card (the

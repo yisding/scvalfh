@@ -62,7 +62,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               color: OG.TEXT_3,
             }}
           >
-            {/* The status first, as the varsity card's kicker (gameKicker): a postponed game must not read as one to come. */}
+            {/* The status first, as the varsity card's kicker (gameKicker): a postponed game must not read as one to
+                come. */}
             {`${display.statusLabel} · ${model.competition.name} · ${jvCountsAs(game).label}`}
           </div>
           <div style={{ display: 'flex', marginTop: 10, height: 2, background: OG.RULE }} />

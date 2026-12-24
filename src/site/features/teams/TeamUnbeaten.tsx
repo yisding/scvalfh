@@ -25,6 +25,7 @@ import type { UnbeatenOpponent } from './unbeaten';
  * the league's `gamesWord`: `division opponent` in a two-division league and `league opponent` in a
  * single-division one.
  */
+
 /** What is left when nothing is listed: 'no games left', or, with no fixed schedule, 'no league game listed'. */
 function nothingLeft(fixed: boolean): string {
   return fixed ? 'no games left' : 'no league game listed';

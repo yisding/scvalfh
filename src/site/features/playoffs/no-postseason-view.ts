@@ -1,6 +1,6 @@
 /**
- * The leagues with no postseason of their own (the Sunset, the independents), grouped as /playoffs draws them: by section,
- * under the outside tournament their section's schools play (the Tournament of Champions) when it has one.
+ * The leagues with no postseason of their own (the Sunset, the independents), grouped as /playoffs draws them: by
+ * section, under the outside tournament their section's schools play (the Tournament of Champions) when it has one.
  * NoPostseasonLeagues.tsx draws them.
  */
 

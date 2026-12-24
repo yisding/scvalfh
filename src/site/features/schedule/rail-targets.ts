@@ -1,5 +1,5 @@
 /**
- * Where each timeline-rail chip points while the schedule is filtered (F-21).
+ * Where each timeline-rail chip points while the schedule is filtered.
  *
  * The rail (TimelineRail.tsx) is server-rendered for the WHOLE season: `↑ Aug 24` is the first
  * contest, `Sep` the first day of September, `● Today` the snapshot's day (`● Next` when that day
@@ -7,14 +7,13 @@
  * point at a hidden section, and a jump to a `hidden` element goes nowhere. ScheduleFilters
  * therefore re-aims each chip at a group that is still shown, using the pure mapping below, and
  * restores the server's hrefs and text once every group is shown again. Without JavaScript none
- * of this runs and the rail is unchanged.
+ * of this runs and the rail is as served.
  *
  * Pure, with no import but the months' names, on purpose: it is bundled into `/schedule/<league>`'s one client module,
- * whose first-load JS is held to a budget (scripts/checks/assert-budgets.ts). It formats its own two
- * date strings to keep `src/core/dates`'s `monthDay`, `shortDate`, `parseLocal` and `weekdayIndex` out of
- * that chunk, and it never reads a clock.
- * tests/site/features/schedule/rail-targets.test.ts holds the formatting to `src/core/dates`'s output for every date in the
- * snapshot.
+ * whose first-load JS is held to a budget (scripts/checks/assert-budgets.ts). It formats its own two date strings to
+ * keep `src/core/dates`'s `monthDay`, `shortDate`, `parseLocal` and `weekdayIndex` out of that chunk, and it never
+ * reads a clock. tests/site/features/schedule/rail-targets.test.ts holds the formatting to `src/core/dates`'s output
+ * for every date in the snapshot.
  */
 import { MONTHS, MONTHS_LONG } from '../../words/month-names';
 

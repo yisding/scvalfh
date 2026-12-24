@@ -1,13 +1,14 @@
 /**
- * NavLink's league-aware targets and its active state (DESIGN §15.4).
+ * NavLink's league-aware targets and its active state (DESIGN §15.3).
  *
  * The ACTIVE state comes from the base `href` only (prefix matching), so a league target never
  * breaks `aria-current`; the TARGET is `leagueHrefs[L] ?? href`, where L is the page's league
  * (`/standings|schedule|playoffs/<id>`, `/teams/<slug>`), else the remembered league, else none.
  * The static HTML always carries the index href.
  *
- * The home page is one link's own page, passed to NavLink as `exact` by the server bars (src/catalog/sports/home.ts homeExact): in
- * this, the field hockey build, Scores. tests/site/shell/club-season-nav.test.ts holds the volleyball build both ways.
+ * The home page is one link's own page, passed to NavLink as `exact` by the server bars (src/catalog/sports/home.ts
+ * homeExact): in this, the field hockey build, Scores. tests/site/shell/club-season-nav.test.ts holds the volleyball
+ * build both ways.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

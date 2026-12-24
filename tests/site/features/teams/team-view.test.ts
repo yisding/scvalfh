@@ -1,6 +1,6 @@
 /**
- * The teams pages' view models and markup (DESIGN §15.8, §15.2):
- * `src/site/features/teams/team-view.ts`, `components/teams/*`, `/teams` and `/teams/[slug]`.
+ * The teams pages' view models and markup (DESIGN §15.2, §15.8): src/site/features/teams/ and the pages it draws,
+ * `/teams` and `/teams/[slug]`.
  *
  * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot, loaded by
  * pointing SCVAL_SNAPSHOT at it BEFORE src/store/season/ is imported (dynamic imports after
@@ -423,7 +423,7 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
 
   it('every page: the Elo card is the /leaders board’s rating and place, and names no place below its top 10', async () => {
     const { buildLeadersView } = await import('../../../../src/site/features/leaders/leaders-view');
-    // One Elo board per region (DESIGN §24.2): a team's place is on its own region's board, whose id
+    // One Elo board per region (DESIGN §20.2): a team's place is on its own region's board, whose id
     // is `elo-rating` (NorCal) or `elo-rating-socal` (SoCal), and the card links that board.
     const regions = buildLeadersView().regions;
     const boardFor = (league: string) => {
@@ -484,7 +484,7 @@ describe('/teams (app/teams/page.tsx)', () => {
     const html = renderIndex();
     const all = ids(html);
     expect(new Set(all).size, 'app/teams/page.tsx: unique ids').toBe(all.length);
-    // League and division anchors (the nav's `/teams#<league>` lands on them). The section level is gone:
+    // League and division anchors (the nav's `/teams#<league>` lands on them). There is no level above:
     // a league is a section of the directory (DESIGN §33).
     for (const id of [
       'scval', 'de-anza', 'el-camino', 'bval', 'mt-hamilton', 'santa-teresa', 'pcal', 'mcal', 'marin-county', 'eal',
@@ -770,7 +770,7 @@ describe('a team with no results (corpus copy, one MCAL team zeroed)', () => {
 
 /** The calendar day before a 'YYYY-MM-DD' key, by UTC arithmetic (no clock, no time zone). */
 describe('San Diego team pages (the socal-2026-10-06 corpus, fetched Mon Oct 5 Pacific)', () => {
-  // The wording the 2026-10-06 review asked for, on the corpus that holds the Southern California schedules.
+  // The San Diego Section's wording, on the corpus that holds the Southern California schedules.
   let socal: { d: Data; pl: Line; v: View; renderTeam: (slug: string) => Promise<string> };
   const TV = 'src/site/features/teams/team-view.ts';
 

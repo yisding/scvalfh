@@ -15,17 +15,17 @@ import { eventPlace } from '../../words/event-place';
 import { HAS_FESTIVAL } from '../../../catalog/sports/features';
 
 /**
- * The home page's pointer to a live event (DESIGN §35.8, §37, §49, §54): a section head with where and when beside it and
- * one link to the event's pages. A heading row, not a filled banner: navy is the band's alone and the tint is for group
- * strips (tests/architecture/design-rules.test.ts). It has the section face, whose end wraps, and not a strip's: "Naples,
- * Fla. · Nov 26–28" and the link together are wider than a 320px phone row.
+ * The home page's pointer to a live event (DESIGN §35.8, §37, §49, §54): a section head with where and when beside it
+ * and one link to the event's pages. A heading row, not a filled banner: navy is the band's alone and the tint is for
+ * group strips (tests/architecture/design-rules.test.ts). It has the section face, whose end wraps, and not a strip's:
+ * "Naples, Fla. · Nov 26–28" and the link together are wider than a 320px phone row.
  *
  * Field hockey's build only, from a week before the event's first day to three days after its last (eventNoticeShown,
  * tests/site/routes/festival-surfacing.test.ts). The page is static, so the build decides whether the notice is in it,
- * and there may be no build after the event’s last day, so the event head script also stamps `<html>` once the reader's clock
- * reaches eventNoticeCloses (event-follow-script.ts eventFollowHeadScript), and app/globals.css hides the notice under
- * the stamp, before first paint. Each event has its own attribute and stamp (FOLLOW_CONFIG). Without JavaScript the
- * notice stays until the next build.
+ * and there may be no build after the event’s last day, so the event head script also stamps `<html>` once the reader's
+ * clock reaches eventNoticeCloses (event-follow-script.ts eventFollowHeadScript), and app/globals.css hides the notice
+ * under the stamp, before first paint. Each event has its own attribute and stamp (FOLLOW_CONFIG). Without JavaScript
+ * the notice stays until the next build.
  */
 
 /** Days before the first day the notice goes up, and after the last that it stays. */
@@ -70,9 +70,10 @@ export function noticeSpan(event: FestivalEventId): Pick<FestivalTournament, 'st
 
 /**
  * One event's notice, in the registry's order under the awards notice (AwardsNotice.tsx). The first one shown takes the
- * first-section spacing (`data-first`); when the reader's clock takes the festival's down, app/globals.css gives Shooting
- * Star's that spacing. The link says "brackets" only where the event calls its placement games finals: Shooting Star
- * Thanksgiving, the NITQ (whose crossovers decide no title, DESIGN §49) and the Winter Escape Showcase have none.
+ * first-section spacing (`data-first`); when the reader's clock takes the festival's down, app/globals.css gives
+ * Shooting Star's that spacing. The link says "brackets" only where the event calls its placement games finals:
+ * Shooting Star Thanksgiving, the NITQ (whose crossovers decide no title, DESIGN §49) and the Winter Escape Showcase
+ * have none.
  */
 export function EventNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;

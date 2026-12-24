@@ -1,13 +1,13 @@
 /**
- * The footer (src/site/shell/Attribution.tsx) on every page, and the long-form prose it used to
- * hold (src/site/features/about/site-prose.tsx), which /about carries (DESIGN §33; docs/legal.md).
+ * The footer (src/site/shell/Attribution.tsx) on every page, and the long-form prose of
+ * src/site/features/about/site-prose.tsx, which /about carries (DESIGN §33; docs/legal.md).
  *
  * Saying where the numbers come from on every page is not negotiable: the footer's short line names
  * both sources and says the site is unofficial. The long forms — every source and league rules
  * link, the scope note, the full not-affiliated line — are the three prose components, built from
  * the league config: this suite holds them to that config (every league and section named, a league
  * that publishes no rules said to be one "we found no published league rules" for: what we found,
- * not a claim that none exist, review 2026-10-06), not to their wording.
+ * not a claim that none exist), not to their wording.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

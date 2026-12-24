@@ -7,11 +7,11 @@ import UnbracketedResults from './UnbracketedResults';
 import type { UnbracketedLeague } from './unbracketed-view';
 
 /**
- * One unbracketed league's section of /playoffs (`#eal`, the league row's target): its result, its games (as a bracket once
- * config holds the day's game schedule, else by day), the rule, its source and where to watch. Never a seed.
+ * One unbracketed league's section of /playoffs (`#eal`, the league row's target): its result, its games (as a bracket
+ * once config holds the day's game schedule, else by day), the rule, its source and where to watch. Never a seed.
  *
- * The link words are held byte for byte by tests/site/routes/eal-views.test.ts: the EAL's rules document is the Northern
- * Section's Guidelines, which `SectionConfig.rulesSource.name` names with its years.
+ * The link words are held byte for byte by tests/site/routes/eal-views.test.ts: the EAL's rules document is the
+ * Northern Section's Guidelines, which `SectionConfig.rulesSource.name` names with its years.
  */
 export default function UnbracketedLeagueSection({ league }: { league: UnbracketedLeague }) {
   const { summary, ps, champion, bracket, results, showsResults } = league;

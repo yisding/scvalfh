@@ -8,11 +8,12 @@ import PlayoffProjection from './PlayoffProjection';
 import type { CcsLeagueView } from './playoffs-page-view';
 
 /**
- * One CCS league's section of /playoffs (`#scval`): the league's name with its share of the field beside it, its deciding
- * games first (`#scval-pairings`: DESIGN §32.3), then each division's qualification table under its strip (`#de-anza`).
+ * One CCS league's section of /playoffs (`#scval`): the league's name with its share of the field beside it, its
+ * deciding games first (`#scval-pairings`: DESIGN §32.3), then each division's qualification table under its strip
+ * (`#de-anza`).
  *
- * After the seeding meeting (`met`) the bracket is the answer, so no table is drawn; while the league's table is too young
- * to speak for its postseason, one sentence stands in place of the tables.
+ * After the seeding meeting (`met`) the bracket is the answer, so no table is drawn; while the league's table is too
+ * young to speak for its postseason, one sentence stands in place of the tables.
  */
 export default function CcsLeagueSection({ league, met, ladderNote }: { league: CcsLeagueView; met: boolean; ladderNote: string }) {
   const { summary, divisions, pairings, pairingDate, pictureNote, berths } = league;

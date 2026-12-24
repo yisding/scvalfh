@@ -72,7 +72,8 @@ const SPELLINGS: Readonly<Record<string, string>> = BASKETBALL
     }
   : VOLLEYBALL
   ? {
-      // The 2025-26 SCVAL all-league documents' spellings: "Lib", "Libero", "LIB", "OP", "Opp", "M", "Setter" ("Pin", a pin hitter, is kept as written).
+      // The 2025-26 SCVAL all-league documents' spellings: "Lib", "Libero", "LIB", "OP", "Opp", "M", "Setter" ("Pin", a
+      // pin hitter, is kept as written).
       oh: 'OH', outside: 'OH', 'outside hitter': 'OH', mb: 'MB', m: 'MB', middle: 'MB', 'middle blocker': 'MB',
       mh: 'MH', 'middle hitter': 'MH', opp: 'OPP', op: 'OPP', opposite: 'OPP', rs: 'RS', 'right side': 'RS',
       s: 'S', setter: 'S', l: 'L', lib: 'L', libero: 'L', ds: 'DS', 'defensive specialist': 'DS',

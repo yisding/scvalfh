@@ -1,9 +1,9 @@
 /**
  * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §57), rendered on the
- * committed data: the same pages as the festival's (src/site/features/tournaments/event/pages/*), with the event's own params,
- * metadata, links, follow hooks and copy.
- * What the festival has and Shooting Star does not (finals, California teams, a stated game length) is absent, and
- * what it has and the festival does not (two sites, crossover games) is said.
+ * committed data: the same pages as the festival's (src/site/features/tournaments/event/pages/*), with the event's own
+ * params, metadata, links, follow hooks and copy. What the festival has and Shooting Star does not (finals, California
+ * teams, a stated game length) is absent, and what it has and the festival does not (two sites, crossover games) is
+ * said.
  */
 
 import type { Metadata } from 'next';
@@ -192,9 +192,9 @@ describe('the layout', () => {
 });
 
 /**
- * What the copy says of the event, held against the data here (ci) and not in tests/data/shootingstar-file.test.ts (which
- * every refresh runs): a Sunday final, a forfeit's points or a repeat pairing must not stop the scores updating, but
- * should fail ci so the copy is fixed.
+ * What the copy says of the event, held against the data here (ci) and not in tests/data/shootingstar-file.test.ts
+ * (which every refresh runs): a Sunday final, a forfeit's points or a repeat pairing must not stop the scores updating,
+ * but should fail ci so the copy is fixed.
  */
 describe('the event as the copy describes it', () => {
   const raw = FILE;
@@ -288,7 +288,7 @@ describe('the event’s names as published on 2026-11-28', () => {
 
 });
 
-describe('head-to-head counts only the two teams’ own games (review, 2026-11-28)', () => {
+describe('head-to-head counts only the two teams’ own games', () => {
   it('A–B 0–0, A–C 1–0, B–C 1–0: A and B share a rank; B’s win over C says nothing of A v B', () => {
     const f = structuredClone(FILE);
     const pool = f.divisions.find((d) => d.slug === 'u12')!.pools[0]!;

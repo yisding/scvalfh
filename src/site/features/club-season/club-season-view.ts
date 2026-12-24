@@ -1,12 +1,11 @@
 /**
- * /club-season, the club season's hub (DESIGN §40), as
- * data: the way to the high school season, the season's calendar and the local clubs. The league's own blocks are
- * league/hub-view.ts. Every word the hub prints about the season is chosen here or in
- * src/site/features/club-calendar/calendar-view.ts, whose view it reuses.
+ * /club-season, the club season's hub (DESIGN §40), as data: the way to the high school season, the season's calendar
+ * and the local clubs. The league's own blocks are league/hub-view.ts. Every word the hub prints about the season is
+ * chosen here or in src/site/features/club-calendar/calendar-view.ts, whose view it reuses.
  *
  * "Local clubs" are the clubs with a record in clubs.json that are based in LOCAL_REGIONS
- * (src/domain/clubs/clubs-schema.ts), by area in CLUB_REGIONS order, each area in /clubs' order. They are not called the
- * league's clubs: which clubs play the league is the league's own list. Held by
+ * (src/domain/clubs/clubs-schema.ts), by area in CLUB_REGIONS order, each area in /clubs' order. They are not called
+ * the league's clubs: which clubs play the league is the league's own list. Held by
  * tests/site/features/club-season/club-season.test.ts.
  */
 import { buildClubCalendarView } from '../club-calendar/calendar-view';
@@ -39,7 +38,9 @@ export interface ClubSeasonRegion {
 }
 
 export interface ClubSeasonView {
-  /** '2026-27': the club season, named as the build's school season is (src/catalog/sports/all-seasons.ts seasonSpan). */
+  /**
+   * '2026-27': the club season, named as the build's school season is (src/catalog/sports/all-seasons.ts seasonSpan).
+   */
   span: string;
   /** The way to the high school season: its name and its four links, in the header's order. */
   highSchool: { season: string; links: ClubSeasonLink[] };
@@ -47,7 +48,9 @@ export interface ClubSeasonView {
   calendar: ClubCalendarView;
   /** Events not over on the day the list was read (under way, by month, undated). */
   eventCount: number;
-  /** The clubs based in LOCAL_REGIONS, by area in CLUB_REGIONS order, each in /clubs' order. Empty areas are dropped. */
+  /**
+   * The clubs based in LOCAL_REGIONS, by area in CLUB_REGIONS order, each in /clubs' order. Empty areas are dropped.
+   */
   clubRegions: ClubSeasonRegion[];
   clubCount: number;
 }

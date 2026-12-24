@@ -1,13 +1,14 @@
 /**
- * A difference from MaxPreps' table in a plain sentence, with our figure and theirs (StandingsNotes.tsx). The cross-check
- * log's raw field names ("place (we order on points, …)") are for /about#cross-check; here they are words.
+ * A difference from MaxPreps' table in a plain sentence, with our figure and theirs (StandingsNotes.tsx). The
+ * cross-check log's raw field names ("place (we order on points, …)") are for /about#cross-check; here they are words.
  *
  *  - A place swap names both teams, because it is one fact: MaxPreps ranks by win percentage, the league by points
  *    (`rankRule`, from the league's citations).
  *  - A lone place difference reads "3rd here, 4th on MaxPreps", and only claims the win-percentage reason when the win
  *    percentages involved explain it (`winPctExplains`).
- *  - A place we hold LEVEL says so, in the US sports-page words the table's `T` stands for: "tied for 7th here; MaxPreps
- *    puts it 8th". What settles the tie is the tied group's own note (`tiebreak.note`), earlier in the same list.
+ *  - A place we hold LEVEL says so, in the US sports-page words the table's `T` stands for: "tied for 7th here;
+ *    MaxPreps puts it 8th". What settles the tie is the tied group's own note (`tiebreak.note`), earlier in the same
+ *    list.
  */
 
 import { ordinal } from '../../../core/words';

@@ -19,8 +19,8 @@ import { statText } from './stat-table';
  * Each name links the player's row in the roster section below (`#player-jane-doe`) and has the
  * grade and position that row prints under it, where the stat line joins a roster row.
  *
- * Goals, assists and saves a coach wrote in a game note instead (src/domain/players/note-stats.ts) are added in, and every
- * row or card holding one carries a mark that the list of noted games under the tables explains.
+ * Goals, assists and saves a coach wrote in a game note instead (src/domain/players/note-stats.ts) are added in, and
+ * every row or card holding one carries a mark that the list of noted games under the tables explains.
  */
 
 /** The mark on a row or card whose numbers include a game note; a screen reader hears why. */

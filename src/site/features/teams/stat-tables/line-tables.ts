@@ -1,7 +1,7 @@
 /**
  * The team page's stat tables of a sport with one line per player and no goalkeepers: a column's kinds, and the builder
- * that lays a sport's tables (basketball.ts, volleyball.ts) over a team's lines. Each table keeps to five numeric columns
- * so it fits 320px without a scroller (DESIGN §10.8), which is why one wide stat sheet is several tables here.
+ * that lays a sport's tables (basketball.ts, volleyball.ts) over a team's lines. Each table keeps to five numeric
+ * columns so it fits 320px without a scroller (DESIGN §10.8), which is why one wide stat sheet is several tables here.
  */
 
 import type { PlayerStatLine, TeamPlayerStats } from '../../../../domain/players/player-stats-schema';
@@ -83,8 +83,8 @@ function cellText(column: LineColumn, value: number | null): string | null {
 }
 
 /**
- * A team's tables: every player with a line, in the same order in every table so a reader can follow one player down the
- * page. A column appears only when the team tracks every stat it needs, and a table with no column is left out.
+ * A team's tables: every player with a line, in the same order in every table so a reader can follow one player down
+ * the page. A column appears only when the team tracks every stat it needs, and a table with no column is left out.
  */
 export function lineTables(
   team: Pick<TeamPlayerStats, 'name' | 'tracked' | 'players'> & { slug?: string },

@@ -33,7 +33,8 @@ import type { LeaderBoard, LeaderCell, LeaderColumnKey, LeaderRow } from './type
 
 /**
  * A column's width, by the widest value it holds plus its gutter; a key left out takes the default
- * (`w-10`, 2.5rem: "128", "Pts"); Tailwind classes written out whole, so the build sees them. Keyed by LeaderColumnKey, so a renamed column cannot silently fall back.
+ * (`w-10`, 2.5rem: "128", "Pts"). Tailwind classes are written out whole, so the build sees them. Keyed by
+ * LeaderColumnKey, so a renamed column cannot silently fall back.
  */
 const WIDTH: Readonly<Partial<Record<LeaderColumnKey, string>>> = {
   record: 'w-[4rem]', // "12-1-3"

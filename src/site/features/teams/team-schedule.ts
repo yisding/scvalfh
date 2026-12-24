@@ -1,6 +1,6 @@
 /**
- * A team's schedule, read for what comes next: the crossover or play-in it is seated in that MaxPreps has not
- * listed yet, its next official-only fixture and that fixture's opponent, a game's result from its side, and the predicates
+ * A team's schedule, read for what comes next: the crossover or play-in it is seated in that MaxPreps has not listed
+ * yet, its next official-only fixture and that fixture's opponent, a game's result from its side, and the predicates
  * that split its games into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts,
  * next-card.ts). Server-only: it reads the snapshot through src/store/season/postseason.
  */
@@ -13,7 +13,7 @@ import { listWords } from '../../../core/words';
 import { getLeague } from '../../../catalog/leagues/leagues';
 import { sideOutcome } from '../../../domain/games/score';
 import { pairingsHref } from '../../../domain/postseason/postseason-kind';
-import type { DivisionId, LeagueId, TeamId } from '../../../model/ids';
+import type { DivisionId, TeamId } from '../../../model/ids';
 import type { Game, OfficialFixture, Outcome } from '../../../model/game';
 import type { Team } from '../../../model/team';
 import { capitalized } from '../../words/capitalized';
@@ -35,13 +35,12 @@ export function outcomeOf(game: Game, teamId: TeamId): Outcome | null {
 }
 
 /**
- * A crossover or play-in a team is seated in, by the league table today, that MaxPreps has not listed as a game
- * yet (src/store/season/postseason.ts getLeaguePairings: `game` null). Its date is today or later. The team must hold its seat alone
- * and have played every league game of its own; a seat other teams' games can still move (`settled` false) is
- * shown as the table has it today, and the card says the pairing can still change.
+ * A crossover or play-in a team is seated in, by the league table today, that MaxPreps has not listed as a game yet
+ * (src/store/season/postseason.ts getLeaguePairings: `game` null). Its date is today or later. The team must hold its
+ * seat alone and have played every league game of its own; a seat other teams' games can still move (`settled` false)
+ * is shown as the table has it today, and the card says the pairing can still change.
  */
 export interface PendingPairing {
-  leagueId: LeagueId;
   /** 'BVAL play-in' | 'SCVAL crossover' — the chip's words (src/store/season/postseason-round-label.ts). */
   kindLabel: string;
   /** 'Play-in for BVAL’s 4th automatic CCS berth': the config label's purpose. */
@@ -87,7 +86,6 @@ export function pendingPairingFor(team: Team, today: string): PendingPairing | n
         ? `${p.seatLabels[0]} v ${p.seatLabels[1]}`
         : `${p.seatLabels[p.host === 0 ? 1 : 0]} at ${p.seatLabels[p.host]}`;
     return {
-      leagueId: league.id,
       kindLabel: `${league.shortName} ${p.isPlayIn ? 'play-in' : 'crossover'}`,
       purpose: capitalized(tail),
       dateKey: p.date,
@@ -162,7 +160,7 @@ function titleCase(name: string): string {
 
 /**
  * 'vs' / 'at' and the opponent of an official fixture, seen from `team`'s side. The one place a
- * fixture's opponent is named (the team page, its OG card and home's pinned card): the registry
+ * fixture's opponent is named (the team page and its OG card): the registry
  * short name, or the schedule's own spelling title-cased for a school outside the registry.
  */
 export function fixtureOpponent(

@@ -61,14 +61,14 @@ describe('buildRecruitingView', () => {
   it('lists each school’s roster rows that have a profile, a club or a commitment, alphabetical by last name', () => {
     for (const s of schools) {
       const roster = buildRosterView(s.slug)!;
-      // The varsity rows; the JV rows after them are tests/store/levels/jv-profiles.test.ts'. A school MaxPreps lists nobody for
-      // shows the rows of its own list, which are roster rows like any other.
+      // The varsity rows; the JV rows after them are tests/store/levels/jv-profiles.test.ts'. A school MaxPreps lists
+      // nobody for shows the rows of its own list, which are roster rows like any other.
       const varsityRows = s.rows.filter((r) => !r.jv);
       expect(
         [...varsityRows.map((r) => r.key)].sort(),
         s.slug,
       ).toEqual(roster.rows.filter(listed).map((r) => r.key).sort());
-      // Alphabetical by last name, then full name (owner's request, 2026-12-16), not the roster's jersey order.
+      // Alphabetical by last name, then full name, not the roster's jersey order.
       const people = new Map((getEnrichedTeamRoster(s.slug)?.players ?? []).map((p) => [p.key, p]));
       const sortKeys = varsityRows.map((r) => {
         const p = people.get(r.key)!;

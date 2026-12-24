@@ -31,8 +31,6 @@ import type { TeamLeagueCopy } from './league-copy';
  */
 export interface TeamNextGameProps {
   card: NextCard;
-  /** Unused; kept so callers need not change. */
-  teamName?: string;
   /** The team's league copy (config): the short name the official-fixture lines use. */
   league: TeamLeagueCopy;
   /** Where a postseason game's "Bracket" link goes; no link without it. */

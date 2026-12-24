@@ -6,23 +6,22 @@ import { useEffect } from 'react';
 /**
  * One copy of each breakpoint twin for anything that reads the page WITHOUT its stylesheet.
  *
- * Some content is rendered twice, once per layout (the phone and desktop standings tables, the
- * phone game rows and the desktop game cards, a short and a full team name), and a breakpoint
- * utility shows exactly one. Reader modes (Firefox Reader View, Safari Reader) drop the
- * stylesheet, so they printed both: every standings table twice, every game twice, "MittyArchbishop
- * Mitty". Readers do honour the `hidden` attribute, but the server cannot know the viewport, so
- * no static attribute can pick the right copy.
+ * A twin is content rendered twice, once per layout, of which a breakpoint utility shows exactly one.
+ * Reader modes (Firefox Reader View, Safari Reader) drop the stylesheet, so they print both: every
+ * game twice, "MittyArchbishop Mitty". Readers do honour the `hidden` attribute, but the server
+ * cannot know the viewport, so no static attribute can pick the right copy. The site's tables and
+ * rows are one responsive DOM and need none of this; it is here for a component that cannot be.
  *
  * Both copies carry `data-twin`. After hydration this stamps `hidden` on whichever copy the
  * stylesheet currently hides, and re-stamps on resize, on every client navigation and on any DOM
  * change. A copy it marks is already `display: none`, so nothing moves (CLS 0) and the
- * accessibility tree is unchanged; a copy about to show is unmarked in the same frame, inside the
+ * accessibility tree is the same; a copy about to show is unmarked in the same frame, inside the
  * `resize` event, before paint. Printing lays the page out at another width, so `beforeprint`
  * clears every mark and lets the print media queries choose, and nothing re-stamps until
  * `afterprint` (a pending frame or a print-layout `resize` would otherwise put the screen's marks
  * back). Class and style changes are watched as well as inserted nodes, since either can change
  * which copy shows; the observer never sees its own writes, which are only ever `hidden`. Without
- * JS nothing is stamped and the stylesheet alone decides, exactly as before.
+ * JS nothing is stamped and the stylesheet alone decides.
  *
  * Only `data-twin` elements are touched: the schedule filter (src/site/shared/game-list/GameList.tsx)
  * owns `hidden` on its own `<li>`s.

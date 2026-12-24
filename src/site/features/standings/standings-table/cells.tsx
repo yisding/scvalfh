@@ -11,7 +11,7 @@ import { orderValueWords } from '../../../../domain/standings/order';
 import PlaceMark from '../../../ui/PlaceMark';
 import { formStripName } from '../../../words/form-words';
 
-import type { StandingsColumn, StandingsRowData, StandingsTableProps } from './types';
+import type { StandingsRowData, StandingsTableProps } from './types';
 
 /**
  * The cells and per-row words of the league table (StandingsTable.tsx) and the notes under it
@@ -20,7 +20,7 @@ import type { StandingsColumn, StandingsRowData, StandingsTableProps } from './t
 
 /**
  * The league W-L-T, with a † after it when this team's record includes a score published from
- * si.com (DATA-SOURCES §5.2). The † hangs: it is placed just past the record's last digit and takes no
+ * si.com (DESIGN §15.9). The † hangs: it is placed just past the record's last digit and takes no
  * width, so it sits in the cell's right padding and a marked record's digits right-align with
  * every other row's.
  */
@@ -45,7 +45,7 @@ export function LeagueRecord({ record, context }: { record: string; context: Sta
 
 /**
  * `6/12` games counted of the division's scheduled league games, or the bare count (`6`) in a league
- * with no fixed schedule (the Sunset, `scheduled` null: DESIGN §24.5), which has no "of N".
+ * with no fixed schedule (the Sunset, `scheduled` null: DESIGN §24.1), which has no "of N".
  */
 export function gpText(context: StandingContext | undefined): string {
   if (!context) return EM_DASH;
@@ -76,8 +76,7 @@ export function PlaceCell({ standing }: { standing: Standing }) {
 /**
  * The † after a team name MaxPreps publishes differently. It is `aria-hidden` and paired with an
  * sr-only sentence, because the mark alone means nothing read aloud and the detail is in the note
- * under the table. `relative`: it sits above the row's stretched link only in paint order, the link
- * still takes the click.
+ * under the table.
  */
 export function FlagMark({ name }: { name: string }) {
   return (
@@ -108,9 +107,9 @@ export function Abbr({ short, long }: { short: string; long: string }) {
   );
 }
 
-export function dash(value: number | null, hasResults: boolean, render = (v: number) => String(v)) {
-  if (!hasResults || value === null) return EM_DASH;
-  return render(value);
+/** A count, or an em dash for one nobody has reported: never a zero that did not happen. */
+export function dash(value: number | null, hasResults: boolean): string {
+  return hasResults && value !== null ? String(value) : EM_DASH;
 }
 
 /** The row link's name (TeamRowLink, src/site/ui/PinNote.tsx), after the pin note. */
@@ -129,21 +128,13 @@ export function isFlagged(row: StandingsRowData, flagged: Set<TeamSlug>): boolea
   return row.standing.mismatch || flagged.has(row.team.slug);
 }
 
-/** What the table bodies derive from the props before rendering a row. */
-export function tableRows(props: StandingsTableProps) {
+/** What the table derives from its props before rendering a row. */
+export function tableRows(props: Pick<StandingsTableProps, 'rows' | 'flaggedSlugs' | 'context'>) {
   const flagged = new Set<TeamSlug>(props.flaggedSlugs ?? []);
-  const context = props.context;
-  const columns = new Set<StandingsColumn>(context ? (props.columns ?? []) : []);
-  const ctx = (row: StandingsRowData) => context?.get(row.team.id);
+  const ctx = (row: StandingsRowData) => props.context?.get(row.team.id);
   // Every row of a table shares its division's schedule, so one null `scheduled` means none is fixed.
   const fixedSchedule = props.rows.every((row) => ctx(row)?.scheduled !== null);
-
-  // The pages are static and the pin lives in localStorage, so every row carries `data-team-slug`,
-  // and the pinned-team head script (src/site/prefs/pinned-team-script.ts, run from
-  // src/site/shell/RootShell.tsx's <head>; then src/site/prefs/PinnedTeamMarks.tsx after a client navigation)
-  // sets `[data-pinned]` on the matching row.
-  const hrefOf = (row: StandingsRowData) => row.href ?? `/teams/${row.team.slug}`;
   const formLabel = (row: StandingsRowData) =>
     formStripName(row.team.name, row.standing.computed.last5.length);
-  return { flagged, columns, ctx, fixedSchedule, hrefOf, formLabel };
+  return { flagged, ctx, fixedSchedule, formLabel };
 }

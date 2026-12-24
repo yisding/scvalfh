@@ -15,11 +15,10 @@ import type { BracketCardView, BracketDivisionView, BracketSideView } from '../.
  * Schools print by their registry name (historySchoolName), as everywhere else on the page: the file
  * keeps the source's "Mt. Carmel HS" and "The Bishop's School" as provenance only.
  *
- * The card model is shared (2026-10-30, plan final-08) and lives with the drawer
- * (src/site/shared/brackets/bracket-division-view.ts BracketDivisionView, drawn by src/site/shared/brackets/BracketView.tsx):
- * this archive maps into it with historyBracketView (every game final, no game page, so no `href`, and the very
- * words and markup it printed before), and the live brackets on /playoffs map into it from their own sources
- * (src/site/shared/brackets/sds-bracket-view.ts, outside-tournament-bracket-view.ts). One bracket drawer, several sources.
+ * One bracket drawer, several sources: the card model lives with the drawer
+ * (src/site/shared/brackets/bracket-division-view.ts BracketDivisionView, drawn by BracketView.tsx beside it), this
+ * archive maps into it with historyBracketView (every game final, no game page, so no `href`), and the live brackets on
+ * /playoffs map into it from their own sources (sds-bracket-view.ts and outside-tournament-bracket-view.ts there).
  */
 
 export const sideName = (side: HistoryBracketSide): string => historySchoolName(side.slug, side.name);
@@ -145,9 +144,9 @@ export function finalLine(final: HistoryBracketGame): string {
 export const roundDate = (round: HistoryBracketRound): string => shortDate(round.date);
 
 /**
- * A 2025 archive division as the shared model. A third-place game (the Tournament of Champions') is the last
- * round's `extra`, drawn as a card under the final with the final's tab on a phone, as /playoffs draws the 2026
- * event's (src/site/shared/brackets/outside-tournament-bracket-view.ts); its card notes its day when that is not the final's.
+ * A 2025 archive division as the shared model. A third-place game (the Tournament of Champions') is the last round's
+ * `extra`, drawn as a card under the final with the final's tab on a phone, as /playoffs draws the 2026 event's
+ * (src/site/shared/brackets/outside-tournament-bracket-view.ts); its card notes its day when that is not the final's.
  */
 export function historyBracketView(division: HistoryBracketDivision): BracketDivisionView {
   const side = (s: HistoryBracketSide): BracketSideView => ({ seed: s.seed, slug: s.slug, name: sideName(s) });

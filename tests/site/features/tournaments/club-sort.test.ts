@@ -1,5 +1,5 @@
 /**
- * The clubs list's "Win rate" order (owner ask, 2026-11-28; src/site/features/tournaments/event/ClubSort.tsx,
+ * The clubs list's "Win rate" order (src/site/features/tournaments/event/ClubSort.tsx,
  * club-index-view.ts byWinRate), on both events: (W + ½T) ÷ games played, highest first, then more games, then
  * A–Z, clubs that have not played last; every row carries its A–Z place and its win-rate place in its group.
  */

@@ -1,6 +1,6 @@
 /**
- * What a postseason game is called and what it counts for, by the kind of postseason its tag names: a league's tournament,
- * an unbracketed regional, a crossover or play-in, a section's playoffs, or an event no section runs.
+ * What a postseason game is called and what it counts for, by the kind of postseason its tag names: a league's
+ * tournament, an unbracketed regional, a crossover or play-in, a section's playoffs, or an event no section runs.
  */
 
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
@@ -14,7 +14,9 @@ import { getLeagueTournament } from '../../../store/season/postseason';
 import { postseasonTagOf } from '../../shared/games/game-kind';
 import type { CountsAs } from './counts-as';
 
-/** A league tournament's round as a label word ('MCAL semifinal'); /playoffs' "This week" strip says it the same way. */
+/**
+ * A league tournament's round as a label word ('MCAL semifinal'); /playoffs' "This week" strip says it the same way.
+ */
 export const ROUND_WORD: Readonly<Record<TournamentGame['round'], string>> = {
   'play-in': 'play-in',
   quarterfinal: 'quarterfinal',
@@ -55,8 +57,9 @@ export function postseasonView(game: Game, league: LeagueConfig | null): Postsea
   }
   if (tag.kind === 'league-postseason' && league && league.postseason.kind === 'unbracketed-tournament') {
     // The EAL Super Regional: a counted-nowhere game with no bracket slot to name. The round, when the row's own
-    // location field names one ('Semi Final', 'Championship Final': MaxPreps' 2025 rows, src/domain/postseason/round-from-venue.ts),
-    // joins the label, 'EAL Super Regional semifinal', as an MCAL slot's does; with none, the event's name alone.
+    // location field names one ('Semi Final', 'Championship Final': MaxPreps' 2025 rows,
+    // src/domain/postseason/round-from-venue.ts), joins the label, 'EAL Super Regional semifinal', as an MCAL slot's
+    // does; with none, the event's name alone.
     const sentence = `${league.postseason.name} game — it does not count in the league table.`;
     const label = withLocationRound(`${league.shortName} ${league.postseason.name}`, game.venue.text);
     return {
@@ -66,7 +69,8 @@ export function postseasonView(game: Game, league: LeagueConfig | null): Postsea
     };
   }
   if ((tag.kind === 'scval-crossover' || tag.kind === 'bval-play-in') && league) {
-    // 'SCVAL play-in' for the 4th-place play-in, which carries the crossover's tag (src/store/season/postseason-round-label.ts).
+    // 'SCVAL play-in' for the 4th-place play-in, which carries the crossover's tag
+    // (src/store/season/postseason-round-label.ts).
     const label = postseasonTagOf(game) ?? `${league.shortName} ${tag.kind === 'scval-crossover' ? 'crossover' : 'play-in'}`;
     const sentence = `${league.shortName} postseason game — it does not count in the league table.`;
     return {
@@ -76,9 +80,9 @@ export function postseasonView(game: Game, league: LeagueConfig | null): Postsea
     };
   }
   if (tag.kind === 'section-playoffs') {
-    // The San Diego Section's playoffs (Green Book 2026-27 Bylaw 2000.1): one tournament across the City,
-    // North County and Metro conferences, so one label whether or not the two sides share a conference
-    // (src/domain/games/classify.ts tags it; its leagueId is null across conferences, so the name comes from the sides).
+    // The San Diego Section's playoffs (Green Book 2026-27 Bylaw 2000.1): one tournament across the City, North County
+    // and Metro conferences, so one label whether or not the two sides share a conference (src/domain/games/classify.ts
+    // tags it; its leagueId is null across conferences, so the name comes from the sides).
     const name = postseasonTagOf(game);
     if (name) {
       const sentence = `${name} game — it does not count in the league table.`;

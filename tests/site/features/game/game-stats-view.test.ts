@@ -1,8 +1,8 @@
 /**
- * The game page's Game stats section: src/site/features/game/game-stats-view.ts and src/site/features/game/GameStats.tsx, over
- * synthetic box scores and note credits on a synthetic final (tests/support/game-builder.ts), so nothing here reads a
- * committed data file. What every refresh must keep true of the committed box scores is
- * tests/refresh/game-stats.test.ts.
+ * The game page's Game stats section: src/site/features/game/game-stats-view.ts and
+ * src/site/features/game/GameStats.tsx, over synthetic box scores and note credits on a synthetic final
+ * (tests/support/game-builder.ts), so nothing here reads a committed data file. What every refresh must keep true of
+ * the committed box scores is tests/refresh/game-stats.test.ts.
  */
 
 import { createElement } from 'react';

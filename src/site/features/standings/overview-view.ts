@@ -1,6 +1,6 @@
 /**
- * The /standings overview (DESIGN §15.2, §15.7): the section → league → division outline and each division's compact table.
- * Pure: it takes the snapshot's records in and returns strings and rows.
+ * The /standings overview (DESIGN §15.2, §15.7): the section → league → division outline and each division's compact
+ * table. Pure: it takes the snapshot's records in and returns strings and rows.
  */
 import { standingsRows } from './standings-rows';
 import { getDivision, getLeague, sectionOf } from '../../../catalog/leagues/leagues';
@@ -41,8 +41,6 @@ export interface OverviewLeague {
 
 export interface OverviewSection {
   id: string;
-  /** `Central Coast Section` / `North Coast Section` / `Northern Section` */
-  name: string;
   leagues: OverviewLeague[];
 }
 
@@ -51,7 +49,10 @@ export function buildOverviewDivision(input: {
   standings: readonly Standing[];
   teams: readonly Team[];
   throughDate: string | null;
-  /** src/store/season/postseason.ts `isPlayoffPictureReady(league)`: false draws no ladder line (DivisionViewInput.pictureReady). Default true. */
+  /**
+   * src/store/season/postseason.ts `isPlayoffPictureReady(league)`: false draws no ladder line
+   * (DivisionViewInput.pictureReady). Default true.
+   */
   pictureReady?: boolean;
 }): OverviewDivision {
   const config = getDivision(input.division);
@@ -80,7 +81,7 @@ export function overviewOutline(
     const section = sectionOf(id);
     let group = sections.find((s) => s.id === section.id);
     if (!group) {
-      group = { id: section.id, name: section.name, leagues: [] };
+      group = { id: section.id, leagues: [] };
       sections.push(group);
     }
     group.leagues.push({

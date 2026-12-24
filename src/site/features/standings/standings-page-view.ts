@@ -5,16 +5,14 @@
  * This module reads the snapshot; the view builders it calls (division/division-view.ts, overview-view.ts,
  * page-footnotes.ts) are pure, so a test can run them without an `fs` read.
  *
- * "Today" is never `Date.now()`: the through-date comes from the games themselves and the stamp
- * comes from `snapshot.fetchedAt`, so two builds of the same snapshot are byte-identical.
+ * "Today" is never `Date.now()`: the through-date comes from the games themselves and the stamp comes from
+ * `snapshot.fetchedAt`, so two builds of the same snapshot are byte-identical.
  */
 
 import { orderValueShort } from '../../../domain/standings/order';
 import { EMPTY_RECORD } from '../../words/score-words';
 import {
-  getCoLeaders,
   getGamesPlayedSpread,
-  getGoalDiffDomain,
   getMissingOfficialResults,
   getStandingContext,
   getStandings,
@@ -26,10 +24,8 @@ import { getLeagueSummaries, getLeagueSummary, type LeagueSummary } from '../../
 import { getTeams } from '../../../store/season/teams';
 import { isPlayoffPictureReady } from '../../../store/season/postseason';
 import { plural } from '../../../core/words';
-import { recordString } from '../../../domain/games/record-words';
 import { shortDate } from '../../../core/dates';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
-import type { RegionConfig } from '../../../catalog/leagues/config/shape';
 import { getLeague, isIndependentLeague, leagueOfDivision } from '../../../catalog/leagues/leagues';
 import { leaguePlayStarts } from '../../../catalog/leagues/league-rules';
 import { standaloneName } from '../../../catalog/leagues/league-names';
@@ -37,22 +33,17 @@ import type { DivisionId, LeagueId, RegionId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import { buildDivisionView, type DivisionView } from './division/division-view';
 import { buildOverviewDivision, overviewOutline, type OverviewSection } from './overview-view';
-import { coLeadersLine, type LeaderLine } from './leader-lines';
-import { rulesFootnote, unevenGpFootnote } from './page-footnotes';
+import type { LeaderLine } from './leader-lines';
+import { unevenGpFootnote } from './page-footnotes';
 
 export interface StandingsPageView {
   asOf: string;
-  league: LeagueSummary;
   /** `LeagueConfig.membershipNote`, printed under the page header (EAL); null for most leagues. */
   membershipNote: string | null;
   views: DivisionView[];
   leaders: LeaderLine[];
-  /** The rules footnote under the last table. */
-  rules: string;
   /** Uneven-GP footnotes, one per table that needs one (`<heading>: ` prefixed when there are several tables). */
   unevenGp: string[];
-  /** Co-leaders lines, one per table with ≥2 teams level on the top points. */
-  coLeaders: string[];
   /** Set only before league play has produced a result — DESIGN §8's preseason / non-league state. */
   notice: { heading: string; body: string } | null;
 }
@@ -78,7 +69,6 @@ function buildDivisionStandingsView(division: DivisionId): DivisionView {
     context: getStandingContext(division),
     missing: getMissingOfficialResults(division),
     backfilledGames: backfilledGames(division),
-    gdDomain: getGoalDiffDomain(division),
     throughDate: getLastLeagueResultDate({ division }),
     leagueFinals: divisionGames(division, 'final'),
     pendingLeagueGames: divisionGames(division, 'score-pending'),
@@ -95,17 +85,14 @@ export function leaderLine(division: DivisionId, heading: string | null): Leader
   const teams = getTeams();
   const top = getStandings(division).filter((s) => s.hasReportedResults && s.computed.place === 1);
   return {
-    division,
     heading,
     teams: top.map((s) => ({
       // shortName: "Convent of the Sacred Heart" wraps to three lines on an OG card.
       name: teams.find((t) => t.id === s.teamId)?.shortName ?? s.slug,
-      record: recordString(s.computed),
       pts: s.computed.pts,
       order: orderValueShort(leagueOfDivision(division).rules, s.computed),
       slug: s.slug,
     })),
-    tiedAtTop: top.length > 1,
   };
 }
 
@@ -116,24 +103,18 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
   const several = league.divisions.length > 1;
 
   const unevenGp: string[] = [];
-  const coLeaders: string[] = [];
   for (const d of league.divisions) {
     const prefix = several && d.heading ? `${d.heading}: ` : '';
     const uneven = unevenGpFootnote(leagueId, getGamesPlayedSpread(d.id));
     if (uneven) unevenGp.push(`${prefix}${uneven}`);
-    const co = coLeadersLine(getCoLeaders(d.id));
-    if (co) coLeaders.push(`${prefix}${co}`);
   }
 
   return {
     asOf: getFetchedAt(),
-    league,
     membershipNote: getLeague(leagueId).membershipNote,
     views,
     leaders: league.divisions.map((d) => leaderLine(d.id, d.heading)),
-    rules: rulesFootnote(leagueId),
     unevenGp,
-    coLeaders,
     notice: buildNotice(leagueId, views),
   };
 }
@@ -146,9 +127,7 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
  */
 export function buildNotice(leagueId: LeagueId, views: DivisionView[]): StandingsPageView['notice'] {
   if (views.some((v) => v.leagueFinals > 0)) return null;
-  // The start date is config's (validated, so always set) and the count is games played so far,
-  // the same two facts the home PhaseLead reads (src/catalog/leagues/league-rules leaguePlayStarts, src/store/season/games
-  // getNonLeagueFinalsPlayed), so the two notices cannot disagree.
+  // The start date is config's (validated, so always set) and the count is games played so far.
   const nonLeagueFinals = getNonLeagueFinalsPlayed(leagueId);
   return {
     // A group of independents has no league play: its games against each other start (its short name is an
@@ -171,21 +150,14 @@ export function buildNotice(leagueId: LeagueId, views: DivisionView[]): Standing
 /** One region's half of /standings (DESIGN §24.3): its sections, wrapped in `<div id="<region>">`. */
 export interface StandingsOverviewRegion {
   id: RegionId;
-  name: RegionConfig['name'];
-  shortName: RegionConfig['shortName'];
-  leagues: LeagueSummary[];
   sections: OverviewSection[];
 }
 
 export interface StandingsOverviewView {
   asOf: string;
-  leagues: LeagueSummary[];
-  sections: OverviewSection[];
   /** NorCal, then SoCal: the same sections, split by region for the page's region wrappers. */
   regions: StandingsOverviewRegion[];
-  /**
-   * Per league, each table's leaders (OG card, metadata); the LA independents' table included.
-   */
+  /** Per league, each table's leaders (OG card, metadata); the LA independents' table included. */
   leaders: Array<{ league: LeagueSummary; lines: LeaderLine[] }>;
   throughDate: string | null;
 }
@@ -206,24 +178,14 @@ export function buildStandingsOverviewView(): StandingsOverviewView {
   );
   return {
     asOf: getFetchedAt(),
-    leagues,
-    sections,
     regions: REGIONS.map((region) => {
-      const mine = leagues.filter((l) => l.region === region.id);
-      const ids = new Set<string>(mine.map((l) => l.section.id));
-      return {
-        id: region.id,
-        name: region.name,
-        shortName: region.shortName,
-        leagues: mine,
-        sections: sections.filter((s) => ids.has(s.id)),
-      };
+      const ids = new Set<string>(leagues.filter((l) => l.region === region.id).map((l) => l.section.id));
+      return { id: region.id, sections: sections.filter((s) => ids.has(s.id)) };
     }),
-    leaders: leagues
-      .map((league) => ({
-        league,
-        lines: league.divisions.map((d) => leaderLine(d.id, d.heading)),
-      })),
+    leaders: leagues.map((league) => ({
+      league,
+      lines: league.divisions.map((d) => leaderLine(d.id, d.heading)),
+    })),
     throughDate: getLastLeagueResultDate(),
   };
 }

@@ -1,6 +1,6 @@
 /**
  * data/soccer/clubs.json against data/soccer/club-rosters.json: the club team a tie prints is one its cited league
- * rosters show (owner's request, 2026-11-25; clubs.json's notes say how the team is chosen).
+ * rosters show (clubs.json's notes say how the team is chosen).
  *
  * Both files are curated by hand and by `pnpm club-rosters`, and are read from disk, whatever sport the run is for.
  * This is a lint of that curation, run with the full suite: a data refresh rewrites neither file, so it is not part

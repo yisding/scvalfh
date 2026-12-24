@@ -615,8 +615,6 @@ describe('buildLeadersView — the adjusted boards rank on the adjusted value, n
   });
 });
 
-// ---------------------------------------------------------------- review findings (PR #16)
-
 describe('buildLeadersView — ties, minimums and empty boards at the edges', () => {
   it('splits equal goal rates by games played, as the notes say, and shares only a full tie', () => {
     // Mitty and Stevenson both score 2 and concede 1 a game, Mitty over 4 games and Stevenson 2;

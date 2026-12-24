@@ -9,8 +9,8 @@ import { clubLeagueDescription } from '../../club-season/club-league-view';
 
 /**
  * /clubs/[slug]'s title and description. They name no player: a title or description travels further than the page
- * (DESIGN §17.2). The page takes the root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe to
- * spread here.
+ * (DESIGN §17.2). The page takes the root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe
+ * to spread here.
  */
 export function clubMetadata(slug: string): Metadata {
   const club = getClub(slug);

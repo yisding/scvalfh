@@ -14,15 +14,15 @@ import type { Game } from '../../../model/game';
 import { isPoolGame } from './round-robin-view';
 
 /**
- * The published brackets of `playoffs.brackets` (src/model/postseason.ts TournamentBracket: MaxPreps' tournament pages read
- * whole by src/ingest/sources/maxpreps/tournament.ts) as the rounds the site's one drawer draws (Bracket.tsx
- * beside it), one bracket per division. Pure, so tests/site/shared/brackets/published-brackets-view.test.ts reads
- * every word it prints.
+ * The published brackets of `playoffs.brackets` (src/model/postseason.ts TournamentBracket: MaxPreps' tournament pages
+ * read whole by src/ingest/sources/maxpreps/tournament.ts) as the rounds the site's one drawer draws (Bracket.tsx
+ * beside it), one bracket per division. Pure, so tests/site/shared/brackets/published-brackets-view.test.ts reads every
+ * word it prints.
  *
- * WHICH BRACKETS. Every division the pages give (the owner's rule: "all CCS divisions and NorCal State
- * brackets"), whether or not a team of ours is in it. The CIF State divisions come first (the later stage, and the
- * one still being played once it exists), then the CCS divisions, each in division order. A CIF bracket only for
- * Southern California (MaxPreps names it 'SoCal Division …') is not drawn: the site covers Northern California.
+ * WHICH BRACKETS. Every division the pages give, whether or not a team of ours is in it. The CIF State divisions come
+ * first (the later stage, and the one still being played once it exists), then the CCS divisions, each in division
+ * order. A CIF bracket only for Southern California (MaxPreps names it 'SoCal Division …') is not drawn: the site
+ * covers Northern California.
  *
  * THE TREE. A bracket is its matchups joined by `next` and each side's `from`; nothing is read off a round's
  * position on the page. The rounds are the levels of the tree walked back from the last game, each level in

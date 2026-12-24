@@ -1,16 +1,16 @@
 /**
  * The pinned-team highlight before first paint (DESIGN §3.2, §3.6): a head script marks every element carrying the
- * reader's `data-team-slug` with `data-pinned`. The pin lives in `localStorage` and nothing about it leaves the browser,
- * so the server cannot know it, and pages that only need ONE row marked stay static with no React and no layout shift.
+ * reader's `data-team-slug` with `data-pinned`. The pin lives in `localStorage` and nothing about it leaves the
+ * browser, so the server cannot know it, and pages that only need ONE row marked stay static with no React and no
+ * layout shift.
  *
  * It waits for `DOMContentLoaded`, which fires once per document, so it covers hard loads only;
  * src/site/prefs/PinnedTeamMarks.tsx sets the same attribute after every client-side navigation and whenever the pin
  * changes. It is in <head> because React drops an inline <script> rendered inside <body>.
  *
  * An ATTRIBUTE, not a class: the script never touches an element's own className, which carries its utilities.
- * app/globals.css styles `.sx-pinned` and `[data-pinned]` identically, and the same rule reveals a visually hidden "your
- * team" note (`.sx-pin-note`), so the marker is never carried by colour alone (DESIGN §6.5). The note ships `hidden`, so
- * without the stylesheet no row claims to be "your team".
+ * app/globals.css reveals the row's "your team" note (`.sx-pin-note`) from it, so the marker is never carried by colour
+ * alone (DESIGN §6.5). The note ships `hidden`, so without the stylesheet no row claims to be "your team".
  *
  * Reading storage can throw (a private window, site data blocked): the page is then simply unmarked.
  */

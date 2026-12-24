@@ -39,14 +39,16 @@ export function statusWords(aff: Pick<ClubAffiliation, 'status' | 'asOf' | 'sour
 }
 
 /**
- * Whether this build lists JV players' club ties (data/<sport>/clubs.json's memberships served as `jvAffiliations`): when it
- * does, the club pages say they name the JV lists' players too.
+ * Whether this build lists JV players' club ties (data/<sport>/clubs.json's memberships served as `jvAffiliations`):
+ * when it does, the club pages say they name the JV lists' players too.
  */
 export function listsJvTies(): boolean {
   return getJvClubAffiliations().length > 0;
 }
 
-/** "varsity rosters", or "varsity rosters and JV lists" when JV ties are listed: what the club pages name players from. */
+/**
+ * "varsity rosters", or "varsity rosters and JV lists" when JV ties are listed: what the club pages name players from.
+ */
 export function rostersWords(): string {
   return listsJvTies() ? 'varsity rosters and JV lists' : 'varsity rosters';
 }

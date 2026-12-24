@@ -41,8 +41,10 @@ export interface ClubRowModel {
   winRank: number;
   /** The row's place in its group in the team-count order (0-based): most teams first, then A–Z. */
   teamsRank: number;
-  site: { name: string; href: string } | null;
-  /** A California joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club. */
+  site: { name: string } | null;
+  /**
+   * A California joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club.
+   */
   squad?: TeamTie;
   /** The event's other clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
   siblings: ClubSiblingModel[];
@@ -83,7 +85,7 @@ export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup 
     ...winRateOf(total),
     winRank: 0,
     teamsRank: 0,
-    site: info ? { name: info.name, href: info.href } : null,
+    site: info ? { name: info.name } : null,
     ...(squad ? { squad } : {}),
     siblings: info ? siblingClubs(m, club) : [],
   };

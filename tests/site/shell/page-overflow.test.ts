@@ -63,10 +63,9 @@ describe('no sideways page scroll', () => {
   });
 
   it('keeps a stretched team link inside its own table row', () => {
-    // `.sx-rowlink::after` is `position: absolute; inset: 0`: it covers the nearest positioned box. A
-    // table whose rows did not say `relative` (the MCAL seeds on /playoffs, the JV tables) left that
-    // box to the page, so one team's link lay over the whole first screen and took every tap
-    // (found in the integration sweep, 2026-11-12). The row is positioned by the shared rule.
+    // `.sx-rowlink::after` is `position: absolute; inset: 0`: it covers the nearest positioned box. A table whose rows
+    // do not say `relative` leaves that box to the page, and one team's link lies over the whole first screen and takes
+    // every tap. So the shared rule positions the row.
     expect(CSS).toContain('.sx-rowlink::after { content: ""; position: absolute; inset: 0; }');
     expect(CSS).toContain('.sx-table tbody tr { position: relative; }');
   });

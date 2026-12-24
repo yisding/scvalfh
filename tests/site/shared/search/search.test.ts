@@ -127,7 +127,8 @@ describe('searchTeams — §9.2 regression cases', () => {
   it('"York" and "Wilcox" → not covered, exact keys only', () => {
     const r = searchTeams(INDEX, 'York');
     expect(r.teams).toEqual([]);
-    // The note is the config's own sentence for the school (src/catalog/leagues/config/data-quality.ts), whatever it says this season.
+    // The note is the config's own sentence for the school (src/catalog/leagues/config/data-quality.ts), whatever it
+    // says this season.
     expect(r.notCovered.map((n) => [n.name, n.reason])).toEqual([['York', DATA_QUALITY.notCovered.find((n) => n.name === 'York')!.reason]]);
     expect(searchTeams(INDEX, 'wilcox').notCovered.map((n) => n.name)).toEqual(['Wilcox']);
     expect(searchTeams(INDEX, 'yor').notCovered).toEqual([]);

@@ -66,7 +66,6 @@ export function playerBoard(
     id: `${spec.id}${scope.suffix}`,
     kind: 'player',
     title: spec.title,
-    navLabel: spec.navLabel,
     // An adjusted board ranks only the teams with a schedule factor, so it counts those.
     meta: `From ${plural(tracking.length - unfactored.length, 'team')}`,
     caption,

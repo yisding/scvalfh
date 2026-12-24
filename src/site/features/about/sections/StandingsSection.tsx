@@ -20,7 +20,7 @@ export function StandingsSection({ standings }: { standings: AboutStandings }) {
       <SectionHeader kicker={byRecord ? 'Standings & tiebreaks' : 'Standings, points & tiebreaks'} />
       <div className="sx-prose">
         <p>
-          {/* The qualifiers appear only when they are needed, so a NorCal-only site reads as before:
+          {/* The qualifiers appear only when they are needed:
               a league that publishes no rules is ordered by this site's stated rules, and a division
               MaxPreps has no table for (the San Diego Section's Valley) has nothing to compare. */}
           Each league&rsquo;s standings are computed from individual game results by that

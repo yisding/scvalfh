@@ -1,7 +1,6 @@
 import { GameRow } from '../games/GameRow';
 import { getBracketLink } from '../brackets/bracket-link';
 import type { Game } from '../../../model/game';
-import type { LeagueId } from '../../../model/ids';
 import { WIDE_SCORES } from '../../words/score-words';
 
 import { gameFilterAttrs } from './filter-data-server';
@@ -15,14 +14,11 @@ import { gameFilterAttrs } from './filter-data-server';
  * the order given. ONE `<li>` per contest carries the `data-*` filter attributes, so the schedule
  * filter has exactly one element per game to hide at any width and there is no phone/desktop twin.
  *
- * One row size, and every final prints "Final", so `layout`, `lead`, `dense`, `variant` and
- * `tracks` are accepted and ignored. `solo` keeps a single game on one full-width row (a team's
- * next game). Order is the caller's.
+ * One row size, and every final prints "Final". `solo` keeps a single game on one full-width row (a
+ * team's next game). Order is the caller's.
  */
 export interface GameListProps {
   games: readonly Game[];
-  /** @deprecated A row prints no league suffix. Ignored. */
-  scopeLeague?: LeagueId | null;
   /** One full-width column whatever the list's width (`sx-games-solo`). */
   solo?: boolean;
   /**
@@ -35,18 +31,6 @@ export interface GameListProps {
   showDate?: boolean;
   /** One link at the end of each row's note ("Bracket"): a team page's next game. */
   noteLink?: { href: string; label: string };
-  /** @deprecated One row size. Ignored. */
-  layout?: 'list' | 'grid';
-  /** @deprecated One row size. Ignored. */
-  lead?: boolean;
-  /** @deprecated Every final prints "Final". Ignored. */
-  dense?: boolean;
-  /** @deprecated Nothing bleeds: the page is the only surface. Ignored. */
-  variant?: 'bleed' | 'grouped';
-  /** @deprecated The list chooses its own columns. Ignored. */
-  tracks?: 'fill' | 'fit';
-  /** @deprecated A row holds one link, to the game page. Ignored. */
-  bracket?: boolean;
   /** Goes on the `<ul>`. */
   className?: string;
 }

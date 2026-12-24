@@ -1,8 +1,9 @@
 /**
  * The players a club team's pages list with a school: those on this site's varsity rosters and JV lists (the rule
- * /clubs/<slug> names players by, src/store/clubs/clubs.ts) whose club link cites one of the team's rows on the league's
- * roster (`playersOf`, src/domain/clubs/club-teams.ts). Each is shown by her high school roster's own spelling, with the
- * school, the grade and position on its roster, a link to the row on the school's team page, and the sources.
+ * /clubs/<slug> names players by, src/store/clubs/clubs.ts) whose club link cites one of the team's rows on the
+ * league's roster (`playersOf`, src/domain/clubs/club-teams.ts). Each is shown by her high school roster's own
+ * spelling, with the school, the grade and position on its roster, a link to the row on the school's team page, and the
+ * sources.
  *
  * The team's season page and the club's page list the same players by the same function (`teamSeasonPlayers`). Held by
  * tests/site/features/club-season/{club-league-states,club-team-roster,club-page-league}.test.ts.
@@ -37,7 +38,7 @@ export interface TeamPlayerView {
   school: { name: string; href: string; slug: string };
   facts: string[];
   status: string;
-  sources: { label: string; url: string }[];
+  sources: { url: string }[];
 }
 
 /** A college commitment on a roster line. */
@@ -52,7 +53,10 @@ export interface TeamCommitView {
   sport: string | null;
 }
 
-/** The order of a tie's status, the strongest first: src/domain/clubs/club-teams.ts `STATUS_RANK`, which is not exported. */
+/**
+ * The order of a tie's status, the strongest first: src/domain/clubs/club-teams.ts `STATUS_RANK`, which is not
+ * exported.
+ */
 const STATUS_ORDER: Record<ClubAffiliation['status'], number> = { current: 0, unknown: 1, past: 2 };
 
 let joinCache: { entries: readonly NcvaEventEntry[]; join: ReturnType<typeof joinClubTeams> } | null = null;
@@ -112,9 +116,10 @@ export function trackedPlayers(
     return anchors.get(school)!.get(key);
   };
   // One row a player and school. Of her ties that cite the team (two clubs can both cite it), the row's status and club
-  // are the strongest tie's, in the join's order (src/domain/clubs/club-teams.ts: current, then unknown, then past; then
-  // the smaller club slug); its sources are every such tie's, the strongest tie's first, a URL once, each worded as its
-  // own tie's club page words it (`sourceLabel`: a league roster reads "league team roster", with no club's name).
+  // are the strongest tie's, in the join's order (src/domain/clubs/club-teams.ts: current, then unknown, then past;
+  // then the smaller club slug); its sources are every such tie's, the strongest tie's first, a URL once, each worded
+  // as its own tie's club page words it (`sourceLabel`: a league roster reads "league team roster", with no club's
+  // name).
   const groups = new Map<string, { a: ClubAffiliation; jv: boolean }[]>();
   for (const t of listedTies()) {
     if (!ids.has(t.a.playerId) || !cites(t.a)) continue;
@@ -135,7 +140,8 @@ export function trackedPlayers(
         sort: [p.lastName ?? p.fullName, p.fullName, schoolName(t.a.teamSlug)] as const,
         // The name the roster lists her under: the one a citing source gives (`rosterName`), else her row's own.
         listedAs: [...new Set([...ties.flatMap((x) => citing(x.a).map((s) => s.rosterName ?? x.a.fullName)), p.fullName])],
-        // What her school's roster shows under her name (src/site/shared/players/profile-links.ts), by the same two calls.
+        // What her school's roster shows under her name (src/site/shared/players/profile-links.ts), by the same two
+        // calls.
         profiles: profileLinks(p.profiles),
         commitment: commitView(playerCommitLine(t.a.teamSlug, t.a.playerId)),
         row: {

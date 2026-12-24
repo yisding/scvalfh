@@ -4,11 +4,9 @@
  */
 
 /** In place of the control: storage threw. */
-export function FollowUnavailable({ className }: { className?: string }) {
+export function FollowUnavailable() {
   return (
-    <span className={['inline-flex min-h-11 items-center text-meta text-ink-2', className].filter(Boolean).join(' ')}>
-      This browser is not saving followed teams.
-    </span>
+    <span className="inline-flex min-h-11 items-center text-meta text-ink-2">This browser is not saving followed teams.</span>
   );
 }
 

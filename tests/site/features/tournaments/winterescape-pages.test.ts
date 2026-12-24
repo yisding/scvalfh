@@ -1,10 +1,9 @@
 /**
  * The Winter Escape pages (/tournaments/winter-escape/2027, app/tournaments/**, DESIGN §54, §57), rendered on the
- * committed data: the same pages as the festival's (src/site/features/tournaments/event/pages/*), with the event's own params,
- * metadata, links, follow hooks and copy. Its
- * Open division is pool play alone, with no pool winner named; its 7v7 divisions have placement games, never
- * "finals"; no points or tiebreak rule is claimed (the club packet states none); and its California teams get the
- * hub's California section.
+ * committed data: the same pages as the festival's (src/site/features/tournaments/event/pages/*), with the event's own
+ * params, metadata, links, follow hooks and copy. Its Open division is pool play alone, with no pool winner named; its
+ * 7v7 divisions have placement games, never "finals"; no points or tiebreak rule is claimed (the club packet states
+ * none); and its California teams get the hub's California section.
  */
 
 import type { Metadata } from 'next';
@@ -353,9 +352,9 @@ describe('the layout, the notice and the menu', () => {
 });
 
 /**
- * What the copy says of the event, held against the data here (ci) and not in tests/data/winterescape-file.test.ts (which
- * every refresh runs): a pairing redrawn or a sixth game added must not stop the scores updating, but should fail ci
- * so the copy is fixed. The refresh job runs these two describes as a warning (its "Copy check" step).
+ * What the copy says of the event, held against the data here (ci) and not in tests/data/winterescape-file.test.ts
+ * (which every refresh runs): a pairing redrawn or a sixth game added must not stop the scores updating, but should
+ * fail ci so the copy is fixed. The refresh job runs these two describes as a warning (its "Copy check" step).
  */
 describe('the event as the copy describes it', () => {
   const open = FILE.divisions.find((d) => d.slug === 'open')!;

@@ -23,7 +23,9 @@ export function calendarSpan(start: string, end: string | null): string {
   return `${monthDay(start)} ${EN_DASH} ${dateWithYear(end)}`;
 }
 
-/** The club calendar's "when", with its weekdays: 'Sat Dec 5 – Sun Dec 6, 2026', 'Sun Dec 28, 2026 – Sat Jan 3, 2027'. */
+/**
+ * The club calendar's "when", with its weekdays: 'Sat Dec 5 – Sun Dec 6, 2026', 'Sun Dec 28, 2026 – Sat Jan 3, 2027'.
+ */
 export function calendarDays(start: string, end: string | null): string {
   if (end === null || end === start) return `${shortDate(start)}, ${yearOf(start)}`;
   const last = `${shortDate(end)}, ${yearOf(end)}`;
@@ -31,7 +33,10 @@ export function calendarDays(start: string, end: string | null): string {
   return `${shortDate(start)} ${EN_DASH} ${last}`;
 }
 
-/** In a sentence, with the year: 'Jan 10 to May 10, 2026'; the year of each end when they differ; one day as 'Jan 10, 2026'. */
+/**
+ * In a sentence, with the year: 'Jan 10 to May 10, 2026'; the year of each end when they differ; one day as 'Jan 10,
+ * 2026'.
+ */
 export function datesInWords(first: string, last: string): string {
   if (first === last) return dateWithYear(first);
   return `${yearOf(first) === yearOf(last) ? monthDay(first) : dateWithYear(first)} to ${dateWithYear(last)}`;

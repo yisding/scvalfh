@@ -17,7 +17,7 @@ import type { StandingsRowData } from './standings-table/types';
 import { ladderLineAfter, ladderRow } from './ladder-line';
 
 /**
- * The COMPACT table of the all-league `/standings` overview (DESIGN §15.7, §33 for the face):
+ * The COMPACT table of the all-league `/standings` overview (DESIGN §15.2, §33 for the face):
  * place, team (logo and short name, a link to the team page), W-L-T, Pts, and Last 5 where the table
  * itself is at least 24rem wide (`sx-col-wide`: a container query on `.sx-tablewrap`, so a table in a
  * narrow column drops it and one in a wide column shows it). Every team of the division, in the
@@ -39,19 +39,12 @@ import { ladderLineAfter, ladderRow } from './ladder-line';
  * The pinned team's row (the head script and `PinnedTeamMarks` stamp `data-pinned` on its
  * `data-team-slug`) gets a bold name and the star after it, and a hidden "Your team." at the start of
  * its link's name.
- *
- * `filterable` (a page whose `TeamFinder` filters these tables in place): each team row carries
- * `data-team-tile="<slug>"` and the ladder row `data-hide-while-searching`, the hooks the finder's
- * filter mode toggles.
  */
 export interface CompactStandingsTableProps {
   rows: readonly StandingsRowData[];
   /** null = no line at all (the EAL). */
   ladderLine: { after: number; label: string } | null;
   caption: string;
-  /** Carry the TeamFinder filter hooks (see above). */
-  filterable?: boolean;
-  className?: string;
 }
 
 const COLUMNS = 5;
@@ -60,15 +53,13 @@ export function CompactStandingsTable({
   rows,
   ladderLine,
   caption,
-  filterable = false,
-  className,
 }: CompactStandingsTableProps) {
   const lineAfter = ladderLineAfter(rows.map(ladderRow), ladderLine?.after);
   // The order column: Pts, or Pct for a table ordered on its league record (src/domain/standings/order.ts).
   const rules = rows.length > 0 ? leagueOfDivision(rows[0].standing.division).rules : null;
 
   return (
-    <div className={['sx-tablewrap', className].filter(Boolean).join(' ')}>
+    <div className="sx-tablewrap">
       <table className="sx-table">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -96,7 +87,6 @@ export function CompactStandingsTable({
               <tr
                 key={row.team.id}
                 data-team-slug={row.team.slug}
-                data-team-tile={filterable ? row.team.slug : undefined}
                 className="relative"
               >
                 <td className="sx-num sx-col-rank">
@@ -131,11 +121,7 @@ export function CompactStandingsTable({
                 </td>
               </tr>,
               lineAfter !== null && index + 1 === lineAfter ? (
-                <tr
-                  key={`${row.team.id}-line`}
-                  className="sx-cutline"
-                  data-hide-while-searching={filterable ? '' : undefined}
-                >
+                <tr key={`${row.team.id}-line`} className="sx-cutline">
                   <td colSpan={COLUMNS}>
                     <span>{ladderLine?.label}</span>
                   </td>

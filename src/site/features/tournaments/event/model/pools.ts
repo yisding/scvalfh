@@ -1,7 +1,7 @@
 /**
- * A pool's table and a team's place in it. The order is TourneyMachine's; this module only says which neighbours it lists
- * that are level by the event's own rules, since a level place is not settled by the order they are printed in (regs D.2,
- * D.3; DESIGN §35.5). Held by tests/site/features/tournaments/event-model.test.ts.
+ * A pool's table and a team's place in it. The order is TourneyMachine's; this module only says which neighbours it
+ * lists that are level by the event's own rules, since a level place is not settled by the order they are printed in
+ * (regs D.2, D.3; DESIGN §35.5). Held by tests/site/features/tournaments/event-model.test.ts.
  */
 import { ordinal, plural, signedGd } from '../../../../../core/words';
 import { recordString } from '../../../../../domain/games/record-words';
@@ -53,7 +53,6 @@ export interface PoolTableModel {
   /** 'pool-k': the anchor on the division page. */
   anchor: string;
   divisionShort: string;
-  divisionSlug: string;
   rows: PoolRowModel[];
   complete: boolean;
   hasResults: boolean;
@@ -61,7 +60,10 @@ export interface PoolTableModel {
   toPlay: number;
   /** 'Pool complete' or '4 games to play'. */
   status: string;
-  /** What makes two neighbours share a rank, for the table's caption: 'every figure', or 'points' where the event states no tiebreak. */
+  /**
+   * What makes two neighbours share a rank, for the table's caption: 'every figure', or 'points' where the event states
+   * no tiebreak.
+   */
   levelOn: 'every figure' | 'points';
 }
 
@@ -81,7 +83,6 @@ export function poolTable(m: EventModel, poolId: string, selfIds: readonly strin
     name: pool.name,
     anchor: poolAnchor(pool.name),
     divisionShort: division.short,
-    divisionSlug: division.slug,
     rows: pool.teamIds.map((id, i) => {
       const r = m.teamById.get(id)!.record;
       const tie = tieAt(m, pool, i + 1);
@@ -109,7 +110,9 @@ export function poolTable(m: EventModel, poolId: string, selfIds: readonly strin
   };
 }
 
-/** The key a full tie is level on: the figures of regs D.2 the feed carries (points, wins, goal difference, goals for). */
+/**
+ * The key a full tie is level on: the figures of regs D.2 the feed carries (points, wins, goal difference, goals for).
+ */
 function recordKey(m: EventModel, teamId: string): string {
   const r = m.teamById.get(teamId)!.record;
   return [r.pts, r.w, r.gd, r.gf].join();
@@ -117,10 +120,10 @@ function recordKey(m: EventModel, teamId: string): string {
 
 /**
  * Whether the team at `place` (1-based) in TourneyMachine's order is level on every figure with a neighbour, and the
- * places its tie group spans. TourneyMachine lists fully level teams alphabetically, by the raw name ("Atlanta
- * FHC U19" over "FHL" at 1-0-0, +1, 2 goals). That order is not a result: regs D.2 then goes to the head-to-head result and a shoot-out (a coin
- * toss without time), which the feed does not carry, so a tied place is open until the event staff fill the
- * placement sides (DESIGN §35.5).
+ * places its tie group spans. TourneyMachine lists fully level teams alphabetically, by the raw name ("Atlanta FHC U19"
+ * over "FHL" at 1-0-0, +1, 2 goals). That order is not a result: regs D.2 then goes to the head-to-head result and a
+ * shoot-out (a coin toss without time), which the feed does not carry, so a tied place is open until the event staff
+ * fill the placement sides (DESIGN §35.5).
  */
 export function tieAt(m: EventModel, pool: FestivalPool, place: number): { tied: boolean; first: number; last: number } {
   const ids = pool.teamIds;
@@ -166,9 +169,6 @@ function headToHead(m: EventModel, a: string, b: string): number {
 
 /** A team's place in its pool ('2nd of 6', 'tied for 1st of 6'), once the pool has a result. */
 export interface PlaceModel {
-  /** Its line in TourneyMachine's order. */
-  place: number;
-  of: number;
   /** Level with a neighbour on every figure the feed carries: its place is not settled (tieAt). */
   tied: boolean;
   /** The places a tie spans (`place` alone when not tied). */
@@ -188,8 +188,6 @@ export function placeOf(m: EventModel, teamId: string): PlaceModel | null {
   const of = pool.teamIds.length;
   const { tied, first, last } = tieAt(m, pool, place);
   return {
-    place,
-    of,
     tied,
     first,
     last,

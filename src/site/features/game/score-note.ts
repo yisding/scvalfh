@@ -1,13 +1,13 @@
 /**
- * The game page's score note (D7): how this site reads a score the feed cannot state plainly. One function a kind of
- * score (a shootout tally from a second source, a level final with the winner marked, a disputed score, an overtime count
- * the rules rule out), each its sentences or none.
+ * The game page's score note: how this site reads a score the feed cannot state plainly. One function a kind of score
+ * (a shootout tally from a second source, a level final with the winner marked, a disputed score, an overtime count the
+ * rules rule out), each its sentences or none.
  *
  * The rule a note cites is the section's (SectionConfig.shootout, keyed on the section as
  * src/ingest/sources/maxpreps/games.ts keys decider 'SO'): the Northern Section's Guidelines for the EAL (a 10-minute
- * sudden-victory period, then 1 v 1s) and the San Diego Field Hockey Officials Association's procedures for the San Diego
- * Section (a 10-minute 7 v 7 sudden-victory period, then 1 v 1 shootouts), whose rule covers a game between two of its
- * conferences too. Goals come from the view's glyphs, never from the score fields.
+ * sudden-victory period, then 1 v 1s) and the San Diego Field Hockey Officials Association's procedures for the San
+ * Diego Section (a 10-minute 7 v 7 sudden-victory period, then 1 v 1 shootouts), whose rule covers a game between two
+ * of its conferences too. Goals come from the view's glyphs, never from the score fields.
  */
 
 import type { SectionConfig } from '../../../catalog/leagues/config/shape';
@@ -79,7 +79,9 @@ function markedWinnerNotes({ game, isFinal, goals, winner, evidence, established
   return evidence ? [note, evidence] : [note];
 }
 
-/** The sources differ on this score: which one is published, and why (src/domain/results/result.ts adjudicateScore). */
+/**
+ * The sources differ on this score: which one is published, and why (src/domain/results/adjudicate.ts adjudicateScore).
+ */
 function disputeNotes({ game, isFinal, goals, evidence, certainty }: Reading): string[] {
   if (!isFinal || game.decider === 'SO' || !evidence) return [];
   const { adjudicated, resultCorrection } = game.provenance;
@@ -114,8 +116,8 @@ function shootoutRuleNotes({ game, isFinal, goals, winner, evidence, established
       `Level at ${goals}; MaxPreps marks ${winner} the winner, which under the ${group}\u2019s rules means ${phrases.decidedIt} (${cited}). This site counts it as ${winner}\u2019s win and does not show ${phrases.tally}.${evidence ? ` ${evidence}` : ''}`,
     ];
   }
-  // The San Diego Section (SectionConfig.shootout.inference): the rule is cited, the shootout is not asserted. si.com and
-  // the Section's power rankings have recorded as 2-0 a game MaxPreps has as 0-0 marked W/L, so this note says what
+  // The San Diego Section (SectionConfig.shootout.inference): the rule is cited, the shootout is not asserted. si.com
+  // and the Section's power rankings have recorded as 2-0 a game MaxPreps has as 0-0 marked W/L, so this note says what
   // MaxPreps lists and why the win counts, then what the other sources record (`disagreement`). "Outside a tournament":
   // the SDFHOA procedures do not cover invitational tournaments (coversTournaments false), and
   // src/ingest/sources/maxpreps/games.ts reads no 'SO' from a tournament row.
@@ -128,17 +130,17 @@ function shootoutRuleNotes({ game, isFinal, goals, winner, evidence, established
 }
 
 /**
- * An overtime the section's rules rule out (`overtimeInDoubt`), which leaves out postseason games and, where the rule does
- * not reach them, tournament rows. The San Diego sentence says so ("in a regular-season game outside a tournament": the
- * SDFHOA playoff procedure plays two 10-minute periods).
+ * An overtime the section's rules rule out (`overtimeInDoubt`), which leaves out postseason games and, where the rule
+ * does not reach them, tournament rows. The San Diego sentence says so ("in a regular-season game outside a
+ * tournament": the SDFHOA playoff procedure plays two 10-minute periods).
  */
 function doubtNotes({ game, goals }: Reading, { shootout, group, phrases, source }: CitedRule): string[] {
   const doubt = overtimeDoubtOf(game);
   if (!doubt) return [];
   const scope = shootout.coversTournaments ? '' : ' in a regular-season game outside a tournament';
-  // 'margin': one period recorded and more than a goal between the sides; a period that ends on the first goal cannot give
-  // that, in either section. 'periods': both sections with a shootout rule play one 10-minute overtime period before it
-  // (NS Guidelines §VII.E.4; SDFHOA 2026 procedures), so the count is the same words for both.
+  // 'margin': one period recorded and more than a goal between the sides; a period that ends on the first goal cannot
+  // give that, in either section. 'periods': both sections with a shootout rule play one 10-minute overtime period
+  // before it (NS Guidelines §VII.E.4; SDFHOA 2026 procedures), so the count is the same words for both.
   return doubt.why === 'margin'
     ? [
         `MaxPreps records overtime for this game and a ${goals} score, but the ${group}\u2019s one overtime period ends on the first goal and is followed by ${shootout.words}${scope} (${source}), so MaxPreps may have recorded ${phrases.win} as goals. The score is shown as MaxPreps has it.`,

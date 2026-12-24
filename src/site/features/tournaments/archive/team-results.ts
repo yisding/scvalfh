@@ -1,6 +1,6 @@
 /**
- * How an archived team did, as its edition's source states it or its games add up to (DESIGN §44): its record over every
- * game with a score, a level game a source still names a winner of (a shoot-out) counted as that side's win, as
+ * How an archived team did, as its edition's source states it or its games add up to (DESIGN §44): its record over
+ * every game with a score, a level game a source still names a winner of (a shoot-out) counted as that side's win, as
  * TourneyMachine's own bracket does; and its finish, a placement the source states ("Champion"), else its place in its
  * pool ("2nd in Pool C"), shared with a neighbour level on every figure the table prints, else nothing.
  */

@@ -1,10 +1,9 @@
 /**
  * The club page's teams against what their own pages show, over copies of the committed 2025-26 file the fetcher
- * could write (each parsed by `loadNcvaEvent`, so the schema holds): DESIGN §17.7, §41.3; docs/MULTI-SPORT.md item 6,
- * "Corrected after review".
+ * could write (each parsed by `loadNcvaEvent`, so the schema holds): DESIGN §17.7, §41.3.
  *
- *   - A round whose results are not public, and the event's flag off: its whole schedule is withheld on the team's page,
- *     so the club page gives no day of it as the next day of play, and no place (the file then has no standings).
+ *   - A round whose results are not public, and the event's flag off: its whole schedule is withheld on the team's
+ *     page, so the club page gives no day of it as the next day of play, and no place (the file then has no standings).
  *   - Two events in one season (the file registered twice, the same codes): one section for the season, each team once,
  *     linking its one page, its players its page's (the union over the events), counts not doubled.
  *   - Twin names (Danville's two "Danville 13 Mikey"): the club page names each team as its page's title does.
@@ -112,7 +111,8 @@ describe('the club page against its teams’ pages, over copies of the 2025-26 f
   }, 120_000);
 
   it('lists a team in two events of one season once, linking its one page, with its page’s players', async () => {
-    // The second event's file: the same teams, a team by row (no code) renamed to the event's key, as item 5a's test does.
+    // The second event's file: the same teams, a team by row (no code) renamed to the event's key, as
+    // club-league.test.ts does.
     const { lv, sv, page, index } = await load((a, parse) => {
       const g = structuredClone(REAL);
       g.key = 'premier-league';
@@ -155,7 +155,8 @@ describe('the club page against its teams’ pages, over copies of the 2025-26 f
 
   it('orders age groups of one oldest age by the file’s order of its age groups', async () => {
     // 17 Championship given ages 18 and 17: two age groups whose oldest age is 18. Mountain View's teams are in both;
-    // its 17s teams come first in the file's (slug) order, so only the age groups' own order puts 18 Championship first.
+    // its 17s teams come first in the file's (slug) order, so only the age groups' own order puts 18 Championship
+    // first.
     for (const swap of [false, true]) {
       const { lv } = await load((e, parse) => [
         {

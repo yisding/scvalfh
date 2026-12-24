@@ -30,13 +30,13 @@ import { nationalClubEntries, tournamentEntries } from './sitemap/tournament-ent
 /**
  * /sitemap.xml — every route family (DESIGN §15.2).
  *
- * `lastModified` is never `Date.now()`, so a rebuild with unchanged data does not churn every entry's date, and it is as
- * close to when THAT page's content changed as the data can say, because Google trusts `lastmod` only from a sitemap
- * where it is consistently right. The hubs, the league pages and the team pages (whose standings and rating move with any
- * game in the league) take the snapshot's stamp. A page built from hand research (the clubs, the commitments, the club
- * calendar, last season's archive) takes the last day its file was checked, since it changes only with a new sweep, and
- * a page built from several files the latest of theirs. The days, games, tournaments and club league's pages say theirs
- * in sitemap/.
+ * `lastModified` is never `Date.now()`, so a rebuild with unchanged data does not churn every entry's date, and it is
+ * as close to when THAT page's content changed as the data can say, because Google trusts `lastmod` only from a sitemap
+ * where it is consistently right. The hubs, the league pages and the team pages (whose standings and rating move with
+ * any game in the league) take the snapshot's stamp. A page built from hand research (the clubs, the commitments, the
+ * club calendar, last season's archive) takes the last day its file was checked, since it changes only with a new
+ * sweep, and a page built from several files the latest of theirs. The days, games, tournaments and club league's pages
+ * say theirs in sitemap/.
  *
  * tests/site/shell/sitemap-club-home.test.ts holds the club season's home; scripts/checks/smoke-server.sh and
  * scripts/checks/assert-prerender.ts count the URLs against the pages.
@@ -47,7 +47,8 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...tournamentEntries(),
     ...nationalClubEntries(),
     ...leagueAndTeamEntries(),
-    // In the clubs' display order, so the first club page listed is the fullest one (scripts/checks/a11y-axe.mjs samples it).
+    // In the clubs' display order, so the first club page listed is the fullest one (scripts/checks/a11y-axe.mjs
+    // samples it).
     ...getClubSlugs().map((slug) => entry(`/clubs/${slug}`, new Date(getClubsLastChecked()), 'monthly', 0.3)),
     ...clubSeasonEntries(),
     ...scoreDayEntries(),

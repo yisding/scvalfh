@@ -1,7 +1,7 @@
 /**
- * A club's teams in the NCVA league on its page and on /clubs (docs/MULTI-SPORT.md, "Club volleyball on the volleyball
- * build", "One club page, and what the other sports get", and "Ready to build", item 6; DESIGN §17.7). The
- * club's page, `/clubs/<slug>`, is the one home of the club in the league: the event has no club pages of its own.
+ * A club's teams in the NCVA league on its page and on /clubs (DESIGN §17.7; docs/design/club-season-plan.md, "One club
+ * page, and what the other sports get"). The club's page, `/clubs/<slug>`, is the one home of the club in the league:
+ * the event has no club pages of its own.
  *
  *   - `clubLeagueView(slug, ties)`: the club's teams in each season the build's event files hold, newest first, one
  *     section a season with each team once in it (a code in two events of a season is one team with one page), by age
@@ -9,14 +9,14 @@
  *     (`/clubs/<slug>/<season>/<team>`), with its standing in each age group with published standings, its next day of
  *     play from the days its page lists (never a day of a round or an event whose results are not public), and how many
  *     of this site's tracked players its page lists; and the grouping of the page's players by team
- *     (src/domain/clubs/club-team-groups.ts): a team's players are `teamSeasonPlayers` (src/site/features/club-season/league/team-players.ts),
+ *     (src/domain/clubs/club-team-groups.ts): a team's players are `teamSeasonPlayers` (league/team-players.ts),
  *     the very list its season page prints, so the two pages list the same players by the same function.
- *   - `clubIndexLeagueLines()` and `leagueClubsNote()`: what /clubs gains, each club's count of teams in each season and
- *     one line a season counting the clubs with no record here, which are not listed.
+ *   - `clubIndexLeagueLines()` and `leagueClubsNote()`: what /clubs gains, each club's count of teams in each season
+ *     and one line a season counting the clubs with no record here, which are not listed.
  *
- * Every function gives nothing outside the volleyball build (`leagueEntries()` is [] there and `clubTeamGroups` is off),
- * so the other builds' club pages are what they were. The event files are read through src/store/club-season/ncva.ts at build time,
- * inside a render or `generateMetadata`, never at a module's top.
+ * Every function gives nothing outside the volleyball build (`leagueEntries()` is [] there and `clubTeamGroups` is
+ * off), so the other builds' club pages are untouched. The event files are read through src/store/club-season/ncva.ts
+ * at build time, inside a render or `generateMetadata`, never at a module's top.
  *
  * Privacy (DESIGN §17.2, §41.4). A team's players are rows of this site's tracked rosters and JV lists, by the roster's
  * spelling, with the school; the grade, the status words and the sources are on the team's page. A team's list is never
@@ -104,7 +104,10 @@ function oldest(ag: LeagueAgeGroup): number {
 
 type League = ReturnType<typeof leagueOf>;
 
-/** The age group a team is listed under: its first row's (a 17s team entered in 17 Championship and 18/17 League is a 17s team). */
+/**
+ * The age group a team is listed under: its first row's (a 17s team entered in 17 Championship and 18/17 League is a
+ * 17s team).
+ */
 function homeAgeGroup(league: League, team: NcvaTeam): LeagueAgeGroup {
   return league.ageGroups.find((a) => a.ageGroup.id === team.rows[0].ageGroupId)!;
 }
@@ -117,7 +120,8 @@ const capital = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
  * another, 'No place given' or 'Not in the NCVA’s standings' when the age group's standings have no place for it. A
  * team with two rows in one age group gets a line for each, by the name it is entered under ('16s as Vision 16 Blue:
  * place 3 of 40'). An age group with no standings (none published yet, or a round whose results are not public: the
- * file then holds none, src/domain/club-season/ncva-event-schema.ts) gives no line. `event` prefixes each line when the season has two events.
+ * file then holds none, src/domain/club-season/ncva-event-schema.ts) gives no line. `event` prefixes each line when the
+ * season has two events.
  */
 function placeWords(league: League, team: NcvaTeam, home: LeagueAgeGroup, event: string | null): string[] {
   const out: string[] = [];
@@ -194,8 +198,8 @@ function seasonTeams(entries: readonly NcvaEventEntry[], slug: string): { slug: 
 /**
  * The club's teams in the league and its players grouped by them, or null when the build shows no league (every build
  * but volleyball's) or the club has no team in any event file. `ties` are the rows the page lists (their keys are
- * src/site/shared/clubs/club-page.ts `ClubPlayerRow.key`, as a team page's `TeamPlayerView.key`) with their ties' status.
- * One section a season, each team once in it however many of the season's events it is in, as it has one page.
+ * src/site/shared/clubs/club-page.ts `ClubPlayerRow.key`, as a team page's `TeamPlayerView.key`) with their ties'
+ * status. One section a season, each team once in it however many of the season's events it is in, as it has one page.
  */
 export function clubLeagueView(slug: string, ties: readonly GroupingTie[], now: string = BUILD_INSTANT): ClubLeagueView | null {
   if (!HAS_CLUB_TEAM_GROUPS) return null;
@@ -291,7 +295,10 @@ export function clubLeagueView(slug: string, ties: readonly GroupingTie[], now: 
   };
 }
 
-/** What /clubs prints for one club: one line a season it has teams in ('49 teams in the NCVA Girls Power League 2025-26'); [] outside volleyball or for a club with none. */
+/**
+ * What /clubs prints for one club: one line a season it has teams in ('49 teams in the NCVA Girls Power League
+ * 2025-26'); [] outside volleyball or for a club with none.
+ */
 export function clubIndexLeagueLines(slug: string): string[] {
   if (!HAS_CLUB_TEAM_GROUPS) return [];
   return seasonsOf(leagueEntries()).flatMap(({ entries }) => {
@@ -301,7 +308,10 @@ export function clubIndexLeagueLines(slug: string): string[] {
   });
 }
 
-/** The club page's description's sentence on its teams, or null: 'Its 49 teams in the NCVA Girls Power League 2025-26 are listed, each linking its page.' */
+/**
+ * The club page's description's sentence on its teams, or null: 'Its 49 teams in the NCVA Girls Power League 2025-26
+ * are listed, each linking its page.'
+ */
 export function clubLeagueDescription(slug: string): string | null {
   const lines = clubIndexLeagueLines(slug);
   return lines.length === 0 ? null : `Its ${lines.join(' and ')} are listed, each linking its page.`;
@@ -331,8 +341,9 @@ export function leagueClubsNote(): string[] {
 }
 
 /**
- * The club page's view with only the rows listed under the club (`rest`): each status group keeps its rows with no team,
- * a group left empty goes, and the earlier group says "or not known to be current" only while it still holds such a row.
+ * The club page's view with only the rows listed under the club (`rest`): each status group keeps its rows with no
+ * team, a group left empty goes, and the earlier group says "or not known to be current" only while it still holds such
+ * a row.
  */
 export function withoutTeamRows(view: ClubPageView, rest: ReadonlySet<string>): ClubPageView {
   const groups = view.groups

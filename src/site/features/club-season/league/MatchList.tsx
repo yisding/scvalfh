@@ -1,8 +1,8 @@
 /**
- * The NCVA league's matches as the site's game rows (`.sx-games`; DESIGN §41), as the live events' game list is. There is
- * no match page, so a row is not a link and a team's name is. A result is the sets won, the winner bold and the loser
- * grey; a split match prints its sets ("1-1") and no word. Nothing says "Live": the league's pages are built from a file
- * read once (DESIGN §39).
+ * The NCVA league's matches as the site's game rows (`.sx-games`; DESIGN §41), as the live events' game list is. There
+ * is no match page, so a row is not a link and a team's name is. A result is the sets won, the winner bold and the
+ * loser grey; a split match prints its sets ("1-1") and no word. Nothing says "Live": the league's pages are built from
+ * a file read once (DESIGN §39).
  */
 
 import Link from 'next/link';

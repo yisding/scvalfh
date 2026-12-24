@@ -1,8 +1,8 @@
 /**
- * A league's own tournament (MCAL's; the VAL's) as seeds, a play-in and rounds (docs/LEAGUE-RULES.md, "MCAL"): `buildTournamentView` turns the
- * engine's `LeagueTournamentProjection` into what LeagueTournament.tsx and the OG card draw. A slot nobody holds yet reads
- * `TBD` or the written rule, never blank. tournament-league.ts feeds it from the store. Pure: held by
- * tests/site/features/playoffs/league-tournament-view.test.ts.
+ * A league's own tournament (MCAL's, whose rules are in docs/LEAGUE-RULES.md, "MCAL"; the VAL's) as seeds, a play-in
+ * and rounds: `buildTournamentView` turns the engine's `LeagueTournamentProjection` into what LeagueTournament.tsx and
+ * the OG card draw. A slot nobody holds yet reads `TBD` or the written rule, never blank. tournament-league.ts feeds it
+ * from the store. Pure: held by tests/site/features/playoffs/league-tournament-view.test.ts.
  */
 
 import { getLeague } from '../../../catalog/leagues/leagues';
@@ -48,16 +48,17 @@ export interface TournamentGameView {
   home: TournamentSlotView;
   away: TournamentSlotView;
   /**
-   * 'at' (the higher seed's field, or a fixed site that is one finalist's own: src/domain/postseason/league-tournament.ts fixedSiteHost) or
-   * 'vs' (a fixed site neither finalist calls home). The final reads '3 Redwood at 1 Tamalpais', the game page's words.
+   * 'at' (the higher seed's field, or a fixed site that is one finalist's own:
+   * src/domain/postseason/league-tournament.ts fixedSiteHost) or 'vs' (a fixed site neither finalist calls home). The
+   * final reads '3 Redwood at 1 Tamalpais', the game page's words.
    */
   connector: 'at' | 'vs';
   /** '5 Convent at 4 Marin Catholic' — what the page prints. */
   line: string;
   /**
-   * The side that won the matched game (src/domain/postseason/league-tournament.ts tournamentGameWinner: the higher score, else the side MaxPreps marks
-   * W), as this view's `home`/`away`; null with no result or a level game with no W flag. The bracket marks it with
-   * the site's winner rule (600 weight and the 2px left rule, DESIGN §8 accessibility).
+   * The side that won the matched game (src/domain/postseason/league-tournament.ts tournamentGameWinner: the higher
+   * score, else the side MaxPreps marks W), as this view's `home`/`away`; null with no result or a level game with no W
+   * flag. The bracket marks it with the site's winner rule (600 weight and the 2px left rule, DESIGN §8 accessibility).
    */
   winner: 'home' | 'away' | null;
   /**
@@ -78,8 +79,6 @@ export interface TournamentRoundView {
   dateKey: string;
   /** 'Mon Oct 26 · 4 PM PT' / 'Fri Oct 30 · 4 PM PT · at Tamalpais' */
   meta: string;
-  /** The round's start time from config ('4 PM PT'), every game of a round sharing it. */
-  time: string;
   /**
    * The fixed site's where and how much (the final at Tamalpais): the venue, one address line, the Directions
    * link and the league's admission sentence with its source; null for a round at the higher seed's field.
@@ -116,16 +115,16 @@ export interface TournamentView {
   /** Tie footnotes plus the engine's notes (a 2-0 sweep that settles the last place). */
   notes: string[];
   /**
-   * While too few league games are in for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady), the sentence
-   * the seeds section prints in place of its table; null once it may.
+   * While too few league games are in for the table to seed anyone (src/store/season/postseason.ts
+   * isPlayoffPictureReady), the sentence the seeds section prints in place of its table; null once it may.
    */
   pictureNote: string | null;
 }
 
 export interface TournamentInput {
   projection: LeagueTournamentProjection;
-  /** The league's table in place order, with each row's team, counted/scheduled games and written status. */
   /**
+   * The league's table in place order, with each row's team, counted/scheduled games and written status.
    * `scheduled` is the division's gamesPerTeam: null only for a league with no fixed schedule (the
    * Sunset), which has no tournament, so a seed row then reads the bare count.
    */
@@ -312,7 +311,6 @@ export function buildTournamentView(input: TournamentInput): TournamentView {
         title: ROUND_TITLES[g.round],
         dateKey: g.dateKey,
         meta: g.site ? `${g.dateLabel} · ${g.timeLabel} · at ${g.site}` : `${g.dateLabel} · ${g.timeLabel}`,
-        time: g.timeLabel,
         venue,
         games: [],
       };

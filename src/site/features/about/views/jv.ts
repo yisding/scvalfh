@@ -1,4 +1,6 @@
-/** /about#jv (src/site/features/about/sections/JvSection.tsx): the JV file, its merges and corrections, and its tables. */
+/**
+ * /about#jv (src/site/features/about/sections/JvSection.tsx): the JV file, its merges and corrections, and its tables.
+ */
 
 import type { JvCorrectionResult } from '../../../../domain/levels/jv-corrections';
 import type { JvMergeResult } from '../../../../domain/levels/jv-merge';

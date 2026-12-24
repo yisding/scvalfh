@@ -41,7 +41,6 @@ export interface FormStripProps {
   size?: 16 | 20 | 24;
   /** "Homestead last 5 league games" — the subject of the strip's one sentence. */
   label: string;
-  className?: string;
 }
 
 /** DESIGN §4.4: a chip LINK is a 40px target with an 8px gap. Unlinked marks are 2px apart (`.sx-form`). */
@@ -61,10 +60,10 @@ function chipLabel(entry: FormEntry): string {
   return parts.join(' ');
 }
 
-export function FormStrip({ entries, size = 20, label, className }: FormStripProps) {
+export function FormStrip({ entries, size = 20, label }: FormStripProps) {
   if (entries.length === 0) {
     return (
-      <span className={['text-meta text-ink-2', className].filter(Boolean).join(' ')}>no results</span>
+      <span className="text-meta text-ink-2">no results</span>
     );
   }
   const linked = entries.some((e) => e.href);
@@ -76,7 +75,7 @@ export function FormStrip({ entries, size = 20, label, className }: FormStripPro
     .join(', ')}.`;
 
   return (
-    <span className={['inline-flex flex-wrap items-center gap-2', className].filter(Boolean).join(' ')}>
+    <span className="inline-flex flex-wrap items-center gap-2">
       <span className="sr-only">{sentence} Most recent last.</span>
       {/* `.sx-form`: the chips 2px apart. Position alone says which is newest; there is no marker. */}
       <span className="sx-form" style={linked ? { gap: TAP_GAP } : undefined} aria-hidden={linked ? undefined : 'true'}>

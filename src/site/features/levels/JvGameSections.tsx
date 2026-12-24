@@ -11,7 +11,9 @@ import { teamSectionHref } from './level';
  * stats where a coach entered them on MaxPreps.
  */
 
-/** "Varsity game": the varsity game of the same two schools (src/domain/levels/jv-standings.ts jvVarsityTwins), linked. */
+/**
+ * "Varsity game": the varsity game of the same two schools (src/domain/levels/jv-standings.ts jvVarsityTwins), linked.
+ */
 export function JvVarsityGame({ model, className }: { model: JvGameModel; className?: string }) {
   const { varsity } = model;
   if (!varsity) return null;
@@ -31,8 +33,8 @@ const jvSideAction = (slug: string) => ({ href: teamSectionHref(JV, slug), label
 
 /**
  * "Game stats": each JV side's box score, as its coach entered it on MaxPreps (JvTeam.boxScores in the JV file), drawn
- * by the varsity page's own section (src/site/features/game/GameStats.tsx) over the JV lookup. Nothing when neither side
- * has a table, and nothing on a game whose MaxPreps score was its varsity game's and is withheld
+ * by the varsity page's own section (src/site/features/game/GameStats.tsx) over the JV lookup. Nothing when neither
+ * side has a table, and nothing on a game whose MaxPreps score was its varsity game's and is withheld
  * (src/domain/levels/jv-copied-scores.ts): its entries may be the varsity game's too.
  */
 export function JvGameStats({ model, className }: { model: JvGameModel; className?: string }) {

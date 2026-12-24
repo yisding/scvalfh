@@ -25,6 +25,7 @@ import { officialSourceLabel } from '../LeagueHealthCard';
  * paragraphs on official fixtures and last season's archive (`#history-coverage`). The club and
  * commitment pages are under /about#recruiting.
  */
+
 /** One source: a hairline row; from 768 the name and what we take beside the text and its links. */
 const SOURCE = 'border-t border-hairline py-3 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-6';
 const WHAT = 'm-0 mt-1 text-body text-ink-2 md:mt-0';

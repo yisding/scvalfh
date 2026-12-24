@@ -6,11 +6,10 @@
 export interface GlyphProps {
   /** The drawn size in px. */
   size?: number;
-  className?: string;
 }
 
 /** The magnifier: the header's team search and the phone "Find a team" link. */
-export function SearchGlyph({ size = 18, className }: GlyphProps) {
+export function SearchGlyph({ size = 18 }: GlyphProps) {
   return (
     <svg
       width={size}
@@ -21,7 +20,6 @@ export function SearchGlyph({ size = 18, className }: GlyphProps) {
       strokeWidth="1.75"
       strokeLinecap="round"
       aria-hidden="true"
-      className={className}
     >
       <circle cx="7.5" cy="7.5" r="5.25" />
       <path d="m11.5 11.5 4.75 4.75" />
@@ -42,25 +40,25 @@ const CHEVRON = {
 };
 
 /** The date bar's "previous" arrow. */
-export function ChevronLeft({ className }: Pick<GlyphProps, 'className'>) {
+export function ChevronLeft() {
   return (
-    <svg {...CHEVRON} className={className}>
+    <svg {...CHEVRON}>
       <path d="M7.5 1.5 1.5 8l6 6.5" />
     </svg>
   );
 }
 
 /** The date bar's "next" arrow. */
-export function ChevronRight({ className }: Pick<GlyphProps, 'className'>) {
+export function ChevronRight() {
   return (
-    <svg {...CHEVRON} className={className}>
+    <svg {...CHEVRON}>
       <path d="M1.5 1.5 7.5 8l-6 6.5" />
     </svg>
   );
 }
 
 /** The calendar: the phone face of the date bar's Calendar button. */
-export function CalendarGlyph({ size = 18, className }: GlyphProps) {
+export function CalendarGlyph({ size = 18 }: GlyphProps) {
   return (
     <svg
       width={size}
@@ -72,7 +70,6 @@ export function CalendarGlyph({ size = 18, className }: GlyphProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
     >
       <rect x="2" y="3.5" width="14" height="12.5" rx="1.5" />
       <path d="M2 7.5h14M6 1.5v3.5M12 1.5v3.5" />

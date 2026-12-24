@@ -38,7 +38,7 @@ function clubLink(club: Club): ClubLink {
 export interface RosterClubGroup {
   status: AffiliationStatus;
   label: 'Club' | 'Clubs' | 'Listed club' | 'Listed clubs' | 'Earlier club' | 'Earlier clubs';
-  /** The same words for the link's accessible name ("Storey Lewis’s club: SF Hawks"). */
+  /** The same words for the link's accessible name ("Jane Doe’s club: SF Hawks"). */
   srLabel: 'club' | 'clubs' | 'listed club' | 'listed clubs' | 'earlier club' | 'earlier clubs';
   /** Latest `asOf` first (a range's or season's end year; undated last), then display name. */
   clubs: RosterClubLink[];
@@ -46,7 +46,9 @@ export interface RosterClubGroup {
 
 /** A club on a roster row, with the player's team at the club when a source names it. */
 export interface RosterClubLink extends ClubLink {
-  /** The club team, worded as the club page words it (`clubTeamWords`): "ECNL G2008/09"; null when no source names one. */
+  /**
+   * The club team, worded as the club page words it (`clubTeamWords`): "ECNL G2008/09"; null when no source names one.
+   */
   team: string | null;
   /**
    * The NCVA league teams the tie's league rosters cite that have a page (volleyball's build, `clubTeamGroups`), newest
@@ -74,8 +76,8 @@ export function playerClubGroups(teamSlug: TeamSlug, playerId: string): RosterCl
 }
 
 /**
- * A JV roster row's club line (src/site/features/levels/level-roster-view.ts), in playerClubGroups' groups and words, by the
- * row's person. [] for a JV player no source ties to a club.
+ * A JV roster row's club line (src/site/features/levels/level-roster-view.ts), in playerClubGroups' groups and words,
+ * by the row's person. [] for a JV player no source ties to a club.
  */
 export function jvPlayerClubGroups(teamSlug: TeamSlug, playerId: string): RosterClubGroup[] {
   return clubGroups(getJvClubAffiliations().filter((a) => a.teamSlug === teamSlug && a.playerId === playerId));

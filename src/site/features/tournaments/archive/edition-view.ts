@@ -20,7 +20,10 @@ export const isForfeit = (g: Pick<PastGame, 'label'>) => /forfeit$/i.test(g.labe
 /** Whether a game is over: a score, a winner alone (a forfeit), or a forfeit by both, which has neither (§68.3). */
 const isDecided = (g: Pick<PastGame, 'score' | 'winner' | 'label'>) => g.score !== null || g.winner !== null || isForfeit(g);
 
-/** Whether the file was read before the edition's last day: a league's season captured while it is played (DESIGN §68.3). */
+/**
+ * Whether the file was read before the edition's last day: a league's season captured while it is played (DESIGN
+ * §68.3).
+ */
 export function underWay(e: Pick<PastEdition, 'start' | 'end' | 'capturedOn' | 'divisions'>): boolean {
   return e.capturedOn <= (e.end ?? e.start) && e.divisions.some((d) => d.games.some((g) => !isDecided(g)));
 }
@@ -34,13 +37,11 @@ export interface EditionDivisionRow {
   slug: string;
   name: string;
   href: string;
-  format: string | null;
   counts: string;
   placements: Array<{ place: string; team: string; href: string }>;
 }
 
 export interface EditionView {
-  edition: PastEdition;
   when: string;
   divisions: EditionDivisionRow[];
   local: LocalTeamRow[];
@@ -51,7 +52,6 @@ export interface EditionView {
 export function buildEditionView(e: PastEdition): EditionView {
   const local = localTeams(e);
   return {
-    edition: e,
     when: editionWhen(e),
     divisions: e.divisions.map((d) => {
       const teams = d.teams.length;

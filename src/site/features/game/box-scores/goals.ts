@@ -50,7 +50,9 @@ function byTimeInGoal(a: BoxScoreLine, b: BoxScoreLine): number {
   return n(b, 'minutes') - n(a, 'minutes') || n(b, 'saves') - n(a, 'saves') || n(b, 'goalsAgainst') - n(a, 'goalsAgainst');
 }
 
-/** Every player in MaxPreps' goalkeeping table with a number: coaches list field players there too, with a save each. */
+/**
+ * Every player in MaxPreps' goalkeeping table with a number: coaches list field players there too, with a save each.
+ */
 export function goalieTable(box: Entries): StatTable | null {
   const tracked = new Set<string>(box.tracked.goalkeeping);
   const columns = GOALIE_COLUMNS.filter((c) => tracked.has(c.key));

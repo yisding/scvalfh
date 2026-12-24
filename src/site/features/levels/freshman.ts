@@ -3,7 +3,7 @@
  * from src/store/levels/freshman.ts (MaxPreps' freshman schedules, read alone).
  *
  * The level is kept apart from varsity and the JV exactly as the JV is kept apart from varsity: it feeds no record,
- * form strip, table or rating of either. The site keeps no freshman tables (the owner's decision), so a row carries no
+ * form strip, table or rating of either. The site keeps no freshman tables, so a row carries no
  * league or non-league chip and every game page says what the game counts for.
  *
  * SERVER-ONLY: reads src/store/levels/freshman, which imports the sport's freshman.json where there is one.

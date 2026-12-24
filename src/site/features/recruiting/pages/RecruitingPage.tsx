@@ -30,19 +30,19 @@ export function recruitingMetadata(): Metadata {
  * middle school build.
  *
  * Every school's recruiting data on one page: the players' own recruiting profiles, the youth clubs a public page ties
- * them to and the colleges a public page says they have committed to. Each team page's roster shows the same three lines
- * for its own players; this page gathers them, built from the same rows (../recruiting-view.ts), so the two never
+ * them to and the colleges a public page says they have committed to. Each team page's roster shows the same three
+ * lines for its own players; this page gathers them, built from the same rows (../recruiting-view.ts), so the two never
  * disagree. /clubs and /commits stay the pages that cite the club and commitment sources, and the lines link them.
  *
- * Regions (DESIGN §24.3): each region's leagues sit in one `<div id="norcal|socal" data-region-scope>`, so a reader
+ * Regions: each region's leagues sit in one `<div id="norcal|socal" data-region-scope>`, so a reader
  * sees their own half; without JavaScript both render, NorCal first. Under the tabs, the region switch (`ScopeBar` with
  * no league row and no stamp, as on /leaders); the page has no league row of its own (DESIGN §33: one tab row a page).
  *
- * Heading outline: the h1, then one h2 per league (`id=<league>`, as on /teams), and under it one group strip per school
- * with a listed player (an h3; `id=<team slug>`, its link the school's roster). A school with nobody listed is not named
- * or counted, and a league with no listed school has no section: recall is partial, so an absence says nothing about a
- * school or its players. How the lists are gathered is said once, on /about (`/about#recruiting`), which the last line
- * links.
+ * Heading outline: the h1, then one h2 per league (`id=<league>`, as on /teams), and under it one group strip per
+ * school with a listed player (an h3; `id=<team slug>`, its link the school's roster). A school with nobody listed is
+ * not named or counted, and a league with no listed school has no section: recall is partial, so an absence says
+ * nothing about a school or its players. How the lists are gathered is said once, on /about (`/about#recruiting`),
+ * which the last line links.
  *
  * Lists, not tables. Not in the nav: /teams, the team rosters, /clubs and /commits link it.
  */

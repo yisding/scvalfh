@@ -5,9 +5,9 @@ import type { MatchSideView } from './match-rows';
 
 /**
  * The parts of a day of play's page (DESIGN §41.7) that the round pages' match list (MatchList.tsx) does not have: a
- * site's matches as game rows, each with the court beside the time and the round and pool it is in linking its page, and
- * a followed team's name starred and bold (`data-club-team`, its follow entry: src/site/features/club-season/follow/follow-css.ts). Server
- * components only. Nothing here says "Live" (DESIGN §39).
+ * site's matches as game rows, each with the court beside the time and the round and pool it is in linking its page,
+ * and a followed team's name starred and bold (`data-club-team`, its follow entry:
+ * src/site/features/club-season/follow/follow-css.ts). Server components only. Nothing here says "Live" (DESIGN §39).
  */
 function Side({ side, at }: { side: MatchSideView; at: 'away' | 'home' }) {
   const won = side.result === 'won' ? '' : undefined;

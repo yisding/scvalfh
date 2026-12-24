@@ -1,6 +1,6 @@
 /**
- * Boards of a sport with one line per player (basketball.ts, volleyball.ts): a rate over the games, or in volleyball the
- * sets, a player appeared in, and a season total beside the same count.
+ * Boards of a sport with one line per player (basketball.ts, volleyball.ts): a rate over the games, or in volleyball
+ * the sets, a player appeared in, and a season total beside the same count.
  */
 
 import type { FieldStatKey } from '../../../../domain/players/player-stats-schema';
@@ -23,7 +23,6 @@ interface Appearances {
 interface BoardWords {
   id: string;
   title: string;
-  navLabel: string;
   statWord: string;
   key: FieldStatKey;
   column: PlayerColumn;
@@ -42,8 +41,9 @@ export function boardsOver(appearances: Appearances): AppearanceBoards {
   const rateOf = (e: PlayerEntry, key: FieldStatKey) => perGameRate(e.player.field?.[key], e.player.field?.[played]);
 
   /**
-   * A rate board lists a player credited with at least half the appearances of their team's busiest player (rounded up),
-   * so two big nights do not lead a season board; before a team's sheet tracks appearances nobody on it has a rate.
+   * A rate board lists a player credited with at least half the appearances of their team's busiest player (rounded
+   * up), so two big nights do not lead a season board; before a team's sheet tracks appearances nobody on it has a
+   * rate.
    */
   function appearedEnough(e: PlayerEntry): boolean {
     const count = e.player.field?.[played] ?? null;

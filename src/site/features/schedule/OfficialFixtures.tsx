@@ -10,7 +10,7 @@ import { officialScheduleLabel } from '../standings/rule-words';
 
 /**
  * Fixtures a league's official schedule publishes and no source has a contest for
- * (`snapshot.officialFixtures`, DATA-SOURCES §3.1): `Scheduled by <SHORT>, not reported`.
+ * (`snapshot.officialFixtures`, DATA-SOURCES §3.1).
  *
  * Rendered as data, never hard-coded, one block per league; the sentence says exactly what is true:
  * the league scheduled it, no result was published (MaxPreps has no contest, and si.com's score —
@@ -21,8 +21,8 @@ import { officialScheduleLabel } from '../standings/rule-words';
  * `official.mode: 'none'`) has no fixtures, so it renders nothing.
  *
  * Each row's status is "No result" once its day has passed and "Upcoming" before — never "not
- * reported", which on a future day page claimed a game that had not been played yet was missing a
- * score. The sr-only line says whose schedule it is on, in the same words as the team page's list
+ * reported", which on a future day's page would say that a game still to play is missing a score.
+ * The sr-only line says whose schedule it is on, in the same words as the team page's list
  * (TeamOfficialFixtures).
  */
 export interface OfficialFixturesProps {
@@ -33,15 +33,8 @@ export interface OfficialFixturesProps {
   today: string;
   /** 'details' collapses the list behind a summary; 'plain' always shows it. */
   variant?: 'details' | 'plain';
-  /**
-   * Replaces the note above the list with a lead-in sentence (a day page's "Also on
-   * <SHORT>’s schedule for this day, but not listed by any source:"). Since the lead already says
-   * that, only the rest of the note follows the list: no result here, and the schedule links.
-   */
-  lead?: React.ReactNode;
   /** false drops the date column, for a list that is all one day (a /scores/[date] page). */
   showDate?: boolean;
-  className?: string;
 }
 
 function name(slug: string | null, fallback: string): string {
@@ -131,18 +124,18 @@ export function OfficialFixtures({
   leagueId,
   today,
   variant = 'details',
-  lead,
   showDate = true,
-  className,
 }: OfficialFixturesProps) {
   const links = scheduleLinks(leagueId);
   // A league with no schedule document (EAL) has no fixtures (the snapshot check rejects any), so
   // there is nothing to say here.
   if (fixtures.length === 0 || links.length === 0) return null;
   const short = getLeague(leagueId).shortName;
-  // Where the league publishes these rows: ends both the note and, after a lead, its follow-up.
-  const schedules = (
+  // What these rows are and where the league publishes them.
+  const note = (
     <>
+      Scheduled per {short}; no result has been published for these, so they carry no result at
+      all here.{' '}
       {links.map((link, i) => (
         <span key={link.href}>
           {i > 0 ? ', ' : null}
@@ -155,35 +148,20 @@ export function OfficialFixtures({
       .
     </>
   );
-  // What these rows are and where the league publishes them.
-  const note = (
-    <>
-      Scheduled per {short}; no result has been published for these, so they carry no result at
-      all here. {schedules}
-    </>
-  );
-  // After a lead, which has already said "on <SHORT>’s schedule, not listed by any source", only
-  // the rest of the note, in the number the list has.
-  const followUp = (
-    <>
-      So {fixtures.length === 1 ? 'it carries' : 'they carry'} no result at all here. {schedules}
-    </>
-  );
   const rows = <FixtureRows fixtures={fixtures} today={today} showDate={showDate} short={short} />;
 
   if (variant === 'plain') {
     return (
-      <div className={className}>
-        {lead ? <p className="sx-note mb-2">{lead}</p> : null}
+      <div>
         {rows}
-        <p className="sx-note">{lead ? followUp : note}</p>
+        <p className="sx-note">{note}</p>
       </div>
     );
   }
 
   return (
-    <div className={className}>
-      {/* Always visible, above the list: what these rows are and where the league publishes them. */}
+    <div>
+      {/* Always visible, above the list. */}
       <p className="sx-note mb-2">{note}</p>
       {/* Optional data: the list opens on request. */}
       <details className="sx-disclosure">

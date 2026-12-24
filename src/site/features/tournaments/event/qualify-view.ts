@@ -13,9 +13,9 @@ import type { QualifyModel } from './model/qualify-model';
  * USA Field Hockey's season page says "Only the top 12 teams advance to the NIT" and names no rule. Its lists of the
  * teams that did (`FestivalEventInfo.qualifying.listUrl`, and the 2026 NIT's page before it) name 12 teams per age
  * group per site, and at every site run in this format (six pools, then 1st v 1st, 2nd v 3rd both ways and 4th v 4th
- * crossovers) those 12 were exactly each pool's winner and the winner of each 2nd v 3rd crossover: Collegeville's
- * U-16 and U-19 of December 12-13, 2026, and Ithaca's of December 2025 (tests/site/features/tournaments/nitq-qualify.test.ts checks the
- * first against USA Field Hockey's list). So, game by game:
+ * crossovers) those 12 were exactly each pool's winner and the winner of each 2nd v 3rd crossover: Collegeville's U-16
+ * and U-19 of December 12-13, 2026, and Ithaca's of December 2025 (tests/site/features/tournaments/nitq-qualify.test.ts
+ * checks the first against USA Field Hockey's list). So, game by game:
  *
  * - a side of a 1st v 1st crossover has qualified as soon as it plays (TourneyMachine named it, or its finished pool
  *   put it alone at 1st): the crossover's result changes nothing;
@@ -24,10 +24,11 @@ import type { QualifyModel } from './model/qualify-model';
  * - a side of a 4th v 4th crossover has not qualified;
  * - every other team is still to be decided until the division's 12 places are taken, and then has not qualified.
  *
- * USA Field Hockey's own list, once it posts one for a site's age group (data/field-hockey/nitq-qualified.json, tied
- * to the site by its "Results" link's tournament and to the teams by nitqNameWords), is the word: its teams have
- * qualified and the division's others have not, whatever the reading above says (tests/site/features/tournaments/nitq-qualify.test.ts holds
- * the two to agreeing on every committed list, so a site played to another format shows up there).
+ * USA Field Hockey's own list, once it posts one for a site's age group (data/field-hockey/nitq-qualified.json, tied to
+ * the site by its "Results" link's tournament and to the teams by nitqNameWords), is the word: its teams have qualified
+ * and the division's others have not, whatever the reading above says
+ * (tests/site/features/tournaments/nitq-qualify.test.ts holds the two to agreeing on every committed list, so a site
+ * played to another format shows up there).
  *
  * Only for an event with `qualifying` (the NITQ): every other event's teams are all undecided, and no page asks.
  */
@@ -77,8 +78,8 @@ function oneWordMisspelled(a: string, b: string): boolean {
  * is one team of the division; null otherwise (no list yet, or one the names cannot be tied to).
  *
  * A name is tied by its words (nitqNameWords). The page is typed by hand, so a name no team has is then read as a
- * misspelling when exactly one team the list has not otherwise named is one letter from it, in one word: Ithaca's U-19 list of
- * 2026-12-21 printed "Sure Orange" for Surge Orange. Two such teams, or none, and the list is not used.
+ * misspelling when exactly one team the list has not otherwise named is one letter from it, in one word: Ithaca's U-19
+ * list of 2026-12-21 printed "Sure Orange" for Surge Orange. Two such teams, or none, and the list is not used.
  */
 export function officialIds(m: EventModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
   const d = m.divisionByKey.get(divisionKey);

@@ -1,13 +1,13 @@
 /**
  * The /game/[id] view model: one assembly the page, its metadata and its OG card share, so a link preview and the page
  * cannot disagree. The parts are modules of their own: game-sides.ts (the two teams), season-series.ts,
- * score-provenance.ts (where the score is from), score-note.ts (a score the feed cannot state plainly), counts-as.ts and
- * game-postseason.ts (what the game counts for), game-sentences.ts (titles and descriptions over the model).
+ * score-provenance.ts (where the score is from), score-note.ts (a score the feed cannot state plainly), counts-as.ts
+ * and game-postseason.ts (what the game counts for), game-sentences.ts (titles and descriptions over the model).
  *
  * Every number comes through `describeGame()` (src/site/shared/games/describe-game.ts), the one implementation of the
  * DESIGN §5.2 table, or `renderScore()`. None of these modules prints `game.home.score` or `game.away.score`; they are
- * read, null-guarded, only to decide which sentence is shown and to name the two scores of a conflict, so a missing score
- * cannot become `0-0` in a title, an OG card or a description (DESIGN §5.3, §10.9e;
+ * read, null-guarded, only to decide which sentence is shown and to name the two scores of a conflict, so a missing
+ * score cannot become `0-0` in a title, an OG card or a description (DESIGN §5.3, §10.9e;
  * tests/site/shared/games/rendered-never-00.test.ts).
  *
  * SERVER-ONLY: reads src/store/season. The components of this folder take the model as plain data.
@@ -16,7 +16,7 @@
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { findDivision, findLeague, getLeague } from '../../../catalog/leagues/leagues';
 import { divisionDisplay } from '../../../catalog/leagues/league-names';
-import { dateWithYear, shortDate, timeOfDayPT } from '../../../core/dates';
+import { dateWithYear, timeOfDayPT } from '../../../core/dates';
 import { crossLevelNote, crossLevelSides } from '../../../domain/games/cross-level';
 import { gameHref } from '../../../domain/games/game-id';
 import { gameSlug } from '../../../domain/games/game-slug';
@@ -49,15 +49,10 @@ export interface GameModel {
   canonical: string;
   display: GameDisplay;
   /**
-   * A FINAL's result links, which the page prints directly under the recap, the first place a
-   * reader looks for them after the score (F-73/F-85). The accent pill is the source the score
-   * came from (owner decision D2): the MaxPreps box score, or — on a si.com-scored final — the
-   * si.com game page, with MaxPreps' contest page beside it as a plain pill. Then the NFHS stream.
-   * Empty for every other status. Each link has ONE home on the page: GameDetails skips whatever is
-   * in this list, and GameElsewhere carries no per-game links at all — except the two disagreement
-   * notes under the scoreboard (SourceDisagreement cites both sources' pages, ResultFlagConflict
-   * MaxPreps'), which link the pages they cite beside their sentence, so a page in this list can
-   * appear there too.
+   * A FINAL's result links, the first links of the Details section: the source the score came from (the MaxPreps
+   * box score, or si.com's game page or the Section's sheet with MaxPreps' contest page after it), then the NFHS
+   * stream. Empty for every other status. The two disagreement notes under the scoreboard (SourceDisagreement,
+   * ResultFlagConflict) link the pages they cite beside their sentence, so a page in this list can appear there too.
    */
   resultLinks: GameLink[];
   /** Away is first everywhere on this site, including here. */
@@ -99,14 +94,12 @@ export interface GameModel {
    */
   scoreNote: string | null;
   /**
-   * A game against MaxPreps' "Non Varsity Opponent" (src/domain/games/cross-level.ts): what that is and what the game counts
-   * for. Null for a game between two real teams.
+   * A game against MaxPreps' "Non Varsity Opponent" (src/domain/games/cross-level.ts): what that is and what the game
+   * counts for. Null for a game between two real teams.
    */
   crossLevelNote: string | null;
   /** How many teams this site follows (the non-member copy names it). */
   memberCount: number;
-  /** "Thu Sep 24" — the back link to /scores/[date]. */
-  dayLabel: string;
   /** "Sep 24, 2026 · 4:00 PM PT", or the date alone when the time is TBA. */
   whenLabel: string;
 }
@@ -126,10 +119,10 @@ function leagueOfGame(game: Game, away: Team | undefined, home: Team | undefined
 }
 
 /**
- * The /game/[id] params: every game's slug (src/domain/games/game-slug.ts: `2026-10-06-santa-catalina-at-greenfield`). The
- * page AND its opengraph-image both return exactly this (DESIGN §15.2), so the OG URL a page points at
- * always exists. An alias is not one (a slug the game had, or its id, the URL before slugs): next.config.ts
- * and proxy.ts redirect those to the slug (src/store/redirects/games.ts).
+ * The /game/[id] params: every game's slug (src/domain/games/game-slug.ts: `2026-10-06-santa-catalina-at-greenfield`).
+ * The page AND its opengraph-image both return exactly this (DESIGN §15.2), so the OG URL a page points at always
+ * exists. An alias is not one (a slug the game had, or its id, the URL before slugs): next.config.ts and proxy.ts
+ * redirect those to the slug (src/store/redirects/games.ts).
  */
 export function gameStaticParams(): Array<{ id: string }> {
   return [...new Set(getGames().map((g) => gameSlug(g)))].map((id) => ({ id }));
@@ -179,7 +172,6 @@ function buildGameModel(game: Game): GameModel {
     scoreNote: scoreNoteFor(game, display, away, home),
     crossLevelNote: crossLevelNote(game, (crossLevelSides(game)?.which === 'home' ? away : home).name),
     memberCount: getTeams().length,
-    dayLabel: shortDate(game.dateLocal),
     whenLabel: game.isTimeTba
       ? `${dateWithYear(game.dateLocal)} · time TBA`
       : `${dateWithYear(game.dateLocal)} · ${timeOfDayPT(game.dateLocal)}`,

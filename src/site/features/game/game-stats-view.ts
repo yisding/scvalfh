@@ -1,24 +1,25 @@
 /**
- * The game page's Game stats section (DATA-SOURCES §1.1k): each followed side's box score for this game, as its coach entered it on
- * MaxPreps (`TeamPlayerStats.games` in data/<sport>/player-stats.json). Pure, so tests can assert it over synthetic box
- * scores (tests/site/features/game/game-stats-view.test.ts) and over the real file (tests/refresh/game-stats.test.ts).
+ * The game page's Game stats section (DATA-SOURCES §1.1k): each followed side's box score for this game, as its coach
+ * entered it on MaxPreps (`TeamPlayerStats.games` in data/<sport>/player-stats.json). Pure, so tests can assert it over
+ * synthetic box scores (tests/site/features/game/game-stats-view.test.ts) and over the real file
+ * (tests/refresh/game-stats.test.ts).
  *
  * What a side's two tables hold is its sport's (`Sport.stats.model`): box-scores/goals.ts, box-scores/basketball.ts,
- * box-scores/volleyball.ts. What a game note adds to them is box-scores/entries.ts's; the row is marked, and the section
- * quotes the note under the tables, so a reader can tell the two sources apart. A tracked stat a player has no number for
- * prints as a dash, never as 0.
+ * box-scores/volleyball.ts. What a game note adds to them is box-scores/entries.ts's; the row is marked, and the
+ * section quotes the note under the tables, so a reader can tell the two sources apart. A tracked stat a player has no
+ * number for prints as a dash, never as 0.
  *
- * Shown only for a final where at least one side's entries give a table (a box score can list a lineup and nothing else).
- * Away first, like the scoreboard. A side outside the teams this site follows has no box score to read and is not listed; a
- * followed side with nothing to show says why in one line: its coach entered nothing, or its stats could not be read
- * (src/store/players/player-stats.ts getGameStatsEntry), which is never passed off as nothing entered.
+ * Shown only for a final where at least one side's entries give a table (a box score can list a lineup and nothing
+ * else). Away first, like the scoreboard. A side outside the teams this site follows has no box score to read and is
+ * not listed; a followed side with nothing to show says why in one line: its coach entered nothing, or its stats could
+ * not be read (src/store/players/player-stats.ts getGameStatsEntry), which is never passed off as nothing entered.
  *
- * The entries are the coach's, not the score's: where they do not add up to the side's score, a note under its tables says
- * so, and the score stays the site's. Two kinds of game get no such note. A forfeit's score is not a game's goals. And a
- * game whose score may leave out or include a tiebreak (a shootout decider, an overtime count the section's rules rule out,
- * an MCAL tournament game whose shootout MaxPreps may record as goals) gets TIEBREAK_CAVEAT for the section instead, which
- * says the two need not agree without saying a shootout was played (the San Diego Section's are inferred, never asserted:
- * src/catalog/leagues/config/sections.ts).
+ * The entries are the coach's, not the score's: where they do not add up to the side's score, a note under its tables
+ * says so, and the score stays the site's. Two kinds of game get no such note. A forfeit's score is not a game's goals.
+ * And a game whose score may leave out or include a tiebreak (a shootout decider, an overtime count the section's rules
+ * rule out, an MCAL tournament game whose shootout MaxPreps may record as goals) gets TIEBREAK_CAVEAT for the section
+ * instead, which says the two need not agree without saying a shootout was played (the San Diego Section's are
+ * inferred, never asserted: src/catalog/leagues/config/sections.ts).
  */
 
 import { getGameStatsEntry, type GameStatsEntry } from '../../../store/players/player-stats';
@@ -84,7 +85,10 @@ export interface GameStatsModel {
   postseasonNotes?: readonly string[];
 }
 
-/** Where a side's entries come from: data/field-hockey/player-stats.json, data/<sport>/jv.json (src/store/levels/jv.ts), or a test's own. */
+/**
+ * Where a side's entries come from: data/field-hockey/player-stats.json, data/<sport>/jv.json (src/store/levels/jv.ts),
+ * or a test's own.
+ */
 export type GameStatsLookup = (contestId: string, slug: TeamSlug) => GameStatsEntry;
 
 /** A game whose score may leave out or include a tiebreak (see the header). */

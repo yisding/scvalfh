@@ -1,13 +1,13 @@
 import { LETTER_SIZE, type TeamMonogramProps } from './TeamMonogram';
 
 /**
- * The square for a school this site does not track (DESIGN §8; §33): the same sizes as TeamMonogram
+ * The square for a school this site does not track (DESIGN §8, §33): the same sizes as TeamMonogram
  * and the same corner (a quarter of its side), a `--sx-surface-3` square with one or two upright 600 letters
  * (`.sx-monogram:not(img)`, app/globals.css), because nothing may pretend to be a school's logo
  * that the registry never recorded.
  *
- * Server-only by intent: no consumer of it is a client component, and TeamMonogram (which IS in
- * the pinned-team card's client bundle) does not import it back, so it costs the client nothing.
+ * Server-only by intent: no consumer of it is a client component, and TeamMonogram (which IS in a
+ * client bundle, MyTeamLine's) does not import it back, so it costs the client nothing.
  *
  * Decorative and aria-hidden: the school's name always sits beside it. `title` (optional) is the
  * hover note callers attach to say why the tile is plain (GameRow and ScoreBoard pass
@@ -17,7 +17,6 @@ export interface GhostMonogramProps {
   /** The source name, as the snapshot spells it. */
   name: string;
   size?: NonNullable<TeamMonogramProps['size']>;
-  className?: string;
   /** Hover note for a sighted pointer user, e.g. NON_MEMBER_NOTE. */
   title?: string;
 }
@@ -47,10 +46,10 @@ function ghostInitials(name: string): string {
   return `${a.toUpperCase()}${b.toLowerCase()}`;
 }
 
-export function GhostMonogram({ name, size = 24, className, title }: GhostMonogramProps) {
+export function GhostMonogram({ name, size = 24, title }: GhostMonogramProps) {
   return (
     <span
-      className={['sx-monogram', className].filter(Boolean).join(' ')}
+      className="sx-monogram"
       style={{
         width: size,
         height: size,

@@ -1,11 +1,11 @@
 /**
- * The postseason consistency pass (2026-10-31), on the frozen 2026 snapshot (tests/fixtures/field-hockey-2026-final)
- * set back to Fri Oct 30 with the CCS leagues' own postseason games set by the test: Archbishop Mitty 2-0 St. Ignatius
- * in the #1 v #1 crossover (final, Thu Oct 29), Santa Clara at Los Altos in the SCVAL 4th-place play-in (scheduled,
- * Fri Oct 30), and no BVAL play-in game listed (MaxPreps had none on Oct 30). The snapshot's own copies of those games,
- * its CCS games and every game dated after Oct 30 are dropped, so the cases here are the test's own. The standings are
- * the season's final ones: Prospect is Santa Teresa #1 (the BVAL play-in's host) and Willow Glen Mt. Hamilton #4 (its
- * visitor), each alone in its seat.
+ * The name of a postseason pairing, the next game of a team in one, and its page's link, on the frozen 2026 snapshot
+ * (tests/fixtures/field-hockey-2026-final) set back to Fri Oct 30 with the CCS leagues' own postseason games set by the
+ * test: Archbishop Mitty 2-0 St. Ignatius in the #1 v #1 crossover (final, Thu Oct 29), Santa Clara at Los Altos in the
+ * SCVAL 4th-place play-in (scheduled, Fri Oct 30), and no BVAL play-in game listed (MaxPreps had none on Oct 30). The
+ * snapshot's own copies of those games, its CCS games and every game dated after Oct 30 are dropped, so the cases here
+ * are the test's own. The standings are the season's final ones: Prospect is Santa Teresa #1 (the BVAL play-in's host)
+ * and Willow Glen Mt. Hamilton #4 (its visitor), each alone in its seat.
  *
  * - The SCVAL play-in reads "SCVAL play-in" (chip, game page), the crossover "SCVAL crossover"
  *   (src/store/season/postseason-round-label.ts through describe-game postseasonTagOf).

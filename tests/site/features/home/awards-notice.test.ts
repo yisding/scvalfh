@@ -1,6 +1,7 @@
 /**
- * The home page's pointer to the 2026 NCFH.net Awards on Stick Together (src/site/features/home/AwardsNotice.tsx): a section
- * head, like the festival notice, whose one link is off-site. The draft it replaces (app/draft/awards) is gone.
+ * The home page's pointer to the 2026 NCFH.net Awards on Stick Together (src/site/features/home/AwardsNotice.tsx): a
+ * section head, like the festival notice, whose one link is off-site. The site has no page of the post: /draft/awards,
+ * the draft's address, redirects there (src/store/redirects/awards.ts).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';

@@ -21,10 +21,9 @@ export interface DateHeaderProps {
   /** Makes the date a link to this href, the day's own /scores/[date] page. */
   dayHref?: string;
   sticky?: boolean;
-  className?: string;
 }
 
-export function DateHeader({ date, count, dayHref, sticky = false, className }: DateHeaderProps) {
+export function DateHeader({ date, count, dayHref, sticky = false }: DateHeaderProps) {
   const words = (
     <>
       <span aria-hidden="true">{shortDate(date)}</span>
@@ -32,7 +31,7 @@ export function DateHeader({ date, count, dayHref, sticky = false, className }: 
     </>
   );
   return (
-    <div className={['sx-band', className].filter(Boolean).join(' ')} data-sticky={sticky ? '' : undefined}>
+    <div className="sx-band" data-sticky={sticky ? '' : undefined}>
       {/* Every date group is a section under the page's h1. */}
       <h2>
         <time dateTime={date}>

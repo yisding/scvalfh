@@ -1,9 +1,9 @@
 /**
  * What orders a league's table and where its games come from, in words, by `rules.orderScope` and the league's
- * `official` config. The EAL uses its points only to decide its title and publishes no standings (`'title'`); the Sunset
- * and the San Diego leagues publish no points rule and no standings at all (`'site'`, DESIGN §24.5), so every
- * sentence says the order is this site's own points, never that a league rule requires it.
- * Held by tests/site/features/standings/standings-view.test.ts and tests/site/routes/eal-views.test.ts.
+ * `official` config. The EAL uses its points only to decide its title and publishes no standings (`'title'`); the
+ * Sunset and the San Diego leagues publish no points rule and no standings at all (`'site'`, DESIGN §24.5), so every
+ * sentence says the order is this site's own points, never that a league rule requires it. Held by
+ * tests/site/features/standings/standings-view.test.ts and tests/site/routes/eal-views.test.ts.
  */
 import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { standaloneName } from '../../../catalog/leagues/league-names';
@@ -12,7 +12,7 @@ import { ordersByRecord } from '../../../domain/standings/order';
 import type { OfficialSourceId } from '../../../model/ids';
 import { officialSourceFormat } from '../../words/official-source-format';
 
-/** The official schedule link's label, by source (DESIGN §15.7). */
+/** The official schedule link's label, by source. */
 export function officialScheduleLabel(source: OfficialSourceId): string {
   return `Official schedule (${officialSourceFormat(source)})`;
 }

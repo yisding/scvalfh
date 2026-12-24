@@ -31,7 +31,6 @@ export interface SeasonCalendarProps {
   current: string;
   /** The snapshot's Pacific day. */
   today?: string;
-  className?: string;
 }
 
 /** Monday first. */
@@ -65,12 +64,12 @@ function buildMonths(dates: readonly string[]): Month[] {
   });
 }
 
-export function SeasonCalendar({ dates, current, today, className }: SeasonCalendarProps) {
+export function SeasonCalendar({ dates, current, today }: SeasonCalendarProps) {
   const months = buildMonths(dates);
   if (months.length === 0) return null;
   const contestDays = new Set(dates);
   return (
-    <div className={['flex flex-wrap gap-x-8 gap-y-4', className].filter(Boolean).join(' ')}>
+    <div className="flex flex-wrap gap-x-8 gap-y-4">
       {months.map((month) => (
         // A labelled group, not a heading: the panel sits inside the date bar, above the page's sections.
         <div key={month.key} role="group" className="min-w-0 max-w-full" aria-labelledby={`cal-${month.key}`}>

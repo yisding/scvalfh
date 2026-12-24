@@ -14,7 +14,7 @@ import { describeGame } from '../../shared/games/describe-game';
 import TeamMonogram from '../../ui/TeamMonogram';
 
 /**
- * One two-sided postseason pairing as a row (spec §5.6): a SCVAL crossover game, the BVAL play-in.
+ * One two-sided postseason pairing as a row (DESIGN §31.2): a SCVAL crossover game, the BVAL play-in.
  *
  * League-neutral on purpose: every word on it arrives as a prop (seat labels from config, the purpose
  * sentence from the pairing's config label), so the same row serves a CCS page and an NCS page without
@@ -32,11 +32,10 @@ import TeamMonogram from '../../ui/TeamMonogram';
  * in words. The hosting seat is marked `(host)` in text, never by position or colour alone.
  *
  * Under a FINAL play-in for an automatic berth the row also names the winner and what it won, one
- * sentence: 'Winner: Los Altos — SCVAL’s 7th automatic qualifier'. The
- * berth words come from the purpose prop, which is the pairing's config label
- * (src/domain/postseason/play-in-outcomes.ts playInWinnerPurpose), so a crossover ('For CCS seeding, not
- * qualification.') prints none. The winner is the higher score, else the side MaxPreps marks 'W'; a
- * level final with no flag names nobody.
+ * sentence: 'Winner: Los Altos — SCVAL’s 7th automatic qualifier'. The berth words come from the purpose
+ * prop, which is the pairing's config label (src/domain/postseason/play-in-outcomes.ts playInWinnerPurpose),
+ * so a crossover ('For CCS seeding, not qualification.') prints none. The winner is the higher score, else
+ * the side MaxPreps marks 'W'; a level final with no flag names nobody.
  */
 export interface PlayInSide {
   /** 'Santa Teresa #1' — from config. */
@@ -59,9 +58,6 @@ export interface PlayInCardProps {
   purpose?: string | null;
   notes?: readonly string[];
   game?: Game | null;
-  /** @deprecated No row is marked by an edge rule. Ignored. */
-  emphasis?: boolean;
-  className?: string;
 }
 
 /** One seat before its game exists: the team (or the teams still level for it, or TBD), then the seat's label. */
@@ -112,14 +108,14 @@ function winnerLine(game: Game | null | undefined, sides: [PlayInSide, PlayInSid
   return `Winner: ${contender ? contender.team.shortName : side.name} ${EM_DASH} ${won}`;
 }
 
-export function PlayInCard({ title, when, sides, sentence, purpose, notes = [], game, className }: PlayInCardProps) {
+export function PlayInCard({ title, when, sides, sentence, purpose, notes = [], game }: PlayInCardProps) {
   const winner = winnerLine(game, sides, purpose);
   // 'Crossover · #1 v #1' is the view's; the note lists its two parts.
   const what = [title ? `${title.replace(' · ', ', ')}.` : null, purpose ?? null].filter(Boolean).join(' ');
   const decider = game ? shootoutNote(game, describeGame(game)) : null;
   const note = [decider ? `${decider}.` : null, what || null].filter(Boolean).join(' ');
   return (
-    <div className={className}>
+    <div>
       {game ? (
         <GameRow game={game} showChips={false} showDate meta={note || undefined} />
       ) : (

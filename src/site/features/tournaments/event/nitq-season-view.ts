@@ -27,7 +27,9 @@ export interface NitqSiteCardModel {
   venue: string | null;
   /** 'Dec 19–20'. */
   dates: string;
-  /** 'Final results', 'Day 2 of 2 · 86 of 96 games final', 'Starts Sun Dec 27, 8:00 AM ET', 'Schedule not posted yet'. */
+  /**
+   * 'Final results', 'Day 2 of 2 · 86 of 96 games final', 'Starts Sun Dec 27, 8:00 AM ET', 'Schedule not posted yet'.
+   */
   status: string;
   /** 'U16 12 of 12 · U19 6 of 12 qualified'; null before a crossover is played. */
   qualified: string | null;

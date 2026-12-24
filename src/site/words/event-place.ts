@@ -1,6 +1,9 @@
 import type { FestivalTournament } from '../../domain/tournaments/event-file-schema';
 
-/** 'Fla.' for the feed's 'FL': the site's AP state style. The states of the live events' venues are the only ones needed. */
+/**
+ * 'Fla.' for the feed's 'FL': the site's AP state style. The states of the live events' venues are the only ones
+ * needed.
+ */
 const AP_STATE: Readonly<Record<string, string>> = { FL: 'Fla.', CA: 'Calif.', VA: 'Va.' };
 
 /** A state not listed prints as the feed gives it. */

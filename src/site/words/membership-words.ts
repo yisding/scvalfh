@@ -12,7 +12,7 @@ import type { DivisionId, TeamSlug } from '../../model/ids';
  * EAL's table, 'City - Western' is City Western's and 'Palomar' is Palomar's. That is the EAL case,
  * whose wording tests/site/features/standings/standings-view.test.ts holds.
  *
- * The 2026-10-06 review found it printed where it is false: Newport Harbor is not in MaxPreps'
+ * Where it would be false: Newport Harbor is not in MaxPreps'
  * 2026-27 Sunset table (Sunset maxprepsMissing), Hilltop and Southwest are in no MaxPreps table for
  * Metro South Bay, and El Capitan and Granite Hills are in MaxPreps' 'Grossmont' table, while the
  * table MaxPreps names 'Metro- South Bay' holds the Metro Mesa teams. Those teams are placed by the

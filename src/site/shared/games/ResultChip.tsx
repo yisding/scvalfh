@@ -13,7 +13,6 @@ export interface ResultChipProps {
   kind: ChipKind;
   /** 16 = a standings Last 5 strip (12px letter), 20 = a log row, 24 = the team page's form, 28 = a hero mark. */
   size?: 16 | 20 | 24 | 28;
-  className?: string;
 }
 
 /**
@@ -58,13 +57,13 @@ export const CHIP_LABEL: Record<Exclude<ChipKind, 'none'>, string> = {
   postponed: 'Postponed',
 };
 
-export function ResultChip({ kind, size = 20, className }: ResultChipProps) {
+export function ResultChip({ kind, size = 20 }: ResultChipProps) {
   if (kind === 'none') {
     return <span className={`sx-chip-slot ${SIZE_CLASS[size]}`} />;
   }
   return (
     <span
-      className={['sx-chip', SIZE_CLASS[size], KIND_CLASS[kind], className].filter(Boolean).join(' ')}
+      className={['sx-chip', SIZE_CLASS[size], KIND_CLASS[kind]].filter(Boolean).join(' ')}
       /* The three colours are CUSTOM PROPERTIES set by the kind class and consumed by `.sx-chip`
          in globals.css, never a `background` / `border-color` / `color` in a `style` attribute:
          that would outrank every stylesheet rule, including the `forced-colors` block — the chip

@@ -14,7 +14,7 @@ import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { getLeague, leaguesInRegion } from '../../../catalog/leagues/leagues';
 import { leagueHeading, standingsLabel } from '../../../catalog/leagues/league-names';
 import { IS_FIELD_HOCKEY } from '../../../catalog/sports/current';
-import type { RegionId, SectionId } from '../../../model/ids';
+import type { RegionId } from '../../../model/ids';
 import { buildOverviewDivision, type OverviewDivision } from '../standings/overview-view';
 
 export interface TeamsLeagueGroup {
@@ -39,16 +39,12 @@ export interface TeamsLeagueGroup {
 }
 
 export interface TeamsSectionGroup {
-  id: SectionId;
-  /** `Central Coast Section` — the h2 kicker, sentence case as written. */
-  name: string;
   leagues: TeamsLeagueGroup[];
 }
 
 /** One region's half of /teams (DESIGN §24.3): its sections, in a `<div id="<region>">` wrapper. */
 export interface TeamsRegionGroup {
   id: RegionId;
-  name: string;
   sections: TeamsSectionGroup[];
 }
 
@@ -63,7 +59,7 @@ export function buildTeamsByRegion(): TeamsRegionGroup[] {
 
 /**
  * The sentence that says where each league's membership comes from (DESIGN §24.5,
- * `LeagueConfig.alignmentSource`), grouped. NorCal's half is today's sentence word for word: its four
+ * `LeagueConfig.alignmentSource`), grouped. NorCal's half is one sentence: its four
  * leagues' official schedules, and the EAL, which publishes none (its six are MaxPreps' EAL table less
  * Red Bluff). The SoCal half names each source with the leagues that use it, in config order.
  */
@@ -91,7 +87,9 @@ export function alignmentSentence(): string {
   return `${norcal} In Southern California it comes ${listWords(socal)}.`;
 }
 
-/** /teams: section → league → division → standings table, config order (DESIGN §15.2, §18); `region` keeps one region's. */
+/**
+ * /teams: section → league → division → standings table, config order (DESIGN §15.2, §18); `region` keeps one region's.
+ */
 export function buildTeamsByLeague(region?: RegionId): TeamsSectionGroup[] {
   const teams = getTeams();
   return getTeamsGrouped(region).map(({ section, leagues }) => ({

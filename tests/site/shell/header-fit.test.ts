@@ -1,10 +1,9 @@
 /**
  * The header row fits, for every sport a build can cover (DESIGN §33).
  *
- * The refresh started because the freshness stamp was cut off in the header at 1280. The header now
- * holds three things that never shrink (the wordmark, six nav links, or seven in the build whose home
- * is the club season, and the team search), so whether it fits is arithmetic, and this suite does it at
- * the three widths where the row is tightest:
+ * The header holds three things that never shrink (the wordmark, six nav links, or seven in the build
+ * whose home is the club season, and the team search), so whether it fits is arithmetic, and this suite
+ * does it at the three widths where the row is tightest:
  *
  *   320   wordmark + the magnifier link                      inside 288px (16px gutters)
  *   768   wordmark + nav (10px link padding) + magnifier     inside 720px (24px gutters)
@@ -23,12 +22,12 @@
  * In the browser the basketball header (the widest wordmark) has 30.2px to spare at 768, 78.2px at
  * 1024 and 56.4px at 320.
  *
- * Volleyball's seventh link, "Club season" (while the club season is its home, src/catalog/sports/home.ts; DESIGN §40), does not fit
- * those rules: 70.59px over at 768 and 26.59px over at 1024. A row of more than six links carries `data-tight`
- * (src/site/shell/TopNav.tsx), and globals.css draws it tighter from 768 to 1279 (`.sx-mast-nav[data-tight]`: 5px
- * link padding and a 12px nav margin at 768; 10px padding and an 11rem search field at 1024; the normal 12px and
- * 13rem from 1280). The last describe does those three sums for the volleyball build, with the home forced to the
- * club season (tests/support/home-build.ts), so they hold whichever way the switch stands.
+ * Volleyball's seventh link, "Club season" (while the club season is its home, src/catalog/sports/home.ts; DESIGN §40),
+ * does not fit those rules: 70.59px over at 768 and 26.59px over at 1024. A row of more than six links carries
+ * `data-tight` (src/site/shell/TopNav.tsx), and globals.css draws it tighter from 768 to 1279
+ * (`.sx-mast-nav[data-tight]`: 5px link padding and a 12px nav margin at 768; 10px padding and an 11rem search field at
+ * 1024; the normal 12px and 13rem from 1280). The last describe does those three sums for the volleyball build, with
+ * the home forced to the club season (tests/support/home-build.ts), so they hold whichever way the switch stands.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

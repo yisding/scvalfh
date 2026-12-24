@@ -87,7 +87,6 @@ export interface CalendarEventRow {
   page: CalendarLink | null;
   /** The other pages the row was read from, each URL once, labelled by what it is. */
   sources: CalendarLink[];
-  inNorCal: boolean;
 }
 
 export interface CalendarMonth {
@@ -189,7 +188,6 @@ export function eventRow(e: ClubEvent): CalendarEventRow {
     results: resultsLink(e.id),
     page: pageLink(e.id),
     sources,
-    inNorCal: e.inNorCal,
   };
 }
 

@@ -5,11 +5,12 @@ import { HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../../../../catalog/sports/featur
 import { RECORD_SLASH_WORDS } from '../../../words/score-words';
 
 /**
- * /about#a11y (and `#privacy`): what the site stores, and its accessibility floor. Static. Field hockey's build has
- * a fifth stored thing, the National Hockey Festival teams a reader follows (`scvalfh.festivalTeams`, DESIGN §35);
- * the other builds have no festival pages, so nothing there ever writes it. The volleyball build has a fifth too, the
- * club teams a reader follows (`scvalfh.clubTeams`, DESIGN §41.8): a team page's Follow control writes it, and the
- * "Your teams" page removes the entries of teams with no page there. src/site/prefs/local-store.ts lists the keys. Where the league choice is seen follows the home switch (src/catalog/sports/home.ts): the home page where it is Scores, the
+ * /about#a11y (and `#privacy`): what the site stores, and its accessibility floor. Static. Field hockey's build has a
+ * fifth stored thing, the National Hockey Festival teams a reader follows (`scvalfh.festivalTeams`, DESIGN §35); the
+ * other builds have no festival pages, so nothing there ever writes it. The volleyball build has a fifth too, the club
+ * teams a reader follows (`scvalfh.clubTeams`, DESIGN §41.8): a team page's Follow control writes it, and the "Your
+ * teams" page removes the entries of teams with no page there. src/site/prefs/local-store.ts lists the keys. Where the
+ * league choice is seen follows the home switch (src/catalog/sports/home.ts): the home page where it is Scores, the
  * scores pages while `/` is the club season's home.
  */
 export function PrivacySection() {

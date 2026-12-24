@@ -11,10 +11,9 @@ import { SOURCE_LINKS } from '../../../catalog/sports/current-season';
 import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from '../../metadata/site';
 
 /**
- * The three paragraphs that used to fill the footer (DESIGN §33; docs/legal.md), kept word for word and
- * link for link so /about can carry them: where the data and each league's rules come from
- * (`SourcesProse`), exactly what is covered (`ScopeProse`, DESIGN §15.8) and the not-affiliated line
- * (`DisclaimerProse`). The footer itself now says the short version on every page.
+ * The attribution in full, for /about (docs/legal.md): where the data and each league's rules come from
+ * (`SourcesProse`), exactly what is covered (`ScopeProse`, DESIGN §24.1) and the not-affiliated line
+ * (`DisclaimerProse`). The footer says the short version on every page.
  *
  * The league and section lists are built from src/catalog/leagues/leagues.ts in config order, so they read exactly
  * "SCVAL, BVAL, PCAL and MCAL; EAL rules from the CIF Northern Section" and can never drift from the
@@ -24,7 +23,7 @@ import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from '../../metadata/site';
  * 3-1-0 points (`rules.orderScope === 'site'`: the Sunset and the three San Diego leagues,
  * DESIGN §24.5) publishes no rules at all, so it is not credited with rules either: per
  * section, "Sunset: we found no published league rules; Southern Section rules from the CIF
- * Southern Section" (what we found, not a claim that none exist: review 2026-10-06), the section
+ * Southern Section" (what we found, not a claim that none exist), the section
  * linked to the document its rules are in (SectionConfig.rulesSource). The not-affiliated line names
  * every league and every section (CIF-CCS … CIF-SS, CIF-SDS) from config.
  */
@@ -117,7 +116,7 @@ export function ScopeProse({ className }: SiteProseProps) {
  * never breaks it at its hyphen; the hyphen stays plain ASCII so copy and search still find "CIF-NCS".
  * A build that also follows a club season names that season's bodies after SI (CLUB_SEASON_BODIES:
  * volleyball's "…, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign", DESIGN §42.4, `ClubDisclaimerProse`);
- * every other build renders the JSX below, byte for byte the markup it always had (tests/ui/club-scope-text).
+ * every other build's markup is pinned byte for byte (tests/site/features/about/club-scope-text.test.ts).
  */
 export function DisclaimerProse({ className }: SiteProseProps) {
   if (CLUB_SEASON_BODIES.length > 0) return <ClubDisclaimerProse className={className} />;
@@ -144,7 +143,9 @@ export function DisclaimerProse({ className }: SiteProseProps) {
   );
 }
 
-/** `DisclaimerProse` on a build that also follows a club season: SI, then the club season's bodies, the last after "or". */
+/**
+ * `DisclaimerProse` on a build that also follows a club season: SI, then the club season's bodies, the last after "or".
+ */
 function ClubDisclaimerProse({ className }: SiteProseProps) {
   const listed: React.ReactNode[] = [
     ...LEAGUES_PROPER.map((l) => l.shortName),

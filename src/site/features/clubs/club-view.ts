@@ -3,10 +3,10 @@
  * tests/site/features/clubs/club-view.test.ts can assert it over the real files.
  *
  * What the page promises, and this module enforces:
- *   - only rows on the tracked rosters are named: a row is an affiliation, and every affiliation joined a varsity row of
- *     data/<sport>/rosters.json, or a JV row (`jvAffiliations`: the overlay's, or the school's MaxPreps JV list), at load
- *     (src/store/clubs/clubs.ts), under that row's own spelling. A JV player is marked JV wherever she is listed. A
- *     club's own roster names many more players; it is linked, never copied;
+ *   - only rows on the tracked rosters are named: a row is an affiliation, and every affiliation joined a varsity row
+ *     of data/<sport>/rosters.json, or a JV row (`jvAffiliations`: the overlay's, or the school's MaxPreps JV list), at
+ *     load (src/store/clubs/clubs.ts), under that row's own spelling. A JV player is marked JV wherever she is listed.
+ *     A club's own roster names many more players; it is linked, never copied;
  *   - every player row links the pages it rests on, each URL once.
  *
  * What a view may hold is src/site/shared/clubs/club-page.ts; the words for a tie and a source are tie-words.ts and
@@ -99,7 +99,6 @@ export function buildClubPageView(slug: string): ClubPageView | null {
   const region = REGION_WORDS[club.region].label;
   const shared = sharedProgramSource(club);
   return {
-    slug: club.slug,
     name,
     fullName: club.shortName !== null ? club.name : null,
     regionLabel: club.region === 'elsewhere' || region === club.city ? null : region,

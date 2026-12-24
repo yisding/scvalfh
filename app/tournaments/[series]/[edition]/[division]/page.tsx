@@ -9,12 +9,13 @@ import { HAS_FESTIVAL } from '../../../../../src/catalog/sports/features';
 
 /**
  * /tournaments/[series]/[edition]/[division] — one division of an edition: a live-family edition's pools, placement
- * games (where it has any) and schedule (src/site/features/tournaments/event/pages/DivisionPage.tsx, DESIGN §35, §57.2), or an archived
- * edition's champions, pool tables, games and rosters as the source printed them
- * (src/site/features/tournaments/archive/pages/ArchiveDivisionPage.tsx, DESIGN §44, §58). The static segments `schedule`, `clubs`
- * and `teams` outrank this one, and no division takes their slug (src/domain/tournaments/event-file-schema.ts
- * FESTIVAL_RESERVED_SLUGS for a live edition; tests/store/tournaments/tournaments-archive.test.ts for every archived one). Takes the
- * root OG card.
+ * games (where it has any) and schedule (src/site/features/tournaments/event/pages/DivisionPage.tsx, DESIGN §35,
+ * §57.2), or an archived edition's champions, pool tables, games and rosters as the source printed them
+ * (src/site/features/tournaments/archive/pages/ArchiveDivisionPage.tsx, DESIGN §44, §58).
+ *
+ * The static segments `schedule`, `clubs` and `teams` outrank this one, and no division takes their slug
+ * (src/domain/tournaments/event-names.ts FESTIVAL_RESERVED_SLUGS for a live edition;
+ * tests/store/tournaments/tournaments-archive.test.ts for every archived one). Takes the root OG card.
  */
 export const dynamicParams = false;
 

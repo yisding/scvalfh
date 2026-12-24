@@ -18,10 +18,9 @@ import type { TeamEloView } from './team-elo';
  */
 export interface TeamEloProps {
   elo: TeamEloView;
-  className?: string;
 }
 
-export function TeamElo({ elo, className }: TeamEloProps) {
+export function TeamElo({ elo }: TeamEloProps) {
   const { boardPlace } = elo;
   const second: { label: string; value: string } | null =
     elo.elo === null
@@ -34,7 +33,7 @@ export function TeamElo({ elo, className }: TeamEloProps) {
             ? { label: 'Provisional', value: plural(elo.games, 'game') }
             : { label: 'Counted', value: plural(elo.games, 'game') };
   return (
-    <section id="elo" aria-labelledby="elo-heading" className={['sx-section sx-target', className].filter(Boolean).join(' ')}>
+    <section id="elo" aria-labelledby="elo-heading" className="sx-section sx-target">
       <h2 id="elo-heading">Rating</h2>
       <dl className="m-0 text-body text-ink">
         <div className={FACT_ROW}>

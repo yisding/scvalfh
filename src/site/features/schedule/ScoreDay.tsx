@@ -35,26 +35,25 @@ import { teamLines } from './my-team-lines';
 /**
  * The Scores page (DESIGN §33): ONE date-driven view for `/` (app/page.tsx), `/schedule` (today's
  * Pacific date, exactly like `/`) and `/scores/[date]`. While `/` is the club season's home (volleyball's build,
- * src/catalog/sports/home.ts; DESIGN §40) the view is not `/`, and `/schedule` is today's view with the first-visit block. The view shows the selected day; the date bar
- * is the filter and the visible title, so the h1 is for screen readers only.
+ * src/catalog/sports/home.ts; DESIGN §40) the view is not `/`, and `/schedule` is today's view with the first-visit
+ * block. The view shows the selected day; the date bar is the filter and the visible title, so the h1 is for screen
+ * readers only.
  *
- * In order: the league row (league tabs, region switch, the short Updated stamp); then main + rail
- * from 768. Main: the date bar (the one sticky bar), `before` (the first-visit block of today's view: `/`, or
- * `/schedule` while `/` is the club season's home), the reader's team line, each region's groups (ScoresRegionBlock), the NorCal vs
- * SoCal games between the two regions, the day's JV games, and on today the previous and next game
- * day as plain links. The rail is the standings (ScoreRail).
+ * In order: the league row (league tabs, region switch, the short Updated stamp); then main + rail from 768. Main: the
+ * date bar (the one sticky bar), `before` (the first-visit block of today's view), the reader's team line, each
+ * region's groups (ScoresRegionBlock), the NorCal vs SoCal games between the two regions, the day's JV games, and on
+ * today the previous and next game day as plain links. The rail is the standings (ScoreRail).
  *
  * A day with no games at all: any day but today says so with the next game day linked; today (home
  * on an off day) says "No games today." and then lists the latest results and the next games, the
  * only place those two sections exist.
  *
  * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
- * src/site/features/schedule/day-behind.ts) `/` and `/schedule` (`/schedule` alone while `/` is the club season's home) open on
- * the latest game day up to the reader's, the date bar calls the reader's day "Today", and on an off day today's view
- * keeps the snapshot's day with dated words, by CSS.
+ * day-behind.ts) today's view opens on the latest game day up to the reader's, the date bar calls the reader's day
+ * "Today", and on an off day today's view keeps the snapshot's day with dated words, by CSS.
  *
- * No game is marked live: the data is refreshed once or twice a day, so a game the source had in progress at the
- * last refresh is a row like any other still to play, with its start time (src/site/shared/games/row-parts.tsx rowState).
+ * No game is marked live: the data is refreshed once or twice a day, so a game the source had in progress at the last
+ * refresh is a row like any other still to play, with its start time (src/site/shared/games/row-parts.tsx rowState).
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and nothing
  * here reads search params. The reader's pin and league live in the browser: the scope stylesheet and
@@ -124,8 +123,8 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const fixtureLeagues = leagues
     .map((league) => ({ league, rows: fixtures.filter((f) => f.league === league.id) }))
     .filter((block) => block.rows.length > 0);
-  // The day's JV games, after everything varsity (src/store/levels/jv.ts), apart from every varsity count; one block per region,
-  // and inside it one slice per league of the region, so a league tab filters JV as it filters varsity.
+  // The day's JV games, after everything varsity (src/store/levels/jv.ts), apart from every varsity count; one block
+  // per region, and inside it one slice per league of the region, so a league tab filters JV as it filters varsity.
   const jvBlocks = REGIONS.map((region) => ({
     region: region.id,
     shortName: region.shortName,
@@ -135,8 +134,8 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
       .filter((league) => league.region === region.id)
       .map((league) => ({ league, view: buildDayJvView(date, region.id, league.id) })),
   })).filter((block) => block.view.rows.length > 0);
-  // The day's freshman games, after the JV's (src/store/levels/freshman.ts: girls soccer and boys basketball, whose leagues
-  // are all NorCal), with one slice per league as the JV block has.
+  // The day's freshman games, after the JV's (src/store/levels/freshman.ts: girls soccer and boys basketball, whose
+  // leagues are all NorCal), with one slice per league as the JV block has.
   const freshmanDay = buildDayFreshmanView(date);
   const freshmanLeagues = leagues.map((league) => ({ league, view: buildDayFreshmanView(date, league.id) }));
 

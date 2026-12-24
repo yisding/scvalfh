@@ -75,7 +75,8 @@ function ccsPlace(game: Game, link: BracketLink): BracketPlace | null {
     const card = round.cards.find((c) => c.kind === 'game' && c.game.contestId === game.contestId);
     const seeds = card?.kind === 'game' && card.seeds.away !== null && card.seeds.home !== null ? ` · ${card.seeds.away} v ${card.seeds.home}` : '';
     const label = round.key === 'other' ? path.name : `${path.name} ${singular(round.name)}${seeds}`;
-    // Score first, then a lone W (src/domain/postseason/game-winner.ts winnerOf), so the words agree with the side the bracket advances.
+    // Score first, then a lone W (src/domain/postseason/game-winner.ts winnerOf), so the words agree with the side the
+    // bracket advances.
     const winner = winnerOf(game);
     const later: BracketRound | undefined = path.rounds[r + 1];
     // The division's final, once it has a winner: the line of a team that went out earlier ends with it.

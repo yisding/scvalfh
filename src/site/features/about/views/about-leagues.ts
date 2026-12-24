@@ -11,8 +11,8 @@ export interface AboutLeagues {
   leagues: LeagueSummary[];
   /**
    * The leagues proper, and the groups of independents (the LA independents, DESIGN §24.10): a sentence about league
-   * rules speaks for the first only; a group's table is this site's count of the independents' games against each other,
-   * and its card says so.
+   * rules speaks for the first only; a group's table is this site's count of the independents' games against each
+   * other, and its card says so.
    */
   tabled: LeagueSummary[];
   independentGroups: LeagueSummary[];
@@ -60,8 +60,8 @@ export function leagueRef(summary: Pick<LeagueSummary, 'id' | 'name' | 'shortNam
 }
 
 /**
- * The league whose by-laws are quoted verbatim (src/site/features/about/LeagueRules.tsx): the one on the legacy matcher
- * (SCVAL, the site's original league, whose quotations predate the generated sections and are golden-gated).
+ * The league whose by-laws are quoted verbatim (LeagueRules.tsx `QuotedRules`): SCVAL, the one league on the 'legacy'
+ * matcher. Every other league's section is generated from its config.
  */
 export function isQuotedLeague(league: LeagueConfig): boolean {
   return league.rules.matcher === 'legacy';

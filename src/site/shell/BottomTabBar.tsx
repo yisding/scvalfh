@@ -10,25 +10,8 @@ import { navLeagueHrefs } from './nav-league-hrefs';
 import { MORE_LEAD, MORE_LINKS, TABS } from './nav-links';
 
 /**
- * The phone bar (DESIGN §33): four text tabs, the same sections in the same order as the start of the header nav, and a
- * More sheet (MoreMenu.tsx) for the rest (nav-links.ts). No icons. The wordmark is Home, and the home page lights the
- * cell whose page it is (src/catalog/sports/home.ts homeExact): the Scores cell where home is the Scores page, the More
- * cell where it is the club season's hub, whose row leads the sheet.
- *
- * The bar is 52px tall plus the safe-area inset, on the page colour (it is not a band). Each cell is as wide as its word
- * plus an equal share of the spare width; the labels are measured (tests/site/shell/tab-labels.test.ts): none truncates
- * at any supported width or text size. The current tab carries `aria-current` (NavLink.tsx), a 3px accent bar on the
- * cell's top edge AND a 700 label, never colour alone.
- *
- * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#<date>`,
- * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; DESIGN §15.3); the static HTML keeps the index
- * hrefs. Scores opens on the latest results, not on the top of a season-long list: its href carries the date as a
- * fragment (scoresHrefs). The header's Scores link stays plain `/schedule`.
- */
-
-/**
- * The Scores tab's landing date, across every league or within one (src/store/season/games
- * getScoresLandingDate, which ScheduleList also reads). Each day on /schedule's calendar
+ * The Scores tab's landing date, across every league or within one (`getScoresLandingDate`, which
+ * ScheduleList also reads). Each day on /schedule's calendar
  * (src/site/features/schedule/SeasonCalendar.tsx) and each date group on /schedule/<id>
  * (src/site/features/schedule/ScheduleList.tsx) carries its date key as its `id`.
  */
@@ -57,6 +40,22 @@ export interface BottomTabBarProps {
   teamNames?: Readonly<Record<TeamSlug, string>>;
 }
 
+/**
+ * The phone bar (DESIGN §33): four text tabs, the same sections in the same order as the start of the header nav, and a
+ * More sheet (MoreMenu.tsx) for the rest (nav-links.ts). No icons. The wordmark is Home, and the home page lights the
+ * cell whose page it is (src/catalog/sports/home.ts homeExact): the Scores cell where home is the Scores page, the More
+ * cell where it is the club season's hub, whose row leads the sheet.
+ *
+ * The bar is 52px tall plus the safe-area inset, on the page colour (it is not a band). Each cell is as wide as its
+ * word plus an equal share of the spare width; the labels are measured (tests/site/shell/tab-labels.test.ts): none
+ * truncates at any supported width or text size. The current tab carries `aria-current` (NavLink.tsx), a 3px accent bar
+ * on the cell's top edge AND a 700 label, never colour alone.
+ *
+ * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#<date>`,
+ * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; DESIGN §15.3); the static HTML keeps the
+ * index hrefs. Scores opens on the latest results, not on the top of a season-long list: its href carries the date as a
+ * fragment (scoresHrefs). The header's Scores link stays plain `/schedule`.
+ */
 export function BottomTabBar({ slugLeague, teamNames }: BottomTabBarProps) {
   const hrefs = navLeagueHrefs();
   const scores = scoresHrefs();

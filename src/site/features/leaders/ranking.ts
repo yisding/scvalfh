@@ -62,9 +62,8 @@ export function qualifyingMinimum(gamesPlayed: readonly number[]): { min: number
 
 /**
  * The median team's counted games at which the Elo board's minimum starts: below it the board ranks every rated
- * team (owner decision, 2026-12-03; raised from 4 to 6, 2026-12-11). Until most teams have six games against covered teams, a team that opens
- * against schools outside the leagues (Riordan, St. Ignatius and Mitty in basketball's first weeks) would otherwise
- * drop off the board while it holds one of the highest ratings.
+ * team. A team that opens against schools outside the leagues (Riordan, St. Ignatius and Mitty in
+ * basketball's first weeks) would otherwise drop off the board while it holds one of the highest ratings.
  */
 export const ELO_MINIMUM_FROM_MEDIAN = 6;
 

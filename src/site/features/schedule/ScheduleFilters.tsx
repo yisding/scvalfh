@@ -25,8 +25,9 @@ import { applyFilters } from './filter-dom';
  * (`#2026-09-24`) have it. Active filters echo back as removable chips and the live count is announced, so a filtered
  * list never looks like the whole season.
  *
- * Being a client module it imports nothing that reaches the registry or the league config (tests/architecture/client-boundary.test.ts): the page hands it
- * the league's divisions (`[]`, so no division `<select>`, for a single-division league) and teams as plain data.
+ * Being a client module it imports nothing that reaches the registry or the league config
+ * (tests/architecture/client-boundary.test.ts): the page hands it the league's divisions (`[]`, so no division
+ * `<select>`, for a single-division league) and teams as plain data.
  */
 export interface ScheduleFiltersProps {
   /** The league's teams, for the native `<select>`. `divisionLabel` is null in a one-table league. */
@@ -36,7 +37,6 @@ export interface ScheduleFiltersProps {
   counts: ScheduleCounts;
   /** The id of the element that holds the `[data-game]` items. */
   listId: string;
-  className?: string;
 }
 
 interface Option<T extends string> {
@@ -111,7 +111,6 @@ interface PanelProps {
   update?: (patch: Partial<FilterState>) => void;
   /** The count line, where focus lands once the last filter chip is removed. */
   countRef?: React.Ref<HTMLParagraphElement>;
-  className?: string;
 }
 
 function byName<T extends { name: string }>(rows: readonly T[]): T[] {
@@ -131,7 +130,6 @@ function FiltersPanel({
   moreActive,
   update,
   countRef,
-  className,
 }: PanelProps) {
   const inert = !update;
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -166,7 +164,7 @@ function FiltersPanel({
 
   return (
     // Screen-only: on paper the list is what is printed, not the controls that filter it.
-    <div className={['sx-print-hide flex flex-1 flex-wrap items-center gap-2', className].filter(Boolean).join(' ')}>
+    <div className="sx-print-hide flex flex-1 flex-wrap items-center gap-2">
       {/* Native selects, each named by its first option. A disabled select (the static fallback,
           which is all a reader without JavaScript ever sees) LOOKS disabled. */}
       <label className="min-w-0">
@@ -278,10 +276,9 @@ export function ScheduleFiltersFallback({
   teams,
   divisions,
   counts,
-  className,
-}: Pick<ScheduleFiltersProps, 'teams' | 'divisions' | 'counts' | 'className'>) {
+}: Pick<ScheduleFiltersProps, 'teams' | 'divisions' | 'counts'>) {
   return (
-    <div className={['min-w-0 flex-1', className].filter(Boolean).join(' ')}>
+    <div className="min-w-0 flex-1">
       <FiltersPanel
         teams={teams}
         divisions={divisions}
@@ -301,7 +298,7 @@ export function ScheduleFiltersFallback({
   );
 }
 
-export function ScheduleFilters({ teams, divisions, counts, listId, className }: ScheduleFiltersProps) {
+export function ScheduleFilters({ teams, divisions, counts, listId }: ScheduleFiltersProps) {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [visible, setVisible] = useState<number>(counts.total);
   // A removed chip's button unmounts under the keyboard, which would drop focus to <body>. The
@@ -363,7 +360,7 @@ export function ScheduleFilters({ teams, divisions, counts, listId, className }:
   }, [chips.length]);
 
   return (
-    <div className={['min-w-0 flex-1', className].filter(Boolean).join(' ')}>
+    <div className="min-w-0 flex-1">
       {/* Team and division stay in the row; game type and status sit behind one disclosure.
           Whatever is active echoes back as removable buttons below, so a filtered list can never
           look like the whole season. Nothing here is sticky: the date strip is the sticky bar. */}

@@ -1,7 +1,7 @@
 /**
- * Everything /playoffs decides, read from the store and config: the CCS bracket, whether the seeding meeting is over, each
- * league's block, and the sentences that turn on them. pages/PlayoffsPage.tsx draws it, and its metadata takes its words
- * from the same model, so a description never says "bracket" over a page that has none.
+ * Everything /playoffs decides, read from the store and config: the CCS bracket, whether the seeding meeting is over,
+ * each league's block, and the sentences that turn on them. pages/PlayoffsPage.tsx draws it, and its metadata takes its
+ * words from the same model, so a description never says "bracket" over a page that has none.
  *
  * "Today" is `getToday()` (`snapshot.fetchedAt` in Pacific), never `Date.now()`.
  */
@@ -60,7 +60,9 @@ export interface CcsPostseason {
 
 export interface PlayoffsPageModel {
   description: string;
-  /** The league row's targets: every league has a section on this page (DESIGN §32.2), a league tournament's included. */
+  /**
+   * The league row's targets: every league has a section on this page (DESIGN §32.2), a league tournament's included.
+   */
   hrefs: Record<string, string>;
   /** The leagues whose postseason is their own tournament (MCAL's; the VAL's). */
   tournamentLeagues: LeagueSummary[];
@@ -112,7 +114,7 @@ function ccsPostseason(playoffs: CcsPlayoffs): CcsPostseason {
       today < seedingDay
         ? `Ordered by league ${orderedBy}; nothing here is official until ${meeting}.`
         : `Ordered by league ${orderedBy}. CCS seeded the field on ${meeting}; results update twice a day.`,
-    // DESIGN §3.8 item 8: the paragraph is the sport's CCS config's, verbatim.
+    // The paragraph is the sport's CCS config's, verbatim.
     atLarge: met || leagues.every((l) => l.pictureNote !== null) ? null : requireCcs().atLargeParagraph,
     keyDates: {
       ccs: keyDates,

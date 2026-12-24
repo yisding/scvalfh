@@ -102,7 +102,8 @@ describe('params (app/game/[id]/page.tsx and opengraph-image.tsx via game-view.t
       expect(L.d.getGameBySlug(game.slug!)?.contestId, `src/store/season/games.ts getGameBySlug ${game.slug}`).toBe(game.contestId);
       // The id, the URL before slugs, is no page: it is the game's alias. (The corpus is a pipeline run with no
       // previous snapshot, where nothing says a game was NOT published at its id, so each keeps it reachable:
-      // src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf. tests/refresh/game-aliases.test.ts follows the committed files' aliases.)
+      // src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf. tests/refresh/game-aliases.test.ts follows the committed
+      // files' aliases.)
       expect(params.has(L.ids.gameIdToParam(game.contestId)), `src/site/features/game/game-view.ts ${game.contestId}`).toBe(false);
       // (A schedule-only game is not stored, so it has none: proxy.ts sends its old official- URL to its slug.)
       if (game.contestId !== `official:${game.slug}`) {
@@ -216,13 +217,13 @@ describe('si.com source line and the conflict block (src/site/features/game/Game
 });
 
 describe('the cross-check paragraph under Elsewhere (src/site/features/game/GameSources.tsx GameElsewhere)', () => {
-  /** The paragraph as every fixture-backed league and every non-league final has always printed it. */
+  /** The paragraph as every fixture-backed league and every non-league final prints it. */
   const FIXTURE_BACKED =
     'Scores come from MaxPreps and are cross-checked against High School on SI (si.com). When MaxPreps has no result for an official league game, or its row is clearly wrong, we publish si.com’s score and mark it; when both have a score and disagree, we publish MaxPreps’ and show the disagreement rather than choosing quietly.';
 
   it('is unchanged, as the whole paragraph, on a counted final of each fixture-backed league and on a non-league final', async () => {
-    // DESIGN §33: method text lives on /about, so the game PAGE no longer prints the paragraph (it links
-    // "About this data" once, in Details). The wording is still GameElsewhere's, whole, for every such game.
+    // DESIGN §33: method text lives on /about, so the game PAGE does not print the paragraph (it links
+    // "About this data" once, in Details). The wording is GameElsewhere's, whole, for every such game.
     const { GameElsewhere } = await import('../../../../src/site/features/game/GameSources');
     const nonLeague = L.d.getGames({ status: 'final' }).find((g) => g.countsFor === null && g.postseason === null)!;
     const games: Array<[string, Game]> = [
@@ -278,16 +279,16 @@ describe('MCAL postseason note and superseded aliases (corpus copy)', () => {
     tournament = oneGoal;
     target = snap.games.find((g) => g.countsFor !== null && !g.contestId.startsWith('sblive:') && mcalIds.has(g.home.teamId ?? ''))!;
     snap.supersededGames = { [SUPERSEDED]: target.contestId, 'cifsds:alpha-at-beta': target.contestId };
-    // …and, as the pipeline run that recorded them would have left it (src/ingest/pipeline/steps/assemble-step.ts gameUrlsOf):
-    // the superseded ids' legacy params, and the game's own, are its aliases.
+    // …and, as the pipeline run that recorded them would have left it (src/ingest/pipeline/steps/assemble-step.ts
+    // gameUrlsOf): the superseded ids' legacy params, and the game's own, are its aliases.
     target.aliases = ['cifsds-alpha-at-beta', 'sblive-999999', target.contestId].sort();
     // A level non-league final MaxPreps flags W/L (the Gilroy–University shape): a single meeting.
     const pairKey = (g: Game) => [g.home.slug ?? g.home.name, g.away.slug ?? g.away.name].sort().join('|');
     const pairs = new Map<string, number>();
     for (const g of snap.games) pairs.set(pairKey(g), (pairs.get(pairKey(g)) ?? 0) + 1);
-    // Every opponent in the corpus that was not one of the 49 was a San Diego school, and all of them are
-    // registry teams now (99): one single-meeting non-league final gets an away side from outside the
-    // registry, so the corpus copy has a game against a non-member again.
+    // Every opponent in the corpus that is not one of its 49 teams is a San Diego school, and all of them are
+    // registry teams: one single-meeting non-league final gets an away side from outside the
+    // registry, so the corpus copy has a game against a non-member.
     const outside = snap.games.find(
       (g) =>
         g.status === 'final' &&
@@ -441,7 +442,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
     expect(C.m.gameKicker(model)).not.toContain('SO');
   });
 
-  it('the D24 sentence names the San Diego Section and its shootout (src/site/features/game/GameSources.tsx)', async () => {
+  it('the sentence on level scores names the San Diego Section and its shootout (src/site/features/game/GameSources.tsx)', async () => {
     const { GameElsewhere } = await import('../../../../src/site/features/game/GameSources');
     const html = renderToStaticMarkup(createElement(GameElsewhere, { model: C.m.buildGameViewOf(shootoutWin.contestId)! }));
     expect(textOf(html)).toContain(
@@ -523,7 +524,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
 });
 
 describe('the game page after the refresh (DESIGN §33; app/game/[id]/page.tsx, ScoreBoard.tsx, GameDetails.tsx)', () => {
-  it('has exactly one h1, visible, holding both sides; the status is its own line; nothing legacy', async () => {
+  it('has exactly one h1, visible, holding both sides; the status is its own line; no other block', async () => {
     const game = counted('scval');
     const html = await L.renderPage(L.ids.gameIdToParam(game.contestId));
     const h1s = html.match(/<h1\b[^>]*>/g) ?? [];
@@ -555,7 +556,7 @@ describe('the game page after the refresh (DESIGN §33; app/game/[id]/page.tsx, 
     expect(html).toContain(`href="/standings/scval#${game.countsFor}"`);
   });
 
-  it('Details carries every off-site link a list row used to offer, and Report an error', async () => {
+  it('Details carries the game’s off-site links and Report an error', async () => {
     const { GameDetails } = await import('../../../../src/site/features/game/GameDetails');
     const game = L.d.getGames().find((g) => g.urls.maxpreps && g.home.slug && g.away.slug)!;
     const html = renderToStaticMarkup(createElement(GameDetails, { model: L.m.buildGameViewOf(game.contestId)! }));

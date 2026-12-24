@@ -21,7 +21,8 @@ const SCHOOL_SITES_WORD = numberWord(JV_SCHOOL_SITES.length).replace(/^./, (c) =
  */
 export function JvSection({ jv }: { jv: AboutJv }) {
   const { school, file, uncounted, shown, merge, corrections, rosters } = jv;
-  // The league's own JV schedule, where its document sets the JV round (src/domain/levels/jv-official.ts): SCVAL basketball.
+  // The league's own JV schedule, where its document sets the JV round (src/domain/levels/jv-official.ts): SCVAL
+  // basketball.
   const official = getJvOfficialMerge();
   const byRecord = LEAGUES.every((l) => ordersByRecord(l.rules));
   return (

@@ -1,8 +1,9 @@
 /**
- * `src/site/features/leaders/leaders-view.ts` and the /leaders page over the COMMITTED data: the rules that must hold for
- * whatever the scheduled refresh writes. A player's number is the one in their team's player stats and a school's
- * record the one in its standings row; every board ranks with shared places inside its own region; the page draws
- * every row the view lists. Exact outcomes are tests/site/features/leaders/leaders-view.test.ts', over synthetic games and stats.
+ * `src/site/features/leaders/leaders-view.ts` and the /leaders page over the COMMITTED data: the rules that must hold
+ * for whatever the scheduled refresh writes. A player's number is the one in their team's player stats and a school's
+ * record the one in its standings row; every board ranks with shared places inside its own region; the page draws every
+ * row the view lists. Exact outcomes are tests/site/features/leaders/leaders-view.test.ts', over synthetic games and
+ * stats.
  *
  * Nothing here names a team, a count or a date of one season, and nothing needs a board to have rows: before the
  * first results, or before any coach has entered a stat, every loop passes over what there is.

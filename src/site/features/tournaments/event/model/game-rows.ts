@@ -1,6 +1,6 @@
 /**
- * A game as a neutral row, and rows by venue day and start time; the latest slot with a result and the next one up, from
- * the file's statuses and never the clock.
+ * A game as a neutral row, and rows by venue day and start time; the latest slot with a result and the next one up,
+ * from the file's statuses and never the clock.
  */
 import type { FestivalFile, FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
 import { festivalSlots } from '../../../../../domain/tournaments/event-slots';
@@ -14,19 +14,11 @@ import { SHOOTOUT_WORDS, gameTeamSlugs, isShootoutTie, sidesOf } from './sides';
 
 export interface GameRowModel {
   key: number;
-  /** 'P9', 'B3'. */
-  number: string;
-  kind: FestivalGame['kind'];
   status: FestivalGame['status'];
-  startUtc: string;
   /** '8:00 AM' (ET). */
   time: string;
   /** 'Field 7', without the site (in a two-site event the site is in `note`). */
   field: string;
-  divisionSlug: string;
-  divisionShort: string;
-  /** 'Pool K', or null for a placement or crossover game. */
-  poolName: string | null;
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
   statusWords: string;
@@ -73,15 +65,9 @@ export function gameRow(m: EventModel, game: FestivalGame): GameRowModel {
     .join(' · ');
   return {
     key: game.key,
-    number: game.number,
-    kind: game.kind,
     status: game.status,
-    startUtc: game.startUtc,
     time: clockET(game.startUtc),
     field: field?.name ?? fieldName(m, game.fieldId),
-    divisionSlug: division.slug,
-    divisionShort: division.short,
-    poolName,
     sides,
     statusWords: game.status === 'final' ? 'Final' : game.status === 'live' ? 'Live' : '',
     note,

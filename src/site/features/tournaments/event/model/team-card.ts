@@ -1,6 +1,6 @@
 /**
- * A team's card: its record, its place, its last result and next game, and whether more games are ahead that the feed has
- * not put it in yet. The hub, the club pages and the clubs list print it.
+ * A team's card: its record, its place, its last result and next game, and whether more games are ahead that the feed
+ * has not put it in yet. The hub, the club pages and the clubs list print it.
  */
 import { recordString } from '../../../../../domain/games/record-words';
 import type { QualifyModel } from './qualify-model';
@@ -32,8 +32,8 @@ export interface TeamCardModel {
    */
   fedAhead: string | null;
   /**
-   * At a qualifier (the NITQ's), whether the team has gone on to the NIT (src/site/features/tournaments/event/qualify-view.ts
-   * `cardOf` fills it); null at any other event.
+   * At a qualifier (the NITQ's), whether the team has gone on to the NIT
+   * (src/site/features/tournaments/event/qualify-view.ts `cardOf` fills it); null at any other event.
    */
   qualify?: QualifyModel | null;
 }

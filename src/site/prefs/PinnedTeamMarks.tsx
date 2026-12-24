@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 import { PINNED_TEAM_ATTR } from './pinned-team-script';
-
 import { usePinnedTeam } from './use-pinned-team';
 
 /**
@@ -13,17 +12,15 @@ import { usePinnedTeam } from './use-pinned-team';
  * Pass one is the inline <head> script (src/site/prefs/pinned-team-script.ts), which is the only
  * thing that can mark a row before the first paint — but it hangs off `DOMContentLoaded`, which
  * fires once per document. Tapping Standings in the bottom tab bar is an RSC navigation, not a new
- * document, so on the primary phone journey the rows arrived unmarked: both the 2px accent rule and
- * the visually hidden "your team" note were simply absent
+ * document, so on the primary phone journey the rows would arrive unmarked, with neither the star nor
+ * the visually hidden "your team" note
  * (node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md — "Scripts
  * inserted via DOM updates don't execute in the browser").
  *
  * It renders NOTHING. It lives in the root layout beside the nav, which is already a client module,
  * and it owns one attribute on elements the server rendered — never a class, so it never touches
- * an element's own className (the home card's literal `.sx-pinned`, its utilities). The <html>
- * pin flag the home card's height floor keys on is `data-pin`, which the prefs head script stamps
- * from the 49-slug registry map and `use-pinned-team` keeps in step on pin and unpin, so nothing
- * here touches <html>.
+ * an element's own className. The pin flag on <html>, `data-pin`, is the prefs head script's, and
+ * `use-pinned-team` keeps it in step on pin and unpin, so nothing here touches <html>.
  *
  * Keyed on `pathname` as well as the slug because the tables are different DOM on every route, and
  * gated on `ready` so the hydrating render — where the store still reports "nothing pinned" — never

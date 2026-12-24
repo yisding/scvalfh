@@ -1,6 +1,6 @@
 /**
- * The strings a game's page, its metadata and its OG card share, composed once so they cannot drift: the title, the recap,
- * the description and the card's kicker.
+ * The strings a game's page, its metadata and its OG card share, composed once so they cannot drift: the title, the
+ * recap, the description and the card's kicker.
  */
 
 import { leagueSportWords } from '../../../catalog/leagues/league-names';
@@ -64,7 +64,10 @@ export function gameRecap(model: GameModel): string | null {
   return resultSentence(model.game, contextNoun(model));
 }
 
-/** The `<meta name="description">` and the OG description: `… in <League name> girls varsity field hockey, Fall 2026` (SEASON_DISPLAY). */
+/**
+ * The `<meta name="description">` and the OG description: `… in <League name> girls varsity field hockey, Fall 2026`
+ * (SEASON_DISPLAY).
+ */
 export function gameDescription(model: GameModel): string {
   const { game, display, away, home, league } = model;
   const context = contextNoun(model);

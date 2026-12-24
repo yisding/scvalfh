@@ -47,7 +47,10 @@ export function LevelSeasonSeries({ level, model, className }: { level: Level; m
 
 const BUTTONS: ReadonlySet<string> = new Set(['Directions', 'NFHS stream', 'Hudl TV']);
 
-/** DETAILS: the address and Directions, what the game counts for, the game's pages, the two teams' sections, Report an error. */
+/**
+ * DETAILS: the address and Directions, what the game counts for, the game's pages, the two teams' sections, Report an
+ * error.
+ */
 export function LevelGameDetails({ level, model, className }: { level: Level; model: LevelGameModel; className?: string }) {
   const { game, countsAs } = model;
   const address = gameAddress(game)?.address ?? null;

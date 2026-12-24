@@ -17,7 +17,8 @@ function BoxLine({ side }: { side: MatchSideView }) {
         {side.slot ? <span className="text-cell font-normal text-ink-2">{side.slot}</span> : null}{' '}
         {side.team ? (
           <span className="min-w-0 wrap-anywhere">
-            {/* 24px tall at least: a seat with no source line holds the link alone (WCAG 2.2 SC 2.5.8). The name wraps, as in the tables. */}
+            {/* 24px tall at least: a seat with no source line holds the link alone (WCAG 2.2 SC 2.5.8). The name wraps,
+                as in the tables. */}
             <TeamName team={side.team} className="sx-link inline-block max-w-full min-h-6 align-top" />
           </span>
         ) : (
@@ -33,7 +34,8 @@ function BoxLine({ side }: { side: MatchSideView }) {
  * A bracket in columns, as the tracking labels draw it: a match fed by another match of the bracket sits one column to
  * its right. Each box: the match, its time and court, then each seat's source over its team and sets won, the set
  * points under. Columns stack on a phone and sit two to a row from 1024px, in play order either way: the festival's
- * placement bracket's layout (src/site/features/tournaments/event/PlacementBracket.tsx), so the shared stylesheet gains no rule.
+ * placement bracket's layout (src/site/features/tournaments/event/PlacementBracket.tsx), so the shared stylesheet gains
+ * no rule.
  */
 export function LeagueBracket({ bracket, label }: { bracket: BracketView; label: string }) {
   if (bracket.columns.length === 0) return <p className="sx-empty mt-2 max-w-prose">No match of this bracket is posted.</p>;

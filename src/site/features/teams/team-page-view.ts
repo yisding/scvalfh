@@ -1,7 +1,7 @@
 /**
- * What /teams/[slug] shows around the team's season (team-view.ts): the one schedule and the division's table, last season's
- * row, the rosters, the JV and freshman games, the player stats, and the page's own words (its metadata, the postseason
- * section's heading).
+ * What /teams/[slug] shows around the team's season (team-view.ts): the one schedule and the division's table, last
+ * season's row, the rosters, the JV and freshman games, the player stats, and the page's own words (its metadata, the
+ * postseason section's heading).
  */
 
 import type { Metadata } from 'next';
@@ -73,7 +73,10 @@ export function postseasonKicker(view: TeamPageView): string {
   }
 }
 
-/** The meta description's last words: the kicker, except for the Sunset and the LA independents, whose postseason is the Tournament of Champions. */
+/**
+ * The meta description's last words: the kicker, except for the Sunset and the LA independents, whose postseason is the
+ * Tournament of Champions.
+ */
 function postseasonDescription(view: TeamPageView): string {
   return view.league.postseasonKind === 'no-postseason' ? 'the Tournament of Champions' : postseasonKicker(view);
 }
@@ -113,11 +116,15 @@ export interface TeamPageParts {
   rosterCount: number;
   /** The school's JV games, listed apart from every varsity count. */
   jv: TeamJvView | null;
-  /** Its JV place, when its division's JV table is shown (src/domain/levels/jv-standings.ts), and that table's anchor. */
+  /**
+   * Its JV place, when its division's JV table is shown (src/domain/levels/jv-standings.ts), and that table's anchor.
+   */
   jvStanding: { line: string | null; href: string } | null;
   /** The school's JV roster, or null when no source lists its JV players (the section is left out). */
   jvRoster: LevelRosterView | null;
-  /** The school's freshman games, or null in a build without the level or with none listed (the section is left out). */
+  /**
+   * The school's freshman games, or null in a build without the level or with none listed (the section is left out).
+   */
   freshman: TeamLevelView | null;
   /** Its freshman roster, less the varsity and JV players above it; null where no source lists its freshman players. */
   freshmanRoster: LevelRosterView | null;

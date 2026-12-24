@@ -1,8 +1,8 @@
 /**
- * A club team's season page (`/clubs/<club>/<season>/<team>`) as words and links: for each event of the season the team is
- * in, its standing in each age group and its matches by day, then its roster (team-season-roster.ts). A team page links
- * its age groups' pages, its club's page and each opponent that has a page. A round whose results are not public gives a
- * sentence and no match. The page's title and description name no player.
+ * A club team's season page (`/clubs/<club>/<season>/<team>`) as words and links: for each event of the season the team
+ * is in, its standing in each age group and its matches by day, then its roster (team-season-roster.ts). A team page
+ * links its age groups' pages, its club's page and each opponent that has a page. A round whose results are not public
+ * gives a sentence and no match. The page's title and description name no player.
  *
  * Held by tests/site/features/club-season/{club-league,club-league-states,club-withheld}.test.ts.
  */
@@ -76,7 +76,7 @@ export interface TeamStandingView {
   name: string;
   /** 'Place 3 of 128 · 1341.75 points', or why there is none. */
   line: string;
-  rounds: { key: string; name: string; finish: string | null; score: string | null }[];
+  rounds: { name: string; finish: string | null; score: string | null }[];
 }
 
 /** One event of the team's season: its standing and its matches. */
@@ -104,7 +104,6 @@ export interface TeamView {
   club: { name: string; href: string };
   /** Its events' names, joined: 'NCVA Girls Power League 2025-26'. */
   event: string;
-  season: string;
   /** The earliest read of its events' files. */
   stamp: string;
   ageGroups: { name: string; href: string }[];
@@ -114,14 +113,19 @@ export interface TeamView {
   /** Whether any match of the team is held back (a round whose results are not public). */
   anyHidden: boolean;
   hasStanding: boolean;
-  /** The tracked players whose club links cite the team: the rows of `roster` with a school, and the club page's list. */
+  /**
+   * The tracked players whose club links cite the team: the rows of `roster` with a school, and the club page's list.
+   */
   players: TeamPlayerView[];
   /** The team's roster: every player the league roster names, and `players`. */
   roster: TeamRosterView;
   /** 'varsity rosters and JV lists' */
   rosters: string;
   canonical: string;
-  /** The team's slugs, the current one first, then its former ones: what a follow list stores (src/site/features/club-season/follow). */
+  /**
+   * The team's slugs, the current one first, then its former ones: what a follow list stores
+   * (src/site/features/club-season/follow).
+   */
   aliases: string[];
 }
 
@@ -161,7 +165,6 @@ export function buildTeamView(clubSlug: string, season: string, teamSlug: string
     name: teamTitle(found, season),
     club: { name: clubDisplayName(club), href: `/clubs/${club.slug}` },
     event: events.map((e) => e.event).join(' and '),
-    season,
     stamp: stampLine([...found.map((f) => f.entry.file.fetchedAt)].sort()[0]),
     ageGroups,
     events,

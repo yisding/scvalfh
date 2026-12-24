@@ -36,7 +36,6 @@ export interface ClubSiblingModel {
 }
 
 export interface ClubViewModel {
-  slug: string;
   name: string;
   /** Its hometown ('Fremont, Calif.'), else this site's region for it ('San Francisco'). */
   region: string | null;
@@ -50,7 +49,7 @@ export interface ClubViewModel {
   curated: boolean;
   site: { name: string; href: string } | null;
   /**
-   * The event's other clubs that are the same club on this site (spec §3: USA Field Hockey lists HTC's East Coast
+   * The event's other clubs that are the same club on this site (USA Field Hockey lists HTC's East Coast
    * U16 team and its California U19 team as two clubs, "HTC" and "HTC CA", and so does national-clubs.json). Each
    * page links the other, California first, with the divisions so a reader can tell them apart.
    */
@@ -119,7 +118,6 @@ export function buildClubView(slug: string, m: EventModel, site: SiteClubLookup 
   const games = m.file.games.filter((g) => clubTeamOf(g) !== undefined);
   const schedule = byDayAndSlot(games, (g) => teamGame(m, g, clubTeamOf(g)!));
   return {
-    slug,
     name: club.name,
     ...clubProfile(club, info),
     california: club.california,

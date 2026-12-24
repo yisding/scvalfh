@@ -20,23 +20,19 @@ import {
 } from './bracket-model';
 
 /**
- * One published CCS bracket path (spec §5.6), drawn by the shared drawer (Bracket.tsx): round columns
+ * One published CCS bracket path (DESIGN §31.3), drawn by the shared drawer (Bracket.tsx): round columns
  * joined by connectors from 1024px, one round at a time below that.
  *
- * Every cell carries its seeds once the owner file names them (bracket-model.ts). A cell always shows
- * where its game stands: a final its two scores, a game
- * to come its start time (with the weekday when it is not on the round's day); under an unplayed
- * game, where it is played (MaxPreps' location without its leading "@ ") and the `Tickets` and
- * `NFHS stream` links from the game's own urls, outside the cell's game link because an anchor cannot
- * hold another. A place no game fills yet names its seeds, or the two teams that can reach it
- * ("Willow Glen or Homestead"), or `TBD`; it has no link, since there is no game yet. The winner's
- * line is bold and the other grey; there is no winner bar and no star.
+ * Every cell carries its seeds once the owner file names them (bracket-model.ts). A cell always shows where its game
+ * stands: a final its two scores, a game to come its start time (with the weekday when it is not on the round's day);
+ * under an unplayed game, where it is played (MaxPreps' location without its leading "@ ") and the `Tickets` and
+ * `NFHS stream` links from the game's own urls, outside the cell's game link because an anchor cannot hold another. A
+ * place no game fills yet names its seeds, or the two teams that can reach it ("Willow Glen or Homestead"), or `TBD`;
+ * it has no link, since there is no game yet. The winner's line is bold and the other grey; there is no winner bar and
+ * no star.
  */
 export interface PlayoffBracketProps {
   path: BracketPath;
-  /** @deprecated A round's heading is an h3 (the drawer's). Ignored. */
-  headingLevel?: 'h3' | 'h4';
-  className?: string;
 }
 
 /** 'Quarterfinal' from 'Quarterfinals'; a dated round keeps its date. */
@@ -180,9 +176,9 @@ export function playoffBracketRounds(path: BracketPath): BracketRoundModel[] {
   }));
 }
 
-export function PlayoffBracket({ path, className }: PlayoffBracketProps) {
+export function PlayoffBracket({ path }: PlayoffBracketProps) {
   if (path.rounds.length === 0) return null;
-  return <Bracket rounds={playoffBracketRounds(path)} label={`${path.name} bracket`} className={className} />;
+  return <Bracket rounds={playoffBracketRounds(path)} label={`${path.name} bracket`} />;
 }
 
 export default PlayoffBracket;

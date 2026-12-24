@@ -4,12 +4,14 @@ import PageHeader from '../../../layout/PageHeader';
 import type { TeamRef } from './links';
 
 /**
- * What every page of the NCVA league shares (DESIGN §41): the head with the source line, a team's name (a link only when
- * the team has a season page) and a line of facts. The tables are LeagueTables.tsx, the matches MatchList.tsx, a bracket
- * LeagueBracket.tsx. Server components only.
+ * What every page of the NCVA league shares (DESIGN §41): the head with the source line, a team's name (a link only
+ * when the team has a season page) and a line of facts. The tables are LeagueTables.tsx, the matches MatchList.tsx, a
+ * bracket LeagueBracket.tsx. Server components only.
  */
 
-/** The page head: the title, one meta line, the way back (a breadcrumb), then the source line every league page carries. */
+/**
+ * The page head: the title, one meta line, the way back (a breadcrumb), then the source line every league page carries.
+ */
 export function LeagueHead({
   title,
   meta,

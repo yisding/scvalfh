@@ -8,13 +8,13 @@ import { FollowTeamButton } from './FollowTeamButton';
 /**
  * Find a club team by its name, club or age group (DESIGN §46.1), on the page that already holds a card for every team
  * with a page (/club-season/your-teams). It reads the cards from the page (`[data-club-card]`: the name, the address,
- * the facts line and the follow entries), as PruneFollows does, so the page's HTML does not carry the list twice and the
- * finder adds no data to any page. Each result links the team's page and carries the Follow control, so a reader can
- * follow from here; a followed team's card then shows in "Teams you follow" above through the page's stylesheet.
+ * the facts line and the follow entries), as PruneFollows does, so the page's HTML does not carry the list twice and
+ * the finder adds no data to any page. Each result links the team's page and carries the Follow control, so a reader
+ * can follow from here; a followed team's card then shows in "Teams you follow" above through the page's stylesheet.
  *
  * No network, no URL writes, no single-key shortcut. Results are ordinary links and buttons in DOM order; a polite
  * live region says how many teams match. The whole finder is `sx-js-only`: without JavaScript the page says to follow
- * a team from its page, as it always did.
+ * a team from its page.
  */
 export interface FoundTeam {
   /** The team's current follow entry (`<season>/<slug>`). */
@@ -41,8 +41,8 @@ export function normalizeTeamText(s: string): string {
 
 /**
  * The teams every word of the query is in (a word matches the start of a word of the name or facts, so "15" finds the
- * 15s and not a team numbered 115), in the page's order; [] for an empty query. Pure, so tests/site/features/club-season/club-friendly.test.ts
- * holds it without a DOM.
+ * 15s and not a team numbered 115), in the page's order; [] for an empty query. Pure, so
+ * tests/site/features/club-season/club-friendly.test.ts holds it without a DOM.
  */
 export function matchTeams(teams: readonly FoundTeam[], query: string): FoundTeam[] {
   const words = normalizeTeamText(query).split(' ').filter(Boolean);

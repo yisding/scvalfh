@@ -5,7 +5,7 @@ import { OG_SIZE } from '../../../src/site/metadata/og-theme';
 
 /**
  * The card, its params and its rules: src/site/features/teams/team-og-card.tsx. The Worker loads this
- * file when it starts, so it imports that one only when it is needed (docs/deployment.md, "Cloudflare Workers", "Start-up").
+ * file when it starts, so it imports that one only when it is needed (docs/deployment.md, "Start-up").
  */
 export const alt =
   `Team card: league and division, place, league record, ${

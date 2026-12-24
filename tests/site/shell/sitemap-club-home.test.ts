@@ -1,19 +1,19 @@
 /**
- * Every high school address keeps its page when `/` becomes the club season's home (docs/MULTI-SPORT.md, "The home
- * page and the high school season", owner, 2026-12-06; DESIGN §40): only `/` changes. The volleyball build's sitemap
- * from before the switch is committed as tests/fixtures/volleyball/sitemap-before-club-home.json; this test holds
- * every address on it but `/` to a prerendered page of the same kind now, by the prerender gates' own lists
- * (scripts/checks/lib/prerender/: FIXED_PAGES and expectedFamilies), and holds today's sitemap to listing
- * them all. The tie from those lists to the built files is `pnpm assert:prerender` and the Worker prerender check,
- * which CI runs on the volleyball build.
+ * Every high school address keeps its page when `/` becomes the club season's home (DESIGN §40;
+ * docs/design/club-season-plan.md, "The home page and the high school season"): only `/` changes. The volleyball
+ * build's sitemap from before the switch is committed as tests/fixtures/volleyball/sitemap-before-club-home.json; this
+ * test holds every address on it but `/` to a prerendered page of the same kind now, by the prerender gates' own lists
+ * (scripts/checks/lib/prerender/: FIXED_PAGES and expectedFamilies), and holds the present sitemap to listing them all.
+ * The tie from those lists to the built files is `pnpm assert:prerender` and the Worker prerender check, which CI runs
+ * on the volleyball build.
  *
- * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games
- * and archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file,
- * tests/fixtures/volleyball/sitemap-before-club-home.json and that file's section of tests/fixtures/volleyball/README.md
- * are deleted; the folder's history fixtures stay (docs/season-rollover.md, the home page step). The
- * first test says so if they are forgotten. Nothing here reads the home switch (src/catalog/sports/home-switch.ts SPORT_HOME):
- * the sitemap's addresses and the prerender lists do not depend on it (only `/`'s stamp does, which
- * tests/site/prefs/home-switch.test.ts holds), so the build is loaded as committed.
+ * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games and
+ * archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file,
+ * tests/fixtures/volleyball/sitemap-before-club-home.json and that file's section of
+ * tests/fixtures/volleyball/README.md are deleted; the folder's history fixtures stay (docs/season-rollover.md, the
+ * home page step). The first test says so if they are forgotten. Nothing here reads the home switch
+ * (src/catalog/sports/home-switch.ts SPORT_HOME): the sitemap's addresses and the prerender lists do not depend on it
+ * (only `/`'s stamp does, which tests/site/prefs/home-switch.test.ts holds), so the build is loaded as committed.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -34,7 +34,10 @@ describe('the volleyball build’s addresses from before the club season’s hom
   let fixed: readonly string[];
   let families: ReturnType<typeof import('../../../scripts/checks/lib/prerender/expected-families').expectedFamilies>;
   let fails: string[];
-  /** Where a renamed game's old segment leads now: its varsity alias (src/domain/games/game-urls.ts), its JV rename (src/store/redirects/jv-games.ts). */
+  /**
+   * Where a renamed game's old segment leads now: its varsity alias (src/domain/games/game-urls.ts), its JV rename
+   * (src/store/redirects/jv-games.ts).
+   */
   let aliasTarget: (param: string) => string | undefined;
   let renamedJv: Readonly<Record<string, string>>;
 

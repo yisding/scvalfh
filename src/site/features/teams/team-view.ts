@@ -1,6 +1,6 @@
 /**
- * Everything /teams/[slug] says about one team's season, derived once per page. The parts that answer a question of their
- * own are modules of their own: next-card.ts, unbeaten.ts, postseason-line.ts, team-elo.ts, league-copy.ts, and
+ * Everything /teams/[slug] says about one team's season, derived once per page. The parts that answer a question of
+ * their own are modules of their own: next-card.ts, unbeaten.ts, postseason-line.ts, team-elo.ts, league-copy.ts, and
  * team-schedule.ts (what is played and what comes next). What the page adds around it (last season, the rosters, the
  * other levels, the player stats) is team-page-view.ts. The /teams index is teams-index-view.ts.
  *
@@ -12,11 +12,9 @@
 import { getGames, getOfficialFixtures } from '../../../store/season/games';
 import { getStandingContext, getStandingFor } from '../../../store/season/standings';
 import type { StandingContext } from '../../../store/season/standings';
-import { getTeamForm } from '../../../store/season/team-form';
-import type { FormGame } from '../../../store/season/team-form';
 import { getTeams } from '../../../store/season/teams';
 import { getToday } from '../../../store/season/snapshot';
-import { getLeagueTournament, isPlayoffPictureReady } from '../../../store/season/postseason';
+import { getLeagueTournament } from '../../../store/season/postseason';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { TeamPostseasonLine } from '../playoffs/team-postseason-line';
 import { monthDay } from '../../../core/dates';
@@ -25,8 +23,6 @@ import { gameHref } from '../../../domain/games/game-id';
 import { getDivision, getLeague } from '../../../catalog/leagues/leagues';
 import { divisionHeading, standingsLabel } from '../../../catalog/leagues/league-names';
 import { pinLabel } from '../../words/pin-label';
-import { outcomesFor } from '../../../domain/standings/ladder';
-import type { DivisionId } from '../../../model/ids';
 import type { Game, OfficialFixture } from '../../../model/game';
 import type { Standing } from '../../../model/standings';
 import type { Team } from '../../../model/team';
@@ -47,7 +43,6 @@ export interface TeamPageView {
   team: Team;
   standing: Standing | undefined;
   league: TeamLeagueCopy;
-  division: DivisionId;
   /** null for a single-division league (PCAL, MCAL, EAL): never rendered as a division label. */
   divisionHeading: string | null;
   /** `divisionHeading ?? league short`: what "of N in …" names. */
@@ -69,23 +64,18 @@ export interface TeamPageView {
   context: StandingContext | undefined;
   /** null for a team with no results (never placed by merit). */
   postseasonLine: TeamPostseasonLine | null;
-  /** The status chip is accent only for a sole automatic berth or bye. */
-  postseasonAccent: boolean;
   /** Games that count for this team's table (`countsFor !== null`), date order, played and scheduled. */
   leagueLog: Game[];
-  /** Every other contest (non-league and postseason), date order — never interleaved with the league log (DESIGN §5.4). */
+  /**
+   * Every other contest (non-league and postseason), date order — never interleaved with the league log (DESIGN §5.4).
+   */
   nonLeagueLog: Game[];
-  /** How many of `nonLeagueLog` are postseason games (crossover, play-in, tournament, CCS). */
-  postseasonCount: number;
-  /** getTeamForm().leagueGames — what MarginStrip takes. */
-  marginEntries: FormGame[];
   /** The most recent game at or before today that has been played — final OR score-pending. */
   last: Game | null;
   /** The next scheduled, live or postponed contest at or after today. */
   next: Game | null;
   /** Official fixtures with no published contest. */
   officialFixtures: OfficialFixture[];
-  leaguePlayed: number;
   /**
    * The league's scheduled count for this team (config gamesPerTeam); null for a league with no fixed
    * schedule (the Sunset), where every reader prints the bare count, never "of N".
@@ -156,7 +146,6 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
   const leagueLog = all.filter((g) => g.countsFor !== null);
   const nonLeagueLog = all.filter((g) => g.countsFor === null);
   const standing = getStandingFor(team.slug);
-  const form = getTeamForm(team.slug);
   const hasResults = standing?.hasReportedResults ?? false;
 
   const finals = all.filter((g) => g.status === 'final' && g.dateKey <= today);
@@ -183,15 +172,12 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
   });
 
   const context = getStandingContext(team.division).get(team.id);
-  // No rung before the league's picture opens (src/store/season/postseason.ts isPlayoffPictureReady), so no accent either.
-  const outcomes = hasResults && standing && isPlayoffPictureReady(team.league) ? outcomesFor(standing) : [];
   const scopeLabel = heading ?? league.shortName;
 
   return {
     team,
     standing,
     league,
-    division: team.division,
     divisionHeading: heading,
     scopeLabel,
     divisionSize: getTeams(team.division).length,
@@ -208,15 +194,11 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
     hasResults,
     context,
     postseasonLine: teamPostseasonLine(team, all, today),
-    postseasonAccent: outcomes.length === 1 && (outcomes[0] === 'aq' || outcomes[0] === 'bye'),
     leagueLog,
     nonLeagueLog,
-    postseasonCount: nonLeagueLog.filter((g) => g.postseason !== null).length,
-    marginEntries: form?.leagueGames ?? [],
     last: played.length > 0 ? played[played.length - 1] : null,
     next,
     officialFixtures,
-    leaguePlayed: leagueFinals.length,
     leagueScheduled: context?.scheduled ?? division.gamesPerTeam,
     unbeaten: buildUnbeaten(team, leagueLog, today),
     formEntries,

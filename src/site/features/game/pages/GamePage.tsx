@@ -21,11 +21,11 @@ import SeasonSeries from '../SeasonSeries';
  * other, so every contest gets a page.
  *
  * Top to bottom: one line naming the competition, the scoreboard (the status, both sides with their records as of that
- * game, the score), the facts under it (the date as the link back to that score day, the place, the score's source), the
- * notes a reader must not miss (a score from another source, a disagreement between sources, what a postseason game does
- * not count for), then the main column (next round, season series, the JV game played beside it, last 5 games, game
- * stats) beside the Details rail (address, off-site links, what the game counts for, Report an error). A list row does
- * not expand, so every off-site link of a game (Directions, Stream, Tickets, the MaxPreps game) is in Details.
+ * game, the score), the facts under it (the date as the link back to that score day, the place, the score's source),
+ * the notes a reader must not miss (a score from another source, a disagreement between sources, what a postseason game
+ * does not count for), then the main column (next round, season series, the JV game played beside it, last 5 games,
+ * game stats) beside the Details rail (address, off-site links, what the game counts for, Report an error). A list row
+ * does not expand, so every off-site link of a game (Directions, Stream, Tickets, the MaxPreps game) is in Details.
  *
  * No `searchParams` anywhere, so the route stays fully static (DESIGN decision 7).
  */

@@ -56,7 +56,10 @@ export function buildLevelDay(level: Level, dateKey: string, scope: { region?: R
 /** The dates with a day page, read on the first page that asks. */
 let varsityDates: ReadonlySet<string> | null = null;
 
-/** `/scores/<date>#jv`: the level's block on a day page; undefined on a date with no varsity game, which has no such page. */
+/**
+ * `/scores/<date>#jv`: the level's block on a day page; undefined on a date with no varsity game, which has no such
+ * page.
+ */
 export function dayPageHref(level: Level, dateKey: string, league: LeagueId | undefined): string | undefined {
   varsityDates ??= new Set(getGameDates());
   const anchor = level.dayAnchor(league);
@@ -127,7 +130,6 @@ export function buildLevelCalendar(level: Level, league: LeagueId): LevelCalenda
 
 /** What a team page's section of the level shows, whichever level it is. */
 export interface TeamLevelView extends ScoreMarks {
-  teamName: string;
   rows: LevelRow[];
   /** Finals. */
   played: number;
@@ -168,11 +170,12 @@ export interface TeamCard {
   href: string;
   /** '3-1' once the team has a result at the level, else null. */
   record: string | null;
-  next: string | null;
   /** Listed games at the level, and how many are final. */
   games: number;
   finals: number;
-  /** The team that plays the school's slot at the level, when it fields none of its own (York for Santa Catalina's JV). */
+  /**
+   * The team that plays the school's slot at the level, when it fields none of its own (York for Santa Catalina's JV).
+   */
   slotName: string | null;
 }
 
@@ -181,7 +184,6 @@ export function teamCard(level: Level, team: Team, view: TeamLevelView | null, s
     team,
     href: teamSectionHref(level, team.slug),
     record: view?.record ?? null,
-    next: view?.next ?? null,
     games: view?.rows.length ?? 0,
     finals: view?.played ?? 0,
     slotName,

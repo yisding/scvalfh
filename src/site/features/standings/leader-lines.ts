@@ -1,23 +1,15 @@
 /** A table's leaders in one line, for a link preview, a page description and the OG cards. */
-import type { DivisionId, TeamSlug } from '../../../model/ids';
-import type { Team } from '../../../model/team';
-
-/** `Level on points at the top: Leigh & Branham` — the co-leaders line (label per docs/LEAGUE-RULES.md, "How the engine reads a tie" (item 7)). */
-export function coLeadersLine(coLeaders: { label: string; teams: readonly Pick<Team, 'shortName'>[] } | null): string | null {
-  if (!coLeaders || coLeaders.teams.length < 2) return null;
-  return `${coLeaders.label}: ${coLeaders.teams.map((t) => t.shortName).join(' & ')}.`;
-}
+import type { TeamSlug } from '../../../model/ids';
 
 /** One table's leaders — what a link preview or a `<title>` can carry. */
 export interface LeaderLine {
-  division: DivisionId;
   /** Division heading, or null for a single-division league. */
   heading: string | null;
-  /** `slug`: the team's page, for a caller that links the name (the /playoffs San Diego card). */
-  /** `order`: the team's place in the table's order as copy prints it ('18 pts', or '.875' for a league ordered on its record). */
-  teams: Array<{ name: string; record: string; pts: number; order?: string; slug?: TeamSlug }>;
-  /** A tie at the top. */
-  tiedAtTop: boolean;
+  /**
+   * `order`: the team's place in the table's order as copy prints it ('18 pts', or '.875' for a league ordered on its
+   * record). `slug`: the team's page, for a caller that links the name (the /playoffs San Diego card).
+   */
+  teams: Array<{ name: string; pts: number; order?: string; slug?: TeamSlug }>;
 }
 
 /**

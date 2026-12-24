@@ -1,4 +1,7 @@
-/** The sections whose level varsity games end in a shootout (SectionConfig.shootout), and how a sentence names their teams. */
+/**
+ * The sections whose level varsity games end in a shootout (SectionConfig.shootout), and how a sentence names their
+ * teams.
+ */
 
 import type { SectionConfig } from '../../../../catalog/leagues/config/shape';
 import type { LeagueSummary } from '../../../../store/season/leagues';

@@ -1,6 +1,6 @@
 /**
- * What kind of game a row is: a league game, a postseason game or neither (DESIGN §15.2), and the words for it: the league
- * and postseason chips, and the noun of a result sentence.
+ * What kind of game a row is: a league game, a postseason game or neither (DESIGN §5.4, §31.7), and the words for it:
+ * the league and postseason chips, and the noun of a result sentence.
  */
 
 import { findDivision, findLeague, getSection, leagueOfDivision } from '../../../catalog/leagues/leagues';
@@ -39,8 +39,7 @@ function outsideTournamentName(game: Partial<Pick<Game, 'home' | 'away'>>): stri
 
 /**
  * ` · SCVAL` after a side from a league other than the list's own (`scopeLeague`); '' otherwise,
- * and '' for a side outside the registry or a list with no league of its own. The one rule behind
- * GameRow's and LatestScores' cross-league names.
+ * and '' for a side outside the registry or a list with no league of its own.
  */
 export function otherLeagueSuffix(slug: TeamSlug | null, scopeLeague: LeagueId | null | undefined): string {
   if (!scopeLeague || !slug) return '';
@@ -77,9 +76,10 @@ function sectionPlayoffsName(
 }
 
 /**
- * `SCVAL crossover` (`SCVAL play-in` for the game the pairings call the play-in), `BVAL play-in`, `MCAL tournament`, `EAL Super Regional`, `San Diego Section
- * playoffs`, `CCS`; null for no or an unnamed postseason. Pass the sides too (a whole Game does): a San
- * Diego playoff game between two conferences carries no league on its tag, and its sides name the event.
+ * `SCVAL crossover` (`SCVAL play-in` for the game the pairings call the play-in), `BVAL play-in`, `MCAL tournament`,
+ * `EAL Super Regional`, `San Diego Section playoffs`, `CCS`; null for no or an unnamed postseason. Pass the sides too
+ * (a whole Game does): a San Diego playoff game between two conferences carries no league on its tag, and its sides
+ * name the event.
  */
 export function postseasonTagOf(
   game: Pick<Game, 'postseason'> & Partial<Pick<Game, 'home' | 'away' | 'contestId' | 'bracket'>>,
@@ -89,7 +89,8 @@ export function postseasonTagOf(
   if (tag.kind === 'ccs') return 'CCS';
   if (tag.kind === 'section-playoffs') return sectionPlayoffsName(tag, game);
   if (tag.kind === 'outside-tournament') return outsideTournamentName(game);
-  // A bracket game of the state championships (src/domain/games/classify.ts rule 1d): MaxPreps' tournament name says so.
+  // A bracket game of the state championships (src/domain/games/classify.ts rule 1d): MaxPreps' tournament name says
+  // so.
   if (tag.kind === 'other' && /\bCIF State\b/i.test(game.bracket?.tournament ?? '')) return 'CIF State';
   // A CCS league's crossover-day game is a crossover or the play-in; the pairings say which ('SCVAL play-in').
   if (game.contestId !== undefined) {
@@ -110,11 +111,11 @@ export function postseasonTagOf(
   return `${league.shortName} ${word}`;
 }
 
-/** The three kinds of game the site tells apart (DESIGN §15.2). */
+/** The three kinds of game the site tells apart. */
 export type GameKind = 'league' | 'postseason' | 'non-league';
 
 /**
- * What kind of game this is (DESIGN §15.2): `league` when it counts for a division table
+ * What kind of game this is: `league` when it counts for a division table
  * (`countsFor`), else `postseason` when it carries a postseason tag, else `non-league`. The one
  * definition of the split; `isNonLeague` below and every count of league, postseason and
  * non-league games read it.
@@ -131,8 +132,8 @@ const GAME_KIND_LABEL: Readonly<Record<GameKind, 'League' | 'Postseason' | 'Non-
 };
 
 /**
- * The one word for what kind of game this is, as the team page's Last and Next headers print it
- * (DESIGN §15.2): `League` for a counted game, `Postseason` for a tagged one, `Non-league` otherwise.
+ * The one word for what kind of game this is: `League` for a counted game, `Postseason` for a tagged one, `Non-league`
+ * otherwise.
  */
 export function gameKindLabel(game: Pick<Game, 'countsFor' | 'postseason'>): 'League' | 'Postseason' | 'Non-league' {
   return GAME_KIND_LABEL[gameKind(game)];

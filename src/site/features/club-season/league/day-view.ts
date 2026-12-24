@@ -1,12 +1,12 @@
 /**
  * A day of play's page (`/club-season/<season>/day/<date>`; DESIGN §41.7) as words and links: the matches of the local
- * clubs' teams on one Pacific day, by event, age group and site. The counting is src/domain/club-season/club-day.ts. One
- * page covers every event of the season played that day.
+ * clubs' teams on one Pacific day, by event, age group and site. The counting is src/domain/club-season/club-day.ts.
+ * One page covers every event of the season played that day.
  *
- * A day can hold 600 matches or more, past what a page may weigh (DESIGN §41.3, Gates), so the page
- * lists the matches with a team that has a page here (`clubHasRecord`) and says so, with the count it leaves out and the
- * age groups' pages that hold every match. Teams only: no player, coach, official or work assignment. Outside the
- * volleyball build the params are [] and the view null, so the route 404s.
+ * A day can hold 600 matches or more, past what a page may weigh (DESIGN §41.5), so the page lists the matches with a
+ * team that has a page here (`clubHasRecord`) and says so, with the count it leaves out and the age groups' pages that
+ * hold every match. Teams only: no player, coach, official or work assignment. Outside the volleyball build the params
+ * are [] and the view null, so the route 404s.
  *
  * Held by tests/site/features/club-season/club-hub.test.ts and tests/data/ncva-club-day-data.test.ts.
  */
@@ -107,14 +107,15 @@ export interface DayTeamCard {
 }
 
 export interface DayView {
-  day: string;
   heading: string;
   title: string;
   description: string;
   /** The oldest read among the events on the page: every score is as recent as this. */
   stamp: string;
   events: DayEventView[];
-  /** The local teams playing that day, one card each: shown for a followed team (src/site/features/club-season/follow). */
+  /**
+   * The local teams playing that day, one card each: shown for a followed team (src/site/features/club-season/follow).
+   */
   teams: DayTeamCard[];
   follow: ClubFollowTeam[];
   /** Local matches on the page, across events. */
@@ -164,7 +165,8 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
     rank: number;
   }
   const cards = new Map<string, Card>();
-  // One card per team and season, whatever events hold it: a team's slug is its code, the one page's address (teamParams).
+  // One card per team and season, whatever events hold it: a team's slug is its code, the one page's address
+  // (teamParams).
   const keyOf = (t: NcvaTeam) => `${t.clubSlug}/${t.slug}`;
   const perEvent = entries.map((entry, ei) => {
     const league = leagueOf(entry.file);
@@ -188,9 +190,10 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
   const events: DayEventView[] = perEvent.map(({ entry, ei, league, record }) => {
     const anchors = new Set(record.local.map((m) => m.match.id).filter((id) => firstIds.has(`${ei}:${id}`)));
     const groups = groupDay(league, record.local);
-    // The links lead to every match the page leaves out, so they are of the age groups of the day's shown matches, local
-    // or not (`record.shown`: a match of a withheld round is in none of them, so no link depends on where one falls).
-    // Not of the local groups alone: an age group with no local team's match has its matches counted among the others.
+    // The links lead to every match the page leaves out, so they are of the age groups of the day's shown matches,
+    // local or not (`record.shown`: a match of a withheld round is in none of them, so no link depends on where one
+    // falls). Not of the local groups alone: an age group with no local team's match has its matches counted among the
+    // others.
     const links = groupDay(league, record.shown).map((g) => ({ name: ageGroupTitle(g.ageGroup), href: ageGroupPath(season, entry.info.key, league.ageGroups.find((a) => a.ageGroup.id === g.ageGroup.id)!) }));
     const rest = record.shown.length - record.local.length;
     return {
@@ -245,7 +248,6 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
   const names = entries.map(eventWords);
   const title = `${heading}: club volleyball`;
   return {
-    day,
     heading,
     title,
     description: `${heading}: ${plural(matchCount, 'match', 'matches')} of local clubs’ teams in the ${names.join(' and the ')}, by age group and site, with the court, the time and the sets. The age groups’ pages hold every match. Unofficial.`,

@@ -6,20 +6,20 @@ import { plural } from '../../../core/words';
 import type { ClubLeagueSeason } from './club-league-view';
 
 /**
- * A club page's teams in one season of the NCVA league (DESIGN §17.7, item
- * 6): one section per season the build's event files hold, each team once, newest first, headed by the season ("2025-26 teams": a team
- * is last season's until this season's file holds it), with the event and the read's stamp under it, then one strip per
- * age group, oldest first, linking the age group's standings. Each team is an entry in the roster's grid card (the
- * players' and programs' layout): its name (its page's title) linking its season page, its standing in each age group it is entered in, its
- * next day of play when one is to come, and how many of this site's tracked players its page lists (and, in a season
- * of two events, which it is in); when the club's
- * players are grouped by team, their names follow, each linking her row on her school's team page, with the school.
- * The grade, the status words and the sources are on the team's page. Never called the team's roster.
+ * A club page's teams in one season of the NCVA league (DESIGN §17.7): one section per season the build's event files
+ * hold, each team once, newest first, headed by the season ("2025-26 teams": a team is last season's until this
+ * season's file holds it), with the event and the read's stamp under it, then one strip per age group, oldest first,
+ * linking the age group's standings. Each team is an entry in the roster's grid card (the players' and programs'
+ * layout): its name (its page's title) linking its season page, its standing in each age group it is entered in, its
+ * next day of play when one is to come, and how many of this site's tracked players its page lists (and, in a season of
+ * two events, which it is in); when the club's players are grouped by team, their names follow, each linking her row on
+ * her school's team page, with the school. The grade, the status words and the sources are on the team's page. Never
+ * called the team's roster.
  *
  * A team's name link is at least 24px tall (`min-h-6`): a team with no place, no day to come and no tracked player
- * holds it alone in its entry, which axe counts as a standalone target (Vibe 15's-5 on the first run).
+ * holds it alone in its entry, which axe counts as a standalone target.
  *
- * Heading outline: h2 (the season) → h3 per age group. Server component; every class was already in the stylesheet.
+ * Heading outline: h2 (the season) → h3 per age group.
  */
 export function ClubTeams({ season }: { season: ClubLeagueSeason }) {
   return (

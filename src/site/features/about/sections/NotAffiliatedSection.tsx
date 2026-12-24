@@ -6,13 +6,13 @@ import type { AboutDisclaimer } from '../about-view';
 import type { AboutNoDocument } from '../views/no-document';
 
 /**
- * /about#not-affiliated: foundation's short disclaimer (`DisclaimerProse`, the footer's old line), then
+ * /about#not-affiliated: the one-line disclaimer (`DisclaimerProse`), then
  * every league and section by its full name, and what is the source of truth for anything that
  * matters competitively. A build that also follows a club season (volleyball's NCVA league, DESIGN §42.4) renders
  * `ClubNotAffiliated` instead: that season's bodies in full after Sports Illustrated (CLUB_SEASON_BODIES), the marks
  * belonging to schools and clubs (club names appear on its pages), and the NCVA's own results and standings as the
- * source of truth there. Every other build renders the JSX below, byte for byte the markup it always had
- * (tests/ui/club-scope-text).
+ * source of truth there. Every other build's markup is pinned byte for byte
+ * (tests/site/features/about/club-scope-text.test.ts).
  */
 export function NotAffiliatedSection({ disclaimer, noDocument }: { disclaimer: AboutDisclaimer; noDocument: AboutNoDocument }) {
   if (CLUB_SEASON_BODIES.length > 0) return <ClubNotAffiliated disclaimer={disclaimer} noDocument={noDocument} />;

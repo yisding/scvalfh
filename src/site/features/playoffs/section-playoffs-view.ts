@@ -1,6 +1,7 @@
 /**
- * The San Diego Section's playoffs in words: its round calendar as rows and the sentence that says where its bracket is.
- * Read by SectionPlayoffs.tsx. Neither ever names a seed or projects a place: the Section places teams, not a league table.
+ * The San Diego Section's playoffs in words: its round calendar as rows and the sentence that says where its bracket
+ * is. Read by SectionPlayoffs.tsx. Neither ever names a seed or projects a place: the Section places teams, not a
+ * league table.
  */
 
 import type { SectionPlayoffsConfig } from '../../../catalog/leagues/config/shape';
@@ -27,12 +28,12 @@ export function sectionRoundRows(ps: SectionPlayoffsConfig): KeyDateRow[] {
 }
 
 /**
- * The San Diego block's bracket sentence, true on every day. Before the seeding meeting: when the Section places teams and
- * where it posts (never the word "seeds": scripts/checks' SEED_CLAIM bans a seed word on a San Diego card). From the meeting
- * on: that it posts its brackets on its field hockey page, or, with the sheet's URL in config, that they are published; and
- * always that this site draws none and projects no places. `drawn` (the owner has transcribed the brackets into
- * data/field-hockey/sds-brackets-2026.json, so the page draws them under `#sds-bracket`): the brackets above are the
- * Section's, with MaxPreps' results.
+ * The San Diego block's bracket sentence, true on every day. Before the seeding meeting: when the Section places teams
+ * and where it posts (never the word "seeds": scripts/checks' SEED_CLAIM bans a seed word on a San Diego card). From
+ * the meeting on: that it posts its brackets on its field hockey page, or, with the sheet's URL in config, that they
+ * are published; and always that this site draws none and projects no places. `drawn` (the owner has transcribed the
+ * brackets into data/field-hockey/sds-brackets-2026.json, so the page draws them under `#sds-bracket`): the brackets
+ * above are the Section's, with MaxPreps' results.
  */
 export function sectionBracketSentence(ps: SectionPlayoffsConfig, seedingDate: string | null, today: string, drawn = false): string {
   const seeding = seedingDate ? shortDate(seedingDate) : null;
@@ -41,7 +42,8 @@ export function sectionBracketSentence(ps: SectionPlayoffsConfig, seedingDate: s
   if (seedingDate && today < seedingDate) {
     return `The Section places teams at its ${seeding} seeding meeting and posts its brackets on its ${SPORT.noun} page afterwards; this site draws no bracket and projects no places.`;
   }
-  // The day after the meeting it has happened (its hour is in no config field, so the day itself keeps the sentence above).
+  // The day after the meeting it has happened (its hour is in no config field, so the day itself keeps the sentence
+  // above).
   if (seedingDate && today > seedingDate) {
     return `The Section placed teams at its ${seeding} seeding meeting and posts its brackets on its ${SPORT.noun} page; this site draws no bracket and projects no places. Its playoff games appear on team pages and schedules as MaxPreps lists them.`;
   }

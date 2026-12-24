@@ -6,7 +6,7 @@ import { OG_SIZE } from '../../src/site/metadata/og-theme';
 import { SITE_NAME } from '../../src/site/metadata/site';
 
 /**
- * The /standings OG card (DESIGN §24.3): SITE_WORDMARK as a small eyebrow in capitals,
+ * The /standings OG card: SITE_WORDMARK as a small eyebrow in capitals,
  * "Standings — every league" at 44px, then the root card's two region columns — one row per league,
  * `SCVAL  De Anza: St. Ignatius 18 pts · El Camino: Los Gatos 21 pts` (short name and points;
  * co-leaders at most two names joined with " & ", then ` +<n>`; `No league results yet` before a

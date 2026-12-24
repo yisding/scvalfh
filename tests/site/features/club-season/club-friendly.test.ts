@@ -5,7 +5,8 @@
  *   - the followed teams' page carries the finder's section and what the finder reads off each card;
  *   - a team page counts its matches won and lost and names a one-site day's site once, in the day's strip;
  *   - a day page with several age groups links each one's matches on the page itself;
- *   - a stacked standings table ships the "Show each round" control and its rule; a table that does not stack ships neither;
+ *   - a stacked standings table ships the "Show each round" control and its rule; a table that does not stack ships
+ *     neither;
  *   - the clubs list of a league build has no "Schools:" line.
  *
  * Structural: no count of the file is pinned.

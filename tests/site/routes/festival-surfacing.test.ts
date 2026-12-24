@@ -40,7 +40,8 @@ describe('the festival notice on /', () => {
 
   it('renders a section head with one link to the festival’s pages during the event, and nothing outside its window', () => {
     const html = renderToStaticMarkup(createElement(EventNotice, { now: '2026-11-26T15:00:00Z', event: 'festival' }));
-    // Field hockey's build: the awards notice (src/site/features/home/AwardsNotice.tsx) is above it and takes data-first.
+    // Field hockey's build: the awards notice (src/site/features/home/AwardsNotice.tsx) is above it and takes
+    // data-first.
     expect(html).toMatch(/^<section class="sx-section" data-festival-notice="">/);
     expect(html).toMatch(/<h2[^>]*>National Hockey Festival<\/h2>/);
     expect(BASE).toBe('/tournaments/festival/2026');

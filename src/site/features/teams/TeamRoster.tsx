@@ -244,7 +244,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
               </span>
             ) : null}
             {/* The spaces between the item's parts and lines are for the page's plain text (a search
-                snippet): "Dahlia Stanford Sophomore Defense", never "Dahlia StanfordSophomoreDefense".
+                snippet): "Jane Doe Sophomore Defense", never "Jane DoeSophomoreDefense".
                 The item is a flex row and the lines are blocks, so none of them is drawn. */}{' '}
             <span className="min-w-0 flex-1">
               <span className="block text-body font-medium text-ink">
@@ -266,8 +266,8 @@ export function TeamRoster({ view }: TeamRosterProps) {
         ))}
       </ul>
 
-      {/* Volleyball's build: the roster's players by club team, after the legend, which stays directly under the list it
-          explains. In a fragment with the legend, so a build without it renders the legend alone, as before. */}
+      {/* Volleyball's build: the roster's players by club team, after the legend, which stays directly under the list
+          it explains. In a fragment with the legend, so a build without it renders the legend alone. */}
       {view.clubTeams ? (
         <>
           {legend}

@@ -18,7 +18,7 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
         <ul className="list-disc">
           <li>A completed game says <b>Final</b> beside the score; an overtime win adds an OT tag.</li>
           {/* One item per section with a shootout rule (SectionConfig.shootout): the Northern Section's
-              1 v 1s (the EAL's sentence, unchanged), the San Diego Section's shootouts. */}
+              1 v 1s (the EAL), the San Diego Section's shootouts. */}
           {/* An 'unverified' section (San Diego) never says a shootout decided a level W/L final: no box
               score carries a tally, and si.com and the Section's power rankings record Mt. Carmel–Poway
               (Sep 11) as 2-0 where MaxPreps has 0-0 (SectionConfig.shootout.inference). */}
@@ -44,8 +44,8 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
               )}
             </li>
           ))}
-          {/* src/domain/postseason/tied-final.ts: a level final with the winner marked, in a game that must have one. No
-              source this site reads says how the tie was broken, so the row carries no decider tag. */}
+          {/* src/domain/postseason/tied-final.ts: a level final with the winner marked, in a game that must have one.
+              No source this site reads says how the tie was broken, so the row carries no decider tag. */}
           <li>
             {ALLOWS_TIES
               ? 'A postseason or tournament game that MaxPreps lists as level and marks as won was played to a winner: it is counted as the marked team’s win in records and form. The score shown is always the score in play. Where a second source records that level score with a shootout added (si.com’s 4–3 where MaxPreps has 1–1 is a 3–2 shootout), or a cited report gives it, the shootout is shown beside the score; where nothing says how the level score was broken, the game shows no decider tag and its page says so.'

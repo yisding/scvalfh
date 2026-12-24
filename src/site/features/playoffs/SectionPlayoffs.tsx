@@ -17,7 +17,7 @@ import SdsBracket from '../../shared/brackets/SdsBracket';
 import { sectionBracketSentence, sectionRoundRows } from './section-playoffs-view';
 
 /**
- * The San Diego Section's playoffs (DESIGN §24.4), bracket-first (spec §5.6): the Section's own brackets
+ * The San Diego Section's playoffs (DESIGN §24.4), bracket-first: the Section's own brackets
  * once transcribed (src/store/season/sds-brackets.ts getSdsBrackets, null on the placeholder), then the Section's
  * rule from config, where its dates come from, its sources and its round calendar, then one section per
  * conference. No seed and no projection: the Section places teams from its power rankings, and the one place a
@@ -37,7 +37,7 @@ export default function SectionPlayoffs({
   const drawn = brackets !== null && bracketSource !== null;
   return (
     <>
-      {/* Bracket-first (spec §5.6): the Section's published brackets with MaxPreps' results, once the owner has
+      {/* Bracket-first: the Section's published brackets with MaxPreps' results, once the owner has
           transcribed its sheet; nothing on the placeholder file. */}
       {drawn ? <SdsBracket divisions={brackets} source={bracketSource} today={getToday()} /> : null}
       <section aria-labelledby="sds-playoffs" className="sx-section" data-first={drawn ? undefined : ''}>

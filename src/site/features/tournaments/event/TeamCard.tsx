@@ -103,9 +103,10 @@ export function TeamCard({
 }
 
 /**
- * At a qualifier (the NITQ's), whether the team has gone on to the NIT and how (src/site/features/tournaments/event/qualify-view.ts):
- * "Qualified for the NIT · 1st in Pool A" in the win colour, or "Did not qualify for the NIT · Lost 2nd v 3rd
- * crossover" in the quiet one. The words carry the meaning; the colour only repeats it.
+ * At a qualifier (the NITQ's), whether the team has gone on to the NIT and how
+ * (src/site/features/tournaments/event/qualify-view.ts): "Qualified for the NIT · 1st in Pool A" in the win colour, or
+ * "Did not qualify for the NIT · Lost 2nd v 3rd crossover" in the quiet one. The words carry the meaning; the colour
+ * only repeats it.
  */
 export function QualifyLine({ qualify }: { qualify: QualifyModel }) {
   return qualify.state === 'qualified' ? (

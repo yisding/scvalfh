@@ -13,12 +13,12 @@ import { buildEventFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';
 
 /**
- * The National Indoor Tournament Qualifier season's page (DESIGN §49.8). USA Field Hockey's regional qualifiers each send
- * 12 U-16 and 12 U-19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?) and grows
- * across the season (who is in?), so the page answers both: the status line; "This weekend" (or "Last weekend"), then
- * "Next", each site with its status and how many it has sent on; "Qualified for the NIT", every team so far by age group
- * then by site, each site marked Official once USA Field Hockey lists it; "California teams" at any site; the whole host
- * table; and "About these results".
+ * The National Indoor Tournament Qualifier season's page (DESIGN §49.8). USA Field Hockey's regional qualifiers each
+ * send 12 U-16 and 12 U-19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?)
+ * and grows across the season (who is in?), so the page answers both: the status line; "This weekend" (or "Last
+ * weekend"), then "Next", each site with its status and how many it has sent on; "Qualified for the NIT", every team so
+ * far by age group then by site, each site marked Official once USA Field Hockey lists it; "California teams" at any
+ * site; the whole host table; and "About these results".
  *
  * Heading outline: h1 → h2 This/Last weekend (→ h3 per site) → h2 Next (→ h3 per site) → h2 Qualified for the NIT (→ h3
  * per age group → h4 per site) → h2 California teams (→ h3 per site → h4 per team) → h2 Sites → h2 About these results.

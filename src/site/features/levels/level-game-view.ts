@@ -34,7 +34,10 @@ export interface LevelGameSide {
   team: Team | undefined;
   /** York for Santa Catalina's JV slot (src/domain/levels/jv-teams.ts JV_OUTSIDE_TEAMS). */
   slot: JvSlotTeam | undefined;
-  /** `3-1 JV`: the record over the team's listed finals as of this game (after it when it is a final); null for a side not ours. */
+  /**
+   * `3-1 JV`: the record over the team's listed finals as of this game (after it when it is a final); null for a side
+   * not ours.
+   */
   sub: string | null;
   outcome: Outcome | null;
   view: SideView;
@@ -125,7 +128,9 @@ function sideModel(level: Level, game: Game, side: GameSide, view: SideView, dis
   };
 }
 
-/** The record a team carried out of (a final) or into (anything else) this game, over its listed finals of the level. */
+/**
+ * The record a team carried out of (a final) or into (anything else) this game, over its listed finals of the level.
+ */
 function recordAsOf(level: Level, game: Game, teamId: string): string | null {
   const mine = level.source
     .games()
@@ -162,8 +167,9 @@ function offSiteLinks(game: Game): LevelGameModel['links'] {
 }
 
 /**
- * The `<title>`, as gameTitle words a varsity one with the level after each name: `Los Gatos JV 2, Saratoga JV 1 —
- * field hockey, Sep 15, 2026`, winner first on a decided final; `Carmel JV at Salinas JV field hockey — Oct 2, 2026, 4:00 PM`.
+ * The `<title>`, as gameTitle words a varsity one with the level after each name:
+ * `Los Gatos JV 2, Saratoga JV 1 — field hockey, Sep 15, 2026`, winner first on a decided final;
+ * `Carmel JV at Salinas JV field hockey — Oct 2, 2026, 4:00 PM`.
  */
 export function levelGameTitle(model: LevelGameModel): string {
   const { display, game, away, home } = model;

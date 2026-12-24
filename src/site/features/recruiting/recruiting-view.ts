@@ -4,15 +4,16 @@
  * commitments a public page reports (data/commitments.json), region → league → school. Pure, so
  * tests/site/features/recruiting/recruiting-view.test.ts can assert it over the real files.
  *
- * - The same rows and words as the team pages: every row is one of src/site/features/teams/roster-view.ts buildRosterView
- *   (alphabetical here), with nothing the data files keep but never render (a quote, a basis, a confidence). For a school
- *   MaxPreps lists nobody for, the rows are those of the school's own list (otherRosters `listed`), with their position as
- *   the one fact. After them come the JV players with a profile or a club (levels/level-roster-view.ts), facts led by
- *   "JV", never with a commitment: commitments are researched for the varsity rosters.
+ * - The same rows and words as the team pages: every row is one of src/site/features/teams/roster-view.ts
+ *   buildRosterView (alphabetical here), with nothing the data files keep but never render (a quote, a basis, a
+ *   confidence). For a school MaxPreps lists nobody for, the rows are those of the school's own list (otherRosters
+ *   `listed`), with their position as the one fact. After them come the JV players with a profile or a club
+ *   (levels/level-roster-view.ts), facts led by "JV", never with a commitment: commitments are researched for the
+ *   varsity rosters.
  * - A player is listed only when one of the three exists for them, and a school or league only when it has a listed
- *   player. A school with none is not named or counted anywhere: recall is partial, so an absence says nothing about it.
- *   For the same reason no league's membership note is printed: each names or counts all of its league's schools, and the
- *   page has no section heading for one to qualify (DESIGN §22.5).
+ *   player. A school with none is not named or counted anywhere: recall is partial, so an absence says nothing about
+ *   it. For the same reason no league's membership note is printed: each names or counts all of its league's schools,
+ *   and the page has no section heading for one to qualify (DESIGN §22.5).
  * - No value here is marked †: the team page, which each school's heading links, says where each came from.
  */
 
@@ -65,8 +66,6 @@ export interface RecruitingLeague {
 
 export interface RecruitingRegion {
   id: RegionId;
-  /** "Northern California" */
-  name: string;
   /** The region's one-sentence count, at the top of its block. */
   summary: string;
   /** The leagues with a listed player, in /teams' order. */
@@ -195,8 +194,8 @@ export function ledeWords(trackedTeams: number, c: RecruitingCounts): string {
 
 /**
  * A school's listed players in alphabetical order, by last name and then full name (the roster's byName,
- * src/domain/players/roster-row.ts sortedPlayers), not the roster's jersey order (owner's request, 2026-12-16). A row whose
- * person the rosters do not hold by its key sorts by its shown name's last word.
+ * src/domain/players/roster-row.ts sortedPlayers), not the roster's jersey order. A row
+ * whose person the rosters do not hold by its key sorts by its shown name's last word.
  */
 function alphabetical<R extends { key: string; name: string }>(rows: readonly R[], people: ReadonlyMap<string, { lastName: string | null; fullName: string }>): R[] {
   const keyOf = (r: R): [string, string] => {

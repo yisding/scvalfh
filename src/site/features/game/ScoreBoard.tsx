@@ -41,7 +41,6 @@ export interface ScoreBoardProps {
   game: Game;
   home?: ScoreBoardSideMeta;
   away?: ScoreBoardSideMeta;
-  className?: string;
 }
 
 function BoardSide({
@@ -53,7 +52,10 @@ function BoardSide({
   showScore,
 }: {
   side: SideView;
-  /** The side's MaxPreps id: a cross-level placeholder (src/domain/games/cross-level.ts) gets its own line, not the non-member note. */
+  /**
+   * The side's MaxPreps id: a cross-level placeholder (src/domain/games/cross-level.ts) gets its own line, not the
+   * non-member note.
+   */
   teamId: string | null;
   which: 'away' | 'home';
   meta: ScoreBoardSideMeta | undefined;
@@ -61,7 +63,8 @@ function BoardSide({
   showScore: boolean;
 }) {
   const team = side.slug ? getTeamBySlug(side.slug) : undefined;
-  // MaxPreps' cross-level placeholder (src/domain/games/cross-level.ts) is not a school this site does not follow: it is no school.
+  // MaxPreps' cross-level placeholder (src/domain/games/cross-level.ts) is not a school this site does not follow: it
+  // is no school.
   const outside = crossLevelOpponentOf(teamId) ? CROSS_LEVEL_SUB : NON_MEMBER_NOTE;
   const sub = meta?.sub ?? (team ? null : outside);
   const won = decided ? wonAttr(side) : undefined;
@@ -111,7 +114,10 @@ function BoardSide({
   );
 }
 
-/** The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play (never "Live": row-parts.tsx rowState). */
+/**
+ * The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play (never "Live":
+ * row-parts.tsx rowState).
+ */
 function BoardStatus({ game, display }: { game: Game; display: GameDisplay }) {
   if (statusLabelIsTime(game, display.statusLabel)) {
     return <span className="sx-num">{game.isTimeTba ? 'Time TBA' : timeOfDayPT(game.dateLocal)}</span>;
@@ -119,12 +125,12 @@ function BoardStatus({ game, display }: { game: Game; display: GameDisplay }) {
   return <StatusLabel display={display} showChips={false} />;
 }
 
-export function ScoreBoard({ game, home, away, className }: ScoreBoardProps) {
+export function ScoreBoard({ game, home, away }: ScoreBoardProps) {
   const display = describeGame(game);
   const decided = rowState(display) === 'final';
   const showScore = display.showScores && display.away.hasScore && display.home.hasScore;
   return (
-    <div className={['sx-scoreboard', className].filter(Boolean).join(' ')}>
+    <div className="sx-scoreboard">
       <span className="sx-sb-status" aria-hidden="true">
         <BoardStatus game={game} display={display} />
       </span>{' '}
@@ -146,18 +152,21 @@ export interface GameFactsProps {
   game: Game;
   /** `<LastUpdated variant="time" … />` while the game is today's and still to play; omitted otherwise. */
   stamp?: React.ReactNode;
-  /** Where the date links: `/scores/<date>` by default; a JV game on a date with no varsity game links its league's JV season. */
+  /**
+   * Where the date links: `/scores/<date>` by default; a JV game on a date with no varsity game links its league's JV
+   * season.
+   */
   dayHref?: string;
   /**
    * Leave out the status note ("We will update when MaxPreps posts it."): for a JV game whose MaxPreps score is
-   * withheld (src/domain/levels/jv-copied-scores.ts), MaxPreps has posted one, and the page's own note says why it is not shown.
+   * withheld (src/domain/levels/jv-copied-scores.ts), MaxPreps has posted one, and the page's own note says why it is
+   * not shown.
    */
   omitStatusNote?: boolean;
-  className?: string;
 }
 
 /** The facts under the board, one item each: when (the date links its score day), where, the score's source. */
-export function GameFacts({ game, stamp, dayHref, omitStatusNote = false, className }: GameFactsProps) {
+export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: GameFactsProps) {
   const display = describeGame(game);
   // A game still to play has its start time as the board's status line; it is not said again here.
   const timeAbove = statusLabelIsTime(game, display.statusLabel);
@@ -172,7 +181,8 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false, classN
       : game.site === 'neutral'
         ? 'Neutral site'
         : crossLevelOpponentOf(game.home.teamId)
-          ? // MaxPreps' cross-level placeholder hosts (src/domain/games/cross-level.ts): it is no school, so it has no campus.
+          ? // MaxPreps' cross-level placeholder hosts (src/domain/games/cross-level.ts): it is no school, so it has no
+            // campus.
             'Away; MaxPreps does not name the host'
         : host
           ? // A school named for its city (Salinas, in Salinas) says the place once.
@@ -181,7 +191,7 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false, classN
             : `at ${host.name}, ${host.city}`
           : `at ${game.home.name}`;
   return (
-    <ul className={['sx-metalist', className].filter(Boolean).join(' ')}>
+    <ul className="sx-metalist">
       <li>
         {/* A game still to play has its time above, so the date is alone on its item: a 24px target (WCAG 2.5.8), as
             the league link above the board is, on the list's own 24px line. */}

@@ -1,6 +1,7 @@
 /**
- * The CCS bracket block of /playoffs: which of its three forms the snapshot gives (the brackets MaxPreps publishes whole,
- * the games grouped by round, or nothing seeded yet) and every sentence printed under it. CcsBracket.tsx draws it.
+ * The CCS bracket block of /playoffs: which of its three forms the snapshot gives (the brackets MaxPreps publishes
+ * whole, the games grouped by round, or nothing seeded yet) and every sentence printed under it. CcsBracket.tsx draws
+ * it.
  *
  * `seeded` means there is something to draw: a bracket game or a division in the owner's seed file
  * (src/store/postseason/ccs-bracket.ts). Pure: held by the page before and after seeding in
@@ -29,8 +30,8 @@ export interface CcsBracketModel {
   /** `published` holds a bracket, so it is drawn in place of the by-round paths. */
   drawsPublished: boolean;
   /**
-   * The CCS games no published bracket holds, by round: every game where there are no brackets (field hockey), none once
-   * every division was read whole, and a division's games when its page could not be read.
+   * The CCS games no published bracket holds, by round: every game where there are no brackets (field hockey), none
+   * once every division was read whole, and a division's games when its page could not be read.
    */
   paths: BracketPath[];
   /** A division played as a round robin (basketball's Open Division): its pool games as tables, not a bracket. */

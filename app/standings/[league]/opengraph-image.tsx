@@ -4,8 +4,7 @@ import { OG_SIZE } from '../../../src/site/metadata/og-theme';
 import { LEAGUE_STANDINGS_CARD_ALT } from '../../../src/site/metadata/league-standings-card-alt';
 
 /**
- * The `/standings/<league>` OG card, rendered by
- * `src/site/features/standings/league-standings-card.tsx`.
+ * The `/standings/<league>` OG card (src/site/features/standings/league-standings-card.tsx).
  *
  * `dynamicParams` cannot reach a metadata route (Next's metadata-route loader drops it; see
  * app/teams/[slug]/opengraph-image.tsx), so this file states its own `generateStaticParams` —

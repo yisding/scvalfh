@@ -1,10 +1,10 @@
 /**
  * The NITQ pages (app/tournaments/**, DESIGN §49, §49.8, §57), rendered on the committed data: the season hub
  * (/tournaments/nitq/2026-27), which tracks the qualifiers weekend by weekend, and each site's pages
- * (/tournaments/nitq-<site>/2027/…), the festival family's
- * (src/site/features/tournaments/event/pages/*) with the site's own params, metadata, links, follow hooks and copy. Placement games
- * are crossovers, never "finals"; the rules are USA Field Hockey's indoor regulations; SF Hawks, the one California
- * club so far, gets both hubs' California section.
+ * (/tournaments/nitq-<site>/2027/…), the festival family's (src/site/features/tournaments/event/pages/*) with the
+ * site's own params, metadata, links, follow hooks and copy. Placement games are crossovers, never "finals"; the rules
+ * are USA Field Hockey's indoor regulations; SF Hawks, the one California club so far, gets both hubs' California
+ * section.
  *
  * The refresh (.github/workflows/update-data-nitq.yml) runs this file as its non-blocking copy check, so a test here
  * may depend on what the committed sites hold, never on how far the season has got.
@@ -384,8 +384,8 @@ describe('the layouts', () => {
 
 /**
  * What the copy says of every site, held against the data here (ci, and the refresh's non-blocking check) and not in
- * tests/data/nitq-file.test.ts (which every refresh runs before it commits): a site played to another format must not stop
- * the scores updating, but should be seen so the copy is fixed.
+ * tests/data/nitq-file.test.ts (which every refresh runs before it commits): a site played to another format must not
+ * stop the scores updating, but should be seen so the copy is fixed.
  */
 describe('the event as the copy describes it', () => {
   it('pairs pools for the crossovers by place at every site: 1st v 1st, 2nd v 3rd both ways, 4th v 4th', () => {

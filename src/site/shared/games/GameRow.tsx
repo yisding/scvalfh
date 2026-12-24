@@ -5,7 +5,7 @@ import YourTeamStar from '../../ui/YourTeamStar';
 
 import { describeGame, type SideView } from './describe-game';
 
-import type { GameBaseProps, GameViewOptions } from './props';
+import type { GameBaseProps } from './props';
 import {
   GameStatus,
   SideCrest,
@@ -19,8 +19,8 @@ import {
 } from './row-parts';
 
 /**
- * The ONE game row (DESIGN §33), in src/site/shared/games/ with its pieces in row-parts.tsx.
- * `GameLogRow` is the team-perspective log line.
+ * The ONE game row (DESIGN §33); its pieces are in row-parts.tsx. `GameLogRow` is the
+ * team-perspective log line.
  *
  * One DOM, one shape, one size, in every list and every state. Three columns (`.sx-game-grid`,
  * app/globals.css):
@@ -35,8 +35,8 @@ import {
  * - Nothing but a score is ever in the score column, so the scores are one vertical line down a
  *   list whatever mix of states it holds. A game with no score (upcoming, postponed, cancelled,
  *   unreported) renders NO score cells: never a dash, never a coerced zero. A real 0-0 final
- *   renders two zeros (tests/site/shared/games/rendered-never-00.test.ts reads exactly these cells: the class
- *   starts `sx-num ` and holds `text-score`).
+ *   renders two zeros (tests/site/shared/games/rendered-never-00.test.ts reads exactly these cells: the
+ *   class starts `sx-num ` and holds `text-score`).
  * - Result = weight: the winner's name and score carry `data-won` (700), the loser's `data-lost`
  *   (grey). A tie and a game still to play carry neither. No W/L marks here.
  * - The NOTE is one line under the names: how a shootout was decided (`data-decider`), the
@@ -53,22 +53,23 @@ import {
  *
  * SERVER-ONLY: row-parts.tsx reads src/catalog/teams/teams and src/store/season.
  */
-export type GameRowProps = GameBaseProps &
-  GameViewOptions & {
-    /** The note's text; overrides the computed one (shootout, competition, venue). */
-    meta?: React.ReactNode;
-    /** false drops the note line. Default true. */
-    showMeta?: boolean;
-    /** One link at the end of the note ("Bracket"): a team page's next game. */
-    noteLink?: { href: string; label: string };
-    /**
-     * The row's element. `'li'` directly inside a `<ul className="sx-games">` (GameList does this);
-     * the default `'div'` anywhere else, e.g. inside a caller's own `<li>`.
-     */
-    as?: 'li' | 'div';
-    /** Extra attributes for the row element (GameList's `data-*` filter attributes). They win over the row's own. */
-    attrs?: Readonly<Record<`data-${string}`, string | undefined>>;
-  };
+export type GameRowProps = GameBaseProps & {
+  /** The list spans days: the status slot prints the date under the time or the word `Final`. */
+  showDate?: boolean;
+  /** Each side's seed, printed after its name (`#7`). GameList reads them from the CCS bracket once both are known. */
+  seeds?: { away: number | null; home: number | null };
+  /** The note's text; overrides the computed one (shootout, competition, venue). */
+  meta?: React.ReactNode;
+  /** One link at the end of the note ("Bracket"): a team page's next game. */
+  noteLink?: { href: string; label: string };
+  /**
+   * The row's element. `'li'` directly inside a `<ul className="sx-games">` (GameList does this);
+   * the default `'div'` anywhere else, e.g. inside a caller's own `<li>`.
+   */
+  as?: 'li' | 'div';
+  /** Extra attributes for the row element (GameList's `data-*` filter attributes). They win over the row's own. */
+  attrs?: Readonly<Record<`data-${string}`, string | undefined>>;
+};
 
 function Team({
   side,
@@ -107,7 +108,8 @@ function Team({
 
 function Score({ side, which, decided }: { side: SideView; which: 'away' | 'home'; decided: boolean }) {
   return (
-    // `className` LAST: tests/site/shared/games/rendered-never-00.test.ts finds a score cell by `class="sx-num … text-score…"><span`.
+    // `className` LAST: tests/site/shared/games/rendered-never-00.test.ts finds a score cell by
+    // `class="sx-num … text-score…"><span`.
     <span
       data-side={which}
       data-won={decided ? wonAttr(side) : undefined}
@@ -127,11 +129,9 @@ export function GameRow({
   showChips = true,
   seeds,
   meta,
-  showMeta = true,
   noteLink,
   as: Row = 'div',
   attrs,
-  className,
 }: GameRowProps) {
   const display = describeGame(game, perspective);
   const state = rowState(display);
@@ -139,15 +139,15 @@ export function GameRow({
   const scores = display.showScores && display.away.hasScore && display.home.hasScore;
   // Winner and loser are marked on a final only.
   const decided = state === 'final';
-  const decider = showMeta && meta === undefined && decided ? shootoutNote(game, display) : null;
+  const decider = meta === undefined && decided ? shootoutNote(game, display) : null;
   const noteParts =
     meta === undefined
       ? [decider, gameMetaText(display, showChips), venueWords(game, display)].filter(Boolean)
       : [];
-  const hasNote = showMeta && (meta !== undefined || noteParts.length > 0 || noteLink !== undefined);
+  const hasNote = meta !== undefined || noteParts.length > 0 || noteLink !== undefined;
   return (
     <Row
-      className={['sx-game', className].filter(Boolean).join(' ')}
+      className="sx-game"
       data-state={state}
       data-off={state === 'off' && display.kind !== 'unreported' ? '' : undefined}
       {...attrs}

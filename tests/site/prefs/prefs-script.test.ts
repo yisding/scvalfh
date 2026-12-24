@@ -61,18 +61,10 @@ const sunsetSlug = TEAMS.find((t) => t.league === 'sunset')!.slug;
 const metroSlug = TEAMS.find((t) => t.league === 'metro')!.slug;
 
 describe('buildPrefsScript', () => {
-  // The line was 2,048 B for 49 teams and 5 leagues (1,317 B measured). With 99 teams, the
-  // league→region map and the region precedence it measured 2,454 B on 2026-10-06 (the design
-  // estimated 2.2–2.4 KB and proposed a 3,072 B line), and the line became the measurement × 1.12
-  // rounded up to 256 B: 2,748 → 2,816 B. The LA independents (DESIGN §24.9: three
-  // slugs and one more league id, in L, G and R) took it to 2,537 B the same day; by the same rule
-  // 2,537 × 1.12 = 2,842 → 3,072 B, 83 % used. The region pick's two listeners (a jump link's
-  // `:target` no longer holds the other region open) took it to 3,018 B on 2026-10-18, 98 % used:
-  // they live here because /teams had no first-load JS left for them (scripts/checks/assert-budgets.ts).
-  // Clearing it on popstate as well took it to 3,052 B, 99 % used. The client-side deep link (a
-  // `<Link>` to another page's fragment in the hidden region: the link-tap wait and the
-  // data-region-open marks) took it to 3,613 B on 2026-10-22; by the same rule 3,613 × 1.12 =
-  // 4,047 → 4,096 B, 88 % used.
+  // The line is a measurement × 1.12, rounded up to 256 B: 3,613 B measured on 2026-10-22, × 1.12 = 4,047 → 4,096 B.
+  // The slug, league and region maps are most of it. The region pick's listeners and the link-tap wait are in the
+  // script, not in a client module, because /teams has no first-load JS left for them
+  // (scripts/checks/assert-budgets.ts).
   it('stays within 4,096 B including the slug map of every team', () => {
     expect(Buffer.byteLength(SCRIPT, 'utf8')).toBeLessThanOrEqual(4096);
   });
@@ -252,7 +244,7 @@ describe('buildPrefsScript: the region', () => {
   });
 
   /**
-   * Pinning a team of the other region while storage throws (design-review UI §5): setLeague stamps
+   * Pinning a team of the other region while storage throws: setLeague stamps
    * data-league and data-region from __sxRegionOf BEFORE its writes fail, and nothing re-runs the
    * stamp from (empty) storage. Here the same sequence against the script's globals: storage throws,
    * the reader is in the default view, and a SoCal team's league is stamped with its region.
@@ -497,8 +489,8 @@ describe('the client-side deep link (data-region-open)', () => {
     expect(p.pending()).toBe(0);
   });
 
-  // Codex on #80: /standings/eal after its #eal tab, then its /playoffs#eal link. The wait must not
-  // settle on the page it leaves, whose own #eal is visible.
+  // /standings/eal after its #eal tab, then its /playoffs#eal link: the wait must not settle on the page it leaves,
+  // whose own #eal is visible.
   it('waits for the link’s own path when the page it leaves carries the same fragment', () => {
     const p = page();
     p.sameFragmentHere();

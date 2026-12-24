@@ -1,19 +1,19 @@
 /**
- * The links from the school's side, in the volleyball build (docs/MULTI-SPORT.md, "Club volleyball on the volleyball
- * build", "Ready to build", item 7; DESIGN §17.4, §17.8), rendered from the committed files:
+ * The links from the school's side, in the volleyball build (DESIGN §17.4, §17.8; docs/design/club-season-plan.md,
+ * "Ready to build", item 7), rendered from the committed files:
  *
- *   - a club line on a school's team page (varsity and JV rows) and on /recruiting links the team's page for each team the
- *     join gives that player in that tie's club, and no other: every link is a page `teamParams` lists, the link's text says
- *     its season, a tie with no such team keeps the club line it had;
- *   - the summary above the roster's footnote counts each player once on every line she is on, its counts equal the rows'
- *     links, its lines are the join's, it comes before the footnote, and its text is names and counts only;
+ *   - a club line on a school's team page (varsity and JV rows) and on /recruiting links the team's page for each team
+ *     the join gives that player in that tie's club, and no other: every link is a page `teamParams` lists, the link's
+ *     text says its season, a tie with no such team keeps a plain club line;
+ *   - the summary above the roster's footnote counts each player once on every line she is on, its counts equal the
+ *     rows' links, its lines are the join's, it comes before the footnote, and its text is names and counts only;
  *   - a team whose club record is another club's or none has no link (the event file is altered in memory to make one);
  *   - no title or description names a player;
  *   - with the switch off, or in another build, nothing new is rendered.
  *
- * Structural: no count of the files is pinned (the plan's note records them). The oracle is the join
- * (src/domain/clubs/club-teams.ts `byPlayer`) over the ties the pages list, computed here from the loaders, not from the code
- * under test (src/site/shared/players/school-club-teams.ts, src/domain/clubs/club-team-summary.ts).
+ * Structural: no count of the files is pinned. The oracle is the join (src/domain/clubs/club-teams.ts `byPlayer`) over
+ * the ties the pages list, computed here from the loaders, not from the code under test
+ * (src/site/shared/players/school-club-teams.ts, src/domain/clubs/club-team-summary.ts).
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -29,7 +29,10 @@ const SEASON_TEXT = /^(\d{4}-\d{2}): (.+)$/;
 const text = (html: string) => decodeEntities(stripTags(html)).replace(/\s+/g, ' ').trim();
 /** A link's own words: its tags drop out without a space, so the aria-hidden brackets stay against the words. */
 const linkText = (html: string) => decodeEntities(stripTags(html, '')).replace(/\s+/g, ' ').trim();
-/** The accessible name of a link's markup: aria-hidden spans drop out, sr-only ones stay (so the season must be in what is kept). */
+/**
+ * The accessible name of a link's markup: aria-hidden spans drop out, sr-only ones stay (so the season must be in what
+ * is kept).
+ */
 const accessibleName = (raw: string) => linkText(raw.replace(/<span aria-hidden="true"[^>]*>[^<]*<\/span>/g, ''));
 /** What a sighted reader sees of a link: the sr-only spans drop out. */
 const visibleName = (raw: string) => linkText(raw.replace(/<span class="sr-only">[^<]*<\/span>/g, ''));
@@ -118,7 +121,9 @@ describe('the school’s side of the club teams in the volleyball build', () => 
 
   afterAll(restoreBuild);
 
-  /** What the join says a tie's club line links: the teams of the player's links in the tie's club, the club agreeing. */
+  /**
+   * What the join says a tie's club line links: the teams of the player's links in the tie's club, the club agreeing.
+   */
   const expectedTeams = (a: import('../../../../src/domain/clubs/clubs-schema').ClubAffiliation) =>
     (join.byPlayer.get(a.playerId) ?? [])
       .filter((l) => l.tieClub === a.club && l.clubAgrees && l.clubSlug === a.club)
@@ -162,7 +167,8 @@ describe('the school’s side of the club teams in the volleyball build', () => 
     const twins = [...teamName.values()].filter((n) => /\([A-Z0-9]+\)$/.test(n));
     expect(twins.length).toBeGreaterThan(0);
     const shown = pages.flatMap((p) => links(p.html).map((l) => l.text));
-    // A twin a club line links is printed with its code, never bare (the committed ties link none today: the next test makes one).
+    // A twin a club line links is printed with its code, never bare (the committed ties link none today: the next test
+    // makes one).
     for (const t of shown) for (const bare of new Set(twins.map((n) => n.replace(/ \([A-Z0-9]+\)$/, '')))) expect(t.endsWith(`: ${bare})`), t).toBe(false);
   });
 
@@ -202,7 +208,10 @@ describe('the school’s side of the club teams in the volleyball build', () => 
     expect(printed).toBeGreaterThan(0);
   });
 
-  /** What a club line reads as, built from its groups alone: the words, the brackets, the commas and the dot between groups. */
+  /**
+   * What a club line reads as, built from its groups alone: the words, the brackets, the commas and the dot between
+   * groups.
+   */
   const expectedLine = (clubs: ClubGroups) =>
     clubs
       .map(
@@ -227,7 +236,8 @@ describe('the school’s side of the club teams in the volleyball build', () => 
         expect(visibleName(html), `${p.slug} ${r.name}`).toBe(expectedLine(r.clubs));
         lines += 1;
         if (p.rows.includes(r as RosterRow)) expect(p.html, `${p.slug} ${r.name}`).toContain(html);
-        // The club's own link: a hover title (the tie's own words for its team) only where no team link says the season.
+        // The club's own link: a hover title (the tie's own words for its team) only where no team link says the
+        // season.
         for (const c of r.clubs.flatMap((g) => g.clubs)) {
           const tag = html.match(new RegExp(`<a [^>]*href="${c.href}"[^>]*>`))![0];
           if (c.teamLinks) expect(tag, `${p.slug} ${r.name} ${c.slug}`).not.toContain('title=');
@@ -239,7 +249,7 @@ describe('the school’s side of the club teams in the volleyball build', () => 
       }
     }
     expect(lines).toBeGreaterThan(0);
-    // Control: a club line with no team link keeps its hover title, as before.
+    // Control: a club line with no team link keeps its hover title.
     for (const p of pages) for (const r of p.rows) {
       for (const c of r.clubs.flatMap((g) => g.clubs)) {
         if (c.teamLinks || c.team === null) continue;
@@ -271,7 +281,10 @@ describe('the school’s side of the club teams in the volleyball build', () => 
     expect(recruiting.html).not.toContain('data-club-team-group');
   });
 
-  /** The summary the join gives: per team page, the school's distinct varsity players with a tie in the team's club citing it. */
+  /**
+   * The summary the join gives: per team page, the school's distinct varsity players with a tie in the team's club
+   * citing it.
+   */
   function expectedSummary(slug: string) {
     const teams = new Map<string, Set<string>>();
     const noTeam = new Map<string, Set<string>>();
@@ -324,7 +337,8 @@ describe('the school’s side of the club teams in the volleyball build', () => 
       for (const r of p.rows) for (const t of r.clubs.flatMap((gr) => gr.clubs.flatMap((c) => c.teamLinks ?? []))) rowLinks.set(t.href, (rowLinks.get(t.href) ?? new Set()).add(r.key));
       expect(new Map([...rowLinks].map(([h, who]) => [h, who.size])), p.slug).toEqual(gotTeams);
 
-      // On the page: after the legend, which stays directly under the roster's list; its section holds its words and nothing else.
+      // On the page: after the legend, which stays directly under the roster's list; its section holds its words and
+      // nothing else.
       const region = summarySection(p.html);
       expect(region, p.slug).not.toBe('');
       const legendAt = p.html.search(/<\/ul><p class="sx-note">From (MaxPreps|the school)/);
@@ -384,7 +398,9 @@ describe('a team with no page of its own gets no link', () => {
     restoreBuild();
   });
 
-  /** Every tie that cites a kept team of the committed file, and the event file with that team's club record changed. */
+  /**
+   * Every tie that cites a kept team of the committed file, and the event file with that team's club record changed.
+   */
   async function withTeamClub(change: (clubSlug: string | null) => string | null) {
     stubBuild('volleyball');
     const real = await import('../../../../src/store/club-season/ncva');
@@ -527,7 +543,8 @@ describe('a tie that cites two seasons’ teams, and a club-mate of one name in 
       return { events: [first, second], extraSource: null };
     });
     expect(clubTeamRefs(tie)[0].name).toBe(`${cited.name} (${cited.code ?? `row ${cited.rows[0].id}`})`);
-    // The rule is one function (src/domain/club-season/addresses.ts `teamTitleAmong`), which the team's page titles itself by.
+    // The rule is one function (src/domain/club-season/addresses.ts `teamTitleAmong`), which the team's page titles
+    // itself by.
     const { teamTitleAmong } = await import('../../../../src/domain/club-season/addresses');
     expect(clubTeamRefs(tie)[0].name).toBe(teamTitleAmong(events, first.season, cited));
   });
@@ -540,7 +557,10 @@ describe('the switch gates the summary by itself', () => {
     restoreBuild();
   });
 
-  /** The first school whose roster has a row with a tie, built with every tie given a team link (the links module mocked). */
+  /**
+   * The first school whose roster has a row with a tie, built with every tie given a team link (the links module
+   * mocked).
+   */
   async function rosterWith(summarySwitch: boolean) {
     stubBuild('volleyball');
     vi.doMock('../../../../src/site/shared/players/school-club-teams', () => ({

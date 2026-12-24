@@ -29,9 +29,9 @@ export function DateItem({ row, today }: { row: KeyDateRow; today?: string }) {
   );
 }
 
-export function DateList({ rows, today, className }: { rows: readonly KeyDateRow[]; today?: string; className?: string }) {
+export function DateList({ rows, today }: { rows: readonly KeyDateRow[]; today?: string }) {
   return (
-    <dl className={['m-0 max-w-prose', className].filter(Boolean).join(' ')}>
+    <dl className="m-0 max-w-prose">
       {rows.map((row) => (
         <DateItem key={row.key} row={row} today={today} />
       ))}

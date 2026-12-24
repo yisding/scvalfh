@@ -1,7 +1,8 @@
 /**
  * A tournament league's page data, read from the store and config: which leagues have a /playoffs/<league> page, the
- * league with its tournament config, the tournament's view and its title sentence. The page, its OG card and the league's
- * section of /playoffs all take them here, so the card's params and its 404 guard cannot drift from the page's.
+ * league with its tournament config, the tournament's view and its title sentence. The page, its OG card and the
+ * league's section of /playoffs all take them here, so the card's params and its 404 guard cannot drift from the
+ * page's.
  *
  * The view itself is league-tournament-view.ts's, which is pure.
  */
@@ -67,8 +68,8 @@ export function titleSentence(projection: LeagueTournamentProjection, ps: Tourna
 /** The tournament's seeds, play-in and bracket as LeagueTournament.tsx draws them. */
 export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig): TournamentView {
   const projection = getLeagueTournament(summary.id);
-  // Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): no rung in the status column, and the
-  // seeds section says so in place of its table.
+  // Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): no rung in the
+  // status column, and the seeds section says so in place of its table.
   const early = projection.status === 'projected' && !isPlayoffPictureReady(summary.id);
   const rows = summary.divisions.flatMap((d) => {
     const context = getStandingContext(d.id);
@@ -100,8 +101,8 @@ export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, con
     lastPlace: ps.lastSpot?.place ?? ps.qualifiers,
     ladderLine: division.ladderLine,
     pictureNote: early ? pictureNotYetSentence(summary.shortName) : null,
-    // The site school's own address (src/catalog/schools/table); src/catalog/teams/teams.ts checks the slug is a member. None
-    // where the league has published no site (the VAL).
+    // The site school's own address (src/catalog/schools/table); src/catalog/teams/teams.ts checks the slug is a
+    // member. None where the league has published no site (the VAL).
     ...(ps.finalSite ? { finalSite: { ...ps.finalSite, address: schoolAddress(ps.finalSite.slug) } } : {}),
   });
 }

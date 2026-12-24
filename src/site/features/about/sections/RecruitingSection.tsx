@@ -38,10 +38,8 @@ interface RecruitingWords {
 }
 
 /**
- * The words that differ by sport: where the research looked and how a place backs a match. Field hockey's
- * were written with its 2026-10 sweeps (docs/people/clubs.md); volleyball's with the 2026-11-13 and 2026-11-14 rounds
- * (data/volleyball/clubs.json's notes); girls soccer's and boys basketball's with the round of 2026-11-21
- * (data/soccer/clubs.json's and data/basketball/clubs.json's notes).
+ * The words that differ by sport: where the research looked and how a place backs a match. Each sport's say what its
+ * own research did: field hockey's in docs/people/clubs.md, the others' in the notes of data/<sport>/clubs.json.
  */
 const WORDS = bySport<RecruitingWords>({
   'field-hockey': {
@@ -71,13 +69,12 @@ const WORDS = bySport<RecruitingWords>({
     nickname: 'A nickname or a given name',
     profilePlace: 'a hometown in the school’s own area',
     clubKind: null,
-    // The WCAL and the WBAL joined the build on 2026-11-14, after the 2026-11-13 research; the round of 2026-11-14
-    // searched their nineteen schools the same way (docs/research/volleyball.md), so no school is unsearched.
+    // The research covers every school of the build (docs/research/volleyball.md), so no school is unsearched.
     unsearched: null,
     claimedPage: null,
   },
   soccer: {
-    // The 2026-11-21 round (data/soccer/clubs.json's notes): the ties' sources by host are PrepSoccer and
+    // data/soccer/clubs.json's notes: the ties' sources by host are PrepSoccer and
     // TopDrawerSoccer player pages, SportsRecruits, NCSA and Hudl profiles, and MaxPreps career pages.
     clubSources:
       'a PrepSoccer or TopDrawerSoccer player page, a SportsRecruits, NCSA or Hudl profile, a MaxPreps career page, the club’s own site, or local news',
@@ -96,7 +93,7 @@ const WORDS = bySport<RecruitingWords>({
       'A PrepSoccer profile is the scouting site PrepSoccer’s page for the player, linked only where the page says the player has claimed it. A TopDrawerSoccer profile is that site’s page for the player, which shows no claim, so it is linked only where the player or family added something of their own: a link to their social media, contact sharing with college coaches, or a photo. A SoccerWire profile is a listing the player’s family publishes on SoccerWire.',
   },
   basketball: {
-    // The 2026-11-21 round (data/basketball/clubs.json's notes): Prep Hoops player pages and article cards first,
+    // data/basketball/clubs.json's notes: Prep Hoops player pages and article cards first,
     // then NCSA, MaxPreps career pages, Hudl and SportsRecruits profiles.
     clubSources:
       'a Prep Hoops player page, an NCSA, Hudl or SportsRecruits profile, a MaxPreps career page, the club’s or travel team’s own site, or local news',
@@ -112,7 +109,7 @@ const WORDS = bySport<RecruitingWords>({
     // 58 of the 79 teams had a roster on MaxPreps on 2026-11-21; only rostered players can be searched.
     unsearched:
       'Only the teams whose 2026-27 roster MaxPreps had posted by November 21, 2026 were searched, 58 of the 79; the others’ players are not listed yet.',
-    // Owner decision 2026-12-13, soccer's PrepSoccer rule carried over to its basketball sister site.
+    // Soccer's PrepSoccer rule: Prep Hoops is its basketball sister site.
     claimedPage: 'A Prep Hoops profile is the scouting site Prep Hoops’ page for the player, linked only where the page says the player has claimed it.',
   },
   // No recruiting pages (src/catalog/sports/features.ts SPORT_FEATURES): the section renders nothing.
@@ -132,12 +129,12 @@ const WORDS = bySport<RecruitingWords>({
 
 /**
  * /about#recruiting: the hand-researched pages (/clubs, /commits, /recruiting; every high school build's,
- * src/catalog/sports/features.ts HAS_RECRUITING). A build whose files are still placeholders (src/core/schema-primitives.ts
- * isResearched) says nothing is listed yet, and dates no research and names no area as searched. What they cover (`#clubs-coverage`, `#commits-coverage`,
- * DESIGN §17.1, §21.4), and how a player is matched to a club (`#clubs-matched`), a commitment is
- * matched (`#commits-matched`) and the by-school lists are gathered (`#recruiting-built`). This is
- * the one place the method is written (DESIGN §33): each of the three pages links here and says
- * nothing of it itself.
+ * src/catalog/sports/features.ts HAS_RECRUITING). A build whose files are still placeholders
+ * (src/core/schema-primitives.ts isResearched) says nothing is listed yet, and dates no research and names no area as
+ * searched. What they cover (`#clubs-coverage`, `#commits-coverage`, DESIGN §17.1, §21.4), and how a player is matched
+ * to a club (`#clubs-matched`), a commitment is matched (`#commits-matched`) and the by-school lists are gathered
+ * (`#recruiting-built`). This is the one place the method is written (DESIGN §33): each of the three pages links here
+ * and says nothing of it itself.
  *
  * The dates and counts come from the views those pages are built from, so the two cannot disagree.
  */

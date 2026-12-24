@@ -5,8 +5,8 @@
  *
  * The anchors, each drawn once on /playoffs (a card drawn twice, once per breakpoint, cannot be a fragment
  * target: the hidden twin never scrolls, so the CCS links land on the division):
- *   - a CCS game: its division's path, `#ccs-division-1` (src/site/features/playoffs/CcsBracket.tsx; `#bracket-1` while a path's
- *     division is unproven), 'CCS bracket';
+ *   - a CCS game: its division's path, `#ccs-division-1` (src/site/features/playoffs/CcsBracket.tsx; `#bracket-1` while
+ *     a path's division is unproven), 'CCS bracket';
  *   - a pool game of a CCS division played as a round robin (basketball's Open Division): its section,
  *     `#ccs-open-division-round-robin` (src/site/shared/brackets/RoundRobin.tsx), 'CCS round robin';
  *   - a game of a championship MaxPreps publishes whole (volleyball's CCS divisions and the CIF State divisions our
@@ -14,8 +14,8 @@
  *     (src/site/shared/brackets/PublishedBrackets.tsx), 'CCS bracket' / 'CIF State bracket';
  *   - a San Diego Section game: its card, `#sds-<division>-<round>-<card>` (src/site/shared/brackets/BracketView.tsx
  *     BracketView `idPrefix`), 'Section bracket';
- *   - a league tournament's game (MCAL): its slot, `#mcal-qf-1` (src/site/features/playoffs/LeagueTournament.tsx), 'MCAL
- *     bracket';
+ *   - a league tournament's game (MCAL): its slot, `#mcal-qf-1` (src/site/features/playoffs/LeagueTournament.tsx),
+ *     'MCAL bracket';
  *   - a CCS league's crossover or play-in: its pairing card, `#scval-crossover-1`, `#bval-play-in`
  *     (src/site/features/playoffs/LeaguePairings.tsx), 'SCVAL crossovers' / 'BVAL play-in';
  *   - an unbracketed league's game (the EAL's Super Regional): its day, `#eal-results-2026-10-31`, 'Super Regional
@@ -127,7 +127,10 @@ function buildIndex(): Map<ContestId, BracketLink> {
   return out;
 }
 
-/** The section's outside tournament a game belongs to, from its registry sides (src/site/shared/games/game-kind.ts reads it alike). */
+/**
+ * The section's outside tournament a game belongs to, from its registry sides (src/site/shared/games/game-kind.ts reads
+ * it alike).
+ */
 function outsideEvent(game: Pick<Game, 'home' | 'away'>) {
   for (const side of [game.home, game.away]) {
     const team = side.slug ? getTeamBySlug(side.slug) : undefined;
@@ -163,7 +166,8 @@ export function getBracketLink(game: Pick<Game, 'contestId' | 'postseason' | 'da
       if (!tag.leagueId) return null;
       const ps = getLeague(tag.leagueId).postseason;
       if (ps.kind !== 'unbracketed-tournament') return null;
-      // With the day's game schedule in config the event is drawn as a bracket (OutsideTournamentBracket, `#<league>-bracket`).
+      // With the day's game schedule in config the event is drawn as a bracket (OutsideTournamentBracket,
+      // `#<league>-bracket`).
       if (ps.bracket) return { href: `/playoffs#${tag.leagueId}-bracket`, label: `${ps.name} bracket` };
       return { href: `/playoffs#${tag.leagueId}-results-${game.dateKey}`, label: `${ps.name} results` };
     }

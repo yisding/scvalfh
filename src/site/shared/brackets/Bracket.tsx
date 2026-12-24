@@ -7,17 +7,16 @@ import { spaced } from '../../ui/spaced';
 import BracketRounds from './BracketRounds';
 
 /**
- * The one bracket drawer (spec §5.6): the CCS bracket (PlayoffBracket), a league's own tournament
- * (LeagueTournament), and through BracketView.tsx the San Diego Section's brackets (SdsBracket), an event's
- * (OutsideTournamentBracket) and the 2025 archive (src/site/features/history/HistoryBracket.tsx) each turn their own model
- * into `BracketRoundModel[]` and draw it here, so they all look the same.
+ * The one bracket drawer: the CCS bracket (PlayoffBracket), a league's own tournament (LeagueTournament),
+ * and through BracketView.tsx the San Diego Section's brackets (SdsBracket), an event's
+ * (OutsideTournamentBracket) and the 2025 archive (src/site/features/history/HistoryBracket.tsx) each turn
+ * their own model into `BracketRoundModel[]` and draw it here, so they all look the same.
  *
- * A round is an h3 ("Quarterfinals, Sat Nov 7") over its cells. A cell (`.sx-tie`) is a square
- * outlined box of two lines (logo, name, `#seed`, score) and ALWAYS shows where its game stands
- * (`data-state`): `final` the two scores,
- * `upcoming` the start time in the score position; a place no game fills yet has no state and names
- * the teams that can reach it ("Christopher or St. Ignatius"). The winner's line is bold (`data-won`),
- * the other one grey (`data-lost`); no bar, and no star: eight lines need no scanning aid.
+ * A round is an h3 ("Quarterfinals, Sat Nov 7") over its cells. A cell (`.sx-tie`) is a square outlined box of two
+ * lines (logo, name, `#seed`, score) and ALWAYS shows where its game stands (`data-state`): `final` the two scores,
+ * `upcoming` the start time in the score position; a place no game fills yet has no state and names the teams that can
+ * reach it ("Christopher or St. Ignatius"). The winner's line is bold (`data-won`), the other one grey (`data-lost`);
+ * no bar, and no star: eight lines need no scanning aid.
  *
  * From 1024px the rounds are columns and 1px connectors join each pair of cells to the cell it feeds
  * (`.sx-tie-pair`; drawn only where a round has exactly twice the next round's cells). Below that one
@@ -90,7 +89,6 @@ export interface BracketProps {
   rounds: readonly BracketRoundModel[];
   /** Names the bracket for a screen reader: 'CCS Division 1 bracket'. */
   label: string;
-  className?: string;
 }
 
 function TieLine({ line, linkTeam }: { line: TieLineModel; linkTeam: boolean }) {
@@ -199,10 +197,10 @@ export function currentRound(rounds: readonly BracketRoundModel[]): number {
   return open >= 0 ? open : Math.max(0, rounds.length - 1);
 }
 
-export function Bracket({ rounds, label, className }: BracketProps) {
+export function Bracket({ rounds, label }: BracketProps) {
   if (rounds.length === 0) return null;
   return (
-    <div role="group" aria-label={label} className={className}>
+    <div role="group" aria-label={label}>
       <BracketRounds
         label={`${label}: rounds`}
         current={currentRound(rounds)}

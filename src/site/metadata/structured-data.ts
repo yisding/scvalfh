@@ -9,11 +9,11 @@
  *
  * - No score property. schema.org has none for a SportsEvent, and an invented `homeScore` would be
  *   noise; the score is already in the event's `name` (gameTitle) and `description`.
- * - `location` is only what the DETAILS card prints (src/site/features/game/GameDetails.tsx): the venue's
- *   name when the school's calendar gave one, a league final's fixed site, or the host school, each
- *   with src/store/season/venue.ts `gameAddress`'s street address (a school's campus from src/catalog/schools/table) when
- *   there is one, else the host's city; nothing on a neutral site, whose venue is not published.
- *   `venue.text` is MaxPreps' NOTE field ("Senior Night"), never a place.
+ * - `location` is only what the DETAILS card prints (src/site/features/game/GameDetails.tsx): the venue's name when the
+ *   school's calendar gave one, a league final's fixed site, or the host school, each with src/store/season/venue.ts
+ *   `gameAddress`'s street address (a school's campus from src/catalog/schools/table) when there is one, else the
+ *   host's city; nothing on a neutral site, whose venue is not published. `venue.text` is MaxPreps' NOTE field ("Senior
+ *   Night"), never a place.
  * - `eventStatus` is never EventCancelled: the data has no cancelled state (a deleted MaxPreps row is
  *   dropped, src/model/game.ts GameStatus). A game the official schedule has on another day is
  *   EventRescheduled with that day as `previousStartDate`, the "Moved —" line the page prints.
@@ -53,7 +53,10 @@ export function teamNodeId(slug: string): string {
   return absolute(`/teams/${slug}#team`);
 }
 
-/** `/`: the site's name, which feeds the site name a search result shows. No SearchAction: Google retired the sitelinks search box. */
+/**
+ * `/`: the site's name, which feeds the site name a search result shows. No SearchAction: Google retired the sitelinks
+ * search box.
+ */
 export function websiteJsonLd(): JsonLdNode {
   return {
     '@context': CONTEXT,

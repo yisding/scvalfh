@@ -1,8 +1,8 @@
 /**
- * src/site/shared/brackets/round-robin-view.ts: a CCS division played as a round robin, on last season's boys basketball
- * Open Division (data/basketball/history-brackets-2025-26.json `roundRobins`: two pools of four, three games each,
- * then the pool winners' final). A basketball build's registry names the teams, so this file sets the switch before
- * importing anything that reads it.
+ * src/site/shared/brackets/round-robin-view.ts: a CCS division played as a round robin, on last season's boys
+ * basketball Open Division (data/basketball/history-brackets-2025-26.json `roundRobins`: two pools of four, three games
+ * each, then the pool winners' final). A basketball build's registry names the teams, so this file sets the switch
+ * before importing anything that reads it.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

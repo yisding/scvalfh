@@ -1,15 +1,14 @@
 /**
- * When a tournament page may call a game "Live": only while the event's short refreshes
- * are running. In an import-free leaf, so the server components share the attribute names and a test drives the
- * clock without a browser.
+ * When a tournament page may call a game "Live": only while the event's short refreshes are running. In an import-free
+ * leaf, so the server components share the attribute names and a test drives the clock without a browser.
  *
  * The pages are static and a refresh is a redeploy. During an event's game days the feed is re-read every 10 minutes
- * (src/domain/tournaments/event-crons.ts), so a game it has in progress is in progress, give or take those minutes. Outside
- * those hours nothing re-reads it until the next day, or ever once the event is over, and the last build would go on
- * calling that game live. So the live words ship hidden, each beside the words that stand without them, and
- * src/site/features/tournaments/event/EventLiveWindow.tsx stamps `<html data-fest-live>` while the reader's clock is inside one of
- * the event's refresh windows (shortRefreshWindows); app/globals.css shows one or the other. Without JavaScript, and
- * before or after the windows, no game is live: it reads as a game still to play.
+ * (src/domain/tournaments/event-crons.ts), so a game it has in progress is in progress, give or take those minutes.
+ * Outside those hours nothing re-reads it until the next day, or ever once the event is over, and the last build would
+ * go on calling that game live. So the live words ship hidden, each beside the words that stand without them, and
+ * src/site/features/tournaments/event/EventLiveWindow.tsx stamps `<html data-fest-live>` while the reader's clock is
+ * inside one of the event's refresh windows (shortRefreshWindows); app/globals.css shows one or the other. Without
+ * JavaScript, and before or after the windows, no game is live: it reads as a game still to play.
  *
  *  - `data-fest-live-only`: shown only under the stamp ("Live", "Now", a game in progress's score);
  *  - `data-fest-live-off`: shown only without it ("Next").
@@ -22,13 +21,19 @@ export const FEST_LIVE_ONLY = { 'data-fest-live-only': '' } as const;
 /** On an element shown only without FEST_LIVE_ATTR. */
 export const FEST_LIVE_OFF = { 'data-fest-live-off': '' } as const;
 
-/** [start, end) in ms, ascending: src/domain/tournaments/event-crons.ts shortRefreshWindows, as the client takes them. */
+/**
+ * [start, end) in ms, ascending: src/domain/tournaments/event-crons.ts shortRefreshWindows, as the client takes them.
+ */
 export type LiveWindow = readonly [start: number, end: number];
 
-/** The longest one timer waits: a window further off than this is looked at again then (and whenever the tab is shown). */
+/**
+ * The longest one timer waits: a window further off than this is looked at again then (and whenever the tab is shown).
+ */
 export const LIVE_RECHECK_MS = 6 * 60 * 60_000;
 
-/** Whether `now` is inside a window, and the next instant that changes (a window's start or end); null after the last. */
+/**
+ * Whether `now` is inside a window, and the next instant that changes (a window's start or end); null after the last.
+ */
 export function liveWindowState(windows: readonly LiveWindow[], now: number): { on: boolean; changesAt: number | null } {
   let on = false;
   let changesAt: number | null = null;

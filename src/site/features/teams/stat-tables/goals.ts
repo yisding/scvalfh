@@ -1,6 +1,6 @@
 /**
- * The team page's player stats of a sport that counts goals (`Sport.stats.model` 'goals'). Three blocks, each shown only
- * when the team has something for it:
+ * The team page's player stats of a sport that counts goals (`Sport.stats.model` 'goals'). Three blocks, each shown
+ * only when the team has something for it:
  *   - Scoring: games, goals, assists, points, the columns every stat-keeping coach fills in;
  *   - More: shots, shots on goal, game-winning goals, steals, for the players with at least one of them;
  *   - Goalkeeping: one card per goalkeeper, since a team can track up to ten goalie stats and a table that wide cannot
@@ -9,9 +9,9 @@
  * A column the team does not track never appears (src/domain/players/player-stats-schema.ts: untracked is null for
  * everyone). A tracked stat a player has no entry for prints as a dash, never as 0.
  *
- * Goalkeeping is printed as entered, with one figure worked out here: Save %, saves over saves plus goals against. It is
- * the only number the coach did not type, so the section says so, and a card whose entered figures cannot all be true
- * ("opponent shots on goal" below saves plus goals against) says the figures disagree in its place.
+ * Goalkeeping is printed as entered, with one figure worked out here: Save %, saves over saves plus goals against. It
+ * is the only number the coach did not type, so the section says so, and a card whose entered figures cannot all be
+ * true ("opponent shots on goal" below saves plus goals against) says the figures disagree in its place.
  */
 
 import { plural } from '../../../../core/words';

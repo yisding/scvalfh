@@ -51,7 +51,7 @@ describe('/playoffs (rendered)', () => {
     expect(new Set(ids).size, `${PAGE}: unique ids`).toBe(ids.length);
   });
 
-  it('orders the NorCal block bracket-first (spec §5.6): bracket, leagues, at-large, key dates, MCAL, EAL', () => {
+  it('orders the NorCal block bracket-first: bracket, leagues, at-large, key dates, MCAL, EAL', () => {
     const at = (id: string) => {
       const i = html.indexOf(` id="${id}"`);
       expect(i, `${PAGE}: #${id}`).toBeGreaterThan(-1);
@@ -91,7 +91,7 @@ describe('/playoffs (rendered)', () => {
   });
 
   it('renders no "This week" strip and no Super Regional results block on Oct 2, far from any postseason game', () => {
-    // The "This week" strip is no longer on the page; the EAL card's results block waits for the Super Regional's
+    // The page has no "This week" strip; the EAL card's results block waits for the Super Regional's
     // first day (Oct 30).
     expect(html, PAGE).not.toContain('id="this-week-norcal"');
     expect(html, PAGE).not.toContain('id="this-week-socal"');
@@ -102,7 +102,7 @@ describe('/playoffs (rendered)', () => {
   it('carries the MCAL section, the whole tournament drawn in it under prefixed ids', () => {
     const text = textOf(html);
     // The league tournament has its own section like every other league (DESIGN §32.2), with the whole tournament
-    // drawn in it (since 2026-11-03) and its rules one link away.
+    // drawn in it and its rules one link away.
     expect(html, PAGE).toMatch(/<section[^>]*\sid="mcal"/);
     expect(text, PAGE).toContain('The North Coast Section holds no field hockey championship, so the MCAL tournament is the MCAL postseason.');
     expect(text, PAGE).toContain('How the MCAL tournament works');
@@ -218,7 +218,7 @@ describe('/playoffs by region (DESIGN §24.3)', () => {
     for (const id of ['sds-playoffs', 'city', 'north-county', 'metro', 'sunset', 'independents']) {
       expect(html.indexOf(`id="${id}"`), `${PAGE}: #${id} in the SoCal block`).toBeGreaterThan(socal);
     }
-    // The title stands alone (spec §5: no sentence under a title); every league's postseason is named in the
+    // The title stands alone, no sentence under it; every league's postseason is named in the
     // metadata description, which is read by itself in a search result or a link preview.
     expect(textOf(html), PAGE).not.toContain('Where each league’s season leads');
     const page = await import('../../../../app/playoffs/page');
@@ -235,7 +235,8 @@ describe('/playoffs by region (DESIGN §24.3)', () => {
     if (city.kind !== 'section-playoffs') throw new Error('city: section-playoffs');
     expect(text, PAGE).toContain(city.qualificationLine);
     expect(text, PAGE).toContain(city.citations.roundDates);
-    // The Section's brackets are transcribed (data/field-hockey/sds-brackets-2026.json), so the block says they are drawn below.
+    // The Section's brackets are transcribed (data/field-hockey/sds-brackets-2026.json), so the block says they are
+    // drawn below.
     expect(text, PAGE).toContain('The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.');
     expect(socal, PAGE).toContain(`href="${city.powerRankingsUrl}"`);
     expect(socal, PAGE).toContain(`href="${city.calendarUrl}"`);
@@ -268,9 +269,10 @@ describe('/playoffs by region (DESIGN §24.3)', () => {
 describe('/playoffs seeded (a stubbed snapshot: the 2025 championship on 2026’s dates, with 2025’s seeds)', () => {
   // The Oct 2 corpus with the fourteen 2025 CCS games on 2026's dates added (tests/fixtures/ccs/bracket-2025.ts),
   // the MaxPreps page's answer set to both divisions posted, and the snapshot's day moved to Tue Nov 3, the day
-  // after the seeding meeting. `playoffs.games` rebuilds itself on load (src/domain/snapshot/snapshot-migrate.ts
-  // needsPlayoffGames). The seeds come through src/store/postseason/ccs-bracket.ts getCcsSeeds, mocked to the 2025 field the
-  // way a filled owner file would answer; the committed file is the placeholder and must stay so.
+  // after the seeding meeting. `playoffs.games` rebuilds itself on load
+  // (src/domain/snapshot/migrations/playoff-games.ts needsPlayoffGames). The seeds come through
+  // src/store/postseason/ccs-bracket.ts getCcsSeeds, mocked to the 2025 field the way a filled owner file would answer;
+  // the committed file is the placeholder and must stay so.
   let seededHtml = '';
   let seededDescription = '';
   const seeds = ccsSeeds2025();
@@ -323,7 +325,7 @@ describe('/playoffs seeded (a stubbed snapshot: the 2025 championship on 2026’
     expect(whole, PAGE).not.toContain('not yet posted');
     expect(whole, PAGE).not.toContain('every status below is a written word');
     // After the meeting the bracket is the answer: no projection table, no at-large paragraph, no "nothing here
-    // is official" (spec §5.6). Each league keeps its section, its share of the field and its deciding games.
+    // is official". Each league keeps its section, its share of the field and its deciding games.
     expect(whole, PAGE).toContain('7 of 16 CCS berths');
     expect(whole, PAGE).not.toContain('nothing here is official');
     expect(whole, PAGE).not.toContain('Ordered by league points');

@@ -6,13 +6,12 @@
  * /standings/<league>, /schedule/<league>, /teams, /playoffs and the home scope row) builds them
  * through here; /playoffs keeps its own tournament-aware targets.
  *
- * Regions (DESIGN §24.3): every chip carries its league's region, which the switcher stamps on
- * its section lists as `data-region-scope` (scope and anchor modes), so an index page holds both
- * regions' chips and the scope stylesheet shows the reader's. A per-league page (`link` mode on
- * /standings/<league> and /schedule/<league>) is handed only its own league's region —
- * `leagueChips(regionOfPage)` and `leagueHrefs(base, regionOfPage)` — plus the `All` chip to the
- * index: the page is about one league, its neighbours are the leagues of the same region, and the
- * index is where the other region is one tap away.
+ * Regions (DESIGN §24.3): every chip carries its league's region, which the switcher stamps on its section lists as
+ * `data-region-scope` (scope and anchor modes), so an index page holds both regions' chips and the scope stylesheet
+ * shows the reader's. A per-league page (`link` mode on /standings/<league> and /schedule/<league>) passes its own
+ * league's region to `leagueChips` and `leagueHrefs` and gets only that region's leagues, plus the `All` chip to the
+ * index: the page is about one league, its neighbours are the leagues of the same region, and the index is where the
+ * other region is one tap away.
  */
 import { getLeagueSummaries, type LeagueSummary } from '../../store/season/leagues';
 import type { SectionConfig } from '../../catalog/leagues/config/shape';

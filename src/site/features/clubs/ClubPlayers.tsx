@@ -31,7 +31,8 @@ function PlayerRow({ row }: { row: ClubPlayerRow }) {
       <span className="block text-body font-semibold text-ink">{row.name}</span>
       {' '}
       <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
-        {/* `prefetch={false}`: one link per row, to a static team page (tests/ui/prefetch-policy). */}
+        {/* `prefetch={false}`: one link per row, to a static team page
+            (tests/architecture/prefetch-policy.test.ts). */}
         <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
           <SchoolFace school={row.school} />
         </Link>
@@ -55,8 +56,8 @@ export interface ClubPlayersProps {
   view: ClubPageView;
   /**
    * How many of the club's rows are listed under a team above, when the build groups a club's players by team
-   * (src/site/features/club-season/club-league-view.ts): `view.groups` then holds the rest, the rows on no team with a page here. 0 or left
-   * out: the list as it always was.
+   * (src/site/features/club-season/club-league-view.ts): `view.groups` then holds the rest, the rows on no team with a
+   * page here. 0 or left out: one list of every player.
    */
   underTeams?: number;
 }
@@ -94,10 +95,10 @@ export function ClubPlayers({ view, underTeams = 0 }: ClubPlayersProps) {
 }
 
 /**
- * The players' section when the club's players are grouped by team: the lede, a sentence saying how many are under their
- * team above, then the rest under "No team page" (the plan's "No team named": many of them print the team their tie
- * names, a team with no page here, a club's own list or a season with no file, so the heading says what they lack), split into current and earlier as always (h4 labels
- * when both exist, under the h3).
+ * The players' section when the club's players are grouped by team: the lede, a sentence saying how many are under
+ * their team above, then the rest under "No team page", split into current and earlier (h4 labels when both exist,
+ * under the h3). The heading says what they lack, not "No team named": many of them print the team their tie names, a
+ * team with no page here, a club's own list or a season with no file.
  */
 function GroupedRest({ view, underTeams }: { view: ClubPageView; underTeams: number }) {
   const rest = view.groups.reduce((n, g) => n + g.rows.length, 0);

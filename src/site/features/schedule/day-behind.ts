@@ -2,23 +2,24 @@
  * The reader's day, once it is past the snapshot's: `<html data-day-behind data-day-ahead="k">`, k the whole days
  * the reader's Pacific date is past the snapshot's (1–7; 8 for more than a week).
  *
- * The site's "today" is the snapshot's day (src/store/season/snapshot.ts getToday), never the clock, so every page in a build agrees
- * with the data it shows. A build only happens when a refresh commits, though, and a refresh that fails (or never
- * runs: GitHub can skip its scheduled runs) leaves the last build up. Without this, the
- * morning after, the home page would still open on yesterday and call it "Today".
+ * The site's "today" is the snapshot's day (src/store/season/snapshot.ts getToday), never the clock, so every page in a
+ * build agrees with the data it shows. A build only happens when a refresh commits, though, and a refresh that fails
+ * (or never runs: GitHub can skip its scheduled runs) leaves the last build up. Without this, the morning after, the
+ * home page would still open on yesterday and call it "Today".
  *
  * The build bakes in the Pacific midnights that start each of the next eight days (DST is the server's to work out,
  * not the reader's browser's) and, for each k, the latest game day in (snapshot day, snapshot day + k], the day the
  * reader most likely came for. The blocking head script then, before first paint:
  *  - stamps the two attributes. app/globals.css does the rest: the date bar's and the calendar's "Today" moves from the
- *    snapshot's day to the reader's (cells carry `data-ahead-day`, src/site/features/schedule/DayNav.tsx), the snapshot's day
- *    reads as its weekday, the league schedule's Today chip hides;
- *  - on `/` and `/schedule` (today's view; `/schedule` alone while `/` is the club season's home, src/catalog/sports/home.ts),
- *    replaces the page with that game day's `/scores/<date>`. With no game day since the snapshot's (an off day), the
- *    snapshot's view stays, its "Today" relabelled;
+ *    snapshot's day to the reader's (cells carry `data-ahead-day`, src/site/features/schedule/DayNav.tsx), the
+ *    snapshot's day reads as its weekday, the league schedule's Today chip hides;
+ *  - on `/` and `/schedule` (today's view; `/schedule` alone while `/` is the club season's home,
+ *    src/catalog/sports/home.ts), replaces the page with that game day's `/scores/<date>`. With no game day since the
+ *    snapshot's (an off day), the snapshot's view stays, its "Today" relabelled;
  *  - catches a click on a link to `/` or `/schedule` (`/schedule` alone while `/` is the club season's home; the
- *    wordmark, the Scores tabs; a `#<date>` or query on it aside) and goes to the same day, as a client-side navigation would not run this script again. A link that means
- *    the snapshot's own day (the date bar's cell, a "Next games" link) carries `data-keep-day` and is left alone.
+ *    wordmark, the Scores tabs; a `#<date>` or query on it aside) and goes to the same day, as a client-side navigation
+ *    would not run this script again. A link that means the snapshot's own day (the date bar's cell, a "Next games"
+ *    link) carries `data-keep-day` and is left alone.
  * Server-rendered text never changes, so nothing hydrates differently. One timer for the next midnight, and a check
  * whenever the tab is shown again, keep an open tab's labels right (they never redirect it).
  */
@@ -27,7 +28,9 @@ import { datesAtLocal, dayDiff, shiftDateKey } from '../../../core/dates';
 
 export const DAY_BEHIND_ATTR = 'data-day-behind';
 export const DAY_AHEAD_ATTR = 'data-day-ahead';
-/** How many days past the snapshot's the date bar can still mark the reader's "Today" and today's score view follow it. */
+/**
+ * How many days past the snapshot's the date bar can still mark the reader's "Today" and today's score view follow it.
+ */
 export const AHEAD_DAYS = 7;
 
 /** The instant (ms) the snapshot's Pacific day `today` ('YYYY-MM-DD') ends: the next day's Pacific midnight. */
@@ -67,9 +70,9 @@ const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * The head script (see the module comment). Only whole numbers and 'YYYY-MM-DD' strings are interpolated, each
- * checked here; no `<`, like the other head scripts. `homeIsScores` (src/catalog/sports/home.ts HOME_IS_SCORES) false drops the two
- * `/` terms: while `/` is the club season's home it is not today's score view, so neither it nor a link to it is sent
- * to a later day. True gives the script byte for byte as it was before the switch.
+ * checked here; no `<`, like the other head scripts. `homeIsScores` (src/catalog/sports/home.ts HOME_IS_SCORES) false
+ * drops the two `/` terms: while `/` is the club season's home it is not today's score view, so neither it nor a link
+ * to it is sent to a later day.
  */
 export function dayAheadScript(
   midnights: readonly number[],

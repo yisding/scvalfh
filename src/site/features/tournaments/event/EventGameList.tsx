@@ -20,9 +20,9 @@ import { FEST_LIVE_ONLY } from './live-window';
  * not a link, and on a touch screen the names stay tappable (`.sx-fest-games`), unlike the site's other game rows,
  * where a tap opens the game.
  */
-export function EventGameList({ games, id }: { games: readonly GameRowModel[]; id?: string }) {
+export function EventGameList({ games }: { games: readonly GameRowModel[] }) {
   return (
-    <div className="sx-gamelist sx-fest-games" id={id}>
+    <div className="sx-gamelist sx-fest-games">
       <ul className="sx-games">
         {games.map((g) => (
           <li key={g.key} className="sx-game" data-fest-game={g.teamSlugs.join(' ')}>
@@ -31,8 +31,9 @@ export function EventGameList({ games, id }: { games: readonly GameRowModel[]; i
                 <span>{g.field}</span>{' '}
                 {g.statusWords ? <small {...(g.status === 'live' ? FEST_LIVE_ONLY : {})}>{g.statusWords}</small> : null}
               </div>
-              {/* The spaces between the grid's cells are for the page's plain text (a search snippet); the
-                  grid draws none of them. The one before "Finals" ("Crossovers") is drawn: the link's margin allows for it. */}{' '}
+              {/* The spaces between the grid's cells are for the page's plain text (a search snippet); the grid draws
+                  none of them. The one before "Finals" ("Crossovers") is drawn: the link's margin allows for
+                  it. */}{' '}
               <Side side={g.sides[0]} at="away" live={g.status === 'live'} />{' '}
               <Side side={g.sides[1]} at="home" live={g.status === 'live'} />{' '}
               <div className="sx-game-note">

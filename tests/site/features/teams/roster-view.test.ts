@@ -214,7 +214,8 @@ describe('TeamRoster', () => {
     expect(words(html)).toContain('From the school’s list, read 2026-11-26.');
     for (const r of listed.rows) expect(html, r.name).toContain(r.name);
     expect(html).not.toContain('No other public source we checked');
-    // The list is the roster, so nothing it gives is marked as from elsewhere; a MaxPreps roster never claims to be one.
+    // The list is the roster, so nothing it gives is marked as from elsewhere; a MaxPreps roster never claims to be
+    // one.
     expect(html).not.toContain('†');
     expect(render(view())).not.toContain('From the school’s list');
   });
@@ -430,7 +431,7 @@ describe('a listBehind grade conflict: the roster\'s list shows last season\'s g
     }
     // A squad read from the school's list names that list as the one behind.
     expect(conflictLine(player('hudl', 'https://www.hudl.com/profile/123456/Jane-Doe'), behind, 0, 'school').listWords).toBe('the school’s list');
-    // A grade two pages simply disagree on reads as it always did: what the row shows, and what the other page shows.
+    // A grade two pages simply disagree on says both: what the row shows, and what the other page shows.
     const plain: RowConflict = { field: 'grade', kept: '11', other: '12', kind: 'hudl', source: 'https://www.hudl.com/team/v2/1/roster', listBehind: false, listOverruled: false, listTwice: false };
     expect(conflictLine({ ...player('hudl', 'x'), provenance: { ...player('hudl', 'x').provenance, grade: 'list' } }, plain, 0)).toMatchObject({
       shown: 'junior', other: 'senior', sourceLabel: 'the team’s Hudl page', listBehind: false, listWords: null,

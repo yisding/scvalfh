@@ -22,8 +22,8 @@ import type {
 } from './league-tournament-view';
 
 /**
- * A league's own tournament (docs/LEAGUE-RULES.md, "MCAL"; DESIGN §3.8 `/playoffs/<league>`; MCAL): the bracket, drawn by the
- * site's one bracket drawer (Bracket.tsx) with the play-in as its first round when one is needed or
+ * A league's own tournament on `/playoffs/<league>` (MCAL's: DESIGN §31.4): the bracket, drawn by the site's one
+ * bracket drawer (Bracket.tsx) with the play-in as its first round when one is needed or
  * possible, and the Seeds table.
  *
  * Every word is the league's: no section concept appears here (the NCS holds no field hockey
@@ -235,7 +235,8 @@ export function LeagueTournament({
         // Capped like the table under it (47rem), so the link sits over the table's right edge.
         className="max-w-188"
       />
-      {/* Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): the sentence, not a table of seeds. */}
+      {/* Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): the sentence,
+          not a table of seeds. */}
       {view.pictureNote ? <p className="sx-empty">{view.pictureNote}</p> : <SeedsTable view={view} leagueShort={leagueShort} />}
       {view.playInSentence ? <p className="sx-note">{view.playInSentence}</p> : null}
       {view.notes.map((note) => (

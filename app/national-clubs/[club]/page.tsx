@@ -5,7 +5,8 @@ import { NationalClubPage, nationalClubMetadata, nationalClubStaticParams } from
 /**
  * /national-clubs/[club] — one club of the national club registry: its tournaments on this site, newest first by
  * season, each team with its division, record and finish (DESIGN §59). One static page per club with a team here;
- * anything else is a 404. The page is src/site/features/tournaments/clubs/NationalClubsPages.tsx. Takes the root OG card.
+ * anything else is a 404. The page is src/site/features/tournaments/clubs/NationalClubsPages.tsx. Takes the root OG
+ * card.
  */
 export const dynamicParams = false;
 

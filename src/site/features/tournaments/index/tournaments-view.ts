@@ -26,9 +26,9 @@ import { eventModel } from '../event/model/build-model';
  * showed) and the other archived editions, by series.
  *
  * Where an edition stands is read from its file's game statuses, as the hub's status line is (../event/
- * event-hub-view.ts statusLine), never from a clock: every page is prerendered, and a refresh's commit rebuilds them. An
- * edition with a game played and one not is under way; one whose every game is final has been played; one with no game
- * played, or no schedule yet, is coming. The NITQ season is under way from its first site's first game to its last
+ * event-hub-view.ts statusLine), never from a clock: every page is prerendered, and a refresh's commit rebuilds them.
+ * An edition with a game played and one not is under way; one whose every game is final has been played; one with no
+ * game played, or no schedule yet, is coming. The NITQ season is under way from its first site's first game to its last
  * site's last; its sites are listed on its own page, not here.
  */
 
@@ -36,8 +36,6 @@ export type EditionPhase = 'underway' | 'played' | 'coming';
 
 export interface EditionSummary {
   path: string;
-  series: string;
-  edition: string;
   /** As a series page lists it: '2026', '2026-27', '2026 (U-14)'. */
   label: string;
   /** 'National Hockey Festival'. */
@@ -46,7 +44,10 @@ export interface EditionSummary {
   dates: string;
   /** 'Naples, Fla.'; for the NITQ season, its number of sites. */
   place: string;
-  /** 'Final results', 'Day 2 of 3 · 40 of 120 games final', 'Schedule not posted yet', 'Weekend 2 of 6 · 3 of 14 sites played'. */
+  /**
+   * 'Final results', 'Day 2 of 3 · 40 of 120 games final', 'Schedule not posted yet', 'Weekend 2 of 6 · 3 of 14 sites
+   * played'.
+   */
   status: string;
   phase: EditionPhase;
   /** The first day, for ordering. */
@@ -93,8 +94,6 @@ function liveSummary(e: TournamentEdition, key: FestivalKey): EditionSummary {
   const { tournament, games } = m.file;
   return {
     path: e.path,
-    series: e.series,
-    edition: e.edition,
     label: e.edition,
     name: seriesName(e.series),
     dates: datesWithYear(tournament.startDate, tournament.endDate),
@@ -115,8 +114,6 @@ function seasonSummary(e: TournamentEdition): EditionSummary {
   const phase = played === NITQ_SEASON.sites.length ? 'played' : statuses.some((s) => s !== 'scheduled') ? 'underway' : 'coming';
   return {
     path: e.path,
-    series: e.series,
-    edition: e.edition,
     label: e.edition,
     name: `${NITQ_SEASON.title}, ${NITQ_SEASON.season}`,
     dates: datesWithYear(span.startDate, span.endDate),
@@ -132,8 +129,6 @@ function announcedSummary(e: TournamentEdition): EditionSummary {
   const u = UPCOMING_EVENTS[e.upcomingId as UpcomingEventId];
   return {
     path: e.path,
-    series: e.series,
-    edition: e.edition,
     label: e.edition,
     name: seriesName(e.series),
     dates: datesWithYear(u.startDate, u.endDate),
@@ -149,8 +144,6 @@ function archiveSummary(e: ArchiveEdition): EditionSummary {
   const card = editionCard(e.file);
   return {
     path: e.path,
-    series: e.series,
-    edition: e.edition,
     label: e.label,
     name: e.file.name,
     dates: datesWithYear(e.file.start, e.file.end ?? e.file.start),

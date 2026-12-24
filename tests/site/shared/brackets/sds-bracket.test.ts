@@ -1,14 +1,16 @@
 /**
- * The San Diego Section's brackets on /playoffs (plan final-08, 2026-10-30): src/site/shared/brackets/sds-bracket-view.ts
- * (src/domain/postseason/sds-bracket.ts LiveBracketDivision → the shared BracketDivisionView), src/site/shared/brackets/SdsBracket.tsx (the
- * shared drawer, src/site/shared/brackets/BracketView.tsx) and the `#sds-bracket` section of app/playoffs/page.tsx.
+ * The San Diego Section's brackets on /playoffs: src/site/shared/brackets/sds-bracket-view.ts
+ * (src/domain/postseason/sds-bracket.ts LiveBracketDivision → the shared BracketDivisionView),
+ * src/site/shared/brackets/SdsBracket.tsx (the shared drawer, src/site/shared/brackets/BracketView.tsx) and the
+ * `#sds-bracket` section of app/playoffs/page.tsx.
  *
  * Run against last season: the 2025 brackets in this season's file shape and the 26 San Diego playoff rows MaxPreps
  * posted (tests/fixtures/sds/brackets-2025.ts). The copy rules are checked on what renders: no seed word at all (the
- * Section's places print as bare numerals; scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego surface), no
- * "eliminat", no champion named, no CCS word. The page is rendered with src/domain/postseason/sds-bracket mocked to the 2025 file,
- * the way tests/site/features/playoffs/playoffs-page.test.ts mocks src/store/postseason/ccs-bracket. The committed file itself
- * (data/field-hockey/sds-brackets-2026.json) is tests/data/sds-brackets-file.test.ts.
+ * Section's places print as bare numerals; scripts/checks/lib/copy/league-claims.ts SEED_CLAIM covers every San Diego
+ * surface), no "eliminat", no champion named, no CCS word. The page is rendered with src/domain/postseason/sds-bracket
+ * mocked to the 2025 file, the way tests/site/features/playoffs/playoffs-page.test.ts mocks
+ * src/store/postseason/ccs-bracket. The committed file itself (data/field-hockey/sds-brackets-2026.json) is
+ * tests/data/sds-brackets-file.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -67,7 +69,7 @@ describe('the 2025 brackets, drawn (SdsBracket over sds-bracket-view)', () => {
       'Division I',
       'Division II',
     ]);
-    // A round's heading is an h3 with its day (spec §5.6): 3 rounds in the Open Division and 4 in each of the
+    // A round's heading is an h3 with its day: 3 rounds in the Open Division and 4 in each of the
     // other two (a fifth round that is a play-in is drawn at the head of the first round's column, named in its note).
     const rounds = [...played.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
     expect(rounds, COMPONENT).toHaveLength(11);
@@ -111,7 +113,7 @@ describe('the 2025 brackets, drawn (SdsBracket over sds-bracket-view)', () => {
     // A decided card with no score prints the missing-score dash, never a 0.
     expect(played, COMPONENT).toContain('<span class="sr-only"> score not posted</span>');
     // The winner's line is marked `data-won` (bold) and the other `data-lost` (grey), on every decided card
-    // (29 of 30: the play-in is not); the 2px winner bar is retired (spec §5.6).
+    // (29 of 30: the play-in is not); no winner bar is drawn.
     expect(played.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-won=""/g)?.length, COMPONENT).toBe(29);
     expect(played.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-lost=""/g)?.length, COMPONENT).toBe(29);
     expect(played.match(/Byes: /g)?.length, COMPONENT).toBe(2);
@@ -219,7 +221,8 @@ describe('/playoffs with the Section’s brackets (src/domain/postseason/sds-bra
     const text = textOf(socal);
     expect(text, PAGE).toContain('The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.');
     expect(text, PAGE).not.toContain('this site draws no bracket');
-    // The SoCal block's own regex (tests/site/features/playoffs/playoffs-page.test.ts, "the San Diego block states the Section’s rule").
+    // The SoCal block's own regex (tests/site/features/playoffs/playoffs-page.test.ts, "the San Diego block states the
+    // Section’s rule").
     expect(text, PAGE).not.toMatch(/at-large|automatic qualifier|lowest-seeded|\bseed(ed|s)?\b(?! ?ing meeting)|eliminat/i);
     expectSanDiegoCopy(elementById(html, 'sds-bracket', 'section'), PAGE);
     expect(html, PAGE).not.toMatch(/eliminat/i);

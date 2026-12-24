@@ -22,9 +22,9 @@ import ClubPrograms from '../ClubPrograms';
 import ClubSources from '../ClubSources';
 
 /**
- * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, DATA-SOURCES §1.1j2). A club no tracked
- * player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs and
- * where that was read are true whether or not a public page names a player here.
+ * /clubs/[slug] — "Who here plays for this club, and how do we know?" (DESIGN §17.1, DATA-SOURCES §1.1j2). A club no
+ * tracked player is tied to still gets its page, with an honest empty state (DESIGN §8): what the club is, what it runs
+ * and where that was read are true whether or not a public page names a player here.
  *
  * Source order is reading order: identity, the recruiting family's tabs with "Clubs" lit (the way back to /clubs, which
  * is not in the nav), what the club is and its links, the players from the tracked rosters, the club's teams and
@@ -35,10 +35,10 @@ import ClubSources from '../ClubSources';
  * spelling. A source's verbatim quote, an affiliation's basis and its confidence are not in the view
  * (src/site/shared/clubs/club-page.ts). The club record itself names no individual.
  *
- * The club's teams in the league (volleyball's build, DESIGN §17.7, item 6) come
- * before its players, one section per season of the NCVA event files. When the club's players are grouped by team
- * (src/domain/clubs/club-team-groups.ts), a player whose listing cites a team's league roster is listed under that team,
- * and the players' section keeps the rest under "No team page". In every other build `clubLeagueView` is null.
+ * The club's teams in the league (volleyball's build, DESIGN §17.7) come before its players, one section per season of
+ * the NCVA event files. When the club's players are grouped by team (src/domain/clubs/club-team-groups.ts), a player
+ * whose listing cites a team's league roster is listed under that team, and the players' section keeps the rest under
+ * "No team page". In every other build `clubLeagueView` is null.
  *
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only when
  * there are two; grouped by team: h3 No team page → an h4 per group when there are two) → an h2 for each section above
@@ -116,9 +116,8 @@ export function ClubPage({ slug }: { slug: string }) {
         </ul>
       ) : null}
 
-      {/* The league's sections go in one fragment with the players' section, so a build with none renders the very
-          tree it always did (an absent child is still a child in the RSC payload, and every other build's club pages
-          stay byte for byte what they were). */}
+      {/* The league's sections go in one fragment with the players' section, so a build with none carries nothing of
+          them: an absent child is still a child in the RSC payload. */}
       {league ? (
         <>
           {league.seasons.map((season) => (

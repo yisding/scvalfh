@@ -15,11 +15,10 @@ import { HAS_CLUB_HUB } from '../../../../catalog/sports/features';
 import { hubLeagues } from '../league/hub-view';
 
 /**
- * /club-season — the club season's hub (DESIGN §40).
- * app/club-season/page.tsx renders it at its own address, and app/page.tsx renders it at `/`
- * while the build's home is the club season (src/catalog/sports/home-switch.ts SPORT_HOME); the page `/` renders is canonically
- * `/` at both its addresses (src/catalog/sports/home.ts canonicalPath). Volleyball's alone (HAS_CLUB_HUB): another build renders a
- * 404.
+ * /club-season — the club season's hub (DESIGN §40). app/club-season/page.tsx renders it at its own address, and
+ * app/page.tsx renders it at `/` while the build's home is the club season (src/catalog/sports/home-switch.ts
+ * SPORT_HOME); the page `/` renders is canonically `/` at both its addresses (src/catalog/sports/home.ts
+ * canonicalPath). Volleyball's alone (HAS_CLUB_HUB): another build renders a 404.
  *
  * Source order is reading order:
  *   - "High school season", the first block, above the fold on a phone: links to the final scores (/schedule),

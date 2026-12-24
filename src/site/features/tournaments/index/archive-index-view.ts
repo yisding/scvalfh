@@ -1,6 +1,6 @@
 /**
- * Last season's results on the tournaments index: the archived editions by region, the clubs with teams in them, and the
- * events no results were found for (DESIGN §44, §58).
+ * Last season's results on the tournaments index: the archived editions by region, the clubs with teams in them, and
+ * the events no results were found for (DESIGN §44, §58).
  */
 import { dateSpan } from '../../../../core/dates';
 import { plural } from '../../../../core/words';

@@ -1,7 +1,7 @@
 /**
- * The team page's roster section (DATA-SOURCES §1.1j), derived from the team's varsity squad in src/store/players/rosters.ts.
- * Pure, so tests can assert it over built squads (tests/site/features/teams/roster-view.test.ts) and over the real files
- * (tests/refresh/team-pages.test.ts).
+ * The team page's roster section (DATA-SOURCES §1.1j), derived from the team's varsity squad in
+ * src/store/players/rosters.ts. Pure, so tests can assert it over built squads
+ * (tests/site/features/teams/roster-view.test.ts) and over the real files (tests/refresh/team-pages.test.ts).
  *
  * What the page promises, and this module enforces:
  *   - varsity only: rows a school source marks JV are left out and counted (Los Gatos' MaxPreps page is the whole
@@ -114,8 +114,8 @@ export interface RosterView {
   /** Some club line is a "Listed club" (status unknown): the footnote says what that means. */
   hasListedClub: boolean;
   /**
-   * The listed players by club team, above the footnote (volleyball's build, `clubTeamGroups`; DESIGN §17.8): absent when
-   * the build does not group, or no listed row has a link to a team.
+   * The listed players by club team, above the footnote (volleyball's build, `clubTeamGroups`; DESIGN §17.8): absent
+   * when the build does not group, or no listed row has a link to a team.
    */
   clubTeams?: SummaryGroup[];
   /** Some listed row has a commitment line: the footnote explains them. */
@@ -142,8 +142,8 @@ export interface RosterView {
   /** The kinds of source the †-marked values came from, as the footnote names them. */
   elsewhereSources: string[];
   /**
-   * What other public sources showed for the current roster, as the enrichment file records it
-   * per team (src/domain/players/roster-overlay-schema.ts `OtherRosters`). The empty state says only what this says: "none" is
+   * What other public sources showed for the current roster, as the enrichment file records it per team
+   * (src/domain/players/roster-overlay-schema.ts `OtherRosters`). The empty state says only what this says: "none" is
    * the one case that may claim no other source has a roster.
    */
   otherRosters: OtherRosters;
@@ -179,7 +179,10 @@ function rowFor(team: TeamSlug, p: MergedPlayer, anchor: string | null): RosterR
   };
 }
 
-/** `{ clubTeams }` for a build that groups and a roster with a link to a team; nothing otherwise, so no other view gains a key. */
+/**
+ * `{ clubTeams }` for a build that groups and a roster with a link to a team; nothing otherwise, so no other view gains
+ * a key.
+ */
 function clubTeamsOf(rows: readonly RosterRow[]): { clubTeams?: SummaryGroup[] } {
   const groups = HAS_CLUB_TEAM_GROUPS ? summarizeClubTeams(rows) : null;
   return groups === null ? {} : { clubTeams: groups };

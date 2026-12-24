@@ -1,3 +1,4 @@
+/** The one-line game headlines the per-team OG card prints (team-og-card.tsx). */
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { gameWhen } from '../../words/game-when';
 import { shortDate } from '../../../core/dates';
@@ -7,10 +8,6 @@ import type { Team } from '../../../model/team';
 import { describeGame } from '../../shared/games/describe-game';
 
 import { fixtureOpponent } from './team-schedule';
-
-/*
- * The one-line game headlines the per-team OG card prints (src/site/features/teams/team-og-card.tsx).
- */
 
 /**
  * One line describing a game from this team's side: `L 0–7 vs Saint Francis`, or
