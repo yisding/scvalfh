@@ -16,6 +16,7 @@
  */
 
 import { bundledJv } from '../bundled/jv';
+import { getBrokenLinks } from '../broken-links';
 import { getOfficialFixtures } from '../season/games';
 import { getSnapshot } from '../season/snapshot';
 import { readOverride } from '../data-file';
@@ -30,6 +31,7 @@ import { rehostedSlugs } from '../../domain/levels/level-hosts';
 import { jvLineNamer } from '../../domain/levels/jv-box-names';
 import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
+import { withWorkingLinks } from '../../domain/links/broken-links';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
 import { jvSlotsOf, mergeJvOfficial, type JvOfficialMergeResult, type JvSlot } from '../../domain/levels/jv-official';
 import { mergeJvAdded, type JvAddedMergeResult } from '../../domain/levels/jv-added';
@@ -60,7 +62,8 @@ function load(): JvFile {
 // ---------------------------------------------------------------- the merge, source by source
 
 const file = load();
-const corrections: JvCorrectionResult = applyJvCorrections(file.games);
+// A stream or ticket link that does not open its game is not shown (src/domain/links/broken-links.ts).
+const corrections: JvCorrectionResult = applyJvCorrections(withWorkingLinks(file.games, getBrokenLinks()));
 // A row with no opponent or no date yet is no game, and a start no school game has is not shown
 // (src/domain/levels/level-rows.ts).
 const { listed, dropped: unset } = withoutUnsetGames(corrections.games);

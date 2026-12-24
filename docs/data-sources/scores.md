@@ -724,14 +724,15 @@ physical tickets will be sold at playoff venues" (CCS Athletics News, `https://c
 2026-04-29; `https://cifccs.org/Playoffs/fall_playoff_brackets_-_info`) is known from search snippets only: both
 pages returned a CloudFront 403 to the research sandbox on 2026-10-29, so the site prints no "GoFan only"
 sentence (plan item final-13, skipped until a person reads the page). A game's own GoFan link (MaxPreps
-`goFanUrl`) is still its Tickets chip. GoFan's robots.txt is `Disallow: /`, so it is linked, never read. Its
+`goFanUrl`) is still its Tickets chip. GoFan's robots.txt is `Disallow: /`, so it is linked, and no refresh or
+script reads it; the ticket links were checked by hand once, on 2026-12-24 (§1.19). Its
 public JSON (`https://api.gofan.co/v2/events/search?schoolId=<id>`; MCAL `CA23031`, Tamalpais `CA68035`; no MCAL
 field hockey final was listed at 2026-10-29T21:48Z) is recorded here and not polled.
 
 **Streams**: the NFHS Network's association pages `https://www.nfhsnetwork.com/associations/cifccs/field-hockey`
 and `https://www.nfhsnetwork.com/associations/cifsds/field-hockey` (read 2026-10-29; section-hosted games stream
 under the association slug, as the 2025 CCS final did) are recorded as link targets, not read. A game's own
-`nfhsStreamUrl` is what the site prints.
+`nfhsStreamUrl` is what the site prints, unless §1.19's file says it does not open the game.
 
 **Access from the research sandbox on 2026-10-29**: cifccs.org, cifns.org and cifsds.org returned CloudFront
 403s; MaxPreps' web pages answered once and then 403 (its WAF; the API was unaffected); fieldhockeyumpires.org's
@@ -1131,6 +1132,44 @@ Girls Soccer rules page (`valleyal.org/content/8308/Girls-Soccer`), cited in `sr
 Budget: two requests a run (one a level), twice a day in season, with the site's polite User-Agent. A page that cannot
 be read keeps the previous snapshot (the league freezes and, with one league, the run aborts); a page whose heading or
 level is not the configured one is never read as it.
+
+### 1.19 GAME LINKS — streams and tickets that do not open their game
+
+A game's stream (NFHS Network) and tickets (GoFan) are the addresses MaxPreps gives (`nfhsStreamUrl`, `goFanUrl`), and
+some open no game or another one: a school deletes and re-enters an event, or files one event under two games.
+`data/broken-links.json`, one file for every build, lists them by sport. Each entry carries the day its page was read:
+
+| List | Holds | What the site does |
+|---|---|---|
+| `dead` | event ids whose page is gone, streams and tickets apart | no game shows the link |
+| `otherGame` | a contest, an event, and what the event's page is | that contest does not show the link; the event's own game does |
+| `replacements` | a contest and its own event's address | shown where the contest has no working link of that kind |
+
+The rule (`src/domain/links/broken-links.ts`) runs where each level's games are read (`src/store/season/snapshot.ts`,
+`src/store/levels/jv.ts`, `src/store/levels/freshman.ts`), so every page takes a game's links after it, and the stored
+files keep what MaxPreps said. It goes by the event's id, so a new address from MaxPreps shows on the next refresh with
+nothing to edit. `pnpm fetch-data` logs each entry no stored game needs any more (`broken link no longer needed: …`), and
+a person takes it out.
+
+**What counts as what.** An event of another opponent, of another day with another opponent, or at another school for
+another game is another game's. A tournament's own ticket on a game of that day is right. An event of the same two
+schools on another day is the right event: the game's date is the question, not its link. A GoFan title can name the
+wrong school (Carlmont's 7118658 says "Mills" and its record names Woodside), so the opponent in the event's own record
+decides. A replacement must name both schools and the day; a past game takes only a stream its school's channel lists.
+
+**As read on 2026-12-24**, at the site owner's request, every stream and ticket link of the site's varsity, JV and freshman
+games was opened: 252 streams and 63 tickets were dead, 30 links (26 tickets, 4 streams) opened another game, and four games got their own
+event back.
+
+**How to check them again.** By hand, opening the address:
+
+- A stream works when `https://www.nfhsnetwork.com/events/<school>/<event>` stays on that address and names the game. It is
+  dead when it redirects to `/schools/<school>`, or answers 403 with "Looks like this page is taking a timeout" while
+  another event of the same school opens. The game's own event, if there is one, is on the school's page
+  (`/schools/<school>/<Sport>`, "View all" for the upcoming and the on-demand lists).
+- A ticket link works when `https://gofan.co/event/<number>` names an event. GoFan's generic page means the event was deleted or
+  archived. The school's own GoFan page lists what it sells now.
+- GoFan disallows every crawler (legal.md), so no script or refresh may read it. A link's page is opened by a person.
 
 ### 1.6 Rejected sources (one line each)
 

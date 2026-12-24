@@ -28,8 +28,10 @@ import { levelGames } from '../../domain/levels/level-games';
 import { rehostedSlugs } from '../../domain/levels/level-hosts';
 import { withholdImplausibleStarts, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores } from '../../domain/levels/tied-scores';
+import { withWorkingLinks } from '../../domain/links/broken-links';
 import type { Game } from '../../model/game';
 import type { ContestId, TeamSlug } from '../../model/ids';
+import { getBrokenLinks } from '../broken-links';
 import { bundledFreshman } from '../bundled/freshman';
 import { readOverride } from '../data-file';
 
@@ -42,7 +44,9 @@ function load(): FreshmanFile | null {
 }
 
 const file = load();
-const corrections: JvCorrectionResult | null = file && applyJvCorrections(file.games, FRESHMAN_CORRECTIONS);
+// A stream or ticket link that does not open its game is not shown (src/domain/links/broken-links.ts). It is dropped
+// from the rows as MaxPreps gives them, before the corrections.
+const corrections: JvCorrectionResult | null = file && applyJvCorrections(withWorkingLinks(file.games, getBrokenLinks()), FRESHMAN_CORRECTIONS);
 const { listed, dropped } = withoutUnsetGames(corrections?.games ?? []);
 // A level final in a sport that cannot end level (basketball) is no result: its score is withheld, as on the JV
 // pages (src/domain/levels/tied-scores.ts). MaxPreps is the freshman level's only source, so nothing fills it.

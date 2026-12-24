@@ -2,7 +2,8 @@
  * The claims file at the run's edges (docs/DATA-SOURCES.md §4.2): `writeOutputs` writes it beside the snapshot and
  * its meta file; `prepareRun` reads it only when it was written with the previous snapshot (same fetchedAt and
  * sport), seeds the claims from the snapshot otherwise, starts empty with no previous snapshot whatever file lies
- * beside --out, and never lets a corpus's previous snapshot meet a claims file left by an earlier run.
+ * beside --out, and never lets a corpus's previous snapshot meet a claims file left by an earlier run. The level files
+ * beside a snapshot are read for the check that follows a run (scripts/refresh/fetch-data.ts).
  */
 
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +18,7 @@ import { loadCorpus } from '../../../src/ingest/pipeline/corpus';
 import { SILENT_SINK } from '../../../src/ingest/pipeline/context';
 import { runPipeline } from '../../../src/ingest/pipeline/run';
 import { parseRunArgs, prepareRun } from '../../../src/ingest/pipeline/cli';
-import { writeOutputs } from '../../../src/ingest/pipeline/run-files';
+import { levelGamesBeside, writeOutputs } from '../../../src/ingest/pipeline/run-files';
 import { REPO, corpusDir, variantDir } from '../../support/helpers';
 import { NOOP_STEPS } from '../../pipeline/support/noop-steps';
 
@@ -46,6 +47,18 @@ describe('claimsPathOf', () => {
     expect(claimsPathOf('/x/data/field-hockey/snapshot.json')).toBe('/x/data/field-hockey/claims.json');
     expect(claimsPathOf('/x/data/soccer/snapshot.json')).toBe('/x/data/soccer/claims.json');
     expect(claimsPathOf('/tmp/x.json')).toBe('/tmp/x.claims.json');
+  });
+});
+
+describe('levelGamesBeside', () => {
+  it('gives the JV and freshman games beside a snapshot, and null with no JV file there', () => {
+    const out = tmpOut();
+    const ids = () => levelGamesBeside(out)?.map((g) => g.contestId);
+    expect(levelGamesBeside(out)).toBeNull();
+    writeFileSync(path.join(path.dirname(out), 'jv.json'), JSON.stringify({ games: [{ contestId: 'j1' }] }));
+    expect(ids()).toEqual(['j1']);
+    writeFileSync(path.join(path.dirname(out), 'freshman.json'), JSON.stringify({ games: [{ contestId: 'f1' }] }));
+    expect(ids()).toEqual(['j1', 'f1']);
   });
 });
 

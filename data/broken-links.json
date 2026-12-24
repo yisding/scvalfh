@@ -1,0 +1,316 @@
+{
+  "builtBy": "Checked by hand on 2026-12-24 at the site owner’s request: each stream and ticket link of the site’s games opened, and the schools’ own GoFan and NFHS Network lists searched for the games whose link failed. No script reads GoFan or writes this file.",
+  "notes": [
+    "dead: the page is gone. An NFHS Network event that redirects to the school’s page or answers 403 with “Looks like this page is taking a timeout”, and a GoFan event that opens only GoFan’s generic page (its record is deleted or archived). Each was read at least twice.",
+    "otherGame: the page is another opponent’s game, another day’s with another opponent, or another school’s for another game. A tournament’s own ticket on a game of that day is right. An event of the same two schools on another day is the right event: the date is in question, not the link.",
+    "A GoFan title is weighed with the opponent the event’s own record names, which is right where the two differ.",
+    "replacements: the game’s own event, found with both schools and the day on the school’s own list. A past game takes only a stream its channel lists.",
+    "How to check the links again: DATA-SOURCES §1.19 (docs/data-sources/scores.md)."
+  ],
+  "sports": {
+    "basketball": {
+      "dead": {
+        "streams": {
+          "2026-12-24": [
+            "gam01b90171a5", "gam0ced553129", "gam1cf2293f31", "gam1f5b21846f", "gam232d6345b1", "gam4827670241", "gam4f7079a87f", "gam52586439c0",
+            "gam52e8ea91ee", "gam587cfba16d", "gam5b0dc31db2", "gam6b710bfdd8", "gam6e4ef7f1dd", "gam71fd7ebcf0", "gam80e234c808", "gam8879e53480",
+            "gam8ec7072f89", "gam8f16af7059", "gam92c7569a24", "gam9ca5d64e85", "gama468f9687d", "gamb018b50061", "gamb237ddc8dd", "gamb75a9b28f7",
+            "gambfcf0ffe02", "gamd86fb18640", "gamdb07eff7ee", "game3179be3c4", "gamea703492a3", "gamee497d01e8", "gamf33fcd76b4", "gamf5b0131027"
+          ]
+        },
+        "tickets": {
+          "2026-12-24": [
+            "6957929", "6957935", "6957937", "6957943", "6957949", "7018457", "7018458", "7018459",
+            "7018460", "7067472", "7097584", "7097590", "7097599", "7123375", "7123385"
+          ]
+        }
+      },
+      "otherGame": [
+        {
+          "contestId": "a9bc6b3a-d6f0-406d-83f1-ad09fa9e9c75",
+          "event": "7128709",
+          "page": "Gunn’s boys basketball home games of Dec 2, against Saratoga; this game is Dec 1",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "1dc6acf2-962e-4988-b6a0-435d1a427c6a",
+          "event": "7132704",
+          "page": "North Monterey County’s home games of Dec 3, against Marina; this game is Dec 2 at Rancho San Juan",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "36212bcb-f78b-4867-a965-15ce248234e8",
+          "event": "7132704",
+          "page": "North Monterey County’s home games of Dec 3, against Marina; this game is Dec 2 at Rancho San Juan",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "3579b912-cf45-468a-865b-88cb9e1e6ec7",
+          "event": "6863953",
+          "page": "Capuchino v Gunderson at Capuchino, Dec 4; this game is at Menlo-Atherton",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "ca1f2a85-d1b4-46bc-b66c-42def8116b4c",
+          "event": "gam0ae601912f",
+          "page": "Six schools’ freshman event at Oakland Tech, Dec 3; this game is Dec 4 at Skyline",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "cbb2f51b-0b28-4aea-8557-6326e2f4b83c",
+          "event": "6863953",
+          "page": "Capuchino v Gunderson at Capuchino, Dec 4; this game is at Menlo-Atherton",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "a119598f-cae4-4cdf-b8af-b5e39ec292a2",
+          "event": "6863953",
+          "page": "Capuchino v Gunderson at Capuchino, Dec 4; this game is at Menlo-Atherton",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "00ee55f6-5587-4694-963c-e281a7715b37",
+          "event": "6863953",
+          "page": "Capuchino v Gunderson at Capuchino, Dec 4; this game is Dec 5 against another school",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "c5ff0d47-fde9-4e7a-9ac2-b0765ac19197",
+          "event": "6863953",
+          "page": "Capuchino v Gunderson at Capuchino, Dec 4; this game is Dec 5 against another school",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "822010c3-e831-4510-bb47-1c025ce0aa73",
+          "event": "6850750",
+          "page": "Palma’s varsity home game of Dec 10, against Marina; this JV game is at Salinas High",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "f53fff6d-b2a2-476a-9a7a-c02ddbaa6b14",
+          "event": "7128680",
+          "page": "Dublin’s girls tournament at Dublin, Dec 12; this boys game is Dec 11",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "00b2f5c2-e5bb-420e-bdf7-75b4ae43b5ac",
+          "event": "6850749",
+          "page": "Palma’s varsity home game of Dec 11; this JV game is at Salinas High",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "43de1abb-b60a-4c37-8ad4-f13c8623d3c0",
+          "event": "6850748",
+          "page": "Palma’s varsity home game of Dec 12; this freshman game is at Archbishop Mitty",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "85619b19-8b43-40c1-99ba-29bb5a155acd",
+          "event": "6850748",
+          "page": "Palma’s varsity home game of Dec 12; this JV game is at Salinas High",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "837e98ba-b313-4d87-a320-08bb76c96e91",
+          "event": "7165373",
+          "page": "Lincoln v Mt. Pleasant at Lincoln, Dec 16; this game is Dec 15 at Yerba Buena",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "4fe00dc2-3e16-462c-871e-2298f54c5b19",
+          "event": "7152397",
+          "page": "Palo Alto’s frosh and JV tournament, its Dec 29 games; this game is Dec 28",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "e3df14e2-558c-4c1b-b842-8aafac709fd8",
+          "event": "6863960",
+          "page": "Capuchino v South San Francisco at Capuchino, Jan 8; this game is Jan 9 against Mills",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "68d8e3fe-5eb8-4a8d-8906-e83dff93fb6c",
+          "event": "6863963",
+          "page": "Capuchino v Westmoor at Capuchino, Jan 13; this game is Jan 12 at Terra Nova",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "03e1c302-277d-4e9c-9328-fdd1f97c83c3",
+          "event": "6863951",
+          "page": "Capuchino v Jefferson at Capuchino, Jan 22; this game is Jan 23 against Aragon",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "7e5979e3-f97c-4191-8c3a-5fb1ca7e484c",
+          "event": "6863964",
+          "page": "Capuchino v Woodside at Capuchino, Feb 10; this game is Feb 9 at Mills",
+          "read": "2026-12-24"
+        }
+      ],
+      "replacements": [
+        {
+          "contestId": "a6207b13-016c-4f76-9677-5349ccad8cdb",
+          "url": "https://www.nfhsnetwork.com/events/everett-alvarez-high-school-salinas-ca/gamc4106c73a7",
+          "page": "North Monterey County v Everett Alvarez, freshman, Jan 27 at 4:00 PM, on Everett Alvarez’s channel, in place of gamf33fcd76b4",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "cd8b8356-03fe-425a-99f9-6472c97d9e5e",
+          "url": "https://gofan.co/event/7118652",
+          "page": "Aragon @ Carlmont, boys varsity and JV, Jan 5 at 4:00 PM, sold by Carlmont, in place of 7097584",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "d2542822-a81b-417c-97b1-283975b2eb37",
+          "url": "https://gofan.co/event/7118658",
+          "page": "Carlmont’s games of Feb 12 against Woodside, whom the event’s record names (its title says Mills), in place of 7097590",
+          "read": "2026-12-24"
+        }
+      ]
+    },
+    "field-hockey": {
+      "dead": {
+        "streams": {
+          "2026-12-24": [
+            "gam02131369af", "gam0564013280", "gam0a245df00f", "gam0ad2ccf938", "gam0bef21f06c", "gam0c9a895664", "gam0dc499a42c", "gam105ba0c01a",
+            "gam10f2eb2c6b", "gam12f0c01b4f", "gam1b1484c0a9", "gam1ca0113ff7", "gam1d377d27bb", "gam1ecaa7a8ed", "gam1f30f96173", "gam27426fd600",
+            "gam2b5a2b5894", "gam3004b5c93f", "gam30702c73d5", "gam36ccd8f6cb", "gam3bfe5626f3", "gam407f9ec491", "gam41dfba8c7b", "gam42c942e821",
+            "gam491288a71f", "gam4b1e5a09d3", "gam4e3caadb20", "gam4efc319f01", "gam4faf1dcda8", "gam523b73d4c7", "gam5254f38894", "gam56e5722aeb",
+            "gam5a176b4b4e", "gam5ef61d8e0b", "gam5fc1d719b0", "gam62be75f1b2", "gam6ae24cc8ab", "gam6c2db9ca29", "gam6ec72e037a", "gam75e2b7056f",
+            "gam7631a74990", "gam77f5c79985", "gam79ea2edea2", "gam7b99223151", "gam7bd020bc11", "gam7c0c8717c8", "gam7d3af779f6", "gam7d5a743100",
+            "gam7eed0514ec", "gam7f21995d89", "gam8abd9a4e69", "gam8b65f0b3d9", "gam98fb886172", "gam9b1abc23c5", "gam9f34f2f695", "gama461b471c2",
+            "gama8d6d47c50", "gama9225975bb", "gamb3ef3fbbd7", "gamb590f87312", "gamb6e864787f", "gambc5c71a78e", "gambcb45fe9ea", "gambfe7311c13",
+            "gamc407f338f4", "gamc493bf3296", "gamc61045540f", "gamc7710389a5", "gamc848dfcdb2", "gamcaacfe52c1", "gamcc39f53973", "gamcc68f885ba",
+            "gamd2a58712bb", "gamd8876cd337", "gamd9dbec7c5f", "gamdb605a5e98", "game29216184e", "game531233228", "game59fef4295", "game797eed11e",
+            "gamed08076226", "gamee3e5d9bd8", "gamee911e7665", "gamef7d2ca023", "gamef889d63ae", "gamf073424720", "gamf13226fccb", "gamf6affea9ad",
+            "gamfa7c340dca", "gamff5b540a13", "gamff75fbc65a"
+          ]
+        },
+        "tickets": {}
+      },
+      "otherGame": [
+        {
+          "contestId": "c4a3b3f8-9871-4be3-ae1a-1b84f6d5e7b6",
+          "event": "gam9a8224a600",
+          "page": "San Pasqual v Rancho Bernardo, their second game of Sep 12, at 4:10 PM; this one is the 10:00 AM game",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "0d84080c-c101-4721-90e5-e3da17b1b6d2",
+          "event": "gam2dc641ba85",
+          "page": "Del Norte v Westview JV, Oct 30, a game of its own; this row is Oct 29",
+          "read": "2026-12-24"
+        }
+      ],
+      "replacements": [
+        {
+          "contestId": "a79637fd-e680-4258-babb-bf8c2ad8d496",
+          "url": "https://www.nfhsnetwork.com/events/university-city-high-school-san-diego-ca/gamb2bfd009e8",
+          "page": "La Jolla Country Day v University City, varsity, Oct 13 at 4:00 PM, on University City’s channel, in place of gamef889d63ae",
+          "read": "2026-12-24"
+        }
+      ]
+    },
+    "soccer": {
+      "dead": {
+        "streams": {
+          "2026-12-24": [
+            "gam31e1ceb1b9", "gam4c055c49a4", "gam53a392e3c3", "gam540108a896", "gam5ad1b16aca", "gama595461183", "gamb546eddf8b", "gamcdd3bafdcc",
+            "gamf50d79dd79"
+          ]
+        },
+        "tickets": {
+          "2026-12-24": [
+            "6790390", "7097762", "7097763", "7097764", "7097765", "7097766", "7097767", "7097777"
+          ]
+        }
+      },
+      "otherGame": [
+        {
+          "contestId": "5d8a7d62-e379-4612-995b-f9e6f283f787",
+          "event": "7091683",
+          "page": "Santa Clara’s Christmas Cup at Santa Clara, Dec 5; this game is Dec 4 at Sequoia",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "c038969a-c654-4404-a3ea-f12d91dece0f",
+          "event": "6991526",
+          "page": "San Lorenzo Valley’s home game of Dec 18, against Palma; this game is Dec 17",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "839c252c-7c1b-45c3-82a6-eeaeca21b995",
+          "event": "gamd30a284826",
+          "page": "Milpitas v Wilcox, Jan 14; this game is against Saratoga",
+          "read": "2026-12-24"
+        }
+      ],
+      "replacements": []
+    },
+    "volleyball": {
+      "dead": {
+        "streams": {
+          "2026-12-24": [
+            "gam0086bcd3c8", "gam00fd93d7b4", "gam01e2d07667", "gam027130cb54", "gam03d2826c21", "gam0824164891", "gam0c93aff341", "gam0fa7813bd5",
+            "gam0fa8e1f31b", "gam10061f3632", "gam106b296f91", "gam11ff7b5671", "gam1251f753bb", "gam17f6e589fc", "gam1bec0d07eb", "gam1caf07fc7c",
+            "gam21e01fa096", "gam259856054b", "gam26acebc119", "gam2728f38aae", "gam288c7f87c5", "gam2f54e63bf6", "gam33fa3dda8c", "gam34ffc2abab",
+            "gam3500e02a3e", "gam3640b2712f", "gam37754522e9", "gam3f67d7b023", "gam40632b3266", "gam438f8a61a6", "gam4801880d8e", "gam4859ba3461",
+            "gam48932935e4", "gam48fbcc6a69", "gam4911be3ddd", "gam4959ae5105", "gam4bb4df48c6", "gam4c12f3c373", "gam4c595dc18c", "gam4d76f5cf37",
+            "gam50cfc83ac1", "gam52e2b59bcb", "gam557fdd7d9c", "gam574c2325f9", "gam5da5a64199", "gam5f3d4bbf41", "gam6004f6bfa1", "gam6024ac7620",
+            "gam6064e2360a", "gam63a4bab9f2", "gam64047df925", "gam64ccfd102d", "gam6ca383771b", "gam6e7f87b0ea", "gam715883d312", "gam7277efa691",
+            "gam728ad30e5f", "gam7d093195a4", "gam7de4213c0a", "gam7e08ba8c36", "gam7f7aacde9d", "gam80e8e79e69", "gam81c2a41917", "gam8879dcc60f",
+            "gam88c16c24c7", "gam8dcfac3b33", "gam9176764bf5", "gam9499eefad0", "gam95b5794eb2", "gam9ba78996a5", "gam9bf44f1b0b", "gam9c6abd36a4",
+            "gam9d6a3e3e04", "gam9ecfc1195f", "gama13dd45172", "gama29eb8d3bc", "gama305ae5e30", "gama3e5e3c445", "gama65b2a827a", "gama6e5215d9c",
+            "gama8f6021bc1", "gamab4b2ea4cf", "gamadb1539498", "gamb1cecd980b", "gamb2aaa7153e", "gamb3bc2e9c3f", "gamb8ad75a939", "gambbcd3b279f",
+            "gambd575d4bfc", "gambedd5bc426", "gamc0b0a6f289", "gamc2036b0768", "gamc27580ad49", "gamc513393f00", "gamc77677a4e8", "gamc91c0b72f0",
+            "gamc9cf664978", "gamcc340bcadd", "gamcdab7cd580", "gamd14390f29f", "gamd41664a146", "gamd8f9e42865", "gamd8ff7dd077", "gamd9848ed6f0",
+            "gamdf3a51cb93", "gamdfad288354", "game2473a357b", "game293d2e04b", "game2ea5b01fc", "game354f38622", "gamea4cf6892d", "gameb8fca30f0",
+            "gameda9d47436", "gamf0d6b2bd03", "gamf345d5d8f9", "gamf592629e97", "gamf68afcfb8a", "gamfa2312c5ac", "gamfad1b9ec91", "gamfd343941a1"
+          ]
+        },
+        "tickets": {
+          "2026-12-24": [
+            "6714827", "6754016", "6754018", "6754021", "6754022", "6754050", "6754054", "6754056",
+            "6811336", "6830100", "6830106", "6830109", "6830112", "6830117", "6830119", "6830126",
+            "6830130", "6830132", "6830136", "6839571", "6839574", "6839576", "6839577", "6839578",
+            "6839581", "6839583", "6839585", "6839587", "6839588", "6844509", "6858237", "6876936",
+            "6876937", "6876939", "6876940", "6876941", "6876944", "6917759", "6917769", "6997686"
+          ]
+        }
+      },
+      "otherGame": [
+        {
+          "contestId": "2671d76b-d076-49be-b112-c43fa17b859f",
+          "event": "6908127",
+          "page": "Gunn’s girls volleyball home games of Sep 30, against Wilcox; this game is Sep 16",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "8c32c017-36cd-4a51-a84d-ee4d2800e706",
+          "event": "6908127",
+          "page": "Gunn’s girls volleyball home games of Sep 30, against Wilcox; this game is Sep 16",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "8396edf1-c9a2-4a09-8794-dc1d73778012",
+          "event": "6877153",
+          "page": "Lincoln’s freshman tournament at Lincoln, Sep 19; this varsity game is of the Bulldog Classic at San Jose High",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "b344bf2a-ae40-46e5-a319-58c8040bed9e",
+          "event": "6877153",
+          "page": "Lincoln’s freshman tournament at Lincoln, Sep 19; this varsity game is of the Bulldog Classic at San Jose High",
+          "read": "2026-12-24"
+        },
+        {
+          "contestId": "d2a915ff-848a-4abf-b0b9-65a7b411a593",
+          "event": "6858607",
+          "page": "Los Altos’s home games of Oct 23, against Washington; this game is Oct 22 at Sacred Heart Prep",
+          "read": "2026-12-24"
+        }
+      ],
+      "replacements": []
+    }
+  }
+}

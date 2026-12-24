@@ -64,8 +64,8 @@ EMPTY`, each branch a call, so the bundler folds it and the test does not read i
 sport (`src/store/clubs/club-events.ts`). `tests/architecture/sport-choices.test.ts`
 holds the rules: no multi-way `IS_*` chain anywhere, every data chain names every sport, each branch its own
 file, and every module that imports a field hockey data file chooses on the literal. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
-holds only those folders and the files kept by person across sports (`data/players.json`,
-`data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`).
+holds only those folders, the files kept by person across sports (`data/players.json`,
+`data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`) and `data/broken-links.json`.
 
 The definitions import nothing but each other, and `current.ts` imports all of them. So no client module may import
 `current.ts` (`tests/architecture/client-boundary.test.ts` allows only `shape.ts`, which is types): it gets a fact of the
