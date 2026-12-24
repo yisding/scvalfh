@@ -41,7 +41,8 @@ else changed in either league. The 21 added rows were swept the same day for sch
 and commitments (see the overlay's, `data/field-hockey/clubs.json`'s and `data/field-hockey/commits.json`'s (gone; now
 `data/commitments.json`) notes): two NCSA profiles (Kaylee and Lexi True), one club tie (Kaylee True to Fly FHC), no
 commitment, and a grade conflict for Julia Foulke, whom MaxPreps' 2026-27 roster calls a senior while the school's list
-and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept, as the overlay rule says). A read of the
+and MaxPreps' own earlier rosters put her in the class of 2028 (MaxPreps kept at first, as the overlay rule says; the
+school's class is shown since 2026-12-24, marked `preferred`). A read of the
 other leagues the same day (not written) found no player added, removed or changed. The file holds 1,702 players on 88
 of the 102 teams.
 
@@ -869,6 +870,15 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   --identity` lists it; CI fails only a pull request that added or edited such an entry.) Two `names` entries keep an official name the joins would
   have changed (Giuliana Borello, Theresa Berger). After the build: 6,843 players (6,275 with a MaxPreps
   career, 568 known by name alone), 86 in more than one sport, and no question left on the review list.
+- **22 more joins and two pairs kept apart on 2026-12-24.** Three players were on one MaxPreps varsity roster twice: a
+  stat import had made a row for each number a player wore (Oakwood volleyball, two players), or one under the formal
+  first name (Los Altos soccer). The rest are one student spelled two ways on two of a school's lists, twelve of them in
+  two sports, which the look-alike rule does not compare. `distinct` holds its first two entries: two pairs of rows on
+  Silver Creek's volleyball JV whose first names were ID numbers, which the read drops, so that only one last name was
+  left on both and the one-name rule had joined them. Seven `names` entries go with these, four of them for basketball
+  names MaxPreps mistypes. **A name with two letters turned round is settled here, not in
+  `src/domain/names/confirmed-spellings.ts`**: a row respelled at the read could not be the player the registry had under
+  the old spelling (`couldBe`, `src/ingest/player-registry/build/assign-ids.ts`), and would be given a new id.
 - **2026-11-16 build**: 5,475 players (4,955 with a MaxPreps career, 520 known by name alone), 6,766 stints,
   11,153 observations, 984 in more than one season, 36 in more than one sport, 59 conflicts inside a stint
   and 60 class-year conflicts. The review list holds only what a rule decided: 44 joined careers and 9

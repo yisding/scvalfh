@@ -387,7 +387,8 @@ now". What made that possible:
   (`src/domain/players/class-years.ts`, called by `src/domain/players/roster-join.ts`), which accepts the corrected class on a marked
   row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
   page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
-  disagreement ([The rosters the pages read](../people/rosters.md#rosters)). 109 basketball rows and 2 soccer rows carry the marker.
+  disagreement ([The rosters the pages read](../people/rosters.md#rosters)). On 2026-12-24, 142
+  basketball, 16 soccer and 3 volleyball rows carry the marker, and 10 rows of the four sports a grade marked `preferred`.
 - Since 2026-12-05 every build's pages read `data/<sport>/team-rosters.json`, which `pnpm build-players` writes from
   the registry: a team's roster is read from a list of record (MaxPreps, a school's own list where MaxPreps lists
   nobody, or the one a person names in the overlay's `listOfRecord`), and a conflict marked `preferred` shows the

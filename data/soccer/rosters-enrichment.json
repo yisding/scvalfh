@@ -235,7 +235,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 16 linked for 14 of the 18 players (3 NCSA, 5 Hudl, 8 claimed MaxPreps).",
         "MaxPreps' 2026-27 roster still shows last season's grade for Kayleen Shamoun: the grade stays MaxPreps', and the conflict records the page that shows the player a grade above it.",
-        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 (read twice) lists the same 17 players with grade, and a number and position for 9. The 9 positions fill MaxPreps’ blanks at medium confidence: Home Campus carries a player’s number and position forward from season to season (Natalie Suresh’s profile shows #1 F,D on every row from 2023 to 2026), so they may be older than this season. Its grade is a year above MaxPreps’ for Natalie Suresh, Kayla Hartwick, Kathelyn Garnica and Kayleen Shamoun, and its number differs for 6 players: each recorded as a disagreement, MaxPreps kept."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 (read twice) lists the same 17 players with grade, and a number and position for 9. The 9 positions fill MaxPreps’ blanks at medium confidence: Home Campus carries a player’s number and position forward from season to season (Natalie Suresh’s profile shows #1 F,D on every row from 2023 to 2026), so they may be older than this season. Its grade is a year above MaxPreps’ for Natalie Suresh, Kayla Hartwick, Kathelyn Garnica and Kayleen Shamoun, and its number differs for 6 players: each recorded as a disagreement, MaxPreps kept. Since 2026-12-24 the first three show the school’s grade too, as MaxPreps’ own earlier rosters agree with it."
       ],
       "players": [
         {
@@ -278,9 +278,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "school-site",
-              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "note": "The school's roster page gives grade 12. MaxPreps' own lists had the player in grade 9 in 2023-24 and grade 11 in 2025-26, so grade 12 now: its 11 is last season's, and 12 is shown.",
               "other": "12",
-              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+              "rosterBehind": true
             },
             {
               "field": "jersey",
@@ -318,9 +319,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "school-site",
-              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "note": "The school's roster page gives grade 12. MaxPreps' own lists had the player in grades 9, 10 and 11 in 2023-24, 2024-25 and 2025-26, so grade 12 now: its 11 is last season's, and 12 is shown.",
               "other": "12",
-              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+              "rosterBehind": true
             },
             {
               "field": "jersey",
@@ -452,9 +454,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "school-site",
-              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "note": "The school's roster page gives grade 12. MaxPreps' own lists had the player in grades 9, 10 and 11 in 2023-24, 2024-25 and 2025-26, so grade 12 now: its 11 is last season's, and 12 is shown.",
               "other": "12",
-              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+              "rosterBehind": true
             },
             {
               "field": "jersey",
@@ -1013,7 +1016,32 @@
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 11 linked for 8 of the 22 players (3 NCSA, 4 SportsRecruits, 4 claimed MaxPreps).",
         "2026-12-12, school roster: the school’s athletics site now opens on its 2026-2027 varsity roster, which lists nobody yet (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "39765607-09de-4204-a167-ffaa07219fe2",
+          "playerId": "p74d58ef75a",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "10",
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "source": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/maya-onalfo/?careerid=b68op5c41um88",
+              "note": "The career page behind the row has her a sophomore this fall (flag football 2026-27); the league's 2025-26 all-league list has her in grade 9, and both her club's 2026-27 ECNL RL rosters give the class of 2029. The soccer row's Junior is a year ahead of all of them, so 10 is shown."
+            }
+          ],
+          "fullName": "Maya Onalfo",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "milpitas",
       "sources": [],
       "schoolRoster": {
@@ -4515,6 +4543,30 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "bc02ca2c-e504-406b-b432-04143ac2c0d4",
+          "playerId": "pe7e56ea806",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "12",
+              "other": "11",
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "source": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/soccer/girls/jv/winter/25-26/roster/",
+              "note": "MaxPreps' own Woodside JV rosters have her in grade 9 in 2024-25 and 10 in 2025-26, so grade 11 now; the 2026-27 row's 12 skips a year, where 18 of the 19 other returning players' rows go up by one."
+            }
+          ],
+          "fullName": "Danika Nelson",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "woodside",
@@ -5605,7 +5657,7 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
-        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists the same 18 players by name; each one’s profile (read twice) gives a grade and no number or position for this season. MaxPreps already has every grade, so nothing is filled, and neither source gives positions. One grade differs and is recorded, MaxPreps kept: Samantha Torres (profile grade 12, with varsity soccer rows back to 2023; MaxPreps 11)."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists the same 18 players by name; each one’s profile (read twice) gives a grade and no number or position for this season. MaxPreps already has every grade, so nothing is filled, and neither source gives positions. One grade differs: Samantha Torres (profile grade 12, with varsity soccer rows back to 2023; MaxPreps 11). The 12 is shown since 2026-12-24, as MaxPreps’ own earlier rosters agree with it."
       ],
       "players": [
         {
@@ -5616,9 +5668,10 @@
               "field": "grade",
               "kept": "11",
               "kind": "school-site",
-              "note": "The player’s profile on the school’s Home Campus site (“Grade N”, not dated to a season); MaxPreps is kept and the school value recorded.",
+              "note": "The player’s profile on the school’s Home Campus site gives grade 12. MaxPreps’ own rosters had her in grades 9, 10 and 11 in 2023-24, 2024-25 and 2025-26, so grade 12 now: its 11 is last season’s, and 12 is shown.",
               "other": "12",
-              "source": "https://www.salinascowboys.com/varsity/soccer-girls/roster"
+              "source": "https://www.salinascowboys.com/varsity/soccer-girls/roster",
+              "rosterBehind": true
             }
           ],
           "fullName": "Samantha Torres",
@@ -6111,6 +6164,30 @@
             }
           ],
           "fullName": "Irene Rodriguez",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "944fdb3a-c6d4-4e87-b19e-e310f96d27b2",
+          "playerId": "p7cacbb606d",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "12",
+              "kind": "maxpreps-career",
+              "preferred": true,
+              "source": "https://www.maxpreps.com/ca/seaside/seaside-spartans/soccer/girls/winter/25-26/roster/",
+              "note": "MaxPreps' own Seaside varsity rosters have her, #7 each time, in grade 9 in 2023-24, 10 in 2024-25 (this career) and 11 in 2025-26, so grade 12 now; the 2026-27 row repeats the 10 of 2024-25."
+            }
+          ],
+          "fullName": "Kimberly Lopez",
           "grade": null,
           "height": null,
           "jersey": null,

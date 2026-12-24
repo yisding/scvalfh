@@ -830,8 +830,9 @@ question on the registry's review list was read. Every page and source kept was 
 - **Grades.** Santa Cruz's volleyball roster gives grade 12 to 13 of its 16 players. The Sentinel's all-SCCAL list
   (2026-12-18, chosen by the league's coaches) gives four of them another class. Irie Butler and Chloe Schantz are
   corrected to grade 11, the first grades marked `preferred`, as their own recruiting pages say class of 2028 too;
-  Georgia Keenan and Colette Huynh have no second page, so MaxPreps stays and the list's grade is kept as the
-  disagreement. Five rows are marked `rosterBehind` on the player's own Hudl page: Gemma Del Ben (Woodside) and
+  Georgia Keenan and Colette Huynh were first left at MaxPreps' grade for want of a second page; its own 2024-25 and
+  2025-26 rosters agree with the list, so both are marked `preferred` too (2026-12-24).
+  Five rows are marked `rosterBehind` on the player's own Hudl page: Gemma Del Ben (Woodside) and
   Brennecke Daley (Stevenson) in soccer, Johanson Wu (Lynbrook), Rex Labatt (Menlo) and Lorenzo Gueco (San Mateo) in
   basketball. 13 claimed MaxPreps pages recorded with last season's class year now carry the one the page shows.
 - **Recruiting pages: 341 for 334 players** (283 Hudl, 33 NCSA, 23 claimed MaxPreps career pages, 2 SportsRecruits);
@@ -840,14 +841,16 @@ question on the registry's review list was read. Every page and source kept was 
   four sports and NCSA's athlete lists were read whole and matched by name and class year. Six NCSA pages name another
   school and are linked as likely the player's, each note saying why (Makena Reeves, Lizete Quintero, Solcamila
   Rangel, Ciara Daly, Bronson Gulley, Barbara Armenta). Not linked: private Hudl pages, pages whose class year
-  disagrees, and four claimed MaxPreps pages that show another name.
+  disagrees, and four claimed MaxPreps pages that show another name. Three more such pages, linked on 2026-12-19 (two at
+  Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school.
 - **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
 - **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;
   nothing else was new.
 - **Left open:** St. Ignatius' Ethan Tam and Ethan Tom (basketball; one player or two), and spellings that differ
-  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Vasuvaden and Vasudevan, Seaborn and
-  Seabron, Cattlemore and Cattermole, Meighan and Meighen among them).
+  between Hudl and MaxPreps with no third source (Kaminmura and Kamimura, Seaborn and Seabron, Cattlemore and Cattermole
+  among them). Vasudevan and Meighen were settled on 2026-12-24 by MaxPreps' own earlier rosters, which write them as Hudl
+  does (`data/player-identity.json` `names`).
 
 **2026-12-22 (owner's ask): five soccer teams with no roster.** Of the 52 highest-rated girls soccer teams, Palo Alto,
 Notre Dame Belmont, Christopher, The King's Academy and Westmont had no varsity roster. The owner asked for other places

@@ -304,7 +304,8 @@ assembler per sport built the files from them with a second read, and they are k
   and team entries with their organizations). 209 state a high school class; 7 kept, each read a second time in a
   separate run, agreeing. Refused: a hometown outside the school's area (most were Southern California and Central
   Valley namesakes), a state with no city, a class year that disagrees with a graded varsity row (Maya Onalfo,
-  Milpitas: the page and her club roster say 2029, her grade 2028), a second page for a player linked already.
+  Milpitas: the page and her club roster say 2029, her grade 2028; the grade was corrected and the page linked on
+  2026-12-24), a second page for a player linked already.
 - **The PCAL and PSAL teams, 2026-11-25.** Added that day and never swept: 41 soccer and 54 basketball teams, 17 and
   39 of them with a roster (698 varsity and JV rows). The same two passes over every row, graded or not, under the
   2026-11-21 rules (rule (b) asking for the roster's class year plus a hometown in the school's own area) and the
