@@ -72,7 +72,7 @@ ledger every run (§4.2).
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
 | `date` (a citation, with a `time` where it gives one) | the fixture's day is not the one MaxPreps gives, or its start time is wrong | publishes the fixture's day at the cited start, or time TBA with none; MaxPreps' date and start are kept in `provenance.dateCorrection` |
-| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor, or either school where MaxPreps has a neutral site | swaps the sides where the host is listed second and puts the game at its school; what MaxPreps has is kept in `provenance.hostCorrection` |
+| `host` (a citation) | the fixture's host is the school MaxPreps lists as visitor, or either school where MaxPreps has a neutral site | swaps the sides where the host is listed second and puts the game at its school; what MaxPreps has is kept in `provenance.hostCorrection`, and the game no longer carries the note that the league's schedule names another host (`provenance.hostConflict`) |
 | `neutral` (a citation) | the game was at neither school (a tournament game at a third school's gym), though MaxPreps lists a host | publishes it at a neutral site, the sides as MaxPreps has them; its citation is kept in `provenance.hostCorrection` |
 | `result` (cited) | the goals in play, overtime and tally a better source records, a forfeit (`forfeitBy`, with a nominal score), or the winner alone | publishes it; MaxPreps' result is kept in `provenance.resultCorrection` (or `reportedWinner`) |
 | `listing` (cited) | the game is on no feed: the source's own account of it | puts it on the schedule (`official:<date>-<away>-at-<home>`) until a feed lists the pair that day |
@@ -94,7 +94,8 @@ played); they are dropped and are no fixture's. A box score entered on one comes
 ([Player stats](../people/player-stats.md)), unless `REJECTED_BUT_PLAYED` in `src/domain/corrections/box-scores.ts` says
 the match was played.
 
-`assertLedger` runs at import: a fixture is two registry teams on a day of a season; a contest, a league fixture
+`assertLedger` runs at import: a fixture is two registry teams on a day of a season (one of the two may be a school
+outside the registry where the fixture cites `host` or `neutral`, named as the game's slug names it); a contest, a league fixture
 and a (day, pair) are each in the ledger once; every fact is cited; a result names the fixture's own two teams.
 `ledgerProblems` checks the other way, against the games a run (or the committed snapshot,
 `tests/domain/corrections/ledger.test.ts`) holds: a fixture whose linked contest is another pair, another day or another host than

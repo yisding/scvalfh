@@ -222,7 +222,8 @@ between two members of one division inside its league play (`classification: 'me
   14 games each, Jan 5 to Feb 12 (the Basketball Bylaws' §1 still says 7 and 10). Ties are broken head-to-head and
   then on the record against each other team from the top down (`record-vs-placed`, §9.2-9.3 and §9.1.2-9.1.3);
   CCS power points, coin flips and blind draws are not computed. Both sports send Bay 1-3 and Ocean 1 to the CCS.
-  MaxPreps lists Woodside in its Ocean basketball table (`maxprepsMissing`, `maxprepsExtraRows`). El Camino of
+  MaxPreps lists Woodside in its Ocean basketball table (`maxprepsMissing`, `maxprepsExtraRows`) and has neither of
+  South San Francisco's basketball games with Jefferson, which the corrections ledger lists from the PAL's schedule. El Camino of
   South San Francisco is `el-camino-ssf`, since SCVAL has an El Camino division.
 - **SCCAL** (`src/catalog/leagues/config/soccer/sccal.ts, src/catalog/leagues/config/basketball/sccal.ts`, `src/catalog/teams/registry/soccer/sccal.ts, src/catalog/teams/registry/basketball/sccal.ts`): Aptos,
   Harbor, San Lorenzo Valley, Santa Cruz, Scotts Valley and Soquel (Mount Madonna fields neither team), from the

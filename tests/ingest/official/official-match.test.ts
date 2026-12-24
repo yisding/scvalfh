@@ -215,7 +215,7 @@ describe('two-phase matcher: pass 3 assigns globally by smallest |Δdays|', () =
     const res = matchOfficialFixtures([swapped], [f], optionsFor('bval'));
     expect(res.games[0].official?.pass).toBe('same-date-swapped');
     expect(res.games[0].provenance.hostConflict).toBe(
-      'the official BVAL schedule has Gilroy hosting; MaxPreps has Leigh, and MaxPreps is the only source of the two that states home and away.',
+      'the official BVAL schedule has Gilroy hosting; MaxPreps has Leigh, and this site follows MaxPreps.',
     );
   });
 });
@@ -350,7 +350,7 @@ describe('legacy matcher: a moved leg MaxPreps also hosts the other way round', 
     expect(res.unmatched).toEqual([]);
     expect(res.games[0].official).toMatchObject({ fixtureId: f.id, pass: 'rescheduled', scheduledDate: '2026-09-09' });
     expect(res.games[0].provenance.hostConflict).toBe(
-      'the official De Anza grid has Cupertino hosting; MaxPreps has Homestead, and MaxPreps is the only source of the two that states home and away.',
+      'the official De Anza grid has Cupertino hosting; MaxPreps has Homestead, and this site follows MaxPreps.',
     );
     expect(res.warnings).toContain('2026-09-09 homestead @ cupertino: MaxPreps has the host the other way round');
   });
@@ -616,8 +616,9 @@ describe('decideOfficialMatches + applyOfficialDecision on the corpora', () => {
     expect(seen).toEqual([
       { unmatched: 0, warnings: 0, passes: { 'same-date': 60 } },
       // Salinas at Santa Catalina is one of the nine: the ledger has it on Oct 22, and the league on Oct 29.
-      { unmatched: 8, warnings: 13, passes: { 'same-date': 21, 'same-date-swapped': 4, rescheduled: 9 } },
-      { unmatched: 0, warnings: 7, passes: { 'same-date': 65, 'same-date-swapped': 5, rescheduled: 2 } },
+      // Carmel at Hollister (Sep 3) and Tamalpais at Convent (Aug 26) are at the schedule's own school by the ledger.
+      { unmatched: 8, warnings: 12, passes: { 'same-date': 22, 'same-date-swapped': 3, rescheduled: 9 } },
+      { unmatched: 0, warnings: 6, passes: { 'same-date': 66, 'same-date-swapped': 4, rescheduled: 2 } },
     ]);
     expect(games.filter((g) => g.official)).toHaveLength(60 + 34 + 72);
   });
@@ -683,6 +684,15 @@ describe('decideOfficialMatches + applyOfficialDecision on the synthetic cases',
     });
     expect(applied[0].provenance.hostConflict).toMatch(/^the official BVAL schedule has Gilroy hosting/);
     expect(applied[0].provenance.leagueFlagConflict).toMatch(/MaxPreps flags it non-league$/);
+  });
+
+  it('writes no host note on a game whose host the corrections ledger names, and still matches it', () => {
+    const listed = game({ home: 'leigh', away: 'gilroy', hs: 1, as: 0, date: '2026-09-17', official: null });
+    const settled = { ...listed, provenance: { ...listed.provenance, hostCorrection: { maxprepsHome: 'gilroy', source: 'Played at Leigh', url: null } } };
+    const { decisions, applied } = decideAndApply([settled, leg2], legs, optionsFor('bval'));
+    expect(decisions.stamps.get(settled.contestId)?.hostNote).toMatch(/has Gilroy hosting/);
+    expect(applied[0].official).toMatchObject({ fixtureId: legs[0].id, pass: 'same-date-swapped' });
+    expect(applied[0].provenance).not.toHaveProperty('hostConflict');
   });
 
   it('keeps a league-flag conflict MaxPreps already published', () => {

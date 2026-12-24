@@ -85,6 +85,73 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         url: 'https://www.instagram.com/ihsboysbball/',
       },
     },
+    // The PAL's Ocean schedule (src/catalog/leagues/config/basketball/pal.ts cites it) has both South San Francisco v
+    // Jefferson games; MaxPreps has neither, and has Jefferson's opponent of Feb 5 as "Non Varsity Opponent" (48be38b3, in
+    // `rejected`). When MaxPreps names the opponent on that row, both the rejection and the Feb 5 listing go.
+    {
+      dateKey: '2027-01-15',
+      home: 'south-san-francisco',
+      away: 'jefferson',
+      sources: {},
+      listing: {
+        time: '19:45',
+        goals: null,
+        forfeitBy: null,
+        otPeriods: 0,
+        from: 'derived',
+        reportedOn: '2026-12-24',
+        jv: { dateKey: '2027-01-15', time: '15:15' },
+        note: 'On the PAL’s schedule; MaxPreps does not list the game',
+        source: 'The PAL’s boys basketball schedule (updated Oct 30, 2026) has Jefferson at South San Francisco, JV 3:15 and varsity 7:45; MaxPreps lists no such game',
+        url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
+      },
+    },
+    {
+      dateKey: '2027-02-05',
+      home: 'south-san-francisco',
+      away: 'jefferson',
+      sources: {},
+      listing: {
+        time: '19:45',
+        goals: null,
+        forfeitBy: null,
+        otPeriods: 0,
+        from: 'derived',
+        neutral: true,
+        reportedOn: '2026-12-24',
+        jv: { dateKey: '2027-02-05', time: '15:15' },
+        note: 'Place to be announced, on the PAL’s schedule; MaxPreps does not list the game',
+        source: 'The PAL’s boys basketball schedule (updated Oct 30, 2026) has South San Francisco v Jefferson at a place to be announced, JV 3:15 and varsity 7:45; MaxPreps lists Jefferson’s opponent that night only as “Non Varsity Opponent”',
+        url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
+      },
+    },
+    // St. Francis has two Mission rows each for its games with Monte Vista Christian and at Alisal that the PCAL's
+    // schedule has once. St. Francis entered the Jan 12 game on Dec 22, 2026, and the NFHS Network has it on the school's
+    // channel that night; the pair's other game, on Feb 3, is at Monte Vista Christian. The row for the Jan 13 game there
+    // is the schedule's own day, from Nov 20. The Alisal game is on Feb 10 on the PCAL's schedule, on Alisal's ticket and
+    // on the NFHS Network.
+    {
+      dateKey: '2027-01-12',
+      home: 'st-francis-watsonville',
+      away: 'monte-vista-christian',
+      sources: {
+        maxpreps: 'eb93690c-9c88-44e8-8a58-f97856530685',
+        maxprepsDuplicates: {
+          '5c6d00f5-c6a2-4105-b2a4-993266d2de49': 'St. Francis at Monte Vista Christian, Jan 13: the earlier day and site of their Mission game of Jan 12 at St. Francis (eb93690c); the pair’s other game, at Monte Vista Christian, is on Feb 3 (07a3bb2c)',
+        },
+      },
+    },
+    {
+      dateKey: '2027-02-10',
+      home: 'alisal',
+      away: 'st-francis-watsonville',
+      sources: {
+        maxpreps: '3c5ddf8e-93ec-4938-8583-45b32ad837fe',
+        maxprepsDuplicates: {
+          '0713580b-64aa-4f29-866f-9b04d5126c18': 'St. Francis at Alisal, Feb 11: a second MaxPreps row, entered on Dec 23, 2026, for their Mission game of Feb 10 (3c5ddf8e), the day the PCAL’s schedule, the ticket and the NFHS Network have',
+        },
+      },
+    },
     // ------------------------------------------------------------ two starts entered as morning (read 2026-12-24)
     {
       dateKey: '2026-12-05',
@@ -172,6 +239,120 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       host: {
         source: 'The PAL’s 2026-27 schedule has Capuchino at San Mateo on Jan 26; MaxPreps lists Capuchino as host',
         url: 'https://drive.google.com/file/d/1nH7_Sv3IS85PbS-UXlxIDU4X6v3KNg1b/view',
+      },
+    },
+    // The two schools' other game, on Jan 20, is at Cupertino on the league's schedule and on MaxPreps.
+    {
+      dateKey: '2027-02-10',
+      home: 'monta-vista',
+      away: 'cupertino',
+      sources: { maxpreps: '7338a824-7035-4f63-b99e-964ba3b07ea3' },
+      host: {
+        source: 'The SCVAL’s El Camino schedule has Cupertino at Monta Vista on Feb 10; MaxPreps lists Cupertino as host',
+        url: 'https://scval.com/winterSports/26-27%20SCVAL%20BB%20Schedule%20EC%20Boys%20Final_revSep25.pdf',
+      },
+    },
+    // The ticket on MaxPreps' page for the game is College Park's own, for its gym.
+    {
+      dateKey: '2027-01-11',
+      home: 'college-park',
+      away: 'lowell',
+      sources: { maxpreps: 'ee33de3f-bc1d-4059-8431-0fedfe679e41' },
+      host: {
+        source: 'The game’s ticket is College Park High School’s own, for its gym; MaxPreps lists Lowell as host',
+        url: mp('ca/basketball/game/college-park-pleasant-hill-vs-lowell-san-francisco/1-11-2027', 'ee33de3f-bc1d-4059-8431-0fedfe679e41'),
+      },
+    },
+    // The two Mission games of Rancho San Juan and St. Francis. The PCAL's schedule has the first at St. Francis and the
+    // second a day later than MaxPreps, at Rancho San Juan; the NFHS Network has the first on St. Francis' channel, and
+    // Rancho San Juan has a ticket for the second (and one for the first). Read 2026-12-24.
+    {
+      dateKey: '2027-01-05',
+      home: 'st-francis-watsonville',
+      away: 'rancho-san-juan',
+      sources: { maxpreps: 'b38fe612-8ffa-4c82-b26c-9bff0fa09b10' },
+      host: {
+        source: 'The PCAL’s Mission schedule has Rancho San Juan at St. Francis on Jan 5, and the NFHS Network has the game on St. Francis’ channel; MaxPreps lists Rancho San Juan as host',
+        url: 'https://www.nfhsnetwork.com/events/st-francis-high-school-watsonville-watsonville-ca/gam4c5ebbea4a',
+      },
+    },
+    {
+      dateKey: '2027-01-27',
+      home: 'rancho-san-juan',
+      away: 'st-francis-watsonville',
+      sources: { maxpreps: 'eb7f0479-687f-4322-897a-ec71753c822b' },
+      date: {
+        time: '19:00',
+        source: 'The PCAL’s Mission schedule has the game on Wed Jan 27, varsity at 7:00 PM, and Rancho San Juan’s ticket is for Jan 27 too; MaxPreps dates it Jan 26',
+      },
+      host: {
+        source: 'The PCAL’s Mission schedule has St. Francis at Rancho San Juan on Jan 27, and the ticket is Rancho San Juan’s own, for its gym; MaxPreps lists St. Francis as host',
+        url: 'https://pcalathletics.org/wp-content/pdf/2026-2027-PCAL-Boys-Basketball.Mission.Final_.pdf',
+      },
+    },
+
+    // ------------------------------------------------------------ a school's own tournament, in its own gym
+    // MaxPreps has the host's other games of each tournament at home, and these at a neutral site (read 2026-12-24). The
+    // tournament and its gym are named by the row's own note, by the NFHS Network, or by MaxPreps' notes on the
+    // tournament's other games.
+    {
+      dateKey: '2026-12-02',
+      home: 'james-lick',
+      away: 'aragon',
+      sources: { maxpreps: 'b9f53c69-e318-46cd-8f1c-e81282e8c6e5' },
+      host: {
+        source: 'A game of James Lick’s own tournament, as MaxPreps’ own location note says (“James Lick Tournament”); MaxPreps lists it at a neutral site',
+        url: mp('ca/basketball/game/aragon-san-mateo-vs-james-lick-san-jose/12-2-2026', 'b9f53c69-e318-46cd-8f1c-e81282e8c6e5'),
+      },
+    },
+    {
+      dateKey: '2026-12-03',
+      home: 'westmont',
+      away: 'mountain-view',
+      sources: { maxpreps: '1207569d-013f-4f8a-8d03-e89b3c7e7af6' },
+      host: {
+        source: 'A game of Westmont’s own tournament, as MaxPreps’ own location note says (“Gary Brinck Westmont Invitational Second Round”); MaxPreps lists it at a neutral site',
+        url: mp('ca/basketball/game/mountain-view-vs-westmont-campbell/12-3-2026', '1207569d-013f-4f8a-8d03-e89b3c7e7af6'),
+      },
+    },
+    {
+      dateKey: '2026-12-04',
+      home: 'westmont',
+      away: 'fremont',
+      sources: { maxpreps: '2d8fea0e-fe7a-41b5-abb3-1e2630e96d27' },
+      host: {
+        source: 'A game of the Gary Brinck Invitational at Westmont, which MaxPreps names on the tournament’s other games of the day (“Gary Brinck Invitational - Westmont HS”); MaxPreps lists it at a neutral site',
+        url: mp('ca/basketball/game/fremont-sunnyvale-vs-westmont-campbell/12-4-2026', '2d8fea0e-fe7a-41b5-abb3-1e2630e96d27'),
+      },
+    },
+    {
+      dateKey: '2026-12-11',
+      home: 'palma',
+      away: 'soquel',
+      sources: { maxpreps: '37fe3af4-066b-4740-b177-ea43d9d5e2a0' },
+      host: {
+        source: 'A game of the Scattini Memorial Tournament at Palma, which MaxPreps names on Soquel’s other games there (“Scattini Memorial Tournament- Palma High School”); MaxPreps lists it at a neutral site',
+        url: mp('ca/basketball/game/palma-salinas-vs-soquel/12-11-2026', '37fe3af4-066b-4740-b177-ea43d9d5e2a0'),
+      },
+    },
+    {
+      dateKey: '2026-12-11',
+      home: 'watsonville',
+      away: 'hollister',
+      sources: { maxpreps: 'f8900ca3-0c0c-4114-bc81-e014a7cbcf4c' },
+      host: {
+        source: 'A game of Watsonville’s own tournament, as MaxPreps’ own location note says (“Watsonville Tournament”); MaxPreps lists it at a neutral site',
+        url: mp('ca/basketball/game/hollister-vs-watsonville/12-11-2026', 'f8900ca3-0c0c-4114-bc81-e014a7cbcf4c'),
+      },
+    },
+    {
+      dateKey: '2026-12-12',
+      home: 'watsonville',
+      away: 'pajaro-valley',
+      sources: { maxpreps: '07d821b2-fecc-45a0-8834-a42d41059055' },
+      host: {
+        source: 'A game of Watsonville’s own tournament, which the NFHS Network has on Watsonville High School’s channel; MaxPreps lists it at a neutral site',
+        url: 'https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gam73e520aa45',
       },
     },
 
@@ -720,6 +901,8 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
     '509d0eeb-c532-415b-9e40-140e72a224c1': 'El Camino at Woodside, Nov 18: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     'ed0d0a77-5a73-459d-bc42-5623eb2781d1': 'Los Altos at Woodside, Nov 16, with no score: the CCS calendar allows only scrimmages before Nov 19',
     '0a84edba-5bc4-43bb-a330-df45f945f00b': 'Los Altos at Gunn, Nov 17, with no score: the CCS calendar allows only scrimmages before Nov 19',
+    // The two games' listings are above.
+    '48be38b3-81d2-48b4-876c-6dbf95538a47': 'Jefferson v “Non Varsity Opponent”, Feb 5 at a place to be announced: the PAL’s schedule has South San Francisco v Jefferson that night',
     // The AAA's schedule as of Dec 22, 2026. Lincoln's own copy of the Jan 29 row (eadec33e) is deleted on MaxPreps.
     '9b16c1f0-4d4e-44f4-8876-df3b173737eb': 'Lincoln at Mission, Jan 29: the AAA’s schedule has Wallenberg at Mission at that hour (72e71112) and Lincoln and Mission only on Jan 8 and Feb 12',
     '93b2526f-0c39-42fe-bc64-b7d31cf7d171': 'June Jordan’s Jan 7 game with Burton: the AAA’s schedule marks every June Jordan game after its two forfeits as off',

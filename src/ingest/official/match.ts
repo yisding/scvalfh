@@ -129,10 +129,10 @@ function fixtureSideName(slug: TeamSlug | null, gridName: string): string {
  * The 'legacy' matcher. Three passes, each consuming at most one
  * game per fixture:
  *   1. same date, same AWAY@HOME ordering  — the normal case
- *   2. same date, home/away swapped        — matched, and WARNED. The grid is NOT the authority on
- *      the host: home/away comes only from schedule-calculated's `teams[].homeAwayType`, so a swap
- *      is never applied to the contest. It is carried onto the game as `provenance.hostConflict`,
- *      exactly as a league-flag disagreement is carried as `provenance.leagueFlagConflict`.
+ *   2. same date, home/away swapped        — matched, and WARNED. The grid names a host too, but the
+ *      site follows schedule-calculated's `teams[].homeAwayType`, so a swap is never applied to the
+ *      contest. It is carried onto the game as `provenance.hostConflict`, exactly as a league-flag
+ *      disagreement is carried as `provenance.leagueFlagConflict`.
  *   3. same AWAY@HOME, league games first then nearest date — a rescheduled game; `scheduledDate`
  *      then differs from `dateKey`. A NON-LEAGUE candidate is capped at ±rescheduleWindowDays; a
  *      league one is not (the published De Anza grid moved ST. IGNATIUS @ LOS ALTOS 29 days).
@@ -172,8 +172,7 @@ function decideLegacy(games: readonly Game[], fixtures: readonly OfficialFixture
     const gridHost = resolveTeam(fixture.homeSlug)?.name ?? fixture.homeName;
     return (
       `the official ${divisionLabel(fixture.division)} grid has ${gridHost} hosting; ` +
-      `MaxPreps has ${game.home.name}, and MaxPreps is the only source of the two that ` +
-      'states home and away.'
+      `MaxPreps has ${game.home.name}, and this site follows MaxPreps.`
     );
   };
 
@@ -377,7 +376,7 @@ function decideTwoPhase(games: readonly Game[], fixtures: readonly OfficialFixtu
     hostNotes.set(
       g.contestId,
       `the official ${league(f).shortName} schedule has ${gridHost} hosting; MaxPreps has ${g.home.name}, ` +
-        'and MaxPreps is the only source of the two that states home and away.',
+        'and this site follows MaxPreps.',
     );
     assign(f, g, 'same-date-swapped');
   }
@@ -534,7 +533,7 @@ export function officialDecisionOf(decisions: OfficialDecisions, contestId: Cont
 /**
  * Write one contest's decision onto its game. A game with no decision is returned as the same object, so a
  * caller can tell untouched games by identity. A league-flag note never replaces the sentence MaxPreps'
- * own flag conflict already put there.
+ * own flag conflict already put there, and a host note is not written where the corrections ledger names the host.
  */
 export function applyOfficialDecision(game: Game, decision: OfficialDecision | undefined): Game {
   if (!decision) return game;
@@ -548,7 +547,7 @@ export function applyOfficialDecision(game: Game, decision: OfficialDecision | u
     provenance: {
       ...game.provenance,
       ...(leagueFlagNote && !game.provenance.leagueFlagConflict ? { leagueFlagConflict: leagueFlagNote } : {}),
-      ...(hostNote ? { hostConflict: hostNote } : {}),
+      ...(hostNote && !game.provenance.hostCorrection ? { hostConflict: hostNote } : {}),
     },
   };
 }

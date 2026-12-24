@@ -85,9 +85,9 @@ describe('a run given only the claims file publishes the games written with it',
   let finished: { snapshot: Snapshot; claims: ClaimsFile };
   beforeAll(() => {
     const loaded = loadSnapshot(final2026SnapshotRaw());
-    // A game the ledger moved, to another day or to a neutral site, since the file was written keeps its URL as it
+    // A game the ledger moved, to another day, host or a neutral site, since the file was written keeps its URL as it
     // loads; a run names it for its day and its sides.
-    const renamed = (g: Game) => (g.provenance.dateCorrection && !g.slug!.startsWith(g.dateKey)) || g.provenance.hostCorrection?.neutral;
+    const renamed = (g: Game) => (g.provenance.dateCorrection && !g.slug!.startsWith(g.dateKey)) || (g.provenance.hostCorrection && !g.slug!.startsWith(baseGameSlug(g)));
     const snapshot: Snapshot = {
       ...loaded,
       games: loaded.games.map((g) => (renamed(g) ? { ...g, slug: baseGameSlug(g) } : g)),

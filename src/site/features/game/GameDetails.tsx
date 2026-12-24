@@ -35,9 +35,9 @@ import type { GameModel } from './game-view';
  * 3. **The venue we do know is the host school, not the field.** When the `.ics` feeds gave a real
  *    venue name the header shows it; otherwise the header says whose school hosts, and the address
  *    here is that school's. A school can play off campus, so the address is never labelled the field.
- * 4. **Where the two sources disagree about the host, it says so.** Home and away are always
- *    MaxPreps' (DATA-SOURCES §5.1 — it is the only source that states them), but where a league's official
- *    schedule names the other school, `provenance.hostConflict` is printed rather than left unread.
+ * 4. **Where the two sources disagree about the host, it says so.** Home and away are MaxPreps'
+ *    unless the corrections ledger cites another host, whose citation is printed. Where a league's official
+ *    schedule names the other school and the ledger does not settle it, `provenance.hostConflict` is printed.
  */
 export interface GameDetailsProps {
   model: GameModel;

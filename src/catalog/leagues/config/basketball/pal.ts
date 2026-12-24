@@ -69,7 +69,7 @@ export const PAL_BASKETBALL_LEAGUE: LeagueConfig = {
       maxprepsName: 'Peninsula - Ocean', maxprepsSlug: 'peninsula--ocean',
       expectedTeams: 8, gamesPerTeam: 14,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
-      official: { mode: 'none', scheduleUrl: PAL_BASKETBALL_SCHEDULE, note: note('Ocean') },
+      official: { mode: 'none', scheduleUrl: PAL_BASKETBALL_SCHEDULE, note: `${note('Ocean')} Both of South San Francisco’s games with Jefferson are listed from the schedule, because MaxPreps does not have them.` },
       maxprepsTeamCount: 9, maxprepsMissing: [],
       maxprepsExtraRows: { 'a35649f4-23d3-4986-bf27-8b517521d021': 'Woodside, a Bay team in the PAL’s alignment (MaxPreps’ “Peninsula - Ocean”, read 2026-11-21)' },
       reportedTrust: 'records-only',
