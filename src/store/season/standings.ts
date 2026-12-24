@@ -6,7 +6,8 @@
 import { ALL_DIVISIONS, getDivision, leagueOfDivision } from '../../catalog/leagues/leagues';
 import { getTeamById, getTeamBySlug, resolveTeamRef } from '../../catalog/teams/teams';
 import { localDateKey } from '../../core/dates';
-import { divisionGames, sortStandings } from '../../domain/standings/engine';
+import { sortStandings } from '../../domain/standings/engine';
+import { divisionGames } from '../../domain/standings/records';
 import type { MissingOfficialRow } from '../../domain/standings/missing';
 import { missingOfficialResults } from '../../domain/standings/missing';
 import { compareInOrder, levelInOrder, ordersByRecord } from '../../domain/standings/order';

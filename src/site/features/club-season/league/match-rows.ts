@@ -2,10 +2,10 @@
  * A match as a row of the league's pages: two sides, each a team or the words for the seat it is waiting for, the sets,
  * the points and the court. The age groups' round pages and the day pages print the same sides.
  */
-import { matchNumber, pointsWords, seatSourceWords } from '../../../../domain/club-season/club-season';
-import type { LeagueIndex } from '../../../../domain/club-season/club-season';
+import { matchNumber } from '../../../../domain/club-season/bracket';
+import type { LeagueIndex } from '../../../../domain/club-season/league-index';
 import type { NcvaMatch, NcvaPool, NcvaSeat } from '../../../../domain/club-season/ncva-event-schema';
-import { startDay, startTime } from './league-words';
+import { startDay, startTime, pointsWords, seatSourceWords } from './league-words';
 import type { TeamRef } from './links';
 import { teamRef } from './links';
 

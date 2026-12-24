@@ -129,7 +129,7 @@ no events. `tests/data/ncva-file.test.ts` fails on any import of an `ncva-*.json
 `SPORT_FEATURES.clubLeague` (volleyball only): an age group's page, one page per round of it, and a team's season page
 (routes above), a page for every day of play, and on `/club-season` one block per league (item 5b: where the league stands, its days, its age groups with the top of their standings). Every number on them is the file's:
 the standings as the NCVA gives them, pool tables counted from the matches, brackets drawn from the matches' tracking
-labels (`src/domain/club-season/club-season.ts`, pure; `src/site/features/club-season/league/` builds what the pages print). The pages
+labels (`src/domain/club-season/`, pure; `src/site/features/club-season/league/` builds what the pages print). The pages
 import no data file: they read the loader at build time, so the event file stays out of the Worker
 (`assert-vinext-prerender.ts --cloudflare` scans the bundle for the file's strings). To build and check them:
 

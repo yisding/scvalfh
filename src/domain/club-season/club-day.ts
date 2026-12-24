@@ -23,8 +23,10 @@
  * what they know. No state is "live" (DESIGN §39).
  */
 
-import type { ClubCheck, LeagueIndex } from './club-season';
-import { compareLabels, resultsShown, teamPath } from './club-season';
+import type { ClubCheck } from './addresses';
+import type { LeagueIndex } from './league-index';
+import { compareLabels, resultsShown } from './league-index';
+import { teamPath } from './addresses';
 import type { NcvaAgeGroup, NcvaGroup, NcvaMatch, NcvaPool, NcvaRound, NcvaTeam } from './ncva-event-schema';
 import { pacificDay } from './ncva-event-schema';
 

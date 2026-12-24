@@ -504,7 +504,7 @@ which settled the bullets marked "2026-12-12".
 - **Shapes of the labels (2026-12-12).** Of the file's 9,934 pool and match labels, most are `<age><round>G<group>`
   then `P<n>`, `B<n>` and `M<n>`, but 688 are not: crossovers (`13R1G3X1M1`), one-match brackets lettered
   `BA`/`BB`/`BC` (`1817R4G1BA`), finals `F<n><letter>`, `FIA` and `FIB`, and `C<n>`. A scan for labels reads them
-  all by one shape (`LABEL_SHAPE`, src/domain/club-season/club-season.ts).
+  all by one shape (`LABEL_SHAPE`, src/domain/club-season/bracket.ts).
 - **Sets (2026-12-06; corrected 2026-12-06).** No match read had `is_split` true: 235 of the league's, 100 of a
   tournament's and 100 of the Premier League's. No match holds a fourth set: `filter[not_null]=position_one_score_four`
   counts 0 in the league, Presidents Day and the Premier League. The 3-0 results first read here as longer matches

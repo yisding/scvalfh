@@ -1176,7 +1176,7 @@ tests and green on its own:
      the coaches under "Players by club team". The summary is a `section` with `aria-labelledby`, so nothing but the
      summary is under its heading.
    - A team is worded as its page titles it: the rule (the code, or the row id, added when a club-mate of the season has
-     the name, in any event of the season) is one function, `teamTitleAmong` (src/domain/club-season/club-season.ts), which the
+     the name, in any event of the season) is one function, `teamTitleAmong` (src/domain/club-season/addresses.ts), which the
      team's page (`teamTitle`, src/site/features/club-season/league/entries.ts) and `school-club-teams.ts` both call; it is in
      `lib` because `school-club-teams.ts` cannot import the page's view module (that imports it). None of the 386
      linked teams is a twin today.

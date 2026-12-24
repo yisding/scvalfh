@@ -14,7 +14,7 @@ import { leagueClockPT, shortDate } from '../../core/dates';
 import { sideOutcome } from '../games/score';
 import type { LeagueConfig, TournamentConfig } from '../../catalog/leagues/config/shape';
 import { drawNumberOf } from '../../catalog/leagues/league-rules';
-import { lastSpotOutcome } from '../standings/engine';
+import { lastSpotOutcome } from '../standings/seed-one';
 import { getTeamById, getTeamBySlug } from '../../catalog/teams/teams';
 import type {
   CrossoverSeat,

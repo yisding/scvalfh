@@ -24,7 +24,7 @@ import { teamsInLeague } from '../../../catalog/teams/teams';
 import { classifyGames } from '../../../domain/games/classify';
 import { applyResultCorrection } from '../../../domain/results/result-correction';
 import { withAddedGames } from '../../../domain/results/added-games';
-import { divisionGames } from '../../../domain/standings/engine';
+import { divisionGames } from '../../../domain/standings/records';
 import type { Game } from '../../../model/game';
 import type { DivisionId, LeagueId } from '../../../model/ids';
 import type { DivisionHealth } from '../../../model/run-report';

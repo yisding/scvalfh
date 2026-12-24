@@ -28,7 +28,8 @@ import { buildRoundView } from '../../../src/site/features/club-season/league/ro
 import { teamSeasonPlayers } from '../../../src/site/features/club-season/league/team-players';
 import { dayParams, buildDayView } from '../../../src/site/features/club-season/league/day-view';
 import { dayIndex } from '../../../src/domain/club-season/club-day';
-import { formerSlugRedirects, leagueOf, teamPath } from '../../../src/domain/club-season/club-season';
+import { formerSlugRedirects, teamPath } from '../../../src/domain/club-season/addresses';
+import { leagueOf } from '../../../src/domain/club-season/league-index';
 import type { NcvaTeam } from '../../../src/domain/club-season/ncva-event-schema';
 import { getClubAffiliations, getClubJvAffiliations } from '../../../src/store/clubs/clubs';
 

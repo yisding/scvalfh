@@ -17,7 +17,7 @@ import type { DivisionHealth, LeagueHealth } from '../../../model/run-report';
 import type { Snapshot } from '../../../model/snapshot';
 import { classifyGame, classifyGames, postseasonTag } from '../../games/classify';
 import { buildCrossCheck } from '../../standings/cross-check';
-import { divisionGames } from '../../standings/engine';
+import { divisionGames } from '../../standings/records';
 import { countsOf } from '../counts';
 import { leagueWindowOf } from '../season-build';
 import { standingsWithRecounted } from './changed-divisions';

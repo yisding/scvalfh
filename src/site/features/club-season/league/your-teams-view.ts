@@ -4,7 +4,9 @@
  * tests/site/features/club-season/{club-hub,club-withheld}.test.ts.
  */
 import { dateWithYear } from '../../../../core/dates';
-import { ageGroupTitle, leagueOf, teamPath, teamSeason } from '../../../../domain/club-season/club-season';
+import { ageGroupTitle, teamPath } from '../../../../domain/club-season/addresses';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { teamSeason } from '../../../../domain/club-season/team-season';
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
 import type { ClubFollowTeam } from '../follow/follow-css';
 import { aliasesOf } from '../follow/follow-script';

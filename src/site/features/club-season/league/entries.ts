@@ -11,8 +11,9 @@
  * every producer of a team address). Held by tests/site/features/club-season/club-league{,-states}.test.ts.
  */
 import { HAS_CLUB_LEAGUE } from '../../../../catalog/sports/features';
-import { leagueOf, teamPath, teamTitleAmong } from '../../../../domain/club-season/club-season';
-import type { LeagueAgeGroup } from '../../../../domain/club-season/club-season';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { teamPath, teamTitleAmong } from '../../../../domain/club-season/addresses';
+import type { LeagueAgeGroup } from '../../../../domain/club-season/league-index';
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
 import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema';
 import { ncvaEventFile, ncvaEvents } from '../../../../store/club-season/ncva';

@@ -1,5 +1,5 @@
 /**
- * The NCVA league's pages as data (src/domain/club-season/club-season.ts; DESIGN §41), held over every committed event file. Each
+ * The NCVA league's pages as data (src/domain/club-season; DESIGN §41), held over every committed event file. Each
  * assertion is an invariant that must hold for ANY valid file, this archived 2026 league's and the 2027 league's when it
  * is registered: no count of teams, matches or pages is pinned (docs/MULTI-SPORT.md has the numbers, dated).
  *
@@ -35,22 +35,12 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import {
-  bracketColumns,
-  formerSlugRedirects,
-  LABEL_SHAPE,
-  leagueOf,
-  placesCover,
-  pointsWords,
-  poolTable,
-  readSeatSource,
-  resultsShown,
-  seatSourceWords,
-  sourceRound,
-  teamPath,
-  teamSeason,
-  type LeagueIndex,
-} from '../../src/domain/club-season/club-season';
+import { bracketColumns, LABEL_SHAPE, sourceRound } from '../../src/domain/club-season/bracket';
+import { formerSlugRedirects, teamPath } from '../../src/domain/club-season/addresses';
+import { leagueOf, resultsShown, type LeagueIndex } from '../../src/domain/club-season/league-index';
+import { placesCover, poolTable, readSeatSource } from '../../src/domain/club-season/pool-table';
+import { pointsWords, seatSourceWords } from '../../src/site/features/club-season/league/league-words';
+import { teamSeason } from '../../src/domain/club-season/team-season';
 import { readNcvaEvents } from '../../src/store/club-season/ncva';
 import {
   loadNcvaEvent,

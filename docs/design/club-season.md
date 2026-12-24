@@ -637,7 +637,7 @@ first round's pools, which were filled in a zig-zag of seeds (Pool 1 holds seeds
 and so on). Its "place 2" in the 18s was Lakas 18 Power, 24th in all three rounds, and the winner of the final brackets,
 UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and was none.
 
-- **The rule** (`orderStandings`, src/domain/club-season/club-season.ts). Where any line carries a league point (a non-zero total
+- **The rule** (`orderStandings`, src/domain/club-season/standings-order.ts). Where any line carries a league point (a non-zero total
   or a round's score, the test the Score column already used), the lines keep the NCVA's order and places. Where none
   does, the lines are ordered by each team's finish in the last round it has one in. An age group's finishes are on one
   scale: the 18 Championship's Round 3 places its four Championship brackets 1 to 36 and its Challenger brackets 37 to

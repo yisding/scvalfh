@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { byInstant, dayIndex, dayTeams, groupDay, leagueState, standingsTop } from '../../../src/domain/club-season/club-day';
-import { leagueOf } from '../../../src/domain/club-season/club-season';
+import { leagueOf } from '../../../src/domain/club-season/league-index';
 import { buildDayFile } from '../../support/ncva-day-file';
 
 /** The club check of the pages (`clubHasRecord`), for the two clubs the built file's local teams are in. */

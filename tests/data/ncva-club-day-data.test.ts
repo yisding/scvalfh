@@ -10,7 +10,7 @@ import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 import { byInstant, dayIndex, groupDay, leagueState } from '../../src/domain/club-season/club-day';
-import { leagueOf } from '../../src/domain/club-season/club-season';
+import { leagueOf } from '../../src/domain/club-season/league-index';
 import { readNcvaEvents } from '../../src/store/club-season/ncva';
 import { pacificDay } from '../../src/domain/club-season/ncva-event-schema';
 import { REPO } from '../support/helpers';

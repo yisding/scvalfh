@@ -10,7 +10,8 @@ import { needsReclassification, reclassify } from '../../../../src/domain/snapsh
 import { loadSnapshot, parseSnapshot } from '../../../../src/domain/snapshot/snapshot-load';
 import { stableStringify } from '../../../../src/core/stable-json';
 import { buildCrossCheck } from '../../../../src/domain/standings/cross-check';
-import { computeStandings, divisionGames } from '../../../../src/domain/standings/engine';
+import { computeStandings } from '../../../../src/domain/standings/engine';
+import { divisionGames } from '../../../../src/domain/standings/records';
 import type { Game } from '../../../../src/model/game';
 import type { ReportedRecord } from '../../../../src/model/standings';
 import type { Snapshot } from '../../../../src/model/snapshot';

@@ -4,16 +4,12 @@
  * tests/site/features/club-season/club-league.test.ts.
  */
 import { plural } from '../../../../core/words';
-import type { LeagueIndex, LeaguePool, LeagueRound } from '../../../../domain/club-season/club-season';
-import {
-  ageGroupPath,
-  ageGroupTitle,
-  bracketColumns,
-  dayPath,
-  leagueOf,
-  ordinal,
-  poolTable,
-} from '../../../../domain/club-season/club-season';
+import type { LeagueIndex, LeaguePool, LeagueRound } from '../../../../domain/club-season/league-index';
+import { ageGroupPath, ageGroupTitle, dayPath } from '../../../../domain/club-season/addresses';
+import { bracketColumns } from '../../../../domain/club-season/bracket';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { poolTable } from '../../../../domain/club-season/pool-table';
+import { ordinal } from '../../../../core/words';
 import type { NcvaMatch } from '../../../../domain/club-season/ncva-event-schema';
 import { pacificDay } from '../../../../domain/club-season/ncva-event-schema';
 import { entryOf, findAgeGroup } from './entries';

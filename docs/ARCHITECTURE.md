@@ -157,7 +157,7 @@ take out what only the prerender needs. [deployment.md](deployment.md) has the m
 | To change | Open |
 |---|---|
 | a league's points, tiebreaks, dates or postseason | its file in `src/catalog/leagues/config/`, with the by-law it cites; for a field hockey league, also [LEAGUE-RULES.md](LEAGUE-RULES.md) |
-| how a tie in the table is broken | `src/domain/standings/engine.ts` |
+| how a tie in the table is broken | `src/domain/standings/tiebreak.ts` |
 | a team's name, colors or source ids | its league's file in `src/catalog/teams/registry/`; the school's address and mascot in `src/catalog/schools/` |
 | a wrong score, date or host | the sport's ledger in `src/domain/corrections/`, with a citation. Never a file in `data/` |
 | who won, or how a game ended | `src/domain/results/` |

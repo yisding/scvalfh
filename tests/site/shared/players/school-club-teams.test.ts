@@ -527,8 +527,8 @@ describe('a tie that cites two seasons’ teams, and a club-mate of one name in 
       return { events: [first, second], extraSource: null };
     });
     expect(clubTeamRefs(tie)[0].name).toBe(`${cited.name} (${cited.code ?? `row ${cited.rows[0].id}`})`);
-    // The rule is one function (src/domain/club-season/club-season.ts `teamTitleAmong`), which the team's page titles itself by.
-    const { teamTitleAmong } = await import('../../../../src/domain/club-season/club-season');
+    // The rule is one function (src/domain/club-season/addresses.ts `teamTitleAmong`), which the team's page titles itself by.
+    const { teamTitleAmong } = await import('../../../../src/domain/club-season/addresses');
     expect(clubTeamRefs(tie)[0].name).toBe(teamTitleAmong(events, first.season, cited));
   });
 });

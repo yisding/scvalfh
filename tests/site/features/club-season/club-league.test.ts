@@ -257,7 +257,7 @@ describe('the NCVA league pages in the volleyball build', () => {
   });
 
   it('counts in an age group page’s description only the matches with a result', async () => {
-    const { leagueOf } = await import('../../../../src/domain/club-season/club-season');
+    const { leagueOf } = await import('../../../../src/domain/club-season/league-index');
     let fewer = 0;
     for (const p of view.ageGroupParams()) {
       const page = pages.find((x) => x.path === `/club-season/${p.season}/${p.key}/${p.ageGroup}`)!;

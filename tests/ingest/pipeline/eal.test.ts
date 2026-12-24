@@ -20,7 +20,7 @@ import { readManifest } from '../../../src/ingest/pipeline/corpus';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 import { parseScoresPage, parseTeamGamesPage, type SbliveGame } from '../../../src/ingest/sources/sblive/games';
-import { divisionGames } from '../../../src/domain/standings/engine';
+import { divisionGames } from '../../../src/domain/standings/records';
 import { TEAMS, teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

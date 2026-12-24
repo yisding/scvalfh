@@ -10,7 +10,8 @@ import { unevenGamesSentence } from '../../../src/site/features/standings/page-f
 import { getLeague } from '../../../src/catalog/leagues/leagues';
 import { sixthPlaceRule } from '../../../src/domain/postseason/league-tournament';
 import { buildCrossCheck, crossCheckSkipReason } from '../../../src/domain/standings/cross-check';
-import { computeStandings, lastSpotOutcome } from '../../../src/domain/standings/engine';
+import { computeStandings } from '../../../src/domain/standings/engine';
+import { lastSpotOutcome } from '../../../src/domain/standings/seed-one';
 import {
   outcomesFor,
   playoffOutcomeLabel,

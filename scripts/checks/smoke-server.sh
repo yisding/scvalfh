@@ -362,7 +362,7 @@ while read -r _ kind path holds; do
     ! grep -qxF "$path" <<< "$paths" || fail "$path" "listed in the sitemap"
   fi
 done < <(grep '^sample ' <<< "$league" || true)
-# A former team slug is a 308 to the team's page (next.config.ts redirects(), src/domain/club-season/club-season.ts).
+# A former team slug is a 308 to the team's page (next.config.ts redirects(), src/domain/club-season/addresses.ts).
 while read -r _ from to; do
   [ -n "$from" ] || continue
   expect "$from" 308 '' ''

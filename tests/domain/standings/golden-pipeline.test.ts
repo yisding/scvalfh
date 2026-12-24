@@ -17,7 +17,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import { divisionsOf } from '../../../src/catalog/leagues/leagues';
 import { buildCrossCheck } from '../../../src/domain/standings/cross-check';
-import { divisionGames } from '../../../src/domain/standings/engine';
+import { divisionGames } from '../../../src/domain/standings/records';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { stableStringify } from '../../../src/core/stable-json';
 import type { DivisionId } from '../../../src/model/ids';

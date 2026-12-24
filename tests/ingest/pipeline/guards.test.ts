@@ -28,7 +28,7 @@ import {
   finalsMissingReason,
 } from '../../../src/ingest/pipeline/steps/guards-step';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
-import { divisionGames } from '../../../src/domain/standings/engine';
+import { divisionGames } from '../../../src/domain/standings/records';
 import { TEAMS, teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import type { LeagueId } from '../../../src/model/ids';

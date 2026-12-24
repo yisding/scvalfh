@@ -17,7 +17,7 @@
 
 import { getLeague } from '../../../catalog/leagues/leagues';
 import { divisionLabel } from '../../../catalog/leagues/league-names';
-import { toReportedRecord } from '../../../domain/standings/engine';
+import { toReportedRecord } from '../../../domain/standings/records';
 import { teamsInDivision } from '../../../catalog/teams/teams';
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
 import type { DivisionConfig } from '../../../catalog/leagues/config/shape';

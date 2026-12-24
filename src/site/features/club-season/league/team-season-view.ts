@@ -6,28 +6,29 @@
  *
  * Held by tests/site/features/club-season/{club-league,club-league-states,club-withheld}.test.ts.
  */
-import type { LeagueIndex } from '../../../../domain/club-season/club-season';
-import {
-  ageGroupPath,
-  ageGroupTitle,
-  dayPath,
-  leagueOf,
-  matchNumber,
-  ordinal,
-  pointsWords,
-  scoreWords,
-  seatSourceWords,
-  setsWords,
-  teamPath,
-  teamSeason,
-} from '../../../../domain/club-season/club-season';
+import type { LeagueIndex } from '../../../../domain/club-season/league-index';
+import { ageGroupPath, ageGroupTitle, dayPath, teamPath } from '../../../../domain/club-season/addresses';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { matchNumber } from '../../../../domain/club-season/bracket';
+import { teamSeason } from '../../../../domain/club-season/team-season';
+import { ordinal } from '../../../../core/words';
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
 import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema';
 import { getClub } from '../../../../store/clubs/clubs';
 import { clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { aliasesOf } from '../follow/follow-script';
 import { clubHasRecord, teamInSeason, teamTitle } from './entries';
-import { dayHeading, eventWords, noStandingsWords, stampLine, startTime } from './league-words';
+import {
+  dayHeading,
+  eventWords,
+  noStandingsWords,
+  stampLine,
+  startTime,
+  pointsWords,
+  scoreWords,
+  seatSourceWords,
+  setsWords,
+} from './league-words';
 import type { TeamRef } from './links';
 import { poolAnchor, roundPath, teamRef } from './links';
 import { courtOf } from './match-rows';

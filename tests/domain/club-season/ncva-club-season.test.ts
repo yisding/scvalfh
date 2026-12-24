@@ -1,5 +1,5 @@
 /**
- * The NCVA league's pages as data (src/domain/club-season/club-season.ts; DESIGN §41; docs/design/club-season-plan.md, item
+ * The NCVA league's pages as data (src/domain/club-season; DESIGN §41; docs/design/club-season-plan.md, item
  * 5a), on a file built in memory and validated against the event file contract, so every case is one a real file can
  * hold: a pool table counted from its matches, with the finish only where a later seat states it and the pool is
  * complete; a bracket drawn from the tracking labels, with a bye, a match not played, a forfeit recorded as 25-0 sets
@@ -9,34 +9,31 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { ordinal } from '../../../src/core/words';
 import {
   ageGroupPath,
   ageGroupSlug,
   ageGroupSlugs,
   ageGroupTitle,
-  bracketColumns,
-  compareLabels,
   formerSlugRedirects,
-  fromSide,
-  orderStandings,
-  leagueOf,
+  roundSlugs,
+  teamPath,
+} from '../../../src/domain/club-season/addresses';
+import {
+  bracketColumns,
   matchNumber,
-  ordinal,
   LABEL_SHAPE,
+  sourceRound,
+} from '../../../src/domain/club-season/bracket';
+import { compareLabels, leagueOf, resultsShown } from '../../../src/domain/club-season/league-index';
+import { fromSide, teamSeason } from '../../../src/domain/club-season/team-season';
+import { orderStandings } from '../../../src/domain/club-season/standings-order';
+import {
   placesCover,
   placesStated,
-  pointsWords,
   poolTable,
   readSeatSource,
-  resultsShown,
-  roundSlugs,
-  scoreWords,
-  seatSourceWords,
-  setsWords,
-  sourceRound,
-  teamPath,
-  teamSeason,
-} from '../../../src/domain/club-season/club-season';
+} from '../../../src/domain/club-season/pool-table';
 import {
   setPointsLegible,
   loadNcvaEvent,
@@ -44,7 +41,13 @@ import {
   type NcvaMatch,
   type NcvaSeat,
 } from '../../../src/domain/club-season/ncva-event-schema';
-import { startTime } from '../../../src/site/features/club-season/league/league-words';
+import {
+  startTime,
+  pointsWords,
+  scoreWords,
+  seatSourceWords,
+  setsWords,
+} from '../../../src/site/features/club-season/league/league-words';
 
 // ---------------------------------------------------------------- a file built in memory
 

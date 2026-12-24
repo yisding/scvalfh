@@ -21,7 +21,7 @@ import { SEEDS_BY_SPORT } from '../../src/catalog/teams/all-sports-seeds';
 import { SPORT_ID } from '../../src/catalog/sports/current';
 import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../../src/catalog/sports/features';
 import { ncvaEvents } from '../../src/store/club-season/ncva';
-import { LABEL_SHAPE } from '../../src/domain/club-season/club-season';
+import { LABEL_SHAPE } from '../../src/domain/club-season/bracket';
 import { markedTeams, otherSportsTeamsIn } from '../bundler/fold-by-sport';
 import { strippedProblems } from '../bundler/worker-prerender-only';
 import { imageRoutes, unrenderedImageProblems } from '../bundler/image-routes';
@@ -271,7 +271,7 @@ function checkWorkerHoldsNoEventFile(): void {
   const all = new Set(entries.flatMap(({ file }) => [...file.matches.map((m) => m.label), ...file.pools.map((p) => p.label)]));
   const whole = new RegExp(`^${LABEL_SHAPE.source}$`);
   const labels = new Set([...all].filter((l) => whole.test(l)));
-  if (labels.size !== all.size) fail(`${all.size - labels.size} NCVA labels do not have the shape the Worker scan reads (src/domain/club-season/club-season.ts LABEL_SHAPE)`);
+  if (labels.size !== all.size) fail(`${all.size - labels.size} NCVA labels do not have the shape the Worker scan reads (src/domain/club-season/bracket.ts LABEL_SHAPE)`);
   const found: string[] = [];
   let files = 0;
   for (const rel of fs.readdirSync(bundle, { recursive: true }) as string[]) {

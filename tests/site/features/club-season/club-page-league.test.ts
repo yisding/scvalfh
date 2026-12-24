@@ -52,7 +52,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
   let entries: readonly import('../../../../src/domain/club-season/ncva-event-files').NcvaEventEntry[];
   let buildTeamView: typeof import('../../../../src/site/features/club-season/league/team-season-view').buildTeamView;
   let clubLeagueView: typeof import('../../../../src/site/features/club-season/club-league-view').clubLeagueView;
-  let leagueOf: typeof import('../../../../src/domain/club-season/club-season').leagueOf;
+  let leagueOf: typeof import('../../../../src/domain/club-season/league-index').leagueOf;
   let madeTeamPages: Set<string>;
   let indexHtml = '';
   let indexLines: Map<string, string[]>;
@@ -69,7 +69,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const seasonView = await leagueViews();
     const { getClubSlugs } = await import('../../../../src/store/clubs/clubs');
     const { ncvaEvents } = await import('../../../../src/store/club-season/ncva');
-    ({ leagueOf } = await import('../../../../src/domain/club-season/club-season'));
+    ({ leagueOf } = await import('../../../../src/domain/club-season/league-index'));
 
     // The gate's own exemptions (scripts/checks/lib/copy/printed-names.ts printedNames): a league team's or club's name, and what a club's
     // own site says of itself (its description, programs and pages: a club that also runs a boys' program).

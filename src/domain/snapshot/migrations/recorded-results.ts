@@ -27,7 +27,7 @@ import type { BoxEvidence } from '../../results/box-evidence';
 import { excessOver } from '../../results/other-scores';
 import { finalizeResult } from '../../results/result';
 import { buildCrossCheck } from '../../standings/cross-check';
-import { divisionGames } from '../../standings/engine';
+import { divisionGames } from '../../standings/records';
 import { missingOfficialResults } from '../../standings/missing';
 import { countsOf } from '../counts';
 import { standingsWithRecounted } from './changed-divisions';

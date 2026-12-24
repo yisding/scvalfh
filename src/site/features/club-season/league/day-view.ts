@@ -11,7 +11,9 @@
  * Held by tests/site/features/club-season/club-hub.test.ts and tests/data/ncva-club-day-data.test.ts.
  */
 import { plural } from '../../../../core/words';
-import { ageGroupPath, ageGroupTitle, dayPath, leagueOf, matchNumber, pointsWords } from '../../../../domain/club-season/club-season';
+import { ageGroupPath, ageGroupTitle, dayPath } from '../../../../domain/club-season/addresses';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { matchNumber } from '../../../../domain/club-season/bracket';
 import { dayIndex, dayTeams, groupDay, type DayMatch } from '../../../../domain/club-season/club-day';
 import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema';
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
@@ -19,7 +21,7 @@ import { aliasesOf, followEntry } from '../follow/follow-script';
 import type { ClubFollowTeam } from '../follow/follow-css';
 import { clubHasRecord, leagueEntries, teamInSeason, teamTitle } from './entries';
 import { courtOf, sideView, type MatchSideView } from './match-rows';
-import { dayHeading, eventWords, startTime, stampLine } from './league-words';
+import { dayHeading, eventWords, startTime, stampLine, pointsWords } from './league-words';
 import { poolAnchor, roundPath } from './links';
 
 // ---------------------------------------------------------------- addresses

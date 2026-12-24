@@ -53,7 +53,7 @@ import { dayDiff } from '../../core/dates';
 import { officialJvFixtureId } from './jv-official';
 import { jvOutsideTeamByMaxprepsId, jvSlotTeamFor } from './jv-teams';
 import { LEAGUES, getLeague } from '../../catalog/leagues/leagues';
-import { recordOver } from '../standings/engine';
+import { recordOver } from '../standings/records';
 import { compareInOrder, levelInOrder } from '../standings/order';
 import { getTeamBySlug, teamsInDivision } from '../../catalog/teams/teams';
 import type { ComputedRecord } from '../../model/standings';

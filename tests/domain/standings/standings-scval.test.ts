@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { classifyGames } from '../../../src/domain/games/classify';
 import { ALL_DIVISIONS, divisionsOf } from '../../../src/catalog/leagues/leagues';
 import { normalizeGames } from '../../../src/ingest/sources/maxpreps/games';
-import { computeStandings, divisionGames } from '../../../src/domain/standings/engine';
+import { computeStandings } from '../../../src/domain/standings/engine';
+import { divisionGames } from '../../../src/domain/standings/records';
 import {
   outcomesFor,
   playoffOutcomeLabel,

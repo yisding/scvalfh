@@ -6,7 +6,7 @@ import { renamedGameRedirects } from './src/store/redirects/games';
 import { renamedJvGameRedirects } from './src/store/redirects/jv-games';
 import { getJvGameBySlug } from './src/store/levels/jv';
 import { renamedTeamRedirects } from './src/store/redirects/teams';
-import { formerSlugRedirects } from './src/domain/club-season/club-season';
+import { formerSlugRedirects } from './src/domain/club-season/addresses';
 import { ncvaEvents } from './src/store/club-season/ncva';
 import { readPastEditionKeys } from './src/store/tournaments/past-results';
 import { getClub } from './src/store/clubs/clubs';

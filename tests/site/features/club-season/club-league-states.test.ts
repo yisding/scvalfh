@@ -216,7 +216,7 @@ describe('a team whose club slug has no record in the clubs file', () => {
       { info: NCVA_EVENTS[0], season: '2025-26', fileName: 'x.json', file: loadNcvaEvent('stale', f) },
     ]);
     const { leagueFamilies } = await import('../../../../scripts/checks/lib/prerender/club-season-pages');
-    const { formerSlugRedirects } = await import('../../../../src/domain/club-season/club-season');
+    const { formerSlugRedirects } = await import('../../../../src/domain/club-season/addresses');
     expect(view.teamParams().some((p) => p.slug === 'no-such-club')).toBe(false);
     expect(leagueFamilies(list).leagueTeams.some((p) => p.includes('no-such-club'))).toBe(false);
     expect(formerSlugRedirects(list, view.clubHasRecord).some((r) => r.source.includes('no-such-club'))).toBe(false);

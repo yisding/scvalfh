@@ -2,8 +2,8 @@
  * The links the league's pages carry. A team links to its season page wherever it is named, and is plain text where it
  * has none (`clubHasRecord`); a round and a pool have one address each, built here.
  */
-import type { LeagueAgeGroup, LeagueIndex, LeagueRound } from '../../../../domain/club-season/club-season';
-import { ageGroupPath, teamPath } from '../../../../domain/club-season/club-season';
+import type { LeagueAgeGroup, LeagueIndex, LeagueRound } from '../../../../domain/club-season/league-index';
+import { ageGroupPath, teamPath } from '../../../../domain/club-season/addresses';
 import type { NcvaPool } from '../../../../domain/club-season/ncva-event-schema';
 import { followEntry } from '../follow/follow-script';
 import { clubHasRecord } from './entries';

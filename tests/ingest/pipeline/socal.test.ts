@@ -33,7 +33,7 @@ import { NO_MAXPREPS_TABLE_REASON } from '../../../src/ingest/pipeline/steps/lea
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import { ScheduleResponseSchema, type ScheduleRow } from '../../../src/ingest/sources/maxpreps/payload';
 import { parseScoresPage, parseTeamGamesPage } from '../../../src/ingest/sources/sblive/games';
-import { divisionGames } from '../../../src/domain/standings/engine';
+import { divisionGames } from '../../../src/domain/standings/records';
 import { TEAMS, getTeamBySlug, teamsInDivision, teamsInLeague } from '../../../src/catalog/teams/teams';
 import type { Game } from '../../../src/model/game';
 import type { Snapshot } from '../../../src/model/snapshot';

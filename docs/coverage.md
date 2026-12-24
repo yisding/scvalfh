@@ -361,7 +361,7 @@ its aliases never collide with San Jose's Lincoln.
 - **The playoff field by division**: the AAA's field draws from both divisions in fixed numbers. So the unbracketed
   postseason kind (`src/catalog/leagues/config/shape.ts`) gained three optional fields:
   - `qualifiersByDivision`: each division's berths. They sum to `qualifiers`, and the ladder rungs are checked per
-    division (`unbracketedQualifiersOf` in `src/catalog/leagues/stages.ts`, `assertLeagues` 2b).
+    division (`unbracketedQualifiersOf` in `src/catalog/leagues/assert-leagues.ts`, `assertLeagues` 2b).
   - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
     sentence use it in place of "the top N schools".
   - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".

@@ -25,7 +25,7 @@ import { getClub, getJvClubAffiliations, getVarsityClubAffiliations } from '../.
 import { type ClubAffiliation } from '../../../domain/clubs/clubs-schema';
 import { joinClubTeams, type ClubTeamJoin } from '../../../domain/clubs/club-teams';
 import type { ClubTeamRef } from '../../../domain/clubs/club-team-summary';
-import { teamPath, teamTitleAmong } from '../../../domain/club-season/club-season';
+import { teamPath, teamTitleAmong } from '../../../domain/club-season/addresses';
 import { ncvaEvents } from '../../../store/club-season/ncva';
 import { type NcvaEventEntry } from '../../../domain/club-season/ncva-event-files';
 import { HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/features';

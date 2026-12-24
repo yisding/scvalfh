@@ -1,13 +1,15 @@
 /**
  * An age group's page (`/club-season/<season>/<key>/<age group>`) as words and links: its standings, whose order they
- * are in, and its rounds. The counting is src/domain/club-season/club-season.ts; every word is chosen here, so
+ * are in, and its rounds. The counting is src/domain/club-season; every word is chosen here, so
  * tests/site/features/club-season/club-league.test.ts reads them over the real files.
  */
 import { plural } from '../../../../core/words';
-import type { LeagueAgeGroup, LeagueRound } from '../../../../domain/club-season/club-season';
-import { ageGroupTitle, leagueOf, scoreWords, standingsHavePoints } from '../../../../domain/club-season/club-season';
+import type { LeagueAgeGroup, LeagueRound } from '../../../../domain/club-season/league-index';
+import { ageGroupTitle } from '../../../../domain/club-season/addresses';
+import { leagueOf } from '../../../../domain/club-season/league-index';
+import { standingsHavePoints } from '../../../../domain/club-season/standings-order';
 import { entryOf, findAgeGroup } from './entries';
-import { datesWords, eventWords, noStandingsWords, stampLine } from './league-words';
+import { datesWords, eventWords, noStandingsWords, stampLine, scoreWords } from './league-words';
 import type { TeamRef } from './links';
 import { roundPath, teamRef } from './links';
 

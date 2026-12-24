@@ -2,13 +2,10 @@
  * The NCVA league's pages (DESIGN §41), volleyball's: which there must be, and what each must hold.
  */
 
-import {
-  fromSide,
-  leagueOf,
-  pointsWords,
-  resultsShown,
-  teamPath,
-} from '../../../../src/domain/club-season/club-season';
+import { fromSide } from '../../../../src/domain/club-season/team-season';
+import { leagueOf, resultsShown } from '../../../../src/domain/club-season/league-index';
+import { pointsWords } from '../../../../src/site/features/club-season/league/league-words';
+import { teamPath } from '../../../../src/domain/club-season/addresses';
 import type { NcvaEventEntry } from '../../../../src/domain/club-season/ncva-event-files';
 import { pacificDay } from '../../../../src/domain/club-season/ncva-event-schema';
 import { getClub } from '../../../../src/store/clubs/clubs';

@@ -13,17 +13,12 @@ import { plural } from '../../../../core/words';
 import { datesInWords } from '../../../words/date-spans';
 import type { LeagueState } from '../../../../domain/club-season/club-day';
 import { dayIndex, leagueState, standingsTop } from '../../../../domain/club-season/club-day';
-import {
-  ageGroupPath,
-  ageGroupTitle,
-  dayPath,
-  leagueOf,
-  ordinal,
-  scoreWords,
-} from '../../../../domain/club-season/club-season';
+import { ordinal } from '../../../../core/words';
+import { ageGroupPath, ageGroupTitle, dayPath } from '../../../../domain/club-season/addresses';
+import { leagueOf } from '../../../../domain/club-season/league-index';
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
 import { clubHasRecord, leagueEntries } from './entries';
-import { dayHeading, eventWords, noStandingsWords, stampLine } from './league-words';
+import { dayHeading, eventWords, noStandingsWords, stampLine, scoreWords } from './league-words';
 import type { TeamRef } from './links';
 import { teamRef } from './links';
 
