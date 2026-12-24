@@ -67,7 +67,7 @@ other school's team at the other level: "Non Varsity Opponent" (`4fc9dcd1-…`) 
 games of Nov 19 and Dec 21, and nine JV games in soccer, field hockey and basketball; Piedmont Hills' 0-0 JV row of
 Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see "Corrections" below). `src/domain/games/cross-level.ts` is how the site shows one:
 
-- the placeholder is named in words, "Non-varsity team" or "Non-JV team", as `src/store/season/snapshot.ts` and `src/store/levels/jv.ts` load the
+- the placeholder is named in words, "Non-varsity team", "Non-JV team" or "Opponent not named" (below), as `src/store/season/snapshot.ts` and `src/store/levels/jv.ts` load the
   games, so no list, title or card prints MaxPreps' placeholder as a school; on a scoreboard the line under it says
   "Not named on MaxPreps", and the game page says what the game is and what it counts for;
 - it counts in the school's overall record (varsity) or JV record, as on MaxPreps, and in nothing else: it is outside
@@ -75,6 +75,12 @@ Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see
   registry teams;
 - two such games are never one season series, and the placeholder has no "Last 5 games" row: it is a different team
   each time.
+
+"Varsity Opponent" (`23bae8a4-…`) is a varsity team the coach did not pick from MaxPreps' list, so both sides are varsity.
+It is shown the same way, as "Opponent not named", and the game counts in the school's overall record. Boys basketball
+has three (read 2026-12-24): Soledad's of Dec 15 and Apostles Lutheran's of Jan 14, whose location notes name the
+opponent and are printed as notes, and Silicon Valley International's of Jan 8. A fourth row, with no date, is an empty
+slot and is excluded.
 
 "Tournament Opponent" (`b6e1f3f8-…`) is a different placeholder, an unset tournament slot, and stays a ghost
 (`src/catalog/leagues/config/data-quality.ts`).

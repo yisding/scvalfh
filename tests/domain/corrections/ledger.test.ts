@@ -84,6 +84,9 @@ describe('the ledger: one fixture per game', () => {
       ),
     );
     expect(view.dates).toEqual({ [FALLBROOK]: { dateKey: '2026-09-29', source: 'the Section lists it on 09/29' } });
+    expect(ledgerView(ledgerOf({ ...base, date: { time: '17:25', source: 'the Section has it at 5:25' } })).dates).toEqual({
+      [FALLBROOK]: { dateKey: '2026-09-29', time: '17:25', source: 'the Section has it at 5:25' },
+    });
     expect(view.hosts).toEqual({ [TIE]: { home: 'redwood', source: 'Moved to Redwood', url: null } });
     expect(ledgerView(ledgerOf({ ...base, neutral: { source: 'Played at Poway', url: null } })).hosts).toEqual({
       [FALLBROOK]: { home: 'fallbrook', neutral: true, source: 'Played at Poway', url: null },
@@ -129,6 +132,8 @@ describe('assertLedger: what a fixture has to say', () => {
 
   it('every fact is cited, and a result names the fixture’s own two teams', () => {
     expect(violation(ledgerOf({ ...base, date: { source: ' ' } }))).toMatch(/the date needs a source/);
+    expect(violation(ledgerOf({ ...base, date: { time: '17:25', source: 'the Section has it at 5:25' } }))).toBe('');
+    expect(violation(ledgerOf({ ...base, date: { time: '5:25 PM', source: 'the Section has it at 5:25' } }))).toMatch(/the start 5:25 PM is not HH:MM/);
     expect(violation(ledgerOf({ ...base, host: { source: 'Moved.', url: null } }))).toMatch(/the host needs a source, one sentence without a final period/);
     expect(violation(ledgerOf({ ...base, neutral: { source: 'Played at Poway.', url: null } }))).toMatch(/the neutral site needs a source, one sentence without a final period/);
     expect(violation(ledgerOf({ ...base, neutral: { source: 'Played at Poway', url: null }, host: { source: 'Moved', url: null } }))).toMatch(/a game at a neutral site has no host to cite/);
@@ -137,6 +142,15 @@ describe('assertLedger: what a fixture has to say', () => {
     expect(violation(ledgerOf({ ...base, result: { ...result, goals: { fallbrook: 1, 'valley-center': 0 }, shootout: { fallbrook: 3, 'valley-center': 2 } } }))).toMatch(/a shootout follows a level score/);
     expect(violation(ledgerOf({ ...base, result: { ...result, goals: null } }))).toMatch(/a result with no goals names the winner/);
     expect(violation(ledgerOf({ ...base, result: { ...result, goals: null, winner: 'poway' } }))).toMatch(/the winner poway is neither side/);
+  });
+
+  it('a forfeit is by one of the two teams, which loses, and ends with no overtime or tiebreak', () => {
+    const result = { goals: { fallbrook: 1, 'valley-center': 0 }, forfeitBy: 'valley-center', otPeriods: 0, shootout: null, source: 'the league’s schedule', url: null };
+    expect(violation(ledgerOf({ ...base, result }))).toBe('');
+    expect(violation(ledgerOf({ ...base, result: { ...result, forfeitBy: 'poway' } }))).toMatch(/poway is neither side of the fixture/);
+    expect(violation(ledgerOf({ ...base, result: { ...result, forfeitBy: 'fallbrook' } }))).toMatch(/the team that forfeits loses/);
+    expect(violation(ledgerOf({ ...base, result: { ...result, otPeriods: 1 } }))).toMatch(/a forfeit has no overtime or tiebreak/);
+    expect(violation(ledgerOf({ ...base, result: { ...result, goals: null, winner: 'fallbrook' } }))).toMatch(/a forfeit is recorded with its nominal score/);
   });
 
   it('a linked league fixture is one of a configured division, played on another day, between the same two schools', () => {

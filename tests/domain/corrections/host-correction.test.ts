@@ -171,13 +171,14 @@ describe('the ledger’s hosts, against the snapshot as the 2026 season ended', 
     }
   });
 
-  it('each loads at the school the ledger names, with MaxPreps’ host kept and the host’s own address', () => {
+  it('each loads at the school the ledger names, with MaxPreps’ host kept and the host’s own address, or at a neutral site', () => {
     const loaded = loadSnapshot(raw).games;
     for (const [id, o] of hosts) {
       const g = loaded.find((x) => x.contestId === id)!;
-      expect([g.home.slug, g.site], id).toEqual([o.home, 'home']);
-      expect(g.provenance.hostCorrection?.maxprepsHome, id).toBe(g.away.slug);
-      expect(gameAddress(g)?.address, id).toEqual(schoolAddress(o.home));
+      expect([g.home.slug, g.site], id).toEqual([o.home, o.neutral ? 'neutral' : 'home']);
+      // At a neutral site the sides are MaxPreps' own, and neither school's address is the game's.
+      expect(g.provenance.hostCorrection?.maxprepsHome, id).toBe(o.neutral ? g.home.slug : g.away.slug);
+      if (!o.neutral) expect(gameAddress(g)?.address, id).toEqual(schoolAddress(o.home));
     }
   });
 });

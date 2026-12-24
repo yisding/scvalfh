@@ -3,12 +3,15 @@
  * (src/catalog/leagues/leagues.ts, `SCVAL_SPORT=basketball`). Its teams are
  * src/catalog/teams/registry/basketball/aaa.ts.
  *
- * Sources, all read 2026-12-07 (src/catalog/leagues/config/sfs-sources.ts names the Section's own):
+ * Sources, all read 2026-12-07, the schedule again 2026-12-24 as edited Dec 22
+ * (src/catalog/leagues/config/sfs-sources.ts names the Section's own):
  *  - "AAA/CIFSF Boys Basketball (Varsity) Schedule (Winter 26/27)" (a Google Sheet linked from www.cifsf.org's
  *    Schedule & Dates page; AAA_SCHEDULE below): Division 1 (Blue: Balboa, KIPP SF, Lowell, Marshall, Wallenberg;
  *    Gold: Galileo, Lincoln, Mission, O'Connell, Washington), 13 games a team from Mon Dec 7, 2026 to Fri Feb 12,
  *    2027 (twice against its own group, once against the other); Division 2 (Burton, CAL, Jordan, Lycee, RASOTA,
- *    SFI, Sterne), a double round robin, 12 games a team, Dec 7 to Thu Feb 11 (June Jordan forfeits its first two).
+ *    SFI, Sterne), a double round robin, 12 games a team, Dec 7 to Thu Feb 11. The sheet marks June Jordan's first two
+ *    games forfeits and its other ten off (the ledger, src/domain/corrections/basketball.ts, records both), so the other
+ *    six play 10 or 11 of the 12, and the games left the table counts are one or two too many.
  *    Then a play-in "for Playoff Berth" on Tue Feb 16 (no teams named), quarterfinals Wed Feb 17 (D1 #1 v D2 #2,
  *    D1 #4 v D1 #5, D1 #3 v D1 #6, D1 #2 v D2 #1, at the higher seeds), semifinals Tue Feb 23 and the
  *    championship Thu Feb 25, 7:00 pm, both at Kezar Pavilion. The sheet is not bundled: a league game is a game
@@ -81,12 +84,12 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-12-07', last: '2027-02-11' },
       official: {
         mode: 'none', scheduleUrl: AAA_SCHEDULE,
-        note: 'The AAA keeps its Division 2 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 2 teams from December 7, 2026 to February 11, 2027, the dates of the schedule’s double round robin.',
+        note: 'The AAA keeps its Division 2 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 2 teams from December 7, 2026 to February 11, 2027, the dates of the schedule’s double round robin of 12 games. The schedule has June Jordan forfeiting its first two and playing none of the rest, so each other team has one or two fewer games left than this table counts, and June Jordan has none.',
       },
       // Read 2026-12-07: MaxPreps lists Ruth Asawa SOTA (as The Academy) in its Academic 1 table.
       maxprepsTeamCount: 6, maxprepsMissing: ['ruth-asawa-sota'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps lists Ruth Asawa SOTA (as The Academy - San Francisco) in its Academic 1 table, so its Academic 2 table has six teams and leaves Ruth Asawa SOTA’s games out of the others’ league records. ${COMPUTED}`,
+      knownCause: `MaxPreps lists Ruth Asawa SOTA (as The Academy - San Francisco) in its Academic 1 table, so its Academic 2 table has six teams and leaves Ruth Asawa SOTA’s games out of the others’ league records. It records neither of June Jordan’s two forfeits. ${COMPUTED}`,
       home: { miniRows: 3, lineAfter: 2, lineLabel: 'Playoff line' },
       ladderLine: { after: 2, label: 'Playoff line' },
     },
@@ -97,6 +100,12 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
     // A game between two members of one division inside its league play counts; members also meet in preseason
     // tournaments, which MaxPreps types 2 (tournament). The postseason opens after Division 1's last league day.
     classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-13', leagueGameOverrides: [],
+    // Two rows on MaxPreps that the AAA's schedule (as edited Dec 22, 2026) does not have: a team of one group plays a
+    // team of the other once.
+    nonLeagueGames: {
+      '546cb8cc-a39b-4257-8997-49cb5dd3439d': 'The AAA’s schedule has Galileo at Lowell once, on January 20, so this second game counts in no table.',
+      'fb916934-d4e3-4674-8715-8472c62bef84': 'The AAA’s schedule has Lincoln at Lowell once, on January 15, so this second game counts in no table.',
+    },
     matcher: 'two-phase',
     // §28(B): the regular-season winner between two teams, the record among three or more, then the records against
     // the teams above and below on the ladder, then lots. Only the first two are computed; a tie that reaches the

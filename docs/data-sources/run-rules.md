@@ -257,7 +257,16 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   and `22bde033-350a-487b-89ac-866e907d484c`); `ef9fa0ae-dd53-48a1-b660-37e60bd9c8de` (Santa Catalina at St. Francis,
   Sep 12, a slot never played); `9829ee6a-f5cd-4515-ac97-618088b6ee82` (Midland at Oak Grove, Sep 16: the match was Oak
   Grove of Ojai's); and `c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484` (Monta Vista vs Mercy Burlingame, Sep 12, which the
-  ledger lists instead as Mercy Burlingame's match with Monte Vista Christian, a reported result). An excluded id
+  ledger lists instead as Mercy Burlingame's match with Monte Vista Christian, a reported result).
+  Nine boys basketball rows (read
+  2026-12-24): an undated slot, `c9979302-9b5f-40c0-afd7-e61bde6c56f0` ("Varsity Opponent" at Silicon Valley
+  International, stored as Jan 1, 1900); three rows from before the CCS calendar's first game,
+  `509d0eeb-c532-415b-9e40-140e72a224c1` (El Camino at Woodside, Nov 18, noted a scrimmage),
+  `ed0d0a77-5a73-459d-bc42-5623eb2781d1` and `0a84edba-5bc4-43bb-a330-df45f945f00b` (Los Altos at Woodside and at Gunn, Nov
+  16 and 17); `9b16c1f0-4d4e-44f4-8876-df3b173737eb` (Lincoln at Mission, Jan 29, where the AAA has Wallenberg at
+  Mission at that hour); and June Jordan's four rows after its two forfeits, `93b2526f-0c39-42fe-bc64-b7d31cf7d171`,
+  `f83713ae-95e0-481b-883f-240edbd3406a`, `1c63347a-9ab2-47b4-9658-082b768a1354` and
+  `33bd1e7c-8f9d-4262-b302-e7cd034403b8` (Jan 7 to Feb 8), which the AAA's schedule marks as off. An excluded id
   that no longer appears is logged once ("exclusion no longer needed").
 - **Phantom duplicates:** two contests for the same pair on the same day inside one division keep
   the better one (final with a score over score-pending over scheduled, then contestType 0, then the

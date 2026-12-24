@@ -199,7 +199,12 @@ on the schedule whether or not MaxPreps lists it).
   named by its contest, with the date the league's schedule gives it (`src/catalog/leagues/config/<sport>/{pcal,psal}.ts`).
   The dates themselves stay the league's, so a non-league meeting of two members outside them counts for nothing.
 - *A scrimmage is not a game.* Presentation at Willow Glen, Aug 31, is excluded, and so are five volleyball rows of
-  Aug 24 and 25, 2026 that MaxPreps' own notes call scrimmages.
+  Aug 24 and 25, 2026 that MaxPreps' own notes call scrimmages. So, in boys basketball, are El Camino
+  at Woodside, Nov 18 (MaxPreps' own note says scrimmage), and Los Altos' unscored rows at Woodside and at Gunn, Nov 16
+  and 17: the CCS calendar allows only scrimmages before Nov 19.
+- *A forfeit a league records.* The AAA's boys basketball schedule marks June Jordan's first two Division 2 games as
+  forfeits: Dec 8 to Lycée Français, which MaxPreps lists with no score, and Dec 10 to Ruth Asawa SOTA, which it does
+  not list. Both count in the table, with no points for or against, and June Jordan's later games are excluded.
 - *Where a final is played.* A Section round with one named site is at that site, a neutral one, whoever a feed
   lists as host: the San Diego Section's three finals are at La Jolla High School (`src/domain/postseason/round-site.ts`).
 - *Where a playoff game is filed.* A San Diego Section playoff game is listed under the Section's playoffs on a
@@ -208,7 +213,8 @@ on the schedule whether or not MaxPreps lists it).
 To record a result from a better source, give the game's fixture in the ledger (`src/domain/corrections/<sport>.ts`,
 docs/DATA-SOURCES.md §4.1) a `result`: both teams' goals in play, the overtime periods, the tally (or null) and the
 citation. A game with no fixture yet gets one: its day, host and visitor, and `sources.maxpreps`, its MaxPreps
-contest. The next load applies it and recomputes the two teams' records.
+contest. The next load applies it and recomputes the two teams' records. A forfeit also names the team that forfeited
+(`forfeitBy`), and its goals are a nominal score.
 
 **A winner with no score.** Where a source names the winner of a game MaxPreps lists with no score and gives no
 score, the fixture's result has `goals: null` and `winner`. The sides are marked W and L, the game stays "score not

@@ -6,6 +6,8 @@
 
 import type { FixtureLedger } from './shape';
 
+const mp = (path: string, contest: string): string => `https://www.maxpreps.com/${path}/?c=${contest}`;
+
 export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
   fixtures: [
     // ------------------------------------------------------------ a game played on another day than MaxPreps has
@@ -25,6 +27,30 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       },
     },
 
+    // ------------------------------------------------------------ a start that overlaps the same team's next game
+    // Torrey Pines plays La Costa Canyon at 7:00 on Aug 22 (7b32ede6), and Rancho Bernardo plays San Pasqual at 4:15 on
+    // Sep 12 (304515fb). The Section's listing, read 2026-12-24, has a start and an end for each of the two games.
+    {
+      dateKey: '2026-08-22',
+      home: 'torrey-pines',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'd9df1def-27a4-4598-abd8-a27ea0fda855' },
+      date: {
+        time: '17:25',
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it from 5:25 to 6:30 PM; MaxPreps has 7:00 PM, the start of Torrey Pines’ next game',
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'canyon-hills',
+      away: 'rancho-bernardo',
+      sources: { maxpreps: '900114b3-7de3-45b0-8329-937992174991' },
+      date: {
+        time: '15:10',
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it from 3:10 to 3:55 PM; MaxPreps has 4:00 PM',
+      },
+    },
+
     // ------------------------------------------------------------ a game played at the other school than MaxPreps has
     // MCAL tournament final, Fri Oct 30: MaxPreps lists it as Redwood @ Tamalpais, the site on the 2026 play-off sheet
     // and on both schools' HomeCampus calendars (read Oct 29). The MCAL's own playoffs page, read Nov 15, 2026, has
@@ -38,6 +64,80 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
       host: {
         source: 'Moved to Redwood High School, per the MCAL’s playoffs page; MaxPreps lists Tamalpais as the host',
         url: 'https://www.mcalsports.org/FieldHockey.htm',
+      },
+    },
+
+    // ------------------------------------------------------------ a game at a third school's field
+    // Tournament and showcase games MaxPreps lists at one side's home (read 2026-12-24), published at a neutral site.
+    {
+      dateKey: '2026-08-21',
+      home: 'newport-harbor',
+      away: 'scripps-ranch',
+      sources: { maxpreps: '9fa317b1-0932-4683-9e2f-13d7ff40fed4' },
+      neutral: {
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it as a tournament game, and Torrey Pines High School as the site of the tournament that day; MaxPreps lists Newport Harbor as host',
+        url: 'https://www.cifsshome.org/widget/schedule-score?section_id=3&year=2026&sport_id=30&date_from=08%2F21%2F2026&date_to=08%2F21%2F2026',
+      },
+    },
+    {
+      dateKey: '2026-08-21',
+      home: 'mt-carmel',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'cdcdaf88-9074-4c10-be9e-b2948b46a092' },
+      neutral: {
+        source: 'cifsshome.org, the San Diego Section’s score listing, has it as a tournament game, and Torrey Pines High School as the site of the tournament that day; MaxPreps lists Mt. Carmel as host',
+        url: 'https://www.cifsshome.org/widget/schedule-score?section_id=3&year=2026&sport_id=30&date_from=08%2F21%2F2026&date_to=08%2F21%2F2026',
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'bonita',
+      away: 'chaparral',
+      sources: { maxpreps: '8a8c5d17-6815-4d77-a1e9-e686a793bc1c' },
+      neutral: {
+        source: 'A game of the tournament at Canyon Hills, as MaxPreps’ own location note says (“Canyon Hills Berger Invitational Varsity”); MaxPreps lists Bonita as host',
+        url: mp('ca/field-hockey/game/bonita-la-verne-vs-chaparral-temecula/9-12-2026', '8a8c5d17-6815-4d77-a1e9-e686a793bc1c'),
+      },
+    },
+    {
+      dateKey: '2026-09-12',
+      home: 'stevenson',
+      away: 'leland',
+      sources: { maxpreps: '736684df-8f24-4d8e-ad77-6a8b3ab0c77f' },
+      neutral: {
+        source: 'A game of the Roundup at Leigh High School, as MaxPreps’ own location note says (“Leigh Varsity Roundup”); MaxPreps lists Stevenson as host',
+        url: mp('ca/field-hockey/game/leland-san-jose-vs-stevenson-pebble-beach/9-12-2026', '736684df-8f24-4d8e-ad77-6a8b3ab0c77f'),
+      },
+    },
+    {
+      dateKey: '2026-10-03',
+      home: 'st-ignatius',
+      away: 'scripps-ranch',
+      sources: { maxpreps: 'cff8ed4b-86ff-4a29-829d-e1ba45792907' },
+      neutral: {
+        source: 'A showcase game at Archbishop Mitty High School, the location MaxPreps gives it, where Scripps Ranch had played at 9:00 that morning; MaxPreps lists St. Ignatius as host',
+        url: mp('ca/field-hockey/game/scripps-ranch-san-diego-vs-st-ignatius-college-preparatory-san-francisco/10-3-2026', 'cff8ed4b-86ff-4a29-829d-e1ba45792907'),
+      },
+    },
+    // Inferred: neither row names a site, and the two teams' other games around it say it was at neither school.
+    {
+      dateKey: '2026-09-12',
+      home: 'san-pasqual',
+      away: 'canyon-crest-academy',
+      sources: { maxpreps: 'cd5f0574-32fc-4ea3-9ae2-df22ae73c042' },
+      neutral: {
+        source: 'A game of the Canyon Hills tournament, where San Pasqual’s other four games of the day were played; MaxPreps lists San Pasqual as host',
+        url: mp('ca/field-hockey/game/canyon-crest-academy-san-diego-vs-san-pasqual-escondido/9-12-2026', 'cd5f0574-32fc-4ea3-9ae2-df22ae73c042'),
+      },
+    },
+    {
+      dateKey: '2026-10-10',
+      home: 'chico',
+      away: 'convent-sacred-heart',
+      sources: { maxpreps: '938250cc-d874-4742-8eaa-fbaf452d1b99' },
+      neutral: {
+        source: 'Convent played in Davis an hour earlier and Chico the evening before, so the game was not in Chico, though MaxPreps lists Chico as host',
+        url: mp('ca/field-hockey/game/chico-vs-convent-of-the-sacred-heart-san-francisco/10-10-2026', '938250cc-d874-4742-8eaa-fbaf452d1b99'),
       },
     },
 

@@ -334,7 +334,11 @@ its aliases never collide with San Jose's Lincoln.
   between two members of one division inside its league play.
   - Boys basketball: Division 1 has 10 teams, in Blue and Gold groups of five, 13 games a team (twice against its
     own group, once against the other's), so `gamesPerTeam` is null. Division 2 has 7 teams in a double round robin
-    of 12 games. Both run Dec 7 to Feb 11-12. Tables are ordered on the share of games won (Part I §31(B)). Eight
+    of 12 games. Both run Dec 7 to Feb 11-12. The schedule as edited Dec 22 has June Jordan forfeiting its first two
+    Division 2 games and playing none of the other ten, so each other team of the division has one or two fewer games
+    left than the table counts. Two Division 1 rows on MaxPreps are second games the schedule does not have (Galileo at
+    Lowell Jan 30, Lincoln at Lowell Feb 6) and count in no table.
+    Tables are ordered on the share of games won (Part I §31(B)). Eight
     teams make the City Section playoffs (Part XII §3): Division 1's top six and Division 2's top two, with a play-in
     on Feb 16 and the final at Kezar Pavilion on Feb 25.
   - Girls soccer: Division I has 6 teams (10 games, Jan 8 to Feb 17) and Division II has 7 (12 games, Jan 6 to Feb

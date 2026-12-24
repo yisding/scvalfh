@@ -1,6 +1,6 @@
 /**
- * Upgrade "recorded results" (src/domain/snapshot/migrations/recorded-results.ts): a level postseason final, and a day
- * and a league fixture the corrections ledger states after the file was written.
+ * Upgrade "recorded results" (src/domain/snapshot/migrations/recorded-results.ts): a level postseason final, and a day,
+ * a start and a league fixture the corrections ledger states after the file was written.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -115,5 +115,22 @@ describe('the "recorded results" upgrade: a day and a league fixture the ledger 
     const row = (slug: string) => loaded.standings.find((r) => r.division === 'pcal' && r.slug === slug)!.computed;
     expect(row('santa-catalina')).toMatchObject({ w: 3, l: 8, t: 1, pts: 10, place: 5 });
     expect(row('salinas')).toMatchObject({ w: 2, l: 9, t: 1, pts: 7, place: 6 });
+  });
+});
+
+describe('the "recorded results" upgrade: a start the ledger states after the file was written', () => {
+  // Scripps Ranch at Torrey Pines, Aug 22, 2026: MaxPreps has 7:00 PM, the Section's listing 5:25.
+  const EARLIER = 'd9df1def-27a4-4598-abd8-a27ea0fda855';
+
+  it('gives the game its start and its place in the file’s order, and moves no record', () => {
+    const raw = final2026SnapshotRaw() as Snapshot;
+    const loaded = loadSnapshot(raw);
+    const before = raw.games.find((g) => g.contestId === EARLIER)!;
+    const after = loaded.games.find((g) => g.contestId === EARLIER)!;
+    expect([before.dateLocal, after.dateLocal, after.isTimeTba]).toEqual(['2026-08-22T19:00:00', '2026-08-22T17:25:00', false]);
+    expect(after.provenance.dateCorrection).toMatchObject({ maxprepsDateLocal: before.dateLocal, maxprepsTimeTba: false });
+    expect([after.slug, after.home.score, after.away.score]).toEqual([before.slug, before.home.score, before.away.score]);
+    expect(loaded.games).toEqual([...loaded.games].sort(byDateThenId));
+    expect(needsRecordedResults(loaded)).toBe(false);
   });
 });

@@ -171,6 +171,8 @@ export interface ResultCorrection {
   shootout: Readonly<Record<TeamSlug, number>> | null;
   /** The team that won the tiebreak after a level score, where the source says who won it and gives no tally. */
   shootoutWinner?: TeamSlug;
+  /** The team that forfeited, where the source says so: it loses, and `goals` is the nominal score. */
+  forfeitBy?: TeamSlug;
   /** The source and what it says, one sentence without a final period. */
   source: string;
   url: string | null;
@@ -475,9 +477,9 @@ export interface Game {
     /** Why a same-division game does NOT count (e.g. "Not on the official BVAL schedule; not counted"). */
     classificationNote?: string;
     /**
-     * Set when the fixture ledger’s date (src/domain/corrections/) moved this contest off MaxPreps' date:
-     * MaxPreps' own `dateLocal` and the override's source sentence, so the game page can say the date was
-     * corrected, from what, and on whose word.
+     * Set when the fixture ledger’s date (src/domain/corrections/) moved this contest off MaxPreps' date, or off its
+     * start time on the same day: MaxPreps' own `dateLocal` and the override's source sentence, so the game page can
+     * say the date or the time was corrected, from what, and on whose word.
      */
     dateCorrection?: { maxprepsDateLocal: string; maxprepsTimeTba: boolean; source: string };
     /**
