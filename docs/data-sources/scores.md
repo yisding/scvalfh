@@ -1074,7 +1074,7 @@ noted, not read, until their 2027 season.
   (`/soccer/girls/freshman/winter/`, `/basketball/freshman/`), as `jv/` is for the JV (`maxprepsLevelTeamUrl`).
 - Placeholders: "Non Freshman Opponent" `505c1a99-e49f-4daa-8ec8-355baf311697` (a side MaxPreps does not name; the
   game is listed, `src/domain/games/cross-level.ts`); "Freshman Opponent" `b51244ab-a965-47e5-addb-4f44f26c49ed` (an opponent not
-  set; the game is not listed, `src/store/levels/freshman.ts`).
+  set; the game is not listed, `UNSET_OPPONENT_IDS` in `src/domain/levels/level-rows.ts`).
 - 2026-11-25: 42 soccer games for 20 of 123 schools, one final (St. Ignatius 10-0 against "Non Freshman Opponent",
   Nov 19); 453 basketball games for 75 of 133 schools, seven finals. Woodside's JV feed has Terra Nova at Woodside on
   Dec 8 with the venue "Freshman Team", and the freshman feeds list the same pair that day as a freshman game: both are

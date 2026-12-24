@@ -26,6 +26,7 @@ import { LEDGER_VIEW } from '../../domain/corrections/ledger';
 import { JV_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
 import { jvCopiedScoreNote, restoreCommonScores, withholdCopiedScores, type JvCopiedScore } from '../../domain/levels/jv-copied-scores';
 import { levelGames } from '../../domain/levels/level-games';
+import { withholdImplausibleStarts, withoutPlaceholderCopies, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores, type LevelScore } from '../../domain/levels/tied-scores';
 import { mergeJv, type JvMergeResult } from '../../domain/levels/jv-merge';
 import { jvSlotsOf, mergeJvOfficial, type JvOfficialMergeResult, type JvSlot } from '../../domain/levels/jv-official';
@@ -55,10 +56,14 @@ function load(): JvFile {
 
 const file = load();
 const corrections: JvCorrectionResult = applyJvCorrections(file.games);
+// A row with no opponent or no date yet is no game, and a start no school game has is not shown
+// (src/domain/levels/level-rows.ts).
+const { listed, dropped: unset } = withoutUnsetGames(corrections.games);
+const starts = withholdImplausibleStarts(listed);
 // A MaxPreps JV final level on the scoreboard in a sport that cannot end level (basketball, volleyball) loses its
 // score here, as a copied score does below, so the sources merged after fill it where they have the game
 // (src/domain/levels/tied-scores.ts).
-const level = withholdLevelScores(corrections.games, SPORT.scoring.allowsTies);
+const level = withholdLevelScores(starts.games, SPORT.scoring.allowsTies);
 // A MaxPreps JV final scored exactly like the same day's varsity game loses its score here, unless the JV team's own
 // box score adds up to it, so the sources merged below fill it where they have the game
 // (src/domain/levels/jv-copied-scores.ts).
@@ -96,15 +101,18 @@ const reported: JvAddedMergeResult = mergeJvAdded({
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
 });
+// A game listed against "Non JV Opponent" and against the opponent's name is one game: every named row is in by now
+// (src/domain/levels/level-rows.ts).
+const copies = withoutPlaceholderCopies(reported.games);
 const classes: ReadonlyMap<ContestId, JvClassification> = classifyJvGames(
-  reported.games,
+  copies.listed,
   getSnapshot().games,
   getOfficialFixtures(),
   JV_CORRECTIONS.leagueGames,
   { claims: official.claims, divisions: new Set(JV_SLOTS.map((s) => s.division)) },
 );
 // A game against MaxPreps' "Non JV Opponent" names that side in words (src/domain/games/cross-level.ts), before its slug is made.
-const games: Game[] = withCrossLevelNames(withJvClassification(reported.games, classes));
+const games: Game[] = withCrossLevelNames(withJvClassification(copies.listed, classes));
 /** The divisions whose schedule schedules the JV round: a bundle carries a JV slot on every fixture or on none. */
 const JV_SCHEDULED_DIVISIONS: ReadonlySet<DivisionId> = new Set(JV_SLOTS.map((s) => s.division));
 const tables: JvDivisionTable[] = computeJvStandings(games, classes, localDateKey(file.fetchedAt), JV_SCHEDULED_DIVISIONS);
@@ -135,6 +143,16 @@ export function isJvScheduledDivision(division: DivisionId): boolean {
 /** MaxPreps JV rows left out or re-pointed by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
+}
+
+/** The rows not listed by rule, not by a correction (src/domain/levels/level-rows.ts): no opponent or date yet, and second copies. */
+export function getJvUnlisted(): { unset: readonly UnlistedGame[]; copies: ReadonlyArray<UnlistedGame & { copyOf: ContestId }> } {
+  return { unset, copies: copies.dropped };
+}
+
+/** MaxPreps' start (HH:MM) of each game whose start no school game has, which the pages show as not known. */
+export function getJvWithheldStarts(): ReadonlyMap<ContestId, string> {
+  return starts.withheld;
 }
 
 /** What the school athletics sites (src/domain/levels/jv-school-sites.ts) filled, added and disagreed with, after the si.com merge. */

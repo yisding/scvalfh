@@ -78,7 +78,8 @@ Nov 17 against "Non JV Opponent" was its Milpitas scrimmage and is left out, see
   each time.
 
 "Tournament Opponent" (`b6e1f3f8-…`) is a different placeholder, an unset tournament slot, and stays a ghost
-(`src/catalog/leagues/config/data-quality.ts`).
+(`src/catalog/leagues/config/data-quality.ts` on varsity, `UNSET_OPPONENT_IDS` in `src/domain/levels/level-rows.ts` on the
+levels below).
 
 ### JV games from the league's own schedule
 
@@ -197,6 +198,13 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Var combined @ 6pm") needs nothing: Piedmont Hills deleted both MaxPreps rows. Every other game on that schedule
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.
+- **Rows that are not a game as they stand** (`src/domain/levels/level-rows.ts`, by rule, after the corrections; the first
+  two also on the freshman level). A row whose opponent is MaxPreps' "Tournament Opponent" or "Freshman Opponent", or
+  that has no date (MaxPreps stores 1900 or 1901), is not listed until MaxPreps sets it: three basketball rows on
+  2026-12-24. A start before 7:00 in the morning or after 9:30 at night is an AM/PM slip, so the game keeps its day and
+  its time reads "Time TBA": three basketball games and two soccer games. No source gives the right hour, so none is
+  guessed. The third rule, a second copy against "Non JV Opponent", is under
+  [Games between two levels](#games-between-two-levels).
 - **JV scores that are the varsity score** (`src/domain/levels/jv-copied-scores.ts`, after the corrections and before the
   merge): a MaxPreps JV final scored exactly like the same day's varsity final of the same two schools may be the
   varsity result entered on the JV row. It loses its score before the merge, so si.com's JV page or a school's own site
@@ -400,8 +408,8 @@ its own games and its own row builder:
   club side it does not name, as "Non JV Opponent" is in a JV one (see [Games between two levels](#games-between-two-levels)); it is named
   "Non-freshman team".
 - **"Freshman Opponent"** (`b51244ab-…`, city "Intl") stands for an opponent not set yet, as "Tournament Opponent"
-  does on varsity: a game against it is not listed (`FRESHMAN_PLACEHOLDER_IDS`; Westmoor's three basketball rows of
-  Dec 28-30 on 2026-11-25).
+  does: a game against either is not listed on the JV or the freshman level (`UNSET_OPPONENT_IDS` in
+  `src/domain/levels/level-rows.ts`; Westmoor's three basketball rows of Dec 28-30 on 2026-11-25).
 - **Field hockey and girls volleyball** have no freshman level yet: their 2026 seasons were over when it was added,
   and they get it from the 2027 season. Their freshman season ids are noted beside `freshmanSportSeasonId: null`, and
   `--level freshman` refuses to run in those builds (and in the VAL's).

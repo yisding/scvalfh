@@ -20,9 +20,10 @@ import { FRESHMAN_SPORT_SEASON_ID } from '../../catalog/sports/current-season';
 import { validateData } from '../../core/schema-primitives';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { byDateThenId } from '../../domain/games/game-order';
-import { FreshmanFileSchema, withoutUnsetOpponents, type FreshmanFile, type UnlistedGame } from '../../domain/levels/freshman-file';
+import { FreshmanFileSchema, type FreshmanFile } from '../../domain/levels/freshman-file';
 import type { JvTeam } from '../../domain/levels/level-file-schema';
 import { levelGames } from '../../domain/levels/level-games';
+import { withholdImplausibleStarts, withoutUnsetGames, type UnlistedGame } from '../../domain/levels/level-rows';
 import { withholdLevelScores } from '../../domain/levels/tied-scores';
 import type { Game } from '../../model/game';
 import type { ContestId, TeamSlug } from '../../model/ids';
@@ -38,10 +39,10 @@ function load(): FreshmanFile | null {
 }
 
 const file = load();
-const { listed, dropped } = withoutUnsetOpponents(file?.games ?? []);
+const { listed, dropped } = withoutUnsetGames(file?.games ?? []);
 // A level final in a sport that cannot end level (basketball) is no result: its score is withheld, as on the JV
 // pages (src/domain/levels/tied-scores.ts). MaxPreps is the freshman level's only source, so nothing fills it.
-const level = withholdLevelScores(listed, SPORT.scoring.allowsTies);
+const level = withholdLevelScores(withholdImplausibleStarts(listed).games, SPORT.scoring.allowsTies);
 const FRESHMAN = levelGames({
   games: withCrossLevelNames(level.games).sort(byDateThenId),
   teams: file?.teams ?? [],
@@ -64,7 +65,7 @@ export function getFreshmanFile(): FreshmanFile | null {
   return file;
 }
 
-/** The file's rows not listed because their opponent is a placeholder for one not set yet (FRESHMAN_PLACEHOLDER_IDS). */
+/** The file's rows not listed because their opponent or their date is not set yet (src/domain/levels/level-rows.ts). */
 export function getFreshmanDropped(): readonly UnlistedGame[] {
   return dropped;
 }
