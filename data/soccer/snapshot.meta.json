@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 61,
+    "agreements": 58,
     "cifssOnlyScored": 0,
-    "compared": 61,
+    "compared": 58,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "ca494a8685e6e6d312a21942c1c7e031d9e24a9420cc6ae232c1a985f7256b62",
+  "contentHash": "dca5f5d0c61bf4cb1ecf0bb8d889cc60c8cca507313774ae5010c334c398c5fe",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -39,17 +39,17 @@
         "teams": 16
       },
       "pcal": {
-        "backfilled": 2,
-        "finals": 105,
-        "games": 244,
-        "leagueGames": 130,
+        "backfilled": 0,
+        "finals": 106,
+        "games": 245,
+        "leagueGames": 131,
         "teams": 27
       },
       "psal": {
         "backfilled": 1,
         "finals": 30,
         "games": 117,
-        "leagueGames": 76,
+        "leagueGames": 80,
         "teams": 14
       },
       "sccal": {
@@ -68,7 +68,7 @@
       },
       "wbal": {
         "backfilled": 2,
-        "finals": 72,
+        "finals": 73,
         "games": 145,
         "leagueGames": 62,
         "teams": 13
@@ -81,21 +81,21 @@
         "teams": 6
       }
     },
-    "finals": 359,
-    "games": 1112,
-    "leagueGames": 749,
-    "mismatches": 17,
-    "pending": 10,
+    "finals": 360,
+    "games": 1113,
+    "leagueGames": 754,
+    "mismatches": 10,
+    "pending": 9,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 31,
-    "backfilled": 5,
-    "compared": 90,
+    "agreements": 27,
+    "backfilled": 3,
+    "compared": 67,
     "conflicts": 2,
-    "sbliveOnlyScored": 4
+    "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-22T14:36:27.784Z",
+  "fetchedAt": "2026-12-24T23:50:12.342Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -162,10 +162,10 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 0,
+      "countedFinals": 3,
       "finalsDelta": 0,
       "id": "psal",
-      "missingPast": 0,
+      "missingPast": 1,
       "reasons": [],
       "state": "fresh"
     },
@@ -188,12 +188,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 37,
+  "officialFixturesUnmatched": 36,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 50
+    "sblive": 46
   },
   "sources": [
     {
@@ -918,7 +918,7 @@
     },
     {
       "label": "marina-mariners schedule",
-      "rowCount": 10,
+      "rowCount": 11,
       "status": "ok"
     },
     {
@@ -938,7 +938,7 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -1312,16 +1312,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-08",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-12-09",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-10",
       "rowCount": 24,
       "status": "ok"
@@ -1387,11 +1377,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive king-city games",
-      "rowCount": 15,
-      "status": "ok"
-    },
-    {
       "label": "sblive kings-academy games",
       "rowCount": 1,
       "status": "ok"
@@ -1407,11 +1392,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive santa-catalina games",
-      "rowCount": 14,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 112,
       "status": "ok"
@@ -1419,26 +1399,6 @@
     {
       "label": "cifsshome.org North Coast Section field hockey",
       "rowCount": 329,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org Northern Section field hockey",
-      "rowCount": 14,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 246,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1194,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 605,
       "status": "ok"
     },
     {
@@ -1452,8 +1412,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-22",
-  "warnings": 74,
+  "today": "2026-12-24",
+  "warnings": 65,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
