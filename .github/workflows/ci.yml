@@ -233,13 +233,8 @@ jobs:
 
       - name: Start the production server
         run: |
-          set -euo pipefail
-          pnpm exec next start -p 3117 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3117/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "server did not come up"; exit 1
+          pnpm exec next start -p 3117 > "$RUNNER_TEMP/next.log" 2>&1 &
+          bash scripts/checks/wait-for-server.sh next 3117 $! "$RUNNER_TEMP/next.log"
 
       # The response contract the two vinext servers below are held to, checked against Next
       # itself: the reference they are compared with must pass it too.
@@ -297,13 +292,8 @@ jobs:
       # step, as a server that read it at run time would need.
       - name: Start the vinext server
         run: |
-          set -euo pipefail
-          pnpm exec vinext start --port 3118 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3118/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "server did not come up"; exit 1
+          pnpm exec vinext start --port 3118 > "$RUNNER_TEMP/vinext.log" 2>&1 &
+          bash scripts/checks/wait-for-server.sh vinext 3118 $! "$RUNNER_TEMP/vinext.log"
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
 
@@ -376,9 +366,7 @@ jobs:
           set -euo pipefail
           pnpm exec tsx scripts/checks/assert-vinext-prerender.ts --cloudflare
           pnpm exec tsx scripts/checks/assert-budgets.ts --worker-only
-          test -f .cloudflare/output/v0/config.json || { echo "no Build Output config in .cloudflare/output"; exit 1; }
-          leaked=$(find .cloudflare/output \( -name '.dev.vars*' -o -name '.env*' \) -print)
-          if [ -n "$leaked" ]; then echo "env files in the Worker output:"; echo "$leaked"; exit 1; fi
+          bash scripts/checks/assert-worker-output.sh
 
       # Installed outside the checkout, as in the a11y job: here a reshaped node_modules could swap
       # the patched vinext or @vinext/cloudflare for a stock one (see .github/actions/install-axe).
@@ -392,13 +380,8 @@ jobs:
       # bindings cloudflare.config.ts declares. Its log is printed if it never answers.
       - name: Start the Worker (workerd)
         run: |
-          set -euo pipefail
           pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3119/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "Worker did not come up"; cat "$RUNNER_TEMP/preview.log"; exit 1
+          bash scripts/checks/wait-for-server.sh workers 3119 $! "$RUNNER_TEMP/preview.log"
 
       # The contract the other two servers pass, held to the Worker. scripts/checks/smoke-server.sh names
       # the checks that differ on `workers` and why: no gzip on the CSS (workerd preview compresses
@@ -519,13 +502,8 @@ jobs:
       - name: Start the Worker (workerd)
         if: matrix.serve
         run: |
-          set -euo pipefail
           pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://127.0.0.1:3119/; then echo "up"; exit 0; fi
-            sleep 1
-          done
-          echo "Worker did not come up"; cat "$RUNNER_TEMP/preview.log"; exit 1
+          bash scripts/checks/wait-for-server.sh workers 3119 $! "$RUNNER_TEMP/preview.log"
 
       - name: Smoke the Worker
         if: matrix.serve == 'smoke'
