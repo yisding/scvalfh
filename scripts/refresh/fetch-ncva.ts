@@ -1,74 +1,31 @@
 #!/usr/bin/env tsx
 /**
- * Read the NCVA events of src/domain/club-season/ncva-events.ts from TM2Sign into their files, `data/volleyball/ncva-<key>-<season>.json`
- * (src/domain/club-season/ncva-event-schema.ts; DATA-SOURCES §1.18; docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"):
+ * Read the NCVA events of src/domain/club-season/ncva-events.ts from TM2Sign into data/volleyball/ncva-<key>-<season>.json
+ * (src/domain/club-season/ncva-event-schema.ts; DATA-SOURCES §1.18). Volleyball's build only.
  *
- *   pnpm fetch-ncva                                   read every `current` event whole (the ones still played), write what changed
- *   pnpm fetch-ncva --event power-league --season archive   one event, an archived one too (both flags, or neither)
- *   pnpm fetch-ncva --rejoin                          rewrite every committed file's club slugs from clubSlugs; reads nothing
- *   pnpm fetch-ncva --dry-run                         read and report, write nothing
- *     --status <file>           write what became of each event to <file> (JSON, the refresh workflow's; below)
- *     --withdrawals <dir>       for each file written with a flag turned off, also write its withdrawal alone to
- *                               <dir>/<the event file's name> (the refresh workflow's; below)
+ *   pnpm fetch-ncva                                       every `current` event (still being played), whole
+ *   pnpm fetch-ncva --event power-league --season archive one event; an archived one is read only when named
+ *   pnpm fetch-ncva --rejoin                              rewrite every committed file's club slugs; reads nothing
+ *   pnpm fetch-ncva --dry-run                             read and report, write nothing
+ *     --status <file>           write what became of each event (NcvaRunStatus), after a failed run too
+ *     --withdrawals <dir>       for a file written with a flag turned off, also write its withdrawal alone to <dir>
  *     --out <path>              write one event's file somewhere else (with --event)
  *     --fetched-at <iso>        stamp the file with this time (tests)
- *     --capture <file>          also save every answer read, in order, to <file> (JSON)
- *     --replay <file>           read the answers from a capture instead of the source: no request is made
+ *     --capture <file>          also save every answer read, in order (JSON)
+ *     --replay <file>           read the answers from a capture: no request is made, and --out is required
  *     --allow-dropped-scores    write even when the read drops a scored match the committed file holds (a person has looked)
+ *     --allow-losses            the same for standings lines, matches and team rows
  *
- * The read is the whole event, every time (src/ingest/ncva/ncva-read.ts): the event and its public flag, its age groups,
- * each kept age group's rounds, standings, pools and brackets and matches, and the event's groups, courts and team
- * rows, every list read page by page to its last page and held to the count the source gives. A day's read
- * (`filter[date]`) comes with the first tournament. Requests go through src/ingest/sources/http.ts's HttpClient with
- * POLITE_USER_AGENT, which names the volleyball site (so the entry refuses any other build), one at a time, each
- * start, a retry's too, a second after the one before (src/ingest/sources/tm2sign.ts `pacedFetch`), as the roster fetch's.
+ * What is written (src/ingest/ncva/ncva-event.ts decides):
+ *   - nothing for an event whose public flag has never been on, or with no age group the registry keeps;
+ *   - a flag off (the event's or a round's) leaves the results it covers out; the schedule and the teams stay. One that was on
+ *     in the committed file and is off now ends the run with exit 3, the file written. The withdrawal alone is the committed
+ *     file with just those results taken out, for the workflow to commit when the whole read fails its gate;
+ *   - a read that loses results the source still shows as public is refused, unless a flag above allows it;
+ *   - an unchanged file (all but `fetchedAt`) is not rewritten. No file named by a flag may be an event's file.
  *
- * Which events: with no --event, the registry's `current` entries, the events still being played (the 2027 league).
- * An `archive` entry is a finished event, read once before it was archived; it is read again only when named, since a
- * re-read can only find the source's later edits (decided in building item 8: the refresh workflow,
- * .github/workflows/update-data-ncva.yml, runs `pnpm fetch-ncva` twice a day and must not re-read a finished season).
- *
- * What is written, and when (src/ingest/ncva/ncva-event.ts):
- *   - nothing for an event whose public flag has never been on: with no committed file and the flag off the run
- *     stops after one request and writes nothing; with the flag on and no age group the registry keeps listed yet,
- *     it stops after two and writes nothing either (src/ingest/ncva/ncva-read.ts);
- *   - a flag off (the event's or a round's) leaves the results it covers out of the file; the schedule and the
- *     teams stay. A flag that was on in the committed file and is off now ends the run with exit 3, the file
- *     written, so the refresh workflow can open an issue; with --withdrawals, the withdrawal alone is written too
- *     (`withdrawalOnly`: the committed file with just those results and standings taken out, nothing else of the
- *     read), which the workflow commits when the gate fails on the whole read (item 8's second review). A flag is
- *     read as a strict boolean (src/ingest/sources/tm2sign.ts), so a failed, empty, cut or malformed answer fails the read
- *     and is never taken for a flag turned off;
- *   - a read that would drop a scored match the committed file holds is refused (exit 1, nothing written), unless a
- *     flag turned off explains it (a result hidden, the match still listed) or --allow-dropped-scores is given;
- *   - a read that loses a standings line of an age group whose results are still public, or more matches or team rows
- *     than a live season loses (`lossAllowance`: 1 %, at least 5), is refused the same way unless --allow-losses is
- *     given; fewer lost matches or rows are written and listed in the log;
- *   - --replay builds from a capture only into --out, never a registered event's committed file (refused before
- *     anything is read); --capture saves the read's answers, on a dry run and a failure too, never over an event
- *     file (a committed one or this run's --out; refused the same way); neither --capture nor --status is taken inside
- *     the --withdrawals folder (refused the same way); a dry run writes no event file and never exits 3;
- *   - the file is written only when its content key (everything but `fetchedAt`) differs from the committed file's,
- *     whole or not at all (a temporary file beside it, renamed over it).
- * Each team's club slug comes from `clubSlugs` in data/volleyball/club-rosters.json (`tm2-<club name>` → a record of
- * data/volleyball/clubs.json): the fetch is build-only, so the pages never read that file. The run log reports the
- * shapes of team rows that are not one row a team (src/ingest/ncva/ncva-event.ts), clubs with no slug, each flag off, and
- * the sets with a side over 99 (`setPointsLegible`: a typing error at the source, kept as stated; a note, not a refusal).
- *
- * Exit: 0 done (written, unchanged, or nothing to write yet); 1 failed or refused (the committed file stays as it
- * was); 3 written, and a public flag that was on is now off.
- *
- * --status <file>: written at the end of every run that got past its flags, a failed one too, so the refresh workflow
- * never reads the log (whose names are the source's): `{ completed, events: [{ key, slot, season, eventId, file,
- * outcome, flagsTurnedOff, hidden, matches, scored, withdrawal }] }`. `outcome` is `private` (flag never on, nothing written),
- * `no-age-groups` (flag on, nothing kept yet, nothing written), `unchanged`, `written`, `refused` or `dry-run`;
- * `flagsTurnedOff` counts the flags that were on in the committed file and are off now; `hidden` names, by id only
- * (`event 2585`, `round 12345`), every flag off in the file as read (empty for `private` and `no-age-groups`, which have
- * no file); `matches` and `scored` count the file's matches; `withdrawal` is `{ matches, scored }` of the withdrawal
- * alone when --withdrawals wrote one, else null. `completed` is false when the run stopped on an error,
- * and `events` then holds the events finished before it. Nothing in it is the source's text but ids and counts.
- *
- * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
+ * Exit: 0 done; 1 failed or refused, the committed file as it was; 3 written, and a public flag that was on is now off.
+ * Node's fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
 import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -82,6 +39,7 @@ import { HttpClient } from '../../src/ingest/sources/http';
 import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../../src/ingest/sources/tm2sign';
 import { SPORT_ID } from '../../src/catalog/sports/current';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { assembleEventFile, decideWrite, rejoinClubs, withdrawalOnly, type NcvaReport } from '../../src/ingest/ncva/ncva-event';
 import { readEventWhole, type Tm2Get } from '../../src/ingest/ncva/ncva-read';
 
@@ -130,36 +88,50 @@ interface Args {
   help: boolean;
 }
 
+type Flags = Args & { event: string | null; season: string | null };
+
+const FLAGS: FlagTable<Flags> = {
+  '--event': { to: 'event', read: asText },
+  '--season': { to: 'season', read: asText },
+  '--out': { to: 'out', read: asPath },
+  '--rejoin': { to: 'rejoin', is: true },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--fetched-at': { to: 'fetchedAt', read: (value) => new Date(parseFetchedAtFlag(value)).toISOString().replace(/\.000Z$/, 'Z') },
+  '--capture': { to: 'capture', read: asPath },
+  '--replay': { to: 'replay', read: asPath },
+  '--status': { to: 'status', read: asPath },
+  '--withdrawals': { to: 'withdrawals', read: asPath },
+  '--allow-dropped-scores': { to: 'allowDroppedScores', is: true },
+  '--allow-losses': { to: 'allowLosses', is: true },
+  '--help': { to: 'help', is: true },
+};
+
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = { events: [...NCVA_EVENTS], out: null, rejoin: false, dryRun: false, fetchedAt: null, capture: null, replay: null, status: null, withdrawals: null, allowDroppedScores: false, allowLosses: false, help: false };
-  let key: string | null = null;
-  let season: string | null = null;
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--event') key = value();
-    else if (flag === '--season') season = value();
-    else if (flag === '--out') args.out = path.resolve(value());
-    else if (flag === '--rejoin') args.rejoin = true;
-    else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--fetched-at') args.fetchedAt = new Date(parseFetchedAtFlag(value())).toISOString().replace(/\.000Z$/, 'Z');
-    else if (flag === '--capture') args.capture = path.resolve(value());
-    else if (flag === '--replay') args.replay = path.resolve(value());
-    else if (flag === '--status') args.status = path.resolve(value());
-    else if (flag === '--withdrawals') args.withdrawals = path.resolve(value());
-    else if (flag === '--allow-dropped-scores') args.allowDroppedScores = true;
-    else if (flag === '--allow-losses') args.allowLosses = true;
-    else if (flag === '--help') args.help = true;
-    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
-  }
-  if ((key === null) !== (season === null)) throw new Error(`--event and --season go together\n${USAGE}`);
-  if (key !== null) {
+  const { event, season, ...args } = readFlags<Flags>(
+    argv,
+    {
+      event: null,
+      season: null,
+      events: [...NCVA_EVENTS],
+      out: null,
+      rejoin: false,
+      dryRun: false,
+      fetchedAt: null,
+      capture: null,
+      replay: null,
+      status: null,
+      withdrawals: null,
+      allowDroppedScores: false,
+      allowLosses: false,
+      help: false,
+    },
+    FLAGS,
+    USAGE,
+  );
+  if ((event === null) !== (season === null)) throw new Error(`--event and --season go together\n${USAGE}`);
+  if (event !== null) {
     if (season !== 'current' && season !== 'archive') throw new Error(`--season is current or archive, not ${season}\n${USAGE}`);
-    args.events = [ncvaEvent(key, season as NcvaSeasonSlot)];
+    args.events = [ncvaEvent(event, season as NcvaSeasonSlot)];
   } else if (!args.rejoin) {
     // A read with no --event: the events still played. A finished (archive) event is read only when named.
     args.events = NCVA_EVENTS.filter((e) => e.season === 'current');
@@ -173,7 +145,9 @@ function parseArgs(argv: readonly string[]): Args {
   return args;
 }
 
-/** What became of one event in a run (--status; the header). */
+/**
+ * What became of one event in a run: `private` (its flag never on) and `no-age-groups` (none the registry keeps) wrote nothing.
+ */
 export type NcvaOutcome = 'private' | 'no-age-groups' | 'unchanged' | 'written' | 'refused' | 'dry-run';
 export interface NcvaEventStatus {
   key: string;
@@ -183,7 +157,9 @@ export interface NcvaEventStatus {
   /** The event file's path, from the repository's root (or --out's, from it). */
   file: string;
   outcome: NcvaOutcome;
+  /** Flags on in the committed file and off now. */
   flagsTurnedOff: number;
+  /** Every flag off in the file as read, by id only (`event 2585`, `round 12345`). */
   hidden: string[];
   matches: number;
   scored: number;

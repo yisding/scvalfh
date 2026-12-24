@@ -1,32 +1,21 @@
 #!/usr/bin/env node
 /**
- * Add the Nike EYBL and Under Armour Association (UAA) team rosters of the programs data/basketball/clubs.json has a
- * record for (Oakland Soldiers' EYBL teams) to data/basketball/club-rosters.json, from Circuit Stats
- * (www.circuitstats.com), so the high school basketball rosters can be compared with them as with The Passport's
- * (`pnpm compare-club-rosters:basketball`; README, "Club rosters in the other sports").
- *
- * Circuit Stats keeps box-score stats for the EYBL, UAA and adidas 3SSB Platinum circuits' 15U, 16U and 17U teams.
- * Its pages are plain HTML and its robots.txt allows every crawler: `/<circuit>/<age>/teams` lists a circuit's teams
- * in an age group, `/<circuit>/<age>/team/<slug>` a team's players (each with a box-score line; the paid part of the
- * site is the comparisons and leaders, not these pages). One request at a time, a second apart.
- *
- * A team page lists the players who recorded a box score in the circuit's season (spring and summer: the 2025-26
- * club season), by name only: no class year, school, hometown, jersey or player id. A row the site names with a
- * placeholder is counted in `hidden` (isPlaceholder). A team is compared on the classes
- * its age group admits (`classYears`): the circuits' age groups are by grade, so the 2026 17U teams are the class of
- * 2027, and the class below it is admitted too (a player playing up: on The Passport's 2025-26 rosters 23% of the 17U
- * rows are a class of 2028 player and 22% of the 16U rows a 2029 one). A player held back to a younger team is never
- * matched.
- *
- * Read: the EYBL and UAA teams (UAA's 15U second session too) whose name is that of a program clubs.json has a
- * record for. Not read: 3SSB (The Passport has its rosters with each player's class year, and
- * scripts/by-hand/fetch-club-rosters-passport.mjs reads them), and teams of programs with no record.
- *
- * The Circuit Stats teams and leagues of the file are replaced, and everything else in it (The Passport's teams,
- * `clubSlugs`, which is hand-kept) is left as it is; `pnpm fetch-club-rosters:basketball` carries these over in turn.
+ * Add the Nike EYBL and Under Armour Association (UAA) team rosters of the programs data/basketball/clubs.json has a record for
+ * to data/basketball/club-rosters.json, from Circuit Stats, so the high school rosters can be compared with them as with The
+ * Passport's (README, "Club rosters in the other sports").
  *
  *   pnpm fetch-club-rosters:basketball-circuitstats             update data/basketball/club-rosters.json
  *   pnpm fetch-club-rosters:basketball-circuitstats --dry-run   fetch and count, write nothing
+ *
+ * `/<circuit>/<age>/teams` lists a circuit's teams in an age group, `/<circuit>/<age>/team/<slug>` the players who recorded a box
+ * score, by name only. The site's robots.txt allows every crawler. One request at a time, a second apart. 3SSB is not read here:
+ * The Passport has its rosters with each player's class year.
+ *
+ * A team is compared on the classes its age group admits (`classYears`): its own grade's and the one below it, playing up. A
+ * player held back to a younger team is never matched. A row the site names with a placeholder is counted in `hidden`.
+ *
+ * The Circuit Stats teams and leagues of the file are replaced, and everything else in it is left as it is;
+ * `pnpm fetch-club-rosters:basketball` carries these over in turn.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';

@@ -18,7 +18,9 @@ import { scoreForecasts, type CheckResult } from './build';
 import { GAME_AGES, GAME_ROLES, seasonOf } from '../../domain/club-rating/rated-events';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
-import { DEFAULT_PARAMS, forecastGames, type RatingParams, type SeasonPriors } from './model';
+import { DEFAULT_PARAMS, type RatingParams } from './params';
+import { forecastGames } from './forecast';
+import { type SeasonPriors } from './equations';
 
 export const FORECAST_DIR = 'data/field-hockey/club-rating/forecasts';
 

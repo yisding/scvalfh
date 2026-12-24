@@ -22,7 +22,7 @@ import { buildRating, checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seaso
 import { GAME_ROLES, RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-events';
 import { readRatedGames, REPO_ROOT, type RatedGame } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
-import { forecastGames } from '../../src/ingest/club-rating/model';
+import { forecastGames } from '../../src/ingest/club-rating/forecast';
 
 export const RATING_DIR = 'data/field-hockey/club-rating';
 

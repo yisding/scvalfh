@@ -13,7 +13,7 @@
  * the sheet), a position, a height, or the full name as the roster spelled it. The full name is
  * rebuilt from the career link's own words and the sheet's last name (`nameFromCareerUrl`), which
  * loses an apostrophe or a capital inside a first name; the registry prefers any other source's
- * spelling (src/ingest/player-registry/registry-build.ts). A link whose name segment is not plain words gives no
+ * spelling (src/ingest/player-registry/build/player-records.ts). A link whose name segment is not plain words gives no
  * name at all, and the row keeps the sheet's short one.
  *
  * Loud on drift like its neighbours: a table with no Name column, a row whose cells do not line up

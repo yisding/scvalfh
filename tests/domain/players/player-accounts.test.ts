@@ -15,13 +15,11 @@ import {
   maxPrepsCareerId,
   primaryFirst,
   primaryIssues,
-  type Account,
-  type AccountsFile,
   isCareerPage,
 } from '../../../src/domain/players/accounts-schema';
+import type { Account, AccountsFile } from '../../../src/domain/players/accounts-schema';
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import { profileLinks } from '../../../src/site/shared/players/profile-links';
-import { rekeyAccounts, settlePrimaries } from '../../../scripts/refresh/build-players';
 import { accountsOfPerson } from '../../../src/store/players/player-index';
 import { oneEachSite } from '../../../src/domain/players/player-index-schema';
 import { careerOfAnotherSport } from '../../../src/ingest/player-registry/player-index-build';
@@ -31,6 +29,7 @@ import { getAllEnrichedRosters, getAllJvSquads } from '../../../src/store/player
 import { SPORT_IDS } from '../../../src/catalog/sports/current';
 import { SPORT_LISTS_PLAYERS } from '../../../src/catalog/sports/features';
 import { REPO } from '../../support/helpers';
+import { rekeyAccounts, settlePrimaries } from '../../../src/ingest/player-registry/rekey-accounts';
 
 const file = readAccountsFile(REPO)!;
 

@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildRegistry, type Sighting } from '../../../src/ingest/player-registry/registry-build';
+import { buildRegistry } from '../../../src/ingest/player-registry/build/build-registry';
+import type { Sighting } from '../../../src/ingest/player-registry/build/sightings';
 import { nameKey } from '../../../src/domain/names/name-compare';
 import { PlayerIdentitySchema, type Observation, type PlayerIdentity } from '../../../src/ingest/player-registry/registry-schema';
 import { buildReviewReport, formatReviewReport } from '../../../src/ingest/player-registry/review-report';

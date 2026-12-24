@@ -1,34 +1,20 @@
 #!/usr/bin/env tsx
 /**
- * Next-season bootstrap (SPEC §1.1h, §7.13). Run once, by hand, when the season rolls over.
+ * The next season's MaxPreps ids (SPEC §1.1h, §7.13). Run once, by hand, when the season rolls over.
  *
  *   pnpm discover-season
  *   pnpm discover-season --ssid <sportSeasonId>   pin the season explicitly
- *   pnpm discover-season --teams los-altos,mitty  probe these teams instead
+ *   pnpm discover-season --teams los-altos,mitty  probe these teams instead of one per division
  *   pnpm discover-season --help                   print usage, no request
  *
- * What it does:
- *   1. reads `ssid` / `allSeasonId` / `genderSport` / `teamLevel` from the state hub's __NEXT_DATA__
- *   2. resolves one representative team per division (ALL_DIVISIONS) to its `leagueId` + `leagueName`
- *      through `team-context/v1` (or every team named by --teams)
- *   3. asserts `leagues/{leagueId}/v1`'s `sportSeasonId` and `year` agree with step 1
- *   4. matches each division by `maxprepsLeagueId`, guesses by `maxprepsName`, prints a DIFF against
- *      the season constants (src/catalog/sports/current-season.ts, derived from FIELD_HOCKEY_GIRLS_SEASON in
- *      src/catalog/sports/field-hockey.ts) and lib/league-config/, and a ready-to-paste block
+ * Reads the season ids from the state hub, resolves one team per division to its league, checks the league is that season's,
+ * and prints a DIFF against the season constants (src/catalog/sports/) and the league files (src/catalog/leagues/config/) with a
+ * ready-to-paste block. It NEVER writes a file: a wrong season id would silently publish last year's table, so a person edits
+ * those files after reading the diff.
  *
- * It NEVER writes a file. `FIELD_HOCKEY_GIRLS_SEASON` in `src/catalog/sports/field-hockey.ts` (and the values
- * tests/catalog/sports/sports.test.ts pins) and `lib/league-config/` are edited by a human who has read the diff,
- * because a wrong season id would silently publish last year's table.
- *
- * Cost warning: `team-context/v1` is ~738 KB per team (a school's whole 844-season history), so the
- * default pass (one team per division of the 15 league divisions, plus each of the three
- * independents: 18 teams) moves ~13 MB; probing all 102 teams would move ~75 MB. A division configured with no MaxPreps table (maxprepsLeagueId null: the San Diego Section's
- * Valley) is still probed, and the diff says whether one of its members now carries a league. That is why the daily cron never touches this endpoint.
- *
- * A group with no league (the LA independents, DESIGN §24.9) is probed member by member (three
- * more team contexts, ~2.2 MB): each is the only field hockey team in its own all-sports league, so MaxPreps
- * lists a league for each, and that is expected. The diff names each member's league and asks a human to
- * check that the school is still that league's only field hockey team; it is never counted as a change.
+ * A team's context is ~738 KB (its school's whole history), so the default pass moves ~13 MB and no scheduled job runs this. A
+ * group with no league (the LA independents, DESIGN §24.9) is probed member by member: MaxPreps lists a league for each, which is
+ * expected and never counted as a change, and a person checks that the school is still its only field hockey team.
  */
 
 import { MaxPrepsClient, MaxPrepsError, TBA_TEAM_ID } from '../../src/ingest/sources/maxpreps';
@@ -45,6 +31,7 @@ import {
 import { TEAMS, teamsInDivision } from '../../src/catalog/teams/teams';
 import type { Team } from '../../src/model/team';
 import { runCliIfMain } from '../lib/cli';
+import { asText, readFlags, type FlagTable } from '../lib/flags';
 import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 
 const USAGE = `Usage: pnpm discover-season [--ssid <sportSeasonId>] [--teams <slug,slug,...>] [--help]
@@ -64,23 +51,12 @@ interface Args {
   help: boolean;
 }
 
-function parseArgs(argv: readonly string[]): Args {
-  const out: Args = { ssid: null, teams: null, help: false };
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    const next = () => {
-      const v = argv[i + 1];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${arg} needs a value`);
-      i += 1;
-      return v;
-    };
-    if (arg === '--help' || arg === '-h') out.help = true;
-    else if (arg === '--ssid') out.ssid = next();
-    else if (arg === '--teams') out.teams = next().split(',').map((s) => s.trim()).filter(Boolean);
-    else throw new Error(`unknown flag: ${arg}`);
-  }
-  return out;
-}
+const FLAGS: FlagTable<Args> = {
+  '--ssid': { to: 'ssid', read: asText },
+  '--teams': { to: 'teams', read: (value) => value.split(',').map((s) => s.trim()).filter(Boolean) },
+  '--help': { to: 'help', is: true },
+  '-h': { to: 'help', is: true },
+};
 
 interface Row {
   slug: string;
@@ -112,7 +88,7 @@ function compare(label: string, ours: string | null, theirs: string | null | und
 export async function main(argv: readonly string[]): Promise<number> {
   const notMaxpreps = requireMaxpreps('discover-season');
   if (notMaxpreps !== null) return notMaxpreps;
-  const args = parseArgs(argv);
+  const args = readFlags<Args>(argv, { ssid: null, teams: null, help: false }, FLAGS);
   if (args.help) {
     console.log(USAGE);
     return 0;

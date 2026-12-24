@@ -18,7 +18,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ClubRostersFileSchema, birthYearClassYears, clubKey, isAnotherFormOf, rosterName, rosterSource, type ClubRostersFile } from '../../src/ingest/club-rosters/club-rosters';
+import {
+  ClubRostersFileSchema,
+  clubKey,
+  rosterName,
+  rosterSource,
+  type ClubRostersFile,
+} from '../../src/ingest/club-rosters/club-rosters';
+import { birthYearClassYears } from '../../src/ingest/club-rosters/roster-class-years';
+import { isAnotherFormOf } from '../../src/ingest/player-registry/name-forms';
 import { describeChange } from '../../src/ingest/club-rosters/club-rosters-change';
 import type { ClubsView } from '../../src/domain/clubs/clubs-schema';
 import { checkCitations, copyText, findCarriedTies, findMovedTies, staleCitationsOf } from '../../src/ingest/club-rosters/moved-ties';

@@ -42,7 +42,7 @@ const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sport Rules – Soccer (Sep 2022)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
 const BUNDLE = officialSchedulePath('soccer', 'pcal');
-/** A division's PDF, bundled; its sha256 is the document's (scripts/season/build-pcal-soccer-fixtures.ts SOURCES). */
+/** A division's PDF, bundled; its sha256 is the document's (src/ingest/official/transcribe/pcal-soccer.ts DOCUMENTS). */
 const bundled = (url: string, sha256: string) =>
   ({ source: 'pcal-pdf', mode: 'bundled', bundledFile: BUNDLE, scheduleUrl: url, revisionCheckUrl: url, bundledSha256: sha256, revisedOn: null }) as const;
 const OLDER = 'MaxPreps’ PCAL girls soccer tables follow an older alignment, so its league records here can differ from ours. This table is computed from the PCAL’s own 2026-27 schedule.';

@@ -1,30 +1,20 @@
 /**
- * The people of the club rosters (owner decision, 2026-12-14: "Let's give volleyball club players a full player
- * record in our data jsons like high school players"): every player a club's league roster in the kept copy names
- * (data/volleyball/club-rosters.json) who is on no school's list of this site, as a person of the player registry
- * (data/players.json), with an id that never changes, every spelling of her name, a stint a club season on her club
- * and a class year where one of her own pages gives it. What is filed under a person (her recruiting pages in
- * data/player-accounts.json, her high school as those pages give it in data/volleyball/club-people.json) follows her
- * by that id, as a school player's does.
+ * The people of the club rosters: every player a club's league roster in the kept copy names (data/volleyball/club-rosters.json)
+ * who is on no school's list of this site, as a person of the player registry. Built after the school registry, which never
+ * reads a club stint, and appended to it (src/ingest/player-registry/registry-file.ts `buildSettledRegistry`). Pure.
  *
- * Built after the school registry (src/ingest/player-registry/registry-build.ts, which never reads a club stint) and appended to it
- * (src/ingest/player-registry/registry-file.ts `buildSettledRegistry`). Pure: every input is an argument.
+ * WHO IS A CLUB PERSON. A row of a roster of a club with a record (the copy's `clubSlugs`) that no club tie cites: a school
+ * player's tie (data/<sport>/clubs.json) cites a row when one of its `league-roster` sources is the team's roster and names her
+ * as the roster does. A cited row is that school player's, and never anybody else's.
  *
- * WHO IS A CLUB PERSON. A row of a club team's roster, of a club with a record (the copy's `clubSlugs`), that no club
- * tie cites: a tie of a school player (data/<sport>/clubs.json `memberships`) cites a row when one of its
- * `league-roster` sources is the team's roster and names her as the roster does (its `rosterName`, else the tie's
- * name; by `nameKey`). A cited row is that school player's, and is never anybody else's.
+ * ONE PERSON, SEVERAL ROWS. The rows of one club under one name are one person across the club seasons, unless a season lists the
+ * name on two teams, or two rows' age groups admit no class in common: then each team's row is a person of its own. Rows of two
+ * clubs are never joined by a rule; a person does it in data/volleyball/club-people.json (`alsoOn`).
  *
- * ONE PERSON, SEVERAL ROWS. The rows of one club under one name (`nameKey`) are one person across the club seasons
- * (a 15s player of 2025-26 on the 16s of 2026-27), unless a season lists the name on two teams, or two rows' age
- * groups admit no class in common: then each team's row is a person of its own (the identifier names its roster), as
- * the club recruiting rule takes a name on two teams of a season for two girls. Rows of two clubs are never joined by
- * a rule; a person does it in data/volleyball/club-people.json (`alsoOn`, from a page that names both clubs).
- *
- * IDS. Each person's id is the previous registry's for any of her identifiers (the smallest, the others former ids),
- * else minted from her first identifier as the school resolver mints one (a hash, never reused). A previous club person
- * whose every row a club tie now cites is that school player now: her id becomes the school player's former id
- * (`absorbed`), so her pages follow her. One no row lists any more keeps her record, its stints marked `gone`.
+ * IDS. Each person's id is the previous registry's for any of her identifiers (the smallest, the others former ids), else minted
+ * as the school resolver mints one. A previous club person whose every row a club tie now cites is that school player now: her
+ * id becomes the school player's former id (`absorbed`), so her pages follow her. One no row lists any more keeps her record, its
+ * stints marked `gone`.
  */
 
 import { createHash } from 'node:crypto';

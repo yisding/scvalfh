@@ -21,7 +21,7 @@ type Modules = {
   sections: typeof import('../../../src/catalog/leagues/config/sections');
   official: typeof import('../../../src/ingest/official/official-schema');
   validate: typeof import('../../../src/ingest/official/validate');
-  fixtures: typeof import('../../../scripts/season/build-scval-basketball-fixtures');
+  fixtures: typeof import('../../../src/ingest/official/transcribe/scval-basketball');
   order: typeof import('../../../src/domain/standings/order');
   classify: typeof import('../../../src/domain/games/classify');
 };
@@ -41,7 +41,7 @@ beforeAll(async () => {
     sections: await import('../../../src/catalog/leagues/config/sections'),
     official: await import('../../../src/ingest/official/official-schema'),
     validate: await import('../../../src/ingest/official/validate'),
-    fixtures: await import('../../../scripts/season/build-scval-basketball-fixtures'),
+    fixtures: await import('../../../src/ingest/official/transcribe/scval-basketball'),
     order: await import('../../../src/domain/standings/order'),
     classify: await import('../../../src/domain/games/classify'),
   };

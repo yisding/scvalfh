@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/<sport>/team-rosters.json: each team's rosters as the site shows them, one varsity
- * and one JV squad per registry team, and one freshman squad in a build that covers the freshman level. Written by `pnpm build-players` (src/ingest/player-registry/team-rosters-build.ts) from
+ * and one JV squad per registry team, and one freshman squad in a build that covers the freshman level. Written by `pnpm build-players` (src/ingest/player-registry/team-rosters/build-team-rosters.ts) from
  * the player registry and the lists it was built from; never edited by hand.
  *
  * Why it exists. No source is the record of who is on a team: MaxPreps' roster page is the fullest list for

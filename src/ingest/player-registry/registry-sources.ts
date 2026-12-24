@@ -1,6 +1,6 @@
 /**
  * The data files as the player registry reads them: each file's rows turned into sightings
- * (src/ingest/player-registry/registry-build.ts), one per row, saying only what that source says.
+ * (build/sightings.ts), one per row, saying only what that source says.
  *
  * Not sport-bound. Each file is read through a loose schema that takes the handful of fields the
  * registry uses and checks no slug against a team registry, so one run reads all three sports'
@@ -29,14 +29,15 @@
  *   history-<season>.json            one sighting per all-league row, by name, in that season
  *
  * A person's recruiting pages (data/player-accounts.json) are filed under her registry id, not under a row:
- * src/ingest/player-registry/registry-build.ts adds each page's class year to her record once the rows are resolved.
+ * build/recruiting-pages.ts adds each page's class year to her record once the rows are resolved.
  */
 
 import { z } from 'zod';
 
 import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type OverlayScope } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../../domain/names/placeholder-name';
-import { isShortName, type Sighting } from './registry-build';
+import { isShortName } from './build/name-rules';
+import type { Sighting } from './build/sightings';
 import { nameKey } from '../../domain/names/name-compare';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
 import { FreshmanSchoolListInput, JvSchoolListInput, VarsitySchoolListInput, freshmanSchoolList, jvSchoolList, varsitySchoolList, type SchoolList, type SchoolListLevel } from './school-lists';
@@ -235,7 +236,7 @@ function joinTeamOverlay(scope: OverlayScope, page: PlayerLevel, rows: readonly 
 /**
  * Which row each overlay record of a sport joins when `people` is the registry, as one string. The join reads the
  * registry the build starts from, and the build may change who a row is (a refresh re-entered a roster): two
- * registries with one signature read the overlay alike (scripts/refresh/build-players.ts builds again when they do not).
+ * registries with one signature read the overlay alike (registry-file.ts buildSettledRegistry builds again when they do not).
  */
 export function overlayJoinSignature(files: Pick<CurrentSeasonFiles, 'sport' | 'rosters' | 'enrichment'>, identity: PlayerIdentity, people: OverlayPeople): string {
   const { sport, rosters, enrichment } = files;
@@ -284,7 +285,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
       // A record joins the row it was written against, under the row's own fullName, or else the row its person
       // is now on (src/ingest/player-registry/overlay-join.ts). One that joins neither (the player was dropped; a "Player #12"
       // that became Xia Lam and may now be about someone else) is roster drift (src/domain/players/roster-drift.ts):
-      // none of it is read, and src/ingest/player-registry/team-rosters-build.ts reports it.
+      // none of it is read, and src/ingest/player-registry/team-rosters/build-team-rosters.ts reports it.
       const joined = joinTeamOverlay({ sport, season, team: team.slug }, page, team.players, overlay.get(team.slug) ?? [], people, split).byRow;
       for (const [index, row] of team.players.entries()) {
         const extra = joined.get(index);
@@ -359,7 +360,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   // A school's own list of a squad (src/ingest/player-registry/school-lists.ts): one sighting per listed name, with no id, whether
   // or not MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name,
   // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
-  // business (src/ingest/player-registry/team-rosters-build.ts), not the registry's.
+  // business (src/ingest/player-registry/team-rosters/build-team-rosters.ts), not the registry's.
   const fromSchoolList = (list: SchoolList<SchoolListLevel>, file: string, fills: readonly ListedFill[] = []) => {
     // By the name exactly as the list writes it, as src/store/players/rosters.ts checks a fill against the list: two rows
     // whose names fold to one key ("Ana Lima", "Ana Li-Ma") are two fills, not one shared.
@@ -391,7 +392,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
             ...(row.captain ? { captain: true as const } : {}),
           },
           // What a person recorded from another page for a listed player (the overlay's `listedFills`), read as the
-          // overlay's per-row records are: a fill the list's own value outranks (src/ingest/player-registry/team-rosters-build.ts).
+          // overlay's per-row records are: a fill the list's own value outranks (src/ingest/player-registry/team-rosters/build-team-rosters.ts).
           ...fillsOf(fillOf.get(row.name)),
         ],
       });

@@ -10,15 +10,20 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { joinOverlay, overlayPeople, type OverlayJoinRow } from '../../../src/ingest/player-registry/overlay-join';
-import { buildSettledRegistry, overlayJoins, readTeamRostersInput } from '../../../src/ingest/player-registry/registry-file';
+import { joinOverlay, overlayPeople } from '../../../src/ingest/player-registry/overlay-join';
+import type { OverlayJoinRow } from '../../../src/ingest/player-registry/overlay-join';
+import {
+  buildSettledRegistry,
+  overlayJoins,
+  readTeamRostersInput,
+} from '../../../src/ingest/player-registry/registry-file';
 import type { PlayersFile } from '../../../src/ingest/player-registry/registry-schema';
 import type { RosterEnrichment } from '../../../src/domain/players/roster-overlay-schema';
 import type { Rosters } from '../../../src/domain/players/roster-capture-schema';
-import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters-build';
 import type { TeamRostersFile } from '../../../src/domain/players/team-rosters-schema';
-import { stampCuratedFiles } from '../../../scripts/refresh/build-players';
 import { REPO } from '../../support/helpers';
+import { buildTeamRosters } from '../../../src/ingest/player-registry/team-rosters/build-team-rosters';
+import { stampCuratedFiles } from '../../../src/ingest/player-registry/registry-stamp';
 
 const SCOPE = { sport: 'field-hockey', season: '26-27', team: 'mitty' };
 

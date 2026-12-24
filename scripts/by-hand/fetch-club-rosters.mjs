@@ -1,39 +1,23 @@
 #!/usr/bin/env node
 /**
- * Keep a copy of the public team rosters of the three Northern California girls leagues ECNL runs, so the
- * high school rosters can be compared with them whenever a school posts one (`pnpm compare-club-rosters`):
- *
- *   ECNL Girls Northern Cal              https://app.athleteone.com/public/event/4267/schedules-standings
- *   ECNL Regional League, NorCal         https://app.athleteone.com/public/event/4307/schedules-standings
- *   ECNL Regional League, Golden State   https://app.athleteone.com/public/event/4300/schedules-standings
- *     (the ECNL Northern Cal clubs' second teams; no public page links it: found 2026-11-24 by reading the
- *     names of Athlete One events 4250-4300 through the public page, with the owner's approval)
+ * Keep a copy of the public team rosters of the three Northern California girls leagues ECNL runs (ECNL Girls Northern Cal, ECNL
+ * Regional League NorCal and Golden State), so the high school rosters can be compared with them (`pnpm compare-club-rosters`).
  *
  *   pnpm fetch-club-rosters             rewrite data/soccer/club-rosters.json
  *   pnpm fetch-club-rosters --dry-run   fetch and count, write nothing
  *
- * Chromium will not start as root without its sandbox turned off; in an isolated container that runs as root,
- * set CHROME_NO_SANDBOX=1 to turn it off. It is never turned off otherwise.
+ * The leagues' schedule site is a script-drawn page whose data answers only the page itself, so this drives a local headless
+ * Chromium ($CHROME_BIN, default /usr/bin/chromium) over the DevTools protocol: it opens each league's public Schedules &
+ * Standings page and reads, through it, what the page itself loads. One request at a time, a pause after each. Chromium will not
+ * start as root without its sandbox turned off: CHROME_NO_SANDBOX=1, in an isolated container only.
  *
- * The leagues' schedule site is a script-drawn page whose data answers only the page itself (a plain
- * request gets 403), so this drives a local headless Chromium over the DevTools protocol: it opens
- * each league's public Schedules & Standings page and reads, through the page, what the page itself
- * loads for a division's standings and for each team's page (whose "Roster" button lists the players).
- * No dependency: Node's own WebSocket and the Chromium at $CHROME_BIN (default /usr/bin/chromium).
- * One request at a time, a pause after each.
+ * Kept: a team's league, age group, name, club and page; a player's name, position, class year and the roster's label for her.
+ * Not kept: staff (the data carries their phones and emails), jersey numbers, account ids, a player the team hides from its
+ * public roster, and anyone too young to be in high school this season; each team counts how many were left out. The file is
+ * never rendered: it names players who are on no tracked roster.
  *
- * What is kept: per team, its league, age group, name, club and public page; per player, her name,
- * position, the class year the page's data carries and the roster's label for her ("First Team
- * Player", "Club Player Pool"). What is not: staff (the data carries their phones and emails), jersey
- * numbers, account ids, a player the team has hidden from its public roster, and any player too
- * young to be in high school this season (a class year after `YOUNGEST_CLASS`, or none on a team
- * below GU15); each team records how many were left out. The file is never rendered: it names
- * players who are on no tracked roster (README, "Club rosters").
- *
- * `clubSlugs` (the leagues' club id → the club's slug in data/soccer/clubs.json) is hand-kept in the
- * file and carried over on every run; a club with no entry is compared but never linked. So are the
- * leagues this script does not read and their teams: Girls Academy's and NorCal Premier's GotSport rosters, and
- * Hudl's where a club keeps a team there, copied into the file by hand (README, "Club rosters").
+ * Hand-kept in the file and carried over: `clubSlugs` (a club with no entry is compared but never linked), and the leagues this
+ * script does not read, with their teams (README, "Club rosters").
  */
 
 import { spawn } from 'node:child_process';

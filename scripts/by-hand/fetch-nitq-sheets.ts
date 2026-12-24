@@ -27,6 +27,7 @@ import { PastEditionSchema } from '../../src/domain/tournaments/past-results-sch
 import { HttpClient } from '../../src/ingest/sources/http';
 import { stableStringify } from '../../src/core/stable-json';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { NITQ_SHEET_SITES } from '../../src/domain/club-rating/nitq-editions';
 import { type NitqSheetSite } from '../../src/domain/club-rating/capture-config';
 import { HISTORY_SHEET_EDITIONS } from '../../src/domain/club-rating/history-editions';
@@ -44,35 +45,34 @@ interface Args {
   dryRun: boolean;
 }
 
+type Flags = Omit<Args, 'sites'> & { edition: string | null; help: boolean };
+
+const FLAGS: FlagTable<Flags> = {
+  '--edition': { to: 'edition', read: asText },
+  '--capture': { to: 'capture', read: asPath },
+  '--from': { to: 'from', read: asPath },
+  '--captured-on': { to: 'capturedOn', read: asDay },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--help': { to: 'help', is: true, last: true },
+};
+
+function asDay(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`--captured-on takes YYYY-MM-DD\n${USAGE}`);
+  return value;
+}
+
+/** null when the run was only asked for its usage, which is then printed. */
 function parseArgs(argv: readonly string[]): Args | null {
-  const args: Args = { sites: [], capture: null, from: null, capturedOn: new Date().toISOString().slice(0, 10), dryRun: false };
-  let edition: string | null = null;
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--edition') edition = value();
-    else if (flag === '--capture') args.capture = path.resolve(value());
-    else if (flag === '--from') args.from = path.resolve(value());
-    else if (flag === '--captured-on') {
-      const v = value();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--captured-on takes YYYY-MM-DD\n${USAGE}`);
-      args.capturedOn = v;
-    } else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--help') {
-      console.log(USAGE);
-      return null;
-    } else throw new Error(`unknown flag ${flag}\n${USAGE}`);
+  const defaults: Flags = { edition: null, capture: null, from: null, capturedOn: new Date().toISOString().slice(0, 10), dryRun: false, help: false };
+  const { edition, help, ...args } = readFlags(argv, defaults, FLAGS, USAGE);
+  if (help) {
+    console.log(USAGE);
+    return null;
   }
-  if (edition !== null) {
-    const one = SHEET_EDITIONS.find((s) => s.id === edition);
-    if (!one) throw new Error(`unknown sheet edition ${edition}: expected one of ${SHEET_EDITIONS.map((s) => s.id).join(', ')}`);
-    args.sites = [one];
-  } else args.sites = [...SHEET_EDITIONS];
-  return args;
+  if (edition === null) return { ...args, sites: [...SHEET_EDITIONS] };
+  const one = SHEET_EDITIONS.find((s) => s.id === edition);
+  if (!one) throw new Error(`unknown sheet edition ${edition}: expected one of ${SHEET_EDITIONS.map((s) => s.id).join(', ')}`);
+  return { ...args, sites: [one] };
 }
 
 /** A sheet's file name in a --capture or --from directory: the last part of its URL. */

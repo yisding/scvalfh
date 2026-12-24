@@ -667,7 +667,7 @@ describe('the kept roster copy reaches a build through one reader only', () => {
   it('imports no club-rosters file, and none of the modules that read one', () => {
     expect(rels.length).toBeGreaterThan(500);
     expect(rels.filter((r) => /club-rosters/.test(r))).toEqual([]);
-    for (const own of mustExist(['src/ingest/club-rosters/club-rosters.ts', 'src/ingest/club-rosters/moved-ties.ts', 'src/ingest/club-rosters/club-rosters-change.ts'])) expect(rels, own).not.toContain(own);
+    for (const own of mustExist(['src/ingest/club-rosters/club-rosters.ts', 'src/ingest/club-rosters/compare-club-rosters.ts', 'src/ingest/club-rosters/moved-ties.ts', 'src/ingest/club-rosters/club-rosters-change.ts'])) expect(rels, own).not.toContain(own);
   });
 
   it('is named, in the code the build runs, by the one reader and no other file', () => {

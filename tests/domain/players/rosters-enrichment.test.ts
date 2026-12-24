@@ -2,8 +2,8 @@
  * data/field-hockey/rosters-enrichment.json: the overlay validates and covers every registry team, a disagreement
  * is recorded and not applied, and the merged view (src/store/players/rosters.ts) says where each value came from. What
  * the build makes of a record (a fill, a disagreement, a stand-in's name, a record whose row is gone) is tested on
- * made-up rows in tests/ingest/player-registry/team-rosters-build.test.ts and tests/ingest/player-registry/overlay-join.test.ts, and which of a person's pages
- * her row shows in tests/domain/players/row-profiles.test.ts.
+ * made-up rows in tests/ingest/player-registry/team-rosters/line.test.ts and tests/ingest/player-registry/overlay-join.test.ts, and which of a person's pages
+ * her row shows in tests/store/players/roster-pages.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -18,11 +18,10 @@ import {
   EnrichedPlayerSchema,
   RosterConflictSchema,
   RosterEnrichmentSchema,
-  type RosterEnrichment,
   OtherRostersSchema,
-  type OtherRosters,
 } from '../../../src/domain/players/roster-overlay-schema';
-import { type Rosters } from '../../../src/domain/players/roster-capture-schema';
+import type { RosterEnrichment, OtherRosters } from '../../../src/domain/players/roster-overlay-schema';
+import type { Rosters } from '../../../src/domain/players/roster-capture-schema';
 import {
   getAllEnrichedRosters,
   getEnrichedTeamRoster,

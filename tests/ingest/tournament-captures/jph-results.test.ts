@@ -13,7 +13,7 @@ import { parseAltiusMatches, parseAltiusTeams } from '../../../src/ingest/source
 import { RATED_EVENTS } from '../../../src/domain/club-rating/rated-events';
 import { readRatedGames } from '../../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../../src/ingest/club-rating/identity';
-import { sideOf } from '../../../src/ingest/club-rating/model';
+import { sideOf } from '../../../src/ingest/club-rating/sides';
 import { assembleJphEdition, jphStage } from '../../../src/ingest/tournament-captures/jph-results';
 import { REPO } from '../../support/helpers';
 

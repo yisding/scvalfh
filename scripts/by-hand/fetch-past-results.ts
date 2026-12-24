@@ -1,31 +1,23 @@
 #!/usr/bin/env tsx
 /**
- * Capture finished TourneyMachine tournaments (src/ingest/tournament-captures/past-results-editions.ts) into
- * data/field-hockey/past-results/<id>.json, the archive /club-results prints (DESIGN §44, DATA-SOURCES §1.16c).
+ * Capture finished TourneyMachine tournaments. Results of a finished event do not change: run it when an edition is added to
+ * one of two lists, each written to its own folder.
+ *   past      src/ingest/tournament-captures/past-results-editions.ts → data/field-hockey/past-results/, the archive
+ *             /club-results prints (DESIGN §44, DATA-SOURCES §1.16c)
+ *   ranking   the *-editions.ts lists beside it and src/domain/club-rating/club-event-editions.ts →
+ *             data/field-hockey/ranking-results/, inputs to the national club rating (DESIGN §50, §58)
  *
- *   pnpm fetch-past-results                          every edition in the list
- *   pnpm fetch-past-results --edition <id>           one
+ *   pnpm fetch-past-results                          every edition of `past`
+ *   pnpm fetch-past-results --set ranking            the other list
+ *   pnpm fetch-past-results --edition <id>           one edition
  *   pnpm fetch-past-results --capture <dir>          also save the pages read (tests/fixtures/past-results)
  *   pnpm fetch-past-results --from <dir>             read saved pages instead of the network
  *   pnpm fetch-past-results --captured-on YYYY-MM-DD stamp the files with this day (default: today, UTC)
  *   pnpm fetch-past-results --dry-run                read and report, write nothing
- *   pnpm fetch-past-results --set ranking            the ranking-results list instead (below)
  *
- * Two lists, each written to its own folder:
- *   - `past` (the default): src/ingest/tournament-captures/past-results-editions.ts → data/field-hockey/past-results/, the archive
- *     /club-results prints.
- *   - `ranking`: src/ingest/tournament-captures/ranking-results-editions.ts, rating-history-editions.ts, nitq-editions.ts and
- *     nif-editions.ts, and src/domain/club-rating/club-event-editions.ts (clubs' own tournaments, §68.1) →
- *     data/field-hockey/ranking-results/, events kept as inputs to a national club rating (DESIGN §50, §53, §55); the
- *     site prints them as tournament editions with no club ties (§58).
- *
- * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
- * the tournament page once, then each division's page, through src/ingest/sources/http.ts (one request at a time, a second
- * apart). A page the parser cannot read, a champion who is not one of the division's teams, or a club or joint map
- * naming a team the pages do not print fails the run and writes nothing for that edition.
- *
- * Results of a finished event do not change, so there is no workflow: run it by hand when an edition is added.
- * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ * A finished event's JSON feed is gone, so this reads its two public pages: the tournament's, then each division's. A page the
+ * parser cannot read, a champion who is not one of the division's teams, or a map naming a team the pages do not print fails the
+ * run and writes nothing for that edition. Node's fetch ignores HTTPS_PROXY; behind a proxy set NODE_USE_ENV_PROXY=1.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -42,6 +34,7 @@ import {
 } from '../../src/ingest/sources/tourneymachine-html';
 import { stableStringify } from '../../src/core/stable-json';
 import { runCliIfMain } from '../lib/cli';
+import { asPath, asText, readFlags, type FlagTable } from '../lib/flags';
 import { CLUB_EVENT_TM_EDITIONS } from '../../src/domain/club-rating/club-event-editions';
 import { TM_EDITIONS } from '../../src/ingest/tournament-captures/past-results-editions';
 import { NIF_TM_EDITIONS } from '../../src/domain/club-rating/nif-editions';
@@ -70,47 +63,41 @@ interface Args {
   dryRun: boolean;
 }
 
+type Flags = Omit<Args, 'editions'> & { edition: string | null; help: boolean };
+
+const FLAGS: FlagTable<Flags> = {
+  '--edition': { to: 'edition', read: asText },
+  '--set': { to: 'set', read: asSet },
+  '--capture': { to: 'capture', read: asPath },
+  '--from': { to: 'from', read: asPath },
+  '--captured-on': { to: 'capturedOn', read: asDay },
+  '--dry-run': { to: 'dryRun', is: true },
+  '--help': { to: 'help', is: true, last: true },
+};
+
+function asSet(value: string): SetName {
+  if (!Object.hasOwn(EDITION_SETS, value)) throw new Error(`--set takes ${Object.keys(EDITION_SETS).join(' or ')}\n${USAGE}`);
+  return value as SetName;
+}
+
+function asDay(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`--captured-on takes YYYY-MM-DD\n${USAGE}`);
+  return value;
+}
+
+/** null when the run was only asked for its usage, which is then printed. */
 function parseArgs(argv: readonly string[]): Args | null {
-  const args: Args = {
-    set: 'past',
-    editions: [],
-    capture: null,
-    from: null,
-    capturedOn: new Date().toISOString().slice(0, 10),
-    dryRun: false,
-  };
-  let edition: string | null = null;
-  for (let i = 0; i < argv.length; i++) {
-    const flag = argv[i];
-    const value = () => {
-      const v = argv[++i];
-      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
-      return v;
-    };
-    if (flag === '--edition') edition = value();
-    else if (flag === '--set') {
-      const v = value();
-      if (!Object.hasOwn(EDITION_SETS, v)) throw new Error(`--set takes ${Object.keys(EDITION_SETS).join(' or ')}\n${USAGE}`);
-      args.set = v as SetName;
-    } else if (flag === '--capture') args.capture = path.resolve(value());
-    else if (flag === '--from') args.from = path.resolve(value());
-    else if (flag === '--captured-on') {
-      const v = value();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--captured-on takes YYYY-MM-DD\n${USAGE}`);
-      args.capturedOn = v;
-    } else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--help') {
-      console.log(USAGE);
-      return null;
-    } else throw new Error(`unknown flag ${flag}\n${USAGE}`);
+  const defaults: Flags = { set: 'past', edition: null, capture: null, from: null, capturedOn: new Date().toISOString().slice(0, 10), dryRun: false, help: false };
+  const { edition, help, ...args } = readFlags(argv, defaults, FLAGS, USAGE);
+  if (help) {
+    console.log(USAGE);
+    return null;
   }
   const list = EDITION_SETS[args.set].editions;
-  if (edition !== null) {
-    const one = list.find((e) => e.id === edition);
-    if (!one) throw new Error(`unknown ${args.set} edition ${edition}: expected one of ${list.map((e) => e.id).join(', ')}`);
-    args.editions = [one];
-  } else args.editions = [...list];
-  return args;
+  if (edition === null) return { ...args, editions: [...list] };
+  const one = list.find((e) => e.id === edition);
+  if (!one) throw new Error(`unknown ${args.set} edition ${edition}: expected one of ${list.map((e) => e.id).join(', ')}`);
+  return { ...args, editions: [one] };
 }
 
 /** The saved page's file name in a --capture or --from directory. */

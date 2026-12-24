@@ -3,7 +3,7 @@
  * data/<sport>/team-rosters.json (src/domain/players/team-rosters-schema.ts).
  *
  * That file is this site's own account of who is on a team, built by `pnpm build-players` from the player
- * registry and the lists it was built from (src/ingest/player-registry/team-rosters-build.ts). No page reads a source's own
+ * registry and the lists it was built from (src/ingest/player-registry/team-rosters/build-team-rosters.ts). No page reads a source's own
  * roster file: MaxPreps' roster pages (data/<sport>/rosters.json, jv-rosters.json) and the schools' own lists
  * are what a squad is BUILT from, and each squad says which of them is its list of record. So a row here is a
  * person of the registry (`playerId`, which no roster refresh and no new season changes), and what is filed
@@ -31,6 +31,7 @@ import { SPORT_ID } from '../../catalog/sports/current';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import { validateData } from '../../core/schema-primitives';
 import { reportDrift } from '../../domain/players/roster-drift';
+import { NOT_CHECKED, RosterEnrichmentSchema, TeamFactsFileSchema } from '../../domain/players/roster-overlay-schema';
 import type {
   EnrichedTeam,
   EnrichmentSource,
@@ -40,10 +41,10 @@ import type {
   RosterEnrichment,
   SchoolRoster,
 } from '../../domain/players/roster-overlay-schema';
-import { NOT_CHECKED, RosterEnrichmentSchema, TeamFactsFileSchema } from '../../domain/players/roster-overlay-schema';
-import type { MergedPlayer, RosterList, TeamSquad } from '../../domain/players/roster-row';
 import { rowOf, shownByName } from '../../domain/players/roster-row';
+import type { MergedPlayer, RosterList, TeamSquad } from '../../domain/players/roster-row';
 import { pagesForRow } from '../../domain/players/row-profiles';
+import { SQUAD_LEVELS, TeamRostersFileSchema } from '../../domain/players/team-rosters-schema';
 import type {
   RosterListSource,
   Squad,
@@ -51,7 +52,6 @@ import type {
   SquadList,
   TeamRostersFile,
 } from '../../domain/players/team-rosters-schema';
-import { SQUAD_LEVELS, TeamRostersFileSchema } from '../../domain/players/team-rosters-schema';
 import type { TeamSlug } from '../../model/ids';
 import { bundledRostersEnrichment } from '../bundled/rosters-enrichment';
 import { bundledTeamRosters } from '../bundled/team-rosters';

@@ -1,5 +1,5 @@
 /**
- * scripts/season/build-pcal-soccer-fixtures.ts: the PCAL's four 2026-27 girls soccer schedules' text → the bundled official
+ * src/ingest/official/transcribe/pcal-soccer.ts: the PCAL's four 2026-27 girls soccer schedules' text → the bundled official
  * fixtures (data/soccer/official/pcal-2026.json), and the soccer PCAL config that reads them.
  *
  * The parser is pure and tested here on the committed `pdftotext -layout` texts; the bundle is held to them by
@@ -11,21 +11,21 @@ import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { GAME_TIMES, parsePcalSoccerText, readHostTimes, SOURCES } from '../../scripts/season/build-pcal-soccer-fixtures';
+import { DOCUMENTS, GAME_TIMES, parsePcalSoccerText, readHostTimes } from '../../src/ingest/official/transcribe/pcal-soccer';
 import { REPO, runScript } from '../support/helpers';
 
 const source = (file: string) => readFileSync(path.join(REPO, 'tests', 'fixtures', 'official', 'source', file), 'utf8');
 const parsed = (division: string) => {
-  const s = SOURCES.find((x) => x.division === division);
+  const s = DOCUMENTS.find((x) => x.division === division);
   if (!s) throw new Error(`no source for ${division}`);
   return parsePcalSoccerText(s.division, source(s.file));
 };
 
 describe('the division texts', () => {
   it('reads every division as a double round robin with the "Back to Back" times', () => {
-    const counts = Object.fromEntries(SOURCES.map((s) => [s.division, parsed(s.division).games.length]));
+    const counts = Object.fromEntries(DOCUMENTS.map((s) => [s.division, parsed(s.division).games.length]));
     expect(counts).toEqual({ gabilan: 42, mission: 42, cypress: 30, 'santa-lucia': 42 });
-    for (const s of SOURCES) expect(parsed(s.division).times).toEqual(GAME_TIMES);
+    for (const s of DOCUMENTS) expect(parsed(s.division).times).toEqual(GAME_TIMES);
   });
 
   it('reads the two hosts whose home games start at other times, and throws on a clause it cannot read', () => {
@@ -41,7 +41,7 @@ describe('the division texts', () => {
   it('gives a host its own times on its home games only', async () => {
     vi.stubEnv('SCVAL_SPORT', 'soccer');
     vi.resetModules();
-    const mod = await import('../../scripts/season/build-pcal-soccer-fixtures');
+    const mod = await import('../../src/ingest/official/transcribe/pcal-soccer');
     const times = (division: string, code: string) =>
       [...new Set(mod.fixturesOf(mod.parsePcalSoccerText(division as never, source(`pcal-soccer-girls-${division}-2026.txt`)))
         .filter((f) => f.home === code).map((f) => `${f.time} ${f.jv?.time ?? 'none'}`))];
@@ -63,7 +63,7 @@ describe('the division texts', () => {
   });
 
   it('dates every game inside league play, from early January to the Feb 12 finish', () => {
-    for (const s of SOURCES) {
+    for (const s of DOCUMENTS) {
       for (const g of parsed(s.division).games) {
         expect(g.date >= '2027-01-04' && g.date <= '2027-02-12', `${s.division} ${g.date}`).toBe(true);
       }
