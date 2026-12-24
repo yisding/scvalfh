@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { crossLevelOpponentOf, crossLevelSub } from '../../../domain/games/cross-level';
 import { longDate, timeOfDayPT } from '../../../core/dates';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { Game } from '../../../model/game';
 
@@ -172,10 +172,12 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
   const display = describeGame(game);
   // A game still to play has its start time as the board's status line; it is not said again here.
   const timeAbove = statusLabelIsTime(game, display.statusLabel);
-  // Where: the venue's own name when a source gave one; else the league final's fixed site; else the host's school.
-  // The street address and Directions are in Details.
+  // Where: the venue's own name when a source gave one; else the league final's fixed site; else, for a game its host
+  // plays off campus, the school or the place it is at, and nothing where nobody says; else the host's school. The
+  // street address and Directions are in Details.
   const at = gameAddress(game);
-  const host = game.home.slug ? getTeamBySlug(game.home.slug) : undefined;
+  const elsewhere = offCampusPlace(game);
+  const host = elsewhere ? elsewhere.school : game.home.slug ? getTeamBySlug(game.home.slug) : undefined;
   const where = game.venue.name
     ? game.venue.name
     : at?.source === 'final-site' && at.school
@@ -193,7 +195,9 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
             host.name.includes(host.city)
             ? `at ${host.name}`
             : `at ${host.name}, ${host.city}`
-          : `at ${game.home.name}`;
+          : elsewhere
+            ? elsewhere.place && `at ${elsewhere.place}`
+            : `at ${game.home.name}`;
   return (
     <ul className="sx-metalist">
       <li>
@@ -204,7 +208,7 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false }: Game
         </Link>
         {timeAbove ? '' : game.isTimeTba ? ', time TBA' : `, ${timeOfDayPT(game.dateLocal)}`}
       </li>
-      <li>{where}</li>
+      {where ? <li>{where}</li> : null}
       {display.note && !omitStatusNote ? <li>{display.note}</li> : null}
       {/* The legend for the status line's † (a footnote mark is never left unexplained). */}
       {display.sourceMark !== null ? <li>&dagger; {sourceMarkWords(display.sourceMark)}</li> : null}

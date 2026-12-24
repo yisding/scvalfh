@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
 import { mapsSearchHref } from '../../words/maps-search-href';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
+import { mistakenNote } from '../../../domain/off-campus/off-campus';
 import { addressLine } from '../../../domain/games/address-line';
 import { GameLogRowBody, gameLogRowClass } from '../../shared/games/GameLogRow';
 import { DATA_CORRECTIONS_URL } from '../../metadata/site';
@@ -54,6 +55,9 @@ const BUTTONS: ReadonlySet<string> = new Set(['Directions', 'NFHS stream', 'Hudl
 export function LevelGameDetails({ level, model, className }: { level: Level; model: LevelGameModel; className?: string }) {
   const { game, countsAs } = model;
   const address = gameAddress(game)?.address ?? null;
+  // What says a game is off its host's campus, or that its note names the wrong school (src/domain/off-campus/).
+  const placeSource = offCampusPlace(game)?.source ?? null;
+  const mistaken = mistakenNote(game);
   const links = [...(address ? [{ href: mapsSearchHref(address), label: 'Directions' }] : []), ...model.links];
   const buttons = links.filter((l) => BUTTONS.has(l.label));
   const pages = links.filter((l) => !BUTTONS.has(l.label));
@@ -65,10 +69,14 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
     <section className={className} aria-labelledby={id}>
       <SectionHeader kicker="Details" as="h2" id={id} />
       <dl className="m-0 flex flex-col gap-3 text-body text-ink">
-        {address ? (
+        {address || placeSource ? (
           <div>
             <dt className="sr-only">Address</dt>
-            <dd className="m-0">{addressLine(address)}</dd>
+            <dd className="m-0">
+              {address ? addressLine(address) : null}
+              {/* The space is for the page's plain text, as in GameDetails.tsx; the line is a block. */}
+              {placeSource ? <span className="block text-cell text-ink-2">{` ${placeSource}.`}</span> : null}
+            </dd>
           </div>
         ) : null}
         <div>
@@ -82,7 +90,7 @@ export function LevelGameDetails({ level, model, className }: { level: Level; mo
         {game.venue.text ? (
           <div>
             <dt className="sr-only">Note</dt>
-            <dd className="m-0">{game.venue.text}</dd>
+            <dd className="m-0">{mistaken ? `${mistaken}.` : game.venue.text}</dd>
           </div>
         ) : null}
       </dl>

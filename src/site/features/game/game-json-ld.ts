@@ -1,5 +1,5 @@
 import { dateTimeAttr } from '../../words/game-when';
-import { gameAddress } from '../../../store/season/venue';
+import { gameAddress, offCampusPlace } from '../../../store/season/venue';
 import {
   CONTEXT,
   GENDER,
@@ -26,7 +26,10 @@ function sideNode(side: GameModel['home']): JsonLdNode {
     : { '@type': 'SportsTeam', name: side.name, sport: SPORT_NAME, gender: GENDER };
 }
 
-/** Where the game is, exactly as the DETAILS card says it (see the header); null on a neutral site. */
+/**
+ * Where the game is, exactly as the DETAILS card says it (see the header); null on a neutral site, and for a game its
+ * host plays off campus where nobody says.
+ */
 function locationNode(model: GameModel): JsonLdNode | null {
   const { game, home } = model;
   const where = gameAddress(game);
@@ -46,6 +49,11 @@ function locationNode(model: GameModel): JsonLdNode | null {
     return { '@type': 'Place', name: where.school.name, ...(street ? { address: street } : {}) };
   }
   if (game.site === 'neutral') return null;
+  const elsewhere = offCampusPlace(game);
+  if (elsewhere) {
+    const name = elsewhere.school?.name ?? elsewhere.place;
+    return name === null ? null : { '@type': 'Place', name, ...(street ? { address: street } : {}) };
+  }
   const city = home.team ? cityAddress(home.team.city) : null;
   const place = street ?? city;
   return { '@type': 'Place', name: home.name, ...(place ? { address: place } : {}) };
