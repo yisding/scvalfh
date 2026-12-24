@@ -9,6 +9,7 @@ import { TeamRowLink } from '../../ui/PinNote';
 import PlaceMark from '../../ui/PlaceMark';
 import SectionHeader from '../../ui/SectionHeader';
 import TeamMonogram from '../../ui/TeamMonogram';
+import YourTeamStar from '../../ui/YourTeamStar';
 
 import {
   projectionRowLabel,
@@ -163,9 +164,7 @@ export function PlayoffProjection({
                           <TeamRowLink href={`/teams/${row.team.slug}`} label={projectionRowLabel(row, divisionLabel)}>
                             {row.team.shortName}
                           </TeamRowLink>
-                          <span className="sx-pin-note" aria-hidden="true" hidden>
-                            {' Your team '}
-                          </span>
+                          <YourTeamStar silent />
                         </span>
                       </span>
                     </th>

@@ -10,8 +10,8 @@ import TeamElsewhere from '../../../src/site/features/teams/TeamElsewhere';
 import TeamGameLog from '../../../src/site/features/teams/TeamGameLog';
 import TeamIdentity from '../../../src/site/features/teams/TeamIdentity';
 import TeamJvGames from '../../../src/site/features/levels/TeamJvGames';
-import TeamJvRoster from '../../../src/site/features/levels/TeamJvRoster';
-import { TeamFreshmanGames } from '../../../src/site/features/levels/FreshmanGames';
+import TeamLevelRoster from '../../../src/site/features/levels/TeamLevelRoster';
+import TeamFreshmanGames from '../../../src/site/features/levels/TeamFreshmanGames';
 import TeamNextGame from '../../../src/site/features/teams/TeamNextGame';
 import TeamOfficialFixtures from '../../../src/site/features/teams/TeamOfficialFixtures';
 import TeamOtherSports from '../../../src/site/features/teams/TeamOtherSports';
@@ -283,7 +283,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
           <SectionHeader
             id="jv-heading"
             kicker={`${SECOND_LEVEL.short} games`}
-            meta={jvStanding?.line ?? (jv.rows.length > 0 && jv.record ? jv.record.overall : undefined)}
+            meta={jvStanding?.line ?? (jv.rows.length > 0 && jv.record ? jv.record : undefined)}
             action={jvStanding ? { href: jvStanding.href, label: `${SECOND_LEVEL.short} standings` } : undefined}
           />
           <TeamJvGames view={jv} />
@@ -337,7 +337,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
             meta={jvRoster.rows.length > 0 ? plural(jvRoster.rows.length, 'player') : undefined}
           />
           {/* Shown in full, as the varsity roster above is: no disclosure to open. */}
-          <TeamJvRoster view={jvRoster} />
+          <TeamLevelRoster view={jvRoster} />
         </section>
       ) : null}
 
@@ -349,7 +349,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
             kicker={`${FRESHMAN_LEVEL.short} roster`}
             meta={freshmanRoster.rows.length > 0 ? plural(freshmanRoster.rows.length, 'player') : undefined}
           />
-          <TeamJvRoster view={freshmanRoster} />
+          <TeamLevelRoster view={freshmanRoster} />
         </section>
       ) : null}
     </div>

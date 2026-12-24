@@ -1,7 +1,7 @@
 /**
- * What the JV and freshman lists share (src/site/features/levels/level-list-view.ts): a list's days, the hub's two windows
- * and its row cap, a team's next game and a list's counts. The level's own pages are tested with their own files
- * (tests/jv-hub.test.ts, tests/freshman-pages.test.ts); these are the rules both rest on, over built games.
+ * What the JV and freshman lists share (src/site/features/levels/list-steps.ts): a list's days, the hub's two windows and its
+ * row cap, a team's next game and a list's counts. The levels' own pages are tested over the committed files
+ * (tests/refresh/jv-hub.test.ts, tests/refresh/freshman-pages.test.ts); these are the rules both rest on, over built games.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -13,7 +13,7 @@ import {
   listCounts,
   nextGameLabel,
   sideShortName,
-} from '../../../../src/site/features/levels/level-list-view';
+} from '../../../../src/site/features/levels/list-steps';
 import { getTeamBySlug } from '../../../../src/catalog/teams/teams';
 import type { Game } from '../../../../src/model/game';
 import { game } from '../../../support/game-builder';

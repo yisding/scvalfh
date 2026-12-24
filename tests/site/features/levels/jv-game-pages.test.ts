@@ -1,5 +1,5 @@
 /**
- * The JV game pages (app/jv/game/[id], src/site/features/levels/jv-game-view.ts) over the bundled JV file, and the varsity
+ * The JV game pages (app/jv/game/[id], src/site/features/levels/jv-game-view.ts and level-game-view.ts) over the bundled JV file, and the varsity
  * twin rule both game pages link each other by (src/domain/levels/jv-standings.ts jvVarsityTwins).
  */
 import { describe, expect, it } from 'vitest';

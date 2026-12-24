@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ImageResponse } from 'next/og';
 
+import { jvCountsAs } from './jv-counts-as';
 import { buildJvGameView, jvGameStaticParams } from './jv-game-view';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_NAME } from '../../metadata/site';
@@ -18,7 +19,6 @@ function ogSourceWords(game: { provenance: { scores: string }; contestId: string
   if (isOfficialJvContestId(game.contestId)) return 'listed from the league schedule';
   return 'data from MaxPreps';
 }
-
 
 export function generateStaticParams(): Array<{ id: string }> {
   return jvGameStaticParams();
@@ -63,7 +63,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             }}
           >
             {/* The status first, as the varsity card's kicker (gameKicker): a postponed game must not read as one to come. */}
-            {`${display.statusLabel} · ${model.competition.name} · ${model.countsAs.label}`}
+            {`${display.statusLabel} · ${model.competition.name} · ${jvCountsAs(game).label}`}
           </div>
           <div style={{ display: 'flex', marginTop: 10, height: 2, background: OG.RULE }} />
         </div>
@@ -92,7 +92,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                     color: side.view.weight === 'loser' ? OG.TEXT_2 : OG.TEXT,
                   }}
                 >
-                  {side.jvLabel}
+                  {side.levelLabel}
                 </div>
                 {side.sub ? (
                   <div style={{ display: 'flex', marginTop: 8, fontSize: 26, color: OG.TEXT_3 }}>

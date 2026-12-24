@@ -14,7 +14,8 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { buildTeamJvView, jvDiffersNote } from '../../../src/site/features/levels/jv-view';
+import { jvDiffersNote } from '../../../src/site/features/levels/jv';
+import { buildTeamJvView } from '../../../src/site/features/levels/jv-view';
 import { getJvCorrections, getJvGamesForTeam, getJvMerge, getJvTables } from '../../../src/store/levels/jv';
 import { JV_CORRECTIONS, applyJvCorrections } from '../../../src/domain/levels/jv-corrections';
 import { JV_FILL_NOTE, isPossibleLevelScore, mergeJv } from '../../../src/domain/levels/jv-merge';

@@ -37,7 +37,7 @@ export function profileLabel(x: Pick<PlayerProfile, 'platform' | 'sport'>): stri
 
 /**
  * A row's profile links in the roster's order, NCSA first and field hockey first; shared with the
- * JV roster (src/site/features/levels/jv-roster-view.ts), so both lists word and order them the same. A player may have
+ * JV roster (src/site/features/levels/level-roster-view.ts), so both lists word and order them the same. A player may have
  * several pages on one platform in a sport (data/player-accounts.json, owner decision 2026-12-15), but a row
  * shows one link per site and sport (owner decision 2026-12-15, later): her primary page, which comes first
  * (src/domain/players/accounts-schema.ts primaryFirst). The others stay in the data and are not shown: a roster's rows

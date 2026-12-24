@@ -23,7 +23,9 @@ describe('a level freshman final in basketball', () => {
   let dir: string;
   let view: typeof import('../../../../src/site/features/levels/freshman-view');
   let fr: typeof import('../../../../src/store/levels/freshman');
-  let lists: typeof import('../../../../src/site/features/levels/FreshmanGames');
+  let TeamFreshmanGames: typeof import('../../../../src/site/features/levels/TeamFreshmanGames').default;
+  let gamePage: typeof import('../../../../src/site/features/levels/level-game-view');
+  let FRESHMAN: typeof import('../../../../src/site/features/levels/freshman').FRESHMAN;
   let contestId: string;
   let homeSlug: string;
 
@@ -49,7 +51,9 @@ describe('a level freshman final in basketball', () => {
     vi.resetModules();
     view = await import('../../../../src/site/features/levels/freshman-view');
     fr = await import('../../../../src/store/levels/freshman');
-    lists = await import('../../../../src/site/features/levels/FreshmanGames');
+    TeamFreshmanGames = (await import('../../../../src/site/features/levels/TeamFreshmanGames')).default;
+    gamePage = await import('../../../../src/site/features/levels/level-game-view');
+    FRESHMAN = (await import('../../../../src/site/features/levels/freshman')).FRESHMAN;
     contestId = level.contestId;
     homeSlug = home.slug;
   }, 120_000);
@@ -68,7 +72,7 @@ describe('a level freshman final in basketball', () => {
   });
 
   it('says why on the game’s page, once, and drops the status line that says no source has a score', () => {
-    const model = view.buildFreshmanGameView(fr.getFreshmanGameSlug(contestId)!)!;
+    const model = gamePage.buildLevelGame(FRESHMAN, fr.getFreshmanGameSlug(contestId)!)!;
     expect(model.notes.filter((n) => NOTE.test(n))).toHaveLength(1);
     expect(model.scoreWithheld).toBe(true);
   });
@@ -78,7 +82,7 @@ describe('a level freshman final in basketball', () => {
     expect(section.rows).toHaveLength(1);
     expect(section.rows[0].differsNote).toMatch(NOTE);
     expect([section.played, section.noScore, section.toCome]).toEqual([0, 1, 0]);
-    const html = renderToStaticMarkup(createElement(lists.TeamFreshmanGames, { view: section, slug: homeSlug }));
+    const html = renderToStaticMarkup(createElement(TeamFreshmanGames, { view: section, slug: homeSlug }));
     expect(html.match(/MaxPreps lists this game as a 40-40 final/g)).toHaveLength(1);
   });
 });
@@ -88,9 +92,11 @@ describe('a freshman game whose score is not withheld', () => {
     vi.stubEnv('SCVAL_SPORT', 'soccer');
     vi.resetModules();
     const view = await import('../../../../src/site/features/levels/freshman-view');
+    const { FRESHMAN } = await import('../../../../src/site/features/levels/freshman');
+    const { buildLevelGame, levelGameParams } = await import('../../../../src/site/features/levels/level-game-view');
     const fr = await import('../../../../src/store/levels/freshman');
     // Soccer has ties, so no level final is withheld, whatever the committed file holds.
-    for (const { id } of view.freshmanGameStaticParams()) expect(view.buildFreshmanGameView(id)!.scoreWithheld, id).toBe(false);
+    for (const { id } of levelGameParams(FRESHMAN)) expect(buildLevelGame(FRESHMAN, id)!.scoreWithheld, id).toBe(false);
     for (const team of fr.getFreshmanFile()?.teams ?? []) {
       for (const row of view.buildTeamFreshmanView(team.slug)?.rows ?? []) expect(row.differsNote, row.game.contestId).toBeNull();
     }

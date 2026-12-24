@@ -14,9 +14,10 @@ import { getLeague, isSingleDivision } from '../../../catalog/leagues/leagues';
 import type { DivisionId, LeagueId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
 import { teamJvStanding } from '../levels/jv-standings-view';
-import { buildTeamFreshmanRosterView, buildTeamJvRosterView, type TeamJvRosterView } from '../levels/jv-roster-view';
+import { buildTeamFreshmanRosterView, buildTeamJvRosterView, type LevelRosterView } from '../levels/level-roster-view';
 import { buildTeamJvView, type TeamJvView } from '../levels/jv-view';
-import { buildTeamFreshmanView, type TeamFreshmanView } from '../levels/freshman-view';
+import { buildTeamFreshmanView } from '../levels/freshman-view';
+import type { TeamLevelView } from '../levels/level-list-view';
 import { buildPlayerStatsView, type PlayerStatsView } from './player-stats-view';
 import { buildRosterView, type RosterView } from './roster-view';
 import type { TeamPageView } from './team-view';
@@ -89,14 +90,14 @@ export interface TeamPageParts {
   jv: TeamJvView | null;
   jvStanding: { line: string | null; href: string } | null;
   /** The school's JV roster, or null when no source lists its JV players (the section is left out). */
-  jvRoster: TeamJvRosterView | null;
+  jvRoster: LevelRosterView | null;
   /** The school's freshman games, or null in a build without the level or with none listed (the section is left out). */
-  freshman: TeamFreshmanView | null;
+  freshman: TeamLevelView | null;
   /**
    * The school's freshman roster, or null in a build without the level or when no source lists its freshman players
    * (the section is left out).
    */
-  freshmanRoster: TeamJvRosterView | null;
+  freshmanRoster: LevelRosterView | null;
   playerStats: PlayerStatsView | null;
   /** The roster's players, 0 for an errored roster. */
   rosterCount: number;

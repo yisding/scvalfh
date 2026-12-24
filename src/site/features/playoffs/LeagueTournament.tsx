@@ -11,6 +11,7 @@ import { TeamRowLink } from '../../ui/PinNote';
 import PlaceMark from '../../ui/PlaceMark';
 import SectionHeader from '../../ui/SectionHeader';
 import TeamMonogram from '../../ui/TeamMonogram';
+import YourTeamStar from '../../ui/YourTeamStar';
 
 import Bracket, { type BracketRoundModel, type TieLineModel, type TieModel } from '../../shared/brackets/Bracket';
 import type {
@@ -123,9 +124,7 @@ function SeedsTable({ view, leagueShort }: { view: TournamentView; leagueShort: 
                       <TeamRowLink href={`/teams/${row.team.slug}`} label={rowSentence(row, leagueShort)}>
                         {row.team.shortName}
                       </TeamRowLink>
-                      <span className="sx-pin-note" aria-hidden="true" hidden>
-                        {' Your team '}
-                      </span>
+                      <YourTeamStar silent />
                     </span>
                   </span>
                 </th>

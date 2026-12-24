@@ -6,6 +6,7 @@ import FormStrip, { toFormEntries } from '../../../shared/games/FormStrip';
 import MissingValue from '../../../ui/MissingValue';
 import { TeamRowLink } from '../../../ui/PinNote';
 import TeamMonogram from '../../../ui/TeamMonogram';
+import YourTeamStar from '../../../ui/YourTeamStar';
 import { EM_DASH, signedGd } from '../../../../core/words';
 import { recordString } from '../../../../domain/games/record-words';
 import { findDivision, leagueOfDivision } from '../../../../catalog/leagues/leagues';
@@ -119,10 +120,7 @@ export function StandingsTable(props: StandingsTableProps) {
           <TeamRowLink href={hrefOf(row)} label={rowLabel(row)}>
             {face === 'archive' ? row.team.name : row.team.shortName}
           </TeamRowLink>
-          {/* The star. aria-hidden: the row link's own sentence already starts "Your team." */}
-          <span className="sx-pin-note" aria-hidden="true" hidden>
-            {' Your team '}
-          </span>
+          <YourTeamStar silent />
           {/* Only where the note it points at is printed: a rail table has no notes, so no mark. */}
           {face === 'full' && isFlagged(row, flagged) ? <FlagMark name={row.team.name} /> : null}
         </span>

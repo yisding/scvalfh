@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { gameHref } from '../../../domain/games/game-id';
+import YourTeamStar from '../../ui/YourTeamStar';
 
 import { describeGame, type SideView } from './describe-game';
 
@@ -98,9 +99,7 @@ function Team({
       )}{' '}
       {seed !== null && seed !== undefined ? <span className="sx-seed sx-num">#{seed}</span> : null}
       {side.slug ? (
-        <span className="sx-pin-note" hidden>
-          {' Your team '}
-        </span>
+        <YourTeamStar />
       ) : null}
     </span>
   );

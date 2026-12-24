@@ -1,5 +1,5 @@
 /**
- * The freshman pages' view models (src/site/features/levels/freshman-view.ts) over the committed freshman file of each
+ * The freshman pages' view models (src/site/features/levels/freshman-view.ts, level-game-view.ts over freshman.ts) over the committed freshman file of each
  * sport this run checks (./sport.ts): a team page's section, a day page's block, the /freshman hub,
  * /freshman/<league> and a freshman game's page. Every list is the freshman file's games, never a varsity or JV one,
  * and carries no league chip. Held for any number of games, none included; a build without the level has no freshman
@@ -15,6 +15,8 @@ async function load(sport: SportId) {
   vi.resetModules();
   return {
     view: await import('../../src/site/features/levels/freshman-view'),
+    level: await import('../../src/site/features/levels/freshman'),
+    gamePage: await import('../../src/site/features/levels/level-game-view'),
     fr: await import('../../src/store/levels/freshman'),
     leagues: await import('../../src/catalog/leagues/leagues'),
     teams: await import('../../src/catalog/teams/teams'),
@@ -78,27 +80,28 @@ describe.each(REFRESH_SPORTS)('%s: the freshman views', (sport) => {
   });
 
   it('build every freshman game’s page, titled with the level and saying it counts in no table', () => {
-    const { view, fr } = m;
-    const params = view.freshmanGameStaticParams();
+    const { fr, gamePage } = m;
+    const { FRESHMAN, FRESHMAN_COUNTS_NOTE } = m.level;
+    const params = gamePage.levelGameParams(FRESHMAN);
     expect(params.map((p) => p.id)).toEqual(fr.getFreshmanGameSlugs());
     for (const { id } of params) {
-      const model = view.buildFreshmanGameView(id)!;
+      const model = gamePage.buildLevelGame(FRESHMAN, id)!;
       expect(model.canonical).toBe(`/freshman/game/${id}`);
       expect(model.param).toBe(id);
-      expect(model.notes).toContain(view.FRESHMAN_COUNTS_NOTE);
+      expect(model.notes).toContain(FRESHMAN_COUNTS_NOTE);
       expect(model.dayHref).toMatch(/^\/scores\/\d{4}-\d{2}-\d{2}#freshman$|^\/freshman\//);
-      const title = view.freshmanGameTitle(model);
+      const title = gamePage.levelGameTitle(model);
       for (const side of [model.away, model.home]) {
         if (side.team) expect(title).toContain(`${side.label} freshman`);
       }
     }
-    expect(view.buildFreshmanGameView('not-a-game')).toBeUndefined();
+    expect(gamePage.buildLevelGame(FRESHMAN, 'not-a-game')).toBeUndefined();
   });
 
   it('has no freshman views at all in a build without the level', () => {
     const { view, fr, leagues, teams } = m;
     if (fr.getFreshmanFile() !== null) return;
-    expect(view.freshmanGameStaticParams()).toEqual([]);
+    expect(m.gamePage.levelGameParams(m.level.FRESHMAN)).toEqual([]);
     expect(view.freshmanLeagues(leagues.LEAGUE_IDS)).toEqual([]);
     for (const t of teams.TEAMS) expect(view.buildTeamFreshmanView(t.slug), t.slug).toBeNull();
   });

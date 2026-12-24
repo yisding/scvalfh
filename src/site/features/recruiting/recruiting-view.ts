@@ -16,7 +16,7 @@
  *     nobody for, the rows are those of the school's own list the team page shows (otherRosters `listed`), with
  *     their position as the one fact. After them come
  *     the JV players with a recruiting profile (data/player-accounts.json), each a row of the team page's
- *     JV roster (src/site/features/levels/jv-roster-view.ts), its facts led by "JV", and the JV players a public page ties
+ *     JV roster (src/site/features/levels/level-roster-view.ts), its facts led by "JV", and the JV players a public page ties
  *     to a club (data/<sport>/clubs.json memberships, served as jvAffiliations); a JV row has profile links and a club line, never a
  *     commitment, since commitments are researched for the varsity rosters;
  *   - a player is listed only when one of the three exists for them, and a school or league only
@@ -43,7 +43,7 @@ import { leagueHeading } from '../../../catalog/leagues/leagues';
 import { getEnrichedTeamRoster, getRosterEnrichment, getRosters } from '../../../store/players/rosters';
 import { getJvRoster } from '../../../store/levels/jv-rosters';
 import type { RegionId, TeamSlug } from '../../../model/ids';
-import { buildTeamJvRosterView, type JvRosterRow } from '../levels/jv-roster-view';
+import { buildTeamJvRosterView, type LevelRosterRow } from '../levels/level-roster-view';
 import { buildRosterView, type RosterRow } from '../teams/roster-view';
 
 /** A roster row with something to show here: its commitment, clubs and profiles, as the team page has them. */
@@ -132,7 +132,7 @@ function recruitingRow(row: RosterRow): RecruitingRow {
 }
 
 /** A JV roster row with a profile or a club: "JV" leads its facts, and it has no commitment line. */
-function jvRecruitingRow(row: JvRosterRow): RecruitingRow {
+function jvRecruitingRow(row: LevelRosterRow): RecruitingRow {
   return {
     key: `jv-${row.key}`,
     name: row.name,

@@ -7,7 +7,7 @@ import GameDetails from '../../../src/site/features/game/GameDetails';
 import GameStats from '../../../src/site/features/game/GameStats';
 import { GameSourceLine, ResultFlagConflict, SourceDisagreement } from '../../../src/site/features/game/GameSources';
 import SeasonSeries from '../../../src/site/features/game/SeasonSeries';
-import { VarsityJvGame } from '../../../src/site/features/levels/JvGameSections';
+import VarsityJvGame from '../../../src/site/features/levels/VarsityJvGame';
 import {
   buildGameView,
   gameDescription,

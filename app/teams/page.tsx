@@ -11,6 +11,7 @@ import TeamFinder from '../../src/site/shared/search/TeamFinder';
 import { buildTeamsByRegion } from '../../src/site/features/teams/teams-index-view';
 import SectionHeader from '../../src/site/ui/SectionHeader';
 import TeamMonogram from '../../src/site/ui/TeamMonogram';
+import YourTeamStar from '../../src/site/ui/YourTeamStar';
 import { getCounts, getFetchedAt } from '../../src/store/season/snapshot';
 import { getTeamSearchIndex } from '../../src/store/season/teams';
 import { recordString } from '../../src/domain/games/record-words';
@@ -136,9 +137,7 @@ export default function TeamsPage() {
                               <Link href={`/teams/${team.slug}`} prefetch={false} className="sx-rowlink text-body font-medium">
                                 {team.name}
                               </Link>
-                              <span className="sx-pin-note" hidden>
-                                {' Your team '}
-                              </span>
+                              <YourTeamStar />
                             </span>{' '}
                             {standing.hasReportedResults ? (
                               <span className="sx-num shrink-0 text-body text-ink-2">

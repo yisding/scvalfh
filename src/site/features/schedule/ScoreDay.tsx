@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-import JvDayGames from '../levels/JvDayGames';
 import { buildDayJvView } from '../levels/jv-view';
-import { FreshmanDayGames } from '../levels/FreshmanGames';
+import { FreshmanDayGames, JvDayGames } from '../levels/LevelDayGames';
 import { buildDayFreshmanView } from '../levels/freshman-view';
 import LastUpdated from '../../layout/LastUpdated';
 import PageHeader from '../../layout/PageHeader';

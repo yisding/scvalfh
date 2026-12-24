@@ -7,6 +7,7 @@ import { TeamRowLink } from '../../ui/PinNote';
 import PlaceMark from '../../ui/PlaceMark';
 import SectionHeader from '../../ui/SectionHeader';
 import TeamMonogram from '../../ui/TeamMonogram';
+import YourTeamStar from '../../ui/YourTeamStar';
 import type { JvTableView } from './jv-standings-view';
 import { SECOND_LEVEL } from '../../words/level-words';
 import { LISTS_PLAYERS } from '../../../catalog/sports/current';
@@ -42,7 +43,7 @@ function SlotTeamCell({ name, mascot, host }: { name: string; mascot: string | n
  * no JV place leads anywhere. A division of a multi-division league is headed by a strip. A division
  * without a table says why in one line. How the tables are built is on /about#jv.
  */
-export function JvStandings({ views, multi }: { views: readonly JvTableView[]; multi: boolean }) {
+export default function JvStandings({ views, multi }: { views: readonly JvTableView[]; multi: boolean }) {
   return (
     <div className="sx-two gap-y-5">
       {views.map((view) => (
@@ -102,10 +103,7 @@ function JvTable({ view }: { view: JvTableView }) {
                         <TeamRowLink href={`/teams/${team.slug}#jv`} label={LISTS_PLAYERS ? `${team.name} ${SECOND_LEVEL.short} games and roster` : `${team.name} ${SECOND_LEVEL.short} games`}>
                           {team.shortName}
                         </TeamRowLink>
-                        {/* The star. aria-hidden: the row link's own sentence already starts "Your team." */}
-                        <span className="sx-pin-note" aria-hidden="true" hidden>
-                          {' Your team '}
-                        </span>
+                        <YourTeamStar silent />
                       </span>
                     </span>
                   ) : (
@@ -127,5 +125,3 @@ function JvTable({ view }: { view: JvTableView }) {
     </div>
   );
 }
-
-export default JvStandings;
