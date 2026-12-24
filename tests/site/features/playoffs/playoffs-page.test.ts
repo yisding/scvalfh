@@ -168,7 +168,7 @@ describe('/playoffs (rendered)', () => {
     expect(textOf(card), PAGE).not.toMatch(/\bCCS\b|at-large|automatic qualifier|\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i);
   });
 
-  it('gives the Tournament of Champions its own section, its games first, then the Sunset’s and the LA independents’ own sections', () => {
+  it('/playoffs gives the tournament its own section, its games first, then the Sunset’s and the LA independents’ own sections', () => {
     const text = textOf(html);
     expect(html.match(/id="toc"/g)?.length, PAGE).toBe(1);
     expect(html.match(/id="toc-games"/g)?.length, PAGE).toBe(1);
