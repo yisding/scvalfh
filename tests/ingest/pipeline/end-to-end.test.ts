@@ -1,6 +1,6 @@
 /**
  * The variant overlays (tests/fixtures/corpus/variants/, SPEC §7.3) through the whole step sequence with the real
- * official (steps/official.ts) and si.com (steps/sblive.ts) steps, in process. Each variant names one defect: the run
+ * official (steps/official-step.ts) and si.com (steps/sblive-step.ts) steps, in process. Each variant names one defect: the run
  * never aborts, the league the defect is in takes the state named here, and every other league it fetched stays
  * fresh. What each guard publishes for its league (the reasons, the carried games, the source rows) is tested with
  * stand-in steps in guards.test.ts and run.test.ts; the two variants only the real steps can decide are followed

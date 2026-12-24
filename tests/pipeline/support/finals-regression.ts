@@ -6,8 +6,8 @@
  * (1cc606d9). Run against the corpus, BVAL's Santa Teresa counted finals drop by 3: §7.5 trigger c.
  *
  * Built by running the real pipeline over the corpus plus a temporary overlay that turns those
- * three contests into finals, with the real official (steps/official.ts) and si.com
- * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/ingest/pipeline/guards.test.ts`
+ * three contests into finals, with the real official (steps/official-step.ts) and si.com
+ * (steps/sblive-step.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/ingest/pipeline/guards.test.ts`
  * (the committed file is kept as first written, a four-league snapshot, for the loader's league-added upgrade).
  */
 

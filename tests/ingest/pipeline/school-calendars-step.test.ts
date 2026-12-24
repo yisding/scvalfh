@@ -1,5 +1,5 @@
 /**
- * src/ingest/pipeline/steps/secondary-step.ts, the VNN per-site carry (SPEC §5.3, §7.13): a school calendar
+ * src/ingest/pipeline/steps/school-calendars-step.ts, the VNN per-site carry (SPEC §5.3, §7.13): a school calendar
  * that fails this run keeps the venue and confirmed start time its games had in the previous
  * snapshot, its source row turns stale stamped with when that calendar was last fresh
  * (carriedFromOf follows a row that was itself carried), and the run log says so.

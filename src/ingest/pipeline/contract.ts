@@ -1,7 +1,6 @@
 /**
- * The pipeline contract (SPEC §7.2): resource keys, transports, run arguments, the run context
- * and the step signatures every pipeline module codes against. Types plus `resourcePath` and three
- * error classes; no I/O.
+ * The pipeline contract: resource keys and their corpus paths (`resourcePath`), transports, run arguments, the run
+ * context, the step signatures every pipeline module codes against, and three error classes. No I/O.
  */
 
 import type { Game, OfficialFixture } from '../../model/game';

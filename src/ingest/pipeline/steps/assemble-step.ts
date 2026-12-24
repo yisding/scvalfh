@@ -1,8 +1,14 @@
 /**
- * Step 13 (SPEC §7.4, §7.11): the snapshot, validated by `parseSnapshot` (a schema failure is a run
- * abort: nothing is written), the size and sources budgets (warn here, fail in tests), the
- * `snapshot.meta.json` object with its per-league rows and `commitSummary`, and the run's summary
- * line.
+ * Step 13, assemble: the snapshot and its meta file.
+ *
+ * Reads   everything the run gathered: the state, the tables, the request counts and the fixtures' histories.
+ * Decides each game's URL and the old ones it keeps (`gameUrlsOf`), which contest took over which game
+ *         (`supersededGamesOf`), and the commit summary.
+ * Writes  the snapshot, `snapshot.meta.json` with a row per league, and the run's summary line. The size and `sources`
+ *         budgets warn here and fail in the tests.
+ * Fails   RUN ABORT when `parseSnapshot` rejects the result: nothing is written.
+ *
+ * Held by tests/ingest/pipeline/assemble.test.ts.
  */
 
 import { CCS } from '../../../catalog/leagues/config/sections';

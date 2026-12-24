@@ -36,7 +36,7 @@ export function previousDivisionHealth(previous: Snapshot | null, division: Divi
  * The previous snapshot holds this league's data: it has a health row whose `lastFreshAt` is set
  * (the league was fresh or partial in some earlier run, and a frozen run carries those rows). A row
  * whose `lastFreshAt` is null holds nothing to carry: the row a league gains on load when the file predates it
- * (the EAL in a pre-EAL file, src/domain/snapshot/snapshot-migrate.ts addConfiguredLeagues), or a league no run has read yet.
+ * (the EAL in a pre-EAL file, src/domain/snapshot/migrations/configured-leagues.ts), or a league no run has read yet.
  */
 export function hasPreviousData(previous: Snapshot | null, leagueId: LeagueId): boolean {
   return previousLeagueHealth(previous, leagueId)?.lastFreshAt != null;

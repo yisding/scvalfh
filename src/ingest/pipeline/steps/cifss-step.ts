@@ -1,13 +1,15 @@
 /**
- * Step 11b (docs/DATA-SOURCES.md §1.2a): the cifsshome.org score cross-check. It runs after the
- * guards, so it compares the games the snapshot will publish, and it never changes one: its only
- * output is `Snapshot.cifssCrossCheck` (src/ingest/crosscheck/cifss-crosscheck.ts).
+ * Step 11b, cifss: cifsshome.org's scores beside the ones the snapshot will publish, which is why it runs after the
+ * guards.
  *
- * Every Section our teams play in is read season to date (CIFSS_SECTIONS: one listing each, every
- * page of it), one SourceStatus row per Section. The report is all or nothing, so it never flaps
- * with a single page: unless every Section was read in full, the previous report is carried, keeping
- * only the rows still true of this run's games (`carryCifssCrossCheck`), and a failed Section's row
- * is marked stale. A Section the corpus lacks is 'skipped', which is how an offline run skips it.
+ * Reads   one listing per Section our teams play in, season to date, every page of it (`cifss-scores`).
+ * Decides in src/ingest/crosscheck/cifss-crosscheck.ts: agreements, conflicts, and games only it lists.
+ * Writes  `state.cifssCrossCheck` and a source row per Section. It never changes a game; step 11c weighs the conflicts.
+ * Fails   never the run. The report is all or nothing, so it never flaps with a single page: unless every Section was
+ *         read in full, the previous report is carried with only the rows still true of this run's games, and a failed
+ *         Section's row is stale. A Section the corpus lacks is 'skipped'.
+ *
+ * Held by tests/ingest/pipeline/cifss-step.test.ts.
  */
 
 import { getTeamById, resolveTeam, sideJoinKey, unorderedPairKey } from '../../../catalog/teams/teams';

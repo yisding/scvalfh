@@ -5,7 +5,7 @@
  * kind is one entry below (plus its key and corpus path in src/ingest/pipeline/contract.ts), and a kind
  * without an entry is a compile error.
  *
- * The corpus path stays in contract.ts (resourcePath), which must not load lib/sources at runtime.
+ * The corpus path stays in contract.ts (resourcePath), which must not load src/ingest/sources at runtime.
  */
 
 import { requireCcs, sdsBracketSheetCsvUrl } from '../../catalog/leagues/config/sections';
@@ -71,7 +71,7 @@ function teamOrThrow(slug: TeamSlug) {
 /**
  * A division's MaxPreps league id, or a throw for a division MaxPreps publishes no table for (the
  * San Diego Section's Valley division: src/catalog/leagues/config/field-hockey/north-county.ts sets maxprepsLeagueId null, DESIGN-socal §2.1.7).
- * Steps 03 and 04 never build a key for such a division (league-meta.ts and reported.ts skip it with
+ * Steps 03 and 04 never build a key for such a division (league-meta-step.ts and reported-step.ts skip it with
  * no request), so reaching this throw is a pipeline bug, and it surfaces before any request instead
  * of as a GET of `/leagues/null/v1`.
  */

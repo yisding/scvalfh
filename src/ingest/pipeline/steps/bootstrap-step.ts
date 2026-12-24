@@ -1,8 +1,14 @@
 /**
- * Step 02 (SPEC §7.4): the season bootstrap. The MaxPreps field hockey page's `sportSeasonId` and
- * `allSeasonId` must equal config; a genuine MISMATCH is a run abort (a half-migrated season is
- * never published). Not being able to READ the page is not evidence the season changed: a read
- * error only warns, and a corpus without the page records the row as skipped.
+ * Step 02, bootstrap: that MaxPreps is still in the season this build is for.
+ *
+ * Reads   the sport's MaxPreps page (`maxpreps-bootstrap`): its `sportSeasonId` and `allSeasonId`.
+ * Decides that both equal config.
+ * Writes  its source row.
+ * Fails   RUN ABORT on a genuine mismatch, since a half-migrated season is never published. A page that cannot be read
+ *         is no evidence that the season changed: a read error only warns, and a corpus without the page records the
+ *         row as skipped.
+ *
+ * Held by tests/ingest/pipeline/run.test.ts.
  */
 
 import { ALL_SEASON_ID, BOOTSTRAP_URL, HUB_SPORT_SEASON_ID } from '../../../catalog/sports/current-season';

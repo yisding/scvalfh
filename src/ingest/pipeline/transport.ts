@@ -1,28 +1,13 @@
 /**
- * Transports (SPEC §7.3): where a pipeline step's raw bytes come from.
- *
- *  - LiveTransport      the network, through the frozen live resource map only (below, held as the
- *                       RESOURCES table of src/ingest/pipeline/resources.ts);
- *  - FixtureTransport   a manifest-driven corpus (src/ingest/pipeline/corpus.ts) with variant overlays;
- *  - RecordingTransport wraps another transport and writes every response into a new corpus;
- *  - MeteredTransport   wraps any of them: counts requests per host and logs every MaxPreps URL as
- *                       `maxpreps GET <url>` (so the 128-request budget and the never-requested
- *                       Mission league id can be grepped from a run log, live or offline).
- *
- * Live resource map (frozen at the end of Stage A):
- *   maxpreps-*            maxprepsLeagueMetaUrl / maxprepsStandingsUrl / maxprepsScheduleUrl (src/ingest/sources/maxpreps/requests.ts) → MaxPrepsClient.raw (its gate, retries, UA)
- *   scval-pdf-text        scvalScheduleUrl(d) (config official.scheduleUrl) → HttpClient.bytes → pdfToText
- *   scval-standings-index SCVAL_STANDINGS_INDEX → HttpClient.text
- *   official-revision     getDivision(d).official.revisionCheckUrl (bundled only) → bytes → sha256 hex
- *   official-text         googleDocTextUrl(official.scheduleUrl) (bundled BVAL only) → HttpClient.text
- *   official-changes      getLeague(l).officialChanges.url → text → officialChanges cell → sha256 hex
- *   sblive-*              sbliveScoresUrl(date) / the registry's si.com team page → HttpClient(SBLIVE_HTTP_OPTIONS)
- *   vnn-ics               vnnIcsUrl(VNN_SITE_IDS[team].siteId) → HttpClient.text
- *   ccs-ical, ccs-bracket CCS_ICAL_URL, CCS.bracketUrl → HttpClient.text
- *   tournament-bracket    the key's own url (a game's `bracket.url`, a maxpreps.com/tournament/ page) → HttpClient.text
- *   tournament-divisions  tournamentDivisionsUrl(tournament, sport season) (MaxPreps' select page) → HttpClient.text
- *   cifss-scores          cifssListingUrl(section, season start → through, page) → HttpClient.text
- *   sds-bracket-sheet     sdsBracketSheetCsvUrl(division) (the Section's bracket sheet, one tab as CSV) → HttpClient.text
+ * Transports: where a pipeline step's raw bytes come from.
+ *  - LiveTransport: the network, through the live resource table only (./resources.ts: each kind of resource's address,
+ *    request budget and way of fetching). Nothing else is ever requested.
+ *  - FixtureTransport: a manifest-driven corpus (./corpus.ts) with variant overlays.
+ *  - RecordingTransport: wraps another transport and writes every response into a new corpus.
+ *  - MeteredTransport: wraps any of them, counts requests per host and logs every MaxPreps URL as `maxpreps GET <url>`,
+ *    so the 128-request budget and the never-requested Mission league id can be grepped from a run log, live or
+ *    offline.
+ * Held by tests/ingest/pipeline/transport.test.ts.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -1,22 +1,19 @@
 /**
- * Step 09, third part (after VNN and CCS): the San Diego Section's bracket sheet, the results of the Section's
- * playoff games MaxPreps lacks (src/ingest/sources/sds-bracket-sheet.ts reads a tab, src/ingest/crosscheck/sds-sheet-results.ts
- * decides the results; MaxPreps stays primary).
+ * Step 09, bracket sheet: the San Diego Section's own sheet, for the playoff games MaxPreps lacks. MaxPreps stays
+ * primary.
  *
- * One request per division tab (three), from the playoffs' first day (the config's window, Nov 2), while a San
- * Diego league is in the run and data/field-hockey/sds-brackets-2026.json has its brackets. PER TAB carry-forward: a tab not
- * read this run (the gate, `--leagues` without a San Diego league, not in the corpus, a failed request, a tab
- * whose title is not its division's) keeps the results the previous run published from it, read from the sheet's
- * claims (src/ingest/claims/sources/sds-sheet-claims.ts: the rows as the previous publication's games showed them), so a failed
- * read never takes a result off the site; a tab read with a warning (a column the parser could not place) keeps the
- * previous results for the pairs it did not read. The sheet's games with no score yet give the times MaxPreps lacks
- * and list the games it has not posted (src/ingest/crosscheck/sds-sheet-results.ts rules 4-5). Every tab is a source row
- * ('ok' with its result count, else 'skipped' / 'error' / 'stale').
+ * Reads   one tab per division (three) from the playoffs' first day, while a San Diego league is in the run and the
+ *         brackets file has its brackets (src/ingest/sources/sds-bracket-sheet.ts).
+ * Decides in src/ingest/crosscheck/sds-sheet-results.ts: the results to publish, the start times MaxPreps lacks (rules
+ *         4-5), and the games it has not posted, each on a fixture created from its row's claim (`cifsds:`).
+ * Writes  its decisions by contest, the games created and a source row per tab.
+ * Fails   never the run. PER TAB carry: a tab not read, or whose title is not its division's, keeps the results the
+ *         last publication took from it, read from the sheet's claims; a tab read with a warning (a column the parser
+ *         could not place) keeps them for the pairs it did not read. So a failed read never takes a result off the
+ *         site.
  *
- * MATCH is decideSdsSheet over this run's games; each decision is applied to its game, and a game only the sheet has
- * (`cifsds:`) is published on a fixture created from its row's claim. Runs before step 10, so the games it adds are
- * classified as every other game is (src/domain/games/classify.ts tags a game between two San Diego teams from Nov 2
- * 'section-playoffs').
+ * Runs before step 10, so the games it adds are classified as every other. Held by
+ * tests/ingest/crosscheck/sds-sheet-results.test.ts.
  */
 
 import { SDS_BRACKET_SHEET_URL } from '../../../catalog/leagues/config/sections';

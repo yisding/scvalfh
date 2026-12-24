@@ -1,13 +1,10 @@
 /**
- * The pipeline's first stage (src/ingest/pipeline/run.ts, stage `primary`): the steps that read the build's primary
- * source (src/catalog/sports/shape.ts PrimarySourceId) and start the view from it. Every later stage (the league
- * schedules, si.com, the school calendars, the bracket sheet, classification, the guards, the results) reads what this
- * stage published, whatever the source was.
- *
- *  - 'maxpreps' (every high school build): steps 02-06, the season bootstrap, the league metas, the reported tables,
- *    the team schedule feeds and their normalization (lib/pipeline/steps/{bootstrap,league-meta,reported,schedules,
- *    normalize}.ts).
- *  - 'teamsideline' (the VAL): the league's own schedule page (src/ingest/pipeline/steps/teamsideline-step.ts).
+ * The pipeline's first stage: the steps that read the build's primary source (src/catalog/sports/shape.ts
+ * PrimarySourceId) and start the view from it. Every later stage reads what this one published, whatever the source
+ * was.
+ *  - 'maxpreps' (every high school build): steps 02-06,
+ *    ./steps/{bootstrap,league-meta,reported,schedules,normalize}-step.ts.
+ *  - 'teamsideline' (the VAL): the league's own schedule page, ./steps/teamsideline-step.ts.
  */
 
 import { PRIMARY_SOURCE } from '../../catalog/sports/current';

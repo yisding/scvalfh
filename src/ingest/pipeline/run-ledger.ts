@@ -1,14 +1,11 @@
 /**
- * The run ledgers: what one refresh records about itself. (The editor's hand-kept corrections are another ledger,
- * src/domain/corrections/ledger.ts.)
- *
- *  - SourceLedger every SourceStatus row, returned in one fixed order however the steps interleaved their requests, so
- *                   the committed `sources` list never reorders between runs;
- *  - LeagueLedger one state per configured league, moving only towards worse (fresh → partial → degraded → frozen),
- *    with
- *                   its reason sentences;
- *  - DroppedLedger  the contests removed on purpose, one row per (contestId, reason).
- *
+ * The run ledgers: what one refresh records about itself. (The corrections ledger, src/domain/corrections/, is another
+ * thing: what this site has decided by hand about a game.)
+ *  - SourceLedger: every SourceStatus row, returned in one fixed order however the steps interleaved their requests, so
+ *    the committed `sources` list never reorders between runs.
+ *  - LeagueLedger: one state per configured league, moving only towards worse (fresh, partial, degraded, frozen), with
+ *    its reason sentences.
+ *  - DroppedLedger: the contests removed on purpose, one row per (contestId, reason).
  * Held by tests/ingest/pipeline/run-ledger.test.ts.
  */
 

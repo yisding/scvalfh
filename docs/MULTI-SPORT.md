@@ -185,7 +185,7 @@ rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no s
      instances under `lib/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
-     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/snapshot-migrate.ts`), and
+     under the old name is renamed on load (`renameChampionshipFlag`, `src/domain/snapshot/migrations/championship-flag.ts`), and
      each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
@@ -377,7 +377,7 @@ with its season already played, so the postseason code ran on real results the d
 - **The brackets, one per division (2026-11-14).** MaxPreps' tournament pages are server HTML that carries a
   whole bracket (every matchup, seed, result, and the ids that join one game to the next), so a build that names
   no CCS division of its own (`CCS.ccsDivisions` empty) reads them whole: `src/ingest/sources/maxpreps/tournament.ts`
-  parses a page, step 09 (`src/ingest/pipeline/steps/secondary-step.ts` `stepBrackets`) stores every CCS division from the
+  parses a page, step 09 (`src/ingest/pipeline/steps/brackets-step.ts` `stepBrackets`) stores every CCS division from the
   tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
   (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
   as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs

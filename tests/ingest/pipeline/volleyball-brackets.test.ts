@@ -1,5 +1,5 @@
 /**
- * Step 09's published brackets (src/ingest/pipeline/steps/secondary-step.ts stepBrackets) on the volleyball corpus
+ * Step 09's published brackets (src/ingest/pipeline/steps/brackets-step.ts stepBrackets) on the volleyball corpus
  * (tests/fixtures/corpus/volleyball-2026-11-14): the CCS divisions from the tournament page the bracket poll reads,
  * every CIF State division (the pages our games name, then the championship's division list), and the previous snapshot's copy of
  * any bracket a run could not read. A volleyball build (requireCcs().ccsDivisions is empty), so this file sets the switch

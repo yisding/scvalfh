@@ -192,7 +192,7 @@ describe('trigger c: finals regression', () => {
   });
 
   it.runIf(process.env.B1_REBUILD_VARIANTS === '1')('rebuilds finals-regression/previous-snapshot.json', async () => {
-    // Built with the real official (steps/official.ts) and si.com (steps/sblive.ts) steps. The committed file is
+    // Built with the real official (steps/official-step.ts) and si.com (steps/sblive-step.ts) steps. The committed file is
     // frozen as a four-league v2 snapshot (written before the EAL was added): it exercises loadSnapshot's
     // league-added upgrade, so it is not rebuilt for later config changes.
     const { stepOfficial } = await import('../../../src/ingest/pipeline/steps/official-step');

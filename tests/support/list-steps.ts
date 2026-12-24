@@ -14,7 +14,8 @@ import { applyOfficialDecision, type OfficialDecision } from '../../src/ingest/o
 import type { PipelineContext } from '../../src/ingest/pipeline/context';
 import type { RunContext, SecondaryStepResult } from '../../src/ingest/pipeline/contract';
 import { logClassification } from '../../src/ingest/pipeline/steps/classify-step';
-import { stepCcsBrackets, stepVnn } from '../../src/ingest/pipeline/steps/secondary-step';
+import { stepCcsBrackets } from '../../src/ingest/pipeline/steps/ccs-step';
+import { stepVnn } from '../../src/ingest/pipeline/steps/school-calendars-step';
 import { stepSdsSheet } from '../../src/ingest/pipeline/steps/sds-sheet-step';
 import { settleLevelFinal } from '../../src/domain/postseason/tied-final';
 import {

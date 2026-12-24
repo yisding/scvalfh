@@ -32,7 +32,7 @@ export function boxEvidenceOnDisk(): BoxEvidence | undefined {
  * The previous snapshot at `file` through loadSnapshot (an older file brought up to the current config).
  *
  * null, and the run starts from nothing, when there is no file, or when the file is another season's: the first run
- * after the season object changes (lib/sports/<sport>.ts `year`) finds the finished season's snapshot there, and none
+ * after the season object changes (src/catalog/sports/<sport>.ts `year`) finds the finished season's snapshot there, and none
  * of it is this season's to carry or to compare with.
  *
  * A file of this season that cannot be loaded stops the run (RunAbort, so nothing is written and the file stays): a

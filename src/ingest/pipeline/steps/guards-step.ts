@@ -1,26 +1,21 @@
 /**
- * Step 11 (SPEC §7.4, §7.5, §7.10): league freeze guards and the systemic run abort.
+ * Step 11, guards: whether each league's games, and the run's, are fit to publish.
  *
- *  (d) a league not in `args.leagues` is frozen before anything is fetched (markLeaguesNotInRun);
- *  (a) a mismatched division meta and (b) ≥50% failed team feeds were recorded by steps 03 and 05;
- *  (c) finals regression, here: counted finals in a division dropped by ≥3 against
- *      `previous.leagueHealth` → frozen (1-2 → published, each vanished contestId named in a warning
- *      and in the reasons), unless the league is in `--accept-regression`.
+ * Reads   the classified games, the feeds, and the previous snapshot's games and league health.
+ * Decides LEAGUE FREEZE: (d) a league not in `--leagues` is frozen before anything is fetched; (a) a mismatched meta
+ *         and (b) half its feeds failing were recorded by steps 03 and 05; (c) here, a division that lost 3 or more
+ *         counted finals, unless `--accept-regression` names its league. A loss of 1 or 2 is published, each vanished
+ *         contest named in a warning and in the reasons.
+ * Writes  a frozen league's games as last published (the view's `frozen` decisions) with its unmatched fixtures, each
+ *         division's `classification`, and the league states.
+ * Fails   RUN ABORT on a systemic outage: fewer than 80% of the previous snapshot's games, 60% or more of the feeds
+ *         attempted failing, or every league in the run frozen.
  *
- * A frozen league WITH previous data gets its intra-league games (both sides in the league) and its
- * unmatched official fixtures from the previous snapshot — the games re-run through classifyGames
- * with THAT league's previous degraded set, and its DivisionHealth.classification copied from the
- * previous health, so the snapshot's countsFor refinement holds per league. Those games are the
- * view's `frozen` decisions (src/ingest/claims/view.ts): a publication rule that reads the previous
- * snapshot, not claims. Its contests keep the MaxPreps claims the run read, not this run's rows,
- * so the claims file holds a MaxPreps claim for every contest the league publishes. With NO
- * previous data: (a)/(d) publish no intra-league games for it; (b)/(c) were recorded as
- * 'degraded' instead and publish the fresh rows. A run given the claims file alone (no previous
- * snapshot) keeps a frozen league's games as carried from the claims, which are the last
- * publication's.
- *
- * Systemic outage (run abort, nothing written): published games < 80% of the previous snapshot's,
- * OR ≥60% of the feeds attempted this run failed, OR every league in the run ended frozen.
+ * A freeze reads the previous snapshot, not claims: it is a publication rule. The league's games are classified again
+ * with ITS previous degraded set, so `countsFor` holds per league, and its contests keep a MaxPreps claim. With no
+ * previous data, (a) and (d) publish no games between its members, and (b) and (c) are 'degraded' instead and publish
+ * the fresh rows. A run given the claims file alone keeps the games carried from the claims. Held by
+ * tests/ingest/pipeline/guards.test.ts.
  */
 
 import type { LeagueConfig } from '../../../catalog/leagues/config/shape';

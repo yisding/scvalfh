@@ -319,7 +319,7 @@ describe('the section shootout and level games', () => {
     for (const g of games) {
       expect(g.decider, `src/ingest/sources/maxpreps/games.ts: ${g.contestId}`).toBe('SO');
       // MaxPreps stores no tally. One is recorded only where a second source's score is the level score with the
-      // tally added (src/domain/results/result.ts unfoldShootout), and then the game says which source.
+      // tally added (src/domain/results/shootout-tally.ts unfoldShootout), and then the game says which source.
       expect(g.shootout === null, `src/domain/results/result.ts: a tally needs its source: ${g.contestId}`).toBe(
         g.provenance.shootoutSource === undefined && g.provenance.resultCorrection === undefined,
       );

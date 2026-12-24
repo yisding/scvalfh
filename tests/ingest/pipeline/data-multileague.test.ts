@@ -238,7 +238,7 @@ describe('with si.com (the cron default): D2 fills exactly three PCAL games', ()
     const filled = snapshot.games.filter((g) => g.provenance.scores === 'sblive');
     expect(
       filled.map((g) => `${g.contestId} ${g.status} ${g.away.slug} ${g.away.score} @ ${g.home.slug} ${g.home.score} counts ${g.countsFor} ${g.provenance.backfill?.rule}`),
-      'src/ingest/crosscheck/backfill.ts applyBackfill (classified by src/domain/games/classify.ts)',
+      'src/ingest/crosscheck/backfill/apply.ts applyBackfillDecision (classified by src/domain/games/classify.ts)',
     ).toEqual([
       'sblive:6541425 final greenfield 0 @ santa-catalina 1 counts pcal absent-fixture',
       'f06f9d76-c8a1-4358-b7a9-1c97c2d686f0 final carmel 0 @ stevenson 9 counts pcal score-pending',

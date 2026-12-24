@@ -16,7 +16,7 @@ import { decisionsFromSbliveStep, type SbliveStageDecisions } from '../claims/so
 import { carryCrossCheck } from '../crosscheck/sblive-crosscheck';
 import type { PipelineContext } from './context';
 import { RunAbort, type OfficialStep, type OfficialStepResult, type SbliveStep, type SbliveStepResult } from './contract';
-import { notAppliedReason } from './steps/official-step';
+import { notAppliedReason } from './steps/official/reasons';
 
 export async function runOfficial(
   ctx: PipelineContext,

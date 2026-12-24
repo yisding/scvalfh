@@ -46,7 +46,8 @@ import { logClassification } from './steps/classify-step';
 import { applyFrozenLeagues, checkFinalsRegression, checkSystemic, fillClassification, markLeaguesNotInRun } from './steps/guards-step';
 import { decideResults, logResults } from './steps/results-step';
 import { stepSdsSheet } from './steps/sds-sheet-step';
-import { stepCcsBrackets, stepVnn } from './steps/secondary-step';
+import { stepCcsBrackets } from './steps/ccs-step';
+import { stepVnn } from './steps/school-calendars-step';
 import { stepStandings } from './steps/standings-step';
 import { MeteredTransport, type RequestCounts } from './transport';
 

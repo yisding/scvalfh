@@ -1,10 +1,14 @@
 /**
- * Step 03 (SPEC §7.4, §7.5 trigger a): one league metadata read per configured division of every
- * league in the run that MaxPreps publishes a table for (a division with `maxprepsLeagueId: null` is
- * skipped with no request, NO_MAXPREPS_TABLE_REASON). Asserts `sportSeasonId`, `year` AND `sectionId === section.maxprepsSectionId`;
- * a mismatch FREEZES that league (its rows from a mismatched season are never published), never the
- * run. A canonical URL slug that differs from config only warns. A read error records the
- * division's meta as 'error' and nothing else.
+ * Step 03, metas: that each division's MaxPreps table is this season's, of this section.
+ *
+ * Reads   one league metadata document per configured division of every league in the run. A division MaxPreps has no
+ *         table for (`maxprepsLeagueId: null`) is skipped with no request.
+ * Decides that `sportSeasonId`, `year` and `sectionId` are config's. A URL slug that differs from config's only warns.
+ * Writes  `state.divisions[].meta` and a source row per division.
+ * Fails   LEAGUE FREEZE (a) on a mismatch: rows from another season are never published. A read error marks the
+ *         division's meta 'error' and nothing else.
+ *
+ * Held by tests/ingest/pipeline/run.test.ts and guards.test.ts.
  */
 
 import { z } from 'zod';

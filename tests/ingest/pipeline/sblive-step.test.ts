@@ -7,7 +7,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { FixtureMissing, TransportError, resourcePath, type ResourceKey, type RunContext } from '../../../src/ingest/pipeline/contract';
-import { scoreboardDates, stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import { stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import { scoreboardDates } from '../../../src/ingest/pipeline/steps/sblive/scoreboards';
 import type { Snapshot } from '../../../src/model/snapshot';
 import type { SourceStatus } from '../../../src/model/run-report';
 import { game } from '../../support/game-builder';

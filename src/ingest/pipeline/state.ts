@@ -47,7 +47,7 @@ export interface RunState {
   sbliveCrossCheck: SbliveCrossCheck | undefined;
   /** Step 11b's cifsshome.org report (undefined: none this run and none to carry). */
   cifssCrossCheck: CifssCrossCheck | undefined;
-  /** The CCS calendar and the published brackets (steps/secondary-step.ts). */
+  /** The CCS calendar and the published brackets (steps/ccs-step.ts). */
   secondary: Omit<SecondaryStepResult, 'games'>;
   /** DivisionHealth.classification per division (a frozen league's is copied from the previous health). */
   classification: Map<DivisionId, DivisionHealth['classification']>;

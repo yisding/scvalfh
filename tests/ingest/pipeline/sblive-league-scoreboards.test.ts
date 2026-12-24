@@ -9,7 +9,12 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { leagueScoreboardPlan, SBLIVE_LEAGUE_SCOREBOARD_CAP, SBLIVE_LEAGUE_SCOREBOARD_FAILURES, stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import { stepSblive } from '../../../src/ingest/pipeline/steps/sblive-step';
+import {
+  leagueScoreboardPlan,
+  SBLIVE_LEAGUE_SCOREBOARD_CAP,
+  SBLIVE_LEAGUE_SCOREBOARD_FAILURES,
+} from '../../../src/ingest/pipeline/steps/sblive/scoreboards';
 import { stepOfficial } from '../../../src/ingest/pipeline/steps/official-step';
 import { getLeague } from '../../../src/catalog/leagues/leagues';
 import { parseLeagueScoresPage, parseScoresDay } from '../../../src/ingest/sources/sblive/games';

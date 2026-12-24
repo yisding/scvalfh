@@ -1,17 +1,18 @@
 /**
- * Step 11c: every final's recorded result (src/domain/results/result.ts `finalizeResult`), after the last step that can
- * bring evidence about a game (the cifsshome.org cross-check) and before the standings count it. Logs each game whose
- * score, winner or tally this step changed. The box-score evidence is the player-stats file's on disk (a live run; a
- * corpus run has none, so its output depends on the corpus alone). The file is the previous player-stats fetch, so a
- * box score entered since reaches the stored record a run later; the site reads the current one when it loads the
- * snapshot (src/store/season/snapshot.ts).
+ * Step 11c, results: every final's recorded result, after the last step that can bring evidence about a game and before
+ * the standings count it.
  *
- * The stage's cross-game decisions are taken here over the view through the guards: the ledger's checks against the
- * games (a fixture whose linked contest is not the game it states is reported, never applied), and the editor's
- * listings no feed lists (decideAddedGames). The run adds those to the view, re-sorted by date then id when any is
- * added, hands each fixture its cifss and box evidence from the claims that hold it (src/ingest/claims/sources/cifss-claims.ts,
- * box.ts), and resolves the view through stage `results`, which is finalizeResult with the editor's result
- * corrections (src/ingest/claims/resolve.ts).
+ * Reads   the games through the guards, the corrections ledger (as the editor's claims), and the cifsshome.org and
+ *         box-score evidence the claims hold.
+ * Decides here: which of the ledger's listings to add, as no feed lists them. Per game, in
+ *         src/ingest/claims/resolve.ts: `finalizeResult` (src/domain/results/result.ts) with the ledger's results.
+ * Writes  the added games, a warning for each ledger fixture whose linked contest is not the game it states (reported,
+ *         never applied), and a log line per game whose score, winner or tally moved.
+ *
+ * The box scores are the player-stats file's on disk, so one entered since that file was fetched reaches the stored
+ * record a run later; the site reads the current file when it loads the snapshot (src/store/season/snapshot.ts). A
+ * corpus run has none, so its output depends on the corpus alone. Held by tests/site/shared/games/results.test.ts and
+ * tests/ingest/claims/.
  */
 
 import type { EditorView } from '../../claims/editor';
