@@ -5,8 +5,9 @@ import { FESTIVAL_EVENTS, placementNouns } from '../../../../domain/tournaments/
 import ResultChip from '../../../shared/games/ResultChip';
 import FollowButton from './FollowButton';
 import { NowOrNext } from './LiveWords';
-import type { SideModel, TeamCardModel } from './event-model';
-import type { QualifyModel } from './qualify-view';
+import type { SideModel } from './model/sides';
+import type { TeamCardModel } from './model/team-card';
+import type { QualifyModel } from './model/qualify-model';
 
 /**
  * One team at a glance (DESIGN §35 §6), for the hub's "Your teams" and "California teams": its name (the team

@@ -4,8 +4,8 @@
  * it. A club with few games, or one starting from last season alone, is as unsure as it should be.
  */
 
-import type { RatingAge } from '../../domain/club-rating/rated-events';
-import { RATING_AGES } from '../../domain/club-rating/rated-events';
+import type { RatingAge } from '../../domain/club-rating/rated-event';
+import { RATING_AGES } from '../../domain/club-rating/rated-event';
 import type { SeasonPriors } from './equations';
 import { design, marginsOf, system } from './equations';
 import type { ClubResult } from './fit';

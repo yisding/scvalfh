@@ -11,7 +11,11 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { buildFestivalModel, festivalModel, poolTable } from '../../../../src/site/features/tournaments/event/event-model';
+import {
+  buildEventModel,
+  eventModel,
+} from '../../../../src/site/features/tournaments/event/model/build-model';
+import { poolTable } from '../../../../src/site/features/tournaments/event/model/pools';
 import {
   festivalClubOfTeam,
   festivalClubs,
@@ -219,7 +223,7 @@ describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
   });
 
   it('never shares a rank between neighbours a head-to-head result separates', () => {
-    const m = festivalModel('shootingstar');
+    const m = eventModel('shootingstar');
     for (const d of FILE.divisions) {
       for (const p of d.pools) {
         const rows = poolTable(m, p.id).rows;
@@ -311,7 +315,7 @@ describe('head-to-head counts only the two teams’ own games (review, 2026-11-2
         g.score = null;
       }
     }
-    const m = buildFestivalModel(f, { clubs: festivalClubs('shootingstar'), clubOfTeam: festivalClubOfTeam('shootingstar') }, FESTIVAL_EVENTS.shootingstar);
+    const m = buildEventModel(f, { clubs: festivalClubs('shootingstar'), clubOfTeam: festivalClubOfTeam('shootingstar') }, FESTIVAL_EVENTS.shootingstar);
     const rows = poolTable(m, pool.id).rows;
     expect(rows.slice(0, 2).map((r) => [r.rank, r.tied])).toEqual([
       [1, true],

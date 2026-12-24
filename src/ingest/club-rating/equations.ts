@@ -6,7 +6,7 @@
  * the club's depth expects (lift), a held-back 7v7 side's below its club's level (§70.3), and the rest toward 0.
  */
 
-import type { GameAge, RatingAge } from '../../domain/club-rating/rated-events';
+import type { GameAge, RatingAge } from '../../domain/club-rating/rated-event';
 import type { Showing } from './depth';
 import { lift } from './depth';
 import type { RatedGame } from './games';

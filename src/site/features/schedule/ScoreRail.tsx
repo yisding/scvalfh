@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-import { getLeagueSummaries, type LeagueSummary } from '../../../store/season/leagues';
+import { getLeagueSummaries } from '../../../store/season/leagues';
+import type { LeagueSummary } from '../../../store/season/leagues';
 import { getStandings } from '../../../store/season/standings';
 import { getTeams } from '../../../store/season/teams';
 import { isPlayoffPictureReady } from '../../../store/season/postseason';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { standingsLabel } from '../../../catalog/leagues/league-names';
-import { buildOverviewDivision } from '../standings/standings-view';
 import StandingsTable from '../standings/standings-table/StandingsTable';
 import SectionHeader from '../../ui/SectionHeader';
-
 import { LeagueFact } from './MyTeamLine';
+import { buildOverviewDivision } from '../standings/overview-view';
 
 /**
  * The Scores page's rail (DESIGN §33): standings beside the games, level with the date bar from

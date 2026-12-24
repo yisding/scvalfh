@@ -16,6 +16,7 @@ import { renderAsync } from '../../../support/render-async';
 import { NCVA_EVENTS } from '../../../../src/domain/club-season/ncva-events';
 import { loadNcvaEvent } from '../../../../src/domain/club-season/ncva-event-schema';
 import { pacificDay } from '../../../../src/domain/club-season/ncva-event-schema';
+import { leagueViews } from '../../../support/club-league-views';
 
 type Ncva = typeof import('../../../../src/store/club-season/ncva');
 type Entry = import('../../../../src/domain/club-season/ncva-event-files').NcvaEventEntry;
@@ -53,7 +54,7 @@ async function withEntries(make: (ncva: Ncva) => Entry[]) {
   }));
   return {
     list,
-    view: await import('../../../../src/site/features/club-season/league-view'),
+    view: await leagueViews(),
     round: await import('../../../../src/site/features/club-season/pages/RoundPage'),
     team: await import('../../../../src/site/features/club-season/pages/TeamSeasonPage'),
     age: await import('../../../../src/site/features/club-season/pages/AgeGroupPage'),
@@ -74,9 +75,10 @@ describe('the day pages and the hub with results withheld', () => {
     ]);
     return {
       ...w,
-      hub: await import('../../../../src/site/features/club-season/hub-view'),
+      hub: await import('../../../../src/site/features/club-season/league/hub-view'),
+      yours: await import('../../../../src/site/features/club-season/league/your-teams-view'),
       hubParts: await import('../../../../src/site/features/club-season/league/HubParts'),
-      day: await import('../../../../src/site/features/club-season/day-view'),
+      day: await import('../../../../src/site/features/club-season/league/day-view'),
       dayPage: await import('../../../../src/site/features/club-season/pages/DayPage'),
       yourTeams: await import('../../../../src/site/features/club-season/pages/YourTeamsPage'),
     };
@@ -108,7 +110,7 @@ describe('the day pages and the hub with results withheld', () => {
       expect(t).not.toContain(heading);
     }
     // A card gives no place or standing in any wording: it has the fields of its team page's head and a day, nothing else.
-    const cards = w.hub.hubFollow(w.list).cards;
+    const cards = w.yours.hubFollow(w.list).cards;
     expect(cards.length).toBeGreaterThan(0);
     for (const c of cards) expect(Object.keys(c).sort()).toEqual(['day', 'entry', 'facts', 'former', 'href', 'name', 'slug']);
     const yours = await renderAsync(createElement(w.yourTeams.YourTeamsPage));
@@ -129,7 +131,7 @@ describe('the day pages and the hub with results withheld', () => {
     expect(text).not.toContain('/day/');
     expect(textOf(text)).toContain('the NCVA had not made this league’s results public');
     expect(textOf(text)).not.toMatch(/\b\d+(st|nd|rd|th)\b|Final standings|Next day|Day of play|Most recent day|Last day/);
-    expect(w.hub.hubFollow(w.list).cards.every((c) => c.day === null)).toBe(true);
+    expect(w.yours.hubFollow(w.list).cards.every((c) => c.day === null)).toBe(true);
   }, 120_000);
 
   it('says neither finished nor anything ahead when the last day’s rounds are withheld (a league that is past its shown days)', async () => {

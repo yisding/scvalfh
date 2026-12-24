@@ -8,8 +8,8 @@
  * club claims is a club of its own, rated and never ranked.
  */
 
-import type { DivisionKind, GameAge, GameRole } from '../../domain/club-rating/rated-events';
-import { OPEN_AGES } from '../../domain/club-rating/rated-events';
+import type { DivisionKind, GameAge, GameRole } from '../../domain/club-rating/rated-event';
+import { OPEN_AGES } from '../../domain/club-rating/rated-event';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 import type { RatingParams } from './params';

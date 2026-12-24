@@ -252,7 +252,6 @@ function norm(s: string): string {
     .toLowerCase();
 }
 
-
 /** At most one letter added, dropped or changed: "emery"/"emry", "molly"/"moll". */
 function oneEditApart(a: string, b: string): boolean {
   if (a === b) return true;

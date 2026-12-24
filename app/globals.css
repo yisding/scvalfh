@@ -673,7 +673,7 @@
   .sx-section:first-child, .sx-section[data-first] { margin-top: 1.25rem; }
   /* The home page's festival notice, once the reader's clock is past its window: the festival head script stamps
      data-fest-over (src/site/features/tournaments/event/event-follow-script.ts), so the notice comes down without waiting for a build
-     (src/site/features/home/FestivalNotice.tsx, DESIGN §35.3). */
+     (src/site/features/home/EventNotice.tsx, DESIGN §35.3). */
   html[data-fest-over] [data-festival-notice] { display: none; }
   /* A tournament game in progress (src/site/features/tournaments/event/live-window.ts): its "Live", "Now" and score so far show only
      under <html data-fest-live>, stamped while the reader's clock is inside the event's 10-minute refreshes; at any

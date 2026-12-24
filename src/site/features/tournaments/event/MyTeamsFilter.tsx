@@ -4,17 +4,17 @@ import { useEffect, useRef, useState } from 'react';
 
 import { plural } from '../../../../core/words';
 import type { FollowEventId } from './event-follow-script';
-import { useFestivalFollows } from './use-event-follows';
+import { useEventFollows } from './use-event-follows';
 
 /**
- * "Only my teams" on /festival/schedule (DESIGN §35 §7), in ScheduleFilters' pattern: the server writes every game
+ * "Only my teams" on an event's schedule (DESIGN §35 §7), in ScheduleFilters' pattern: the server writes every game
  * (`[data-fest-game="<slug> <slug>"]`) inside its slot (`[data-fest-slot]`) and day (`[data-fest-day]`), and this
  * only toggles `hidden` on them; with JS off every game shows. Two option buttons with `aria-pressed` (the site's
  * option-row face, `.sx-seg`), a polite live count, and nothing in the URL (DESIGN decision 7: pages stay
  * static). Followed teams come from the same list the Follow buttons write.
  */
 export function MyTeamsFilter({ event }: { event: FollowEventId }) {
-  const { follows, ready, available } = useFestivalFollows(event);
+  const { follows, ready, available } = useEventFollows(event);
   const [mine, setMine] = useState(false);
   const countRef = useRef<HTMLParagraphElement>(null);
   const active = mine && ready && follows.length > 0;

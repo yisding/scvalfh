@@ -15,6 +15,7 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -24,8 +25,8 @@ import { REPO } from '../../../support/helpers';
 import { renderAsync } from '../../../support/render-async';
 import { NCVA_EVENTS } from '../../../../src/domain/club-season/ncva-events';
 import { loadNcvaEvent } from '../../../../src/domain/club-season/ncva-event-schema';
+import { leagueViews } from '../../../support/club-league-views';
 
-type View = typeof import('../../../../src/site/features/club-season/league-view');
 type Ncva = typeof import('../../../../src/store/club-season/ncva');
 type Entry = import('../../../../src/domain/club-season/ncva-event-files').NcvaEventEntry;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -63,7 +64,7 @@ async function withEntries(make: (ncva: Ncva) => Entry[]) {
   }));
   return {
     list,
-    view: await import('../../../../src/site/features/club-season/league-view'),
+    view: await leagueViews(),
     round: await import('../../../../src/site/features/club-season/pages/RoundPage'),
     team: await import('../../../../src/site/features/club-season/pages/TeamSeasonPage'),
     age: await import('../../../../src/site/features/club-season/pages/AgeGroupPage'),
@@ -163,7 +164,7 @@ describe('one season with two events, the first with its results held back and a
     expect(failures).toEqual([]);
 
     // The smoke check's samples are pages the build makes (the largest standings are the second event's).
-    const { dayParams } = await import('../../../../src/site/features/club-season/day-view');
+    const { dayParams } = await import('../../../../src/site/features/club-season/league/day-view');
     const made = new Set([
       '/club-season/your-teams',
       ...dayParams().map((p) => `/club-season/${p.season}/day/${p.date}`),
@@ -235,14 +236,14 @@ describe('a team whose club slug has no record in the clubs file', () => {
 
 describe('a team page’s description, one event publishing its standing and another holding its matches back', () => {
   afterAll(() => {
-    vi.doUnmock('../../../../src/site/features/club-season/league-view');
+    vi.doUnmock('../../../../src/site/features/club-season/league/team-season-view');
     restoreBuild();
   });
 
   it('says it has the standing, and that the matches are not shown', async () => {
     stubBuild('volleyball');
-    vi.doMock('../../../../src/site/features/club-season/league-view', async (original) => ({
-      ...(await original<View>()),
+    vi.doMock('../../../../src/site/features/club-season/league/team-season-view', async (original) => ({
+      ...(await original<typeof import('../../../../src/site/features/club-season/league/team-season-view')>()),
       buildTeamView: () => ({
         name: 'Alpha 16 Red',
         club: { name: 'Alpha', href: '/clubs/alpha' },
@@ -285,7 +286,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
     const extraUrl = 'https://example.invalid/second-tie';
     const second = { ...first, club: other, status: 'past' as const, sources: [...first.sources, { ...first.sources[0], kind: 'club-site', url: extraUrl }] };
     vi.doMock('../../../../src/store/clubs/clubs', async () => ({ ...actual, getVarsityClubAffiliations: () => [...ties, second] }));
-    const view = await import('../../../../src/site/features/club-season/league-view');
+    const view = await leagueViews();
     const { statusWords } = await import('../../../../src/site/shared/clubs/tie-words');
     const row = rosterTeamId(first.sources.find((s) => s.kind === 'league-roster' && rosterTeamId(s.url) !== null)!.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
@@ -317,7 +318,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
       sources: [{ ...cited, sourceDate: '1999-00' }, { ...cited, kind: 'club-site', url: extraUrl }],
     };
     vi.doMock('../../../../src/store/clubs/clubs', async () => ({ ...actual, getVarsityClubAffiliations: () => [second, ...ties] }));
-    const view = await import('../../../../src/site/features/club-season/league-view');
+    const view = await leagueViews();
     const { statusWords } = await import('../../../../src/site/shared/clubs/tie-words');
     const row = rosterTeamId(cited.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;

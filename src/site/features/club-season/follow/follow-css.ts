@@ -1,4 +1,4 @@
-import { CLUB_FOLLOW_ATTR, CLUB_FOLLOW_ENTRY } from './follow-script';
+import { CLUB_FOLLOWS, CLUB_FOLLOW_ENTRY } from './follow-script';
 
 /**
  * Followed club teams, the CSS half (DESIGN §41.8; the pattern of src/site/features/tournaments/event/event-follow-css.ts). The head script
@@ -55,26 +55,28 @@ export interface ClubFollowCssOptions {
   stale?: boolean;
 }
 
+const ATTR = CLUB_FOLLOWS.attr;
+
 const value = (v: string): string => {
   if (!CLUB_FOLLOW_ENTRY.test(v)) throw new Error(`club follow css: "${v}" is not a follow entry`);
   return `"${v}"`;
 };
 
 export function buildClubFollowCss(teams: readonly ClubFollowTeam[], opts: ClubFollowCssOptions = {}): string {
-  const on = (alias: string, hook: string, entry: string) => `[${CLUB_FOLLOW_ATTR}~=${value(alias)}] [${hook}=${value(entry)}]`;
+  const on = (alias: string, hook: string, entry: string) => `[${ATTR}~=${value(alias)}] [${hook}=${value(entry)}]`;
   const selectors = (hook: string) => teams.flatMap((t) => t.aliases.map((a) => on(a, hook, t.entry)));
   const rules: string[] = [];
   if (opts.marks ?? true) {
     rules.push('[data-club-team]{--sx-club-pin:none}', '[data-club-team]>.sx-pin-note[hidden]{display:var(--sx-club-pin)!important}');
     if (teams.length > 0) rules.push(`${selectors('data-club-team').join(',')}{--sx-club-pin:inline-block;font-weight:700}`);
   }
-  if (opts.yours) rules.push(`html[${CLUB_FOLLOW_ATTR}] [data-club-yours]{display:block!important}`);
-  if (opts.empty) rules.push(`html[${CLUB_FOLLOW_ATTR}] [data-club-empty]{display:none!important}`);
+  if (opts.yours) rules.push(`html[${ATTR}] [data-club-yours]{display:block!important}`);
+  if (opts.empty) rules.push(`html[${ATTR}] [data-club-empty]{display:none!important}`);
   if (opts.cards && teams.length > 0) rules.push(`${selectors('data-club-card').join(',')}{display:block!important}`);
   if (opts.stale) {
     // `[attr]` and `[attr~=…]` are as specific, so the later rule wins: shown for any list, hidden for one this page knows.
-    rules.push(`[${CLUB_FOLLOW_ATTR}]{--sx-club-stale:block}`);
-    if (teams.length > 0) rules.push(`${teams.flatMap((t) => t.aliases.map((a) => `[${CLUB_FOLLOW_ATTR}~=${value(a)}]`)).join(',')}{--sx-club-stale:none}`);
+    rules.push(`[${ATTR}]{--sx-club-stale:block}`);
+    if (teams.length > 0) rules.push(`${teams.flatMap((t) => t.aliases.map((a) => `[${ATTR}~=${value(a)}]`)).join(',')}{--sx-club-stale:none}`);
     rules.push('[data-club-stale][hidden]{display:var(--sx-club-stale,none)!important}');
   }
   return `@layer base{${rules.join('')}}`;

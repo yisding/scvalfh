@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import CompactStandingsTable from './CompactStandingsTable';
-import type { OverviewDivision } from './standings-view';
+import type { OverviewDivision } from './overview-view';
 
 /**
  * One division of a league in an overview (SPEC §10.3; DESIGN §33): a group strip with the

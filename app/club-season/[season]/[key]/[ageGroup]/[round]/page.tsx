@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { RoundPage, roundMetadata } from '../../../../../../src/site/features/club-season/pages/RoundPage';
-import { roundParams } from '../../../../../../src/site/features/club-season/league-view';
+import { roundParams } from '../../../../../../src/site/features/club-season/league/entries';
 
 /**
  * /club-season/<season>/<key>/<age group>/<round> — one round of an age group of an NCVA league (DESIGN §41):

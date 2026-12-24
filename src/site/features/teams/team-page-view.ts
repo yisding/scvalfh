@@ -37,7 +37,7 @@ import { SCORE_UNIT } from '../../words/score-words';
 import type { TeamLevelView } from '../levels/level-list-view';
 import { buildTeamFreshmanRosterView, buildTeamJvRosterView } from '../levels/level-roster-view';
 import type { LevelRosterView } from '../levels/level-roster-view';
-import { buildOverviewDivision } from '../standings/standings-view';
+import { buildOverviewDivision } from '../standings/overview-view';
 
 /**
  * `player stats, roster, ` for the description, naming only what this page shows: stats when the

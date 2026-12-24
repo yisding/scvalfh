@@ -6,9 +6,9 @@ import { RegionSwitcher } from '../prefs/LeagueSwitcher';
 import ThemeToggle from '../prefs/ThemeToggle';
 
 import LastUpdated from '../layout/LastUpdated';
-import { DATA_CORRECTIONS_URL, NAV_LABELS, SOURCE_LINE } from '../metadata/site';
+import { SOURCE_LINE } from '../metadata/site';
 import { OTHER_SPORT_SITES } from '../../catalog/sports/sites';
-import { ARCHIVE_PATH } from '../../catalog/sports/current-season';
+import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
 
 /**
  * The footer that ends EVERY page (DESIGN §33; SPEC §6): the same navy band as the header. A site
@@ -34,23 +34,12 @@ export interface AttributionProps {
   className?: string;
 }
 
-const INDEX: ReadonlyArray<{ href: string; label: string }> = [
-  { href: '/schedule', label: NAV_LABELS.scores },
-  { href: '/standings', label: NAV_LABELS.standings },
-  { href: '/playoffs', label: NAV_LABELS.playoffs },
-  { href: '/teams', label: NAV_LABELS.teams },
-  { href: '/leaders', label: NAV_LABELS.leaders },
-  { href: '/jv', label: NAV_LABELS.jv },
-  { href: ARCHIVE_PATH, label: NAV_LABELS.history },
-  { href: '/about', label: NAV_LABELS.about },
-];
-
 export function Attribution({ snapshotAt, now, className }: AttributionProps) {
   return (
     <footer className={['sx-foot sx-print-hide', className].filter(Boolean).join(' ')}>
       <div className="sx-foot-inner">
         <ul className="sx-foot-index" id="site-index">
-          {INDEX.map((item) => (
+          {FOOTER_LINKS.map((item) => (
             <li key={item.href}>
               <Link href={item.href} prefetch={false}>
                 {item.label}
@@ -58,7 +47,7 @@ export function Attribution({ snapshotAt, now, className }: AttributionProps) {
             </li>
           ))}
           <li>
-            <ExternalLink href={DATA_CORRECTIONS_URL}>{NAV_LABELS.report}</ExternalLink>
+            <ExternalLink href={REPORT_LINK.href}>{REPORT_LINK.label}</ExternalLink>
           </li>
         </ul>
         {/* `id="site-sports"`: scripts/checks/assert-copy.ts takes this out before it holds a page to its own sport's

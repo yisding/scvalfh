@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 import Attribution from '../../../src/site/shell/Attribution';
 import { DisclaimerProse, ScopeProse, SourcesProse } from '../../../src/site/features/about/site-prose';
 import { DATA_CORRECTIONS_URL, SITE_SCOPE_NOTE } from '../../../src/site/metadata/site';
-import { TOP_LINKS } from '../../../src/site/shell/TopNav';
+import { TOP_LINKS } from '../../../src/site/shell/nav-links';
 import { getFetchedAt } from '../../../src/store/season/snapshot';
 import { formatStamp } from '../../../src/core/dates';
 import { SECTIONS } from '../../../src/catalog/leagues/config/sections';

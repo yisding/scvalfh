@@ -8,7 +8,8 @@
  * Once an event is over: capture it, list it among the rated events and take its entry out of here. Its forecasts stay.
  */
 
-import { RATED_EVENTS, type RatedEvent } from '../../domain/club-rating/rated-events';
+import { RATED_EVENTS } from '../../domain/club-rating/rated-events';
+import { type RatedEvent } from '../../domain/club-rating/rated-event';
 
 export interface UpcomingEvent {
   event: RatedEvent;

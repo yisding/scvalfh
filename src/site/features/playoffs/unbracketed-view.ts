@@ -1,28 +1,31 @@
 /**
- * The results block of an unbracketed league's /playoffs card (the EAL's Super Regional, `#eal`): its
- * postseason games by day, as MaxPreps lists them. Pure: the page hands the games down (src/store/season/ stays in
- * app/), and nothing here imports src/store/season.
+ * An unbracketed league's section of /playoffs (the EAL's Super Regional, `#eal`): its result in a sentence, its games by
+ * day as MaxPreps lists them, and its bracket once config holds the day's game schedule.
  *
- * The Northern Section publishes no format, no pairings and no bracket (Guidelines 2026-28 §IV), so this
- * draws none and names no seed (SEED_CLAIM covers the card): it lists the games tagged 'league-postseason'
- * for the league (src/domain/games/classify.ts tags a game between two EAL teams on or after the Super Regional's first
- * day), grouped by day in date order. A day is headed by the rounds its games' own rows name
- * (`roundFromLocation(venue.text)`, src/domain/postseason/round-from-venue.ts: MaxPreps' 2025 rows said "Semi Final" and
- * "Championship Final" in the location field, both on Sat Nov 1, so one day can hold two rounds: 'Semifinals
- * and final'), in round order, else by its date alone. With no game yet, one sentence says so and when 2025's
- * rows arrived (the day after: 2025-11-01's games were entered on 2025-11-02; docs/DATA-SOURCES.md §1.4). The
- * shape is the Tournament of Champions block's (OutsideTournament.tsx, buildOutsideTournamentView in
- * playoff-view.ts).
+ * The Northern Section publishes no format, no pairings and no bracket (Guidelines 2026-28 §IV), so without that schedule
+ * nothing here draws a bracket or names a seed. The games are the ones src/domain/games/classify.ts tags
+ * 'league-postseason' (between two of the league's teams, from the event's first day on). A day is headed by the rounds
+ * its games' own rows name, since MaxPreps writes the round in the location field ("Semi Final", "Championship Final";
+ * src/domain/postseason/round-from-venue.ts) and one day can hold two; else by its date alone. MaxPreps enters the results
+ * the day after (2025-11-01's on 2025-11-02; docs/DATA-SOURCES.md §1.4), which the sentence for an empty list says.
+ *
+ * Pure: held by tests/site/features/playoffs/unbracketed-champion.test.ts and tests/site/routes/eal-views.test.ts.
  */
 
-import { byDateThenId } from '../../../domain/games/game-order';
-import { listWords } from '../../../core/words';
+import type { LeagueConfig, ShootoutInference } from '../../../catalog/leagues/config/shape';
+import { getLeague, sectionOf } from '../../../catalog/leagues/leagues';
 import { shootoutPhrases } from '../../../catalog/leagues/shootout-phrases';
 import { shortDate } from '../../../core/dates';
+import { listWords } from '../../../core/words';
+import { byDateThenId } from '../../../domain/games/game-order';
 import { LOCATION_ROUND_HEADING, roundFromLocation, type LocationRound } from '../../../domain/postseason/round-from-venue';
-import type { ShootoutInference } from '../../../catalog/leagues/config/shape';
 import type { Game } from '../../../model/game';
 import type { LeagueId } from '../../../model/ids';
+import type { LeagueSummary } from '../../../store/season/leagues';
+import { tournamentBracketView, type TournamentBracketView } from '../../shared/brackets/outside-tournament-bracket-view';
+import { shootoutWords } from './shootout-words';
+
+type UnbracketedConfig = Extract<LeagueConfig['postseason'], { kind: 'unbracketed-tournament' }>;
 
 export interface UnbracketedDayView {
   dateKey: string;
@@ -118,4 +121,39 @@ export function unbracketedChampion(
         ? `${score} in overtime`
         : score;
   return `${winner.name} won the ${name}, beating ${loser.name} ${how} in the final on ${shortDate(g.dateKey)}.`;
+}
+
+/** A league whose section publishes no bracket for its postseason (the EAL's Super Regional). */
+export interface UnbracketedLeague {
+  summary: LeagueSummary;
+  ps: UnbracketedConfig;
+  /** The result in a sentence, once the game its row calls the final is played. */
+  champion: string | null;
+  /** The event drawn as a bracket, once config holds the day's game schedule; else null and `results` lists its games. */
+  bracket: { view: TournamentBracketView; basis: string; source: { label: string; url: string } } | null;
+  results: UnbracketedResultsView;
+  /** The games' block is drawn: a game is listed, or the event's first day has come and a sentence says none is. */
+  showsResults: boolean;
+}
+
+/** The league's section of /playoffs, or null for a league of another postseason kind. */
+export function unbracketedLeague(summary: LeagueSummary, games: readonly Game[], today: string): UnbracketedLeague | null {
+  const ps = getLeague(summary.id).postseason;
+  if (ps.kind !== 'unbracketed-tournament') return null;
+  const results = buildUnbracketedResults(summary.id, games);
+  const own = games.filter((g) => g.postseason?.kind === 'league-postseason' && g.postseason.leagueId === summary.id);
+  return {
+    summary,
+    ps,
+    champion: unbracketedChampion(ps.name, summary.id, games, sectionOf(summary.id).shootout),
+    bracket: ps.bracket
+      ? {
+          view: tournamentBracketView(ps.bracket.games, own, today, shootoutWords(summary.id)),
+          basis: `Pairings, times and fields from the day’s game schedule (read ${shortDate(ps.bracket.source.retrievedOn)}); results as the sources have them.`,
+          source: ps.bracket.source,
+        }
+      : null,
+    results,
+    showsResults: results.empty === null || today >= ps.dates.first,
+  };
 }

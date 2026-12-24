@@ -17,13 +17,8 @@ import {
   type PastEdition,
   RANKING_RESULTS_DIR,
 } from '../../domain/tournaments/past-results-schema';
-import {
-  RATED_EVENTS,
-  seasonOf,
-  type GameRole,
-  type RatedEvent,
-  type GameAge,
-} from '../../domain/club-rating/rated-events';
+import { RATED_EVENTS, seasonOf } from '../../domain/club-rating/rated-events';
+import { type GameRole, type RatedEvent, type GameAge } from '../../domain/club-rating/rated-event';
 
 export interface RatedGame {
   event: string;

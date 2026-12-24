@@ -8,7 +8,11 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { buildFestivalModel, festivalModel, type FestivalModel } from '../../../../src/site/features/tournaments/event/event-model';
+import {
+  buildEventModel,
+  eventModel,
+} from '../../../../src/site/features/tournaments/event/model/build-model';
+import { type EventModel } from '../../../../src/site/features/tournaments/event/model/event-model';
 import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, resultStates } from '../../../../src/site/features/tournaments/event/qualify-view';
 import {
   festivalInfo,
@@ -21,22 +25,22 @@ import { nitqNameWords } from '../../../../src/domain/tournaments/event-names';
 import type { NitqOfficialList } from '../../../../src/domain/tournaments/nitq-schema';
 
 const KEY = 'nitq/brighton' as const;
-const m = festivalModel(KEY);
-const teamOf = (model: FestivalModel, name: string, division: number) =>
+const m = eventModel(KEY);
+const teamOf = (model: EventModel, name: string, division: number) =>
   model.file.teams.find((t) => t.name === name && t.divisionKey === division)!;
 
 /** The committed Brighton file with `edit` applied to a copy, as a site's model. */
-function modelWith(edit: (file: FestivalFile) => void): FestivalModel {
+function modelWith(edit: (file: FestivalFile) => void): EventModel {
   const file = structuredClone(getFestival(KEY));
   edit(file);
-  return buildFestivalModel(file, { clubs: m.clubs, clubOfTeam: m.clubOfTeam }, festivalInfo(KEY));
+  return buildEventModel(file, { clubs: m.clubs, clubOfTeam: m.clubOfTeam }, festivalInfo(KEY));
 }
 /**
  * The same with no list of USA Field Hockey's posted, so the pages read the rule alone: Brighton's own lists went up
  * on 2026-12-21, and a list settles its division whatever the games say. (The states are memoized per model: asking
  * first with no lists fixes them so.)
  */
-function ruleModelWith(edit: (file: FestivalFile) => void): FestivalModel {
+function ruleModelWith(edit: (file: FestivalFile) => void): EventModel {
   const model = modelWith(edit);
   qualifyStates(model, []);
   return model;
@@ -93,7 +97,7 @@ describe('the rule, on Brighton’s committed results', () => {
   });
 
   it('is the NITQ’s alone: another event’s cards carry no qualify line', () => {
-    const festival = festivalModel('festival');
+    const festival = eventModel('festival');
     expect(qualifyStates(festival).size).toBe(0);
     expect(qualifiedByDivision(festival)).toEqual([]);
     expect(cardOf(festival, festival.file.teams[0]!.id).qualify).toBeUndefined();
@@ -101,10 +105,9 @@ describe('the rule, on Brighton’s committed results', () => {
   });
 });
 
-
 describe('USA Field Hockey’s lists', () => {
   const lists = getNitqOfficial().lists;
-  const sites = nitqSites().map((s) => ({ ...s, m: festivalModel(s.key) }));
+  const sites = nitqSites().map((s) => ({ ...s, m: eventModel(s.key) }));
 
   it('name a committed site’s tournament, each list one age group of it, each name one team of that division', () => {
     expect(lists.length).toBeGreaterThan(0);

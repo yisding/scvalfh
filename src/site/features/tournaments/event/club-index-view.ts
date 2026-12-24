@@ -1,15 +1,16 @@
 import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { plural } from '../../../../core/words';
 import { recordString } from '../../../../domain/games/record-words';
-import { clubHref, teamRef, type FestivalModel, type TeamRef } from './event-model';
+import { clubHref, teamRef, type EventModel, type TeamRef } from './model/event-model';
 import { siblingClubs, type ClubSiblingModel } from './event-club-view';
 import { siteClubInfo, squadSiteClubs, type SiteClubLookup, type SquadLookup } from './site-clubs';
-import type { TeamTie } from '../archive/past-results-view';
+import type { TeamTie } from '../archive/club-ties';
 
 /**
- * /festival/clubs (DESIGN §35 §6): every club with a team at the festival, A–Z, the California clubs first in
- * their own section (Northern, then Southern). A club is one of the festival's clubs in
- * data/field-hockey/national-clubs.json or, for a team no curated club matches, one named from the team (src/store/tournaments/live-event-files.ts).
+ * An event's clubs page (DESIGN §35 §6): every club with a team at it, A–Z, the California clubs first in
+ * their own section (Northern, then Southern). A club is one of the event's clubs in
+ * data/field-hockey/national-clubs.json or, for a team no curated club matches, one named from the team
+ * (src/store/tournaments/live-event-files.ts).
  */
 export interface ClubRowModel {
   slug: string;
@@ -43,7 +44,7 @@ export interface ClubRowModel {
   site: { name: string; href: string } | null;
   /** A California joint squad of clubs on this site (DESIGN §59.4): its clubs, each linked; absent for any other club. */
   squad?: TeamTie;
-  /** The other festival clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
+  /** The event's other clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
   siblings: ClubSiblingModel[];
 }
 
@@ -60,7 +61,7 @@ export interface ClubIndexViewModel {
   teams: number;
 }
 
-export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubRowModel {
+export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubRowModel {
   const info = club.siteClub ? site(club.siteClub) : null;
   const squad = !info && club.california ? squads(club.slug) : null;
   const total = { w: 0, l: 0, t: 0 };
@@ -126,7 +127,7 @@ export function byTeams(rows: ClubRowModel[]): ClubRowModel[] {
   return ordered;
 }
 
-export function buildClubIndexView(m: FestivalModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubIndexViewModel {
+export function buildClubIndexView(m: EventModel, site: SiteClubLookup = siteClubInfo, squads: SquadLookup = squadSiteClubs): ClubIndexViewModel {
   const norcal: ClubRowModel[] = [];
   const socal: ClubRowModel[] = [];
   const rest: ClubRowModel[] = [];

@@ -23,8 +23,8 @@ function cardsOnPage(): PageCard[] {
  * The effect's rule, with no hook and no DOM, so tests/site/features/club-season/club-follow.test.ts holds its gating: nothing is read or
  * written before the stored list has been read (`ready`) or when storage is unavailable; otherwise the list AS STORED
  * WHEN IT WRITES (`update`, the hook's read-change-write) is pruned against the page's cards and written back only when
- * that changes it. The first version pruned the list it rendered with, so a follow another tab stored between that
- * render and the effect was dropped (the pull request's review of item 5b). Returns whether it wrote.
+ * that changes it. Not the list it rendered with: a follow another tab stored between that render and the effect would
+ * be dropped. Returns whether it wrote.
  */
 export function pruneOnPage(state: {
   ready: boolean;

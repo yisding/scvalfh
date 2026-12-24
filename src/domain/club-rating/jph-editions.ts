@@ -23,7 +23,7 @@
  * too, but no season before 2024-25 is rated.
  */
 
-import type { RatedEvent, RatingAge } from './rated-events';
+import type { RatedEvent, RatingAge } from './rated-event';
 
 export interface JphCompetition {
   /** AltiusLive's id: jph.altiusrt.com/competitions/<id>. */

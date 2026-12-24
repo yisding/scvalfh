@@ -93,7 +93,6 @@ function sectionOf(html: string, id: string): string {
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 const squashWs = (t: string) => t.replace(/\s+/g, '');
 
-
 describe('status words (DESIGN §17.3)', () => {
   type Source = ClubAffiliation['sources'][number];
   const source = (kind: Source['kind'], sourceDate: string | null = null): Source =>

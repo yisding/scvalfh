@@ -7,8 +7,8 @@
  * and what ranks clubs.
  */
 
-import type { DivisionKind, RatingAge } from '../../domain/club-rating/rated-events';
-import { OPEN_AGES, RATING_AGES } from '../../domain/club-rating/rated-events';
+import type { DivisionKind, RatingAge } from '../../domain/club-rating/rated-event';
+import { OPEN_AGES, RATING_AGES } from '../../domain/club-rating/rated-event';
 import type { Showing } from './depth';
 import { deepestFirst, depthOf, lift } from './depth';
 import type { Design, SeasonPriors } from './equations';

@@ -5,19 +5,23 @@
  * Which team is whose is src/store/tournaments/national-club-directory.ts' rule. What a page says about a team is what the team's own
  * page says: a live edition's record and pool place from the festival views (src/site/features/tournaments/event/qualify-view.ts
  * `cardOf`, as the team page prints them), an archived edition's record and finish from the archive's
- * (src/site/features/tournaments/archive/past-results-view.ts `teamRecord`, `finishWords`). Nothing is computed that those pages do
+ * (src/site/features/tournaments/archive/team-results.ts `teamRecord`, `finishWords`). Nothing is computed that those pages do
  * not print. No player and no rating: these pages are about clubs and their teams (§17.2, §44.1, §51.8).
  *
  * The builders take the pages and the club lookups as parameters, so the tests feed them their own; the pages call
  * them with this build's.
  */
 
-import { festivalModel } from '../event/event-model';
+import { eventModel } from '../event/model/build-model';
 import { cardOf } from '../event/qualify-view';
 import { siteClubInfo, type SiteClubLookup } from '../event/site-clubs';
-import { editionWhen, finishWords, recordWords, teamAnchor, teamRecord, type ClubLink } from '../archive/past-results-view';
+import { editionWhen } from '../archive/edition-view';
+import { datesWithYear } from '../../../words/date-spans';
+import { finishWords, recordWords, teamRecord } from '../archive/team-results';
+import { teamAnchor } from '../archive/archive-links';
+import { type ClubLink } from '../archive/club-ties';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
-import { eventPlace } from '../event/event-hub-view';
+import { eventPlace } from '../../../words/event-place';
 import { plural } from '../../../../core/words';
 import { archiveDivisionPath, archiveEditionPath } from '../../../../domain/tournaments/archive-editions';
 import { teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
@@ -177,7 +181,7 @@ export interface NationalViewDeps {
 }
 
 function liveRow(t: Extract<NationalTeam['team'], { kind: 'live' }>): Omit<NationalTeamRow, 'program' | 'squad'> {
-  const m = festivalModel(t.edition.festivalKey);
+  const m = eventModel(t.edition.festivalKey);
   const card = cardOf(m, t.teamId);
   const team = m.teamById.get(t.teamId)!;
   return {
@@ -213,7 +217,7 @@ function editionHead(t: NationalTeam['team']): Omit<NationalEditionView, 'teams'
       key: teamEditionKey(t),
       name: tournament.name,
       href: t.edition.path,
-      when: editionWhen({ start: tournament.startDate, end: tournament.endDate }),
+      when: datesWithYear(tournament.startDate, tournament.endDate),
       place: eventPlace(tournament),
     };
   }
@@ -223,7 +227,7 @@ function editionHead(t: NationalTeam['team']): Omit<NationalEditionView, 'teams'
 /** The order of a team within its edition: its division's place in the file, then its name. */
 function teamOrder(t: NationalTeam['team']): [number, string] {
   if (t.kind === 'archive') return [t.edition.divisions.indexOf(t.division), t.division.teams.find((x) => x.key === t.teamKey)!.name];
-  const m = festivalModel(t.edition.festivalKey);
+  const m = eventModel(t.edition.festivalKey);
   const team = m.teamById.get(t.teamId)!;
   return [m.file.divisions.findIndex((d) => d.key === team.divisionKey), team.name];
 }

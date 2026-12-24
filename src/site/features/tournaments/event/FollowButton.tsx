@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 
-import { FEST_FOLLOW_MAX, type FollowEventId } from './event-follow-script';
-import { useFestivalFollows } from './use-event-follows';
+import { FOLLOW_MAX } from '../../../prefs/follow-list';
+import { FollowNotSaved, FollowUnavailable } from '../../../prefs/FollowNotes';
+import type { FollowEventId } from './event-follow-script';
+import { useEventFollows } from './use-event-follows';
 
 /**
- * Follow one festival team (DESIGN §35), in PinControl's conventions (DESIGN §7.12): the control says the STATE
+ * Follow one team of a live event (DESIGN §35), in PinControl's conventions (DESIGN §7.12): the control says the STATE
  * and offers the ACTION as two different things, so it never reads as a pressed or a disabled button, and it
  * has no `aria-pressed`:
  *  - not followed: one bordered button, "Follow" (its name goes on: "— <team>, saved in this browser only");
@@ -19,22 +21,17 @@ export interface FollowButtonProps {
   slug: string;
   /** 'San Francisco Hawks U16 (U16)': the team, as the button's accessible name ends. */
   name: string;
-  /** Which event's list: each event keeps its own (follow-script.ts). */
+  /** Which event's list: each event keeps its own (event-follow-script.ts). */
   event: FollowEventId;
   className?: string;
 }
 
 export function FollowButton({ slug, name, event, className }: FollowButtonProps) {
-  const { follows, ready, available, full, set } = useFestivalFollows(event);
-  // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
+  const { follows, ready, available, full, set } = useEventFollows(event);
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set([slug], on));
   if (ready && !available) {
-    return (
-      <span className={['inline-flex min-h-11 items-center text-meta text-ink-2', className].filter(Boolean).join(' ')}>
-        This browser is not saving followed teams.
-      </span>
-    );
+    return <FollowUnavailable className={className} />;
   }
   const on = ready && follows.includes(slug);
   return (
@@ -60,13 +57,9 @@ export function FollowButton({ slug, name, event, className }: FollowButtonProps
           <span className="sr-only"> &mdash; {name}, saved in this browser only</span>
         </button>
       )}{' '}
-      {failed ? (
-        <span role="status" className="text-meta text-ink-2">
-          This browser did not save that. Try again, or check that it allows this site to store data.
-        </span>
-      ) : null}{' '}
+      {failed ? <FollowNotSaved /> : null}{' '}
       {ready && full && !on ? (
-        <span className="text-meta text-ink-2">You follow {FEST_FOLLOW_MAX} teams, the most this browser keeps.</span>
+        <span className="text-meta text-ink-2">You follow {FOLLOW_MAX} teams, the most this browser keeps.</span>
       ) : null}
       {/* Spaces at both ends, for the page's plain text (a search snippet): the button's sr-only words would
           otherwise run into whatever the host prints next. The box is inline-flex, which draws neither. */}{' '}

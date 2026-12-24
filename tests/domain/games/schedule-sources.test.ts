@@ -27,12 +27,12 @@ import { importSeason, type Season } from '../../support/season';
 // src/store/season/, and the three views that import it, are loaded after the stub: no module here reads the committed snapshot.
 stubFinal2026Snapshot();
 let data: Season;
-let dayGroups: typeof import('../../../src/site/features/schedule/day-summary').dayGroups;
+let dayGroups: typeof import('../../../src/site/features/schedule/day-groups').dayGroups;
 let describeGame: typeof import('../../../src/site/shared/games/describe-game').describeGame;
 let tournamentBracketView: typeof import('../../../src/site/shared/brackets/outside-tournament-bracket-view').tournamentBracketView;
 beforeAll(async () => {
   data = await importSeason();
-  ({ dayGroups } = await import('../../../src/site/features/schedule/day-summary'));
+  ({ dayGroups } = await import('../../../src/site/features/schedule/day-groups'));
   ({ describeGame } = await import('../../../src/site/shared/games/describe-game'));
   ({ tournamentBracketView } = await import('../../../src/site/shared/brackets/outside-tournament-bracket-view'));
 });

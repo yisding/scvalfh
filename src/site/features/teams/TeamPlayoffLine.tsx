@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { requireCcs } from '../../../catalog/leagues/config/sections';
-import { splitStatusLabel } from '../playoffs/playoff-view';
+import { splitStatusLabel } from '../../words/status-label';
 import ExternalLink from '../../ui/ExternalLink';
 import type { TeamPageView } from './team-view';
 

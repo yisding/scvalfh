@@ -25,7 +25,7 @@ import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval/reques
 import { teamsidelineLevelUrl } from '../sources/teamsideline/requests';
 import { VNN_SITE_IDS, vnnIcsUrl } from '../sources/vnn-ics';
 import { TransportError, type ResourceKey } from './contract';
-import type { RequestHost } from './transport';
+import type { RequestHost } from './contract';
 
 /**
  * The prefix of the misconfiguration errors thrown while resolving a key. It keeps the module name

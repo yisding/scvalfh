@@ -36,7 +36,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { WORDMARK_SHORT, WORDMARK_TAIL } from '../../../src/site/metadata/site';
-import { TOP_LINKS } from '../../../src/site/shell/TopNav';
+import { TOP_LINKS } from '../../../src/site/shell/nav-links';
 import { BASKETBALL_BOYS_SEASON } from '../../../src/catalog/sports/basketball';
 import { SPORT_ID, SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
 import { FIELD_HOCKEY_GIRLS_SEASON } from '../../../src/catalog/sports/field-hockey';
@@ -208,7 +208,7 @@ describe('the volleyball header, with the club season its home, fits its seven l
 
   beforeAll(async () => {
     stubBuild('volleyball', 'club-season');
-    ({ TOP_LINKS: links } = await import('../../../src/site/shell/TopNav'));
+    ({ TOP_LINKS: links } = await import('../../../src/site/shell/nav-links'));
   });
 
   afterAll(restoreBuild);

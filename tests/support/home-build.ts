@@ -8,8 +8,8 @@
  * a new season").
  *
  * Forcing an export with `vi.doMock` and the original module is the repository's own pattern
- * (tests/site/features/playoffs/playoff-view.test.ts). The mock's path is relative to this file, and every module that imports
- * src/catalog/sports/home-switch by its own relative path gets the forced value. Only a build with the club season's hub may be
+ * (tests/site/features/playoffs/playoffs-page.test.ts). The mock's path is relative to this file, and every module that imports
+ * src/catalog/sports/current by its own relative path gets the forced value. Only a build with the club season's hub may be
  * forced to 'club-season': src/catalog/sports/home.ts throws in any other.
  */
 import { vi } from 'vitest';

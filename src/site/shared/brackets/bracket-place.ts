@@ -57,7 +57,6 @@ function nextSentence(winner: TeamSlug | null, opponent: string | null, roundWor
 
 // ---------------------------------------------------------------- CCS
 
-
 /** The words for the side of a later CCS card that is not this game's: 'Leigh', 'Willow Glen or Homestead'. */
 function ccsSideWords(side: PairingSide): string | null {
   if (isSeedSide(side)) return side.name;

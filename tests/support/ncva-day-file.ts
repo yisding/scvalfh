@@ -1,6 +1,6 @@
 /**
- * An event file built in memory for the day-of-play and hub tests (src/domain/club-season/club-day.ts, src/site/features/club-season/day-view.ts,
- * src/site/features/club-season/hub-view.ts), validated against the event file contract so every case is one a real file can
+ * An event file built in memory for the day-of-play and hub tests (src/domain/club-season/club-day.ts, src/site/features/club-season/league/day-view.ts,
+ * src/site/features/club-season/league/hub-view.ts), validated against the event file contract so every case is one a real file can
  * hold. One age group (the 16s) with two rounds (the second can be hidden), two sites, two local teams (clubs with a record in
  * data/volleyball/clubs.json, since a team page needs one: Mountain View and Vision; the second team with a former slug), two with no club record, and the matches the test gives: each a day, a seat pair
  * and whether it is scored. Matches sit on the event's days, so `days` is every Pacific day any start falls on. With

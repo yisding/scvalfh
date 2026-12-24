@@ -25,9 +25,9 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { TABS } from '../../../src/site/shell/BottomTabBar';
+import { TABS } from '../../../src/site/shell/nav-links';
 import { isActive } from '../../../src/site/shell/NavLink';
-import { TOP_LINKS } from '../../../src/site/shell/TopNav';
+import { TOP_LINKS } from '../../../src/site/shell/nav-links';
 import { homeExact } from '../../../src/catalog/sports/home';
 
 import { width } from '../../support/text-metrics';

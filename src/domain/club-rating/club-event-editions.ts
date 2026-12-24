@@ -14,7 +14,7 @@
 
 import type { PastEdition, PastSource } from '../tournaments/past-results-schema';
 import type { TmEditionConfig } from './capture-config';
-import type { DivisionKind, GameAge, RatedEvent, RatedEventRole } from './rated-events';
+import type { DivisionKind, GameAge, RatedEvent, RatedEventRole } from './rated-event';
 
 interface ClubEvent {
   id: string;

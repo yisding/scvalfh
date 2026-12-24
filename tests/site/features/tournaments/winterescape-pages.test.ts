@@ -14,10 +14,20 @@ import { describe, expect, it } from 'vitest';
 
 import { placementSummary } from '../../../../src/site/features/tournaments/event/division-view';
 import {
-  buildFestivalModel, fedLabel, festivalModel, finalLabel, gameRow, placementGame, placementPath, sidesOf, teamCard, teamGame,
-} from '../../../../src/site/features/tournaments/event/event-model';
-import { FestivalNotice } from '../../../../src/site/features/home/FestivalNotice';
-import { MORE_LINKS } from '../../../../src/site/shell/BottomTabBar';
+  buildEventModel,
+  eventModel,
+} from '../../../../src/site/features/tournaments/event/model/build-model';
+import { fedLabel, sidesOf } from '../../../../src/site/features/tournaments/event/model/sides';
+import {
+  finalLabel,
+  placementGame,
+} from '../../../../src/site/features/tournaments/event/model/placement-bracket';
+import { gameRow } from '../../../../src/site/features/tournaments/event/model/game-rows';
+import { placementPath } from '../../../../src/site/features/tournaments/event/model/placement-path';
+import { teamCard } from '../../../../src/site/features/tournaments/event/model/team-card';
+import { teamGame } from '../../../../src/site/features/tournaments/event/model/team-games';
+import { EventNotice } from '../../../../src/site/features/home/EventNotice';
+import { MORE_LINKS } from '../../../../src/site/shell/nav-links';
 import { TournamentsIndexPage } from '../../../../src/site/features/tournaments/index/TournamentsPages';
 import {
   festivalClubOfTeam,
@@ -208,7 +218,7 @@ describe('the Open division', () => {
 });
 
 describe('the 7v7 divisions', () => {
-  const m = festivalModel('winterescape');
+  const m = eventModel('winterescape');
   const division = (slug: string) => FILE.divisions.find((d) => d.slug === slug)!;
 
   it('say in words which places meet, as TourneyMachine pairs them', () => {
@@ -255,7 +265,7 @@ describe('the 7v7 divisions', () => {
     b1.sides[1].teamId = fourth;
     b1.status = 'final';
     b1.score = [2, 2];
-    const tied = buildFestivalModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
+    const tied = buildEventModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
     expect(sidesOf(tied, b1).map((side) => [side.score, side.result])).toEqual([['2', null], ['2', null]]);
     expect(gameRow(tied, b1).note).toBe('U12 · 1st v 4th · B1');
     expect(placementGame(tied, b1).note).toBeNull();
@@ -288,7 +298,7 @@ describe('the 7v7 divisions', () => {
     games('B1').sides[0].teamId = first;
     games('B1').sides[1].teamId = fourth;
     for (const g of file.games) if (g.kind === 'pool' && g.poolId === u12.pools[0].id) Object.assign(g, { status: 'final', score: [1, 0] });
-    const built = () => buildFestivalModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
+    const built = () => buildEventModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
     const between = built();
     for (const id of [first, fourth]) {
       expect(teamCard(between, id)).toMatchObject({ next: null, placementAhead: false, fedAhead: 'B1' });
@@ -328,11 +338,11 @@ describe('the layout, the notice and the menu', () => {
   });
 
   it('the home notice links the hub under its own hook, and promises no brackets', () => {
-    const html = render(createElement(FestivalNotice, { event: 'winterescape', now: '2027-01-15T15:00:00Z' }));
+    const html = render(createElement(EventNotice, { event: 'winterescape', now: '2027-01-15T15:00:00Z' }));
     expect(html).toContain('data-wes-notice');
     expect(html).toContain(`href="${BASE}"`);
     expect(words(html)).toContain('NFHCA Winter Escape Showcase Sanford, Fla. · Jan 15–17 Results and pool tables');
-    expect(render(createElement(FestivalNotice, { event: 'winterescape', now: '2026-12-20T15:00:00Z' }))).toBe('');
+    expect(render(createElement(EventNotice, { event: 'winterescape', now: '2026-12-20T15:00:00Z' }))).toBe('');
   });
 
   it('the More sheet keeps its way in: the Tournaments row, whose index links the hub', () => {

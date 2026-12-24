@@ -3,7 +3,10 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-import { CLUB_FOLLOW_MAX, CLUB_YOUR_TEAMS_PATH, isFollowing } from './follow-script';
+import { FOLLOW_MAX } from '../../../prefs/follow-list';
+import { FollowNotSaved, FollowUnavailable } from '../../../prefs/FollowNotes';
+import { isFollowing } from './follow-script';
+import { CLUB_YOUR_TEAMS_PATH } from '../../../shared/clubs/club-season-paths';
 import { useClubFollows } from './use-club-follows';
 
 /**
@@ -40,7 +43,7 @@ export interface FollowTeamViewProps extends FollowTeamButtonProps {
 
 export function FollowTeamView({ aliases, name, follows, ready, available, full, failed, onToggle }: FollowTeamViewProps) {
   if (ready && !available) {
-    return <span className="inline-flex min-h-11 items-center text-meta text-ink-2">This browser is not saving followed teams.</span>;
+    return <FollowUnavailable />;
   }
   const on = ready && isFollowing(follows, aliases);
   return (
@@ -62,14 +65,10 @@ export function FollowTeamView({ aliases, name, follows, ready, available, full,
         {on ? 'Unfollow' : 'Follow'}
         <span className="sr-only"> &mdash; {name}{on ? '' : ', saved in this browser only'}</span>
       </button>{' '}
-      {failed ? (
-        <span role="status" className="text-meta text-ink-2">
-          This browser did not save that. Try again, or check that it allows this site to store data.
-        </span>
-      ) : null}{' '}
+      {failed ? <FollowNotSaved /> : null}{' '}
       {ready && full && !on ? (
         <span className="text-meta text-ink-2">
-          You follow {CLUB_FOLLOW_MAX} teams, the most this browser keeps. To follow this one, unfollow another from its
+          You follow {FOLLOW_MAX} teams, the most this browser keeps. To follow this one, unfollow another from its
           page;{' '}
           <Link href={CLUB_YOUR_TEAMS_PATH} prefetch={false} className="sx-link">
             Your teams
@@ -83,7 +82,6 @@ export function FollowTeamView({ aliases, name, follows, ready, available, full,
 
 export function FollowTeamButton({ aliases, name }: FollowTeamButtonProps) {
   const { follows, ready, available, full, set } = useClubFollows();
-  // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);
   return (
     <FollowTeamView

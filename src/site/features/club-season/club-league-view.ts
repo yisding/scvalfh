@@ -9,7 +9,7 @@
  *     (`/clubs/<slug>/<season>/<team>`), with its standing in each age group with published standings, its next day of
  *     play from the days its page lists (never a day of a round or an event whose results are not public), and how many
  *     of this site's tracked players its page lists; and the grouping of the page's players by team
- *     (src/domain/clubs/club-team-groups.ts): a team's players are `teamSeasonPlayers` (src/site/features/club-season/league-view.ts),
+ *     (src/domain/clubs/club-team-groups.ts): a team's players are `teamSeasonPlayers` (src/site/features/club-season/league/team-players.ts),
  *     the very list its season page prints, so the two pages list the same players by the same function.
  *   - `clubIndexLeagueLines()` and `leagueClubsNote()`: what /clubs gains, each club's count of teams in each season and
  *     one line a season counting the clubs with no record here, which are not listed.
@@ -32,7 +32,9 @@ import { pacificDay, type NcvaTeam } from '../../../domain/club-season/ncva-even
 import { type NcvaEventEntry } from '../../../domain/club-season/ncva-event-files';
 import { HAS_CLUB_TEAM_GROUPS } from '../../../catalog/sports/features';
 import { BUILD_INSTANT } from '../../layout/build-instant';
-import { clubHasRecord, eventWords, leagueEntries, readStamp, stampLine, teamSeasonPlayers, teamTitle } from './league-view';
+import { clubHasRecord, leagueEntries, teamTitle, type TeamInEvent } from './league/entries';
+import { eventWords, readStamp, stampLine } from './league/league-words';
+import { teamSeasonPlayers } from './league/team-players';
 
 /** A player under a team: her name, linking her row on the school's team page, and the school. */
 export interface ClubTeamPlayer {
@@ -175,8 +177,8 @@ function seasonStamp(entries: readonly NcvaEventEntry[]): string {
  * A club's teams of one season, each once (a code in two events of a season is one team with one page, `teamParams`),
  * with the events it is in, in the registry's order.
  */
-function seasonTeams(entries: readonly NcvaEventEntry[], slug: string): { slug: string; events: { entry: NcvaEventEntry; team: NcvaTeam }[] }[] {
-  const out: { slug: string; events: { entry: NcvaEventEntry; team: NcvaTeam }[] }[] = [];
+function seasonTeams(entries: readonly NcvaEventEntry[], slug: string): { slug: string; events: TeamInEvent[] }[] {
+  const out: { slug: string; events: TeamInEvent[] }[] = [];
   for (const entry of entries) {
     for (const team of clubTeams(entry, slug)) {
       const t = out.find((x) => x.slug === team.slug);

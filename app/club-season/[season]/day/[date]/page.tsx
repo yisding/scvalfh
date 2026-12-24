@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { DayPage, dayMetadata } from '../../../../../src/site/features/club-season/pages/DayPage';
-import { dayParams } from '../../../../../src/site/features/club-season/day-view';
+import { dayParams } from '../../../../../src/site/features/club-season/league/day-view';
 
 /**
  * /club-season/<season>/day/<date> — one Pacific day of play of an NCVA season (DESIGN §41.7):

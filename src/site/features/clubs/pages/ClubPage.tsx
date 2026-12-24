@@ -13,7 +13,7 @@ import { clubEventLines } from '../../club-calendar/calendar-view';
 import ClubTeams from '../../club-season/ClubTeams';
 import { clubLeagueView, withoutTeamRows } from '../../club-season/club-league-view';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
-import { buildClubResults } from '../../tournaments/archive/past-results-view';
+import { buildClubResults } from '../../tournaments/archive/club-results';
 import TeamTieLinks from '../../tournaments/archive/TeamTieLinks';
 import { clubLiveEventLinks, nationalClubLinks } from '../club-links';
 import { buildClubPageView } from '../club-view';

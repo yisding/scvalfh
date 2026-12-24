@@ -1,22 +1,12 @@
 import { listWords, plural } from '../../../../core/words';
 import type { FestivalDivision } from '../../../../domain/tournaments/event-file-schema';
-import {
-  bracketColumns,
-  byDayAndSlot,
-  finalLabel,
-  finalsOf,
-  gameRow,
-  poolTable,
-  sourcePools,
-  type BracketColumnModel,
-  type DayModel,
-  type FestivalModel,
-  type GameRowModel,
-  type PoolTableModel,
-} from './event-model';
+import { bracketColumns, finalLabel, sourcePools, type BracketColumnModel } from './model/placement-bracket';
+import { byDayAndSlot, finalsOf, gameRow, type DayModel, type GameRowModel } from './model/game-rows';
+import { poolTable, type PoolTableModel } from './model/pools';
+import { type EventModel } from './model/event-model';
 
 /**
- * /festival/[division] (DESIGN §35 §6): one division's pools in TourneyMachine's order, its Saturday placement
+ * An event's division page (DESIGN §35 §6): one division's pools in TourneyMachine's order, its placement
  * games drawn as TourneyMachine lays them out, and its schedule by day and time slot.
  */
 export interface DivisionViewModel {
@@ -35,8 +25,8 @@ export interface DivisionViewModel {
   /** Null for a division with no placement games (pool play is the whole event). */
   bracket: BracketColumnModel[] | null;
   /**
-   * What the finals are, in a sentence or two from the pairings (owner ask, 2026-11-26: make clear there is no
-   * knockout bracket): "No knockout bracket: on Saturday each team plays the team that finished in the same place in
+   * What the finals are, in a sentence or two from the pairings, which says first that there is no
+   * knockout bracket: "No knockout bracket: on Saturday each team plays the team that finished in the same place in
    * the paired pool (Pool R v Pool S, Pool T v Pool U). Pools P and Q have no finals."
    */
   finalsSummary: string | null;
@@ -46,7 +36,7 @@ export interface DivisionViewModel {
   days: DayModel<GameRowModel>[];
 }
 
-export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewModel | null {
+export function buildDivisionView(slug: string, m: EventModel): DivisionViewModel | null {
   const division = m.divisionBySlug.get(slug);
   if (!division) return null;
   const games = m.file.games.filter((g) => g.divisionKey === division.key);
@@ -97,7 +87,7 @@ export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewM
  * will be recognized by the Shooting Star staff" (DESIGN §37). Crossover games, where a division has them, are said
  * to count in neither table.
  */
-function poolsOnlyNote(m: FestivalModel, division: FestivalDivision, games: readonly { kind: string }[]): string {
+function poolsOnlyNote(m: EventModel, division: FestivalDivision, games: readonly { kind: string }[]): string {
   const pools = division.pools.length;
   if (m.event.id === 'winterescape') return poolsOnlyShowcaseNote(m, division);
   const crossovers = games.filter((g) => g.kind === 'crossover').length;
@@ -118,7 +108,7 @@ function poolsOnlyNote(m: FestivalModel, division: FestivalDivision, games: read
  * NOT recognize pool winners for the 11 vs 11 age divisions". A pool there is a group of eight or ten of which each
  * team meets five ("Team Game Guarantee: 5 games"), so the count is said from the file when every team has the same.
  */
-function poolsOnlyShowcaseNote(m: FestivalModel, division: FestivalDivision): string {
+function poolsOnlyShowcaseNote(m: EventModel, division: FestivalDivision): string {
   const counts = new Set(
     division.pools.flatMap((p) => p.teamIds.map((id) => (m.gamesOfPool.get(p.id) ?? []).filter((g) => g.sides.some((s) => s.teamId === id)).length)),
   );
@@ -136,7 +126,7 @@ function poolsOnlyShowcaseNote(m: FestivalModel, division: FestivalDivision): st
  * by pool or pair of pools, then the games fed by other games' winners and losers, then the pools that feed none. The
  * club packet says only "7v7 will be awarded medals", so no game is called a final and nothing is said of a tie.
  */
-export function placementSummary(m: FestivalModel, division: FestivalDivision): string {
+export function placementSummary(m: EventModel, division: FestivalDivision): string {
   const games = [...(m.placementOfDivision.get(division.key) ?? [])].sort(
     (a, b) => (a.layout?.column ?? 0) - (b.layout?.column ?? 0) || (a.layout?.row ?? 0) - (b.layout?.row ?? 0) || a.key - b.key,
   );
@@ -188,7 +178,7 @@ export function crossoversSummary(columns: readonly BracketColumnModel[]): strin
 
 /**
  * The finals in words (DivisionViewModel.finalsSummary), as USA Field Hockey runs the festival rather than as
- * TourneyMachine draws it (owner ask, 2026-11-26: check the actual rules). Its regulations call the Saturday games
+ * TourneyMachine draws it. Its regulations call the Saturday games
  * "crossover competition" and send a tied one straight to a shoot-out (D.4); the festival awards Pool Champion medals,
  * one per pool or per pair of pools that play crossovers (its 2024 recap: "Pool E/F: TC Shore", "Pool A: Texas
  * Pride"), so a paired pools' 1st-place final decides their champion and an unpaired pool's table winner is its own

@@ -8,12 +8,14 @@ import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
 import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
-import { buildDivisionView, divisionHref, underWay } from '../past-results-view';
 import LocalTeamList from '../LocalTeamList';
 import PastGameList from '../PastGameList';
 import PastPoolTable from '../PastPoolTable';
 import TeamTieLinks from '../TeamTieLinks';
 import ArchiveChrome from './ArchiveChrome';
+import { buildDivisionView } from '../division-view';
+import { divisionHref } from '../archive-links';
+import { underWay } from '../edition-view';
 
 /**
  * One division of an archived edition, /tournaments/<series>/<edition>/<division> (DESIGN §44, §58): its champion and

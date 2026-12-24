@@ -66,7 +66,7 @@ describe.skipIf(entries.length === 0)('every committed event file, by day', () =
   // day page is volleyball's, whose clubs file says which teams have a page.
   it('says, for every day, the other matches of the day as an independent count from the file gives them', async () => {
     stubBuild('volleyball');
-    const { dayViewOf } = await import('../../src/site/features/club-season/day-view');
+    const { dayViewOf } = await import('../../src/site/features/club-season/league/day-view');
     const seasons = [...new Set(entries.map((e) => e.season))];
     const pacific = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
     let days = 0;

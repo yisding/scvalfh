@@ -2,10 +2,8 @@
  * The page data for /standings and /standings/<league>, assembled once from `src/store/season/`, plus the
  * `leaderLine` rows the root and /standings OG cards print.
  *
- * It is the `src/store/season/`-reading side of a split with the pure `standings-view.ts`: this module reads
- * the snapshot, and the view builders and components under `src/site/features/standings/` take what is
- * built here, so they can be reasoned about (and exercised from a test) without an `fs` read. It is not the only reader: the pages' `generateMetadata`, the
- * OG routes and the league card (`league-standings-card.tsx`) call `src/store/season/` directly too.
+ * This module reads the snapshot; the view builders it calls (division/division-view.ts, overview-view.ts,
+ * page-footnotes.ts) are pure, so a test can run them without an `fs` read.
  *
  * "Today" is never `Date.now()`: the through-date comes from the games themselves and the stamp
  * comes from `snapshot.fetchedAt`, so two builds of the same snapshot are byte-identical.
@@ -37,17 +35,10 @@ import { leaguePlayStarts } from '../../../catalog/leagues/league-rules';
 import { standaloneName } from '../../../catalog/leagues/league-names';
 import type { DivisionId, LeagueId, RegionId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
-import {
-  buildDivisionView,
-  buildOverviewDivision,
-  coLeadersLine,
-  overviewOutline,
-  rulesFootnote,
-  unevenGpFootnote,
-  type DivisionView,
-  type LeaderLine,
-  type OverviewSection,
-} from './standings-view';
+import { buildDivisionView, type DivisionView } from './division/division-view';
+import { buildOverviewDivision, overviewOutline, type OverviewSection } from './overview-view';
+import { coLeadersLine, type LeaderLine } from './leader-lines';
+import { rulesFootnote, unevenGpFootnote } from './page-footnotes';
 
 export interface StandingsPageView {
   asOf: string;

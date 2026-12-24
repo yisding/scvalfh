@@ -1,15 +1,15 @@
 import { getClub } from '../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION, clubDisplayName } from '../../../../domain/clubs/clubs-schema';
 import { siteClubsOfSquad } from '../../../../store/tournaments/national-club-directory';
-import { clubLink } from '../archive/past-results-view';
-import type { TeamTie } from '../archive/past-results-view';
 import { REGION_WORDS } from '../../../shared/clubs/region-words';
+import { clubLink } from '../archive/club-ties';
+import type { TeamTie } from '../archive/club-ties';
 
 /**
- * A festival club's page on this site (data/field-hockey/clubs.json, /clubs/<slug>), as the festival pages name
+ * An event club's page on this site (data/field-hockey/clubs.json, /clubs/<slug>), as the event pages name
  * it (DESIGN §35): its display name, its region in the club pages' own words ("San Diego", "East Bay"), and the
- * half of California it is in, which splits the hub's and /festival/clubs' California teams into Northern and
- * Southern. A lookup the view builders take as a parameter, so a view test can stand one in.
+ * half of California it is in, which splits an event's California teams into Northern and Southern. A lookup the view
+ * builders take as a parameter, so a view test can stand one in.
  */
 export interface SiteClubInfo {
   slug: string;

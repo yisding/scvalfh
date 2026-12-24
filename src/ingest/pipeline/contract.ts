@@ -18,6 +18,9 @@ import type { CifssSectionKey } from '../sources/cifss';
 import type { RawResponse } from '../sources/http';
 import type { SbliveGame } from '../sources/sblive/games';
 
+/** Which budget a request counts against. */
+export type RequestHost = 'maxpreps' | 'sblive' | 'official' | 'other';
+
 /** One upstream resource. `resourcePath(key)` is its manifest key and its corpus file stem. */
 export type ResourceKey =
   | { kind: 'maxpreps-bootstrap' }

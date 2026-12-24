@@ -99,8 +99,8 @@ export interface FestivalEventInfo {
    */
   siteNames: Readonly<Record<string, string>>;
   /**
-   * How a pool table's level teams are told apart where the pages decide what is still tied
-   * (src/site/features/tournaments/event/): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
+   * How a pool table's level teams are told apart where the pages decide what is still tied (src/site/features/tournaments/event/model/pools.ts
+   * tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
    * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
    * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
    * against the next team, repeated down the pool, then co-champions); 'points', points alone, for an event whose

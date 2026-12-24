@@ -17,7 +17,7 @@ import NationalIndexRoute from '../../../../app/national-clubs/page';
 import ClubPage from '../../../../app/clubs/[slug]/page';
 import ClubsIndexRoute from '../../../../app/clubs/page';
 import sitemap from '../../../../app/sitemap';
-import { MORE_LINKS } from '../../../../src/site/shell/BottomTabBar';
+import { MORE_LINKS } from '../../../../src/site/shell/nav-links';
 import { buildNationalClubView, buildNationalIndex } from '../../../../src/site/features/tournaments/clubs/national-club-view';
 import { TournamentsIndexPage } from '../../../../src/site/features/tournaments/index/TournamentsPages';
 import { nationalArchive } from '../../../../src/store/tournaments/national-club-archive';
@@ -284,7 +284,7 @@ describe('another sport’s build', () => {
       const directory = await import('../../../../src/store/tournaments/national-club-directory');
       const archive = await import('../../../../src/store/tournaments/national-club-archive');
       const pages = await import('../../../../src/site/features/tournaments/clubs/NationalClubsPages');
-      const bar = await import('../../../../src/site/shell/BottomTabBar');
+      const bar = await import('../../../../src/site/shell/nav-links');
       expect(directory.getNationalClubPages()).toEqual([]);
       expect(archive.nationalArchive()).toEqual([]);
       expect(pages.nationalClubStaticParams()).toEqual([]);

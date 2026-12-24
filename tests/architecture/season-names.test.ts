@@ -28,7 +28,6 @@ import { REPO } from '../support/helpers';
 import { ALL_ROOTS } from '../support/import-graph';
 import { ncvaEventFileNames } from '../../src/domain/club-season/ncva-event-files';
 
-
 const SOURCES: ReadonlyArray<{ file: string; text: string }> = ALL_ROOTS.flatMap((root) =>
   (readdirSync(path.join(REPO, root), { recursive: true }) as string[])
     .filter((f) => /\.(ts|tsx|mts|mjs|sh)$/.test(f) && !f.endsWith('.d.json.ts'))

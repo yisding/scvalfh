@@ -32,7 +32,7 @@ export interface MoreMenuLink {
 }
 
 export interface MoreMenuProps {
-  /** A row above the reader's team: the club season's, in the build whose home it is (BottomTabBar MORE_LEAD). */
+  /** A row above the reader's team: the club season's, in the build whose home it is (nav-links.ts MORE_LEAD). */
   lead?: MoreMenuLink;
   links: readonly MoreMenuLink[];
   /** 'Updated Wed Nov 11, 1:03 PM PT' — formatted on the server. */
@@ -41,8 +41,6 @@ export interface MoreMenuProps {
   teamNames?: Readonly<Record<string, string>>;
   /** Where the logo files live ('/mascots/'): the pinned row's logo is `<mascotBase><slug>-24.webp`. */
   mascotBase?: string;
-  /** @deprecated The More tab is the word alone; accepted and ignored. */
-  glyph?: React.ReactNode;
 }
 
 /**

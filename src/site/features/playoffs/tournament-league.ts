@@ -1,14 +1,9 @@
 /**
- * The league-tournament lookup that `/playoffs/<league>` and its OG card share (SPEC §6.2, §8.1):
- * which params the route prerenders, and the league plus its tournament config for one of them. Since
- * 2026-11-03 also the tournament's view model and title sentence, which `/playoffs` shares too (the MCAL
- * section draws the whole tournament there, like every other league's postseason).
+ * A tournament league's page data, read from the store and config: which leagues have a /playoffs/<league> page, the
+ * league with its tournament config, the tournament's view and its title sentence. The page, its OG card and the league's
+ * section of /playoffs all take them here, so the card's params and its 404 guard cannot drift from the page's.
  *
- * It reads `src/store/season/`, so it sits beside the pure `playoff-view.ts` rather than in it, the way
- * `src/site/features/standings/standings-page-view.ts` sits beside `standings-view.ts`. The page and the
- * OG route both call these, so the OG card's params and its 404 guard cannot drift from the page's.
- * They are not exported from the page itself because a page file may only export the route's own
- * names.
+ * The view itself is league-tournament-view.ts's, which is pure.
  */
 
 import { getLeagueSummary, getTournamentLeagueIds, type LeagueSummary } from '../../../store/season/leagues';
@@ -24,7 +19,7 @@ import { PICTURE_NOT_YET_LABEL, pictureNotYetSentence } from '../../../domain/st
 import type { LeagueTournamentProjection } from '../../../model/postseason';
 import type { Team } from '../../../model/team';
 
-import { buildTournamentView, type TournamentView } from './playoff-view';
+import { buildTournamentView, type TournamentView } from './league-tournament-view';
 
 /** One param per league-tournament league (today `mcal`): the page's and the OG card's `generateStaticParams`. */
 export function tournamentStaticParams(): { league: string }[] {
@@ -69,7 +64,7 @@ export function titleSentence(projection: LeagueTournamentProjection, ps: Tourna
   return ps.titleNote;
 }
 
-/** The tournament's seeds, play-in and bracket as LeagueTournament draws them (both pages call this). */
+/** The tournament's seeds, play-in and bracket as LeagueTournament.tsx draws them. */
 export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig): TournamentView {
   const projection = getLeagueTournament(summary.id);
   // Too early for the table to seed anyone (src/store/season/postseason.ts isPlayoffPictureReady): no rung in the status column, and the

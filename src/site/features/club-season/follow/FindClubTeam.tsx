@@ -41,7 +41,7 @@ export function normalizeTeamText(s: string): string {
 
 /**
  * The teams every word of the query is in (a word matches the start of a word of the name or facts, so "15" finds the
- * 15s and not a team numbered 115), in the page's order; [] for an empty query. Pure, so tests/ui/club-find.test.ts
+ * 15s and not a team numbered 115), in the page's order; [] for an empty query. Pure, so tests/site/features/club-season/club-friendly.test.ts
  * holds it without a DOM.
  */
 export function matchTeams(teams: readonly FoundTeam[], query: string): FoundTeam[] {

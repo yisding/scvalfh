@@ -14,8 +14,7 @@ import { describeGame } from '../../shared/games/describe-game';
 import TeamMonogram from '../../ui/TeamMonogram';
 
 /**
- * One two-sided postseason pairing as a ROW (spec §5.6: rows, not cards): a SCVAL crossover game, the
- * BVAL play-in. (The name is kept: LeaguePairings and the tests import it.)
+ * One two-sided postseason pairing as a row (spec §5.6): a SCVAL crossover game, the BVAL play-in.
  *
  * League-neutral on purpose: every word on it arrives as a prop (seat labels from config, the purpose
  * sentence from the pairing's config label), so the same row serves a CCS page and an NCS page without
@@ -33,7 +32,7 @@ import TeamMonogram from '../../ui/TeamMonogram';
  * in words. The hosting seat is marked `(host)` in text, never by position or colour alone.
  *
  * Under a FINAL play-in for an automatic berth the row also names the winner and what it won, one
- * sentence: 'Winner: Los Altos — SCVAL’s 7th automatic qualifier' (plan final-10, 2026-10-30). The
+ * sentence: 'Winner: Los Altos — SCVAL’s 7th automatic qualifier'. The
  * berth words come from the purpose prop, which is the pairing's config label
  * (src/domain/postseason/play-in-outcomes.ts playInWinnerPurpose), so a crossover ('For CCS seeding, not
  * qualification.') prints none. The winner is the higher score, else the side MaxPreps marks 'W'; a

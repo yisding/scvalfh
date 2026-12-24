@@ -16,7 +16,7 @@ import TeamFinder from '../../../shared/search/TeamFinder';
 import SectionHeader from '../../../ui/SectionHeader';
 import TeamMonogram from '../../../ui/TeamMonogram';
 import YourTeamStar from '../../../ui/YourTeamStar';
-import { CLUB_FIND_TEAM_PATH } from '../../club-season/follow/follow-script';
+import { CLUB_FIND_TEAM_PATH } from '../../../shared/clubs/club-season-paths';
 import { buildTeamsByRegion, type TeamsLeagueGroup } from '../teams-index-view';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */

@@ -14,32 +14,19 @@
  *     "Register"), never from its URL path.
  */
 
-import { EN_DASH, listWords } from '../../../core/words';
-import { dateWithYear, shortDate } from '../../../core/dates';
+import { listWords } from '../../../core/words';
+import { dateWithYear, monthDay } from '../../../core/dates';
 import { getClub } from '../../../store/clubs/clubs';
 import { clubDisplayName } from '../../../domain/clubs/clubs-schema';
 import { getClubEvents, getClubEventsFile, getClubEventsFor } from '../../../store/clubs/club-events';
-import { lastDay, type ClubEvent, type ClubEventKind } from '../../../domain/clubs/club-events-schema';
+import { lastDay } from '../../../domain/clubs/club-events-schema';
+import type { ClubEvent, ClubEventKind } from '../../../domain/clubs/club-events-schema';
 import { pastEditionForCalendarEvent } from '../../../store/tournaments/past-results';
-import { editionHref } from '../tournaments/archive/past-results-view';
 import { editionOfCalendarId } from '../../../domain/tournaments/editions';
 import { editionHasPages } from '../../../store/tournaments/tournaments';
-
-const MONTHS_LONG = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-] as const;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+import { calendarDays, calendarSpan } from '../../words/date-spans';
+import { MONTHS_LONG } from '../../words/month-names';
+import { editionHref } from '../tournaments/archive/archive-links';
 
 /** The label each row prints for its kind. */
 export const KIND_LABELS: Record<ClubEventKind, string> = {
@@ -134,23 +121,6 @@ export interface ClubCalendarView {
   upcomingCount: number;
 }
 
-/** "Sat Dec 5, 2026", "Sat Dec 5 – Sun Dec 6, 2026", "Sun Dec 28, 2026 – Sat Jan 3, 2027". */
-export function spanWords(start: string, end: string | null): string {
-  if (end === null || end === start) return `${shortDate(start)}, ${start.slice(0, 4)}`;
-  if (start.slice(0, 4) !== end.slice(0, 4)) return `${shortDate(start)}, ${start.slice(0, 4)} ${EN_DASH} ${shortDate(end)}, ${end.slice(0, 4)}`;
-  return `${shortDate(start)} ${EN_DASH} ${shortDate(end)}, ${end.slice(0, 4)}`;
-}
-
-/** "May 23–25, 2026", "Apr 12 – May 10, 2026": the short span a note uses. */
-export function shortSpan(start: string, end: string | null): string {
-  const [sy, sm, sd] = start.split('-').map(Number);
-  if (end === null || end === start) return dateWithYear(start);
-  const [ey, em, ed] = end.split('-').map(Number);
-  if (sy !== ey) return `${dateWithYear(start)} ${EN_DASH} ${dateWithYear(end)}`;
-  if (sm === em) return `${MONTHS[sm - 1]} ${sd}${EN_DASH}${ed}, ${sy}`;
-  return `${MONTHS[sm - 1]} ${sd} ${EN_DASH} ${MONTHS[em - 1]} ${ed}, ${sy}`;
-}
-
 function clubLink(slug: string): CalendarClubLink {
   const club = getClub(slug);
   if (!club) throw new Error(`calendar-view: no club ${slug}`);
@@ -160,7 +130,7 @@ function clubLink(slug: string): CalendarClubLink {
 function sessionWords(e: ClubEvent): string | null {
   if (e.sessions.length === 0) return null;
   const years = new Set(e.sessions.map((d) => d.slice(0, 4)));
-  const days = e.sessions.map((d) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}`);
+  const days = e.sessions.map((d) => monthDay(d));
   const tail = years.size === 1 ? `, ${[...years][0]}` : '';
   return `${e.kind === 'league' || e.kind === 'indoor-league' ? 'League days' : 'Days'}: ${listWords(days)}${tail}`;
 }
@@ -194,10 +164,10 @@ export function eventRow(e: ClubEvent): CalendarEventRow {
   let dateNote: string | null = null;
   if (e.start === null) {
     when = 'Dates not announced yet';
-    const parts = [e.expectedWhen ? `Usually ${e.expectedWhen}` : null, e.lastHeld ? `last held ${shortSpan(e.lastHeld.start, e.lastHeld.end)}` : null];
+    const parts = [e.expectedWhen ? `Usually ${e.expectedWhen}` : null, e.lastHeld ? `last held ${calendarSpan(e.lastHeld.start, e.lastHeld.end)}` : null];
     dateNote = parts.filter(Boolean).join(' · ') || null;
   } else {
-    when = spanWords(e.start, e.end);
+    when = calendarDays(e.start, e.end);
     if (e.dateStatus === 'tentative') dateNote = 'Dates tentative';
   }
 
@@ -309,7 +279,7 @@ export function clubEventLines(slug: string): ClubEventLine[] {
       name: e.name,
       href: `/club-calendar#${e.id}`,
       role: past ? (hosts ? 'Hosted' : 'Played') : hosts ? 'Hosts' : 'On its schedule',
-      when: e.start === null ? 'Dates not announced yet' : shortSpan(e.start, e.end),
+      when: e.start === null ? 'Dates not announced yet' : calendarSpan(e.start, e.end),
     };
   });
 }

@@ -323,7 +323,7 @@ describe("`/`'s score view", () => {
   const BLOCK = mustExist([
     'src/site/features/home/HomeScoreDay.tsx',
     'src/site/features/home/FindYourTeam.tsx',
-    'src/site/features/home/FestivalNotice.tsx',
+    'src/site/features/home/EventNotice.tsx',
     'src/site/features/home/AwardsNotice.tsx',
     'src/site/features/schedule/ScoreDay.tsx',
   ]);

@@ -7,7 +7,7 @@
  * posted (tests/fixtures/sds/brackets-2025.ts). The copy rules are checked on what renders: no seed word at all (the
  * Section's places print as bare numerals; scripts/checks/lib/copy-rules.ts SEED_CLAIM covers every San Diego surface), no
  * "eliminat", no champion named, no CCS word. The page is rendered with src/domain/postseason/sds-bracket mocked to the 2025 file,
- * the way tests/site/features/playoffs/playoff-view.test.ts mocks src/store/postseason/ccs-bracket. The committed file itself
+ * the way tests/site/features/playoffs/playoffs-page.test.ts mocks src/store/postseason/ccs-bracket. The committed file itself
  * (data/field-hockey/sds-brackets-2026.json) is tests/data/sds-brackets-file.test.ts.
  */
 
@@ -218,7 +218,7 @@ describe('/playoffs with the Section’s brackets (src/domain/postseason/sds-bra
     const text = textOf(socal);
     expect(text, PAGE).toContain('The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.');
     expect(text, PAGE).not.toContain('this site draws no bracket');
-    // The SoCal block's own regex (tests/site/features/playoffs/playoff-view.test.ts, "the San Diego block states the Section’s rule").
+    // The SoCal block's own regex (tests/site/features/playoffs/playoffs-page.test.ts, "the San Diego block states the Section’s rule").
     expect(text, PAGE).not.toMatch(/at-large|automatic qualifier|lowest-seeded|\bseed(ed|s)?\b(?! ?ing meeting)|eliminat/i);
     expectSanDiegoCopy(elementById(html, 'sds-bracket', 'section'), PAGE);
     expect(html, PAGE).not.toMatch(/eliminat/i);

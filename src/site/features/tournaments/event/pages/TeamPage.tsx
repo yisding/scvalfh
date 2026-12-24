@@ -2,41 +2,34 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import FestivalChrome from '../FestivalChrome';
-import FestivalPoolTable from '../FestivalPoolTable';
 import FollowButton from '../FollowButton';
 import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
-import { opponentWords } from '../event-model';
 import { buildTeamView } from '../event-team-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import {
-  festivalInfo,
-  festivalTeamSlugs,
-  getFestival,
-} from '../../../../../store/tournaments/live-event-files';
-import { festivalEventOf, type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { festivalInfo, festivalTeamSlugs, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
+import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
-import { festivalModel } from '../event-model';
+import EventChrome from '../EventChrome';
+import EventPoolTable from '../EventPoolTable';
+import { opponentWords } from '../model/sides';
+import { eventModel } from '../model/build-model';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/teams/[team]/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
+ * /tournaments/<series>/<edition>/teams/<team>: one team at a live event (DESIGN §35, §37): its record, points and pool
+ * place, its next game, every game it plays with result chips, its pool table with the team marked, and where its final
+ * pool place sends it; links to its club, its division and TourneyMachine. Under the header, the club's hometown,
+ * description and website, as on the club's page (../event-club-view.ts clubProfile).
  *
- * /festival/teams/[team] — one team at the National Hockey Festival (DESIGN §35): its record, points and pool
- * place, its next game, every game it plays with result chips, its pool table with the team marked, and where its
- * final pool place sends it on Saturday; links to its club, its division and TourneyMachine.
- *
- * One static page per team of data/field-hockey/festival.json (`<division>-<name>` slugs: team names repeat
- * across divisions). Heading outline: h1 → h2 Games → h2 the pool → h2 Placement. The division's tab is lit
- * (`aria-current="true"`). Field hockey's alone; takes the root OG card. Under the header, the club's hometown,
- * description and website, as on the club's page (club-view.ts clubProfile).
+ * One static page per team of the event's file (`<division>-<name>` slugs: team names repeat across divisions). Heading
+ * outline: h1 → h2 Games → h2 the pool → h2 Placement. The division's tab is lit (`aria-current="true"`). Field
+ * hockey's alone; takes the root OG card.
  */
 
 export function teamStaticParams(event: FestivalKey): { team: string }[] {
@@ -44,7 +37,7 @@ export function teamStaticParams(event: FestivalKey): { team: string }[] {
 }
 
 export function teamMetadata(event: FestivalKey, team: string): Metadata {
-  const m = festivalModel(event);
+  const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildTeamView(team, m) : null;
   // No notFound() here: the page itself 404s.
   if (!view) return { title: 'Team not found' };
@@ -63,7 +56,7 @@ export function teamMetadata(event: FestivalKey, team: string): Metadata {
 }
 
 export function TeamPage({ event, team }: { event: FestivalKey; team: string }) {
-  const m = festivalModel(event);
+  const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildTeamView(team, m) : null;
   if (!view) notFound();
   const hasFinals = m.file.games.some((g) => g.kind === 'placement');
@@ -75,7 +68,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
 
   return (
     <div className="pb-section-lg">
-      <FestivalChrome
+      <EventChrome
         event={event}
         title={card.team.name}
         current={card.team.divisionSlug}
@@ -97,7 +90,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
           </>
         }
       />
-      {/* The club's one-sentence description, as on its club page (owner ask, 2026-11-26: every team page). */}
+      {/* The club's one-sentence description, as on its club page. */}
       {view.club.description ? <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">{view.club.description}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
         <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={festivalEventOf(event)} />
@@ -156,7 +149,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
 
       <section aria-labelledby="pool" className="sx-section">
         <SectionHeader id="pool" kicker={view.pool.name} meta={view.pool.status} action={{ href: `${view.divisionHref}#${view.pool.anchor}`, label: `All ${card.team.divisionShort} pools` }} />
-        <FestivalPoolTable pool={view.pool} />
+        <EventPoolTable pool={view.pool} />
       </section>
 
       {hasFinals ? (

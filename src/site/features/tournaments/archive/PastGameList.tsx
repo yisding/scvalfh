@@ -1,9 +1,9 @@
-import type { GameView, GameSideView } from './past-results-view';
+import type { GameView, GameSideView } from './division-view';
 
 /**
  * A day's games on an archived edition's division page (DESIGN §44, §58), on the site's game-row grid (`.sx-games`,
  * `.sx-game-grid`; one column on a phone, columns of 21rem from 44rem), as the festival's game list
- * (src/site/features/tournaments/event/FestivalGameList.tsx): the time in the status slot, both sides in the source's order with their
+ * (src/site/features/tournaments/event/EventGameList.tsx): the time in the status slot, both sides in the source's order with their
  * scores, the winner bold and the loser grey, and a note line (the pool or stage, the game number, a shoot-out, then
  * the field). A bracket side prints its seed before the name, as the source does ("[1]").
  *

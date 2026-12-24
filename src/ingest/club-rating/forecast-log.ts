@@ -15,7 +15,8 @@ import { z } from 'zod';
 
 import { RatingFileSchema } from './rating-schema';
 import { scoreForecasts, type CheckResult } from './build';
-import { GAME_AGES, GAME_ROLES, seasonOf } from '../../domain/club-rating/rated-events';
+import { seasonOf } from '../../domain/club-rating/rated-events';
+import { GAME_AGES, GAME_ROLES } from '../../domain/club-rating/rated-event';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 import { DEFAULT_PARAMS, type RatingParams } from './params';

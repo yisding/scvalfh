@@ -1,5 +1,5 @@
 import DateList from './DateList';
-import { ccsHostingSentence, keyDateRows, type LeagueKeyDate } from './playoff-view';
+import { ccsHostingSentence, keyDateRows, type LeagueKeyDate } from './key-dates-view';
 import type { CcsKeyDates } from '../../../model/postseason';
 
 /**

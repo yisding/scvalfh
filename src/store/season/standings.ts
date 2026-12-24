@@ -155,7 +155,7 @@ export function getMissingOfficialResults(division: DivisionId, asOf?: string): 
 
 /**
  * Spread of games played across EVERY member of a division (uneven-GP footnote when max − min ≥ 2;
- * src/site/features/standings/standings-view.ts unevenGamesSentence words it). `scheduled` is null for a league with no fixed schedule
+ * src/site/features/standings/page-footnotes.ts unevenGamesSentence words it). `scheduled` is null for a league with no fixed schedule
  * (the Sunset), whose sentence then has no "of N".
  *
  * A member with no counted game is in the spread at 0. The sentence says "Teams have played between {min}

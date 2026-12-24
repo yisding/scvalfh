@@ -12,18 +12,21 @@ import type { FestivalKey } from '../../../../domain/tournaments/event-keys';
 import { nitqSites } from '../../../../store/tournaments/live-event-files';
 import { getPastEditions, getPastMissing } from '../../../../store/tournaments/past-results';
 import { builtEditions, builtSeriesOf, registryEditions, seriesName } from '../../../../store/tournaments/tournaments';
-import type { HubView } from '../archive/past-results-view';
-import { buildHubView, editionCard, playedGames, underWay } from '../archive/past-results-view';
-import { eventDates, eventPlace, statusLine } from '../event/event-hub-view';
-import { festivalModel } from '../event/event-model';
+import type { HubView } from './archive-index-view';
+import { buildHubView, editionCard } from './archive-index-view';
+import { playedGames, underWay } from '../archive/edition-view';
+import { statusLine } from '../event/event-hub-view';
+import { datesWithYear } from '../../../words/date-spans';
+import { eventPlace } from '../../../words/event-place';
+import { eventModel } from '../event/model/build-model';
 
 /**
  * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58: each edition with
  * pages, its dates, place and where it stands; on the index, last season's results (DESIGN §44: what /club-results
  * showed) and the other archived editions, by series.
  *
- * Where an edition stands is read from its file's game statuses, as the hub's status line is (components/festival/
- * hub-view.ts statusLine), never from a clock: every page is prerendered, and a refresh's commit rebuilds them. An
+ * Where an edition stands is read from its file's game statuses, as the hub's status line is (../event/
+ * event-hub-view.ts statusLine), never from a clock: every page is prerendered, and a refresh's commit rebuilds them. An
  * edition with a game played and one not is under way; one whose every game is final has been played; one with no game
  * played, or no schedule yet, is coming. The NITQ season is under way from its first site's first game to its last
  * site's last; its sites are listed on its own page, not here.
@@ -80,19 +83,13 @@ export interface SeriesView {
   parent: { name: string; href: string } | null;
 }
 
-/** 'Nov 26–28, 2026'; across a year, 'Dec 12, 2026–Jan 18, 2027'. */
-export function datesWithYear(start: string, end: string): string {
-  if (start.slice(0, 4) === end.slice(0, 4)) return `${eventDates(start, end)}, ${start.slice(0, 4)}`;
-  return `${eventDates(start, start)}, ${start.slice(0, 4)}–${eventDates(end, end)}, ${end.slice(0, 4)}`;
-}
-
 function phaseOf(statuses: readonly string[]): EditionPhase {
   if (statuses.length > 0 && statuses.every((s) => s === 'final')) return 'played';
   return statuses.some((s) => s !== 'scheduled') ? 'underway' : 'coming';
 }
 
 function liveSummary(e: TournamentEdition, key: FestivalKey): EditionSummary {
-  const m = festivalModel(key);
+  const m = eventModel(key);
   const { tournament, games } = m.file;
   return {
     path: e.path,

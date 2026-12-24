@@ -1,27 +1,27 @@
 /**
- * "New scores are in" (DESIGN §35.7): the poll behind src/site/features/tournaments/event/FestivalFreshness.tsx, in an import-free
+ * "New scores are in" (DESIGN §35.7): the poll behind src/site/features/tournaments/event/EventFreshness.tsx, in an import-free
  * leaf so the server chrome can share its attribute name and a test can drive it without a browser.
  *
  * Why a content stamp and not HTTP validators: ncfh.net (vinext on Cloudflare Workers) sends neither an ETag nor a
- * Last-Modified on its prerendered pages (checked 2026-11-26 with HEAD and GET, HTTP/1.1 and 2, every encoding), so
- * a `HEAD` compared header to header saw `null` every time and never said anything. Instead every festival page
- * prints the committed festival.json's `fetchedAt` as `data-fest-stamp` (FestivalChrome). The refresh commits only
+ * Last-Modified on its prerendered pages (HEAD and GET, HTTP/1.1 and 2, every encoding), so
+ * a `HEAD` compared header to header saw `null` every time and never said anything. Instead every page of an
+ * event prints the committed file's `fetchedAt` as `data-fest-stamp` (EventChrome). The refresh commits only
  * when the content changed (festivalContentKey ignores `fetchedAt` alone), so the stamp moves with the scores and
  * with nothing else: another sport's deploy, which changes every page's bytes and build id, leaves it alone.
  *
- * While the tab is visible the poll GETs one small festival page, FRESHNESS_URL, every FRESHNESS_EVERY_MS with
+ * While the tab is visible the poll GETs one small page of the event, FRESHNESS_URL, every FRESHNESS_EVERY_MS with
  * `cache: 'no-store'` (and once at once when a hidden tab comes back), reads its stamp and compares it with the
  * page's own. Different: it reports once and stops.
  * It does not start at all without a stamp of its own, stops when a response carries none (it cannot tell), and
  * stops while the tab is hidden. Every error (offline at the fields) waits for the next turn.
  */
 
-/** The attribute the festival chrome prints the committed file's `fetchedAt` in. */
+/** The attribute the event chrome prints the committed file's `fetchedAt` in. */
 export const FEST_STAMP_ATTR = 'data-fest-stamp';
 
 /**
  * The page polled by default: the festival's club index, small (about 27 KB gzip) and the same on every deploy of the
- * event. A literal, as this leaf imports nothing; tests/site/features/tournaments/festival-freshness.test.ts holds it to
+ * event. A literal, as this leaf imports nothing; tests/site/features/tournaments/event-freshness.test.ts holds it to
  * freshnessUrl(FESTIVAL_EVENTS.festival.base) (src/domain/tournaments/editions.ts).
  */
 export const FRESHNESS_URL = '/tournaments/festival/2026/clubs';

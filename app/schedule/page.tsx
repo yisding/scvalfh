@@ -1,44 +1,22 @@
 import type { Metadata } from 'next';
 
-import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../src/site/metadata/site';
 import ScoreDay from '../../src/site/features/schedule/ScoreDay';
-import { countGames } from '../../src/site/shared/game-list/filter-data';
-import { getGames } from '../../src/store/season/games';
+import { todayScoresMetadata } from '../../src/site/features/schedule/today-scores-metadata';
 import { getToday } from '../../src/store/season/snapshot';
-import { plural } from '../../src/core/words';
-import { HOME_IS_SCORES, TODAY_SCORES_PATH } from '../../src/catalog/sports/home';
-import { SEASON_DISPLAY } from '../../src/catalog/sports/current-season';
-import { SPORT_AUDIENCE } from '../../src/catalog/sports/current';
+import { HOME_IS_SCORES } from '../../src/catalog/sports/home';
 
 /**
- * `/schedule` — the Scores page for today's Pacific date (DESIGN §33; src/site/features/schedule/ScoreDay.tsx): the page `/`
- * renders in every build whose home is Scores, so its canonical URL is `/` there. In the volleyball build, while `/` is
- * the club season's home (src/catalog/sports/home.ts; DESIGN §40), it is the score view's own address, canonical `/schedule`, with the
- * first-visit block "Find your team" that `/` carries elsewhere. The date bar walks the season day by
- * day and its Calendar holds every game day; a league's whole season is `/schedule/<league>`, reached
- * from the rail, `/standings/<league>` and the team pages.
+ * `/schedule` — the Scores page for today's Pacific date (DESIGN §33; src/site/features/schedule/ScoreDay.tsx): the page
+ * `/` renders in every build whose home is Scores. In the volleyball build, while `/` is the club season's home
+ * (src/catalog/sports/home.ts; DESIGN §40), it is the score view's own address, with the first-visit block "Find your
+ * team" that `/` carries elsewhere. A league's whole season is `/schedule/<league>`.
  *
- * Old links keep working with no JavaScript: `/schedule#2026-09-24` has a target, the calendar's link
- * to that day (`id="2026-09-24"`, src/site/features/schedule/SeasonCalendar.tsx).
- *
- * Static: no search params; "today" is the snapshot's own Pacific day, never `Date.now()`.
+ * Old links keep working with no JavaScript: `/schedule#2026-09-24` has a target, the calendar's link to that day
+ * (`id="2026-09-24"`, src/site/features/schedule/SeasonCalendar.tsx). Static: no search params; "today" is the
+ * snapshot's own Pacific day, never `Date.now()`.
  */
 export function generateMetadata(): Metadata {
-  const counts = countGames(getGames());
-  const list = coveredLeagueWords();
-  const description = `${counts.total} ${SPORT_AUDIENCE} games in ${list} for ${SEASON_DISPLAY}: ${plural(counts.final, 'final score')}, ${counts.upcoming} still to come. Today's scores, and every game day.`;
-  return {
-    title: 'Schedule & results',
-    description,
-    alternates: { canonical: TODAY_SCORES_PATH },
-    openGraph: {
-      ...OG_BASE,
-      ...ROOT_OG_IMAGE,
-      url: TODAY_SCORES_PATH,
-      title: 'Schedule & results — every league',
-      description,
-    },
-  };
+  return todayScoresMetadata();
 }
 
 export default async function SchedulePage() {

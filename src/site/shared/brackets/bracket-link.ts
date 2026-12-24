@@ -5,7 +5,7 @@
  *
  * The anchors, each drawn once on /playoffs (a card drawn twice, once per breakpoint, cannot be a fragment
  * target: the hidden twin never scrolls, so the CCS links land on the division):
- *   - a CCS game: its division's path, `#ccs-division-1` (`#bracket-1` while a path's
+ *   - a CCS game: its division's path, `#ccs-division-1` (src/site/features/playoffs/CcsBracket.tsx; `#bracket-1` while a path's
  *     division is unproven), 'CCS bracket';
  *   - a pool game of a CCS division played as a round robin (basketball's Open Division): its section,
  *     `#ccs-open-division-round-robin` (src/site/shared/brackets/RoundRobin.tsx), 'CCS round robin';
@@ -40,7 +40,6 @@ import { getSdsBrackets } from '../../../store/season/sds-brackets';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { ContestId } from '../../../model/ids';
 import type { Game } from '../../../model/game';
-
 import { buildBrackets } from './bracket-model';
 import { ccsRoundRobins } from './round-robin-view';
 import { bracketLinkLabel, tournamentBracketsView, uncoveredBracketGames } from './published-brackets-view';

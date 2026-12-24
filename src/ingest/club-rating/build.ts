@@ -5,15 +5,15 @@
  */
 
 import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity, type UnrankedClub } from './rating-schema';
+import { previousSeason } from '../../domain/club-rating/rated-events';
 import {
   GAME_AGES,
   GAME_ROLES,
-  previousSeason,
   RATING_AGES,
   type GameAge,
   type GameRole,
   type RatingAge,
-} from '../../domain/club-rating/rated-events';
+} from '../../domain/club-rating/rated-event';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
 import { DEFAULT_PARAMS, type RatingParams } from './params';

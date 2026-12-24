@@ -6,7 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { unevenGamesSentence } from '../../../src/site/features/standings/standings-view';
+import { unevenGamesSentence } from '../../../src/site/features/standings/page-footnotes';
 import { getLeague } from '../../../src/catalog/leagues/leagues';
 import { sixthPlaceRule } from '../../../src/domain/postseason/league-tournament';
 import { buildCrossCheck, crossCheckSkipReason } from '../../../src/domain/standings/cross-check';

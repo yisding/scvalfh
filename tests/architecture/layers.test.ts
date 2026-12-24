@@ -91,21 +91,15 @@ describe('the layers of src/', () => {
     expect(rings).toEqual([]);
   });
 
-  /** Modules whose ring is known and still to be cut: a file leaves this list in the change that cuts it. */
-  const RING_LEFT = ['src/site/features/tournaments/event/qualify-view.ts'];
-
-  it('no two modules of src/site import each other, directly or in a ring', () => {
-    mustExist(RING_LEFT);
+  it('no two modules of src import each other, directly or in a ring', () => {
     const graph = new Map<string, Set<string>>();
     for (const [from, to] of edges) {
-      if (from === to || !from.startsWith('src/site/') || !to.startsWith('src/site/')) continue;
+      if (from === to || !from.startsWith('src/') || !to.startsWith('src/')) continue;
       if (!graph.has(from)) graph.set(from, new Set());
       graph.get(from)!.add(to);
     }
-    expect(graph.size).toBeGreaterThan(300);
-    const rings = cycles(graph);
-    expect(rings.filter((ring) => !ring.some((file) => RING_LEFT.includes(file)))).toEqual([]);
-    expect(RING_LEFT.filter((file) => !rings.some((ring) => ring.includes(file))), 'no ring any more: take it off the list').toEqual([]);
+    expect(graph.size).toBeGreaterThan(600);
+    expect(cycles(graph)).toEqual([]);
   });
 
   it('finds a ring when there is one', () => {

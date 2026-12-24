@@ -10,9 +10,9 @@ import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
 import { HAS_CLUB_RESULTS } from '../../../../../catalog/sports/features';
 import type { ArchiveEdition } from '../../../../../domain/tournaments/archive-editions';
-import { buildEditionView } from '../past-results-view';
 import LocalTeamList from '../LocalTeamList';
 import ArchiveChrome from './ArchiveChrome';
+import { buildEditionView } from '../edition-view';
 
 /**
  * An archived edition's page, /tournaments/<series>/<edition> (DESIGN §44, §58): when and where it was played and who

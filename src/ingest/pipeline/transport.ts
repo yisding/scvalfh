@@ -18,13 +18,11 @@ import { MaxPrepsError } from '../sources/maxpreps/error';
 import { MaxPrepsClient } from '../sources/maxpreps/requests';
 import { SBLIVE_HTTP_OPTIONS } from '../sources/sblive/requests';
 import { pdfToText } from '../sources/scval/pdf-text';
-import { FixtureMissing, resourcePath, TransportError, type ResourceKey, type Transport } from './contract';
+import { FixtureMissing, resourcePath, TransportError, type RequestHost, type ResourceKey, type Transport } from './contract';
 import type { Corpus } from './corpus';
 import { specOf, type TextClient } from './resources';
 
 // ---------------------------------------------------------------- the resource map
-
-export type RequestHost = 'maxpreps' | 'sblive' | 'official' | 'other';
 
 /** Which budget a resource counts against (the summary line's `requests maxpreps:<n> sblive:<n> official:<n>`). */
 export function hostOf(key: ResourceKey): RequestHost {

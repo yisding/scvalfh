@@ -16,8 +16,17 @@
  * `former <old path> <new path>`, then `nope <path>` (addresses in the families that must 404). Outside the volleyball
  * build: `counts 0 0 0 0` and the 404s alone.
  */
-import { ageGroupParams, buildAgeGroupView, buildRoundView, clubHasRecord, leagueEntries, roundParams, teamParams, teamSeasonPlayers } from '../../../src/site/features/club-season/league-view';
-import { dayParams, buildDayView } from '../../../src/site/features/club-season/day-view';
+import {
+  ageGroupParams,
+  clubHasRecord,
+  leagueEntries,
+  roundParams,
+  teamParams,
+} from '../../../src/site/features/club-season/league/entries';
+import { buildAgeGroupView } from '../../../src/site/features/club-season/league/age-group-view';
+import { buildRoundView } from '../../../src/site/features/club-season/league/round-view';
+import { teamSeasonPlayers } from '../../../src/site/features/club-season/league/team-players';
+import { dayParams, buildDayView } from '../../../src/site/features/club-season/league/day-view';
 import { dayIndex } from '../../../src/domain/club-season/club-day';
 import { formerSlugRedirects, leagueOf, teamPath } from '../../../src/domain/club-season/club-season';
 import type { NcvaTeam } from '../../../src/domain/club-season/ncva-event-schema';

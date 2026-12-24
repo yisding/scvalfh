@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { LocalTeamRow } from './past-results-view';
+import type { LocalTeamRow } from './club-ties';
 import TeamTieLinks from './TeamTieLinks';
 
 /**

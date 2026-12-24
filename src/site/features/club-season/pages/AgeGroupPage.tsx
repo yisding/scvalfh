@@ -5,8 +5,9 @@ import { notFound } from 'next/navigation';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { LeagueHead, StandingsTable } from '../league/LeagueParts';
-import { buildAgeGroupView } from '../league-view';
+import { LeagueHead } from '../league/LeagueParts';
+import { StandingsTable } from '../league/LeagueTables';
+import { buildAgeGroupView } from '../league/age-group-view';
 
 /**
  * /club-season/<season>/<key>/<age group> — one age group of an NCVA league (DESIGN §41): the NCVA's season standings

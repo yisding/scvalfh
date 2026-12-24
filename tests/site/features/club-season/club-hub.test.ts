@@ -1,6 +1,6 @@
 /**
- * The hub's league blocks and the day page's view on files built in memory (src/site/features/club-season/hub-view.ts,
- * day-view.ts; DESIGN §41.7, §41.9): the three states the plan asks for ("no public results yet", between days, a day in
+ * The hub's league blocks and the day page's view on files built in memory (src/site/features/club-season/league/hub-view.ts,
+ * your-teams-view.ts, day-view.ts; DESIGN §41.7, §41.9): the three states the plan asks for ("no public results yet", between days, a day in
  * progress), a finished league, two events on one day, a team followed by a former slug, a withheld round wherever its
  * matches fall, two seasons whose teams share a code, and a team whose club slug has no record. Structural only.
  */
@@ -10,17 +10,20 @@ import { restoreBuild, stubBuild } from '../../../support/home-build';
 import { stripTags } from '../../../support/render-async';
 import { buildDayFile, entryOf } from '../../../support/ncva-day-file';
 
-type Hub = typeof import('../../../../src/site/features/club-season/hub-view');
-type Day = typeof import('../../../../src/site/features/club-season/day-view');
+type Hub = typeof import('../../../../src/site/features/club-season/league/hub-view');
+type Yours = typeof import('../../../../src/site/features/club-season/league/your-teams-view');
+type Day = typeof import('../../../../src/site/features/club-season/league/day-view');
 
 describe('the hub and the day page, from files built in memory', () => {
   let hub: Hub;
+  let yours: Yours;
   let day: Day;
 
   beforeAll(async () => {
     stubBuild('volleyball');
-    hub = await import('../../../../src/site/features/club-season/hub-view');
-    day = await import('../../../../src/site/features/club-season/day-view');
+    hub = await import('../../../../src/site/features/club-season/league/hub-view');
+    yours = await import('../../../../src/site/features/club-season/league/your-teams-view');
+    day = await import('../../../../src/site/features/club-season/league/day-view');
   });
   afterAll(restoreBuild);
 
@@ -61,21 +64,21 @@ describe('the hub and the day page, from files built in memory', () => {
   });
 
   it('gives a team the next day as of the file’s read, else its last', () => {
-    expect(hub.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-15')).toEqual({ label: 'Next day of play when read', day: '2027-01-23' });
+    expect(yours.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-15')).toEqual({ label: 'Next day of play when read', day: '2027-01-23' });
     // The read day itself: the read may be in the middle of it, so it is the day of play when read, not the next one.
-    expect(hub.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-23')).toEqual({ label: 'Day of play when read', day: '2027-01-23' });
-    expect(hub.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-09')).toEqual({ label: 'Day of play when read', day: '2027-01-09' });
-    expect(hub.teamDayFor(['2027-01-09'], '2027-02-01')).toEqual({ label: 'Most recent day of play when read', day: '2027-01-09' });
-    expect(hub.teamDayFor([], '2027-02-01')).toBeNull();
+    expect(yours.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-23')).toEqual({ label: 'Day of play when read', day: '2027-01-23' });
+    expect(yours.teamDayFor(['2027-01-09', '2027-01-23'], '2027-01-09')).toEqual({ label: 'Day of play when read', day: '2027-01-09' });
+    expect(yours.teamDayFor(['2027-01-09'], '2027-02-01')).toEqual({ label: 'Most recent day of play when read', day: '2027-01-09' });
+    expect(yours.teamDayFor([], '2027-02-01')).toBeNull();
   });
 
   it('gives a card on the read day "Day of play when read"', () => {
-    const card = hub.hubFollow([read('2027-01-23T19:00:00Z')]).cards.find((c) => c.slug === 'g16aaa1nc')!;
+    const card = yours.hubFollow([read('2027-01-23T19:00:00Z')]).cards.find((c) => c.slug === 'g16aaa1nc')!;
     expect(card.day).toMatchObject({ label: 'Day of play when read', link: { day: '2027-01-23' } });
   });
 
   it('holds a hidden card for each team with a page and the entries a team is followed by, former ones included', () => {
-    const follow = hub.hubFollow([read('2027-01-15T20:00:00Z')]);
+    const follow = yours.hubFollow([read('2027-01-15T20:00:00Z')]);
     expect(follow.cards.map((c) => c.slug)).toEqual(['g16aaa1nc', 'g16bbb1nc']);
     expect(follow.cards.map((c) => c.entry)).toEqual(['2026-27/g16aaa1nc', '2026-27/g16bbb1nc']);
     expect(follow.teams.find((t) => t.entry === '2026-27/g16bbb1nc')!.aliases).toEqual(['2026-27/g16bbb1nc', '2026-27/power-league-12']);
@@ -100,7 +103,7 @@ describe('the hub and the day page, from files built in memory', () => {
   it('gives one hub card a team and season when two events hold it, and a day only of a shown match', () => {
     const a = entryOf(buildDayFile({ matches: [{ start: '2027-01-09T17:00:00Z', one: 11, two: 12, scored: true }] }));
     const b = entryOf(buildDayFile({ key: 'premier-league', matches: [{ start: '2027-01-23T18:00:00Z', one: 11, two: 13 }] }), { title: 'Boys Premier League' });
-    const follow = hub.hubFollow([a, b]);
+    const follow = yours.hubFollow([a, b]);
     expect(follow.cards.map((c) => c.slug)).toEqual(['g16aaa1nc', 'g16bbb1nc']);
     const alpha = follow.cards[0];
     expect(alpha.day?.link.href).toBe('/club-season/2026-27/day/2027-01-23');
@@ -108,7 +111,7 @@ describe('the hub and the day page, from files built in memory', () => {
     expect(JSON.stringify(follow)).not.toMatch(/Place \d/);
     // A team whose only match is in a hidden round has no day on its card.
     const hidden = entryOf(buildDayFile({ hideRound2: true, matches: [{ start: '2027-01-09T17:00:00Z', one: 13, two: 12, pool: 302 }] }));
-    expect(hub.hubFollow([hidden]).cards.every((c) => c.day === null)).toBe(true);
+    expect(yours.hubFollow([hidden]).cards.every((c) => c.day === null)).toBe(true);
   });
 
   it('prints a set with a side over 99 as mistyped at the source on a day page', () => {
@@ -183,7 +186,7 @@ describe('the hub and the day page, from files built in memory', () => {
   });
 
   it('S5: the follow list holds at most 40 teams', async () => {
-    expect((await import('../../../../src/site/features/club-season/follow/follow-script')).CLUB_FOLLOW_MAX).toBe(40);
+    expect((await import('../../../../src/site/prefs/follow-list')).FOLLOW_MAX).toBe(40);
   });
 
   it('B1: a day page says nothing of a hidden round, not that it exists nor how many matches it holds', () => {
@@ -258,7 +261,7 @@ describe('the hub and the day page, from files built in memory', () => {
     const { buildClubFollowCss } = await import('../../../../src/site/features/club-season/follow/follow-css');
     const last = entryOf(buildDayFile({ season: '2025-26', fetchedAt: '2026-03-14T20:00:00Z', matches: [{ start: '2026-03-07T17:00:00Z', one: 11, two: 12, scored: true }] }));
     const next = entryOf(buildDayFile({ season: '2026-27', matches: [{ start: '2027-03-13T17:00:00Z', one: 11, two: 12, scored: true }] }));
-    const follow = hub.hubFollow([last, next]);
+    const follow = yours.hubFollow([last, next]);
     const entries = follow.cards.map((c) => c.entry);
     expect(new Set(entries).size).toBe(entries.length);
     expect(follow.cards.filter((c) => c.slug === 'g16aaa1nc').map((c) => c.entry).sort()).toEqual(['2025-26/g16aaa1nc', '2026-27/g16aaa1nc']);
@@ -282,7 +285,7 @@ describe('the hub and the day page, from files built in memory', () => {
     const f = buildDayFile({ matches: [{ start: '2027-03-13T17:00:00Z', one: 11, two: 13, scored: true }, { start: '2027-03-13T18:00:00Z', one: 13, two: 14, scored: true }] });
     (f.teams.find((t) => t.slug === 'g16ccc1nc') as { clubSlug: string | null }).clubSlug = 'no-such-club';
     const e = entryOf(f);
-    const cards = hub.hubFollow([e]).cards;
+    const cards = yours.hubFollow([e]).cards;
     expect(cards.map((c) => c.slug)).toEqual(['g16aaa1nc', 'g16bbb1nc']);
     expect(cards.every((c) => typeof c.href === 'string' && c.href.startsWith('/clubs/'))).toBe(true);
     const v = day.dayViewOf([e], '2026-27', '2027-03-13')!;
@@ -337,7 +340,7 @@ describe('the hub and the day page, from files built in memory', () => {
     const beta = view.follow.find((t) => t.entry === '2026-27/g16bbb1nc')!;
     expect(beta.aliases).toEqual(['2026-27/g16bbb1nc', '2026-27/power-league-12', '2026-27/premier-league-12']);
     // The team page's and the followed teams' page's aliases are the same.
-    expect(hub.hubFollow([a, b]).teams.find((t) => t.entry === '2026-27/g16bbb1nc')!.aliases.slice().sort()).toEqual([...beta.aliases].sort());
+    expect(yours.hubFollow([a, b]).teams.find((t) => t.entry === '2026-27/g16bbb1nc')!.aliases.slice().sort()).toEqual([...beta.aliases].sort());
     const css = buildClubFollowCss(view.follow, { marks: true, cards: true, yours: true });
     expect(css).toContain('[data-club-follow~="2026-27/premier-league-12"] [data-club-card="2026-27/g16bbb1nc"]');
     expect(css).toContain('[data-club-follow~="2026-27/premier-league-12"] [data-club-team="2026-27/g16bbb1nc"]');
@@ -346,7 +349,7 @@ describe('the hub and the day page, from files built in memory', () => {
   it('says on a followed team’s card the read its words are anchored to when it is not the stamp’s', () => {
     const last = entryOf(buildDayFile({ season: '2025-26', fetchedAt: '2026-03-14T20:00:00Z', matches: [{ start: '2026-03-07T17:00:00Z', one: 11, two: 12, scored: true }] }));
     const next = entryOf(buildDayFile({ season: '2026-27', fetchedAt: '2027-01-05T20:00:00Z', matches: [{ start: '2027-01-09T17:00:00Z', one: 11, two: 12 }] }));
-    const view = hub.yourTeamsView([last, next])!;
+    const view = yours.yourTeamsView([last, next])!;
     // The stamp is the older read.
     expect(view.stamp).toContain('Mar 14, 2026');
     const card = (entry: string) => view.cards.find((c) => c.entry === entry)!.day!;
@@ -355,7 +358,7 @@ describe('the hub and the day page, from files built in memory', () => {
     expect(card('2026-27/g16aaa1nc').label).toBe('Next day of play when read on Jan 5, 2027:');
     expect(card('2026-27/g16aaa1nc').link.day).toBe('2027-01-09');
     // One read: every card's label as before.
-    expect(hub.yourTeamsView([next])!.cards.map((c) => c.day?.label)).toEqual(['Next day of play when read', 'Next day of play when read']);
+    expect(yours.yourTeamsView([next])!.cards.map((c) => c.day?.label)).toEqual(['Next day of play when read', 'Next day of play when read']);
   });
 
   it('says on /about that following is stored here and that "Your teams" removes what has no page', async () => {

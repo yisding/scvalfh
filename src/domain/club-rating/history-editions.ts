@@ -17,7 +17,7 @@
  * HISTORY_SHEET_EDITIONS, captured by `pnpm fetch-nitq-sheets` (DESIGN §71).
  */
 
-import type { DivisionKind, RatedEvent, RatingAge } from './rated-events';
+import type { DivisionKind, RatedEvent, RatingAge } from './rated-event';
 import type { NitqSheetSite, TmEditionConfig } from './capture-config';
 
 interface HistoryEvent {

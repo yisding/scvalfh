@@ -30,14 +30,12 @@ import { dateWithYear, timeOfDayPT } from '../../../core/dates';
  * side's current league record instead.
  */
 
-
 /** The card's source words: where a score that is not MaxPreps' own came from (the game page's source line). */
 function ogSourceWords(source: GameModel['source']): string {
   if (!source) return 'data from MaxPreps';
   if (source.sheetUrl) return source.marked ? 'Score via the CIF San Diego Section' : 'Listed by the CIF San Diego Section';
   return 'Score via si.com';
 }
-
 
 export function generateStaticParams(): Array<{ id: string }> {
   return gameStaticParams();

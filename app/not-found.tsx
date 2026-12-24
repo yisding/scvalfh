@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { NAV_LABELS, OG_BASE } from '../src/site/metadata/site';
+import { OG_BASE } from '../src/site/metadata/site';
+import { NAV_LABELS } from '../src/site/words/nav-labels';
 import { TODAY_SCORES_PATH } from '../src/catalog/sports/home';
 
 export const metadata: Metadata = {

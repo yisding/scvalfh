@@ -58,8 +58,6 @@ export interface NavLinkProps {
   label: string;
   /** Visually hidden words after the label (History: ' (2025-26 final standings)'). */
   srSuffix?: string;
-  /** @deprecated The phone bar has no icons; accepted and ignored. */
-  glyph?: React.ReactNode;
   /** The link target per league, e.g. { bval: '/standings/bval', … }. Serializable. */
   leagueHrefs?: Readonly<Partial<Record<LeagueId, string>>>;
   /** `{ slug: league }` for every team, so `/teams/<slug>` has a page league. */

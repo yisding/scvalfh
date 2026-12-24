@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import FestivalChrome from '../FestivalChrome';
-import FestivalGameList from '../FestivalGameList';
 import MyTeamsFilter from '../MyTeamsFilter';
 import { buildScheduleView } from '../schedule-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
@@ -10,19 +8,19 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
 import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
-import { festivalEventOf, type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
+import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
-import { festivalModel } from '../event-model';
+import EventChrome from '../EventChrome';
+import EventGameList from '../EventGameList';
+import { eventModel } from '../model/build-model';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/schedule/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
+ * /tournaments/<series>/<edition>/schedule: every game of a live event by day and time slot (DESIGN §35, §37), with the
+ * day jump links and the client "Only my teams" filter (../MyTeamsFilter.tsx), which hides the rows, slots and days
+ * without a followed team. Without JS every game shows.
  *
- * /festival/schedule — every game of the National Hockey Festival by day and time slot (DESIGN §35), with the
- * day jump links and the client "Only my teams" filter (src/site/features/tournaments/event/MyTeamsFilter.tsx), which hides the
- * rows, slots and days without a followed team. Without JS every game shows.
- *
+ * One page for the four live events; what an event lacks (finals, a second site, California teams) its data leaves out.
  * Each day is a `[data-fest-day]` section (h2), each slot a `[data-fest-slot]` group under a strip (h3) with both
  * clocks, each game a `[data-fest-game="<slug> <slug>"]` row. Field hockey's alone; takes the root OG card.
  */
@@ -30,7 +28,7 @@ export function scheduleMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
   const PAGE_TITLE = `${info.title} schedule`;
-  const m = festivalModel(event);
+  const m = eventModel(event);
   const view = buildScheduleView(m);
   // The site only where there is more than one; "Saturday" only for the festival, whose finals are all on its
   // Saturday (DESIGN §35.1): another event's day is not known from the presence of a placement game.
@@ -49,10 +47,10 @@ export function scheduleMetadata(event: FestivalKey): Metadata {
 
 export function SchedulePage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
-  const view = buildScheduleView(festivalModel(event));
+  const view = buildScheduleView(eventModel(event));
   return (
     <div className="pb-section-lg">
-      <FestivalChrome
+      <EventChrome
         event={event}
         title="Schedule"
         current="schedule"
@@ -83,7 +81,7 @@ export function SchedulePage({ event }: { event: FestivalKey }) {
           {day.slots.map((slot) => (
             <div key={slot.id} id={slot.id} className="mt-3" data-fest-slot="">
               <SectionHeader strip kicker={slot.clocks} meta={plural(slot.rows.length, 'game')} />
-              <FestivalGameList games={slot.rows} />
+              <EventGameList games={slot.rows} />
             </div>
           ))}
         </section>

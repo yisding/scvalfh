@@ -7,8 +7,8 @@
  * them level would: the margin and its variance are both multiplied by `seededMargin`. Ratings do not read it.
  */
 
-import { OPEN_AGES, RATING_AGES } from '../../domain/club-rating/rated-events';
-import type { RatingAge } from '../../domain/club-rating/rated-events';
+import { OPEN_AGES, RATING_AGES } from '../../domain/club-rating/rated-event';
+import type { RatingAge } from '../../domain/club-rating/rated-event';
 import type { Design, SeasonPriors, System } from './equations';
 import { EMPTY_PRIORS, design, marginsOf, offsets, system } from './equations';
 import type { SeasonFit } from './fit';

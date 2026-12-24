@@ -21,9 +21,9 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 let mockPath = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 
-import { BottomTabBar as DefaultBottomTabBar, MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE } from '../../../src/site/shell/BottomTabBar';
+import { BottomTabBar as DefaultBottomTabBar } from '../../../src/site/shell/BottomTabBar';
+import { MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE, TOP_LINKS as DEFAULT_TOP } from '../../../src/site/shell/nav-links';
 import { moreIsCurrent as defaultMoreIsCurrent } from '../../../src/site/shell/MoreMenu';
-import { TOP_LINKS as DEFAULT_TOP } from '../../../src/site/shell/TopNav';
 import { REPO } from '../../support/helpers';
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { stripTags } from '../../support/html-text';
@@ -33,12 +33,14 @@ const SIX = ['Scores', 'Standings', 'Playoffs', 'Teams', 'Leaders', 'JV'];
 
 type TopNavModule = typeof import('../../../src/site/shell/TopNav');
 type BarModule = typeof import('../../../src/site/shell/BottomTabBar');
+type LinksModule = typeof import('../../../src/site/shell/nav-links');
 type MoreModule = typeof import('../../../src/site/shell/MoreMenu');
 type NavLinkModule = typeof import('../../../src/site/shell/NavLink');
 
 interface Build {
   top: TopNavModule;
   bar: BarModule;
+  links: LinksModule;
   more: MoreModule;
   nav: NavLinkModule;
   home: typeof import('../../../src/catalog/sports/home');
@@ -54,6 +56,7 @@ async function loadVolleyball(home: 'club-season' | 'scores'): Promise<Build> {
   return {
     top: await import('../../../src/site/shell/TopNav'),
     bar: await import('../../../src/site/shell/BottomTabBar'),
+    links: await import('../../../src/site/shell/nav-links'),
     more: await import('../../../src/site/shell/MoreMenu'),
     nav: await import('../../../src/site/shell/NavLink'),
     home: await import('../../../src/catalog/sports/home'),
@@ -67,11 +70,11 @@ async function loadVolleyball(home: 'club-season' | 'scores'): Promise<Build> {
 
 /** The header links lit on `route`, as TopNav hands them to NavLink. */
 const litTop = (b: Build, route: string) =>
-  b.top.TOP_LINKS.filter((l) => b.nav.isActive(route, l.href, b.hrefs[l.href], l.exact)).map((l) => l.label);
+  b.links.TOP_LINKS.filter((l) => b.nav.isActive(route, l.href, b.hrefs[l.href], l.exact)).map((l) => l.label);
 
 /** The phone tabs lit on `route`, as BottomTabBar hands them to NavLink (its own href decides `exact`). */
 const litTabs = (b: Build, route: string) =>
-  b.bar.TABS.filter((t) => b.nav.isActive(route, t.href, b.hrefs[t.href], b.home.homeExact(t.href))).map((t) => t.label);
+  b.links.TABS.filter((t) => b.nav.isActive(route, t.href, b.hrefs[t.href], b.home.homeExact(t.href))).map((t) => t.label);
 
 function renderAt(pathname: string, element: React.ReactElement): string {
   mockPath = pathname;
@@ -119,12 +122,12 @@ describe('the volleyball build with the club season its home', () => {
   afterAll(restoreBuild);
 
   it('has the six header links and "Club season", last; the phone tabs are still the first four', () => {
-    expect(b.top.TOP_LINKS.map((l) => l.label)).toEqual([...SIX, 'Club season']);
-    expect(b.top.TOP_LINKS.at(-1)).toEqual({ href: '/club-season', label: 'Club season', exact: ['/'] });
-    expect(b.bar.TABS).toEqual(b.top.TOP_LINKS.slice(0, 4).map(({ href, label }) => ({ href, label })));
+    expect(b.links.TOP_LINKS.map((l) => l.label)).toEqual([...SIX, 'Club season']);
+    expect(b.links.TOP_LINKS.at(-1)).toEqual({ href: '/club-season', label: 'Club season', exact: ['/'] });
+    expect(b.links.TABS).toEqual(b.links.TOP_LINKS.slice(0, 4).map(({ href, label }) => ({ href, label })));
     // The four keep pointing where they point, and none is the home page's link any more.
-    expect(b.bar.TABS.map((t) => t.href)).toEqual(['/schedule', '/standings', '/playoffs', '/teams']);
-    for (const link of b.top.TOP_LINKS.slice(0, -1)) expect(link.exact, link.label).toBeUndefined();
+    expect(b.links.TABS.map((t) => t.href)).toEqual(['/schedule', '/standings', '/playoffs', '/teams']);
+    for (const link of b.links.TOP_LINKS.slice(0, -1)) expect(link.exact, link.label).toBeUndefined();
   });
 
   it('lights exactly one header link: Club season on / and /club-season, Scores on the score view, a day and a game', () => {
@@ -146,39 +149,39 @@ describe('the volleyball build with the club season its home', () => {
   it('lights no phone tab on /; the More cell is the lit one there and on /club-season', () => {
     expect(litTabs(b, '/')).toEqual([]);
     expect(litTabs(b, '/schedule')).toEqual(['Scores']);
-    expect(b.more.moreIsCurrent('/', b.bar.MORE_LEAD)).toBe(true);
-    expect(b.more.moreIsCurrent('/club-season', b.bar.MORE_LEAD)).toBe(true);
-    expect(b.more.moreIsCurrent('/schedule', b.bar.MORE_LEAD)).toBe(false);
+    expect(b.more.moreIsCurrent('/', b.links.MORE_LEAD)).toBe(true);
+    expect(b.more.moreIsCurrent('/club-season', b.links.MORE_LEAD)).toBe(true);
+    expect(b.more.moreIsCurrent('/schedule', b.links.MORE_LEAD)).toBe(false);
     const bar = renderAt('/', createElement(b.bar.BottomTabBar, {}));
     expect(bar).not.toMatch(/class="sx-tabbar-tab"[^>]*aria-current|aria-current="[^"]*"[^>]*class="sx-tabbar-tab"/);
     expect(bar).toMatch(/<summary class="sx-tabbar-tab" data-current="">More<\/summary>/);
   });
 
   it('leads the More sheet with the club season’s row, above the reader’s team', () => {
-    expect(b.bar.MORE_LEAD).toEqual({ href: '/club-season', label: 'Club season', exact: ['/'] });
-    expect(b.bar.MORE_LINKS.map((l) => l.href)).not.toContain('/club-season');
-    expect(b.more.moreRowCurrent('/', b.bar.MORE_LEAD!)).toBe('page');
-    expect(b.more.moreRowCurrent('/club-season', b.bar.MORE_LEAD!)).toBe('page');
-    expect(b.more.moreRowCurrent('/schedule', b.bar.MORE_LEAD!)).toBeUndefined();
+    expect(b.links.MORE_LEAD).toEqual({ href: '/club-season', label: 'Club season', exact: ['/'] });
+    expect(b.links.MORE_LINKS.map((l) => l.href)).not.toContain('/club-season');
+    expect(b.more.moreRowCurrent('/', b.links.MORE_LEAD!)).toBe('page');
+    expect(b.more.moreRowCurrent('/club-season', b.links.MORE_LEAD!)).toBe('page');
+    expect(b.more.moreRowCurrent('/schedule', b.links.MORE_LEAD!)).toBeUndefined();
 
-    const html = renderAt('/', createElement(b.more.MoreMenu, { lead: b.bar.MORE_LEAD, links: b.bar.MORE_LINKS, teamNames: {} }));
+    const html = renderAt('/', createElement(b.more.MoreMenu, { lead: b.links.MORE_LEAD, links: b.links.MORE_LINKS, teamNames: {} }));
     const rows = sheetRows(html);
     expect(rows[0]).toMatch(/^<li><a [^>]*>Club season<\/a><\/li>$/);
     expect(rows[0]).toContain('href="/club-season"');
     expect(rows[0]).toContain('aria-current="page"');
     // The pinned team's row, hidden until a pin is read from storage.
     expect(rows[1]).toMatch(/^<li hidden="">/);
-    expect(rows[2]).toContain(`href="${b.bar.MORE_LINKS[0].href}"`);
+    expect(rows[2]).toContain(`href="${b.links.MORE_LINKS[0].href}"`);
     expect(html).toMatch(/<summary class="sx-tabbar-tab" data-current="">/);
   });
 
   it('keeps the footer index as it was, without "Club season"', () => {
     const html = renderToStaticMarkup(createElement(b.attribution.Attribution, { snapshotAt: b.data.getFetchedAt() }));
     expect(footerIndex(html)).toEqual([
-      ...b.top.TOP_LINKS.slice(0, -1).map(({ href, label }) => ({ href, label })),
+      ...b.links.TOP_LINKS.slice(0, -1).map(({ href, label }) => ({ href, label })),
       { href: b.season.ARCHIVE_PATH, label: 'History' },
       { href: '/about', label: 'About' },
-      { href: b.site.DATA_CORRECTIONS_URL, label: b.site.NAV_LABELS.report },
+      { href: b.site.DATA_CORRECTIONS_URL, label: b.links.REPORT_LINK.label },
     ]);
   });
 });
@@ -193,9 +196,9 @@ describe('the volleyball build with the switch set back to the scores (the Augus
   afterAll(restoreBuild);
 
   it('has the six header links and no row above the reader’s team', () => {
-    expect(b.top.TOP_LINKS.map((l) => l.label)).toEqual(SIX);
-    expect(b.bar.MORE_LEAD).toBeUndefined();
-    const html = renderAt('/', createElement(b.more.MoreMenu, { lead: b.bar.MORE_LEAD, links: b.bar.MORE_LINKS, teamNames: {} }));
+    expect(b.links.TOP_LINKS.map((l) => l.label)).toEqual(SIX);
+    expect(b.links.MORE_LEAD).toBeUndefined();
+    const html = renderAt('/', createElement(b.more.MoreMenu, { lead: b.links.MORE_LEAD, links: b.links.MORE_LINKS, teamNames: {} }));
     expect(sheetRows(html)[0]).toMatch(/^<li hidden="">/);
     expect(html).not.toContain('/club-season');
     expect(renderAt('/', createElement(b.top.TopNav, {}))).not.toContain('data-tight');
@@ -204,7 +207,7 @@ describe('the volleyball build with the switch set back to the scores (the Augus
   it('lights Scores on /, as the one header link and the one phone tab; the More cell is not lit there', () => {
     expect(litTop(b, '/')).toEqual(['Scores']);
     expect(litTabs(b, '/')).toEqual(['Scores']);
-    expect(b.more.moreIsCurrent('/', b.bar.MORE_LEAD)).toBe(false);
+    expect(b.more.moreIsCurrent('/', b.links.MORE_LEAD)).toBe(false);
   });
 
   it('renders the phone bar on / with the Scores tab the current one', () => {
@@ -213,7 +216,7 @@ describe('the volleyball build with the switch set back to the scores (the Augus
 
   it('on /club-season, still a page, lights no header link and the More cell', () => {
     expect(litTop(b, '/club-season')).toEqual([]);
-    expect(b.more.moreIsCurrent('/club-season', b.bar.MORE_LEAD)).toBe(true);
+    expect(b.more.moreIsCurrent('/club-season', b.links.MORE_LEAD)).toBe(true);
   });
 });
 

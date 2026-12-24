@@ -173,7 +173,7 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
   it('has the high school season first, then "Your teams", this season’s leagues, the season calendar, the other seasons’ leagues and the local clubs', async () => {
     // The league blocks (DESIGN §41.9): one per event file, linking each age group's page and each day of play. A league
     // of the page's own season sits above the calendar; another season's (last season's results) below it (DESIGN §46.2).
-    const leagues = (await import('../../../../src/site/features/club-season/hub-view')).hubLeagues();
+    const leagues = (await import('../../../../src/site/features/club-season/league/hub-view')).hubLeagues();
     expect(leagues.length).toBeGreaterThan(0);
     const current = leagues.filter((l) => l.season === view.span).map((l) => l.title);
     const earlier = leagues.filter((l) => l.season !== view.span).map((l) => l.title);
@@ -198,7 +198,7 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
   });
 
   it('labels each standing score, says an earlier season’s league is one, and carries no team card (they are on /club-season/your-teams)', async () => {
-    const leagues = (await import('../../../../src/site/features/club-season/hub-view')).hubLeagues(view.span);
+    const leagues = (await import('../../../../src/site/features/club-season/league/hub-view')).hubLeagues(view.span);
     const tops = leagues.flatMap((l) => l.ageGroups.flatMap((a) => a.top));
     expect(tops.some((t) => t.score !== null)).toBe(true);
     for (const t of tops) if (t.score !== null) expect(t.score).toMatch(/^[\d.]+ points$/);

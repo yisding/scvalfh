@@ -2,7 +2,7 @@
  * The national club rating's parameters (DESIGN §52, revised in §53): what each does to a season's fit, and the values chosen for it.
  */
 
-import type { RatingAge } from '../../domain/club-rating/rated-events';
+import type { RatingAge } from '../../domain/club-rating/rated-event';
 
 export interface RatingParams {
   /** Margins above this many goals count as this many. */

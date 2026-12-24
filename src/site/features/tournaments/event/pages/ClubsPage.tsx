@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import FestivalChrome from '../FestivalChrome';
 import ClubSort from '../ClubSort';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
@@ -10,30 +9,27 @@ import TeamTieLinks from '../../archive/TeamTieLinks';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { festivalInfo, getFestival } from '../../../../../store/tournaments/live-event-files';
-import { type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { NATIONAL_CLUBS_PATH } from '../../../../../domain/club-rating/national-club-teams';
 import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
-import { festivalModel } from '../event-model';
+import EventChrome from '../EventChrome';
+import { eventModel } from '../model/build-model';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/clubs/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
+ * /tournaments/<series>/<edition>/clubs: every club with a team at a live event (DESIGN §35, §37): California's first
+ * (Northern, then Southern, by this site's club region), then every other club A–Z. Each row: the club, its region where
+ * known, its teams by division, their pool records added up, and the event's other clubs that are the same club on this
+ * site (HTC's East Coast team and HTC CA link each other).
  *
- * /festival/clubs — every club with a team at the National Hockey Festival (DESIGN §35): California's first
- * (Northern, then Southern, by this site's club region), then every other club A–Z. Each row: the club (its
- * festival page), its region where known, its teams by division, their pool records added up, and the other
- * festival clubs that are the same club on this site (HTC's East Coast team and HTC CA link each other). A club is
- * USA Field Hockey's participating-clubs name, matched to TourneyMachine's team names by hand
- * (the festival's clubs in data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team.
- *
- * Heading outline: h1 → h2 per group. Field hockey's alone; takes the root OG card.
+ * A club is the event's own name for it, matched to TourneyMachine's team names by hand
+ * (data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team. Heading
+ * outline: h1 → h2 per group. Field hockey's alone; takes the root OG card.
  */
 export function clubsMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const info = festivalInfo(event);
   const PAGE_TITLE = `${info.title} clubs`;
-  const view = buildClubIndexView(festivalModel(event));
+  const view = buildClubIndexView(eventModel(event));
   const first = view.groups.some((g) => g.id !== 'all') ? ', California clubs first,' : ',';
   const description = `The ${plural(view.clubs, 'club')} with teams at the ${getFestival(event).tournament.name} (${plural(view.teams, 'team')} in all)${first} each with its teams’ records and a page of every result. Unofficial.`;
   return {
@@ -46,10 +42,10 @@ export function clubsMetadata(event: FestivalKey): Metadata {
 
 export function ClubsPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
-  const view = buildClubIndexView(festivalModel(event));
+  const view = buildClubIndexView(eventModel(event));
   return (
     <div className="pb-section-lg">
-      <FestivalChrome
+      <EventChrome
         event={event}
         title="Clubs"
         current="clubs"

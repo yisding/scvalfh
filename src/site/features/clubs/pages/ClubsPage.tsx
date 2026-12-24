@@ -17,7 +17,7 @@ import ScopeBar from '../../../prefs/ScopeBar';
 import { trackedRostersWords } from '../../../shared/clubs/tie-words';
 import SectionHeader from '../../../ui/SectionHeader';
 import { clubIndexLeagueLines, leagueClubsNote } from '../../club-season/club-league-view';
-import { CLUB_FIND_TEAM_PATH } from '../../club-season/follow/follow-script';
+import { CLUB_FIND_TEAM_PATH } from '../../../shared/clubs/club-season-paths';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
 import ClubList from '../ClubList';
 import { buildClubsIndexView } from '../clubs-index-view';

@@ -9,23 +9,16 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import TeamCard from '../TeamCard';
-import { buildFestivalFollowCss } from '../event-follow-css';
+import { buildEventFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';
 
 /**
- * /nitq — the National Indoor Tournament Qualifier season (DESIGN §49.8; owner ask, 2026-12-20: "I want the NITQ page
- * to continue to track the qualifiers through each weekend"). USA Field Hockey's fourteen regional qualifiers, Dec 12
- * to Jan 18, each send 12 U-16 and 12 U-19 teams to the NIT in February; the reader's question changes each weekend
- * (how is this weekend going?) and grows across the season (who is in?), so the page answers both:
- *
- * - the status line: which weekend, how many sites played, how many of the NIT's places are decided;
- * - "This weekend" (or "Last weekend"), then "Next": each site with its status and how many it has sent on, and a
- *   link to its pages (/nitq/<site>: the festival family's hub, schedule, divisions, clubs and teams);
- * - "Qualified for the NIT": every team so far, by age group, then by site in the order played, each site marked
- *   Official once USA Field Hockey lists it, a followed team starred;
- * - "California teams": every California club's team at any site, its card as on the site's hub;
- * - "Sites": the whole host table with each site's status;
- * - "About these results".
+ * The National Indoor Tournament Qualifier season's page (DESIGN §49.8). USA Field Hockey's regional qualifiers each send
+ * 12 U-16 and 12 U-19 teams to the NIT; the reader's question changes each weekend (how is this weekend going?) and grows
+ * across the season (who is in?), so the page answers both: the status line; "This weekend" (or "Last weekend"), then
+ * "Next", each site with its status and how many it has sent on; "Qualified for the NIT", every team so far by age group
+ * then by site, each site marked Official once USA Field Hockey lists it; "California teams" at any site; the whole host
+ * table; and "About these results".
  *
  * Heading outline: h1 → h2 This/Last weekend (→ h3 per site) → h2 Next (→ h3 per site) → h2 Qualified for the NIT (→ h3
  * per age group → h4 per site) → h2 California teams (→ h3 per site → h4 per team) → h2 Sites → h2 About these results.
@@ -48,7 +41,7 @@ export function nitqSeasonMetadata(): Metadata {
 export function NitqSeasonPage() {
   if (!HAS_FESTIVAL) notFound();
   const view = buildNitqSeasonView();
-  const marks = buildFestivalFollowCss(view.slugs, { event: 'nitq' });
+  const marks = buildEventFollowCss(view.slugs, { event: 'nitq' });
   return (
     <div className="pb-section-lg">
       <style dangerouslySetInnerHTML={{ __html: marks }} />

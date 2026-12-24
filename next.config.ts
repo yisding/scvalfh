@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-import { awardsRedirects } from './src/site/features/home/awards';
+import { awardsRedirects } from './src/store/redirects/awards';
 import { getGames } from './src/store/season/games';
 import { renamedGameRedirects } from './src/store/redirects/games';
 import { renamedJvGameRedirects } from './src/store/redirects/jv-games';
@@ -158,7 +158,7 @@ const nextConfig: NextConfig = {
    * build reads none (`ncvaEvents()` is []).
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
-   * Stick Together (src/site/features/home/awards.ts); and the tournament pages' short and old addresses (src/domain/tournaments/redirects.ts,
+   * Stick Together (src/store/redirects/awards.ts); and the tournament pages' short and old addresses (src/domain/tournaments/redirects.ts,
    * DESIGN §57.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
    * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
    * 308 to the same page under /tournaments, and each club slug renamed by the club registry (src/store/tournaments/tournaments.ts

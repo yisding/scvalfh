@@ -6974,7 +6974,7 @@ held to 2025's:
   builder on Nov 7/11/14 2026, with `bracket` and the `ccs` tag, the sixteen 2025 seeds from
   `data/field-hockey/history-brackets-2025-26.json` (`seedsFromHistory`), the Stevenson–Willow Glen 1-1 (`4e75d107`) given Willow
   Glen's W as the history file records, and the finals' venue text from the history sites (`@ Los Altos HS`, `@
-  Gilroy HS`). `tests/site/shared/brackets/bracket-model.test.ts`, `tests/site/shared/brackets/playoff-bracket.test.ts` and `tests/site/features/playoffs/playoff-view.test.ts`
+  Gilroy HS`). `tests/site/shared/brackets/bracket-model.test.ts`, `tests/site/shared/brackets/playoff-bracket.test.ts` and `tests/site/features/playoffs/playoffs-page.test.ts`
   use it.
 - `tests/fixtures/sds/brackets-2025.ts`: the 2025 San Diego brackets as an owner file (`seedsFromHistory('sds')`,
   window Nov 2–15 2025), the 26 SDS playoff rows of `data/field-hockey/prior-season.json` rebuilt with `game()` and tagged

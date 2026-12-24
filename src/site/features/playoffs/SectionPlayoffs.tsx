@@ -14,7 +14,7 @@ import { getLeague } from '../../../catalog/leagues/leagues';
 
 import DateList from './DateList';
 import SdsBracket from '../../shared/brackets/SdsBracket';
-import { sectionBracketSentence, sectionRoundRows } from './playoff-view';
+import { sectionBracketSentence, sectionRoundRows } from './section-playoffs-view';
 
 /**
  * The San Diego Section's playoffs (DESIGN-socal §2.4), bracket-first (spec §5.6): the Section's own brackets
@@ -81,7 +81,7 @@ export default function SectionPlayoffs({
       {leagues.map((league) => (
         <SectionPlayoffsLeague key={league.id} summary={league} />
       ))}
-      {/* Said once for the three leagues (it was repeated in each until 2026-10-29): where the divisions come from,
+      {/* Said once for the three leagues: where the divisions come from,
           and that a league, not its table, names the champion the Green Book guarantees a play-in. */}
       <p className="sx-note">
         {'Each team’s playoff division is from the Section’s 2026 Divisions sheet; the Open Division’s eight are drawn from Division I at the end of the regular season. A designated league champion (not co-champions) is guaranteed at least a play-in game, and each league names its champion, not its table.'}

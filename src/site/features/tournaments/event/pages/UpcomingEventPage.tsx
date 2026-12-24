@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { eventDates } from '../event-hub-view';
 import PageHeader from '../../../../layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
+import { dateWithYear } from '../../../../../core/dates';
 import { plural } from '../../../../../core/words';
+import { datesWithYear } from '../../../../words/date-spans';
 import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '../../../../../domain/tournaments/upcoming-events';
 import { getClubEvents } from '../../../../../store/clubs/club-events';
 import { getClub } from '../../../../../store/clubs/clubs';
@@ -18,23 +19,16 @@ import { lastArchiveEdition } from '../../../../../store/tournaments/tournaments
 import type { RegionId } from '../../../../../model/ids';
 
 /**
- * The page of a tournament whose schedule is not out yet (DESIGN §38): the Sunshine Showcase's
- * /tournaments/sunshine-showcase/2027 (and the Winter Escape's until its schedule was posted, §38.5), an announced
- * edition's page as app/tournaments/[series]/[edition]/page.tsx renders it (DESIGN §57). One page, not the family of six: there are no teams, pools or games to
- * show until TourneyMachine has them. It says so first, then what the organizer has posted (dates, place,
- * divisions, the format, game hours), the site's clubs entered (data/field-hockey/club-events.json's Northern
- * California entrants, and any club the registry names from its own page), where the schedule will appear, and the
- * sources, each quoted.
+ * The page of an announced tournament whose schedule is not out yet (DESIGN §38, §57). One page, not a live event's
+ * family of six: there are no teams, pools or games to show until TourneyMachine has them. It says so first, then what
+ * the organizer has posted (dates, place, divisions, the format, game hours), the site's clubs entered
+ * (data/field-hockey/club-events.json's Northern California entrants, and any club the registry names from its own page),
+ * where the schedule will appear, and the sources, each quoted.
  *
  * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 the clubs
  * entered, headed by where they all are (`clubsHeading`; when any) → h2 About this page. Field hockey's alone:
  * another sport's build renders a 404. Takes the root OG card.
  */
-
-/** '2027-01-15'…'2027-01-17' → 'Jan 15–17, 2027' (one year: both events are in January). */
-function datesWithYear(e: UpcomingEventInfo): string {
-  return `${eventDates(e.startDate, e.endDate)}, ${e.startDate.slice(0, 4)}`;
-}
 
 interface EnteredClub {
   slug: string;
@@ -91,7 +85,7 @@ export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
   const e = UPCOMING_EVENTS[event];
   // The dates between the name and the venue: the copy gate holds every page to no 40-letter run of a club-tie quote,
   // and one quotes a player's profile listing "NFHCA Winter Escape Showcase Boombah Sports Complex, Sanford".
-  const description = `The ${e.title}, ${datesWithYear(e)}, at the ${e.venue} in ${e.place}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
+  const description = `The ${e.title}, ${datesWithYear(e.startDate, e.endDate)}, at the ${e.venue} in ${e.place}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
   return {
     title: e.title,
     description,
@@ -115,7 +109,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
         meta={
           <>
             <span>{e.place}</span>
-            <span>{datesWithYear(e)}</span>
+            <span>{datesWithYear(e.startDate, e.endDate)}</span>
           </>
         }
       />
@@ -222,7 +216,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
       ) : null}
 
       <section aria-labelledby="about" className="sx-section">
-        <SectionHeader id="about" kicker="About this page" meta={`Checked ${eventDates(e.checkedOn, e.checkedOn)}, ${e.checkedOn.slice(0, 4)}`} />
+        <SectionHeader id="about" kicker="About this page" meta={`Checked ${dateWithYear(e.checkedOn)}`} />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
           <p className="m-0">
             The event’s facts above are the organizers’ own, from these pages{clubsCredit(fromCalendar, fromRegistry)}:

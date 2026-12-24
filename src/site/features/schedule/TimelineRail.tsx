@@ -6,6 +6,8 @@ import { getLeague } from '../../../catalog/leagues/leagues';
 import type { LeagueId } from '../../../model/ids';
 
 import type { RailKind } from './rail-targets';
+import { daysInWords } from '../../words/date-spans';
+import { MONTHS, MONTHS_LONG } from '../../words/month-names';
 
 /**
  * The month jump on `/schedule/<league>` (DESIGN §33): one row of plain links, `Today · Aug 24 · Sep ·
@@ -28,15 +30,6 @@ import type { RailKind } from './rail-targets';
  * attribute order `href, data-rail-date, data-rail-kind, class` is pinned by tests. The HTML as
  * served is the whole-season row, which is all a reader without JavaScript ever sees.
  */
-const MONTH_NAMES = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-] as const;
-
-const MONTH_NAMES_LONG = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-] as const;
-
 export interface TimelineRailProps {
   /** Every date with a contest, ascending. */
   dates: readonly string[];
@@ -106,8 +99,8 @@ function buildMarkers(dates: readonly string[], today: string): Marker[] {
     candidates.push({
       date,
       kind: 'month',
-      label: MONTH_NAMES[month - 1],
-      sr: `Jump to ${MONTH_NAMES_LONG[month - 1]}, starting ${longDate(date)}`,
+      label: MONTHS[month - 1],
+      sr: `Jump to ${MONTHS_LONG[month - 1]}, starting ${longDate(date)}`,
     });
   }
   if (last !== first) {
@@ -137,20 +130,6 @@ function hrefDate(marker: Marker): string {
   return marker.target ?? marker.date;
 }
 
-/** `Nov 7–14` / `Oct 26–30` (one month), `Oct 30–Nov 14` across months. */
-function span(first: string, last: string): string {
-  const a = parseLocal(first);
-  const b = parseLocal(last);
-  return a.month === b.month ? `${monthDay(first)}–${b.day}` : `${monthDay(first)}–${monthDay(last)}`;
-}
-
-/** `Oct 30 to 31` (one month), `Oct 30 to Nov 1` across months: a span read out in words. */
-function spanWords(first: string, last: string): string {
-  const a = parseLocal(first);
-  const b = parseLocal(last);
-  return a.month === b.month ? `${monthDay(first)} to ${b.day}` : `${monthDay(first)} to ${monthDay(last)}`;
-}
-
 /**
  * The rail's last chip: the league's postseason, from config. An unbracketed tournament (the EAL's
  * Super Regional) has no bracket page, so its chip goes to the league's card on /playoffs, as does a
@@ -166,7 +145,7 @@ function postseasonChip(leagueId: LeagueId): { label: string; href: string; sr: 
       const first = rounds[0];
       const last = rounds[rounds.length - 1];
       return {
-        label: `${ps.name} ${span(first, last)}`,
+        label: `${ps.name} ${dateSpan(first, last)}`,
         href: `/playoffs/${league.id}`,
         sr: `${ps.name}, ${longDate(first)} to ${longDate(last)}`,
       };
@@ -175,18 +154,18 @@ function postseasonChip(leagueId: LeagueId): { label: string; href: string; sr: 
       return {
         label: `${ps.name} ${dateSpan(ps.dates.first, ps.dates.last)}`,
         href: `/playoffs#${league.id}`,
-        sr: `${ps.name}, ${spanWords(ps.dates.first, ps.dates.last)}`,
+        sr: `${ps.name}, ${daysInWords(ps.dates.first, ps.dates.last)}`,
       };
     case 'ccs-ladder':
       return {
-        label: `CCS ${span(ccsFirstDay(requireCcs().keyDates), ccsLastDay(requireCcs().keyDates))}`,
+        label: `CCS ${dateSpan(ccsFirstDay(requireCcs().keyDates), ccsLastDay(requireCcs().keyDates))}`,
         href: `/playoffs#${league.id}`,
         sr: `CCS playoffs, ${longDate(ccsFirstDay(requireCcs().keyDates))} to ${longDate(ccsLastDay(requireCcs().keyDates))}`,
       };
     case 'section-playoffs':
       // 'Section playoffs Nov 2–14' (DESIGN-socal §2.4): short enough for the rail; the spoken form names it in full.
       return {
-        label: `Section playoffs ${span(ps.dates.first, ps.dates.last)}`,
+        label: `Section playoffs ${dateSpan(ps.dates.first, ps.dates.last)}`,
         href: `/playoffs#${league.id}`,
         sr: `${ps.name}, ${longDate(ps.dates.first)} to ${longDate(ps.dates.last)}`,
       };

@@ -19,7 +19,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { buildRating, checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonPriors, type PooledCheck } from '../../src/ingest/club-rating/build';
-import { GAME_ROLES, RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-events';
+import { GAME_ROLES, RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { readRatedGames, REPO_ROOT, type RatedGame } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
 import { forecastGames } from '../../src/ingest/club-rating/forecast';

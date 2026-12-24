@@ -14,18 +14,8 @@ import { getJvGamesForOutsideTeam, getJvGamesForTeam, getJvTeam } from '../../..
 import type { Perspective } from '../../shared/games/describe-game';
 import { SECOND_LEVEL } from '../../words/level-words';
 import { JV } from './jv';
-import {
-  buildLevelCalendar,
-  buildLevelDay,
-  buildLevelHub,
-  teamCard,
-  teamList,
-  type LevelCalendarView,
-  type LevelDayView,
-  type LevelHubView,
-  type TeamCard,
-  type TeamLevelView,
-} from './level-list-view';
+import { buildLevelCalendar, buildLevelDay, buildLevelHub, teamCard, teamList } from './level-list-view';
+import type { LevelCalendarView, LevelDayView, LevelHubView, TeamCard, TeamLevelView } from './level-list-view';
 
 /** Where a build's second-level games come from, first in a sentence: MaxPreps, or the league's own page (the VAL). */
 const JV_SOURCE = HAS_MAXPREPS ? 'MaxPreps' : 'The league’s page';

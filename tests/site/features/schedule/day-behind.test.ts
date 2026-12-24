@@ -305,7 +305,7 @@ describe('the head script while `/` is the club season’s home (homeIsScores fa
   });
 
   // The layout is the one place the build's home reaches the script, and the parameter defaults to true, so a dropped
-  // or hard-coded argument type-checks. Read from its source, as tests/site/features/tournaments/festival-follow.test.ts reads the festival's
+  // or hard-coded argument type-checks. Read from its source, as tests/site/features/tournaments/event-follow.test.ts reads the festival's
   // head script; tests/site/prefs/home-switch.test.ts holds HOME_IS_SCORES to SPORT_HOME in every build.
   it('is given the build’s home by src/site/shell/RootShell.tsx', () => {
     const layout = readFileSync(path.join(REPO, 'src', 'site', 'shell', 'RootShell.tsx'), 'utf8');

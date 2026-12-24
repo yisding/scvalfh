@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import FestivalChrome from '../FestivalChrome';
-import FestivalPoolTable from '../FestivalPoolTable';
 import FollowButton from '../FollowButton';
 import FollowClubButton from '../FollowClubButton';
 import { NowOrNext } from '../LiveWords';
@@ -15,32 +13,28 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import ExternalLink from '../../../../ui/ExternalLink';
 import { plural } from '../../../../../core/words';
 import { placementNouns } from '../../../../../domain/tournaments/live-events';
-import {
-  festivalInfo,
-  festivalClubSlugs,
-  getFestival,
-} from '../../../../../store/tournaments/live-event-files';
-import { festivalEventOf, type FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { festivalInfo, festivalClubSlugs, getFestival } from '../../../../../store/tournaments/live-event-files';
+import { festivalEventOf } from '../../../../../domain/tournaments/event-keys';
+import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
 import { getNationalClubPage } from '../../../../../store/tournaments/national-club-directory';
 import { nationalClubPath } from '../../../../../domain/club-rating/national-club-teams';
 import { getNationalClubs } from '../../../../../store/tournaments/national-clubs';
 import { rootClub } from '../../../../../domain/tournaments/national-club-registry';
 import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../../catalog/sports/features';
-import { festivalModel } from '../event-model';
+import EventChrome from '../EventChrome';
+import EventPoolTable from '../EventPoolTable';
+import { eventModel } from '../model/build-model';
 
 /**
- * Shared by every event (DESIGN §37): app/festival/clubs/[club]/page.tsx and its /shootingstar twin render this with their
- * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
+ * /tournaments/<series>/<edition>/clubs/<club>: one club at a live event (DESIGN §35, §37), what a parent juggling
+ * several teams on twelve fields needs. A Follow-all control, a summary of every team (pool, record, place, next game or
+ * last result), every game of every team merged by day and time, then one section per team: its games, its pool table
+ * with the club's teams marked, and where its final pool place sends it.
  *
- * /festival/clubs/[club] — one club at the National Hockey Festival (DESIGN §35): what a parent juggling several
- * teams on twelve fields needs. A Follow-all control, a summary of every team (pool, record, place, next game or
- * last result), every game of every team merged by day and time, then one section per team: its games, its pool
- * table with the club's teams marked, and where its final pool place sends it on Saturday.
- *
- * One static page per club (src/store/tournaments/live-event-files.ts festivalClubSlugs). A club that is also a club page on this
- * site (data/field-hockey/clubs.json) links to it, and a curated club to its national page (DESIGN §59). Heading outline: h1 → h2 Teams → h2 Club schedule (→ h3 per
- * day → slot strips) → h2 per team (→ h3 Games, Pool, Finals). Field hockey's alone; takes the root OG card.
+ * One static page per club (src/store/tournaments/live-event-files.ts festivalClubSlugs). A club that is also a club
+ * page on this site (data/field-hockey/clubs.json) links to it, and a curated club to its national page (DESIGN §59).
+ * Heading outline: h1 → h2 Teams → h2 Club schedule (→ h3 per day → slot strips) → h2 per team (→ h3 Games, Pool,
+ * Finals). Field hockey's alone; takes the root OG card.
  */
 
 export function clubStaticParams(event: FestivalKey): { club: string }[] {
@@ -48,11 +42,11 @@ export function clubStaticParams(event: FestivalKey): { club: string }[] {
 }
 
 export function clubMetadata(event: FestivalKey, club: string): Metadata {
-  const view = HAS_FESTIVAL ? buildClubView(club, festivalModel(event)) : null;
+  const view = HAS_FESTIVAL ? buildClubView(club, eventModel(event)) : null;
   // No notFound() here: the page itself 404s.
   if (!view) return { title: 'Club not found' };
   const info = festivalInfo(event);
-  const hasFinals = festivalModel(event).file.games.some((g) => g.kind === 'placement');
+  const hasFinals = eventModel(event).file.games.some((g) => g.kind === 'placement');
   const title = `${view.name} at the ${info.short}`;
   const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams.length, 'team')} (${view.meta[1]}), every game by day and time, pool tables${hasFinals ? ` and ${placementNouns(info).many}` : ''}, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
@@ -64,7 +58,7 @@ export function clubMetadata(event: FestivalKey, club: string): Metadata {
 }
 
 export function ClubPage({ event, club }: { event: FestivalKey; club: string }) {
-  const m = festivalModel(event);
+  const m = eventModel(event);
   const view = HAS_FESTIVAL ? buildClubView(club, m) : null;
   if (!view) notFound();
   const hasFinals = m.file.games.some((g) => g.kind === 'placement');
@@ -73,7 +67,7 @@ export function ClubPage({ event, club }: { event: FestivalKey; club: string }) 
 
   return (
     <div className="pb-section-lg">
-      <FestivalChrome
+      <EventChrome
         event={event}
         title={view.name}
         current="clubs"
@@ -218,7 +212,7 @@ export function ClubPage({ event, club }: { event: FestivalKey; club: string }) 
           <TeamGameList games={games} />
           <h3 className="mt-4 mb-1 text-lead text-ink">{pool.name}</h3>
           <p className="m-0 mb-1 text-cell text-ink-2">{pool.status}</p>
-          <FestivalPoolTable pool={pool} showClub={false} />
+          <EventPoolTable pool={pool} showClub={false} />
           {hasFinals ? (
             <>
               <h3 className="mt-4 mb-1 text-lead text-ink">{placementNouns(m.event).title}</h3>

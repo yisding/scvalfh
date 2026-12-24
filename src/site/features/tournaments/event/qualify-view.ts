@@ -2,11 +2,13 @@ import { getNitqOfficial } from '../../../../store/tournaments/live-event-files'
 import { nitqNameWords } from '../../../../domain/tournaments/event-names';
 import type { NitqOfficialList } from '../../../../domain/tournaments/nitq-schema';
 import { EN_DASH, ordinal } from '../../../../core/words';
-import { isShootoutTie, sidePlays, sidesOf, teamCard, teamRef, type FestivalModel, type TeamCardModel, type TeamRef } from './event-model';
+import { isShootoutTie, sidePlays, sidesOf } from './model/sides';
+import { teamCard, type TeamCardModel } from './model/team-card';
+import { teamRef, type EventModel, type TeamRef } from './model/event-model';
+import type { QualifyModel } from './model/qualify-model';
 
 /**
- * Which NITQ teams have qualified for the National Indoor Tournament (DESIGN §49.7; owner ask, 2026-12-20: "make it
- * more obvious which teams have qualified").
+ * Which NITQ teams have qualified for the National Indoor Tournament (DESIGN §49.7).
  *
  * USA Field Hockey's season page says "Only the top 12 teams advance to the NIT" and names no rule. Its lists of the
  * teams that did (`FestivalEventInfo.qualifying.listUrl`, and the 2026 NIT's page before it) name 12 teams per age
@@ -30,25 +32,12 @@ import { isShootoutTie, sidePlays, sidesOf, teamCard, teamRef, type FestivalMode
  * Only for an event with `qualifying` (the NITQ): every other event's teams are all undecided, and no page asks.
  */
 
-export type QualifyState = 'qualified' | 'out' | 'open';
-
-export interface QualifyModel {
-  state: QualifyState;
-  /** Whether USA Field Hockey's own list says so (true), or only the results do so far (false). */
-  official: boolean;
-  /**
-   * How it was settled: '1st in Pool A', 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White', 'Lost 2nd v 3rd crossover,
-   * 2–3 v IFHCK Phoenix', '4th in Pool E'; null while open.
-   */
-  how: string | null;
-}
-
 const OPEN: QualifyModel = { state: 'open', official: false, how: null };
 
-const memo = new WeakMap<FestivalModel, ReadonlyMap<string, QualifyModel>>();
+const memo = new WeakMap<EventModel, ReadonlyMap<string, QualifyModel>>();
 
 /** Every settled team of the event, by id (once per model: every team card asks). */
-export function qualifyStates(m: FestivalModel, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): ReadonlyMap<string, QualifyModel> {
+export function qualifyStates(m: EventModel, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): ReadonlyMap<string, QualifyModel> {
   let states = memo.get(m);
   if (!states) memo.set(m, (states = withOfficial(m, resultStates(m), lists)));
   return states;
@@ -91,7 +80,7 @@ function oneWordMisspelled(a: string, b: string): boolean {
  * misspelling when exactly one team the list has not otherwise named is one letter from it, in one word: Ithaca's U-19 list of
  * 2026-12-21 printed "Sure Orange" for Surge Orange. Two such teams, or none, and the list is not used.
  */
-export function officialIds(m: FestivalModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
+export function officialIds(m: EventModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
   const d = m.divisionByKey.get(divisionKey);
   if (!d) return null;
   const list = lists.find((l) => l.tournamentId === m.file.tournament.id && l.age === d.short.slice(0, 3));
@@ -116,7 +105,7 @@ export function officialIds(m: FestivalModel, divisionKey: number, lists: readon
   return ids.size === list.teams.length ? ids : null;
 }
 
-function withOfficial(m: FestivalModel, derived: Map<string, QualifyModel>, lists: readonly NitqOfficialList[]): ReadonlyMap<string, QualifyModel> {
+function withOfficial(m: EventModel, derived: Map<string, QualifyModel>, lists: readonly NitqOfficialList[]): ReadonlyMap<string, QualifyModel> {
   if (!m.event.qualifying) return derived;
   for (const d of m.file.divisions) {
     const listed = officialIds(m, d.key, lists);
@@ -134,7 +123,7 @@ function withOfficial(m: FestivalModel, derived: Map<string, QualifyModel>, list
 }
 
 /** The results' own reading of who has qualified (the rule above), before any list of USA Field Hockey's. */
-export function resultStates(m: FestivalModel): Map<string, QualifyModel> {
+export function resultStates(m: EventModel): Map<string, QualifyModel> {
   const out = new Map<string, QualifyModel>();
   if (!m.event.qualifying) return out;
   for (const games of m.placementOfDivision.values()) {
@@ -173,12 +162,12 @@ export function resultStates(m: FestivalModel): Map<string, QualifyModel> {
   return out;
 }
 
-export function qualifyOf(m: FestivalModel, teamId: string): QualifyModel {
+export function qualifyOf(m: EventModel, teamId: string): QualifyModel {
   return qualifyStates(m).get(teamId) ?? OPEN;
 }
 
-/** A team's card (festival-model.ts teamCard) with, at a qualifier, whether it has gone on to the NIT. */
-export function cardOf(m: FestivalModel, teamId: string): TeamCardModel {
+/** A team's card (model/team-card.ts) with, at a qualifier, whether it has gone on to the NIT. */
+export function cardOf(m: EventModel, teamId: string): TeamCardModel {
   const card = teamCard(m, teamId);
   return m.event.qualifying ? { ...card, qualify: qualifyOf(m, teamId) } : card;
 }
@@ -206,7 +195,7 @@ export interface QualifiedDivisionModel {
 }
 
 /** Each division's qualified teams so far, for an event with `qualifying`; empty otherwise. */
-export function qualifiedByDivision(m: FestivalModel): QualifiedDivisionModel[] {
+export function qualifiedByDivision(m: EventModel): QualifiedDivisionModel[] {
   const rule = m.event.qualifying;
   if (!rule) return [];
   const states = qualifyStates(m);

@@ -3,7 +3,7 @@ import { spaced } from '../../ui/spaced';
 import SectionHeader from '../../ui/SectionHeader';
 import { GameList } from '../../shared/game-list/GameList';
 
-import type { OutsideTournamentView } from './playoff-view';
+import type { OutsideTournamentView } from './outside-tournament-view';
 
 /**
  * A postseason tournament no CIF section runs, shared by the section's no-postseason leagues (DESIGN §24.13;

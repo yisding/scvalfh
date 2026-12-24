@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import type { PathGameModel, PlacementPathModel, SideModel } from './event-model';
+import type { PathGameModel, PlacementPathModel } from './model/placement-path';
+import type { SideModel } from './model/sides';
 
 /**
  * Where a team's final pool place sends it on Saturday (DESIGN §35 §6): "If 2nd in Pool K: 2nd-place final v Pool L

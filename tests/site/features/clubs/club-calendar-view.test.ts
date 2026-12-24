@@ -14,7 +14,8 @@ import { describe, expect, it } from 'vitest';
 import ClubCalendarPage, { generateMetadata } from '../../../../app/club-calendar/page';
 import ClubPage from '../../../../app/clubs/[slug]/page';
 import ClubsPage from '../../../../app/clubs/page';
-import { buildClubCalendarView, clubEventLines, eventRow, shortSpan, spanWords } from '../../../../src/site/features/club-calendar/calendar-view';
+import { buildClubCalendarView, clubEventLines, eventRow } from '../../../../src/site/features/club-calendar/calendar-view';
+import { calendarDays, calendarSpan } from '../../../../src/site/words/date-spans';
 import { getClubEvents, getClubEventsFile } from '../../../../src/store/clubs/club-events';
 import { lastDay } from '../../../../src/domain/clubs/club-events-schema';
 import { getClubSlugs } from '../../../../src/store/clubs/clubs';
@@ -30,12 +31,12 @@ async function renderClub(slug: string): Promise<string> {
 
 describe('date words', () => {
   it('writes one day, a span within a month, across months and across years', () => {
-    expect(spanWords('2026-12-05', null)).toBe('Sat Dec 5, 2026');
-    expect(spanWords('2026-12-05', '2026-12-06')).toBe('Sat Dec 5 – Sun Dec 6, 2026');
-    expect(spanWords('2026-12-28', '2027-01-03')).toBe('Mon Dec 28, 2026 – Sun Jan 3, 2027');
-    expect(shortSpan('2026-05-23', '2026-05-25')).toBe('May 23–25, 2026');
-    expect(shortSpan('2026-04-12', '2026-05-10')).toBe('Apr 12 – May 10, 2026');
-    expect(shortSpan('2026-04-12', null)).toBe('Apr 12, 2026');
+    expect(calendarDays('2026-12-05', null)).toBe('Sat Dec 5, 2026');
+    expect(calendarDays('2026-12-05', '2026-12-06')).toBe('Sat Dec 5 – Sun Dec 6, 2026');
+    expect(calendarDays('2026-12-28', '2027-01-03')).toBe('Mon Dec 28, 2026 – Sun Jan 3, 2027');
+    expect(calendarSpan('2026-05-23', '2026-05-25')).toBe('May 23–25, 2026');
+    expect(calendarSpan('2026-04-12', '2026-05-10')).toBe('Apr 12 – May 10, 2026');
+    expect(calendarSpan('2026-04-12', null)).toBe('Apr 12, 2026');
   });
 });
 

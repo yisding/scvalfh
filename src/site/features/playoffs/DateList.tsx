@@ -1,4 +1,4 @@
-import type { KeyDateRow } from './playoff-view';
+import type { KeyDateRow } from './key-dates-view';
 
 /**
  * One chronological list of dated rows, a plain `<dl>` on hairlines: the CCS key dates (KeyDates) and the San

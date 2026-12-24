@@ -2,8 +2,9 @@ import Link from 'next/link';
 
 import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
-import { FIND_TEAM_PATH, YOUR_TEAMS_PATH, type HubLeague } from '../hub-view';
+import type { HubLeague } from './hub-view';
 import { buildClubFollowCss } from '../follow/follow-css';
+import { CLUB_FIND_TEAM_PATH, CLUB_YOUR_TEAMS_PATH } from '../../../shared/clubs/club-season-paths';
 import { TeamName } from './LeagueParts';
 
 /**
@@ -31,12 +32,12 @@ export function HubYourTeams() {
       </p>
       <ul className="sx-linkrow">
         <li hidden data-club-yours="">
-          <Link href={YOUR_TEAMS_PATH} prefetch={false} className="sx-action">
+          <Link href={CLUB_YOUR_TEAMS_PATH} prefetch={false} className="sx-action">
             Your teams
           </Link>
         </li>
         <li>
-          <Link href={FIND_TEAM_PATH} prefetch={false} className="sx-action">
+          <Link href={CLUB_FIND_TEAM_PATH} prefetch={false} className="sx-action">
             Find a club team
           </Link>
         </li>

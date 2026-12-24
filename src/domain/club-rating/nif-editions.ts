@@ -24,7 +24,7 @@
  */
 
 import type { PastSource } from '../tournaments/past-results-schema';
-import type { DivisionKind, RatedEvent, RatingAge } from './rated-events';
+import type { DivisionKind, RatedEvent, RatingAge } from './rated-event';
 import type { TmEditionConfig } from './capture-config';
 
 interface Festival {

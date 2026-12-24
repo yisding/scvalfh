@@ -3260,7 +3260,7 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
 - **Players by team.** When the club's players are grouped (below), each team's players follow its line, name and
   school only ("Amelie Bellemans (Castilleja), …", "(Monta Vista, JV)" for a JV player), each name linking her row on
   the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
-  page. The list is the team page's own (`teamSeasonPlayers`, src/site/features/club-season/league-view.ts, the union over the
+  page. The list is the team page's own (`teamSeasonPlayers`, src/site/features/club-season/league/team-players.ts, the union over the
   season's events): the same players by the same function, a player under every team whose league roster her listing
   cites, a team of each season. It is the tracked
   players only, and is not the team's roster: the team's own page lists that, every player the NCVA's league roster
@@ -5504,7 +5504,7 @@ banner.
 **No site chrome at the bottom on a phone** (owner ask, 2026-11-26). Below 48rem the festival layout hides the
 fixed tab bar and the footer, and drops the body and scroll padding that cleared the bar: on a phone their Scores,
 Standings, Playoffs and Teams read as the festival's own sections. Both stay in the HTML and come back as soon as
-the reader leaves /festival. The header's wordmark leads back to the site, and FestivalChrome's "Scores as of …,
+the reader leaves /festival. The header's wordmark leads back to the site, and EventChrome's "Scores as of …,
 from TourneyMachine" line keeps the source on every page (SPEC §6). From 48rem up the footer shows as everywhere
 else.
 
@@ -5684,8 +5684,8 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
 global `__sxStar` (src/site/features/tournaments/event/event-follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
 the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
-drop the other's follows. The head script is one ES5 loop over both events' configs (`festivalHeadScript`), 779 B on
-2026-11-28 against 1,190 B for two copies; tests/site/features/tournaments/festival-follow.test.ts runs it as the layout ships it, with a
+drop the other's follows. The head script is one ES5 loop over both events' configs (`eventFollowHeadScript`), 779 B on
+2026-11-28 against 1,190 B for two copies; tests/site/features/tournaments/event-follow.test.ts runs it as the layout ships it, with a
 cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
 `/shootingstar/clubs` for Shooting Star pages.
 
@@ -5846,7 +5846,7 @@ build nor the file's `fetchedAt` can say whether the refreshes are still running
 - **The windows.** `src/domain/tournaments/event-crons.ts` `shortRefreshWindows`: one per unbroken run of slot refreshes (a
   day of the event), from its first scheduled run to 20 minutes after its last (GitHub's lateness plus one interval).
   The day's catch-up run is not one.
-- **The clock.** `src/site/features/tournaments/event/FestivalLiveWindow.tsx` (client, rendered by the event's layout only when the
+- **The clock.** `src/site/features/tournaments/event/EventLiveWindow.tsx` (client, rendered by the event's layout only when the
   file has a game in progress) stamps `<html data-fest-live>` while the reader's clock is inside a window, at each
   edge and whenever the tab is shown again; `src/site/features/tournaments/event/live-window.ts` is the import-free logic.
 - **The words.** Every live word and in-progress score carries `data-fest-live-only`, hidden without the stamp; a
@@ -5855,7 +5855,7 @@ build nor the file's `fetchedAt` can say whether the refreshes are still running
   team and club pages). Without JavaScript, between an event's days and after it, such a game reads as one still to
   play.
 - **Now.** Both 2026 events are over and every game in both files is final (295 and 730), so no page carries a live
-  word or the clock; tests/site/features/tournaments/festival-live.test.ts holds that, and the gating on edited copies of the file.
+  word or the clock; tests/site/features/tournaments/event-live.test.ts holds that, and the gating on edited copies of the file.
 
 ## 40. The club season's home on the volleyball build (2026-12-06)
 
@@ -6140,7 +6140,7 @@ status nor its sources to an older team's page.
 ### 41.5 Weight, the Worker and the gates
 
 - **Server components only** (item 5b adds one client leaf, the team page's Follow button, §41.8); the pages read the loader at build
-  time (`src/site/features/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
+  time (`src/site/features/club-season/league`); none imports a data file. Their first-load JS is the hub's.
 - **No new CSS.** Every class the pages use was already in the shared stylesheet, so the other builds' CSS, and
   so their pages, are byte for byte what they were. A bracket's columns stack on a phone and sit two to a row from
   1024px, the festival's placement bracket's layout (§35); a first draft with one row of all columns added three
@@ -8343,7 +8343,7 @@ it never costs a redirect. §58.4 changed the hub's direction: it finds last yea
 
 The More sheet has one "Tournaments" row (beside "Club results", gone since §58) for the five. The home page's notices, the club
 pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
-`tests/site/features/tournaments/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
+`tests/site/features/tournaments/event-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
 calendar now links an entry that is an edition with pages here to it ("Tournament page on this site").
 
 The gates derive from the registry where they can import it (`scripts/checks/lib/prerender-expectations.ts`,
@@ -8487,7 +8487,7 @@ The route files are thin.
   on the archived division's page (`#t-<key>`).
 - **Nothing is computed that the source pages do not print.** A live team's record, place and qualify status are the
   event pages' own (`src/site/features/tournaments/event/qualify-view.ts` `cardOf`); an archived team's record and finish are the
-  archive pages' own (`src/site/features/tournaments/archive/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
+  archive pages' own (`src/site/features/tournaments/archive/team-results.ts` `teamRecord`, `finishWords`). There is no total,
   no rating and no ranking. No page names a player: `tests/site/features/tournaments/national-clubs-pages.test.ts` checks every page's text
   against every roster name the site holds.
 

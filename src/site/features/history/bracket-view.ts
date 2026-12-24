@@ -141,7 +141,6 @@ export function finalLine(final: HistoryBracketGame): string {
   return `Beat ${l} ${score} in the final${final.decidedBy ? ` ${AFTER[final.decidedBy]}` : ''}`;
 }
 
-
 /** A round's heading date, with its weekday as every bracket on the site prints it: "Thu Nov 5". */
 export const roundDate = (round: HistoryBracketRound): string => shortDate(round.date);
 

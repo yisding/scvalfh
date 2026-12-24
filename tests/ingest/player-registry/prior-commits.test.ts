@@ -136,7 +136,6 @@ const join = (f: PriorCommitsFile, reg: PlayersFile = registry) => joinPriorComm
 /** A team's own 2025-26 roster page, as a `seasonRoster` must be. */
 const seasonRoster = (team: string) => `${BASKETBALL_PAGES.get(team)!}25-26/roster/`;
 
-
 describe('prior-commits checks', () => {
   it('a good file joins, a two-year college included', () => {
     expect(join(goodFile()).size).toBe(1);
