@@ -80,6 +80,8 @@ ledger every run (§4.2).
 An edit reaches the site without a refetch: the snapshot loader applies the ledger's days, hosts, results and listings
 to the committed file as it reads it (`recordStoredResults` in `src/domain/snapshot/migrations/recorded-results.ts`; the
 days since 2026-12-22). A game moved that way keeps the URL it was published at until the next run names it for its day.
+A corrected mascot or city in the school table reaches a stored file the same way
+(`src/domain/snapshot/migrations/school-facts.ts`); a finished season's file is written again only the next season.
 
 Besides the teams' own accounts, a result may cite a post on X by a reporter named in `src/domain/clubs/reporter-posts.ts` (John
 Devine of the Monterey Herald alone so far; owner decision, 2026-12-22). Santa Catalina's 2026 season has three, all
