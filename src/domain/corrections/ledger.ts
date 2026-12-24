@@ -73,7 +73,8 @@ export interface LedgerView {
   rejected: Readonly<Record<ContestId, string>>;
   /**
    * The contest a fixture keeps, by each of its duplicate rows (which `rejected` drops).
-   * Not the pipeline's. scripts/refresh/fetch-player-stats.ts reads a duplicate's box score by it, and
+   * Not the pipeline's. src/domain/snapshot/migrations/recorded-results.ts gives the kept game a dropped row's
+   * addresses by it, scripts/refresh/fetch-player-stats.ts reads a duplicate's box score, and
    * src/domain/players/duplicate-games.ts takes that box score back off the season's stats.
    */
   duplicates: Readonly<Record<ContestId, ContestId>>;

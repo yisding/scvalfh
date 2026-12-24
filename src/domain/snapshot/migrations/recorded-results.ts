@@ -20,6 +20,7 @@ import { applyDateCorrection } from '../../corrections/date-correction';
 import { applyHostCorrection } from '../../corrections/host-correction';
 import { EXCLUSIONS, LEDGER_VIEW } from '../../corrections/ledger';
 import { byDateThenId } from '../../games/game-order';
+import { withDuplicateUrls } from '../../games/game-urls';
 import { ccsBracketGames } from '../../postseason/ccs-bracket-games';
 import { flagConflictSentence, mustHaveWinner } from '../../postseason/tied-final';
 import { stillUnmatched, withAddedGames } from '../../results/added-games';
@@ -118,7 +119,7 @@ export function needsRecordedResults(raw: unknown, box?: BoxEvidence): boolean {
 
 /**
  * The same file with every game recorded by the current rules. In order: (0) rows the config now excludes are
- * dropped and listed in `dropped`; (1) the games; (2) the standings rows of
+ * dropped and listed in `dropped`, a duplicate row's addresses going to the game kept; (1) the games; (2) the standings rows of
  * every division with a team in a game whose score, winner, tally or site moved, recomputed by the engine with
  * MaxPreps' reported rows carried over (the other divisions' rows stay byte-identical; a game that only gained its
  * `result` moves none); (3) the cross-check from the merged rows; (4) the si.com cross-check, where a fill was undone:
@@ -140,8 +141,8 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
       if (team) changed.add(team.division);
     }
   }
-  // and the ledger's fixtures no feed lists join them.
-  const kept = withAddedGames(v2.games.filter((g) => exclusionOf(g) === null), v2.fetchedAt);
+  // and the ledger's fixtures no feed lists join them. The page of a duplicate row redirects to the row kept.
+  const kept = withAddedGames(withDuplicateUrls(v2.games.filter((g) => exclusionOf(g) === null), excluded, LEDGER_VIEW.duplicates), v2.fetchedAt);
   const stored = new Map(v2.games.map((g) => [g.contestId, g]));
   const games = kept.map((g) => recorded(g, cifss, box));
   // A game the ledger moved to another day takes its place in the file's order.

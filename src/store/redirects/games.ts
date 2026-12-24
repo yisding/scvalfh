@@ -18,7 +18,9 @@
  * game, or an added game the file predates. Both were published at `official-<date>-<away>-at-<home>`, which
  * `legacyGameTarget` sends to that segment without its prefix: the game's slug, or (for one at a neutral site, whose
  * slug says `vs`) an alias next.config.ts redirects. (A schedule-only game called `…-2`, because a stored game of
- * its day and pair had the slug first, was never at an `official-` URL: src/domain/results/fixture-games.ts.)
+ * its day and pair had the slug first, was never at an `official-` URL: src/domain/results/fixture-games.ts.) A row the
+ * load drops as a second one of a game is still in the table: its id leads to the slug it had, which next.config.ts
+ * redirects to the game's (src/domain/games/game-urls.ts withDuplicateUrls), until a run stores the file without it.
  * tests/refresh/game-aliases.test.ts holds every answer to a page src/store/season/snapshot.ts has.
  */
 

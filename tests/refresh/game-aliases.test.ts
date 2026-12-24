@@ -25,6 +25,7 @@ async function load(sport: SportId) {
   const data = await importSeason();
   const aliases = await import('../../src/store/redirects/games');
   const urls = await import('../../src/domain/games/game-urls');
+  const { duplicates } = (await import('../../src/domain/corrections/ledger')).LEDGER_VIEW;
   const { proxy } = await import('../../proxy');
   const { default: config } = await import('../../next.config');
   const games = data.getGames();
@@ -52,7 +53,7 @@ async function load(sport: SportId) {
     }
     return { end: undefined, hops: 4 };
   };
-  return { data, aliases, urls, games, pages, rules, hop, follow, proxy };
+  return { data, aliases, urls, duplicates, games, pages, rules, hop, follow, proxy };
 }
 
 afterEach(() => {
@@ -91,8 +92,12 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
       }
     }
     expect(wrong.slice(0, 8), `${wrong.length} old URLs do not arrive`).toEqual([]);
-    // Two redirects only for an `official-` id of a game whose slug says `vs` (src/store/redirects/games.ts legacyGameTarget).
-    expect(twoHops, 'old URLs that take two redirects').toBeLessThanOrEqual(m.games.filter((g) => g.contestId.startsWith('official:') && g.site === 'neutral').length);
+    // Two redirects only for an `official-` id of a game whose slug says `vs` (src/store/redirects/games.ts
+    // legacyGameTarget), and for the id of a stored row the load drops as a second one of a game (proxy.ts reads the file
+    // as stored, so it answers with the slug that row had).
+    const official = m.games.filter((g) => g.contestId.startsWith('official:') && g.site === 'neutral').length;
+    const seconds = Object.keys(m.duplicates).filter((id) => m.aliases.storedGameAliases().has(gameIdToParam(id))).length;
+    expect(twoHops, 'old URLs that take two redirects').toBeLessThanOrEqual(official + seconds);
   }, 120_000);
 
   it('proxy.ts leaves everything else alone', async () => {
