@@ -7,6 +7,8 @@
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { Game } from '../../../src/model/game';
+
 type Modules = {
   ledger: typeof import('../../../src/domain/corrections/ledger');
   entries: typeof import('../../../src/domain/corrections/basketball');
@@ -16,6 +18,8 @@ type Modules = {
   results: typeof import('../../../src/domain/results/result-correction');
   classify: typeof import('../../../src/domain/games/classify');
   leagues: typeof import('../../../src/catalog/leagues/leagues');
+  teams: typeof import('../../../src/catalog/teams/teams');
+  slugs: typeof import('../../../src/domain/games/game-slug');
   builder: typeof import('../../support/game-builder');
 };
 
@@ -33,6 +37,8 @@ beforeAll(async () => {
     results: await import('../../../src/domain/results/result-correction'),
     classify: await import('../../../src/domain/games/classify'),
     leagues: await import('../../../src/catalog/leagues/leagues'),
+    teams: await import('../../../src/catalog/teams/teams'),
+    slugs: await import('../../../src/domain/games/game-slug'),
     builder: await import('../../support/game-builder'),
   };
 });
@@ -57,15 +63,72 @@ describe('the basketball fixture ledger', () => {
     }
   });
 
-  it('puts a game at the school its source names, with the visitor MaxPreps lists as host', () => {
+  it('puts a game at the school its source names, where MaxPreps lists the visitor as host or a neutral site', () => {
     const cited = m.entries.BASKETBALL_LEDGER.fixtures.filter((f) => f.host);
     expect(cited.length).toBeGreaterThan(0);
     for (const f of cited) {
-      const listed = m.builder.game({ home: f.away, away: f.home, date: f.dateKey, league: false, contestId: f.sources.maxpreps });
+      const key = m.ledger.fixtureKey(f);
+      const neutral = /; MaxPreps lists it at a neutral site$/.test(f.host!.source);
+      if (!neutral) expect(f.host!.source, key).toMatch(/; MaxPreps lists .+ as host$/);
+      // A host outside the registry (College Park) is listed under its name only.
+      const school = m.teams.getTeamBySlug(f.home) ? f.home : 'june-jordan';
+      const built = m.builder.game({ home: f.away, away: school, date: f.dateKey, league: false, contestId: f.sources.maxpreps });
+      const listed: Game = {
+        ...built,
+        site: neutral ? 'neutral' : 'home',
+        ...(school === f.home ? {} : { away: { ...built.away, slug: null, name: 'College Park' } }),
+      };
       const g = m.hosts.applyHostCorrection(listed);
-      expect([g.home.slug, g.away.slug, g.site], m.ledger.fixtureKey(f)).toEqual([f.home, f.away, 'home']);
-      expect(g.provenance.hostCorrection, m.ledger.fixtureKey(f)).toEqual({ maxprepsHome: f.away, source: f.host!.source, url: f.host!.url });
+      expect([m.slugs.sideSlug(g.home), g.away.slug, g.site], key).toEqual([f.home, f.away, 'home']);
+      expect(g.provenance.hostCorrection, key).toEqual({ maxprepsHome: f.away, ...(neutral ? { maxprepsNeutral: true } : {}), source: f.host!.source, url: f.host!.url });
     }
+  });
+
+  it('has a school’s own tournament at that school: James Lick’s, Westmont’s, Palma’s and Watsonville’s', () => {
+    const own = m.entries.BASKETBALL_LEDGER.fixtures.filter((f) => f.host?.source.endsWith('MaxPreps lists it at a neutral site'));
+    expect(own.map((f) => `${f.dateKey} ${f.away} at ${f.home}`)).toEqual([
+      '2026-12-02 aragon at james-lick',
+      '2026-12-03 mountain-view at westmont',
+      '2026-12-04 fremont at westmont',
+      '2026-12-11 soquel at palma',
+      '2026-12-11 hollister at watsonville',
+      '2026-12-12 pajaro-valley at watsonville',
+    ]);
+    // The row's own note, MaxPreps' notes on the tournament's other games, or the NFHS Network's channel.
+    for (const f of own) expect(f.host!.source, m.ledger.fixtureKey(f)).toMatch(/as MaxPreps’ own location note says \(“|which MaxPreps names on|which the NFHS Network has on/);
+  });
+
+  it('has the two Mission games of Rancho San Juan and St. Francis where and when the league’s schedule has them', () => {
+    const { byContest, hosts } = m.ledger.LEDGER_VIEW;
+    const [first, second] = ['b38fe612-8ffa-4c82-b26c-9bff0fa09b10', 'eb7f0479-687f-4322-897a-ec71753c822b'];
+    expect(byContest.get(first)).toMatchObject({ dateKey: '2027-01-05', home: 'st-francis-watsonville', away: 'rancho-san-juan' });
+    expect(byContest.get(second)).toMatchObject({ dateKey: '2027-01-27', home: 'rancho-san-juan', away: 'st-francis-watsonville' });
+    const listed = m.builder.game({ home: 'st-francis-watsonville', away: 'rancho-san-juan', date: '2027-01-26', status: 'scheduled', contestId: second });
+    const g = m.hosts.applyHostCorrection(m.dates.applyDateCorrection(listed, m.ledger.LEDGER_VIEW.dates[second]));
+    expect([g.dateLocal, g.home.slug, g.site]).toEqual(['2027-01-27T19:00:00', 'rancho-san-juan', 'home']);
+    expect(g.provenance).toMatchObject({ dateCorrection: { maxprepsDateLocal: listed.dateLocal }, hostCorrection: { maxprepsHome: 'st-francis-watsonville', url: hosts[second].url } });
+  });
+
+  it('drops the second Mission row of each pair St. Francis entered twice, for the one the league’s schedule has', () => {
+    const { duplicates, byContest } = m.ledger.LEDGER_VIEW;
+    expect(duplicates).toMatchObject({
+      '5c6d00f5-c6a2-4105-b2a4-993266d2de49': 'eb93690c-9c88-44e8-8a58-f97856530685',
+      '0713580b-64aa-4f29-866f-9b04d5126c18': '3c5ddf8e-93ec-4938-8583-45b32ad837fe',
+    });
+    expect(byContest.get('eb93690c-9c88-44e8-8a58-f97856530685')).toMatchObject({ dateKey: '2027-01-12', home: 'st-francis-watsonville', away: 'monte-vista-christian' });
+    expect(byContest.get('3c5ddf8e-93ec-4938-8583-45b32ad837fe')).toMatchObject({ dateKey: '2027-02-10', home: 'alisal', away: 'st-francis-watsonville' });
+  });
+
+  it('lists South San Francisco’s two Ocean games with Jefferson from the PAL’s schedule, each a league game', () => {
+    const listed = m.ledger.LEDGER_VIEW.listed.filter((a) => a.away === 'jefferson');
+    expect(listed.map((a) => a.reportedOn)).toEqual(['2026-12-24', '2026-12-24']);
+    const games = listed.map((a) => m.added.addedGame(a, '2026-12-24T15:00:00.000Z')!);
+    expect(games.map((g) => [g.dateLocal, g.home.slug, g.site, g.status, g.countsFor])).toEqual([
+      ['2027-01-15T19:45:00', 'south-san-francisco', 'home', 'scheduled', 'ocean'],
+      ['2027-02-05T19:45:00', 'south-san-francisco', 'neutral', 'scheduled', 'ocean'],
+    ]);
+    // The row MaxPreps has for the second is Jefferson's, against no school.
+    expect(m.ledger.LEDGER_VIEW.rejected['48be38b3-81d2-48b4-876c-6dbf95538a47']).toMatch(/“Non Varsity Opponent”, Feb 5/);
   });
 
   it('reads the two morning starts as the afternoon and evening ones they are', () => {

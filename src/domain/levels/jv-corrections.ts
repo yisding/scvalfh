@@ -311,6 +311,7 @@ const BASKETBALL_JV_CORRECTIONS: JvCorrections = {
     // Left over from a reschedule, or never played.
     '62f4dd7b-7a15-487d-9c2c-76b486fbfacc': 'St. Francis (Watsonville) at Monte Vista Christian, Jan 13: the pair’s first league meeting, now on Jan 12 (8fa2adfb)',
     'ee68daed-e325-45bd-90a0-7dddd509a133': 'Monte Vista Christian at St. Francis (Watsonville), Feb 4: the pair’s second league meeting, now on Feb 3 (aa11b7eb)',
+    'fe0f7146-4dc9-44df-a7d7-054e28f421bb': 'St. Francis (Watsonville) at Alisal, Feb 11: a second row for the Feb 10 game (434db523), the PCAL’s day for both levels, made with the varsity’s second row (0713580b in the fixture ledger)',
     '78d4edb0-2dfe-4f59-b2e8-11e56d07dca5': 'Saint Francis at Mitty, Feb 5: the game is now on Feb 2 (fb413384), and both JV teams play other schools on Feb 5 (635e95b6, e6c93f62)',
     '06f45a04-03c5-4df4-a709-102e4bb9ec18': 'Christopher at Pioneer, Feb 5: both schools’ JV teams play other league games at that hour (e590daa1, 1fce5a59), and the pair’s two are on Jan 13 and Feb 3',
     '905ee520-9004-4b73-8b6a-603a40842813': 'Sacred Heart Prep at Menlo, Feb 16: the game is now on Feb 12 (e57ffaba)',
