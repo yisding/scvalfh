@@ -7192,16 +7192,8 @@
         "team": "pacific-grove"
       },
       "commitment": null,
-      "confidence": "high",
+      "confidence": "medium",
       "sources": [
-        {
-          "url": "https://www.hudl.com/profile/18959383",
-          "kind": "hudl",
-          "quote": "Monterey Girls 18-Black, Sand City Volleyball Club (2025); PGHS Varsity Volleyball, Pacific Grove High School (2024 - Present); PGHS JV Volleyball, Pacific Grove High School (2023 - Present); 16 Courtney 23-24, Sand City Volleyball Club (2022 - 2023); class of 2026",
-          "statedSchool": "Pacific Grove High School",
-          "statedClassYear": 2026,
-          "statedClub": "14 Katie 23-24; 16 Courtney 23-24; Monterey Girls 18-Black; Sand City Volleyball Club"
-        },
         {
           "url": "https://www.maxpreps.com/ca/pacific-grove/pacific-grove-breakers/athletes/avalina-dolowich/?careerid=6j2hg3dsj5844",
           "kind": "maxpreps",
@@ -7211,7 +7203,7 @@
           "statedClub": null
         }
       ],
-      "basis": "Her own pages (Hudl profile) name Pacific Grove High School as her high school; a page that names her club or club team gives it. Matched to her row of Sand City Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her. Her school's MaxPreps roster lists her too (2024-25 varsity (Jr.), 2025-26 varsity (Sr.)), with her class, 2026 (2026-12-14, the past rosters' read)."
+      "basis": "Pacific Grove's volleyball rosters on MaxPreps list her (2024-25 varsity (Jr.), 2025-26 varsity (Sr.); MaxPreps career 6j2hg3dsj5844), so her class is 2026; Sand City Volleyball Club's league roster lists a player of her name (2025-26 SAND 18-Black), a class its age group admits. Medium confidence: no page names her club beside her school. The Hudl page an earlier round linked carries another student's name (read 2026-12-24) and is no source. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
       "playerId": "p332c292768",

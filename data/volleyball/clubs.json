@@ -30180,16 +30180,8 @@
       "clubTeam": "SAND 18-Gold",
       "status": "current",
       "asOf": "2025-26",
-      "confidence": "high",
+      "confidence": "medium",
       "sources": [
-        {
-          "url": "https://www.hudl.com/profile/17297567",
-          "kind": "hudl",
-          "quote": "15 David 23-24 / Sand City Volleyball Club / Volleyball / 2021 - 2023",
-          "statedSchool": "Salinas High School",
-          "statedClassYear": 2027,
-          "sourceDate": "2021-2023"
-        },
         {
           "url": "https://tm2sign.com/api/public/scheduler-teams/254624/roster",
           "kind": "league-roster",
@@ -30199,7 +30191,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 18-Gold (18s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 18-Gold (18s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. The Hudl page an earlier round cited names another student (read 2026-12-24) and is no source. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "p41a98fec1f",

@@ -5,8 +5,9 @@
     "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03), as is a Prep Hoops player page, its basketball sister site's (owner decision, 2026-12-13). A TopDrawerSoccer player page, which the site writes for any player and never marks claimed, is linked only where it carries something the player or family put there: a Follow link to her own social account, the contact-sharing line, or a profile photo; a SoccerWire player page, a listing the family buys and fills in, is always the player's own (owner decision, 2026-12-19). Social media is never a profile.",
     "A page shows a person's accounts on a roster row through data/<sport>/player-index.json, and checks each against the row: a class year the page states must agree with the row's grade, and a MaxPreps page must be the row's own career's.",
     "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script.",
-    "2026-12-24: seven claimed MaxPreps career pages were taken out, because MaxPreps' own past rosters show each career under another player: eohe2bm6q2h33 and qjso5msd25haa (Priory basketball 23-24 to 25-26), cujcacnaauhn7 (Carmel lacrosse 24-25, basketball 25-26), c57mr2qi3v6n7 (Carmel football JV 24-25), cdhd047rlg4ee (Alisal girls soccer 25-26), q6d0irhkaq155 (Palo Alto volleyball 25-26), k17rdd40g0p77 (BASIS Independent Silicon Valley volleyball 25-26). Link a claimed page only when no earlier roster has its career under another name.",
-    "2026-12-24: Christopher's two basketball careers are crossed on MaxPreps this season, so neither career page is linked; see the two sameAs entries in data/player-identity.json."
+    "2026-12-24: seven claimed MaxPreps career pages were taken out, because MaxPreps' own past rosters show each career under another player: eohe2bm6q2h33 and qjso5msd25haa (Priory basketball 23-24 to 25-26), cujcacnaauhn7 (Carmel lacrosse 24-25, basketball 25-26), c57mr2qi3v6n7 (Carmel football JV 24-25), cdhd047rlg4ee (Alisal girls soccer 25-26), q6d0irhkaq155 (Palo Alto volleyball 25-26), k17rdd40g0p77 (BASIS Independent Silicon Valley volleyball 25-26). Link a claimed page only when no earlier roster has its career under another name. Two more were taken out that day because the page itself is another player's: ss5pdaeehv477 (Overfelt girls soccer: headed with another student's name, class of 2027) and 6rv42su8rsei2 (Yerba Buena: a player of the same name, class of 2023). Compare a claimed page's own name and class with the row first.",
+    "2026-12-24: Christopher's two basketball careers are crossed on MaxPreps this season, so neither career page is linked; see the two sameAs entries in data/player-identity.json.",
+    "2026-12-24: every Hudl address here was read again. 35 Hudl pages and three SportsRecruits pages that answer \"Page Not Found\" were taken out, and four Hudl pages that now carry another student's name (one is filed under that student, a team-mate)."
   ],
   "jvResearch": {
     "field-hockey": {
@@ -7526,21 +7527,6 @@
       "playerId": "p0abb13943f",
       "name": "Isaac Gil",
       "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29080802",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "On Sequoia's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Sequoia High School Boys Varsity Basketball (2026 - Present); Sequoia High School Boys JV Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
-        },
         {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/isaac-gil/?careerid=cu60jc9i8cjtd",
@@ -18657,27 +18643,6 @@
       ]
     },
     {
-      "playerId": "p195c2415a0",
-      "name": "Kevin Dikes",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/33100446",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "jv"
-            }
-          ],
-          "classOf": 2030,
-          "note": "On Archbishop Mitty High School's own boys basketball team on Hudl (AMHS Boys Freshman Basketball, 2026); class of 2030 agrees with the roster. On the freshman list. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "p195f9fe831",
       "name": "Samia Ducker",
       "accounts": [
@@ -19662,27 +19627,6 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p1ab18f93f7",
-      "name": "Sienna Steele",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200124/Sienna-Steele-GK-10",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 10; roster has no grade, so the page is accepted on school plus sport."
         }
       ]
     },
@@ -23940,27 +23884,6 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (Red Rock RWC 18-Katie; Red Rock Volleyball); class of 2026. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 18 Katie - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p20096e42dc",
-      "name": "Noelle Whang",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31467791/Noelle-Whang",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2030, Los Angeles, CA; roster class 2030. Jersey #5."
         }
       ]
     },
@@ -29056,27 +28979,6 @@
           ],
           "classOf": 2029,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p2700f62918",
-      "name": "Jillian Lavery",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200127/Jillian-Lavery-12",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 12; roster has no grade, so the page is accepted on school plus sport."
         }
       ]
     },
@@ -36937,27 +36839,6 @@
       ]
     },
     {
-      "playerId": "p3269d1a7e7",
-      "name": "Ava Cavallaro",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200133/Ava-Cavallero-11",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 11; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Ava Cavallero'."
-        }
-      ]
-    },
-    {
       "playerId": "p326e9f5c26",
       "name": "Jordan Villareal",
       "accounts": [
@@ -37203,27 +37084,6 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (13-Black; 14 Gold 25-26; City Beach Volleyball Club; Vision Volleyball Club); class of 2030. On Vision Volleyball Club's league roster (2025-26 Vision 14 Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p32f6bad376",
-      "name": "Avalina Dolowich",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/18959383",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2026,
-          "note": "Her Hudl profile names her club (14 Katie 23-24; 16 Courtney 23-24; Monterey Girls 18-Black; Sand City Volleyball Club); class of 2026. On Sand City Volleyball Club's league roster (2025-26 SAND 18-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -37973,27 +37833,6 @@
           ],
           "classOf": 2029,
           "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2026 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "p339af3eaaf",
-      "name": "Savannah Wiedeck",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200130/Savannah-Weideck-10",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 10; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Savannah Weideck'."
         }
       ]
     },
@@ -38824,27 +38663,6 @@
           ],
           "classOf": 2029,
           "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "p34b5bb1777",
-      "name": "Aashi Jain",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/23923751",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Santa Clara's varsity field hockey team on Hudl; states no class year."
         }
       ]
     },
@@ -43410,27 +43228,6 @@
       ]
     },
     {
-      "playerId": "p3b5557995d",
-      "name": "Dylan Crescenzo",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200131/Dylan-Crescenzo-10",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 10; roster has no grade, so the page is accepted on school plus sport."
-        }
-      ]
-    },
-    {
       "playerId": "p3b716e1e69",
       "name": "Tristan Guandique",
       "accounts": [
@@ -43755,21 +43552,6 @@
           ],
           "classOf": 2027,
           "note": null
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27799454",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On St. Ignatius' varsity field hockey team on Hudl (SICP Women's Field Hockey Varsity)."
         }
       ]
     },
@@ -44127,27 +43909,6 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by the player (careerPlayerData.isClaimed is true, career-claimed-athlete) and badged “Claimed profile” on the roster page; claimed since its team’s last sweep, or on a row new since then. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p3c42f0947a",
-      "name": "Kate Keenan",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200122/Kate-Kennan-12",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 12; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Kate Kennan'."
         }
       ]
     },
@@ -49783,27 +49544,6 @@
       ]
     },
     {
-      "playerId": "p434d290cf0",
-      "name": "Makenzie O'Hara",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/17297567",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Salinas High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "p4363cd943b",
       "name": "Addison Chan",
       "accounts": [
@@ -49933,21 +49673,6 @@
       "playerId": "p43777f7954",
       "name": "Evelyn Williams",
       "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030221/evelyn-williams",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
-        },
         {
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/25448334",
@@ -51314,21 +51039,6 @@
       "playerId": "p4517a6dfbf",
       "name": "Niva Mundrathi",
       "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/23923747",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Santa Clara's varsity field hockey team on Hudl; states no class year."
-        },
         {
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/21398564",
@@ -57540,27 +57250,6 @@
       ]
     },
     {
-      "playerId": "p4eb6edc9ff",
-      "name": "Avigale Hill",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200125/Aviagale-Hill-GK-10",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 10; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Aviagale Hill'."
-        }
-      ]
-    },
-    {
       "playerId": "p4ec33659a7",
       "name": "Vahin Choudhary",
       "accounts": [
@@ -59266,27 +58955,6 @@
           ],
           "classOf": 2027,
           "note": "Claimed MaxPreps career page (Summit Shasta High School; the page's isClaimed is true), the career the row itself links; graduating class 2027 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
-        }
-      ]
-    },
-    {
-      "playerId": "p51370273fd",
-      "name": "Sophia Ayremlou",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29485637",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2031,
-          "note": "Her Hudl profile names her club (13 Gold 25-26; 14Gold; Vision Volleyball Club); class of 2031. On Vision Volleyball Club's league roster (2025-26 Vision 13 Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -70512,27 +70180,6 @@
       ]
     },
     {
-      "playerId": "p61c1146116",
-      "name": "Aaron Emelie",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29317217",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "p61c43f6b57",
       "name": "Maddie Orlando",
       "accounts": [
@@ -80368,27 +80015,6 @@
       ]
     },
     {
-      "playerId": "p6f683ac142",
-      "name": "Jackson Kott",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26600735",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "On Carmel High School Boys' Varsity Basketball (2024 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "p6f7169010d",
       "name": "Luisjose Rubrica",
       "accounts": [
@@ -82147,21 +81773,6 @@
       "playerId": "p72039494fc",
       "name": "Isabel Cruz",
       "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29177370",
-          "sports": [
-            "soccer"
-          ],
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "On Mercy High School's own girls soccer team on Hudl (Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
-        },
         {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/burlingame/mercy-bears/athletes/isabel-cruz/?careerid=p078ctap5nmtd",
@@ -84673,27 +84284,6 @@
       ]
     },
     {
-      "playerId": "p756aa0ff26",
-      "name": "Lila Cugini",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24378143/Lila-Cugini",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Hudl page names Vista High School - Womens Varsity FieldHockey, Class of 2028, Vista, CA; class year agrees with the roster."
-        }
-      ]
-    },
-    {
       "playerId": "p7576c82adc",
       "name": "Reagan Ferrari",
       "accounts": [
@@ -85560,27 +85150,6 @@
       ]
     },
     {
-      "playerId": "p76b533e66f",
-      "name": "Sofia Green",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200132/Sofia-Green-12",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 12; roster has no grade, so the page is accepted on school plus sport."
-        }
-      ]
-    },
-    {
       "playerId": "p76b7ad785c",
       "name": "Jerry Sun",
       "accounts": [
@@ -85689,27 +85258,6 @@
           ],
           "classOf": 2027,
           "note": "NCSA basketball page that names Monterey Peninsula Unified School District Community (Seaside, CA); class of 2027 agrees with the roster. Likely the player's (the owner's word of 2026-12-16): the page picked the entry of Monterey High's own school district; it lists four years of football as a varsity quarterback, and no other tracked player has the name. Found by the 2026-12-22 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Bronson Gulley '27 Recruiting Profile”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p76e6c7567c",
-      "name": "Alma Garniek",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030205/alma-garniek",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
         }
       ]
     },
@@ -87788,27 +87336,6 @@
           ],
           "classOf": 2030,
           "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Altos High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p7a4de6a551",
-      "name": "Luciene Oneil-Dunne",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27372074/Luci-OneilDunne",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2027, Los Angeles, CA; roster class 2027. Page name is the nickname Luci; the page names the school. Jersey #20."
         }
       ]
     },
@@ -94874,27 +94401,6 @@
       ]
     },
     {
-      "playerId": "p8425ed183f",
-      "name": "Areha Shah",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/23923757",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Santa Clara's varsity field hockey team on Hudl; states no class year."
-        }
-      ]
-    },
-    {
       "playerId": "p8442fc6eb5",
       "name": "Micaela Miranda",
       "accounts": [
@@ -96206,21 +95712,6 @@
           ],
           "classOf": null,
           "note": "Her SportsRecruits volleyball profile names her club (14 Gold; SF Elite Volleyball-Girls); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 13 Jason). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/28790502",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (13 Jason; SF Elite Volleyball Club); no class year. On SF Elite Volleyball Club's league roster (2025-26 SF Elite 13 Jason). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -97243,21 +96734,6 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (14 Katie 23-24; Monterey Girls 17 Black; Sand City Volleyball Club); class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 17-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26620130",
-          "sports": [
-            "flag-football"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2028”). The page names her Isabelle Rodriguez, another form of the row’s Izabella Rodriguez."
         }
       ]
     },
@@ -97963,27 +97439,6 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (14 Slate; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Slate). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p87f419e5d1",
-      "name": "Jenna Yiseer",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://iwlca.sportsrecruits.com/athlete/jenna_yiseer",
-          "sports": [
-            "lacrosse"
-          ],
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "jv"
-            }
-          ],
-          "classOf": 2029,
-          "note": "SportsRecruits lacrosse profile. The page names Leland High School and class of 2029, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
         }
       ]
     },
@@ -101992,18 +101447,6 @@
           ],
           "classOf": 2028,
           "note": "NCSA Women's Soccer profile naming William C. Overfelt High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/overfelt-overfelt-royals/athletes/violeta-murillo/?careerid=ss5pdaeehv477",
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": null
         }
       ]
     },
@@ -105171,27 +104614,6 @@
       ]
     },
     {
-      "playerId": "p922d8bad47",
-      "name": "Giselle Adams",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030216/giselle-adams",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
-        }
-      ]
-    },
-    {
       "playerId": "p92360b25b4",
       "name": "Clara Biddle",
       "accounts": [
@@ -108212,21 +107634,6 @@
       "playerId": "p96665a69b7",
       "name": "Juliette Benadon",
       "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31613703/Juliette-Benadon",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Hudl page: Harvard-Westlake School - Field Hockey - Freshman, class of 2030, Los Angeles, CA; roster class 2030. Her only team on the page is the freshman team (2026); the roster row is varsity."
-        },
         {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/studio-city/harvard-westlake-wolverines/athletes/juliette-benadon/?careerid=s96vu28n0ank4",
@@ -116886,24 +116293,6 @@
       ]
     },
     {
-      "playerId": "pa267766299",
-      "name": "Adrian Flores",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/adrian-flores/?careerid=6rv42su8rsei2",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": null
-        }
-      ]
-    },
-    {
       "playerId": "pa26bc194d1",
       "name": "Jayden Cortez",
       "accounts": [
@@ -124033,27 +123422,6 @@
       ]
     },
     {
-      "playerId": "pac8311c7d1",
-      "name": "Kaitlyn Aaronson",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27656812/Kaitlyn-Aaronson",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl page: Chaminade College Preparatory - Girls' Varsity Field Hockey (team 276480), West Hills, CA, no class year shown (roster class 2027). No class year on the page, so linked on school and sport."
-        }
-      ]
-    },
-    {
       "playerId": "pac8c2fc3c3",
       "name": "Kylie Davidson",
       "accounts": [
@@ -126367,27 +125735,6 @@
           ],
           "classOf": 2027,
           "note": "On Palo Alto High School's own girls basketball team on Hudl (Girls Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pb03d32ab7f",
-      "name": "Molly Lee",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31467790/Molly-Lee",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2030, Los Angeles, CA; roster class 2030. Jersey #11."
         }
       ]
     },
@@ -128886,21 +128233,6 @@
           ],
           "classOf": 2029,
           "note": "NCSA women's volleyball profile naming Saratoga High School; class of 2029 agrees with the roster. Found on NCSA's page for the school on 2026-11-13 and re-read twice by an independent refuter."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31363225",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "On Saratoga High School's own volleyball team on Hudl (Saratoga High School - Womens Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
         }
       ]
     },
@@ -130792,21 +130124,6 @@
       "playerId": "pb7d0ca02d4",
       "name": "Lauren Bailey",
       "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://iwlca.sportsrecruits.com/athlete/lauren_bailey10",
-          "sports": [
-            "lacrosse"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "SportsRecruits lacrosse profile: class of 2028, Oceanside, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. The roster row has no grade, so the class year is accepted as any of 2027-2030. Found by the 2026-10-12 address probe and re-read."
-        },
         {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/oceanside/mission-vista/athletes/lauren-bailey/?careerid=3585obpa0g122",
@@ -134150,6 +133467,21 @@
           ],
           "classOf": 2027,
           "note": "Prep Hoops player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Carmel (its school link leads to the team page titled \"Carmel High School Basketball | Carmel, CA | Prep Hoops\"); class of 2027 agrees with the roster. Found by the 2026-12-13 Prep Hoops round (each school's team page and each row's name) and read twice, 2026-12-13."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26600735",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile naming Carmel High School (its Boys' Varsity Basketball, 2024 - Present, #2, 6'1\") and the class of 2027, which agrees with the roster; MaxPreps' 2025-26 Carmel roster has him as #2. Read twice, 2026-12-24."
         }
       ]
     },
@@ -135143,27 +134475,6 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (14 Girls Pilot; 14 National 1; 15 National 1; Girls Indoor NTDP Training Series; SynergyForce Volleyball Club; USAV NTDP); class of 2029. On SynergyForce Volleyball Club's league roster (2025-26 SynergyForce G 15-1 Natl). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "pbe0d1a88cc",
-      "name": "Rowan Lucey",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200129/Rowan-Lucey-12",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 12; roster has no grade, so the page is accepted on school plus sport."
         }
       ]
     },
@@ -137529,27 +136840,6 @@
           ],
           "classOf": 2027,
           "note": null
-        }
-      ]
-    },
-    {
-      "playerId": "pc0c2d1826e",
-      "name": "Dyuthi Boinepalli",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030213/dyuthi-boinepalli",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
         }
       ]
     },
@@ -141776,27 +141066,6 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club ('27 15 Pink; 14 Pink; Absolute 13 Pink; Absolute Volleyball Club); class of 2030. On Absolute Volleyball Club's league roster (2025-26 Absolute 14 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "pc6ef51af9e",
-      "name": "Grace Jonker",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25130398",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2031,
-          "note": "Her Hudl profile names her club (13 National West; Academy Volleyball; Academy West 12 National); class of 2031. On Academy Volleyball Club's league roster (2025-26 Academy West 13 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -147542,27 +146811,6 @@
       ]
     },
     {
-      "playerId": "pcfff867cb8",
-      "name": "Clara Choi",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030206/clara-choi",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
-        }
-      ]
-    },
-    {
       "playerId": "pd0151e17e8",
       "name": "Larsyn Violante",
       "accounts": [
@@ -151054,27 +150302,6 @@
           ],
           "classOf": 2029,
           "note": "On Christopher High School's own volleyball team on Hudl (Christopher High School - Womens Junior Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
-        }
-      ]
-    },
-    {
-      "playerId": "pd4fbdc8c6a",
-      "name": "Rafaela Kogan",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/rafaela_kogan2",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her SportsRecruits volleyball profile names no club; its class of 2029 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 HP-2). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -173781,21 +173008,6 @@
       "name": "Alice Lee",
       "accounts": [
         {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27372369/Alice-Lee",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2029, Los Angeles, CA; roster class 2029. Jersey #16."
-        },
-        {
           "platform": "maxpreps",
           "url": "https://www.maxpreps.com/ca/studio-city/harvard-westlake-wolverines/athletes/alice-lee/?careerid=bllnb29gv3055",
           "linkedBy": [
@@ -178494,21 +177706,6 @@
       "accounts": [
         {
           "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31200126/Maddie-Boles-11",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 11; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Maddie Boles'."
-        },
-        {
-          "platform": "hudl",
           "url": "https://www.hudl.com/profile/28843260",
           "sports": [
             "basketball"
@@ -178800,27 +177997,6 @@
           ],
           "classOf": 2029,
           "note": "On Santa Clara High School's own boys basketball team on Hudl (Boys JV Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pfd2a18e980",
-      "name": "Katherine Bui",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/24030217/katherine-bui",
-          "sports": [
-            "field-hockey"
-          ],
-          "linkedBy": [
-            {
-              "build": "field-hockey",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "Created from Saratoga's 2024 varsity team on Hudl; states no class year."
         }
       ]
     },

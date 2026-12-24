@@ -846,7 +846,8 @@ question on the registry's review list was read. Every page and source kept was 
   disagrees, and four claimed MaxPreps pages that show another name. Three more such pages, linked on 2026-12-19 (two at
   Priory, one at Cristo Rey San Jose), were taken out on 2026-12-24: each names an earlier player of the school. Seven more
   went the same day (Priory 2, Carmel 2, Alisal, Palo Alto and BASIS Independent Silicon Valley), because MaxPreps' own past
-  rosters have the career under another player (`data/player-accounts.json` `notes`).
+  rosters have the career under another player (`data/player-accounts.json` `notes`). Two more (Overfelt soccer, Yerba Buena
+  basketball) went the same day: one page is headed with another student's name, the other is a graduate's of the same name.
 - **Club ties: 20 new for 17 players, 2 raised to high, 1 lowered to medium** (each sport's `clubs.json`, last note).
 - **One commitment:** Lila Latta (Carlmont) to Bryn Mawr, soccer, from the player's own SportsRecruits page. Every
   linked SportsRecruits page of the classes of 2027 and 2028 was read again, with twelve public commitment lists;
