@@ -1,92 +1,23 @@
 /**
- * A team's season stats with each game counted once. MaxPreps adds up every box score a coach enters, so a game it
- * lists as two contests, with the stats entered on both, counts twice in every season total. The corrections ledger
- * names the second contest (src/domain/corrections/shape.ts `maxprepsDuplicates`), and its box score, which
- * scripts/refresh/fetch-player-stats.ts keeps beside the first one's, says exactly what to take back off.
+ * A team's season stats with each of its games in them once. MaxPreps adds up every box score a coach enters, so
+ *
+ *   - a game it lists as two contests, with the stats entered on both, counts twice in every season total. The
+ *     corrections ledger names the second contest (src/domain/corrections/shape.ts `maxprepsDuplicates`);
+ *   - a contest that is no game of the season (a scrimmage) counts as one. The ledger names it too (`rejected`);
+ *   - and a player's season line can leave out a game that the team's own totals count (`withMissedGame`).
+ *
+ * In each case the contest's box score, which scripts/refresh/fetch-player-stats.ts keeps beside the others, says
+ * exactly what to take off or add. A box score entered under the wrong game is box-score-fixes.ts's.
  *
  * Applied as src/store/players/player-stats.ts loads the file, which holds what MaxPreps says: an entry added to the
- * ledger corrects the committed stats without a refetch, and once MaxPreps deletes the second contest a refresh stops
- * listing its box score, so nothing is taken off twice. Pure. Held by tests/domain/players/duplicate-games.test.ts.
+ * ledger corrects the committed stats without a refetch, and once MaxPreps deletes the contest a refresh stops listing
+ * its box score, so nothing is taken off twice. Pure. Held by tests/domain/players/duplicate-games.test.ts.
  */
 
+import { REJECTED_BUT_PLAYED } from '../corrections/box-scores';
 import { LEDGER_VIEW, type LedgerView } from '../corrections/ledger';
 import type { BoxScore, PlayerStatLine, TeamPlayerStats } from './player-stats-schema';
-
-type Counts = Record<string, number | null>;
-
-const KINDS = ['field', 'goalkeeping'] as const;
-
-/**
- * Team totals that are the team's own count, not the sum of its players' lines: one game fewer, and the sets as MaxPreps
- * has them (a box score holds the sets each player was in, not the match's).
- */
-const TEAM_COUNTS: ReadonlySet<string> = new Set(['gamesPlayed', 'setsPlayed']);
-
-/** `from` less every count in `off`; null when `from` does not hold them all. */
-function less(from: Counts, off: Readonly<Record<string, number>>): Counts | null {
-  const out = { ...from };
-  for (const [stat, n] of Object.entries(off)) {
-    if (n === 0) continue;
-    const left = (out[stat] ?? 0) - n;
-    if (left < 0) return null;
-    out[stat] = left;
-  }
-  return out;
-}
-
-/** The season line a box score's line belongs to: the one of its name, by its number when two share the name. */
-function lineOf(players: readonly PlayerStatLine[], { name, jersey }: BoxScore['players'][number]): number {
-  const named = players.flatMap((p, i) => (p.fullName === name ? [i] : []));
-  const at = named.length > 1 ? named.filter((i) => players[i].jersey === jersey) : named;
-  return at.length === 1 ? at[0] : -1;
-}
-
-/**
- * `team`'s season lines and totals less one game's box score, or null when they do not hold it: a player with no
- * season line, or a count smaller than the game's. All or nothing, so a total is never half corrected.
- *
- * A box score lists only the players with a stat, and a coach can enter who played beside it. So a player it does not
- * list loses a game only when their count is the team's own, which says they were in every contest; nothing MaxPreps
- * publishes says which of the others were in this one, and their games stay as it has them.
- */
-function withoutBox(team: TeamPlayerStats, box: BoxScore): Pick<TeamPlayerStats, 'players' | 'totals'> | null {
-  const players = [...team.players];
-  const sums = { field: {} as Record<string, number>, goalkeeping: {} as Record<string, number> };
-  for (const line of box.players) {
-    const at = lineOf(players, line);
-    if (at < 0) return null;
-    const player = { ...players[at] };
-    for (const kind of KINDS) {
-      const counts = line[kind] as Record<string, number> | null;
-      if (!counts) continue;
-      const season = player[kind] as Counts | null;
-      if (!season) return null;
-      // A box score has no games-played column: being in it is the game.
-      const left = less(season, typeof season.gamesPlayed === 'number' ? { ...counts, gamesPlayed: 1 } : counts);
-      if (!left) return null;
-      Object.assign(player, { [kind]: left });
-      for (const [stat, n] of Object.entries(counts)) sums[kind][stat] = (sums[kind][stat] ?? 0) + n;
-    }
-    players[at] = player;
-  }
-  const totals = { ...team.totals };
-  for (const kind of KINDS) {
-    const was = team.totals[kind] as Counts;
-    const off: Record<string, number> = Object.fromEntries(Object.entries(sums[kind]).filter(([stat]) => !TEAM_COUNTS.has(stat)));
-    const contests = was.gamesPlayed;
-    if (typeof contests === 'number') {
-      off.gamesPlayed = 1;
-      players.forEach((p, i) => {
-        const line = p[kind] as Counts | null;
-        if (p === team.players[i] && line?.gamesPlayed === contests) players[i] = { ...p, [kind]: { ...line, gamesPlayed: contests - 1 } };
-      });
-    }
-    const left = less(was, off);
-    if (!left) return null;
-    Object.assign(totals, { [kind]: left });
-  }
-  return { players, totals };
-}
+import { KINDS, TEAM_COUNTS, lineOf, withoutBox, type Counts } from './season-lines';
 
 /**
  * The contest whose failed read leaves a game counted twice with no telling by how much, if there is one: either contest
@@ -120,8 +51,99 @@ export function withoutDuplicateGames(team: TeamPlayerStats, duplicates: LedgerV
     if (kept === undefined) continue;
     const games = (out.games ?? []).filter((g) => g.contestId !== box.contestId);
     out = games.some((g) => g.contestId === kept)
-      ? { ...out, ...withoutBox(out, box), games }
+      ? { ...out, ...withoutBox(out, box, 'uncounted'), games }
       : { ...out, games: [...games, { ...box, contestId: kept }] };
   }
   return out;
+}
+
+/**
+ * The contests whose stats are no game's of the season: those the ledger rejects, without a duplicate row (its fixture's
+ * stats, `withoutDuplicateGames`) and without a row for a game that was played, only not as MaxPreps lists it
+ * (src/domain/corrections/box-scores.ts REJECTED_BUT_PLAYED).
+ */
+export function uncountedContests(
+  { rejected, duplicates }: Pick<LedgerView, 'rejected' | 'duplicates'> = LEDGER_VIEW,
+  played: Readonly<Record<string, string>> = REJECTED_BUT_PLAYED,
+): ReadonlySet<string> {
+  return new Set(Object.keys(rejected).filter((id) => !(id in duplicates) && !(id in played)));
+}
+
+/** This build's ledger's (`uncountedContests`): what the stats fetch reads a box score for though no snapshot lists it. */
+export const UNCOUNTED_CONTESTS: ReadonlySet<string> = uncountedContests();
+
+/**
+ * `team` with no box score of a contest in `uncounted`, and those stats off its season. Season lines that do not hold the
+ * box score are left as MaxPreps has them. The same object when it has none.
+ */
+export function withoutUncountedContests(team: TeamPlayerStats, uncounted: ReadonlySet<string> = UNCOUNTED_CONTESTS): TeamPlayerStats {
+  let out = team;
+  for (const box of team.games ?? []) {
+    if (!uncounted.has(box.contestId)) continue;
+    out = { ...out, ...withoutBox(out, box, 'uncounted'), games: (out.games ?? []).filter((g) => g.contestId !== box.contestId) };
+  }
+  return out;
+}
+
+/** A line's counts, both kinds, as one record: 'field.kills'. */
+function countsOf(line: Pick<PlayerStatLine, 'field' | 'goalkeeping'> | BoxScore['players'][number]): Record<string, number> {
+  return Object.fromEntries(KINDS.flatMap((kind) => Object.entries((line[kind] ?? {}) as Counts).map(([stat, n]) => [`${kind}.${stat}`, n ?? 0])));
+}
+
+/** `into` with every count of `counts` added. */
+function add(into: Record<string, number>, counts: Readonly<Record<string, number>>): void {
+  for (const [stat, n] of Object.entries(counts)) into[stat] = (into[stat] ?? 0) + n;
+}
+
+/** Whether two records of counts hold the same ones, one left out being 0. */
+const sameCounts = (a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>, but: ReadonlySet<string> = new Set()): boolean =>
+  [...new Set([...Object.keys(a), ...Object.keys(b)])].every((stat) => but.has(stat) || (a[stat] ?? 0) === (b[stat] ?? 0));
+
+/** What `games` add up to for each season line of `players`, in their order; null when a box score's line has none. */
+function sumsByLine(players: readonly PlayerStatLine[], games: readonly BoxScore[]): Array<Record<string, number>> | null {
+  const out = players.map(() => ({}) as Record<string, number>);
+  for (const line of games.flatMap((g) => g.players)) {
+    const at = lineOf(players, line);
+    if (at < 0) return null;
+    add(out[at], countsOf(line));
+  }
+  return out;
+}
+
+const TEAM_COUNTS_BY_KIND: ReadonlySet<string> = new Set(KINDS.flatMap((kind) => [...TEAM_COUNTS].map((stat) => `${kind}.${stat}`)));
+
+/**
+ * `team` with the one game its players' season lines leave out added to them. MaxPreps can publish a season whose team
+ * totals are every box score added up and whose player lines are one game behind. That is certain only when all of it
+ * agrees: the totals equal the box scores' sums, and one box score, and no other, is exactly what every player is short
+ * by in every stat. A season whose totals are behind too is an older read of it, and stays. The totals are not
+ * changed. The same object in every other case, and for lines that count games played, where nothing says whether that
+ * count is behind as well.
+ */
+export function withMissedGame(team: TeamPlayerStats): TeamPlayerStats {
+  const { players, games = [] } = team;
+  if (games.length === 0 || players.some((p) => KINDS.some((kind) => typeof p[kind]?.gamesPlayed === 'number'))) return team;
+  const inBoxes = sumsByLine(players, games);
+  if (!inBoxes || inBoxes.every((sums, at) => sameCounts(sums, countsOf(players[at])))) return team;
+  const all: Record<string, number> = {};
+  for (const sums of inBoxes) add(all, sums);
+  if (!sameCounts(all, countsOf(team.totals as Pick<PlayerStatLine, 'field' | 'goalkeeping'>), TEAM_COUNTS_BY_KIND)) return team;
+  const missed = games.filter((box) =>
+    sumsByLine(players, games.filter((g) => g !== box))!.every((sums, at) => sameCounts(sums, countsOf(players[at]))),
+  );
+  if (missed.length !== 1) return team;
+  const lines = [...players];
+  for (const line of missed[0].players) {
+    const at = lineOf(lines, line);
+    const player = { ...lines[at] };
+    for (const kind of KINDS) {
+      if (!line[kind]) continue;
+      if (!player[kind]) return team;
+      const season: Record<string, number> = { ...(player[kind] as Record<string, number>) };
+      add(season, line[kind] as Record<string, number>);
+      Object.assign(player, { [kind]: season });
+    }
+    lines[at] = player;
+  }
+  return { ...team, players: lines };
 }

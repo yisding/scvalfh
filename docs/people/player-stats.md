@@ -50,6 +50,9 @@ A coach's edit that moves a goal from one player to another without changing any
 team totals is not noticed until something else in the row changes. On 2026-10-24: 846 box scores,
 4,811 player lines on 69 teams, about 58 KB of gzip JSON in the Worker bundle (which moved the Worker budget, DESIGN §24.6).
 
+**What the site corrects.** The file holds what MaxPreps says; `src/store/players/player-stats.ts` corrects it as the
+site loads it, so an entry added to a list below needs no refetch where the file holds the box scores it is about.
+
 MaxPreps' season totals add up every box score, so a game it lists as two contests, with the stats entered on both,
 counts twice in them. Where the corrections ledger names the second contest (`maxprepsDuplicates`,
 [the fixture ledger](../data-sources/data-model.md#41-the-fixture-ledger-this-sites-own-record-of-a-game)), the script
@@ -60,6 +63,24 @@ Torrey Pines' field hockey game of Oct 6, 2026 and Harvard-Westlake's of Oct 22 
 score, so it corrects a season once the stats have been read with the entry in the ledger. Games played is exact only for
 the players the box score lists and those in every game: it lists only players with a stat, and MaxPreps does not say who
 else it counted in it, so a Harvard-Westlake player with no stat that day may show one game too many.
+
+- **A contest that is no game** (the ledger's `rejected`: a scrimmage). The script reads its box score though the snapshot
+  does not list the contest, and the same module takes it off the season, a game played with it. A rejected row for a match
+  that was played, only not against the school MaxPreps names, stays in: `REJECTED_BUT_PLAYED` in
+  `src/domain/corrections/box-scores.ts` lists it, with why.
+- **A box score entered under the wrong game.** `src/domain/corrections/box-scores.ts` lists them by hand, each with what
+  shows it: a second copy of another game's box score, whole or in the stats named, or another game's added on top of the
+  game's own. `src/domain/players/box-score-fixes.ts` takes the other game's part off the season and off the game's page,
+  and a page with nothing left says the stats entered are another game's, not that none were. The games played stay, since
+  the game was played. An entry holds while the box score's `rowKey` is the one it names, so it ends when the coach
+  corrects the game. On 2026-12-24: 14 volleyball matches of 11 schools and one JV match, a basketball game of Priory's in
+  all but its points and shooting, and Westview's field hockey game of Aug 22.
+- **A game the players' lines leave out.** MaxPreps can publish team totals that count every box score beside player lines
+  that are one game behind. Where one box score, and no other, is exactly what every player is short by, it is added to
+  the lines (`withMissedGame` in `src/domain/players/duplicate-games.ts`: Del Mar's volleyball season). Where the totals
+  are behind too, the season is an older read and is left.
+- **A player with two MaxPreps records** whom the roster holds as one has one line, the two added up, in the season and in
+  each box score (`src/domain/players/split-lines.ts`).
 
 The same file feeds the player boards on `/leaders` (`src/site/features/leaders/player-boards.ts`): most
 points, Elo-adjusted points (see [Elo-adjusted goals and points](../ratings.md#elo-adjusted-goals-and-points)), assists, saves and clean sheets

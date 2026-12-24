@@ -40,6 +40,7 @@ import {
   type JvClassification,
   type JvDivisionTable,
 } from '../../domain/levels/jv-standings';
+import { withJvBoxScoreFixes } from '../../domain/players/box-score-fixes';
 import type { BoxScore } from '../../domain/players/player-stats-schema';
 import { boxEvidenceFrom } from '../../domain/results/box-evidence';
 import type { GameStatsEntry } from '../players/player-stats';
@@ -48,7 +49,8 @@ import type { ContestId, DivisionId, LeagueId, TeamSlug } from '../../model/ids'
 import type { Game } from '../../model/game';
 
 function load(): JvFile {
-  return validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
+  const read = validateData('jv', JvFileSchema, readOverride('src/store/levels/jv.ts', 'SCVAL_JV', bundledJv));
+  return { ...read, teams: withJvBoxScoreFixes(read.teams) };
 }
 
 // ---------------------------------------------------------------- the merge, source by source

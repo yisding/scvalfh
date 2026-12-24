@@ -87,7 +87,9 @@ a league fixture on no feed; and 1-0 over Salinas, which MaxPreps and the league
 calendar (`santacatalina.org/athletics-calendar/athletics-schedule`) Oct 22, the evening Devine posted the score.
 
 The ledger's `rejected` list holds MaxPreps rows that are no game at all (a scrimmage, a row for a game never
-played); they are dropped and are no fixture's.
+played); they are dropped and are no fixture's. A box score entered on one comes off the season's player stats
+([Player stats](../people/player-stats.md)), unless `REJECTED_BUT_PLAYED` in `src/domain/corrections/box-scores.ts` says
+the match was played.
 
 `assertLedger` runs at import: a fixture is two registry teams on a day of a season; a contest, a league fixture
 and a (day, pair) are each in the ledger once; every fact is cited; a result names the fixture's own two teams.

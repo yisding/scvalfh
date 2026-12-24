@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import GameStats from '../../../../src/site/features/game/GameStats';
 import {
+  MISFILED,
   TIEBREAK_CAVEAT,
   UNREAD_WITH_NOTE,
   buildGameStatsView,
@@ -108,6 +109,13 @@ describe('buildGameStatsView', () => {
     const view = buildGameStatsView(model(), only(HOME, scorer(1)))!;
     expect(view.sides.map((s) => s.key)).toEqual([AWAY, HOME]);
     expect(view.sides[0]).toMatchObject({ scoring: null, goalies: null, empty: 'No stats entered on MaxPreps for this game.' });
+  });
+
+  it('says a side whose entries are another game’s has them left out, not that its coach entered nothing', () => {
+    const lookup: GameStatsLookup = (id, slug) => (slug === AWAY ? { box: undefined, unread: false, misfiled: true, credits: [] } : only(HOME, scorer(3))(id, slug));
+    const [away, home] = buildGameStatsView(model(), lookup)!.sides;
+    expect(away).toMatchObject({ scoring: null, goalies: null, empty: MISFILED });
+    expect(home.empty).toBeNull();
   });
 
   it('never says a side entered nothing when its stats could not be read', () => {

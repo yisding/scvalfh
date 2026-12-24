@@ -107,8 +107,8 @@ export const BoxScoreLineSchema = z.object({
 /**
  * One game's box score for the team, as the coach entered it on MaxPreps
  * (`team-contest-player-stats/v1`, the season rollup's shape for a single game): what the game page
- * shows. Read only for a final in the snapshot whose row in the team's per-game table has a count
- * above zero.
+ * shows. Read only for a final in the snapshot, or a contest the corrections ledger rejects, whose row in the team's
+ * per-game table has a count above zero.
  */
 export const BoxScoreSchema = z
   .object({

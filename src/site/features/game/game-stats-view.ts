@@ -12,7 +12,8 @@
  * Shown only for a final where at least one side's entries give a table (a box score can list a lineup and nothing
  * else). Away first, like the scoreboard. A side outside the teams this site follows has no box score to read and is
  * not listed; a followed side with nothing to show says why in one line: its coach entered nothing, or its stats could
- * not be read (src/store/players/player-stats.ts getGameStatsEntry), which is never passed off as nothing entered.
+ * not be read, or what was entered is another game's (src/store/players/player-stats.ts getGameStatsEntry), neither of
+ * which is passed off as nothing entered.
  *
  * The entries are the coach's, not the score's: where they do not add up to the side's score, a note under its tables
  * says so, and the score stays the site's. Two kinds of game get no such note. A forfeit's score is not a game's goals.
@@ -42,6 +43,9 @@ export const TIEBREAK_CAVEAT =
 /** Under a side whose table is from the game note alone because its box score could not be read. */
 export const UNREAD_WITH_NOTE =
   'The coach’s entries for this game could not be read in the latest update, so only what the game note adds is shown.';
+
+/** A side whose box score is a copy of another game's (src/domain/corrections/box-scores.ts). */
+export const MISFILED = 'The stats entered on MaxPreps for this game are another game’s, so they are left out.';
 
 /** The box score of a sport with one line per player, or null in a sport that counts goals. */
 const LINE_BOX: LineBox | null =
@@ -104,7 +108,7 @@ function sideView(
   caveat: boolean,
 ): GameStatsSide | null {
   if (!side.team) return null;
-  const { box: entered, unread, credits } = lookup(model.game.contestId, side.team.slug);
+  const { box: entered, unread, misfiled, credits } = lookup(model.game.contestId, side.team.slug);
   const box = shownNames(withCredits(entered, credits), side.team.slug);
   const base = { key: side.team.slug, name: side.name };
   if (!box) {
@@ -112,9 +116,11 @@ function sideView(
       ...base,
       scoring: null,
       goalies: null,
-      empty: unread
-        ? 'Stats for this game could not be read in the latest update.'
-        : 'No stats entered on MaxPreps for this game.',
+      empty: misfiled
+        ? MISFILED
+        : unread
+          ? 'Stats for this game could not be read in the latest update.'
+          : 'No stats entered on MaxPreps for this game.',
       notes: [],
     };
   }

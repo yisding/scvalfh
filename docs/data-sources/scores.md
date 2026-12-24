@@ -1030,7 +1030,8 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   Mission Hills, Harvard-Westlake; 120 box scores), 4 of 123 soccer schools, 5 of 133 basketball and 8 of 60
   volleyball; every game a table listed was a MaxPreps JV contest in the JV file. `pnpm fetch-jv` reads them
   (`src/ingest/team-files/box-scores.ts`, the varsity reader) into `teams[].boxScores` of the JV file; the JV game pages show
-  them. The season rollup (`team-season-player-stats`) also answers for the JV and is not read.
+  them, with the box scores entered under the wrong game corrected as the varsity's are (`src/domain/corrections/box-scores.ts`).
+  The season rollup (`team-season-player-stats`) also answers for the JV and is not read.
 - **Cost:** 102 MaxPreps JSON calls through the MaxPreps client's gate and up to 102 si.com pages one at
   a time, 1 s apart (§1.2's client options); the 102 pages take at least 101 seconds of that spacing alone
   (about a minute in all when it was 49 calls and 48 pages). A failure is scoped to the school and the
