@@ -251,7 +251,10 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   that no longer appears is logged once ("exclusion no longer needed").
 - **Phantom duplicates:** two contests for the same pair on the same day inside one division keep
   the better one (final with a score over score-pending over scheduled, then contestType 0, then the
-  later MaxPreps modification). Non-league doubleheaders are never touched.
+  later MaxPreps modification). Non-league doubleheaders are never touched. Two schools of one division can also meet
+  twice at one tournament: two finals typed 2 on both sides, at different start times and with different set scores, are
+  two matches, and both are kept (Rancho San Juan and Soledad at Gonzales' volleyball tournament, Sep 19, 2026, both
+  2-1 to Soledad). With no set scores on one of the two, or the same ones on both, they are one match.
 - **Ignored si.com team ids** (`sbliveIgnoredTeamIds`): `456851` York (PCAL, JV only), `512156`
   Tamalpais JV, `485528` Wilcox (SCVAL, not fielding a team), `490259` Red Bluff (EAL, not fielding
   a varsity team in 2026), `490260` Red Bluff JV, and `635037` Educational Outreach Academy (a
