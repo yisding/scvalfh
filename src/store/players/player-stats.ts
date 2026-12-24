@@ -12,6 +12,7 @@
  */
 
 import { validateData } from '../../core/schema-primitives';
+import { withoutDuplicateGames } from '../../domain/players/duplicate-games';
 import type { NoteCredit, NoteSources, NotedTeamPlayerStats } from '../../domain/players/note-stats';
 import { noteStatsFor, withNoteStats } from '../../domain/players/note-stats';
 import type { BoxScore, PlayerStatsFile, TeamPlayerStats } from '../../domain/players/player-stats-schema';
@@ -24,12 +25,14 @@ import { readOverride } from '../data-file';
 import { getSnapshot } from '../season/snapshot';
 import { getEnrichedTeamRoster } from './rosters';
 
+/** The file, with a game MaxPreps lists twice counted once (src/domain/players/duplicate-games.ts). */
 function load(): PlayerStatsFile {
-  return validateData(
+  const file = validateData(
     'player-stats',
     PlayerStatsFileSchema,
     readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundledPlayerStats),
   );
+  return { ...file, teams: file.teams.map((t) => withoutDuplicateGames(t)) };
 }
 
 /**

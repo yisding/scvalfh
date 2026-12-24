@@ -15,7 +15,8 @@
  *     to another.
  *  2. A game's aliases are the aliases it had, the slug it had when that changed, the legacy param and the slug of
  *     each game it superseded (an si.com fill, a bracket-sheet game or a schedule-only game a feed lists now:
- *     src/ingest/pipeline/steps/assemble-step.ts supersededGamesOf), and those games' aliases.
+ *     src/ingest/pipeline/steps/assemble-step.ts supersededGamesOf), and those games' aliases. So with a second row of
+ *     the game that the load drops from a stored file (withDuplicateUrls).
  *  3. A slug always beats an alias: a segment that is some game's slug now is nobody's alias.
  *  4. An alias belongs to one game: the one that had it most recently. A slug a game just left comes first, then a
  *     segment claimed for the first time (a legacy param), then an alias already held, and last what is only
@@ -241,6 +242,31 @@ export function withLegacyGameUrls<T extends UrlGame>(games: readonly T[], super
   );
   const byId = new Map(located.map((g) => [g.contestId, g]));
   return games.map((g) => byId.get(g.contestId) ?? g);
+}
+
+/**
+ * `games` after the rows in `dropped` left them: a game that one of them was a second row of (`duplicates`, the
+ * corrections ledger's: second contest → the one kept) takes its slug and aliases, so its page redirects to the game's.
+ * Only segments no game here has. Both readers of a stored file that still has such a row call it
+ * (src/domain/snapshot/migrations/recorded-results.ts and src/store/redirects/games.ts), and the next pipeline run keeps
+ * the aliases, as ones the game had.
+ */
+export function withDuplicateUrls<T extends UrlGame>(games: readonly T[], dropped: readonly UrlGame[], duplicates: Readonly<Record<string, string>>): T[] {
+  const taken = new Set(games.flatMap((g) => [g.slug, ...(g.aliases ?? [])]));
+  const gained = new Map<string, string[]>();
+  for (const row of dropped) {
+    const kept = duplicates[row.contestId];
+    if (kept === undefined) continue;
+    for (const segment of [row.slug, ...(row.aliases ?? [])]) {
+      if (segment === undefined || taken.has(segment)) continue;
+      taken.add(segment);
+      gained.set(kept, [...(gained.get(kept) ?? []), segment]);
+    }
+  }
+  return games.map((g) => {
+    const more = gained.get(g.contestId);
+    return more ? { ...g, aliases: [...(g.aliases ?? []), ...more].sort() } : g;
+  });
 }
 
 /** A v2 snapshot file with a game that has no slug: written before slugs existed. */

@@ -17,26 +17,13 @@ import { DATA_QUALITY } from '../../catalog/leagues/config/data-quality';
 import { findDivision, getSection, leagueOfDivision } from '../../catalog/leagues/leagues';
 import { SECTIONS } from '../../catalog/leagues/config/sections';
 import { isCalendarDate } from '../../core/schema-primitives';
-import { bySport } from '../../catalog/sports/current';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { AddedGame, Game, ResultCorrection } from '../../model/game';
 import type { ContestId, TeamSlug } from '../../model/ids';
-import { BASKETBALL_LEDGER } from './basketball';
-import { FIELD_HOCKEY_LEDGER } from './field-hockey';
-import { SOCCER_LEDGER } from './soccer';
 import type { CanonicalFixture, FixtureCitation, FixtureLedger } from './shape';
+import { LEDGER, duplicateContests } from './sport-ledger';
 
-/** A ledger with nothing in it: volleyball's, so far, and what a test passes to read a source as it is. */
-export const EMPTY_LEDGER: FixtureLedger = { fixtures: [], rejected: {} };
-
-/** This build's sport's ledger (src/catalog/sports/current.ts). */
-export const LEDGER: FixtureLedger = bySport<FixtureLedger>({
-  'field-hockey': FIELD_HOCKEY_LEDGER,
-  soccer: SOCCER_LEDGER,
-  basketball: BASKETBALL_LEDGER,
-  volleyball: EMPTY_LEDGER,
-  'val-soccer': EMPTY_LEDGER,
-});
+export { EMPTY_LEDGER, LEDGER } from './sport-ledger';
 
 /** A fixture's day where its MaxPreps contest is dated otherwise, and the citation. */
 export interface DateCorrection { dateKey: string; source: string }
@@ -70,6 +57,13 @@ export interface LedgerView {
    * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts).
    */
   rejected: Readonly<Record<ContestId, string>>;
+  /**
+   * The contest a fixture keeps, by each of its duplicate rows (which `rejected` drops).
+   * Not the pipeline's. src/domain/snapshot/migrations/recorded-results.ts gives the kept game a dropped row's
+   * addresses by it, scripts/refresh/fetch-player-stats.ts reads a duplicate's box score, and
+   * src/domain/players/duplicate-games.ts takes that box score back off the season's stats.
+   */
+  duplicates: Readonly<Record<ContestId, ContestId>>;
   /**
    * The day of a fixture whose MaxPreps contest is dated otherwise, by contest.
    * Pipeline: src/ingest/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection).
@@ -132,7 +126,7 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
     if (f.listing) listed.push({ dateKey: f.dateKey, home: f.home, away: f.away, ...f.listing, ...(f.sources.official !== undefined ? { official: f.sources.official } : {}) });
     if (f.sources.official !== undefined && f.date) moves[f.sources.official] = { dateKey: f.dateKey, home: f.home, source: f.date.source };
   }
-  return { byContest, rejected, dates, hosts, results, listed, moves };
+  return { byContest, rejected, duplicates: duplicateContests(ledger), dates, hosts, results, listed, moves };
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

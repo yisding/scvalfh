@@ -92,7 +92,8 @@ is a permanent (308) redirect to the slug, as is its OG image:
 - its contest id as a URL segment, which was the URL before slugs (`/game/<MaxPreps GUID>`, `/game/sblive-<n>`,
   `/game/cifsds-<away>-at-<home>`, `/game/official-<date>-<away>-at-<home>`);
 - and those of any game it superseded (an si.com fill, a San Diego bracket-sheet game or a league-schedule game
-  that MaxPreps lists now: the snapshot's `supersededGames`).
+  that MaxPreps lists now: the snapshot's `supersededGames`), or of a second row of it the corrections ledger names after
+  both were published (`withDuplicateUrls`, when the snapshot is read).
 
 A slug in use always beats an alias, and an alias belongs to one game, the one that had it last. The pipeline assigns
 both on every run with the previous snapshot beside it (`src/ingest/pipeline/steps/assemble-step.ts` `gameUrlsOf`); a snapshot

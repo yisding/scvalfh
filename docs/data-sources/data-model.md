@@ -60,7 +60,7 @@ file whose games no longer classify under the current rules or registry (a `coun
 
 Every source is wrong now and then, so no source is the record of a game. Where a person has had to say what a
 game was, it is said once, in the fixture ledger (`src/domain/corrections/`: `shape.ts` the types, one file per sport,
-`ledger.ts` the checks and the merge): one `CanonicalFixture` per game, stating its day, host and visitor, and under
+`sport-ledger.ts` this build's, `ledger.ts` the checks and the merge): one `CanonicalFixture` per game, stating its day, host and visitor, and under
 `sources` which row of which source is that game. A game with no fixture is published as the sources have it. The
 pipeline reads the ledger as one source among the others, the editor's: one claim per fixture, rebuilt from the
 ledger every run (§4.2).
@@ -68,7 +68,7 @@ ledger every run (§4.2).
 | In the fixture | Means | The pipeline then |
 |---|---|---|
 | `sources.maxpreps` | the MaxPreps contest that is this game | takes from it whatever the fixture does not state: start time, score, links |
-| `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config') |
+| `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config'); a box score entered on one comes off the season's player stats ([Player stats](../people/player-stats.md)) |
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
 | `date` (a citation) | the fixture's day is not the one MaxPreps gives | publishes the fixture's day, time TBA; MaxPreps' date is kept in `provenance.dateCorrection` |
@@ -101,7 +101,7 @@ them) to every rule it calls: the rejected and duplicate rows to `matchMaxpreps`
 `resolveMaxprepsClaim`, the result corrections to `finalizeResult`, the listings and `ledgerProblems` to the results
 step, the moves to the official and si.com steps and to assembly. The rule modules' parameters still default to
 `LEDGER_VIEW` (and `EXCLUSIONS`), which is what the snapshot loader
-(`src/domain/snapshot/migrations/recorded-results.ts`), the site's own reads, the JV script and the tests use; the
+(`src/domain/snapshot/migrations/recorded-results.ts`), the site's own reads, the JV and player stats scripts and the tests use; the
 pipeline never leaves one to its default. `tests/ingest/claims/empty-editor.test.ts` runs the pipeline over an empty
 ledger and fails if any fact of the real one shows in the snapshot, and the frozen list in
 `tests/ingest/claims/boundary.test.ts` keeps any other pipeline module from importing `LEDGER_VIEW`, `EXCLUSIONS` or

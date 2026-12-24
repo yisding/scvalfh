@@ -6,7 +6,7 @@
     "teams": 102,
     "teamsWithStats": 72
   },
-  "fetchedAt": "2026-11-20T13:50:55.013Z",
+  "fetchedAt": "2026-12-24T16:19:43.620Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -75924,7 +75924,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "91a207da-721f-4acf-a69c-cd7fa50a1f7a",
       "name": "Canyon Crest Academy",
@@ -75945,7 +75945,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "14fb2c49-2dc2-4972-944c-57416937595a",
@@ -77101,7 +77101,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "0756fd09-d5df-47ec-959c-02a91338558c",
@@ -77544,7 +77544,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "132d806e-7fa4-4bce-b92a-9db38786cf7b",
       "name": "Rancho Bernardo",
@@ -77565,7 +77565,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "00cb9691-5d6b-434f-84d9-c19e4a7ba2b0",
@@ -79183,7 +79183,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "0bbaaaae-6295-4b20-b8f4-b0943109a1db",
@@ -79747,6 +79747,87 @@
               "points"
             ],
             "goalkeeping": []
+          },
+          "warnings": []
+        },
+        {
+          "contestId": "8c6b3f6a-4a53-4e4e-87c2-690b6b45d182",
+          "players": [
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "24",
+              "name": "Ryann Holohan"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "9",
+              "name": "Dylan Rietti"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "10",
+              "name": "Jordan Jackson"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "7",
+              "name": "Ava Hauer"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Victoria Eduardo"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "8",
+              "name": "Sophie Herman"
+            },
+            {
+              "field": null,
+              "goalkeeping": {
+                "saves": 5,
+                "shutouts": 1
+              },
+              "jersey": "25",
+              "name": "Holly Rucks"
+            }
+          ],
+          "rowKey": "21a52c9b",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": [
+              "saves",
+              "shutouts"
+            ]
           },
           "warnings": []
         },
@@ -81176,7 +81257,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "33049a94-7357-4559-bba5-366472642278",
@@ -82531,7 +82612,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7453dc74-befb-4c36-92ec-35bf99c3c718",
       "name": "Fallbrook",
@@ -82552,7 +82633,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "0420a070-260d-4b62-8a5f-db24fd501107",
@@ -84315,7 +84396,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "0b3cfb7d-df5e-44af-a9e3-812677ab1857",
@@ -85555,7 +85636,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "00ed1ac5-9f7b-4496-a513-3965513b56c9",
@@ -86586,7 +86667,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a7064567-f2fe-442d-8200-34a28326d1b9",
       "name": "San Dieguito Academy",
@@ -86607,7 +86688,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "01923d22-da93-4d90-8dc4-835264aa51d6",
@@ -88128,7 +88209,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "7551a71d-3c34-4efc-9b8c-d406ef4ba0f5",
@@ -88287,7 +88368,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "00238ba3-1cd2-4a8c-a763-43eefd02acc0",
@@ -89891,7 +89972,7 @@
               "name": "Sofia Chabrow"
             }
           ],
-          "rowKey": "926a393f",
+          "rowKey": "fbf12fae",
           "tracked": {
             "field": [
               "goals",
@@ -90496,7 +90577,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "045dadec-b4d3-4073-8560-114cfe0c030a",
@@ -92210,7 +92291,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a1109c06-7436-4b72-a30e-459eb6d00925",
       "name": "San Pasqual",
@@ -92231,7 +92312,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "00ed1ac5-9f7b-4496-a513-3965513b56c9",
@@ -93620,7 +93701,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "00a11121-c2f0-446f-9f0e-4ed88d6056dd",
@@ -99793,7 +99874,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4c2dd7e8-2f3e-43aa-891b-9218932cdf9d",
       "name": "Bonita",
@@ -99814,7 +99895,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
         {
           "contestId": "232831ce-9b4f-4ad1-be52-1fa816543888",
@@ -100102,7 +100183,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1228375e-e4c0-453e-aed4-d0b0693b3c52",
       "name": "Glendora",
@@ -100123,8 +100204,70 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "games": [
+        {
+          "contestId": "0017b5bb-5319-4742-84df-e6585dcb7056",
+          "players": [
+            {
+              "field": {
+                "assists": 1,
+                "goals": 1,
+                "points": 3
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Luciene Oneil-Dunne"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Mila Detmer"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "2",
+              "name": "Margaux Schlumberger"
+            },
+            {
+              "field": {
+                "goals": 3,
+                "points": 6
+              },
+              "goalkeeping": null,
+              "jersey": "6",
+              "name": "Valentina Hernandez Ruiz"
+            },
+            {
+              "field": null,
+              "goalkeeping": {
+                "shutouts": 1
+              },
+              "jersey": null,
+              "name": "Juliette Benadon"
+            }
+          ],
+          "rowKey": "e84a1bdf",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": [
+              "shutouts"
+            ]
+          },
+          "warnings": []
+        },
         {
           "contestId": "00b87940-3763-43a3-ad1d-df2d58bd9e21",
           "players": [
@@ -101988,7 +102131,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-11-20T13:50:55.013Z",
+      "fetchedAt": "2026-12-24T16:19:43.620Z",
       "lastUpdated": null,
       "maxprepsTeamId": "70a363e2-26b8-4ef5-8ad0-20979f66399a",
       "name": "Thousand Oaks",

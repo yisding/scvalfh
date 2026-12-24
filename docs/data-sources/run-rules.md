@@ -245,7 +245,9 @@ and each league's `withdrawnNames`) and everything dropped is published in the s
   `9c027452-e21e-4e47-9eac-d2e800bfb42c` (Mission Vista vs Fallbrook, Oct 30); and two Tournament of
   Champions rows, `0017b5bb-5319-4742-84df-e6585dcb7056` (a second row of Harvard-Westlake 6-0 Temecula
   Valley, Oct 23) and `3702e126-9414-4c0b-a13c-61e78ead2ed9` (Newport Harbor at Glendora's unscored
-  Oct 22 row; the game was played Oct 24). An excluded id
+  Oct 22 row; the game was played Oct 24). Two volleyball tournament matches MaxPreps lists twice, rows created seconds
+  apart: `030db3d8-cf56-47ac-afad-122c35db544d` (Balboa vs Sacred Heart Cathedral, Sep 26, never scored) and
+  `2423c119-7295-4e4f-886e-791f8e820a63` (The King's Academy vs American, Oct 10). An excluded id
   that no longer appears is logged once ("exclusion no longer needed").
 - **Phantom duplicates:** two contests for the same pair on the same day inside one division keep
   the better one (final with a score over score-pending over scheduled, then contestType 0, then the
