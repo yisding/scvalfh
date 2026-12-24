@@ -37,8 +37,10 @@ import {
   type NcvaTeam,
 } from '../../../domain/club-season/ncva-event-schema';
 import { joinClubTeams } from '../../../domain/clubs/club-teams';
-import { classesOfTeam, clubRecruiting, recruitingOf, type ClubRecruiting } from '../../../store/clubs/club-recruiting';
-import { leagueRosters, rosterOfRows, type LeagueRosters } from '../../../store/clubs/league-rosters';
+import { clubRecruiting } from '../../../store/clubs/club-recruiting';
+import { classesOfTeam, recruitingOf, type ClubRecruiting } from '../../../domain/clubs/club-recruiting';
+import { leagueRosters } from '../../../store/clubs/league-rosters';
+import { rosterOfRows, type LeagueRosters } from '../../../domain/clubs/league-rosters';
 import { clubPlayerIndex } from '../../../store/clubs/club-player-index';
 import { type ClubPlayerIndex, type ClubPersonView } from '../../../domain/clubs/club-player-index';
 import type { ProfilePlatform } from '../../../domain/players/rosters-schema';
@@ -943,7 +945,7 @@ export function seasonRoster(
     return at;
   });
   // A player of no tracked roster: her own recruiting page and commitment, where her club's public player list gives
-  // them under the roster's name (src/store/clubs/club-recruiting.ts); a name of a tracked player's is never looked up.
+  // them under the roster's name (src/domain/clubs/club-recruiting.ts); a name of a tracked player's is never looked up.
   // Since DESIGN §47 she is also a club person of the registry: what her own pages give (her high school, her pages, her
   // commitment) is found by her roster and name in the club people's index (src/store/clubs/club-player-index.ts), first.
   const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));

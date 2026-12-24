@@ -9,7 +9,7 @@
  * leagues' pages again. Nothing in the site imports this module, and the copies are never rendered: the
  * files name players who are on no tracked roster. The one exception, since 2026-12-13 (DESIGN §43): the
  * volleyball build's club team pages list a team's roster from volleyball's copy, which
- * src/store/clubs/league-rosters.ts reads by a narrow contract of its own (the players' two names). Pure: the contract and the comparison take their inputs
+ * src/domain/clubs/league-rosters.ts reads by a narrow contract of its own (the players' two names). Pure: the contract and the comparison take their inputs
  * as arguments, and the script reads the files.
  *
  * The league-roster rule (a narrower case of the clubs' linking rule, README "Clubs"): a roster row

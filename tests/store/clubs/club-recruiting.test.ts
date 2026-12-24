@@ -17,15 +17,15 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { CLUB_RECRUITING_PATH } from '../../../src/store/clubs/club-recruiting';
 import {
-  CLUB_RECRUITING_PATH,
   ClubRecruitingFileSchema,
   PLAYING_UP,
   classesOfTeam,
   indexClubRecruiting,
   recruitingOf,
   type ClubRecruitingFile,
-} from '../../../src/store/clubs/club-recruiting';
+} from '../../../src/domain/clubs/club-recruiting';
 import { nameKey } from '../../../src/domain/names/name-compare';
 import { selectListed } from '../../../src/ingest/sources/sportsrecruits-club';
 import { rosterTeams } from '../../../scripts/by-hand/fetch-club-recruiting.mjs';

@@ -14,7 +14,7 @@
  *   - a player's own recruiting pages and college commitment are shown under her name (§43.6: "I want to see
  *     recruiting pages and commits"): a tracked player's are her school row's, any other player's those the club
  *     people's index files under her (DESIGN §47, src/store/clubs/club-player-index.ts), then her club's public list's,
- *     by the rule of src/store/clubs/club-recruiting.ts;
+ *     by the rule of src/domain/clubs/club-recruiting.ts;
  *   - any other player's high school is the one her own pages name (§47), a covered school linking its page;
  *   - a number is the league roster's, a tracked player's her roster row's (the owner's second decision of
  *     2026-12-13: "add the high school position and the jersey number too"; DESIGN §43.5);
@@ -35,6 +35,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { restoreBuild, stubBuild } from '../../../support/home-build';
 import { renderAsync } from '../../../support/render-async';
 import { indexClubPlayers } from '../../../../src/domain/clubs/club-player-index';
+import { classesOfTeam, indexClubRecruiting, recruitingOf } from '../../../../src/domain/clubs/club-recruiting';
+import { rosterOfRows } from '../../../../src/domain/clubs/league-rosters';
 
 type View = typeof import('../../../../src/site/features/club-season/league-view');
 type Rosters = typeof import('../../../../src/store/clubs/league-rosters');
@@ -131,7 +133,7 @@ describe('a club team’s roster in the volleyball build', () => {
     let replaced = 0;
     for (const p of pages) {
       const { roster, players } = p.team;
-      const kept = rosters.rosterOfRows(copy, p.season, p.rowIds);
+      const kept = rosterOfRows(copy, p.season, p.rowIds);
       expect(roster.kept, p.path).toBe(kept.kept);
       // The tracked rows are the page's own tracked players, each once (the list's order is the jerseys').
       const tracked = roster.rows.filter((r) => r.player !== null);
@@ -250,8 +252,8 @@ describe('a club team’s roster in the volleyball build', () => {
       const [, , slug, season, team] = p.path.split('/');
       const events = view.teamInSeason(slug, season, team);
       const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
-      const listed = rosters.rosterOfRows(copy, season, p.rowIds).players;
-      const found = recruiting.recruitingOf(kept, events[0].team.clubSlug, recruiting.classesOfTeam(season, ages), listed.map((x) => x.name));
+      const listed = rosterOfRows(copy, season, p.rowIds).players;
+      const found = recruitingOf(kept, events[0].team.clubSlug, classesOfTeam(season, ages), listed.map((x) => x.name));
       for (const row of p.team.roster.rows) {
         if (row.player) continue;
         const hers = found.get(nameKey(row.name));
@@ -284,7 +286,7 @@ describe('a club team’s roster in the volleyball build', () => {
     let trackedNumbered = 0;
     for (const p of pages) {
       const { roster } = p.team;
-      const kept = rosters.rosterOfRows(copy, p.season, p.rowIds);
+      const kept = rosterOfRows(copy, p.season, p.rowIds);
       expect(roster.numberChars, p.path).toBe(Math.max(0, ...roster.rows.map((r) => r.number?.length ?? 0)));
       // The page's numbers are the roster's, no more of any than the roster has.
       const have = new Map<string, number>();
@@ -450,10 +452,10 @@ describe('a club team’s roster in the volleyball build', () => {
       const [first] = p.team.players;
       const club = events[0].team.clubSlug!;
       const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
-      const classes = recruiting.classesOfTeam(events[0].entry.season, ages)!;
+      const classes = classesOfTeam(events[0].entry.season, ages)!;
       const url = (id: string) => `https://my.sportsrecruits.com/athlete/${id}`;
       const list = (players: { club?: string; name: string; classYear: number; id: string; commitment?: string }[]) =>
-        recruiting.indexClubRecruiting({
+        indexClubRecruiting({
           builtBy: 'a test',
           fetchedAt: '2026-12-13T00:00:00.000Z',
           notes: [],
@@ -493,7 +495,7 @@ describe('a club team’s roster in the volleyball build', () => {
       const { p, events } = sample();
       const [first] = p.team.players;
       const url = 'https://tm2sign.com/api/public/scheduler-teams/1/roster';
-      const empty = recruiting.indexClubRecruiting({ builtBy: 'a test', fetchedAt: '2026-12-13T00:00:00.000Z', notes: [], lists: [], players: [] });
+      const empty = indexClubRecruiting({ builtBy: 'a test', fetchedAt: '2026-12-13T00:00:00.000Z', notes: [], lists: [], players: [] });
       const index = indexClubPlayers({
         builtBy: 'a test',
         notes: [],

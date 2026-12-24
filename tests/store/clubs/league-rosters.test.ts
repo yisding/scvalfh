@@ -10,7 +10,16 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ClubRostersFileSchema } from '../../../src/ingest/club-rosters/club-rosters';
-import { LEAGUE_ROSTERS_PATH, indexLeagueRosters, leagueRosters, readLeagueRosters, rosterOfRows, type LeagueRostersCopy } from '../../../src/store/clubs/league-rosters';
+import {
+  LEAGUE_ROSTERS_PATH,
+  leagueRosters,
+  readLeagueRosters,
+} from '../../../src/store/clubs/league-rosters';
+import {
+  indexLeagueRosters,
+  rosterOfRows,
+  type LeagueRostersCopy,
+} from '../../../src/domain/clubs/league-rosters';
 import { rosterUrl } from '../../../src/ingest/sources/tm2sign';
 import { REPO } from '../../support/helpers';
 

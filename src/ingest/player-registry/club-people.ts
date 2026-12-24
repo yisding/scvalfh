@@ -97,7 +97,7 @@ export function registrySeason(clubSeason: string): string | null {
 /**
  * The classes an age group admits in a club season ("16s" of "2025-26": the classes of 2027 and 2028), by USA
  * Volleyball's July 1 age definition and California's September 1 school cutoff, with two classes younger for a
- * player playing up (src/store/clubs/club-recruiting.ts `classesOfTeam`, the same rule). null for an age group of no age.
+ * player playing up (src/domain/clubs/club-recruiting.ts `classesOfTeam`, the same rule). null for an age group of no age.
  */
 export function classesOfDivision(clubSeason: string, division: string): { first: number; last: number } | null {
   const m = /^(\d{4})-\d{2}$/.exec(clubSeason);

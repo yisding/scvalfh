@@ -683,7 +683,12 @@ describe('the kept roster copy reaches a build through one reader only', () => {
     expect(code).not.toMatch(/from\s+['"][^'"]*\.json['"]|import\(\s*['"][^'"]*\.json['"]/);
     expect(code).toContain("process.env.SCVAL_SPORT === 'volleyball'");
     // What it parses of a player and a team: two names and a number, the address, the rows of the same roster, the carried day.
-    const copySchema = code.slice(code.indexOf('const CopySchema'), code.indexOf('export type LeagueRostersCopy'));
+    const contract = stripComments(readFileSync(path.join(REPO, 'src', 'domain', 'clubs', 'league-rosters.ts'), 'utf8'));
+    const [from, to] = [contract.indexOf('const LeagueRostersCopySchema'), contract.indexOf('export type LeagueRostersCopy')];
+    expect(from).toBeGreaterThan(-1);
+    expect(to).toBeGreaterThan(from);
+    expect(code).toContain('LeagueRostersCopySchema');
+    const copySchema = contract.slice(from, to);
     expect([...copySchema.matchAll(/\b([A-Za-z]+): z\./g)].map((m) => m[1]).sort()).toEqual(
       ['carriedForward', 'clubSeason', 'fetchedAt', 'firstName', 'id', 'lastListed', 'lastName', 'league', 'leagues', 'number', 'players', 'sameRoster', 'teams', 'url'].sort(),
     );

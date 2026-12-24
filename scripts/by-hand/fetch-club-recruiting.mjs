@@ -1,7 +1,7 @@
 /**
  * Writes data/volleyball/club-recruiting.json: the recruiting pages and college commitments a club team's season
  * page shows for a player of no tracked roster (DESIGN §43.6; owner decision, 2026-12-13). The file's contract and the
- * rule its pages read it by are src/store/clubs/club-recruiting.ts; what is read of a page is src/ingest/sources/sportsrecruits-club.ts.
+ * rule its pages read it by are src/domain/clubs/club-recruiting.ts; what is read of a page is src/ingest/sources/sportsrecruits-club.ts.
  *
  *   pnpm fetch-club-recruiting:volleyball            read the lists and the profiles, write the file
  *   pnpm fetch-club-recruiting:volleyball --dry-run  the same, written nowhere
@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ClubRecruitingFileSchema, classesOfTeam } from '../../src/store/clubs/club-recruiting';
+import { ClubRecruitingFileSchema, classesOfTeam } from '../../src/domain/clubs/club-recruiting';
 import { admitsClass, parseAthleteHead, parseClubPlayerList, selectListed } from '../../src/ingest/sources/sportsrecruits-club';
 import { SPORT_ID } from '../../src/catalog/sports/current';
 import { runCliIfMain } from '../lib/cli';

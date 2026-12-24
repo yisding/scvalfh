@@ -276,7 +276,7 @@ describe('read at build time, never imported (DESIGN §58)', () => {
   it('the site reads the folder through src/store/tournaments/ranking-results.ts alone, and only the archive module calls it', () => {
     const rel = (f: string) => path.relative(REPO, f);
     const code = (f: string) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-    expect(site.filter((f) => /readdirSync|readFileSync/.test(code(f)) && /RANKING_RESULTS_DIR|ranking-results/.test(code(f))).map(rel)).toEqual([
+    expect(site.filter((f) => /readdirSync|readFileSync|jsonNamesIn|readBuildJson/.test(code(f)) && /RANKING_RESULTS_DIR|ranking-results/.test(code(f))).map(rel)).toEqual([
       'src/store/tournaments/ranking-results.ts',
     ]);
     expect(site.filter((f) => /\bgetRankingEditions\(/.test(code(f))).map(rel).sort()).toEqual([

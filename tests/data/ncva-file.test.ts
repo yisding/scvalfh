@@ -7,7 +7,7 @@
  * - every team's club slug in an event file is a record of data/volleyball/clubs.json;
  * - the loader reads the files in the volleyball build and nothing in any other;
  * - no module of the site or the scripts imports an event file: they are read at build time and
- *   stay out of the Worker (src/store/club-season/ncva.ts says why), and an `import` would put megabytes of matches in it;
+ *   stay out of the Worker (src/store/build-file.ts says why), and an `import` would put megabytes of matches in it;
  * - the registry's rules: one entry per key and season, `day` never a key, each slot's ages.
  */
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

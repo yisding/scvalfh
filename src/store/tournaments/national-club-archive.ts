@@ -7,9 +7,7 @@
  *
  * This module reads no file itself. The build's list comes from `archiveEditions()`, which is [] on the Worker and in
  * every other sport's build; the gates and tests pass the repository root to `readNationalArchive`, which reads through
- * lib/past-results' two readers (their headers have the rules: read at build time, never imported).
- *
- * No src/store/season/ or lib/sources import (tests/architecture/data-boundary.test.ts, tests/architecture/build-only-boundary.test.ts).
+ * the two readers beside this module (src/store/build-file.ts has the rules: read at build time, never imported).
  */
 
 import { readPastEditions } from './past-results';

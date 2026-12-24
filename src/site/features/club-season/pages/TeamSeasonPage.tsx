@@ -27,7 +27,7 @@ import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayer
  * her row of this site, by its own spelling, with what the school's team page already shows (school, grade, position:
  * her school roster's, §43.5; her recruiting pages and commitment, §43.6). Since §43.6 (the owner's third decision
  * of the day) a player of no tracked roster also shows her own public SportsRecruits profile and the college it says
- * she has committed to, where her club's public player list names her (src/store/clubs/club-recruiting.ts), and the
+ * she has committed to, where her club's public player list names her (src/domain/clubs/club-recruiting.ts), and the
  * evidence of a school link (its status and sources) is left to the club's page. Since §47 (owner decision,
  * 2026-12-14) such a player is a person of the registry (a club person, src/ingest/player-registry/club-people.ts) and her row also
  * shows the high school her own recruiting pages name, a school this site covers linking its page and any other by
