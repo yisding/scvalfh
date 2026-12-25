@@ -463,7 +463,7 @@ entry already quoted), Strong Island (Medford, N.Y., its practice fields; site a
 N.Y., from its Facebook page, the one page of its own found) and DIME (Camden, N.Y., where it practises; site and
 description). **Elite H was wrong and is corrected:** the registry had given it CT Elite's Connecticut and website
 from a 2021 line for "Elite HC"; the club finder lists "Elite H (239147)" as a New York member club apart from "CT
-Elite Hockey Club (236088)", so its region is New York and it has no website. Not found, so not claimed: a town for
+Elite Hockey Club (236088)", so its region was New York and it had no website (its own, in Binghamton, was found on 2026-12-25: §1.16o). Not found, so not claimed: a town for
 Elite H, ELITE Field Hockey Club (N.J.) and SYRindoorFH, whose site (www.SYRindoorFH.com in the finder) answers with
 a password page; any page of Capital District Stampede's own but a 2024 clinic form. Every quote was matched against
 its page as fetched on 2026-12-21 (`curl`, or headless Chromium for the Facebook pages).
