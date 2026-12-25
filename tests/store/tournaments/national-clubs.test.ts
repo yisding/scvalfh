@@ -143,10 +143,12 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(tieTeam(raw, 'Stampede U19 Black', 'nitq')).toEqual({ club: 'williamsville-stampede', via: 'team' });
     expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: null, via: 'team' });
     expect(tieTeam(raw, 'Williamsville Stampede U16 Black', 'nitq').club).toBe('williamsville-stampede');
-    // Elite H is USA Field Hockey's New York member club, not CT Elite.
+    // Elite H is USA Field Hockey's New York member club, not CT Elite, whose region and website it once had. Its own site
+    // was found on 2026-12-25 (DATA-SOURCES §1.16o).
     const eliteH = raw.clubs.find((c) => c.slug === 'elite-h')!;
-    expect(eliteH.region).toBe('New York');
-    expect(eliteH.website).toBeUndefined();
+    expect(eliteH.state).toBe('NY');
+    expect(eliteH.region).toBe('Binghamton, N.Y.');
+    expect(eliteH.website).toBe('https://elitehfieldhockey.com/');
   });
 
   it('ties a program’s team to the program, whose root is its parent', () => {

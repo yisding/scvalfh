@@ -1,6 +1,6 @@
 {
-  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`).",
-  "capturedAt": "2026-12-23",
+  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`). On 2026-12-25 the owner gave Dragon Runners’, and 18 national clubs’ were added from the links on their own websites or their entries in USA Field Hockey’s club finder; Instagram showed no profile to a signed-out browser that day, so none of the 18 was opened.",
+  "capturedAt": "2026-12-25",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its field hockey program’s own (level varsity), or its JV team’s own (level jv); never the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
@@ -635,6 +635,13 @@
       "foundAt": null,
       "note": "Search result naming the club. Profile opened: \"Infinity Sports Club\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "dragonrunners",
+      "handle": "dragon_runners_fh",
+      "foundAt": null,
+      "note": "Given by the owner on 2026-12-25. Profile opened: \"Dragon Runners Field Hockey!\"",
+      "checkedOn": "2026-12-25"
     }
   ],
   "national": [
@@ -688,6 +695,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "alpha-hockey",
+      "handle": "alphafhkyclub",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Alpha&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "ascend",
       "handle": "ascendfhc",
       "foundAt": "https://www.ascendfhc.com/",
@@ -709,6 +723,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "beastie",
+      "handle": "beastiefieldhockey",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Beastie&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "bison",
       "handle": "bison_fhc",
       "foundAt": null,
@@ -728,6 +749,13 @@
       "foundAt": "https://www.bluestarfieldhockey.com/",
       "note": "Linked from the club’s own website. Profile opened: \"Blue Star Field Hockey\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "blue-stripe",
+      "handle": "bluestripefh",
+      "foundAt": "https://www.nittanyvalleyfieldhockey.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "bluegrass-premier",
@@ -842,6 +870,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "delaware-shore",
+      "handle": "delawareshore_fh",
+      "foundAt": "https://www.delawareshorefh.org/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "delaware-surge",
+      "handle": "del.surgefh",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Delaware%20Surge&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "delta",
       "handle": "delta_fieldhockey",
       "foundAt": "https://www.deltafieldhockey.com/",
@@ -954,6 +996,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "hereford",
+      "handle": "hereford_hockey_club",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Hereford&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "high-styx",
       "handle": "highstyx",
       "foundAt": null,
@@ -982,6 +1031,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "hudson-valley",
+      "handle": "hudsonvalleyfhock",
+      "foundAt": "https://hudsonvalleyfieldhockey.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "hymax",
       "handle": "hymaxhockeyclub",
       "foundAt": "https://hymaxfieldhockey.com/",
@@ -994,6 +1050,13 @@
       "foundAt": "https://ifhckfieldhockey.com/",
       "note": "Linked from the club’s own website. Profile opened: \"IFHCK\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "ignite",
+      "handle": "ignite.fhc",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Ignite&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "james-vick-dragons",
@@ -1087,6 +1150,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "majestx",
+      "handle": "majestxfh",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Majest&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "marabona",
+      "handle": "marabona_field_hockey_club",
+      "foundAt": "https://marabonahockey.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "marojoka",
       "handle": "marojoka",
       "foundAt": "https://www.marojoka.org",
@@ -1108,11 +1185,25 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "md-rebels",
+      "handle": "rebels_field_hockey_club",
+      "foundAt": "https://www.rebelsfh.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "meerkats",
       "handle": "meerkatsfield",
       "foundAt": "https://www.meerkatsfieldhockey.org/",
       "note": "Linked from the club’s own website. Profile opened: \"Meerkats Field Hockey\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "metrowest-storm",
+      "handle": "metroweststormfh",
+      "foundAt": "https://www.sluggers-academy.com/page/show/6500464-metrowest-storm-field-hockey-club",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "mid-jersey-knights",
@@ -1192,6 +1283,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "pa-accelerated",
+      "handle": "pa_accelerated",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=PA%20Accelerated&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "pa-revolution",
       "handle": "parevsfhc",
       "foundAt": "https://parevsfh.wixsite.com/website",
@@ -1241,6 +1339,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "playpro-global",
+      "handle": "playproglobal",
+      "foundAt": "https://playproglobal.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "polar-bears",
       "handle": "polar_bearsfh",
       "foundAt": "https://polarbearsfieldhockey.com/",
@@ -1288,6 +1393,20 @@
       "foundAt": "https://www.raidersfieldhockey.com/",
       "note": "Linked from the club’s own website. Profile opened: \"Raiders Field Hockey ☠️🏑\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "rapid-fire-elite",
+      "handle": "rapidfireelite",
+      "foundAt": "https://www.rapidfireelite.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "recon",
+      "handle": "reconfieldhockey",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Recon&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "red-knots",
@@ -1409,6 +1528,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "steel-fhc",
+      "handle": "steelfhc",
+      "foundAt": "https://www.steelfhc.com/",
+      "note": "Linked from the club’s own website",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "strikers-fh",
       "handle": "strikersfieldhockey",
       "foundAt": "https://strikersfieldhockey.com/",
@@ -1519,6 +1645,13 @@
       "foundAt": "https://wizardsfieldhockey.com",
       "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "wmass",
+      "handle": "wmasshky",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=WMASS&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "wvfhc",

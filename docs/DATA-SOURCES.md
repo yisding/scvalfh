@@ -39,6 +39,7 @@ Code and data cite this record as `DATA-SOURCES §n`. A number is never reused o
 | 1.16l | [USA FIELD HOCKEY'S QUALIFIER SITE ASSIGNMENTS — for the club registry](data-sources/tournaments.md#116l-usa-field-hockeys-qualifier-site-assignments--for-the-club-registry) | data-sources/tournaments.md |
 | 1.16m | [CLUBS' TOURNAMENTS, THE 2025 WINTER ESCAPE AND JUNIOR PREMIER HOCKEY — for the club rating](data-sources/tournaments.md#116m-clubs-tournaments-the-2025-winter-escape-and-junior-premier-hockey--for-the-club-rating) | data-sources/tournaments.md |
 | 1.16n | [FIELD HOCKEY'S 2023-24 SEASON — for the club rating](data-sources/tournaments.md#116n-field-hockeys-2023-24-season--for-the-club-rating) | data-sources/tournaments.md |
+| 1.16o | [THE NATIONAL CLUBS' WEBSITES — the clubs that had none](data-sources/tournaments.md#116o-the-national-clubs-websites--the-clubs-that-had-none) | data-sources/tournaments.md |
 | 1.17 | [CLUB ROSTERS IN THE OTHER SPORTS — kept copies](data-sources/clubs.md#117-club-rosters-in-the-other-sports--kept-copies) | data-sources/clubs.md |
 | 1.18 | [NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings](data-sources/clubs.md#118-ncva-club-league-play--tm2signs-public-schedule-results-and-standings) | data-sources/clubs.md |
 | 1.19 | [GAME LINKS — streams and tickets that do not open their game](data-sources/scores.md#119-game-links--streams-and-tickets-that-do-not-open-their-game) | data-sources/scores.md |
