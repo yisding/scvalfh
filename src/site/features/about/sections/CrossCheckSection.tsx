@@ -12,7 +12,7 @@ import SbliveCrossCheckSummary from '../SbliveCrossCheckSummary';
  * cifsshome.org score comparisons.
  */
 export function CrossCheckSection({ crossCheck }: { crossCheck: AboutCrossCheck }) {
-  const { perLeague, sbliveCross, cifssCross } = crossCheck;
+  const { perLeague, sbliveCross, cifssCross, cifssShown } = crossCheck;
   return (
     <section id="cross-check" className="sx-section">
       <SectionHeader kicker="Cross-check log" />
@@ -60,7 +60,7 @@ export function CrossCheckSection({ crossCheck }: { crossCheck: AboutCrossCheck 
         <h3 className="m-0 text-lead text-ink">vs. cifsshome.org scores</h3>
       </div>
       {cifssCross ? (
-        <CifssCrossCheckSummary cross={cifssCross} />
+        <CifssCrossCheckSummary cross={cifssCross} shown={cifssShown} />
       ) : (
         <p className="sx-empty max-w-prose">
           No cifsshome.org comparison yet. This step is optional and failure-tolerant; when it runs, every

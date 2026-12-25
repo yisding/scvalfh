@@ -319,7 +319,11 @@ Diego Section rows record some level shootout games with the shootout goal added
 
 **Role in this project:** a score **cross-check only** (`src/ingest/sources/cifss.ts`,
 `src/ingest/crosscheck/cifss-crosscheck.ts`, pipeline step 11b `src/ingest/pipeline/steps/cifss-step.ts`, `/about#cross-check`).
-Nothing it says reaches a published score, record, classification or standings order. Each run reads
+Nothing it says reaches a published score, record, classification or standings order by itself. **Owner decision,
+2026-12-25:** where MaxPreps lists a game with no score and the widget has one, the widget's is published, by hand,
+through the corrections ledger (`src/domain/corrections/`, `certainty: 'reported'`). Every varsity game then without a
+score was looked up: one had a widget score, Lincoln 58, MacDonald 56 (basketball, Dec 22). Field hockey's Helix 2, Bonita
+Vista 1 had been recorded the same way. A game only the widget lists is still not published. Each run reads
 every page of the listings its sport names (`Sport.cifss.sections`, below), season start through the run's date, and
 compares only the widget's SCORED rows with at least one of our teams:
 
@@ -361,6 +365,14 @@ these are the boys basketball games with a CCS side and a score, by the listing 
 
 The Southern Section's listing is also cut at 60 pages, so in winter it holds the season's first days and never the
 latest. Two listings at that cap are about ten minutes, inside the refresh's 15-minute limit on `fetch-data`; six are not.
+
+### 1.2b BY HAND — Monterey Bay Prep Report (`mbaypreps.com`)
+
+`http://www.mbaypreps.com/SchoolSport.aspx?T=<team>&Y=74&S=3` is a Monterey Bay sports site's page for one school's girls
+volleyball season (`Y=74` is 2026-27), one line a match with sets won ("Tue Sep 1 | at Gonzales | L 1-3"). It serves no
+`robots.txt` (404), over HTTP only. Read 2026-12-25 for seven PCAL and CCAL schools: it has the same score as MaxPreps on
+all 70 matches both score. Five varsity matches MaxPreps still had no score for are recorded from it in
+`src/domain/corrections/volleyball.ts`, as `reported`: the two schools' pages of a match are one site's entry, not two sources.
 
 ### 1.3 OFFICIAL — SCVAL schedule PDFs (read live)
 
@@ -1077,6 +1089,14 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   have a score. On 2026-10-05: 197 league (195 by varsity game, 2 by fixture), 70 non-league, 5
   uncounted; shown: El Camino (12 of 18), MCAL (36 of 45), EAL (13 of 16); not shown: De Anza (8 of
   16), Mt. Hamilton (0 of 4), PCAL (7 of 15, all from si.com); Santa Teresa has no JV league game.
+
+- **School athletics sites, the other sports** (2026-12-25, `src/domain/levels/school-sites/`). Pages that give JV or freshman
+  results: Sidearm (`sfhsathletics.com`, `siwildcats.com`, `gowarriors.net`, `palmaathletics.org`, `bcpathletics.com`,
+  `riordanathletics.com`, `shcathletics.com`), `menloschool.org`, `shschools.org`, Home Campus (`gunnathletics.com`), Everett
+  Alvarez's site and Yerba Buena's student news (`ybsn.org`). Left out: Everett Alvarez's 3-0 JV volleyball win at Seaside
+  (Oct 5), which is that day's varsity score the wrong way round; its freshman basketball game with Stevenson; Saint
+  Francis' freshman game with Fremont, on a page a few points off MaxPreps elsewhere; Burton at Lowell on `cifsf.org`,
+  whose 2-0 is a forfeit's or a placeholder; and Helix 7, El Capitan 1 (field hockey JV, Aug 20).
 
 ### 1.7a Freshman games — MaxPreps freshman feeds
 

@@ -1,6 +1,6 @@
 /**
  * The freshman teams as a Level (level.ts), in girls soccer and boys basketball: the words and addresses, and the games
- * from src/store/levels/freshman.ts (MaxPreps' freshman schedules, read alone).
+ * from src/store/levels/freshman.ts (MaxPreps' freshman schedules, and the scores schools' own sites add).
  *
  * The level is kept apart from varsity and the JV exactly as the JV is kept apart from varsity: it feeds no record,
  * form strip, table or rating of either. The site keeps no freshman tables, so a row carries no
@@ -22,6 +22,7 @@ import {
   getFreshmanGames,
   getFreshmanGamesOn,
   getFreshmanLevelScoreNote,
+  getFreshmanSchoolSiteDiffersNote,
 } from '../../../store/levels/freshman';
 import { FRESHMAN_LEVEL } from '../../words/level-words';
 import type { Level, LevelRow } from './level';
@@ -30,11 +31,17 @@ import type { Level, LevelRow } from './level';
 export const FRESHMAN_COUNTS_NOTE =
   'A freshman game counts in no varsity or JV record, table or rating, and the site keeps no freshman tables.';
 
-/** The one note a row can carry: a tied final withheld in a sport with no ties (src/domain/levels/tied-scores.ts). */
+/**
+ * The one note a row can carry: a tied final withheld in a sport with no ties (src/domain/levels/tied-scores.ts), or a
+ * final a school's own site has with another score (src/domain/levels/jv-school-sites.ts).
+ */
+const freshmanScoreNote = (game: Game): string | null =>
+  getFreshmanLevelScoreNote(game) ?? getFreshmanSchoolSiteDiffersNote(game.contestId);
+
 function freshmanRow(game: Game): LevelRow {
   return {
     game,
-    differsNote: getFreshmanLevelScoreNote(game),
+    differsNote: freshmanScoreNote(game),
     chips: false,
     nonLeague: false,
     fromSchedule: false,
@@ -43,8 +50,8 @@ function freshmanRow(game: Game): LevelRow {
 }
 
 function freshmanNotes(game: Game, crossLevel: string | null): string[] {
-  const tiedNote = getFreshmanLevelScoreNote(game);
-  return [...(crossLevel ? [crossLevel] : []), ...(tiedNote ? [tiedNote] : []), FRESHMAN_COUNTS_NOTE];
+  const scoreNote = freshmanScoreNote(game);
+  return [...(crossLevel ? [crossLevel] : []), ...(scoreNote ? [scoreNote] : []), FRESHMAN_COUNTS_NOTE];
 }
 
 export const FRESHMAN: Level = {

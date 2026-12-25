@@ -199,6 +199,30 @@
       "foundAt": null,
       "note": "Found by search, whose result gave the name \"castilleja volleyball! 🏐🐊\" and a post \"Back2Back CCS DV Champions\". Profile not opened: on 2026-11-27 Instagram answered every anonymous profile request with its login page; kept unopened at the owner’s direction.",
       "checkedOn": "2026-11-27"
+    },
+    {
+      "slug": "san-mateo",
+      "level": "varsity",
+      "handle": "smhs.volleyballl",
+      "foundAt": "https://www.sanmateoathletics.org/socialmedia",
+      "note": "Linked as \"Girls Volleyball\" in the social media directory of the school’s athletics site; three l’s at the end. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "balboa-sf",
+      "level": "varsity",
+      "handle": "balboavolleyball",
+      "foundAt": "https://www.sfusd.edu/school/balboa-high-school/athletics",
+      "note": "Named under \"Girls’ Volleyball Tryouts for 2026-27\" on the school’s athletics page: \"Follow us on Instagram for announcements\". The page does not say whether the boys’ team shares it. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "pajaro-valley",
+      "level": "varsity",
+      "handle": "pajarovalleyvolleyball",
+      "foundAt": "https://pvhs.pvusd.net/Programs/Athletics/index.html",
+      "note": "Listed under \"Instagram Links\" on the school’s athletics page, which says volleyball and not whose; the other accounts there are all fall teams’, when the girls play. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "clubs": [

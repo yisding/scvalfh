@@ -669,15 +669,60 @@ describe('mergeJvSchoolSites: a school’s own athletics site, after MaxPreps an
       site('st-ignatius', [{ dateKey: '2026-09-23', time: '17:15', opponent: 'saint-francis', home: true, score: [mine, theirs] }]);
     const agree = schoolSiteResults([sf, si(0, 1)]);
     expect(agree.results).toHaveLength(1);
-    expect(agree.results[0]).toMatchObject({ home: 'st-ignatius', away: 'saint-francis', homeScore: 0, awayScore: 1 });
+    expect(agree.results[0]).toMatchObject({ home: { slug: 'st-ignatius' }, away: { slug: 'saint-francis' }, homeScore: 0, awayScore: 1 });
     expect(agree.results[0].sites).toHaveLength(2);
     expect(schoolSiteResults([sf, si(1, 1)])).toEqual({ results: [], disagree: ['2026-09-23:saint-francis@st-ignatius'] });
+  });
+
+  it('scores a game with a school outside the registry by its MaxPreps team id, and never adds one', () => {
+    const redwood = { teamId: '12616b84-157c-48d3-b353-434576d9df8d', name: 'Redwood' };
+    const listed = jvGame({ home: 'saint-francis', away: 'fremont', date: '2026-09-02', status: 'score-pending' });
+    const pending = { ...listed, away: { ...listed.away, slug: null, teamId: redwood.teamId, name: 'Redwood' } };
+    const m = mergeJvSchoolSites({
+      games: [pending],
+      sites: [
+        site('saint-francis', [
+          { dateKey: '2026-09-02', time: '16:30', opponent: redwood, home: true, score: [2, 0] },
+          { dateKey: '2026-10-02', time: '16:30', opponent: redwood, home: false, score: [2, 1] },
+        ]),
+      ],
+      today,
+      fetchedAt,
+    });
+    expect(m.filled).toEqual([pending.contestId]);
+    expect(m.games).toHaveLength(1);
+    expect(m.games[0]).toMatchObject({ status: 'final', home: { slug: 'saint-francis', score: 2, result: 'W' }, away: { slug: null, score: 0, result: 'L' } });
+    expect(m.added).toEqual([]);
+    expect(m.unused).toEqual([{ key: `2026-10-02:saint-francis@${redwood.teamId}`, reason: 'outside-opponent' }]);
+  });
+
+  it('tells two games of one day apart by their start', () => {
+    const at = (time: string) => {
+      const g = jvGame({ home: 'homestead', away: 'cupertino', date: '2026-09-21', status: 'score-pending' });
+      return { ...g, contestId: `${g.contestId}-${time}`, dateLocal: `2026-09-21T${time}:00` };
+    };
+    const [early, late] = [at('15:00'), at('16:30')];
+    const sites = [site('homestead', [{ dateKey: '2026-09-21', time: '16:30', opponent: 'cupertino', home: true, score: [4, 3] }])];
+    expect(mergeJvSchoolSites({ games: [early, late], sites, today, fetchedAt }).filled).toEqual([late.contestId]);
+    // Alone on the day, a game takes the score whatever its start.
+    expect(mergeJvSchoolSites({ games: [early], sites, today, fetchedAt }).filled).toEqual([early.contestId]);
+  });
+
+  it('lists a game whose page gives no start with the time not known', () => {
+    const m = mergeJvSchoolSites({
+      games: [],
+      sites: [site('homestead', [{ dateKey: '2026-09-15', time: null, opponent: 'leigh', home: false, score: [2, 0] }])],
+      today,
+      fetchedAt,
+    });
+    expect(m.games).toHaveLength(1);
+    expect(m.games[0]).toMatchObject({ dateKey: '2026-09-15', isTimeTba: true, home: { slug: 'leigh', score: 0 }, away: { slug: 'homestead', score: 2 } });
   });
 
   it('transcribes only registry schools, and the committed pages agree with each other', () => {
     for (const s of JV_SCHOOL_SITES) {
       expect(getTeamBySlug(s.school), s.school).toBeDefined();
-      for (const g of s.games) expect(getTeamBySlug(g.opponent), g.opponent).toBeDefined();
+      for (const g of s.games) expect(typeof g.opponent === 'string' && getTeamBySlug(g.opponent), JSON.stringify(g)).toBeTruthy();
     }
     expect(schoolSiteResults().disagree).toEqual([]);
   });

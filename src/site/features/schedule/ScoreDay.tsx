@@ -331,12 +331,12 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
                 action={{ href: '/freshman', label: 'All freshman games' }}
               />
               <div data-scope="none">
-                <FreshmanDayGames rows={freshmanDay.rows} />
+                <FreshmanDayGames view={freshmanDay} />
               </div>
               {freshmanLeagues.map(({ league, view }) => (
                 <div key={league.id} data-scope={league.id}>
                   {view.rows.length > 0 ? (
-                    <FreshmanDayGames rows={view.rows} />
+                    <FreshmanDayGames view={view} />
                   ) : (
                     <p className="sx-empty">{`No ${league.shortName} ${FRESHMAN_LEVEL.long} games on this day.`}</p>
                   )}

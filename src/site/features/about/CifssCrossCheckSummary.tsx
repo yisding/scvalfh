@@ -6,16 +6,19 @@ import ExternalLink from '../../ui/ExternalLink';
 
 /**
  * The cifsshome.org score cross-check (/about#cross-check, src/ingest/crosscheck/cifss-crosscheck.ts). Report only:
- * MaxPreps' score always stands and nothing from the widget is published as a result. Schools enter
+ * MaxPreps' score always stands, and a score MaxPreps lacks is published only once it is added by hand to the sport's
+ * ledger (src/domain/corrections/, DATA-SOURCES §1.2a). Schools enter
  * their own rows there, so the summary says what a missing row does NOT mean, and lists only what
  * a scored row says: disagreements, scores MaxPreps lacks, and games MaxPreps has no contest for.
  */
 export interface CifssCrossCheckSummaryProps {
   cross: CifssCrossCheck;
+  /** The games of `cross.cifssOnlyScored` this site shows with a final score, by contest id. */
+  shown: ReadonlySet<string>;
 }
 
-/** `sharedNote`: the note every row carries, said once in the intro instead of under each row. */
-function OnlyList({ rows, intro, sharedNote }: { rows: readonly CifssOnlyRow[]; intro: string; sharedNote?: string }) {
+/** `noteOf`: the line under a row; null where the intro says it for every row. */
+function OnlyList({ rows, intro, noteOf }: { rows: readonly CifssOnlyRow[]; intro: string; noteOf: (row: CifssOnlyRow) => string | null }) {
   return (
     <div className="mt-4">
       <p className="m-0 max-w-prose text-body text-ink-2">{intro}</p>
@@ -35,7 +38,7 @@ function OnlyList({ rows, intro, sharedNote }: { rows: readonly CifssOnlyRow[]; 
               </ExternalLink>
             </span>
             {' '}
-            {row.note !== sharedNote ? <span className="block">{row.note}</span> : null}
+            {noteOf(row) ? <span className="block">{noteOf(row)}</span> : null}
           </li>
         ))}
       </ul>
@@ -43,14 +46,14 @@ function OnlyList({ rows, intro, sharedNote }: { rows: readonly CifssOnlyRow[]; 
   );
 }
 
-export function CifssCrossCheckSummary({ cross }: CifssCrossCheckSummaryProps) {
+export function CifssCrossCheckSummary({ cross, shown }: CifssCrossCheckSummaryProps) {
   const { compared, agreements, conflicts, cifssOnlyScored, notOnMaxPreps, cifssFetchedAt } = cross;
   return (
     <div>
       <p className="m-0 max-w-prose text-body text-ink-2">
         cifsshome.org is the CIF Southern Section&rsquo;s schedule-and-score site, where schools enter
         their own scores, so many games are missing there. We compare its scores with MaxPreps&rsquo;
-        for a check only; it does not change a score, record or standing here. As of the {formatStamp(cifssFetchedAt)} run,{' '}
+        as a check; it never replaces a MaxPreps score. As of the {formatStamp(cifssFetchedAt)} run,{' '}
         {compared} game{compared === 1 ? '' : 's'} had a score on both sides: {agreements} agreed on
         both numbers exactly
         {conflicts.length > 0
@@ -96,13 +99,14 @@ export function CifssCrossCheckSummary({ cross }: CifssCrossCheckSummaryProps) {
       {cifssOnlyScored.length > 0 ? (
         <OnlyList
           rows={cifssOnlyScored}
-          intro={`cifsshome.org has a score for ${cifssOnlyScored.length} game${cifssOnlyScored.length === 1 ? '' : 's'} MaxPreps lists without one. Each stays unreported here:`}
+          intro={`cifsshome.org has a score for ${cifssOnlyScored.length} game${cifssOnlyScored.length === 1 ? '' : 's'} MaxPreps lists without one:`}
+          noteOf={(row) => (shown.has(row.contestId) ? 'Added here by hand, as a reported score.' : row.note)}
         />
       ) : null}
       {notOnMaxPreps.length > 0 ? (
         <OnlyList
           rows={notOnMaxPreps}
-          sharedNote={CIFSS_NOTES.notOnMaxPreps}
+          noteOf={(row) => (row.note === CIFSS_NOTES.notOnMaxPreps ? null : row.note)}
           intro={`cifsshome.org scores ${notOnMaxPreps.length} game${notOnMaxPreps.length === 1 ? '' : 's'} with one of our teams that MaxPreps has no game for within three days of the date. Schools enter their own rows there, so ${notOnMaxPreps.length === 1 ? 'it' : 'each'} may be a scrimmage or a game played on another date. None is published:`}
         />
       ) : null}

@@ -14,8 +14,18 @@ import type { AboutJv } from '../views/jv';
 
 const SCHOOL_SITES_WORD = numberWord(JV_SCHOOL_SITES.length).replace(/^./, (c) => c.toUpperCase());
 
+/** The pages read, in words: "Saint Francis’ athletics site, … and …", each linked. */
+function SchoolSiteLinks() {
+  return JV_SCHOOL_SITES.map((s, i) => (
+    <span key={s.school}>
+      {i === 0 ? '' : i === JV_SCHOOL_SITES.length - 1 ? ' and ' : ', '}
+      <ExternalLink href={s.url}>{s.label}</ExternalLink>
+    </span>
+  ));
+}
+
 /**
- * /about#jv: where the JV games come from (MaxPreps, then si.com, then four schools' own pages), how a JV
+ * /about#jv: where the JV games come from (MaxPreps, then si.com, then schools' own pages), how a JV
  * game counts for a JV table, when a table is shown, the PCAL's York / Santa Catalina pairing, and
  * the JV rosters on the team pages.
  */
@@ -80,8 +90,8 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           {shown.length > 0 ? listWords(shown.map((t) => jvTableTitle(t.division))) : 'none'}.
           The others say how many of their games have a score, and list their teams unranked until a game is played.
         </p>
-        {/* si.com, the school sites, the hand corrections and the PCAL pairing are field hockey's sources and
-            facts: the soccer build reads MaxPreps alone (src/catalog/sports/current.ts). */}
+        {/* si.com, the hand corrections and the PCAL pairing are field hockey's sources and facts: the other builds
+            read MaxPreps and the school sites alone (src/catalog/sports/current.ts). */}
         {IS_FIELD_HOCKEY ? (<>
         <p>
           MaxPreps comes first, as for varsity. Each school&rsquo;s JV page on High School on SI
@@ -97,12 +107,7 @@ export function JvSection({ jv }: { jv: AboutJv }) {
         </p>
         <p>
           {SCHOOL_SITES_WORD} schools publish their own JV results:{' '}
-          {JV_SCHOOL_SITES.map((s, i) => (
-            <span key={s.school}>
-              {i === 0 ? '' : i === JV_SCHOOL_SITES.length - 1 ? ' and ' : ', '}
-              <ExternalLink href={s.url}>{s.label}</ExternalLink>
-            </span>
-          ))}
+          <SchoolSiteLinks />
           , read by hand once JV league play ended. They are used on the same terms as si.com, after it: today
           they fill {plural(school.filled.length, 'score', 'scores')}, add{' '}
           {plural(school.added.length, 'game', 'games')} and disagree with MaxPreps on{' '}
@@ -137,7 +142,15 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           repeated on its JV list, which says how many it leaves out: several MaxPreps JV pages list the
           whole program.
         </p>
-        </>) : null}
+        </>) : JV_SCHOOL_SITES.length > 0 ? (
+        <p>
+          MaxPreps comes first, as for varsity. {SCHOOL_SITES_WORD} {JV_SCHOOL_SITES.length === 1 ? 'school publishes' : 'schools publish'}{' '}
+          JV results we read by hand for the games MaxPreps has no score for: <SchoolSiteLinks />. Today they fill{' '}
+          {plural(school.filled.length, 'score', 'scores')}
+          {school.added.length > 0 ? ` and add ${plural(school.added.length, 'game', 'games')} MaxPreps does not list` : ''}{' '}
+          (marked &dagger;). Once MaxPreps has a score of its own, MaxPreps&rsquo; is shown, and the school&rsquo;s is noted under the game if it differs.
+        </p>
+        ) : null}
       </div>
     </section>
   );

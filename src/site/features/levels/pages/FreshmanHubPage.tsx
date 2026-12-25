@@ -15,6 +15,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../words/level-words';
 import { FRESHMAN } from '../freshman';
 import { buildLeagueFreshmanHubView, buildLeagueFreshmanTeams, freshmanLeagues } from '../freshman-view';
+import { LevelFootnote } from '../LevelFootnote';
 import { LevelCalendarLink, LevelHubGames, LevelTeamIndex } from '../LevelHubParts';
 
 /**
@@ -40,7 +41,8 @@ export function FreshmanHubPage() {
         </h2>
         <p className="m-0 max-w-prose text-body text-ink">
           Many schools field a freshman team beside their varsity and {SECOND_LEVEL.short}. Its games come from the
-          freshman schedules coaches enter on MaxPreps, and they are kept apart: no varsity or {SECOND_LEVEL.short}{' '}
+          freshman schedules coaches enter on MaxPreps, with a score from a school’s own site where MaxPreps has none,
+          and they are kept apart: no varsity or {SECOND_LEVEL.short}{' '}
           record, table or rating counts them, and the site keeps no freshman standings. A record here is the team’s
           over the freshman games listed.
         </p>
@@ -76,6 +78,7 @@ function LeagueSection({ id }: { id: LeagueId }) {
       <SectionHeader id={`${id}-heading`} kicker={league.shortName} action={{ href: `/freshman/${id}`, label: 'Schedule' }} />
       <div className="mt-5">
         <LevelHubGames level={FRESHMAN} view={view} idPrefix={`${id}-freshman`} />
+        {view.schoolSiteScores > 0 ? <LevelFootnote level={FRESHMAN} marks={view} /> : null}
         <LevelCalendarLink level={FRESHMAN} view={view} leagueShort={league.shortName} />
       </div>
       <LevelTeamIndex level={FRESHMAN} teams={buildLeagueFreshmanTeams(id)} id={`${id}-freshman-teams`} leagueShort={league.shortName} />

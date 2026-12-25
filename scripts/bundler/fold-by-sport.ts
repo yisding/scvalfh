@@ -37,6 +37,7 @@ export const DECLARATION_ONLY = [
   'src/domain/corrections/field-hockey.ts',
   'src/domain/corrections/soccer.ts',
   'src/domain/corrections/volleyball.ts',
+  'src/domain/levels/school-sites/',
 ];
 /**
  * Where `bySport` is defined, relative to the repo root; a module elsewhere folds only the `bySport` it imports from

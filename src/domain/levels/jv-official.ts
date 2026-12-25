@@ -220,7 +220,9 @@ export function mergeJvOfficial(input: {
     const { g } = near[0];
     claim(f, g);
     matched += 1;
-    if (g.dateKey === f.dateKey && g.isTimeTba && f.time !== null && g.status === 'scheduled') timeOf.set(g.contestId, f.time);
+    // A final MaxPreps gives no start keeps none; one only a school's page lists has no other source to wait for.
+    const timeless = g.isTimeTba && (g.status === 'scheduled' || g.provenance.schedule === 'school-site');
+    if (g.dateKey === f.dateKey && timeless && f.time !== null) timeOf.set(g.contestId, f.time);
   }
 
   // Rule 2: a game of the pair on another day inside the league window is the slot's game, moved. With the

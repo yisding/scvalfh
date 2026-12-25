@@ -9,7 +9,7 @@ export default function TeamFreshmanGames({ view, slug }: { view: TeamLevelView;
   return (
     <>
       <LevelTeamLog rows={view.rows} perspective={slug} />
-      <LevelFootnote level={FRESHMAN} />
+      <LevelFootnote level={FRESHMAN} marks={view} />
       {view.maxprepsUrl ? (
         <ul className="sx-linkrow">
           <li>

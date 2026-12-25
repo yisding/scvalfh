@@ -1,14 +1,11 @@
 /**
- * JV results published by a school itself: a third JV source after MaxPreps and si.com, applied by
- * src/store/levels/jv.ts after the si.com merge (./jv-merge.ts) and on the same terms.
+ * JV and freshman results published by a school itself: the third JV source after MaxPreps and si.com, applied by
+ * src/store/levels/jv.ts after the si.com merge (./jv-merge.ts) and on the same terms, and the freshman level's second
+ * after MaxPreps (src/store/levels/freshman.ts).
  *
- * Few schools publish JV results at all. A sweep on 2026-11-03, for every past JV league game neither MaxPreps nor
- * si.com had a score for, found two; three more were read in the two weeks after. The other school sites found, and the
- * MCAL's schedule page, give dates only.
- *
- * The rows are transcribed, not fetched on each run: the JV league season was over by then, and a re-read would add a
- * scraper for a handful of pages. Each row is one game from the page's school's side, and each school's entry says how
- * its page compares with MaxPreps.
+ * The rows are in ./school-sites/, one file per sport (./school-sites/shape.ts). They are transcribed, not fetched on
+ * each run: a re-read would add a scraper for a handful of pages. Each row is one game from the page's school's side,
+ * and each school's entry says how its page compares with MaxPreps.
  *
  * Pure: no I/O, no clock.
  */
@@ -18,166 +15,32 @@ import { byDateThenId } from '../games/game-order';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { ContestId, TeamSlug } from '../../model/ids';
 import type { Game, GameSide, Outcome } from '../../model/game';
-import { IS_FIELD_HOCKEY } from '../../catalog/sports/current';
+import { bySport } from '../../catalog/sports/current';
+import { BASKETBALL_FRESHMAN_SCHOOL_SITES, BASKETBALL_JV_SCHOOL_SITES } from './school-sites/basketball';
+import { FIELD_HOCKEY_JV_SCHOOL_SITES } from './school-sites/field-hockey';
+import type { JvSchoolSite, JvSchoolSiteGame, OutsideOpponent } from './school-sites/shape';
+import { SOCCER_JV_SCHOOL_SITES } from './school-sites/soccer';
+import { VOLLEYBALL_JV_SCHOOL_SITES } from './school-sites/volleyball';
 
-export interface JvSchoolSiteGame {
-  dateKey: string;
-  /** Wall-clock start, HH:MM, as the page prints it. */
-  time: string;
-  opponent: TeamSlug;
-  /** The page's school hosted. */
-  home: boolean;
-  /** The page's school's goals, then the opponent's; null for a game the page lists as played with no score. */
-  score: [number, number] | null;
-  /** The opponent forfeited ("Los Altos Forfeit"). */
-  opponentForfeit?: true;
-}
+export type { JvSchoolSite, JvSchoolSiteGame };
 
-export interface JvSchoolSite {
-  school: TeamSlug;
-  /** The JV schedule page read. */
-  url: string;
-  readOn: string;
-  /** Short words for the page, as a note names it: "Saint Francis’ athletics site". */
-  label: string;
-  games: readonly JvSchoolSiteGame[];
-}
+/** This build's schools with a JV results page. */
+export const JV_SCHOOL_SITES: readonly JvSchoolSite[] = bySport<readonly JvSchoolSite[]>({
+  'field-hockey': FIELD_HOCKEY_JV_SCHOOL_SITES,
+  soccer: SOCCER_JV_SCHOOL_SITES,
+  basketball: BASKETBALL_JV_SCHOOL_SITES,
+  volleyball: VOLLEYBALL_JV_SCHOOL_SITES,
+  'val-soccer': [],
+});
 
-const FIELD_HOCKEY_JV_SCHOOL_SITES: readonly JvSchoolSite[] = [
-  // "SCVAL - DeAnza" is on each league line. This page and St. Ignatius' agree on both of their games against each
-  // other, and where the two and MaxPreps all have a final they agree on every score but one (at Homestead, Sep 21).
-  {
-    school: 'saint-francis',
-    url: 'https://sfhsathletics.com/sports/jv-field-hockey/schedule',
-    readOn: '2026-11-03',
-    label: 'Saint Francis’ athletics site',
-    games: [
-      { dateKey: '2026-09-01', time: '17:15', opponent: 'leigh', home: false, score: [8, 0] },
-      { dateKey: '2026-09-03', time: '17:15', opponent: 'christopher', home: true, score: [6, 0] },
-      { dateKey: '2026-09-09', time: '17:15', opponent: 'fremont', home: false, score: [5, 0] },
-      { dateKey: '2026-09-14', time: '17:15', opponent: 'cupertino', home: true, score: [4, 0] },
-      { dateKey: '2026-09-16', time: '17:15', opponent: 'los-altos', home: false, score: [2, 0] },
-      { dateKey: '2026-09-22', time: '17:15', opponent: 'gilroy', home: true, score: [9, 0] },
-      { dateKey: '2026-09-23', time: '17:15', opponent: 'st-ignatius', home: false, score: [1, 0] },
-      { dateKey: '2026-09-28', time: '17:15', opponent: 'homestead', home: true, score: [10, 0] },
-      { dateKey: '2026-10-05', time: '17:15', opponent: 'fremont', home: true, score: [3, 0] },
-      { dateKey: '2026-10-07', time: '16:45', opponent: 'cupertino', home: false, score: [10, 0] },
-      { dateKey: '2026-10-12', time: '17:15', opponent: 'los-altos', home: true, score: [6, 0] },
-      { dateKey: '2026-10-19', time: '16:45', opponent: 'st-ignatius', home: true, score: [1, 0] },
-      { dateKey: '2026-10-21', time: '16:45', opponent: 'homestead', home: false, score: [3, 0] },
-      { dateKey: '2026-10-27', time: '16:45', opponent: 'mitty', home: false, score: [2, 1] },
-    ],
-  },
-  // At Homestead, Sep 21, this page has 6-0 and MaxPreps 5-0.
-  {
-    school: 'st-ignatius',
-    url: 'https://siwildcats.com/sports/jv-field-hockey/schedule',
-    readOn: '2026-11-03',
-    label: 'St. Ignatius’ athletics site',
-    games: [
-      { dateKey: '2026-08-31', time: '17:15', opponent: 'tamalpais', home: true, score: [2, 0] },
-      { dateKey: '2026-09-10', time: '17:15', opponent: 'mitty', home: false, score: [3, 0] },
-      { dateKey: '2026-09-21', time: '17:15', opponent: 'homestead', home: false, score: [6, 0] },
-      { dateKey: '2026-09-23', time: '17:15', opponent: 'saint-francis', home: true, score: [0, 1] },
-      { dateKey: '2026-09-28', time: '17:15', opponent: 'fremont', home: false, score: [7, 0] },
-      { dateKey: '2026-09-30', time: '17:15', opponent: 'cupertino', home: true, score: [7, 0] },
-      { dateKey: '2026-10-05', time: '17:15', opponent: 'los-altos', home: true, score: [5, 0] },
-      { dateKey: '2026-10-08', time: '17:15', opponent: 'los-altos', home: false, score: [1, 0], opponentForfeit: true },
-      { dateKey: '2026-10-14', time: '16:45', opponent: 'homestead', home: true, score: [8, 0] },
-      { dateKey: '2026-10-19', time: '16:45', opponent: 'saint-francis', home: false, score: [0, 1] },
-      { dateKey: '2026-10-21', time: '16:45', opponent: 'fremont', home: true, score: [4, 0] },
-      { dateKey: '2026-10-26', time: '16:45', opponent: 'cupertino', home: false, score: [8, 0] },
-    ],
-  },
-  // The athletic director's weekly update: each issue lists the varsity and JV results of the week before, a JV game as
-  // "Won 1 - 0 vs Cupertino" or, when no score was reported, "Played @ Leigh". Its "vs" and "@" are not reliable for
-  // the JV lines (the JV game at Saint Ignatius on Oct 14 reads "vs Saint Ignatius"), so each row's host and start time
-  // are the issue's own schedule of the week ("Field Hockey @ Los Altos ... JV - 5:15 pm"). Its scores agree with
-  // MaxPreps' on every game but one (Los Gatos at Homestead, Sep 2: 3-1 here, 3-2 on MaxPreps). Its Aug 31 game against
-  // "Saint Francis (Freshman)", which MaxPreps files as Saint Francis' JV, is left out.
-  {
-    school: 'homestead',
-    url: 'https://docs.google.com/document/d/1t2Gq_2HQvs8_9pm8yEnIqZzV9UkPv9H9NYCTSIaeKK8/edit',
-    readOn: '2026-11-15',
-    label: 'Homestead’s athletic director’s weekly update',
-    games: [
-      { dateKey: '2026-09-02', time: '16:00', opponent: 'los-gatos', home: true, score: [1, 3] },
-      { dateKey: '2026-09-04', time: '16:00', opponent: 'lynbrook', home: true, score: [2, 1] },
-      // Scheduled Wed Sep 9 at Cupertino, 5:15 PM; played Fri Sep 11 (src/domain/levels/jv-corrections.ts dateMoves).
-      { dateKey: '2026-09-11', time: '17:15', opponent: 'cupertino', home: false, score: [1, 2] },
-      { dateKey: '2026-09-14', time: '17:30', opponent: 'los-altos', home: true, score: [0, 3] },
-      { dateKey: '2026-09-15', time: '17:00', opponent: 'leigh', home: false, score: null },
-      { dateKey: '2026-09-28', time: '17:15', opponent: 'saint-francis', home: false, score: [0, 10] },
-      // The issue dates it "Monday 10/7"; the Monday of that week is Oct 5, the day of the varsity game.
-      { dateKey: '2026-10-05', time: '17:15', opponent: 'cupertino', home: true, score: [1, 0] },
-      { dateKey: '2026-10-07', time: '17:15', opponent: 'los-altos', home: false, score: null },
-      { dateKey: '2026-10-13', time: '15:30', opponent: 'cupertino', home: true, score: [1, 0] },
-      { dateKey: '2026-10-14', time: '16:45', opponent: 'st-ignatius', home: false, score: [0, 8] },
-    ],
-  },
-  // The page embeds a published Google Sheet of the season, each result as "Varsity / JV" ("W 3-2 / W 4-0", winner's
-  // score first), and a JV start is the time after the slash. Its varsity scores match MaxPreps' on all 22 games. Its
-  // JV scores agree with every other source but twice, and both rows are left out so the committed pages never
-  // disagree: Sep 9 v Saint Francis ("L 4-0"; 5-0 on Saint Francis' page) and Sep 28 v St. Ignatius ("6-0" with no W/L;
-  // 7-0 on St. Ignatius' page). Its "No JV" games (Presentation, Valley Christian twice) have no row.
-  {
-    school: 'fremont',
-    // The page embeds the schedule as a published Google Sheet, "FHS Field Hockey Schedule 2026-2027".
-    url: 'https://www.fremonthsathletics.org/field-hockey#fhschedule',
-    readOn: '2026-11-15',
-    label: 'Fremont’s athletics site',
-    games: [
-      { dateKey: '2026-08-27', time: '17:15', opponent: 'santa-clara', home: true, score: [4, 0] },
-      { dateKey: '2026-08-28', time: '17:15', opponent: 'cupertino', home: false, score: [1, 0] },
-      { dateKey: '2026-09-01', time: '17:15', opponent: 'monta-vista', home: true, score: [4, 0] },
-      // Sep 9 v Saint Francis left out: "L 4-0" here, 5-0 on Saint Francis' page (kept above).
-      { dateKey: '2026-09-11', time: '17:15', opponent: 'lynbrook', home: false, score: [4, 0] },
-      { dateKey: '2026-09-16', time: '17:15', opponent: 'cupertino', home: false, score: [1, 0] },
-      { dateKey: '2026-09-18', time: '17:15', opponent: 'homestead', home: true, score: [3, 0] },
-      { dateKey: '2026-09-21', time: '17:15', opponent: 'los-altos', home: true, score: [0, 2] },
-      { dateKey: '2026-09-23', time: '17:15', opponent: 'prospect', home: false, score: [3, 0] },
-      { dateKey: '2026-09-24', time: '16:45', opponent: 'bella-vista', home: true, score: [3, 0] },
-      // Sep 28 v St. Ignatius left out: "6-0" here (no W/L), 7-0 on St. Ignatius' page (kept above).
-      { dateKey: '2026-09-30', time: '17:15', opponent: 'homestead', home: false, score: [2, 0] },
-      { dateKey: '2026-10-02', time: '16:45', opponent: 'carmel', home: true, score: [2, 0] },
-      { dateKey: '2026-10-05', time: '17:15', opponent: 'saint-francis', home: false, score: [0, 3] },
-      { dateKey: '2026-10-14', time: '15:30', opponent: 'los-altos', home: false, score: [1, 0] },
-      { dateKey: '2026-10-16', time: '16:45', opponent: 'cupertino', home: true, score: [4, 0] },
-      { dateKey: '2026-10-19', time: '16:45', opponent: 'palo-alto', home: false, score: [6, 0] },
-      { dateKey: '2026-10-21', time: '16:45', opponent: 'st-ignatius', home: false, score: [0, 4] },
-      { dateKey: '2026-10-28', time: '16:45', opponent: 'homestead', home: true, score: [2, 2] },
-    ],
-  },
-  // Home Campus. The page scores all 13 of the school's JV games, and MaxPreps agrees on 11. On the other two (at Monta
-  // Vista Sep 10, 4-0 here and 3-0 on MaxPreps; Los Gatos Sep 15, 12-0 here and 7-2 on MaxPreps) si.com agrees with the
-  // page, so ./jv-corrections.ts rescores those MaxPreps rows before the merge and every row here agrees.
-  {
-    school: 'santa-clara',
-    // Home Campus: the list loads by script (admin-ajax.php load_schedule_results_full, level_id 10, year 2026-27).
-    url: 'https://www.schsathletics.com/lower/field-hockey-junior-varsity/schedule-results/',
-    readOn: '2026-11-16',
-    label: 'Santa Clara’s athletics site',
-    games: [
-      { dateKey: '2026-08-24', time: '17:15', opponent: 'homestead', home: false, score: [0, 4] },
-      { dateKey: '2026-08-27', time: '17:15', opponent: 'fremont', home: false, score: [0, 4] },
-      { dateKey: '2026-09-01', time: '17:30', opponent: 'cupertino', home: false, score: [0, 2] },
-      { dateKey: '2026-09-10', time: '17:20', opponent: 'monta-vista', home: false, score: [0, 4] },
-      { dateKey: '2026-09-15', time: '17:20', opponent: 'los-gatos', home: true, score: [0, 12] },
-      { dateKey: '2026-09-17', time: '17:20', opponent: 'mitty', home: false, score: [0, 7] },
-      { dateKey: '2026-09-29', time: '17:20', opponent: 'palo-alto', home: true, score: [2, 2] },
-      // "vs Lynbrook" with no venue; MaxPreps has Lynbrook at Santa Clara too.
-      { dateKey: '2026-10-01', time: '17:20', opponent: 'lynbrook', home: true, score: [0, 1] },
-      { dateKey: '2026-10-06', time: '17:20', opponent: 'monta-vista', home: true, score: [0, 1] },
-      { dateKey: '2026-10-08', time: '17:30', opponent: 'los-gatos', home: false, score: [0, 6] },
-      { dateKey: '2026-10-13', time: '16:45', opponent: 'mitty', home: true, score: [0, 7] },
-      { dateKey: '2026-10-22', time: '16:45', opponent: 'palo-alto', home: false, score: [2, 4] },
-      { dateKey: '2026-10-27', time: '17:30', opponent: 'lynbrook', home: false, score: [1, 7] },
-    ],
-  },
-];
-
-/** This build's school JV sites: field hockey's; none yet for soccer. */
-export const JV_SCHOOL_SITES: readonly JvSchoolSite[] = IS_FIELD_HOCKEY ? FIELD_HOCKEY_JV_SCHOOL_SITES : [];
+/** This build's schools with a freshman results page. */
+export const FRESHMAN_SCHOOL_SITES: readonly JvSchoolSite[] = bySport<readonly JvSchoolSite[]>({
+  'field-hockey': [],
+  soccer: [],
+  basketball: BASKETBALL_FRESHMAN_SCHOOL_SITES,
+  volleyball: [],
+  'val-soccer': [],
+});
 
 /** Rule 2: a school-site game within this many days of a JV game of the pair matches it. */
 export const JV_SCHOOL_SITE_DATE_TOLERANCE_DAYS = 1;
@@ -188,9 +51,10 @@ export const JV_SCHOOL_SITE_PAIR_WINDOW_DAYS = 14;
 export interface JvSchoolSiteResult {
   key: string;
   dateKey: string;
-  dateLocal: string;
-  home: TeamSlug;
-  away: TeamSlug;
+  /** HH:MM; null where no page gives the start. */
+  time: string | null;
+  home: SchoolSiteSide;
+  away: SchoolSiteSide;
   /** Both null for a game the page lists with no score. */
   homeScore: number | null;
   awayScore: number | null;
@@ -198,7 +62,14 @@ export interface JvSchoolSiteResult {
   sites: JvSchoolSite[];
 }
 
-export type JvSchoolSiteUnusedReason = 'pages-disagree' | 'ambiguous' | 'pair-nearby' | 'not-needed';
+/** A side as a result names it: `key` is the registry slug, or an outside school's MaxPreps team id. */
+export interface SchoolSiteSide {
+  key: string;
+  slug: TeamSlug | null;
+  name: string;
+}
+
+export type JvSchoolSiteUnusedReason = 'pages-disagree' | 'ambiguous' | 'pair-nearby' | 'not-needed' | 'outside-opponent';
 
 export interface JvSchoolSiteMergeResult {
   games: Game[];
@@ -209,8 +80,22 @@ export interface JvSchoolSiteMergeResult {
   unused: Array<{ key: string; reason: JvSchoolSiteUnusedReason }>;
 }
 
-function pairKey(a: TeamSlug, b: TeamSlug): string {
+function pairKey(a: string, b: string): string {
   return [a, b].sort().join('~');
+}
+
+const pairOfResult = (r: JvSchoolSiteResult): string => pairKey(r.home.key, r.away.key);
+
+/** A game's pair as a result's is written; null for a game with a side no feed identifies, or two outside schools. */
+function pairOfGame(g: Game): string | null {
+  if (!g.home.slug && !g.away.slug) return null;
+  const [home, away] = [g.home.slug ?? g.home.teamId, g.away.slug ?? g.away.teamId];
+  return home && away ? pairKey(home, away) : null;
+}
+
+function sideNamed(opponent: TeamSlug | OutsideOpponent): SchoolSiteSide {
+  if (typeof opponent !== 'string') return { key: opponent.teamId, slug: null, name: opponent.name };
+  return { key: opponent, slug: opponent, name: getTeamBySlug(opponent)?.shortName ?? opponent };
 }
 
 function outcome(mine: number, theirs: number): Outcome {
@@ -234,13 +119,12 @@ export function schoolSiteResults(sites: readonly JvSchoolSite[] = JV_SCHOOL_SIT
   const disagree = new Set<string>();
   for (const site of sites) {
     for (const g of site.games) {
-      const home = g.home ? site.school : g.opponent;
-      const away = g.home ? g.opponent : site.school;
+      const [home, away] = g.home ? [sideNamed(site.school), sideNamed(g.opponent)] : [sideNamed(g.opponent), sideNamed(site.school)];
       const [mine, theirs] = g.score ?? [null, null];
       const r: JvSchoolSiteResult = {
-        key: `${g.dateKey}:${away}@${home}`,
+        key: `${g.dateKey}:${away.key}@${home.key}`,
         dateKey: g.dateKey,
-        dateLocal: `${g.dateKey}T${g.time}:00`,
+        time: g.time,
         home,
         away,
         homeScore: g.home ? mine : theirs,
@@ -252,6 +136,7 @@ export function schoolSiteResults(sites: readonly JvSchoolSite[] = JV_SCHOOL_SIT
       if (!prev) byKey.set(r.key, r);
       else if (prev.homeScore === r.homeScore && prev.awayScore === r.awayScore && prev.forfeitBy === r.forfeitBy) {
         prev.sites.push(site);
+        prev.time ??= r.time;
       } else disagree.add(r.key);
     }
   }
@@ -263,14 +148,16 @@ function sitesWords(r: JvSchoolSiteResult): string {
 }
 
 /** The sentence under a final a school's page scores differently. */
-function differsNote(_g: Game, r: JvSchoolSiteResult): string {
-  const name = (slug: TeamSlug) => getTeamBySlug(slug)?.shortName ?? slug;
+function differsNote(r: JvSchoolSiteResult): string {
   const [cap, ...rest] = sitesWords(r);
-  return `${cap.toUpperCase()}${rest.join('')} has ${name(r.away)} ${r.awayScore}, ${name(r.home)} ${r.homeScore}; MaxPreps’ score is shown.`;
+  return `${cap.toUpperCase()}${rest.join('')} has ${r.away.name} ${r.awayScore}, ${r.home.name} ${r.homeScore}; MaxPreps’ score is shown.`;
 }
 
+/** Whether the game has the result's visitor as its host. */
+const isFlipped = (g: Game, r: JvSchoolSiteResult): boolean => (g.home.slug ?? g.home.teamId) !== r.home.key;
+
 function scored(g: Game, r: JvSchoolSiteResult & { homeScore: number; awayScore: number }, url: string): Game {
-  const flip = g.home.slug !== r.home;
+  const flip = isFlipped(g, r);
   const homeScore = flip ? r.awayScore : r.homeScore;
   const awayScore = flip ? r.homeScore : r.awayScore;
   const forfeitBy = r.forfeitBy === null ? null : flip ? (r.forfeitBy === 'home' ? 'away' : 'home') : r.forfeitBy;
@@ -296,19 +183,26 @@ function sideOf(slug: TeamSlug, score: number | null, other: number | null): Gam
   return { teamId: team.id, slug, name: team.name, score, result: score === null || other === null ? null : outcome(score, other) };
 }
 
-function addedGame(r: JvSchoolSiteResult, fetchedAt: string): Game {
-  const home = getTeamBySlug(r.home)!;
-  const away = getTeamBySlug(r.away)!;
+type RegistryPairResult = JvSchoolSiteResult & { home: { slug: TeamSlug }; away: { slug: TeamSlug } };
+
+const isRegistryPair = (r: JvSchoolSiteResult): r is RegistryPairResult => r.home.slug !== null && r.away.slug !== null;
+
+/** A game no feed lists, between two registry schools (mergeJvSchoolSites rule 3). */
+function addedGame(r: RegistryPairResult, fetchedAt: string): Game {
+  const home = getTeamBySlug(r.home.slug)!;
+  const away = getTeamBySlug(r.away.slug)!;
+  // A page with no start is listed at noon with the time TBA, as a league schedule's slot is (./jv-official.ts).
+  const dateLocal = `${r.dateKey}T${r.time ?? '12:00'}:00`;
   const hasScore = r.homeScore !== null && r.awayScore !== null;
   return {
-    contestId: `school:${r.sites[0].school}:${r.dateKey}:${r.home === r.sites[0].school ? r.away : r.home}`,
-    dateLocal: r.dateLocal,
-    dateUtc: pacificToUtc(r.dateLocal),
+    contestId: `school:${r.sites[0].school}:${r.dateKey}:${r.home.slug === r.sites[0].school ? r.away.slug : r.home.slug}`,
+    dateLocal,
+    dateUtc: pacificToUtc(dateLocal),
     dateKey: r.dateKey,
     isDateTba: false,
-    isTimeTba: false,
-    home: sideOf(r.home, r.homeScore, r.awayScore),
-    away: sideOf(r.away, r.awayScore, r.homeScore),
+    isTimeTba: r.time === null,
+    home: sideOf(r.home.slug, r.homeScore, r.awayScore),
+    away: sideOf(r.away.slug, r.awayScore, r.homeScore),
     site: 'home',
     // Only past games are added (mergeJvSchoolSites), so one with no score is a played game awaiting it.
     status: hasScore ? 'final' : 'score-pending',
@@ -330,19 +224,21 @@ function addedGame(r: JvSchoolSiteResult, fetchedAt: string): Game {
 }
 
 /**
- * The schools' results merged into the JV games, by the si.com merge's rules (MaxPreps first):
+ * The schools' results merged into the level's games, by the si.com merge's rules (MaxPreps first):
  *   1. a game the two schools' pages both list is used only when they agree;
- *   2. matched to a JV game of the same registry pair within ±1 day, used at most once: a final with another score
- *      keeps its score and the school's is noted beside it; a past game with no score (not postponed) takes the
- *      school's, marked `provenance.scores: 'school-site'` (the †);
- *   3. a game with no JV game of the pair within ±14 days is added (`school:<slug>:<date>:<opponent>`): a final, or,
- *      for a game the page lists as played with no score, a past game with no score (status 'score-pending'). A game
- *      with no score never fills or contradicts one: rule 2 leaves the matched game as it is.
+ *   2. matched to a game of the same two schools within ±1 day, used at most once (where the two meet twice in a day,
+ *      as schools with two freshman teams do, the start must be the same too): a final with another score keeps its
+ *      score and the school's is noted beside it; a past game with no score (not postponed) takes the school's, marked
+ *      `provenance.scores: 'school-site'` (the †);
+ *   3. a game of two registry schools with none of the pair within ±14 days is added (`school:<slug>:<date>:<opponent>`):
+ *      a final, or, for a game the page lists as played with no score, a past game with no score (status
+ *      'score-pending'). A game with no score never fills or contradicts one: rule 2 leaves the matched game as it is.
+ *      A game against a school outside the registry is never added.
  */
 export function mergeJvSchoolSites(input: {
   games: readonly Game[];
   sites?: readonly JvSchoolSite[];
-  /** YYYY-MM-DD, Pacific: the JV file's fetchedAt date. */
+  /** YYYY-MM-DD, Pacific: the level file's fetchedAt date. */
   today: string;
   /** Stamped on an added game's provenance: when the transcription was read. */
   fetchedAt: string;
@@ -353,11 +249,20 @@ export function mergeJvSchoolSites(input: {
   const filled: ContestId[] = [];
   const differs: JvSchoolSiteMergeResult['differs'] = [];
 
+  const meetings = new Map<string, number>();
+  const meetingOf = (g: Game, pair: string) => `${g.dateKey} ${pair}`;
+  for (const g of input.games) {
+    const pair = pairOfGame(g);
+    if (pair) meetings.set(meetingOf(g, pair), (meetings.get(meetingOf(g, pair)) ?? 0) + 1);
+  }
+
   const games = input.games.map((g) => {
-    if (!g.home.slug || !g.away.slug) return g;
-    const key = pairKey(g.home.slug, g.away.slug);
+    const pair = pairOfGame(g);
+    if (!pair) return g;
+    const twiceToday = (meetings.get(meetingOf(g, pair)) ?? 0) > 1;
     const near = results
-      .filter((r) => !used.has(r.key) && pairKey(r.home, r.away) === key)
+      .filter((r) => !used.has(r.key) && pairOfResult(r) === pair)
+      .filter((r) => !twiceToday || g.dateLocal.slice(11, 16) === r.time)
       .map((r) => ({ r, d: Math.abs(dayDiff(g.dateKey, r.dateKey)) }))
       .filter(({ d }) => d <= JV_SCHOOL_SITE_DATE_TOLERANCE_DAYS)
       .sort((a, b) => a.d - b.d);
@@ -375,11 +280,11 @@ export function mergeJvSchoolSites(input: {
       unused.push({ key: r.key, reason: 'not-needed' });
       return g;
     }
-    const flip = g.home.slug !== r.home;
+    const flip = isFlipped(g, r);
     const homeScore = flip ? r.awayScore : r.homeScore;
     const awayScore = flip ? r.homeScore : r.awayScore;
     if (g.status === 'final') {
-      if (g.home.score !== homeScore || g.away.score !== awayScore) differs.push({ contestId: g.contestId, note: differsNote(g, r) });
+      if (g.home.score !== homeScore || g.away.score !== awayScore) differs.push({ contestId: g.contestId, note: differsNote(r) });
       else unused.push({ key: r.key, reason: 'not-needed' });
       return g;
     }
@@ -394,13 +299,13 @@ export function mergeJvSchoolSites(input: {
   const added: Game[] = [];
   for (const r of results) {
     if (used.has(r.key)) continue;
-    const key = pairKey(r.home, r.away);
+    if (!isRegistryPair(r)) {
+      unused.push({ key: r.key, reason: 'outside-opponent' });
+      continue;
+    }
+    const pair = pairOfResult(r);
     const nearby = games.some(
-      (g) =>
-        g.home.slug &&
-        g.away.slug &&
-        pairKey(g.home.slug, g.away.slug) === key &&
-        Math.abs(dayDiff(g.dateKey, r.dateKey)) <= JV_SCHOOL_SITE_PAIR_WINDOW_DAYS,
+      (g) => pairOfGame(g) === pair && Math.abs(dayDiff(g.dateKey, r.dateKey)) <= JV_SCHOOL_SITE_PAIR_WINDOW_DAYS,
     );
     if (nearby || r.dateKey > input.today) {
       unused.push({ key: r.key, reason: nearby ? 'pair-nearby' : 'not-needed' });
