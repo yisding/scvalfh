@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T06:21:33.559Z",
+  "fetchedAt": "2026-12-25T15:12:37.154Z",
   "fixtures": [
     {
       "claims": {
@@ -11329,7 +11329,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/7129181?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/harbor-santa-cruz-vs-north-valley-baptist-santa-clara/12-3-2026/?c=a35cd8ba-821b-49ef-a0cd-24b24d51b0ad",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gam9d3936b5c9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gamf7b3f2503d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -19769,7 +19769,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -26515,7 +26515,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-25T06:21:33.559Z",
+          "builtAt": "2026-12-25T15:12:37.154Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37655,7 +37655,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-25T06:21:33.559Z",
+          "builtAt": "2026-12-25T15:12:37.154Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -41301,7 +41301,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T01:47:23",
+              "maxprepsModifiedOn": "2026-12-25T09:00:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41334,8 +41334,8 @@
             "away": {
               "city": "Pescadero",
               "name": "Pescadero",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 46,
               "slug": "pescadero",
               "teamId": "7480e790-84cc-48ce-bf55-4126dac053f1"
             },
@@ -41348,13 +41348,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T17:00:00",
             "dateUtc": "2026-12-19T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Cruz",
               "name": "Pacific Collegiate",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 74,
               "slug": "pacific-collegiate",
               "teamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a"
             },
@@ -41367,13 +41367,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T01:54:08",
+              "maxprepsModifiedOn": "2026-12-25T10:15:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/pacific-collegiate-santa-cruz-vs-pescadero/12-18-2026/?c=547bf837-a558-43b9-975f-97b26012e341",
@@ -41533,7 +41533,7 @@
               "city": "Santa Cruz",
               "name": "Santa Cruz",
               "result": "W",
-              "score": 72,
+              "score": 73,
               "slug": "santa-cruz",
               "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a"
             },
@@ -41565,7 +41565,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T15:02:34",
+              "maxprepsModifiedOn": "2026-12-25T09:15:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47225,8 +47225,8 @@
             "away": {
               "city": "Sunnyvale",
               "name": "The King’s Academy",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 74,
               "slug": "kings-academy",
               "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9"
             },
@@ -47239,13 +47239,13 @@
             "dateKey": "2026-12-23",
             "dateLocal": "2026-12-23T17:00:00",
             "dateUtc": "2026-12-24T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Clara",
               "name": "Wilcox",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 40,
               "slug": "wilcox",
               "teamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee"
             },
@@ -47258,13 +47258,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T04:58:22",
+              "maxprepsModifiedOn": "2026-12-25T06:23:48",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/kings-academy-sunnyvale-vs-wilcox-santa-clara/12-23-2026/?c=dca9bc9e-96e3-4ef5-8ef3-8c7bd96c3f9d",
@@ -72622,7 +72622,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-25T06:21:33.559Z",
+          "builtAt": "2026-12-25T15:12:37.154Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -72653,7 +72653,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-25T06:21:33.559Z",
+          "builtAt": "2026-12-25T15:12:37.154Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -76344,7 +76344,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-21T13:58:28",
+              "maxprepsModifiedOn": "2026-12-25T13:27:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -83276,7 +83276,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T21:58:23",
+              "maxprepsModifiedOn": "2026-12-25T08:29:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -108286,7 +108286,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-25T06:21:33.559Z",
+          "builtAt": "2026-12-25T15:12:37.154Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -111492,7 +111492,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T17:40:49",
+              "maxprepsModifiedOn": "2026-12-25T08:29:54",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -111505,7 +111505,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/pajaro-valley-high-school-watsonville-ca/game7b4308cc7?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Pajaro Valley High School"
             }
           },
           "ref": "a0757e15-349c-46f9-a18c-acda20a39d67"

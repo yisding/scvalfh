@@ -6,7 +6,7 @@
     "teams": 158,
     "teamsWithStats": 75
   },
-  "fetchedAt": "2026-12-25T06:26:24.527Z",
+  "fetchedAt": "2026-12-25T15:17:26.048Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -24,7 +24,7 @@
   "teams": [
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "ca2e09fb-980d-4d6e-930a-44fc794e40c8",
@@ -581,7 +581,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "738a2432-7acb-4ad6-b041-115ec0f331c2",
       "name": "Homestead",
@@ -602,7 +602,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "23889b2a-a60c-48dc-b7d8-b67318a508ae",
@@ -3584,7 +3584,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "a381fcd3-dffe-460f-b0a8-f37b6ed00c7f",
@@ -4514,7 +4514,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8ff5a211-5896-4289-9596-760a8179c34d",
       "name": "Milpitas",
@@ -4535,7 +4535,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "cc4ab298-42c6-4e86-a2a6-013ae9db665c",
@@ -5248,7 +5248,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
       "name": "Palo Alto",
@@ -5269,7 +5269,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "70230df5-3f54-4158-95bc-769df9d15537",
@@ -5808,7 +5808,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1e9ee7b2-f36f-4d15-bca3-561c4b3b0fca",
@@ -8262,7 +8262,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0279f2de-d5ce-484d-b210-2286ded42058",
       "name": "Los Altos",
@@ -8283,7 +8283,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "00571397-b698-4005-9ace-0e83e2ebe78f",
@@ -10224,7 +10224,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
       "name": "Monta Vista",
@@ -10245,7 +10245,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "59f9e33d-6513-40b6-ba7e-0283ebf63a37",
@@ -12333,7 +12333,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
       "name": "Saratoga",
@@ -12354,7 +12354,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee",
       "name": "Wilcox",
@@ -12375,7 +12375,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "b62a4107-a1b6-466d-88f8-c49530534da7",
@@ -12984,7 +12984,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "554a6e7c-06b6-473a-9461-9f155294d249",
       "name": "Evergreen Valley",
@@ -13005,7 +13005,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "53c6c574-ba03-4e9b-988d-18ecd5337588",
@@ -15156,7 +15156,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "dd1fc5bd-c075-4fe3-86dc-70112b7e6217",
       "name": "Pioneer",
@@ -15177,7 +15177,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fa386930-cf18-4a7d-8b90-1dbddfd399da",
       "name": "Santa Teresa",
@@ -15198,7 +15198,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
       "name": "Westmont",
@@ -15219,7 +15219,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "07955867-db6d-44f7-8966-4b58a1f9fb45",
@@ -16497,7 +16497,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "27328c93-e4d5-4d6d-982c-aacd25ca46bc",
@@ -17576,7 +17576,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6",
       "name": "Independence",
@@ -17597,7 +17597,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "00486712-aace-4c3c-b16a-50397c431948",
@@ -19830,7 +19830,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "151d2d20-3cb2-432b-9914-439baea3a63b",
@@ -21575,7 +21575,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "30d65e43-1478-45b5-90de-fd69689344f8",
       "name": "Silver Creek",
@@ -21596,7 +21596,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
       "name": "Ann Sobrato",
@@ -21617,7 +21617,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
       "name": "Gilroy",
@@ -21638,7 +21638,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "23723b27-4092-4f9b-8f32-892896c67a84",
       "name": "Lincoln",
@@ -21659,7 +21659,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4763ac5f-78ea-4af0-beca-4a26bd17f7ad",
@@ -22380,7 +22380,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1827dc2d-4cfe-46a7-a562-6fd0451b715c",
@@ -22913,7 +22913,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "00571397-b698-4005-9ace-0e83e2ebe78f",
@@ -24084,7 +24084,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f",
       "name": "Prospect",
@@ -24105,7 +24105,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1827dc2d-4cfe-46a7-a562-6fd0451b715c",
@@ -25807,7 +25807,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8c56113f-9229-43a2-a56e-4f8443494857",
       "name": "Del Mar",
@@ -25828,7 +25828,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aa94942a-3659-42ea-8c1a-463de8693f1f",
       "name": "Gunderson",
@@ -25849,7 +25849,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0fce34f-ad2a-43af-9d22-3672ae34f237",
       "name": "James Lick",
@@ -25870,7 +25870,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "e6c54b41-b14e-4d49-b6f8-6658981527d3",
@@ -26040,7 +26040,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "7152b514-2886-4654-9b68-eb1a2443ff71",
@@ -26458,7 +26458,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "63788746-c9f5-4b24-964a-32c083a653a2",
@@ -27171,7 +27171,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
       "name": "Archbishop Mitty",
@@ -27192,7 +27192,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
       "name": "Archbishop Riordan",
@@ -27213,7 +27213,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
       "name": "Bellarmine College Prep",
@@ -27234,7 +27234,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "16e16363-66d8-45af-b777-7820b3256850",
       "name": "Junípero Serra",
@@ -27255,7 +27255,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "5ffd842a-568c-4c18-ba81-4da4443fdeea",
@@ -28135,7 +28135,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "28bf2b77-d063-409d-b59b-fe935535a66f",
@@ -30317,7 +30317,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
       "name": "St. Ignatius",
@@ -30338,7 +30338,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8a8c04d2-5606-44cf-9993-34db55474240",
       "name": "Valley Christian",
@@ -30359,7 +30359,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939",
       "name": "Crystal Springs Uplands",
@@ -30380,7 +30380,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aabdd1c5-8378-485d-91d3-75827048bf70",
       "name": "Eastside College Prep",
@@ -30401,7 +30401,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0712bbeb-ed36-45fb-a5de-ef471116be86",
@@ -32506,7 +32506,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4e37e5f4-4374-470d-abd4-6d3fab95b019",
@@ -33096,7 +33096,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1844c022-7e52-47d5-abf7-dc421eb827e0",
@@ -36002,7 +36002,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "3fc5b6df-558f-4592-92d9-86711259a6a6",
@@ -37639,7 +37639,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "19b68497-d436-4dca-a305-add5dd1026cb",
@@ -40473,7 +40473,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1f7c8093-617f-4a04-8bae-15c3647ada67",
@@ -41082,7 +41082,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9",
       "name": "Aragon",
@@ -41103,7 +41103,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "42d8645f-fbb6-4be3-8e8f-c1e1586840c5",
@@ -44084,7 +44084,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb",
       "name": "Carlmont",
@@ -44105,7 +44105,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
       "name": "Half Moon Bay",
@@ -44126,7 +44126,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6",
       "name": "Hillsdale",
@@ -44147,7 +44147,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
       "name": "Menlo-Atherton",
@@ -44168,7 +44168,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1",
       "name": "Sequoia",
@@ -44189,7 +44189,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a35649f4-23d3-4986-bf27-8b517521d021",
       "name": "Woodside",
@@ -44210,7 +44210,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0ac01de9-ba00-4fcf-8492-1864cb6fa6d1",
@@ -46522,7 +46522,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189",
       "name": "El Camino",
@@ -46543,7 +46543,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a",
       "name": "Jefferson",
@@ -46564,7 +46564,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "34c29eed-ed0c-4ca4-bd39-dc2b42f2c4d6",
@@ -48309,7 +48309,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1057e178-015b-4b6a-9218-e19ba270afbe",
@@ -49636,7 +49636,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "161dd941-b96b-4906-a2b5-1a2622cbeac6",
@@ -50149,7 +50149,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34",
       "name": "Terra Nova",
@@ -50170,7 +50170,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "437e1ae9-bf87-4c46-b06f-84f9803ce670",
@@ -52512,7 +52512,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "01565713-341b-4b88-9057-e30616de7924",
@@ -54955,7 +54955,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4a619c01-752c-4abd-9b02-753159e91c95",
@@ -55592,7 +55592,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0b4a30e7-158c-4662-9402-4879b4d5607d",
@@ -56875,7 +56875,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "8cde47bc-c5ed-483e-beac-b003ea985127",
@@ -57380,7 +57380,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "082a2c54-1180-48a2-bc8a-fb558ca05995",
@@ -58854,7 +58854,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "07955867-db6d-44f7-8966-4b58a1f9fb45",
@@ -61258,7 +61258,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "91994f1e-57af-4fda-9fe0-45c923078af6",
       "name": "Carmel",
@@ -61279,7 +61279,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0e04a26b-ecd2-458e-9166-698199f0d883",
@@ -63347,7 +63347,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
       "name": "Monterey",
@@ -63368,7 +63368,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "24e9c9a3-0568-4ab4-977f-4467f9ef4ae8",
@@ -65728,7 +65728,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
       "name": "Palma",
@@ -65749,7 +65749,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4",
       "name": "Salinas",
@@ -65770,7 +65770,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "10250066-c487-4854-a796-5ddc2bf378ca",
@@ -68102,7 +68102,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "453af79c-e8ee-46bd-815b-cb4512836e1a",
@@ -71164,7 +71164,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a474e593-af4b-4140-92d5-ec9221920834",
       "name": "Marina",
@@ -71185,7 +71185,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0e588f98-ea53-4ba7-9123-c3f7858246dd",
@@ -73401,7 +73401,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34",
       "name": "North Salinas",
@@ -73422,7 +73422,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "df328832-de09-4e7a-b24a-aff523ff6aa5",
       "name": "Rancho San Juan",
@@ -73443,7 +73443,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "24e9c9a3-0568-4ab4-977f-4467f9ef4ae8",
@@ -74586,7 +74586,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0e7ecbdf-b39b-45b9-97cb-c888c5e6df18",
@@ -76338,7 +76338,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "c7b0a3c5-a352-4881-8c2a-444d46daf7b4",
@@ -76934,7 +76934,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "783e6de8-bd47-447c-9a87-3923e84f99e0",
       "name": "Everett Alvarez",
@@ -76955,7 +76955,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2",
       "name": "Gonzales",
@@ -76976,7 +76976,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "2e0f3020-e4d0-4aa8-87f4-2c94dab0fff6",
@@ -77441,7 +77441,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8",
       "name": "King City",
@@ -77462,7 +77462,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "03d12475-a2f6-44c3-9332-0f682de3a31f",
       "name": "North Monterey County",
@@ -77483,7 +77483,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d",
       "name": "Pajaro Valley",
@@ -77504,7 +77504,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "3e2b9f7a-d7dc-4045-9ebf-e026b48fea1e",
@@ -78104,6 +78104,7 @@
               "name": "Trenton Borck"
             }
           ],
+          "reader": 2,
           "rowKey": "74d4aac7",
           "tracked": {
             "field": [
@@ -78888,8 +78889,8 @@
                 "rebounds": 1
               },
               "goalkeeping": null,
-              "jersey": "32",
-              "name": "C. Zhou"
+              "jersey": "15",
+              "name": "Charles Zhou"
             },
             {
               "field": {
@@ -78899,9 +78900,10 @@
               },
               "goalkeeping": null,
               "jersey": "4",
-              "name": "W. Munoz"
+              "name": "William Munoz"
             }
           ],
+          "reader": 2,
           "rowKey": "1f608d08",
           "tracked": {
             "field": [
@@ -78923,10 +78925,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "C. Zhou has stats but is not on the MaxPreps roster",
-            "W. Munoz has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         }
       ],
       "lastUpdated": "2026-12-24T09:48:12",
@@ -79464,7 +79463,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4",
       "name": "Stevenson",
@@ -79485,7 +79484,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "340cc25b-8dce-4532-a929-4b8358283933",
       "name": "Anzar",
@@ -79506,7 +79505,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7fc8780b-014e-4870-a43f-e2f444a853bc",
       "name": "Monterey Bay Academy",
@@ -79527,7 +79526,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a",
       "name": "Pacific Collegiate",
@@ -79548,7 +79547,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "6ea97e33-32f0-4650-a53f-4df5a78424cf",
@@ -80159,7 +80158,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2c2fa8ba-a22b-4979-bfa9-0321cae496cd",
       "name": "Ceiba College Preparatory Academy",
@@ -80180,7 +80179,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7183d93f-3632-41bb-8d10-f158f2eb0889",
       "name": "Chartwell",
@@ -80201,7 +80200,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "088e6def-4977-42da-91ba-695cc0f5eb4f",
@@ -80906,7 +80905,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "26f0097c-22b7-4836-820d-1208b38022d5",
@@ -81052,6 +81051,7 @@
               "name": "Josh Kosmont"
             }
           ],
+          "reader": 2,
           "rowKey": "08ab0150",
           "tracked": {
             "field": [
@@ -81206,7 +81206,7 @@
               },
               "goalkeeping": null,
               "jersey": "14",
-              "name": "A. Lane"
+              "name": "Ace Lane"
             },
             {
               "field": {
@@ -81228,9 +81228,10 @@
               },
               "goalkeeping": null,
               "jersey": "5",
-              "name": "J. Kosmont"
+              "name": "Josh Kosmont"
             }
           ],
+          "reader": 2,
           "rowKey": "f46d5d66",
           "tracked": {
             "field": [
@@ -81252,10 +81253,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "A. Lane has stats but is not on the MaxPreps roster",
-            "J. Kosmont has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "8735e2be-6dc0-4998-91fe-0df6b074b5f4",
@@ -81381,6 +81379,7 @@
               "name": "Ace Lane"
             }
           ],
+          "reader": 2,
           "rowKey": "e0258175",
           "tracked": {
             "field": [
@@ -81560,6 +81559,7 @@
               "name": "Josh Kosmont"
             }
           ],
+          "reader": 2,
           "rowKey": "23835f1b",
           "tracked": {
             "field": [
@@ -81873,7 +81873,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "d73d77aa-1edd-4be4-bd0a-6fcadd5e2973",
@@ -81943,6 +81943,7 @@
               "name": "Andrew Su"
             }
           ],
+          "reader": 2,
           "rowKey": "c7e2721f",
           "tracked": {
             "field": [
@@ -82212,7 +82213,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "208ac51c-3ef5-4683-bdb7-6cafc10ed734",
@@ -82300,6 +82301,7 @@
               "name": "Danny Duarte"
             }
           ],
+          "reader": 2,
           "rowKey": "af02e6b3",
           "tracked": {
             "field": [
@@ -82416,6 +82418,7 @@
               "name": "Oliver Primmer"
             }
           ],
+          "reader": 2,
           "rowKey": "c5ba2313",
           "tracked": {
             "field": [
@@ -82534,6 +82537,7 @@
               "name": "Rylan Wong"
             }
           ],
+          "reader": 2,
           "rowKey": "200d334b",
           "tracked": {
             "field": [
@@ -82649,6 +82653,7 @@
               "name": "Sean Baraan Jr"
             }
           ],
+          "reader": 2,
           "rowKey": "b024855d",
           "tracked": {
             "field": [
@@ -82752,6 +82757,7 @@
               "name": "Danny Duarte"
             }
           ],
+          "reader": 2,
           "rowKey": "75e16b24",
           "tracked": {
             "field": [
@@ -82858,6 +82864,7 @@
               "name": "Danny Duarte"
             }
           ],
+          "reader": 2,
           "rowKey": "9e03ebe5",
           "tracked": {
             "field": [
@@ -82905,16 +82912,6 @@
             },
             {
               "field": {
-                "defensiveRebounds": 2,
-                "rebounds": 2,
-                "steals": 1
-              },
-              "goalkeeping": null,
-              "jersey": "2",
-              "name": "Jacob Javier"
-            },
-            {
-              "field": {
                 "assists": 2,
                 "defensiveRebounds": 2,
                 "rebounds": 2,
@@ -82946,6 +82943,7 @@
               "name": "Rylan Wong"
             }
           ],
+          "reader": 2,
           "rowKey": "1c4ea0ca",
           "tracked": {
             "field": [
@@ -83044,6 +83042,7 @@
               "name": "Oliver Primmer"
             }
           ],
+          "reader": 2,
           "rowKey": "5faf5eea",
           "tracked": {
             "field": [
@@ -83430,7 +83429,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
       "name": "Summit Shasta",
@@ -83451,7 +83450,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0826446e-0135-4aba-8bc2-f9442a43d747",
@@ -83718,6 +83717,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "1faa8a7a",
           "tracked": {
             "field": [
@@ -84005,6 +84005,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "a363560f",
           "tracked": {
             "field": [
@@ -84285,6 +84286,7 @@
               "name": "Luke Harris"
             }
           ],
+          "reader": 2,
           "rowKey": "960d27be",
           "tracked": {
             "field": [
@@ -84536,6 +84538,7 @@
               "name": "Mathias Tuttle"
             }
           ],
+          "reader": 2,
           "rowKey": "cec24136",
           "tracked": {
             "field": [
@@ -84837,6 +84840,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "0c822675",
           "tracked": {
             "field": [
@@ -85128,6 +85132,7 @@
               "name": "Seth Corr"
             }
           ],
+          "reader": 2,
           "rowKey": "62d27ffb",
           "tracked": {
             "field": [
@@ -85384,6 +85389,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "ef619496",
           "tracked": {
             "field": [
@@ -85685,6 +85691,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "72237708",
           "tracked": {
             "field": [
@@ -85992,6 +85999,7 @@
               "name": "Seth Corr"
             }
           ],
+          "reader": 2,
           "rowKey": "44c4a0dd",
           "tracked": {
             "field": [
@@ -86243,6 +86251,7 @@
               "name": "Kolbe Bowdish"
             }
           ],
+          "reader": 2,
           "rowKey": "c2707a24",
           "tracked": {
             "field": [
@@ -86702,7 +86711,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6934218c-981b-42db-97e7-887e6ea8457d",
       "name": "BASIS Independent Silicon Valley",
@@ -86723,7 +86732,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "164cd9e8-eb09-41f3-8a90-7cb42d11253d",
@@ -86877,6 +86886,7 @@
               "name": "Josiah Cabana"
             }
           ],
+          "reader": 2,
           "rowKey": "bb82d632",
           "tracked": {
             "field": [
@@ -87101,6 +87111,7 @@
               "name": "Ammanuel Seyoum"
             }
           ],
+          "reader": 2,
           "rowKey": "6ef39921",
           "tracked": {
             "field": [
@@ -87283,6 +87294,7 @@
               "name": "Ammanuel Seyoum"
             }
           ],
+          "reader": 2,
           "rowKey": "0e709970",
           "tracked": {
             "field": [
@@ -87506,6 +87518,7 @@
               "name": "Arman Malek"
             }
           ],
+          "reader": 2,
           "rowKey": "ff4548b3",
           "tracked": {
             "field": [
@@ -87753,6 +87766,7 @@
               "name": "Arman Malek"
             }
           ],
+          "reader": 2,
           "rowKey": "f4f923f2",
           "tracked": {
             "field": [
@@ -87991,6 +88005,7 @@
               "name": "Arman Malek"
             }
           ],
+          "reader": 2,
           "rowKey": "9b942e9b",
           "tracked": {
             "field": [
@@ -88225,6 +88240,7 @@
               "name": "Ammanuel Seyoum"
             }
           ],
+          "reader": 2,
           "rowKey": "1df1bdf8",
           "tracked": {
             "field": [
@@ -88735,11 +88751,23 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "29b99a4b-701e-454b-a718-954520fcbbb7",
           "players": [
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 1,
+                "points": 2,
+                "rebounds": 10,
+                "steals": 2
+              },
+              "goalkeeping": null,
+              "jersey": "32",
+              "name": "Charlie Barragan"
+            },
             {
               "field": {
                 "points": 6,
@@ -88761,18 +88789,6 @@
               "goalkeeping": null,
               "jersey": "14",
               "name": "Samuel Rey Salazar"
-            },
-            {
-              "field": {
-                "assists": 1,
-                "blocks": 1,
-                "points": 2,
-                "rebounds": 10,
-                "steals": 2
-              },
-              "goalkeeping": null,
-              "jersey": "32",
-              "name": "Charlie Barragan"
             },
             {
               "field": {
@@ -88891,6 +88907,7 @@
               "name": "Yael Becerril"
             }
           ],
+          "reader": 2,
           "rowKey": "cd171cfe",
           "tracked": {
             "field": [
@@ -89021,6 +89038,7 @@
               "name": "Victor Hernandez"
             }
           ],
+          "reader": 2,
           "rowKey": "20bdf99f",
           "tracked": {
             "field": [
@@ -89163,6 +89181,7 @@
               "name": "Victor Hernandez"
             }
           ],
+          "reader": 2,
           "rowKey": "92401ffb",
           "tracked": {
             "field": [
@@ -89282,6 +89301,7 @@
               "name": "Victor Hernandez"
             }
           ],
+          "reader": 2,
           "rowKey": "7a3088aa",
           "tracked": {
             "field": [
@@ -89409,6 +89429,7 @@
               "name": "Yael Becerril"
             }
           ],
+          "reader": 2,
           "rowKey": "213ab183",
           "tracked": {
             "field": [
@@ -89522,6 +89543,7 @@
               "name": "Victor Hernandez"
             }
           ],
+          "reader": 2,
           "rowKey": "3fe5ecf7",
           "tracked": {
             "field": [
@@ -89660,6 +89682,7 @@
               "name": "Yael Becerril"
             }
           ],
+          "reader": 2,
           "rowKey": "34f05b41",
           "tracked": {
             "field": [
@@ -90123,7 +90146,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4763ac5f-78ea-4af0-beca-4a26bd17f7ad",
@@ -90382,6 +90405,7 @@
               "name": "Gregory Vargara-Perez"
             }
           ],
+          "reader": 2,
           "rowKey": "4ea8e450",
           "tracked": {
             "field": [
@@ -90674,6 +90698,7 @@
               "name": "Lewis-D'Angelo Delgado"
             }
           ],
+          "reader": 2,
           "rowKey": "bb0285dc",
           "tracked": {
             "field": [
@@ -90931,6 +90956,7 @@
               "name": "Sebastian Ibanez"
             }
           ],
+          "reader": 2,
           "rowKey": "02cef495",
           "tracked": {
             "field": [
@@ -91220,9 +91246,10 @@
               },
               "goalkeeping": null,
               "jersey": "23",
-              "name": "L. Delgado"
+              "name": "Lewis-D'Angelo Delgado"
             }
           ],
+          "reader": 2,
           "rowKey": "88c0a970",
           "tracked": {
             "field": [
@@ -91244,9 +91271,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "L. Delgado has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "f7040f96-a3bc-4363-a45a-567cf39c65a0",
@@ -91505,6 +91530,7 @@
               "name": "Gregory Vargara-Perez"
             }
           ],
+          "reader": 2,
           "rowKey": "27f39752",
           "tracked": {
             "field": [
@@ -91964,7 +91990,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e",
       "name": "The Nueva School",
@@ -91985,7 +92011,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "847bfd13-6e4f-4e24-a4e7-359ddefde51f",
@@ -92115,6 +92141,7 @@
               "name": "Pierre Filfili"
             }
           ],
+          "reader": 2,
           "rowKey": "6e64d388",
           "tracked": {
             "field": [
@@ -92266,6 +92293,7 @@
               "name": "Pierre Filfili"
             }
           ],
+          "reader": 2,
           "rowKey": "82853e13",
           "tracked": {
             "field": [
@@ -92519,7 +92547,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5a1f56a0-bb6d-40b1-9965-fb377989ed00",
       "name": "North Valley Baptist",
@@ -92540,57 +92568,108 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "19cfdeff-c42f-4107-9dde-76e3f8505a6e",
           "players": [
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 11,
+                "fieldGoalsMade": 3,
+                "points": 7,
+                "threePointAttempts": 5,
+                "threePointsMade": 1
+              },
               "goalkeeping": null,
               "jersey": null,
               "name": "Gabe Manyak"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 5,
+                "fieldGoalsMade": 4,
+                "points": 11,
+                "threePointAttempts": 4,
+                "threePointsMade": 3
+              },
               "goalkeeping": null,
               "jersey": "0",
               "name": "Atish Ramani"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 1,
+                "freeThrowsMade": 1,
+                "points": 3
+              },
               "goalkeeping": null,
               "jersey": "35",
               "name": "Josh Bernstein"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 13,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 2,
+                "points": 11,
+                "threePointAttempts": 5,
+                "threePointsMade": 1
+              },
               "goalkeeping": null,
               "jersey": "14",
               "name": "Matt Ma"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 0,
+                "points": 4,
+                "threePointAttempts": 2,
+                "threePointsMade": 0
+              },
               "goalkeeping": null,
               "jersey": null,
               "name": "Kai Corricello"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalsMade": 11,
+                "points": 25,
+                "threePointsMade": 3
+              },
               "goalkeeping": null,
               "jersey": "3",
               "name": "Eshaan Katar"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 1,
+                "points": 2
+              },
               "goalkeeping": null,
               "jersey": "20",
               "name": "Leo Wuellner"
             }
           ],
+          "reader": 2,
           "rowKey": "04c6003e",
           "tracked": {
-            "field": [],
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts"
+            ],
             "goalkeeping": []
           },
           "warnings": []
@@ -92657,6 +92736,7 @@
               "name": "Eshaan Katar"
             }
           ],
+          "reader": 2,
           "rowKey": "7f45ed3f",
           "tracked": {
             "field": [
@@ -92734,6 +92814,7 @@
               "name": "Eshaan Katar"
             }
           ],
+          "reader": 2,
           "rowKey": "e449ce50",
           "tracked": {
             "field": [
@@ -92754,17 +92835,8 @@
           "players": [
             {
               "field": {
-                "fieldGoalsMade": 2,
-                "points": 4
-              },
-              "goalkeeping": null,
-              "jersey": "13",
-              "name": "Kieran Callahan"
-            },
-            {
-              "field": {
-                "fieldGoalsMade": 4,
-                "points": 9,
+                "fieldGoalsMade": 6,
+                "points": 13,
                 "threePointsMade": 1
               },
               "goalkeeping": null,
@@ -92791,9 +92863,9 @@
             },
             {
               "field": {
-                "fieldGoalsMade": 6,
-                "freeThrowsMade": 2,
-                "points": 16,
+                "fieldGoalsMade": 10,
+                "freeThrowsMade": 3,
+                "points": 25,
                 "threePointsMade": 2
               },
               "goalkeeping": null,
@@ -92802,8 +92874,8 @@
             },
             {
               "field": {
-                "fieldGoalsMade": 2,
-                "points": 4
+                "freeThrowsMade": 1,
+                "points": 1
               },
               "goalkeeping": null,
               "jersey": null,
@@ -92811,9 +92883,9 @@
             },
             {
               "field": {
-                "fieldGoalsMade": 4,
-                "freeThrowsMade": 1,
-                "points": 9
+                "fieldGoalsMade": 6,
+                "freeThrowsMade": 3,
+                "points": 15
               },
               "goalkeeping": null,
               "jersey": null,
@@ -92822,8 +92894,8 @@
             {
               "field": {
                 "fieldGoalsMade": 12,
-                "freeThrowsMade": 2,
-                "points": 29,
+                "freeThrowsMade": 1,
+                "points": 28,
                 "threePointsMade": 3
               },
               "goalkeeping": null,
@@ -92840,6 +92912,7 @@
               "name": "Leo Wuellner"
             }
           ],
+          "reader": 2,
           "rowKey": "eb6dc98f",
           "tracked": {
             "field": [
@@ -92850,7 +92923,11 @@
             ],
             "goalkeeping": []
           },
-          "warnings": []
+          "warnings": [
+            "player points: players add up to 94, above MaxPreps' team total of 83; both as published",
+            "player fieldGoalsMade: players add up to 40, above MaxPreps' team total of 36; both as published",
+            "player freeThrowsMade: players add up to 8, above MaxPreps' team total of 5; both as published"
+          ]
         },
         {
           "contestId": "9b281516-7fd5-490a-8e78-ea9d61474534",
@@ -92925,6 +93002,7 @@
               "name": "Eshaan Katar"
             }
           ],
+          "reader": 2,
           "rowKey": "bc3899a7",
           "tracked": {
             "field": [
@@ -93007,6 +93085,7 @@
               "name": "Leo Wuellner"
             }
           ],
+          "reader": 2,
           "rowKey": "4270c0a3",
           "tracked": {
             "field": [
@@ -93324,7 +93403,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "3445256e-23d5-4243-b1e3-c622e17152f5",
@@ -93470,6 +93549,7 @@
               "name": "Malakai Ofakineiafu"
             }
           ],
+          "reader": 2,
           "rowKey": "4a88beb0",
           "tracked": {
             "field": [
@@ -93605,6 +93685,7 @@
               "name": "Malakai Ofakineiafu"
             }
           ],
+          "reader": 2,
           "rowKey": "350dbecb",
           "tracked": {
             "field": [
@@ -93916,7 +93997,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fdc893f7-899d-4fef-87c7-225a20013de7",
       "name": "Summit Preparatory",
@@ -93937,7 +94018,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "20821a09-3ac8-4ca3-8717-2d83b3172e5a",
@@ -94050,6 +94131,7 @@
               "name": "Adolfo Escobar"
             }
           ],
+          "reader": 2,
           "rowKey": "338ab75f",
           "tracked": {
             "field": [
@@ -94090,7 +94172,7 @@
               },
               "goalkeeping": null,
               "jersey": "1",
-              "name": "N. Jung"
+              "name": "Noah Jung"
             },
             {
               "field": {
@@ -94103,7 +94185,7 @@
               },
               "goalkeeping": null,
               "jersey": "5",
-              "name": "K. Li"
+              "name": "Kevin Li"
             },
             {
               "field": {
@@ -94119,7 +94201,7 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "O. Ali"
+              "name": "Omar Ali"
             },
             {
               "field": {
@@ -94136,7 +94218,7 @@
               },
               "goalkeeping": null,
               "jersey": "13",
-              "name": "B. Lin"
+              "name": "Benjamin Lin"
             },
             {
               "field": {
@@ -94155,7 +94237,7 @@
               },
               "goalkeeping": null,
               "jersey": "24",
-              "name": "K. Orth"
+              "name": "Kelly Orth"
             },
             {
               "field": {
@@ -94172,7 +94254,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "O. Saw"
+              "name": "Oxygen Saw"
             },
             {
               "field": {
@@ -94183,9 +94265,10 @@
               },
               "goalkeeping": null,
               "jersey": "34",
-              "name": "M. Harward"
+              "name": "Max Harward"
             }
           ],
+          "reader": 2,
           "rowKey": "a75f19c1",
           "tracked": {
             "field": [
@@ -94205,15 +94288,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "N. Jung has stats but is not on the MaxPreps roster",
-            "K. Li has stats but is not on the MaxPreps roster",
-            "O. Ali has stats but is not on the MaxPreps roster",
-            "B. Lin has stats but is not on the MaxPreps roster",
-            "K. Orth has stats but is not on the MaxPreps roster",
-            "O. Saw has stats but is not on the MaxPreps roster",
-            "M. Harward has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "68fff2c5-e594-45a7-94ed-94f4e712a77b",
@@ -94230,7 +94305,7 @@
               },
               "goalkeeping": null,
               "jersey": "5",
-              "name": "K. Li"
+              "name": "Kevin Li"
             },
             {
               "field": {
@@ -94247,7 +94322,7 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "O. Ali"
+              "name": "Omar Ali"
             },
             {
               "field": {
@@ -94266,7 +94341,7 @@
               },
               "goalkeeping": null,
               "jersey": "13",
-              "name": "B. Lin"
+              "name": "Benjamin Lin"
             },
             {
               "field": {
@@ -94285,7 +94360,7 @@
               },
               "goalkeeping": null,
               "jersey": "24",
-              "name": "K. Orth"
+              "name": "Kelly Orth"
             },
             {
               "field": {
@@ -94302,7 +94377,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "O. Saw"
+              "name": "Oxygen Saw"
             },
             {
               "field": {
@@ -94317,6 +94392,7 @@
               "name": "Caleb Chu"
             }
           ],
+          "reader": 2,
           "rowKey": "7a609b40",
           "tracked": {
             "field": [
@@ -94336,13 +94412,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "K. Li has stats but is not on the MaxPreps roster",
-            "O. Ali has stats but is not on the MaxPreps roster",
-            "B. Lin has stats but is not on the MaxPreps roster",
-            "K. Orth has stats but is not on the MaxPreps roster",
-            "O. Saw has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "7eb30f06-d01d-4582-8aa2-c427065c3475",
@@ -94366,7 +94436,7 @@
               },
               "goalkeeping": null,
               "jersey": "1",
-              "name": "N. Jung"
+              "name": "Noah Jung"
             },
             {
               "field": {
@@ -94383,7 +94453,7 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "O. Ali"
+              "name": "Omar Ali"
             },
             {
               "field": {
@@ -94403,7 +94473,7 @@
               },
               "goalkeeping": null,
               "jersey": "13",
-              "name": "B. Lin"
+              "name": "Benjamin Lin"
             },
             {
               "field": {
@@ -94422,7 +94492,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "O. Saw"
+              "name": "Oxygen Saw"
             },
             {
               "field": {
@@ -94430,7 +94500,7 @@
               },
               "goalkeeping": null,
               "jersey": "5",
-              "name": "K. Li"
+              "name": "Kevin Li"
             },
             {
               "field": {
@@ -94440,7 +94510,7 @@
               },
               "goalkeeping": null,
               "jersey": "11",
-              "name": "A. Escobar"
+              "name": "Adolfo Escobar"
             },
             {
               "field": {
@@ -94451,9 +94521,10 @@
               },
               "goalkeeping": null,
               "jersey": "34",
-              "name": "M. Harward"
+              "name": "Max Harward"
             }
           ],
+          "reader": 2,
           "rowKey": "d19f18d1",
           "tracked": {
             "field": [
@@ -94474,15 +94545,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "N. Jung has stats but is not on the MaxPreps roster",
-            "O. Ali has stats but is not on the MaxPreps roster",
-            "B. Lin has stats but is not on the MaxPreps roster",
-            "O. Saw has stats but is not on the MaxPreps roster",
-            "K. Li has stats but is not on the MaxPreps roster",
-            "A. Escobar has stats but is not on the MaxPreps roster",
-            "M. Harward has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "9896f7b2-c113-4acd-b256-88b0af505439",
@@ -94502,7 +94565,7 @@
               },
               "goalkeeping": null,
               "jersey": "1",
-              "name": "N. Jung"
+              "name": "Noah Jung"
             },
             {
               "field": {
@@ -94520,7 +94583,7 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "O. Ali"
+              "name": "Omar Ali"
             },
             {
               "field": {
@@ -94539,7 +94602,7 @@
               },
               "goalkeeping": null,
               "jersey": "13",
-              "name": "B. Lin"
+              "name": "Benjamin Lin"
             },
             {
               "field": {
@@ -94556,7 +94619,7 @@
               },
               "goalkeeping": null,
               "jersey": "24",
-              "name": "K. Orth"
+              "name": "Kelly Orth"
             },
             {
               "field": {
@@ -94571,7 +94634,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "O. Saw"
+              "name": "Oxygen Saw"
             },
             {
               "field": {
@@ -94581,9 +94644,10 @@
               },
               "goalkeeping": null,
               "jersey": "34",
-              "name": "M. Harward"
+              "name": "Max Harward"
             }
           ],
+          "reader": 2,
           "rowKey": "a8a96efc",
           "tracked": {
             "field": [
@@ -94603,14 +94667,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "N. Jung has stats but is not on the MaxPreps roster",
-            "O. Ali has stats but is not on the MaxPreps roster",
-            "B. Lin has stats but is not on the MaxPreps roster",
-            "K. Orth has stats but is not on the MaxPreps roster",
-            "O. Saw has stats but is not on the MaxPreps roster",
-            "M. Harward has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         },
         {
           "contestId": "af5af723-4ac0-4fc1-ba87-9bb5b5d640e2",
@@ -94626,7 +94683,7 @@
               },
               "goalkeeping": null,
               "jersey": "5",
-              "name": "K. Li"
+              "name": "Kevin Li"
             },
             {
               "field": {
@@ -94645,7 +94702,7 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "O. Ali"
+              "name": "Omar Ali"
             },
             {
               "field": {
@@ -94658,7 +94715,7 @@
               },
               "goalkeeping": null,
               "jersey": "11",
-              "name": "A. Escobar"
+              "name": "Adolfo Escobar"
             },
             {
               "field": {
@@ -94678,7 +94735,7 @@
               },
               "goalkeeping": null,
               "jersey": "13",
-              "name": "B. Lin"
+              "name": "Benjamin Lin"
             },
             {
               "field": {
@@ -94698,7 +94755,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "O. Saw"
+              "name": "Oxygen Saw"
             },
             {
               "field": {
@@ -94715,7 +94772,7 @@
               },
               "goalkeeping": null,
               "jersey": "34",
-              "name": "M. Harward"
+              "name": "Max Harward"
             },
             {
               "field": {
@@ -94735,6 +94792,7 @@
               "name": "Caleb Chu"
             }
           ],
+          "reader": 2,
           "rowKey": "d769bf81",
           "tracked": {
             "field": [
@@ -94754,14 +94812,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "K. Li has stats but is not on the MaxPreps roster",
-            "O. Ali has stats but is not on the MaxPreps roster",
-            "A. Escobar has stats but is not on the MaxPreps roster",
-            "B. Lin has stats but is not on the MaxPreps roster",
-            "O. Saw has stats but is not on the MaxPreps roster",
-            "M. Harward has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         }
       ],
       "lastUpdated": "2026-12-17T21:57:11",
@@ -95078,7 +95129,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7480e790-84cc-48ce-bf55-4126dac053f1",
       "name": "Pescadero",
@@ -95099,7 +95150,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "923d1847-1ccb-4125-9e0c-2a1b3cb0ce51",
       "name": "San Francisco Christian",
@@ -95120,7 +95171,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4ecefd51-4600-46ff-b189-8834fedf6857",
@@ -95150,6 +95201,7 @@
               "name": "Ezequiel Lemus"
             }
           ],
+          "reader": 2,
           "rowKey": "d171c7fc",
           "tracked": {
             "field": [
@@ -95260,6 +95312,7 @@
               "name": "Axel Vasquez"
             }
           ],
+          "reader": 2,
           "rowKey": "a0fe09ff",
           "tracked": {
             "field": [
@@ -95323,6 +95376,7 @@
               "name": "Marcos Gonzalez"
             }
           ],
+          "reader": 2,
           "rowKey": "3d2113dd",
           "tracked": {
             "field": [
@@ -95392,6 +95446,7 @@
               "name": "Marcos Gonzalez"
             }
           ],
+          "reader": 2,
           "rowKey": "aaf3c4c3",
           "tracked": {
             "field": [
@@ -95710,7 +95765,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "8526647d-ae51-484b-a224-5ca89aac2a6b",
@@ -95877,6 +95932,7 @@
               "name": "Jacob Reyna"
             }
           ],
+          "reader": 2,
           "rowKey": "58377912",
           "tracked": {
             "field": [
@@ -96162,7 +96218,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": "2026-12-14T09:47:04",
       "maxprepsTeamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3",
       "name": "Summit Tahoma",
@@ -96225,7 +96281,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "95ced4cf-1cce-4eea-aacf-dd046216df07",
       "name": "East Palo Alto Academy",
@@ -96246,7 +96302,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "85da5937-39fe-414d-84ad-951a2c35af16",
@@ -96436,6 +96492,7 @@
               "name": "Eli Gibbs"
             }
           ],
+          "reader": 2,
           "rowKey": "3535ec11",
           "tracked": {
             "field": [
@@ -96504,6 +96561,7 @@
               "name": "Eli Garcia"
             }
           ],
+          "reader": 2,
           "rowKey": "8a01ece6",
           "tracked": {
             "field": [
@@ -96557,6 +96615,7 @@
               "name": "Eli Gibbs"
             }
           ],
+          "reader": 2,
           "rowKey": "7e211faa",
           "tracked": {
             "field": [
@@ -96777,6 +96836,7 @@
               "name": "Eli Gibbs"
             }
           ],
+          "reader": 2,
           "rowKey": "ec7bd17f",
           "tracked": {
             "field": [
@@ -96966,6 +97026,7 @@
               "name": "Eli Garcia"
             }
           ],
+          "reader": 2,
           "rowKey": "aa8f087f",
           "tracked": {
             "field": [
@@ -97309,7 +97370,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6c1116b7-c57c-42cd-8510-57529b2fac23",
       "name": "Stratford Prep",
@@ -97330,7 +97391,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "28fd4b1a-aeac-4065-8dbe-f97f6e501bb6",
@@ -97440,6 +97501,7 @@
               "name": "Jack McGovern"
             }
           ],
+          "reader": 2,
           "rowKey": "69401f62",
           "tracked": {
             "field": [
@@ -97519,6 +97581,7 @@
               "name": "Jack McGovern"
             }
           ],
+          "reader": 2,
           "rowKey": "a04d7b70",
           "tracked": {
             "field": [
@@ -97627,6 +97690,7 @@
               "name": "Massai Berry"
             }
           ],
+          "reader": 2,
           "rowKey": "47489586",
           "tracked": {
             "field": [
@@ -97825,6 +97889,7 @@
               "name": "Marcos McCannon"
             }
           ],
+          "reader": 2,
           "rowKey": "c60f3fd1",
           "tracked": {
             "field": [
@@ -98127,6 +98192,7 @@
               "name": "Dominic Mercado"
             }
           ],
+          "reader": 2,
           "rowKey": "66bb128e",
           "tracked": {
             "field": [
@@ -98338,6 +98404,7 @@
               "name": "Marcos McCannon"
             }
           ],
+          "reader": 2,
           "rowKey": "6cdd2619",
           "tracked": {
             "field": [
@@ -98499,6 +98566,7 @@
               "name": "Dominic Mercado"
             }
           ],
+          "reader": 2,
           "rowKey": "6bdd6bc1",
           "tracked": {
             "field": [
@@ -98815,6 +98883,7 @@
               "name": "Massai Berry"
             }
           ],
+          "reader": 2,
           "rowKey": "d29979e2",
           "tracked": {
             "field": [
@@ -98941,6 +99010,7 @@
               "name": "Marcos McCannon"
             }
           ],
+          "reader": 2,
           "rowKey": "a688efb7",
           "tracked": {
             "field": [
@@ -99066,6 +99136,7 @@
               "name": "Marcos McCannon"
             }
           ],
+          "reader": 2,
           "rowKey": "32bd0bc6",
           "tracked": {
             "field": [
@@ -99332,6 +99403,7 @@
               "name": "Massai Berry"
             }
           ],
+          "reader": 2,
           "rowKey": "81c82dfc",
           "tracked": {
             "field": [
@@ -99489,6 +99561,7 @@
               "name": "Massai Berry"
             }
           ],
+          "reader": 2,
           "rowKey": "9c4fdbdd",
           "tracked": {
             "field": [
@@ -99972,7 +100045,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5",
       "name": "Galileo",
@@ -99993,7 +100066,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990",
       "name": "KIPP SF College Prep",
@@ -100014,7 +100087,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
       "name": "Lincoln (San Francisco)",
@@ -100035,7 +100108,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "1f7c8093-617f-4a04-8bae-15c3647ada67",
@@ -100363,6 +100436,7 @@
               "name": "Michael Hainbuch"
             }
           ],
+          "reader": 2,
           "rowKey": "eb6cbd08",
           "tracked": {
             "field": [
@@ -100644,6 +100718,7 @@
               "name": "Michael Hainbuch"
             }
           ],
+          "reader": 2,
           "rowKey": "b3876993",
           "tracked": {
             "field": [
@@ -101161,7 +101236,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
@@ -101182,7 +101257,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
@@ -101203,7 +101278,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
@@ -101224,7 +101299,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feef61ab-6a43-442c-8d86-75512d7fadf6",
       "name": "Wallenberg",
@@ -101245,99 +101320,340 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0e9f9e3b-9c92-40a4-979b-d7679d79c351",
           "players": [
             {
-              "field": {},
+              "field": {
+                "assists": 7,
+                "blocks": 1,
+                "defensiveRebounds": 6,
+                "fieldGoalAttempts": 11,
+                "fieldGoalsMade": 5,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 2,
+                "personalFouls": 3,
+                "points": 12,
+                "rebounds": 8,
+                "steals": 6,
+                "threePointAttempts": 6,
+                "threePointsMade": 2,
+                "turnovers": 2
+              },
               "goalkeeping": null,
               "jersey": "5",
               "name": "Lukas Cash Dhillon"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 4,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 9,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 3,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 11,
+                "rebounds": 2,
+                "steals": 1,
+                "threePointAttempts": 6,
+                "threePointsMade": 2,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "3",
               "name": "Will Peterson"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 1,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "10",
               "name": "Junleang Lim"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "15",
               "name": "Kobe Wong"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 3,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "21",
               "name": "Benjamin Lam"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 2,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "23",
               "name": "Jacob Jung"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "20",
               "name": "Connor Jung"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 2,
+                "defensiveRebounds": 4,
+                "fieldGoalAttempts": 21,
+                "fieldGoalsMade": 10,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 5,
+                "personalFouls": 0,
+                "points": 21,
+                "rebounds": 9,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "32",
               "name": "James Coleman"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "22",
               "name": "Haider Sajjad"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "1",
               "name": "Robert Rodgers Jr."
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 1,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "0",
               "name": "Erikson Yap"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 4,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 2,
+                "points": 4,
+                "rebounds": 2,
+                "steals": 0,
+                "threePointAttempts": 3,
+                "threePointsMade": 0,
+                "turnovers": 4
+              },
               "goalkeeping": null,
               "jersey": "2",
               "name": "Justin Chiu"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 1,
+                "steals": 1,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "11",
               "name": "Brandon Yee"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 9,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 5,
+                "personalFouls": 2,
+                "points": 9,
+                "rebounds": 14,
+                "steals": 3,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "4",
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "c6a61db6",
           "tracked": {
-            "field": [],
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
             "goalkeeping": []
           },
           "warnings": []
@@ -101346,99 +101662,356 @@
           "contestId": "28fd4b1a-aeac-4065-8dbe-f97f6e501bb6",
           "players": [
             {
-              "field": {},
+              "field": {
+                "assists": 7,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 7,
+                "fieldGoalsMade": 7,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 14,
+                "rebounds": 3,
+                "steals": 5,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "5",
               "name": "Lukas Cash Dhillon"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 9,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 0,
+                "personalFouls": 1,
+                "points": 9,
+                "rebounds": 2,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "3",
               "name": "Will Peterson"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
               "goalkeeping": null,
               "jersey": "10",
               "name": "Junleang Lim"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 3,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "15",
               "name": "Kobe Wong"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 5,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 1,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 2,
+                "points": 4,
+                "rebounds": 4,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "21",
               "name": "Benjamin Lam"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 5,
+                "rebounds": 2,
+                "steals": 2,
+                "threePointAttempts": 1,
+                "threePointsMade": 1,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "23",
               "name": "Jacob Jung"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 8,
+                "rebounds": 3,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "20",
               "name": "Connor Jung"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 12,
+                "fieldGoalsMade": 9,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 1,
+                "personalFouls": 0,
+                "points": 19,
+                "rebounds": 2,
+                "steals": 1,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "32",
               "name": "James Coleman"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 3,
+                "points": 2,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "22",
               "name": "Haider Sajjad"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 2,
+                "steals": 1,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "1",
               "name": "Robert Rodgers Jr."
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 4,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 2,
+                "points": 6,
+                "rebounds": 4,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "0",
               "name": "Erikson Yap"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 5,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 2,
+                "points": 4,
+                "rebounds": 1,
+                "steals": 2,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
               "goalkeeping": null,
               "jersey": "2",
               "name": "Justin Chiu"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 3,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 9,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "12",
               "name": "Clayton Chau"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 1,
+                "points": 2,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "11",
               "name": "Brandon Yee"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 3,
+                "blocks": 0,
+                "defensiveRebounds": 6,
+                "fieldGoalAttempts": 4,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 2,
+                "personalFouls": 3,
+                "points": 8,
+                "rebounds": 8,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "4",
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "18e5f6ba",
           "tracked": {
-            "field": [],
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
             "goalkeeping": []
           },
           "warnings": []
@@ -101617,6 +102190,7 @@
               "name": "Robert Rodgers Jr."
             }
           ],
+          "reader": 2,
           "rowKey": "34fe50f3",
           "tracked": {
             "field": [
@@ -101940,6 +102514,7 @@
               "name": "Robert Rodgers Jr."
             }
           ],
+          "reader": 2,
           "rowKey": "ec7cd401",
           "tracked": {
             "field": [
@@ -102187,6 +102762,7 @@
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "9c4f26c2",
           "tracked": {
             "field": [
@@ -102406,6 +102982,7 @@
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "441c3c76",
           "tracked": {
             "field": [
@@ -102433,81 +103010,256 @@
           "contestId": "66ba7079-d89e-4b4b-847d-5dad009bff11",
           "players": [
             {
-              "field": {},
+              "field": {
+                "assists": 7,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 16,
+                "fieldGoalsMade": 5,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 12,
+                "rebounds": 4,
+                "steals": 2,
+                "threePointAttempts": 4,
+                "threePointsMade": 0,
+                "turnovers": 5
+              },
               "goalkeeping": null,
               "jersey": "5",
               "name": "Lukas Cash Dhillon"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 7,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 7,
+                "rebounds": 3,
+                "steals": 3,
+                "threePointAttempts": 3,
+                "threePointsMade": 1,
+                "turnovers": 4
+              },
               "goalkeeping": null,
               "jersey": "3",
               "name": "Will Peterson"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "points": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0
+              },
               "goalkeeping": null,
               "jersey": "10",
               "name": "Junleang Lim"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 0,
+                "steals": 2,
+                "threePointAttempts": 2,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "21",
               "name": "Benjamin Lam"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 1,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 5,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "20",
               "name": "Connor Jung"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 2,
+                "blocks": 1,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 9,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 2,
+                "personalFouls": 2,
+                "points": 6,
+                "rebounds": 5,
+                "steals": 0,
+                "threePointAttempts": 2,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
               "goalkeeping": null,
               "jersey": "32",
               "name": "James Coleman"
             },
             {
-              "field": {},
+              "field": {
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "points": 0,
+                "threePointAttempts": 2,
+                "threePointsMade": 0
+              },
               "goalkeeping": null,
               "jersey": "0",
               "name": "Erikson Yap"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 10,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 2,
+                "points": 2,
+                "rebounds": 2,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 3
+              },
               "goalkeeping": null,
               "jersey": "2",
               "name": "Justin Chiu"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 1,
+                "defensiveRebounds": 10,
+                "fieldGoalAttempts": 10,
+                "fieldGoalsMade": 7,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 5,
+                "personalFouls": 1,
+                "points": 15,
+                "rebounds": 15,
+                "steals": 2,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
               "goalkeeping": null,
               "jersey": "4",
               "name": "Nairo Quintero-Murakoshi"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 0,
+                "steals": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "22",
               "name": "Haider Sajjad"
             },
             {
-              "field": {},
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 2,
+                "steals": 0,
+                "turnovers": 1
+              },
               "goalkeeping": null,
               "jersey": "1",
               "name": "Robert Rodgers Jr."
             },
             {
-              "field": {},
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 1,
+                "steals": 0,
+                "turnovers": 0
+              },
               "goalkeeping": null,
               "jersey": "12",
               "name": "Clayton Chau"
             }
           ],
+          "reader": 2,
           "rowKey": "63dab0d2",
           "tracked": {
-            "field": [],
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
             "goalkeeping": []
           },
           "warnings": []
@@ -102670,6 +103422,7 @@
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "3070ef41",
           "tracked": {
             "field": [
@@ -103021,6 +103774,7 @@
               "name": "Connor Jung"
             }
           ],
+          "reader": 2,
           "rowKey": "7d8c48cf",
           "tracked": {
             "field": [
@@ -103228,6 +103982,7 @@
               "name": "Erikson Yap"
             }
           ],
+          "reader": 2,
           "rowKey": "137a7cc3",
           "tracked": {
             "field": [
@@ -103453,6 +104208,7 @@
               "name": "Nairo Quintero-Murakoshi"
             }
           ],
+          "reader": 2,
           "rowKey": "1d5561a7",
           "tracked": {
             "field": [
@@ -103658,6 +104414,7 @@
               "name": "Erikson Yap"
             }
           ],
+          "reader": 2,
           "rowKey": "3c55b8f1",
           "tracked": {
             "field": [
@@ -104174,7 +104931,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
@@ -104195,7 +104952,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
@@ -104216,7 +104973,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "063c0f68-fce6-455b-bd26-13251f13afe0",
       "name": "June Jordan School of Equity",
@@ -104237,7 +104994,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "024e9d08-45ac-4150-b8fa-e29902c7c7f5",
       "name": "Lycee Francais",
@@ -104258,7 +105015,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
       "name": "Ruth Asawa San Francisco School of the Arts",
@@ -104279,7 +105036,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",
@@ -104300,7 +105057,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "54bcf628-a49d-49fb-96e8-7f304e042938",
       "name": "Sterne",
@@ -104321,7 +105078,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "0c1081ac-1c2a-4a84-bb75-407b99d0bbc3",
@@ -104553,6 +105310,7 @@
               "name": "Judah Lopez"
             }
           ],
+          "reader": 2,
           "rowKey": "e44e7dad",
           "tracked": {
             "field": [
@@ -104621,28 +105379,6 @@
               "goalkeeping": null,
               "jersey": "13",
               "name": "Tim Ye"
-            },
-            {
-              "field": {
-                "assists": 2,
-                "blocks": 0,
-                "defensiveRebounds": 2,
-                "fieldGoalAttempts": 6,
-                "fieldGoalsMade": 2,
-                "freeThrowAttempts": 4,
-                "freeThrowsMade": 2,
-                "offensiveRebounds": 5,
-                "personalFouls": 1,
-                "points": 6,
-                "rebounds": 7,
-                "steals": 0,
-                "threePointAttempts": 0,
-                "threePointsMade": 0,
-                "turnovers": 5
-              },
-              "goalkeeping": null,
-              "jersey": "15",
-              "name": "Alec Fayard"
             },
             {
               "field": {
@@ -104734,6 +105470,28 @@
             },
             {
               "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 5,
+                "personalFouls": 1,
+                "points": 6,
+                "rebounds": 7,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Alec Fayard"
+            },
+            {
+              "field": {
                 "assists": 0,
                 "blocks": 0,
                 "defensiveRebounds": 0,
@@ -104781,6 +105539,7 @@
               "name": "Riley Bitcon"
             }
           ],
+          "reader": 2,
           "rowKey": "b20d58e4",
           "tracked": {
             "field": [
@@ -105022,6 +105781,7 @@
               "name": "Riley Bitcon"
             }
           ],
+          "reader": 2,
           "rowKey": "659c544d",
           "tracked": {
             "field": [
@@ -105138,28 +105898,6 @@
             },
             {
               "field": {
-                "assists": 4,
-                "blocks": 1,
-                "defensiveRebounds": 2,
-                "fieldGoalAttempts": 5,
-                "fieldGoalsMade": 1,
-                "freeThrowAttempts": 1,
-                "freeThrowsMade": 1,
-                "offensiveRebounds": 4,
-                "personalFouls": 1,
-                "points": 3,
-                "rebounds": 6,
-                "steals": 2,
-                "threePointAttempts": 0,
-                "threePointsMade": 0,
-                "turnovers": 2
-              },
-              "goalkeeping": null,
-              "jersey": "15",
-              "name": "Alec Fayard"
-            },
-            {
-              "field": {
                 "assists": 1,
                 "blocks": 0,
                 "defensiveRebounds": 0,
@@ -105267,6 +106005,28 @@
               "goalkeeping": null,
               "jersey": "0",
               "name": "Christian Guenther"
+            },
+            {
+              "field": {
+                "assists": 4,
+                "blocks": 1,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 5,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 1,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 4,
+                "personalFouls": 1,
+                "points": 3,
+                "rebounds": 6,
+                "steals": 2,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Alec Fayard"
             },
             {
               "field": {
@@ -105385,6 +106145,7 @@
               "name": "John Armstrong"
             }
           ],
+          "reader": 2,
           "rowKey": "4969dba4",
           "tracked": {
             "field": [
@@ -105582,6 +106343,7 @@
               "name": "Riley Bitcon"
             }
           ],
+          "reader": 2,
           "rowKey": "23104105",
           "tracked": {
             "field": [
@@ -105698,28 +106460,6 @@
             },
             {
               "field": {
-                "assists": 1,
-                "blocks": 0,
-                "defensiveRebounds": 5,
-                "fieldGoalAttempts": 2,
-                "fieldGoalsMade": 1,
-                "freeThrowAttempts": 6,
-                "freeThrowsMade": 2,
-                "offensiveRebounds": 5,
-                "personalFouls": 2,
-                "points": 4,
-                "rebounds": 10,
-                "steals": 0,
-                "threePointAttempts": 0,
-                "threePointsMade": 0,
-                "turnovers": 5
-              },
-              "goalkeeping": null,
-              "jersey": "15",
-              "name": "Alec Fayard"
-            },
-            {
-              "field": {
                 "assists": 0,
                 "blocks": 0,
                 "defensiveRebounds": 0,
@@ -105827,8 +106567,31 @@
               "goalkeeping": null,
               "jersey": "0",
               "name": "Christian Guenther"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 5,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 6,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 5,
+                "personalFouls": 2,
+                "points": 4,
+                "rebounds": 10,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Alec Fayard"
             }
           ],
+          "reader": 2,
           "rowKey": "edf8a135",
           "tracked": {
             "field": [
@@ -105876,28 +106639,6 @@
               "goalkeeping": null,
               "jersey": "10",
               "name": "Cameron Janke-Bueno"
-            },
-            {
-              "field": {
-                "assists": 1,
-                "blocks": 0,
-                "defensiveRebounds": 10,
-                "fieldGoalAttempts": 9,
-                "fieldGoalsMade": 3,
-                "freeThrowAttempts": 8,
-                "freeThrowsMade": 3,
-                "offensiveRebounds": 3,
-                "personalFouls": 3,
-                "points": 9,
-                "rebounds": 13,
-                "steals": 1,
-                "threePointAttempts": 1,
-                "threePointsMade": 0,
-                "turnovers": 6
-              },
-              "goalkeeping": null,
-              "jersey": "15",
-              "name": "Alec Fayard"
             },
             {
               "field": {
@@ -106011,6 +106752,28 @@
             },
             {
               "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 10,
+                "fieldGoalAttempts": 9,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 8,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 3,
+                "personalFouls": 3,
+                "points": 9,
+                "rebounds": 13,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 6
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Alec Fayard"
+            },
+            {
+              "field": {
                 "assists": 0,
                 "blocks": 0,
                 "defensiveRebounds": 1,
@@ -106062,6 +106825,7 @@
               "name": "Boaz Lopez"
             }
           ],
+          "reader": 2,
           "rowKey": "2dc155e0",
           "tracked": {
             "field": [
@@ -106329,6 +107093,7 @@
               "name": "John Armstrong"
             }
           ],
+          "reader": 2,
           "rowKey": "f7682cf8",
           "tracked": {
             "field": [
@@ -106634,6 +107399,7 @@
               "name": "Riley Bitcon"
             }
           ],
+          "reader": 2,
           "rowKey": "7e56d457",
           "tracked": {
             "field": [
@@ -107206,7 +107972,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea5f0f8b-7935-41f4-be70-a9e6f3c4df8f",
       "name": "Calvary Christian Academy",
@@ -107227,7 +107993,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4e07b2b9-5d0d-42b0-954c-71f020c41f63",
       "name": "Chesterton Academy of St. James",
@@ -107248,7 +108014,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "9068ff30-e14a-40f0-95be-13545927a78b",
       "name": "Granada Islamic School",
@@ -107269,7 +108035,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "4f809c97-cc3e-4b06-9250-d657e726d207",
@@ -107413,6 +108179,7 @@
               "name": "Jordan Dunbar"
             }
           ],
+          "reader": 2,
           "rowKey": "14a4211b",
           "tracked": {
             "field": [
@@ -107481,7 +108248,7 @@
                 "turnovers": 0
               },
               "goalkeeping": null,
-              "jersey": "30",
+              "jersey": "20",
               "name": "Conner He"
             },
             {
@@ -107551,6 +108318,7 @@
               "name": "Jordan Dunbar"
             }
           ],
+          "reader": 2,
           "rowKey": "070c523d",
           "tracked": {
             "field": [
@@ -107806,7 +108574,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "lastUpdated": null,
       "maxprepsTeamId": "88e2a958-bac3-4eed-92d6-1c3f1e021d8b",
       "name": "Khan Lab",
@@ -107827,7 +108595,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "6a5e6397-b00f-4899-a708-156924bb1576",
@@ -107838,7 +108606,7 @@
               },
               "goalkeeping": null,
               "jersey": "24",
-              "name": "N. L"
+              "name": "Noah L"
             },
             {
               "field": {
@@ -107846,7 +108614,7 @@
               },
               "goalkeeping": null,
               "jersey": "3",
-              "name": "H. D"
+              "name": "Hero D"
             },
             {
               "field": {
@@ -107854,7 +108622,7 @@
               },
               "goalkeeping": null,
               "jersey": "10",
-              "name": "M. A"
+              "name": "Michael A"
             },
             {
               "field": {
@@ -107862,7 +108630,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "G. V"
+              "name": "George V"
             },
             {
               "field": {
@@ -107870,9 +108638,10 @@
               },
               "goalkeeping": null,
               "jersey": "35",
-              "name": "J. G"
+              "name": "Joshua G"
             }
           ],
+          "reader": 2,
           "rowKey": "8b734843",
           "tracked": {
             "field": [
@@ -107880,13 +108649,7 @@
             ],
             "goalkeeping": []
           },
-          "warnings": [
-            "N. L has stats but is not on the MaxPreps roster",
-            "H. D has stats but is not on the MaxPreps roster",
-            "M. A has stats but is not on the MaxPreps roster",
-            "G. V has stats but is not on the MaxPreps roster",
-            "J. G has stats but is not on the MaxPreps roster"
-          ]
+          "warnings": []
         }
       ],
       "lastUpdated": "2026-12-07T15:43:05",
@@ -108061,13 +108824,14 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-25T06:26:24.527Z",
+      "fetchedAt": "2026-12-25T15:17:26.048Z",
       "games": [
         {
           "contestId": "657e6d16-5c72-455f-8547-577924dbfdf7",
           "players": [
             {
               "field": {
+                "assists": 2,
                 "blocks": 0,
                 "points": 3,
                 "rebounds": 0,
@@ -108075,10 +108839,11 @@
               },
               "goalkeeping": null,
               "jersey": "4",
-              "name": "A. Gossain"
+              "name": "Alex Gossain"
             },
             {
               "field": {
+                "assists": 0,
                 "blocks": 0,
                 "points": 17,
                 "rebounds": 6,
@@ -108086,10 +108851,11 @@
               },
               "goalkeeping": null,
               "jersey": "1",
-              "name": "T. McLennan"
+              "name": "Teague McLennan"
             },
             {
               "field": {
+                "assists": 0,
                 "blocks": 0,
                 "points": 8,
                 "rebounds": 11,
@@ -108097,10 +108863,11 @@
               },
               "goalkeeping": null,
               "jersey": "23",
-              "name": "R. Shetty"
+              "name": "Riaan Shetty"
             },
             {
               "field": {
+                "assists": 0,
                 "blocks": 0,
                 "points": 19,
                 "rebounds": 6,
@@ -108108,10 +108875,11 @@
               },
               "goalkeeping": null,
               "jersey": "2",
-              "name": "R. Chao"
+              "name": "Rowan Chao"
             },
             {
               "field": {
+                "assists": 0,
                 "blocks": 0,
                 "points": 12,
                 "rebounds": 0,
@@ -108119,10 +108887,11 @@
               },
               "goalkeeping": null,
               "jersey": "43",
-              "name": "C. Tay"
+              "name": "Caleb Tay"
             },
             {
               "field": {
+                "assists": 0,
                 "blocks": 1,
                 "points": 0,
                 "rebounds": 5,
@@ -108130,14 +108899,16 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "J. Lee"
+              "name": "Jeremiah Lee"
             }
           ],
+          "reader": 2,
           "rowKey": "a09ab172",
           "tracked": {
             "field": [
               "points",
               "rebounds",
+              "assists",
               "steals",
               "blocks"
             ],
@@ -108146,13 +108917,7 @@
           "warnings": [
             "player points: players add up to 59, above MaxPreps' team total of 48; both as published",
             "player rebounds: players add up to 28, above MaxPreps' team total of 22; both as published",
-            "player steals: players add up to 12, above MaxPreps' team total of 6; both as published",
-            "A. Gossain has stats but is not on the MaxPreps roster",
-            "T. McLennan has stats but is not on the MaxPreps roster",
-            "R. Shetty has stats but is not on the MaxPreps roster",
-            "R. Chao has stats but is not on the MaxPreps roster",
-            "C. Tay has stats but is not on the MaxPreps roster",
-            "J. Lee has stats but is not on the MaxPreps roster"
+            "player steals: players add up to 12, above MaxPreps' team total of 6; both as published"
           ]
         }
       ],

@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "b157821dec5ac8b59968e76c1f31f7f3a50885ff7d4c9c6116d32ca414a60b7d",
+  "contentHash": "54f8d4790e995c282461ae58b7434896b66d76807a624a76d6868ac0d90763e8",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -40,14 +40,14 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 161,
+        "finals": 162,
         "games": 347,
         "leagueGames": 163,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 118,
+        "finals": 119,
         "games": 290,
         "leagueGames": 110,
         "teams": 23
@@ -61,14 +61,14 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 114,
+        "finals": 115,
         "games": 235,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 70,
+        "finals": 71,
         "games": 141,
         "leagueGames": 40,
         "teams": 8
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 700,
+    "finals": 702,
     "games": 1732,
     "leagueGames": 853,
     "mismatches": 8,
-    "pending": 10,
+    "pending": 8,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 66,
+    "agreements": 52,
     "backfilled": 0,
-    "compared": 101,
+    "compared": 81,
     "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-25T06:21:33.559Z",
+  "fetchedAt": "2026-12-25T15:12:37.154Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 49
+    "sblive": 46
   },
   "sources": [
     {
@@ -1412,11 +1412,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-10",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-11",
       "rowCount": 24,
       "status": "ok"
@@ -1492,27 +1487,17 @@
       "status": "ok"
     },
     {
-      "label": "sblive kings-academy games",
-      "rowCount": 11,
-      "status": "ok"
-    },
-    {
       "label": "sblive los-altos games",
       "rowCount": 29,
       "status": "ok"
     },
     {
-      "label": "sblive pacific-collegiate games",
-      "rowCount": 18,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org Central Coast Section field hockey",
+      "label": "cifsshome.org Central Coast Section basketball",
       "rowCount": 174,
       "status": "ok"
     },
     {
-      "label": "cifsshome.org North Coast Section field hockey",
+      "label": "cifsshome.org North Coast Section basketball",
       "rowCount": 535,
       "status": "ok"
     },
@@ -1527,8 +1512,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-24",
-  "warnings": 20,
+  "today": "2026-12-25",
+  "warnings": 19,
   "window": {
     "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",
