@@ -266,8 +266,8 @@ describe('the assembly', () => {
       assembleTmEdition({ ...config, clubs: {}, splitByPool: { 'U-14 Co-Ed': ['U14', 'U12'] }, ...change }, listed, new Map([[U14_COED, read]]), '2026-12-13', url);
     const both = PastEditionSchema.parse(make(page())).divisions;
     expect(both.map((d) => [d.slug, d.name, d.pools.map((p) => p.name), d.teams.length, d.games.length])).toEqual([
-      ['u12', 'U12', ['U12 Pool A'], b!.rows.length, own(b).length],
-      ['u14', 'U14', ['U14 Pool A'], a!.rows.length, own(a).length],
+      ['u12', 'U12', ['Pool A'], b!.rows.length, own(b).length],
+      ['u14', 'U14', ['Pool A'], a!.rows.length, own(a).length],
     ]);
     // One of them can be skipped, by the name the split gave it.
     expect(make(page(), { skipDivisions: ['U12'] }).divisions.map((d) => d.name)).toEqual(['U14']);

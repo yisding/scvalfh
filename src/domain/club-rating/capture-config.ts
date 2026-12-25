@@ -59,8 +59,8 @@ export interface TmEditionConfig {
   skipDivisions?: readonly string[];
   /**
    * A TourneyMachine division that holds several age groups, told apart by the first word of its pools' names ("U14 Pool A
-   * - Witch") → those words. Each is then a division of the edition, by that name, which `skipDivisions` and the other
-   * fields can name. Every pool must begin with one of them, and every game be between teams of one.
+   * - Witch") → those words. Each is then a division of the edition, by that name, with the word off its pools' names; and
+   * `skipDivisions` and the other fields can name it. Every pool must begin with one of them, and every game be between teams of one.
    */
   splitByPool?: Readonly<Record<string, readonly string[]>>;
 }

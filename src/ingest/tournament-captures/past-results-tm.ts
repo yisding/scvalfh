@@ -40,8 +40,9 @@ export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditi
 type TmListedDivision = TmPageTournament['divisions'][number];
 
 /**
- * One division as the several `splitByPool` says it is, each with its own pools, their teams' games and no champion. Throws on a
- * pool that begins with none of the words, a word no pool begins with, or a game not between two teams of one.
+ * One division as the several `splitByPool` says it is, each with its own pools (the word off their names), their teams' games and
+ * no champion. Throws on a pool that begins with none of the words, a word no pool begins with, or a game not between two teams of
+ * one.
  */
 function splitTmDivision(id: string, listed: TmListedDivision, page: TmPageDivision, words: readonly string[]): Array<{ listed: TmListedDivision; page: TmPageDivision }> {
   const champion = page.champion ?? listed.champion;
@@ -59,7 +60,8 @@ function splitTmDivision(id: string, listed: TmListedDivision, page: TmPageDivis
   };
   const games = page.games.map((g) => ({ g, word: gameWord(g) }));
   return words.map((word) => {
-    const pools = page.pools.filter((p) => p.name.startsWith(`${word} `));
+    // The word is the division's name now: "U14 Pool A - Witch" is its "Pool A - Witch".
+    const pools = page.pools.filter((p) => p.name.startsWith(`${word} `)).map((p) => ({ ...p, name: p.name.slice(word.length + 1).trim() }));
     if (pools.length === 0) throw new Error(`${id}: ${listed.name} has no pool of ${word}`);
     return {
       listed: { id: `${listed.id} ${word}`, name: word, champion: null },

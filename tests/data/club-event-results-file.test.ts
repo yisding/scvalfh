@@ -66,10 +66,10 @@ describe('tournaments run by clubs and the coaches’ association', () => {
     expect(more).toEqual([]);
     expect([d!.name, d!.format, d!.teams.length, d!.games.length, d!.placements]).toEqual(['U14', '11v11', 24, 60, []]);
     expect(d!.pools.map((p) => [p.name, p.rows.length])).toEqual([
-      ['U14 Pool A - Witch', 6],
-      ['U14 Pool B - Ghost', 6],
-      ['U14 Pool C - Vampire', 6],
-      ['U14 Pool D - Mummy', 6],
+      ['Pool A - Witch', 6],
+      ['Pool B - Ghost', 6],
+      ['Pool C - Vampire', 6],
+      ['Pool D - Mummy', 6],
     ]);
     // "Texas Pride Red" is a U-10 and a U-12 team too: each team here played its own pool once round, and its row says so.
     for (const row of d!.pools.flatMap((p) => p.rows)) {
