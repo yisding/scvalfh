@@ -1,55 +1,55 @@
 {
   "cifssCrossCheck": {
-    "agreements": 100,
+    "agreements": 101,
     "cifssOnlyScored": 0,
-    "compared": 103,
+    "compared": 104,
     "conflicts": 3,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "545efbd0fc0bede46b80719ae5e326c2bde92717e9bf945110edc01984b19568",
+  "contentHash": "b157821dec5ac8b59968e76c1f31f7f3a50885ff7d4c9c6116d32ca414a60b7d",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 98,
-        "games": 192,
-        "leagueGames": 87,
+        "finals": 100,
+        "games": 189,
+        "leagueGames": 82,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 185,
+        "finals": 187,
         "games": 372,
-        "leagueGames": 141,
+        "leagueGames": 142,
         "teams": 26
       },
       "independents": {
         "backfilled": 0,
         "finals": 31,
-        "games": 82,
+        "games": 81,
         "leagueGames": 20,
         "teams": 8
       },
       "pal": {
         "backfilled": 0,
         "finals": 115,
-        "games": 249,
-        "leagueGames": 110,
+        "games": 248,
+        "leagueGames": 112,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
         "finals": 161,
-        "games": 349,
-        "leagueGames": 160,
+        "games": 347,
+        "leagueGames": 163,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
         "finals": 118,
         "games": 290,
-        "leagueGames": 104,
+        "leagueGames": 110,
         "teams": 23
       },
       "sccal": {
@@ -61,16 +61,16 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 113,
-        "games": 237,
+        "finals": 114,
+        "games": 235,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
         "finals": 70,
-        "games": 142,
-        "leagueGames": 41,
+        "games": 141,
+        "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 696,
-    "games": 1741,
-    "leagueGames": 847,
-    "mismatches": 13,
-    "pending": 15,
+    "finals": 700,
+    "games": 1732,
+    "leagueGames": 853,
+    "mismatches": 8,
+    "pending": 10,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 75,
+    "agreements": 66,
     "backfilled": 0,
-    "compared": 142,
+    "compared": 101,
     "conflicts": 1,
-    "sbliveOnlyScored": 4
+    "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-24T15:13:49.404Z",
+  "fetchedAt": "2026-12-25T06:21:33.559Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -153,7 +153,7 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 0,
+      "countedFinals": 1,
       "finalsDelta": 0,
       "id": "pcal",
       "missingPast": 0,
@@ -162,7 +162,7 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 0,
+      "countedFinals": 3,
       "finalsDelta": 0,
       "id": "psal",
       "missingPast": 0,
@@ -171,10 +171,10 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 11,
+      "countedFinals": 13,
       "finalsDelta": 0,
       "id": "aaa",
-      "missingPast": 1,
+      "missingPast": 0,
       "reasons": [],
       "state": "fresh"
     },
@@ -188,12 +188,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 3,
+  "officialFixturesUnmatched": 2,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 51
+    "sblive": 49
   },
   "sources": [
     {
@@ -433,7 +433,7 @@
     },
     {
       "label": "oak-grove schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -448,7 +448,7 @@
     },
     {
       "label": "prospect schedule",
-      "rowCount": 26,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -478,7 +478,7 @@
     },
     {
       "label": "san-jose schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -1472,11 +1472,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-24",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
       "label": "sblive anzar games",
       "rowCount": 16,
       "status": "ok"
@@ -1492,11 +1487,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive el-camino-ssf games",
-      "rowCount": 25,
-      "status": "ok"
-    },
-    {
       "label": "sblive june-jordan games",
       "rowCount": 10,
       "status": "ok"
@@ -1507,13 +1497,13 @@
       "status": "ok"
     },
     {
-      "label": "sblive lincoln games",
-      "rowCount": 26,
+      "label": "sblive los-altos games",
+      "rowCount": 29,
       "status": "ok"
     },
     {
-      "label": "sblive los-altos games",
-      "rowCount": 29,
+      "label": "sblive pacific-collegiate games",
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -1524,26 +1514,6 @@
     {
       "label": "cifsshome.org North Coast Section field hockey",
       "rowCount": 535,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org Northern Section field hockey",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 339,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1169,
-      "status": "ok"
-    },
-    {
-      "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 705,
       "status": "ok"
     },
     {
@@ -1558,9 +1528,9 @@
     }
   ],
   "today": "2026-12-24",
-  "warnings": 27,
+  "warnings": 20,
   "window": {
-    "firstGame": "1900-01-01T16:30:00",
+    "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",
     "lastLeagueGame": "2027-02-16T19:30:00"
   }
