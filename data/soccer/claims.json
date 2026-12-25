@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T23:50:12.342Z",
+  "fetchedAt": "2026-12-25T05:36:58.514Z",
   "fixtures": [
     {
       "claims": {
@@ -84403,7 +84403,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T08:28:47",
+              "maxprepsModifiedOn": "2026-12-25T04:59:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -85865,7 +85865,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T15:59:28",
+              "maxprepsModifiedOn": "2026-12-25T03:58:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
