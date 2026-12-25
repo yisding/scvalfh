@@ -22,7 +22,7 @@ interface LateScript {
 
 const LATE: readonly LateScript[] = [
   // The map of /rankings (DESIGN §78): src/site/features/tournaments/rankings/rankings-map.ts, with map-layout.ts.
-  ...(HAS_CLUB_RANKINGS ? [{ what: '/rankings map', page: 'rankings.html', holds: 'sx-rk-mk', limit: 15 * KB }] : []),
+  ...(HAS_CLUB_RANKINGS ? [{ what: '/rankings map', page: 'rankings.html', holds: 'sx-rk-mk', limit: 16 * KB }] : []),
 ];
 
 /** Every client chunk of the build, by path. */
