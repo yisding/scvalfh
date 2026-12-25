@@ -17,6 +17,7 @@ import { carryCifssCrossCheck, compareCifss } from '../../crosscheck/cifss-cross
 import type { NonGame } from '../../crosscheck/cifss-crosscheck';
 import { CIFSS_SECTIONS, CIFSS_SECTIONS_READ, CIFSS_SEASON_FROM, cifssListingUrl, parseCifssPage } from '../../sources/cifss';
 import type { CifssRow } from '../../sources/cifss';
+import { SPORT } from '../../../catalog/sports/current';
 import type { CifssSectionKey } from '../../../catalog/sports/shape';
 import { getTeamById } from '../../../catalog/teams/teams';
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
@@ -32,7 +33,7 @@ import type { RunState } from '../state';
 export const CIFSS_MAX_PAGES = 60;
 
 const label = (section: CifssSectionKey): string =>
-  `cifsshome.org ${CIFSS_SECTIONS.find((s) => s.key === section)?.name ?? section} field hockey`;
+  `cifsshome.org ${CIFSS_SECTIONS.find((s) => s.key === section)?.name ?? section} ${SPORT.noun}`;
 
 interface SectionRead {
   section: CifssSectionKey;

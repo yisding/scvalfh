@@ -166,6 +166,9 @@ describe.each(['soccer', 'basketball'])('stepCifss in the %s build', (sport) => 
 
     expect(transport.requested).toEqual(['ccs/1', 'ccs/2', 'ccs/3', 'ccs/4', 'ccs/5', 'ccs/6', 'ncs/1']);
     expect(report).toMatchObject({ cifssFetchedAt: now });
-    expect(ctx.sources.ordered().filter((r) => r.id === 'cifss').map((r) => r.status)).toEqual(['ok', 'ok']);
+    expect(ctx.sources.ordered().filter((r) => r.id === 'cifss').map((r) => [r.status, r.label])).toEqual([
+      ['ok', `cifsshome.org Central Coast Section ${sport}`],
+      ['ok', `cifsshome.org North Coast Section ${sport}`],
+    ]);
   });
 });
