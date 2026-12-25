@@ -305,6 +305,9 @@ more; the 51 clubs ranked last season alone are there already, and a club that p
 and adds none. The state outlines are a file of their own (`public/maps/us-states.svg`, 89,338 B, 32,288 B gzip),
 fetched once and cached.
 
+With Canada's clubs (DESIGN §79), the same day and build instant: 106,476 B on Next, so room for about 26 clubs more
+there, for seven clubs, the nine provinces and `main`'s own changes since. The outlines are 105,008 B, 38,606 B gzip.
+
 ### The club season (volleyball)
 
 The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple of
@@ -377,7 +380,8 @@ module, `src/site/features/tournaments/rankings/rankings-list.ts`. The next line
 `import()` with the map's, or take another's place. The map's script, `rankings-map.ts` with what it imports, comes by
 that `import()` after the page is drawn, so neither first-load number counts it: 14,655 B on Next and 14,491 B on
 vinext, held to 15 KB by `scripts/checks/lib/budgets/late-js.ts`, which also fails if the page loads it with its first
-scripts.
+scripts. With Canada's clubs (DESIGN §79) they are 494,426 B, 37 B under the line, and 15,017 B on Next: what the
+provinces needed went into the data, which is why a Canadian club has "Canada" among its `find` names.
 
 ### The Worker
 

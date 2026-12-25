@@ -41,7 +41,7 @@ const AgeStandingSchema = ClubStandingSchema.extend({
 
 const AbsentSchema = z.enum(['not-yet', 'no-games']);
 
-const placeOnMap = z.tuple([z.number().min(0).max(US_MAP.width), z.number().min(0).max(US_MAP.height)]);
+const placeOnMap = z.tuple([z.number().min(0).max(US_MAP.width), z.number().min(US_MAP.top).max(US_MAP.height)]);
 
 /** The nearest other club of the file, ranked or waiting, by whichever of their spots are nearest, in whole miles as the crow flies: 0 is the same town. */
 const NearSchema = z.strictObject({ slug: slugId, miles: count });
@@ -58,7 +58,10 @@ const card = {
   short: text,
   /** The other names the search finds it by, a joint squad's clubs' too: those with a word `name` has not. */
   find: z.array(text),
-  /** The postal code of the state it is counted in: data/field-hockey/club-places.json's where that has one, else the registry's. */
+  /**
+   * The postal code of the state, or the province of Canada, it is counted in: data/field-hockey/club-places.json's where that
+   * has one, else the registry's. Null for a club from no known state, and for a Canadian one whose province is not known.
+   */
   state: z.string().regex(/^[A-Z]{2}$/).nullable(),
   /** Where it is, as printed: its town, the area its page names, its state, or "State not known"; a joint squad's clubs and their towns. */
   place: text,
@@ -89,8 +92,11 @@ export const RankingsClubSchema = z.strictObject({
    * kind of game.
    */
   absent: z.strictObject({ u14: AbsentSchema.optional(), u16: AbsentSchema.optional(), u19: AbsentSchema.optional() }),
-  /** The rating's own flags: few games tie the West to the rest (§51.6); a rank that rests mostly on 7v7 games (§70.2). */
-  notes: z.array(z.enum(['west', '7v7-u14', '7v7-u16', '7v7-u19'])),
+  /**
+   * `canada`: a Canadian club, whose games at home are not counted (§79). The rest are the rating's own flags: few games tie
+   * the West to the rest (§51.6); a rank that rests mostly on 7v7 games (§70.2).
+   */
+  notes: z.array(z.enum(['canada', 'west', '7v7-u14', '7v7-u16', '7v7-u19'])),
   near: NearSchema.nullable(),
 });
 

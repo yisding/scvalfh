@@ -1605,7 +1605,7 @@
           ],
           "range": [
             16,
-            44
+            45
           ],
           "pTop": 0.01,
           "games": 10,
@@ -1820,7 +1820,7 @@
           ],
           "range": [
             18,
-            47
+            48
           ],
           "pTop": 0.01,
           "games": 5,
@@ -1984,7 +1984,7 @@
           ],
           "range": [
             21,
-            50
+            51
           ],
           "pTop": 0,
           "games": 5,
@@ -2083,7 +2083,7 @@
           ],
           "range": [
             22,
-            54
+            55
           ],
           "pTop": 0,
           "games": 4,
@@ -2296,7 +2296,7 @@
           ],
           "range": [
             24,
-            56
+            57
           ],
           "pTop": 0,
           "games": 5,
@@ -2392,7 +2392,7 @@
           ],
           "range": [
             25,
-            59
+            60
           ],
           "pTop": 0,
           "games": 5,
@@ -2432,7 +2432,7 @@
           ],
           "range": [
             27,
-            62
+            63
           ],
           "pTop": 0,
           "games": 8,
@@ -2480,7 +2480,7 @@
           ],
           "range": [
             27,
-            61
+            62
           ],
           "pTop": 0,
           "games": 5,
@@ -2529,7 +2529,7 @@
           ],
           "range": [
             29,
-            62
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -2564,7 +2564,7 @@
           "deepest": [],
           "range": [
             29,
-            66
+            67
           ],
           "pTop": 0,
           "games": 0,
@@ -2606,7 +2606,7 @@
           ],
           "range": [
             32,
-            63
+            64
           ],
           "pTop": 0,
           "games": 8,
@@ -2662,7 +2662,7 @@
           ],
           "range": [
             31,
-            61
+            62
           ],
           "pTop": 0,
           "games": 8,
@@ -2704,6 +2704,46 @@
         },
         {
           "rank": 47,
+          "club": "polar-bears",
+          "name": "Polar Bears",
+          "state": "Canada",
+          "rating": 0.9,
+          "effect": 0.56,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            31,
+            69
+          ],
+          "pTop": 0,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Polar Bears U14"
+              ],
+              "rating": 2.26,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 48,
           "club": "souderton-strikers",
           "name": "Souderton Strikers",
           "state": "PA",
@@ -2712,7 +2752,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            32,
+            33,
             70
           ],
           "pTop": 0,
@@ -2740,7 +2780,7 @@
           ]
         },
         {
-          "rank": 48,
+          "rank": 49,
           "club": "rise-field-hockey",
           "name": "Rise Field Hockey",
           "state": "IL",
@@ -2755,7 +2795,7 @@
           ],
           "range": [
             33,
-            65
+            66
           ],
           "pTop": 0,
           "games": 10,
@@ -2788,7 +2828,7 @@
           ]
         },
         {
-          "rank": 49,
+          "rank": 50,
           "club": "maine-styx",
           "name": "Maine Styx",
           "state": "ME",
@@ -2798,7 +2838,7 @@
           "deepest": [],
           "range": [
             32,
-            74
+            75
           ],
           "pTop": 0,
           "games": 0,
@@ -2825,7 +2865,7 @@
           ]
         },
         {
-          "rank": 50,
+          "rank": 51,
           "club": "fhcc",
           "name": "Field Hockey Club of Connecticut (FHCC)",
           "state": "CT",
@@ -2840,7 +2880,7 @@
           ],
           "range": [
             34,
-            72
+            73
           ],
           "pTop": 0,
           "games": 5,
@@ -2865,7 +2905,7 @@
           ]
         },
         {
-          "rank": 51,
+          "rank": 52,
           "club": "strikers-fh",
           "name": "Strikers Field Hockey",
           "state": "MA",
@@ -2884,7 +2924,7 @@
           ],
           "range": [
             37,
-            68
+            69
           ],
           "pTop": 0,
           "games": 12,
@@ -2924,7 +2964,7 @@
           ]
         },
         {
-          "rank": 52,
+          "rank": 53,
           "club": "ava-magic",
           "name": "AVA Magic",
           "state": "VA",
@@ -2943,7 +2983,7 @@
           ],
           "range": [
             37,
-            70
+            71
           ],
           "pTop": 0,
           "games": 14,
@@ -2984,7 +3024,7 @@
           ]
         },
         {
-          "rank": 53,
+          "rank": 54,
           "club": "summit",
           "name": "Summit Field Hockey",
           "state": "NH",
@@ -3003,7 +3043,7 @@
           ],
           "range": [
             40,
-            70
+            71
           ],
           "pTop": 0,
           "games": 12,
@@ -3053,7 +3093,7 @@
           ]
         },
         {
-          "rank": 54,
+          "rank": 55,
           "club": "florida-united",
           "name": "Florida United Field Hockey",
           "state": "FL",
@@ -3068,7 +3108,7 @@
           ],
           "range": [
             37,
-            71
+            72
           ],
           "pTop": 0,
           "games": 5,
@@ -3102,7 +3142,7 @@
           ]
         },
         {
-          "rank": 55,
+          "rank": 56,
           "club": "beastie",
           "name": "Beastie Elite",
           "state": "MD",
@@ -3121,7 +3161,7 @@
           ],
           "range": [
             35,
-            69
+            70
           ],
           "pTop": 0,
           "games": 13,
@@ -3171,7 +3211,7 @@
           ]
         },
         {
-          "rank": 56,
+          "rank": 57,
           "club": "wizards",
           "name": "Wizards FHC",
           "state": "MA",
@@ -3190,7 +3230,7 @@
           ],
           "range": [
             41,
-            74
+            75
           ],
           "pTop": 0,
           "games": 13,
@@ -3230,7 +3270,7 @@
           ]
         },
         {
-          "rank": 57,
+          "rank": 58,
           "club": "aim-athletes",
           "name": "AIM Athletes",
           "state": "CT",
@@ -3267,7 +3307,7 @@
           ]
         },
         {
-          "rank": 58,
+          "rank": 59,
           "club": "delaware-sharks",
           "name": "Delaware Sharks",
           "state": "DE",
@@ -3286,7 +3326,7 @@
           ],
           "range": [
             41,
-            72
+            73
           ],
           "pTop": 0,
           "games": 12,
@@ -3327,7 +3367,7 @@
           ]
         },
         {
-          "rank": 59,
+          "rank": 60,
           "club": "saints-fhc",
           "name": "Saints FHC",
           "state": "VA",
@@ -3336,8 +3376,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            39,
-            75
+            40,
+            76
           ],
           "pTop": 0,
           "games": 0,
@@ -3364,7 +3404,7 @@
           ]
         },
         {
-          "rank": 60,
+          "rank": 61,
           "club": "lone-star",
           "name": "Lone Star FHC",
           "state": "TX",
@@ -3379,7 +3419,7 @@
           ],
           "range": [
             41,
-            79
+            80
           ],
           "pTop": 0,
           "games": 5,
@@ -3404,7 +3444,7 @@
           ]
         },
         {
-          "rank": 61,
+          "rank": 62,
           "club": "allegiance",
           "name": "Allegiance Field Hockey",
           "state": "RI",
@@ -3419,7 +3459,7 @@
           ],
           "range": [
             44,
-            76
+            77
           ],
           "pTop": 0,
           "games": 4,
@@ -3461,7 +3501,7 @@
           ]
         },
         {
-          "rank": 62,
+          "rank": 63,
           "club": "mid-jersey-knights",
           "name": "Mid-Jersey Knights",
           "state": "NJ",
@@ -3471,7 +3511,7 @@
           "deepest": [],
           "range": [
             41,
-            80
+            81
           ],
           "pTop": 0,
           "games": 0,
@@ -3498,7 +3538,7 @@
           ]
         },
         {
-          "rank": 63,
+          "rank": 64,
           "club": "hereford",
           "name": "Hereford Hockey Club",
           "state": "MD",
@@ -3512,8 +3552,8 @@
             }
           ],
           "range": [
-            42,
-            81
+            43,
+            82
           ],
           "pTop": 0,
           "games": 5,
@@ -3538,7 +3578,7 @@
           ]
         },
         {
-          "rank": 64,
+          "rank": 65,
           "club": "ppa",
           "name": "PPA",
           "state": "PA",
@@ -3556,8 +3596,8 @@
             }
           ],
           "range": [
-            45,
-            79
+            46,
+            80
           ],
           "pTop": 0,
           "games": 8,
@@ -3589,7 +3629,7 @@
           ]
         },
         {
-          "rank": 65,
+          "rank": 66,
           "club": "true-grit",
           "name": "True Grit Field Hockey",
           "state": "MA",
@@ -3603,8 +3643,8 @@
             }
           ],
           "range": [
-            45,
-            80
+            46,
+            81
           ],
           "pTop": 0,
           "games": 4,
@@ -3637,7 +3677,7 @@
           ]
         },
         {
-          "rank": 66,
+          "rank": 67,
           "club": "tcoyo",
           "name": "TCOYO Hockey",
           "state": "VA",
@@ -3646,8 +3686,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            44,
-            83
+            45,
+            84
           ],
           "pTop": 0,
           "games": 0,
@@ -3674,7 +3714,7 @@
           ]
         },
         {
-          "rank": 67,
+          "rank": 68,
           "club": "atlanta-fhc",
           "name": "Atlanta Field Hockey Club",
           "state": "GA",
@@ -3684,7 +3724,7 @@
           "deepest": [],
           "range": [
             46,
-            83
+            84
           ],
           "pTop": 0,
           "games": 0,
@@ -3711,7 +3751,7 @@
           ]
         },
         {
-          "rank": 68,
+          "rank": 69,
           "club": "typhoon-elite",
           "name": "Typhoon Elite",
           "state": "VA",
@@ -3726,7 +3766,7 @@
           ],
           "range": [
             49,
-            84
+            85
           ],
           "pTop": 0,
           "games": 5,
@@ -3759,7 +3799,7 @@
           ]
         },
         {
-          "rank": 69,
+          "rank": 70,
           "club": "green-mountain-girls",
           "name": "Green Mountain Girls",
           "state": "VT",
@@ -3773,8 +3813,8 @@
             }
           ],
           "range": [
-            48,
-            84
+            49,
+            85
           ],
           "pTop": 0,
           "games": 4,
@@ -3799,7 +3839,7 @@
           ]
         },
         {
-          "rank": 70,
+          "rank": 71,
           "club": "sf-hawks",
           "name": "San Francisco Hawks",
           "state": "CA",
@@ -3814,7 +3854,7 @@
           ],
           "range": [
             54,
-            86
+            87
           ],
           "pTop": 0,
           "games": 5,
@@ -3840,7 +3880,7 @@
           ]
         },
         {
-          "rank": 71,
+          "rank": 72,
           "club": "charlotte-ambush",
           "name": "Charlotte Ambush",
           "state": "NC",
@@ -3855,7 +3895,7 @@
           ],
           "range": [
             56,
-            87
+            88
           ],
           "pTop": 0,
           "games": 5,
@@ -3880,7 +3920,7 @@
           ]
         },
         {
-          "rank": 72,
+          "rank": 73,
           "club": "krossfire",
           "name": "Krossfire",
           "state": "NJ",
@@ -3895,7 +3935,7 @@
           ],
           "range": [
             56,
-            89
+            90
           ],
           "pTop": 0,
           "games": 5,
@@ -3920,7 +3960,7 @@
           ]
         },
         {
-          "rank": 73,
+          "rank": 74,
           "club": "centercourt",
           "name": "Centercourt FHC",
           "state": "NJ",
@@ -3934,8 +3974,8 @@
             }
           ],
           "range": [
-            55,
-            87
+            56,
+            88
           ],
           "pTop": 0,
           "games": 5,
@@ -3960,7 +4000,7 @@
           ]
         },
         {
-          "rank": 74,
+          "rank": 75,
           "club": "steel-fhc",
           "name": "Steel FHC",
           "state": "PA",
@@ -3975,7 +4015,7 @@
           ],
           "range": [
             56,
-            89
+            90
           ],
           "pTop": 0,
           "games": 5,
@@ -4000,7 +4040,7 @@
           ]
         },
         {
-          "rank": 75,
+          "rank": 76,
           "club": "hammers",
           "name": "Hammers Field Hockey",
           "state": "VA",
@@ -4018,8 +4058,8 @@
             }
           ],
           "range": [
-            59,
-            87
+            60,
+            88
           ],
           "pTop": 0,
           "games": 14,
@@ -4060,7 +4100,7 @@
           ]
         },
         {
-          "rank": 76,
+          "rank": 77,
           "club": "st-storm",
           "name": "ST Storm",
           "state": "NY",
@@ -4069,8 +4109,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            58,
-            90
+            59,
+            91
           ],
           "pTop": 0,
           "games": 0,
@@ -4097,7 +4137,7 @@
           ]
         },
         {
-          "rank": 77,
+          "rank": 78,
           "club": "hymax",
           "name": "Hymax Field Hockey Club",
           "state": "MD",
@@ -4107,7 +4147,7 @@
           "deepest": [],
           "range": [
             59,
-            91
+            92
           ],
           "pTop": 0,
           "games": 0,
@@ -4134,7 +4174,7 @@
           ]
         },
         {
-          "rank": 78,
+          "rank": 79,
           "club": "phoenix-elite",
           "name": "Phoenix Elite",
           "state": "NJ",
@@ -4152,8 +4192,8 @@
             }
           ],
           "range": [
-            62,
-            90
+            63,
+            91
           ],
           "pTop": 0,
           "games": 8,
@@ -4185,7 +4225,7 @@
           ]
         },
         {
-          "rank": 79,
+          "rank": 80,
           "club": "sharks-select",
           "name": "Sharks Select",
           "state": "MD",
@@ -4194,8 +4234,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            58,
-            92
+            59,
+            93
           ],
           "pTop": 0,
           "games": 0,
@@ -4222,7 +4262,7 @@
           ]
         },
         {
-          "rank": 80,
+          "rank": 81,
           "club": "louisville-magic",
           "name": "Louisville Magic",
           "state": "KY",
@@ -4236,8 +4276,8 @@
             }
           ],
           "range": [
-            61,
-            92
+            62,
+            93
           ],
           "pTop": 0,
           "games": 5,
@@ -4262,7 +4302,7 @@
           ]
         },
         {
-          "rank": 81,
+          "rank": 82,
           "club": "sistas-with-stix",
           "name": "Sistas with Stix",
           "state": "NJ",
@@ -4276,8 +4316,8 @@
             }
           ],
           "range": [
-            64,
-            92
+            65,
+            93
           ],
           "pTop": 0,
           "games": 5,
@@ -4319,7 +4359,7 @@
           ]
         },
         {
-          "rank": 82,
+          "rank": 83,
           "club": "central-penn",
           "name": "Central Penn Field Hockey (CPFH)",
           "state": "PA",
@@ -4333,8 +4373,8 @@
             }
           ],
           "range": [
-            62,
-            91
+            63,
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -4359,7 +4399,7 @@
           ]
         },
         {
-          "rank": 83,
+          "rank": 84,
           "club": "ascend",
           "name": "Ascend FHC",
           "state": "VA",
@@ -4368,8 +4408,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            62,
-            93
+            63,
+            94
           ],
           "pTop": 0,
           "games": 0,
@@ -4396,7 +4436,7 @@
           ]
         },
         {
-          "rank": 84,
+          "rank": 85,
           "club": "alpha-empower",
           "name": "Alpha/Empower",
           "state": "MD",
@@ -4414,8 +4454,8 @@
             }
           ],
           "range": [
-            65,
-            90
+            66,
+            91
           ],
           "pTop": 0,
           "games": 13,
@@ -4456,7 +4496,7 @@
           ]
         },
         {
-          "rank": 85,
+          "rank": 86,
           "club": "ram",
           "name": "RAM",
           "state": "PA",
@@ -4470,8 +4510,8 @@
             }
           ],
           "range": [
-            64,
-            93
+            65,
+            94
           ],
           "pTop": 0,
           "games": 4,
@@ -4496,7 +4536,7 @@
           ]
         },
         {
-          "rank": 86,
+          "rank": 87,
           "club": "fh-life",
           "name": "FH Life",
           "state": "OH",
@@ -4506,7 +4546,7 @@
           "deepest": [],
           "range": [
             66,
-            93
+            94
           ],
           "pTop": 0,
           "games": 0,
@@ -4533,7 +4573,7 @@
           ]
         },
         {
-          "rank": 87,
+          "rank": 88,
           "club": "long-island",
           "name": "Long Island",
           "state": "NY",
@@ -4547,8 +4587,8 @@
             }
           ],
           "range": [
-            67,
-            93
+            68,
+            94
           ],
           "pTop": 0,
           "games": 4,
@@ -4573,7 +4613,7 @@
           ]
         },
         {
-          "rank": 88,
+          "rank": 89,
           "club": "maryland-legacy",
           "name": "Maryland Legacy",
           "state": "MD",
@@ -4582,8 +4622,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            68,
-            94
+            69,
+            95
           ],
           "pTop": 0,
           "games": 0,
@@ -4610,7 +4650,7 @@
           ]
         },
         {
-          "rank": 89,
+          "rank": 90,
           "club": "meerkats",
           "name": "Meerkats",
           "state": "FL",
@@ -4619,8 +4659,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            69,
-            95
+            70,
+            96
           ],
           "pTop": 0,
           "games": 0,
@@ -4647,7 +4687,7 @@
           ]
         },
         {
-          "rank": 90,
+          "rank": 91,
           "club": "st-james",
           "name": "St James FHC",
           "state": "VA",
@@ -4661,8 +4701,8 @@
             }
           ],
           "range": [
-            70,
-            95
+            71,
+            96
           ],
           "pTop": 0,
           "games": 4,
@@ -4687,7 +4727,7 @@
           ]
         },
         {
-          "rank": 91,
+          "rank": 92,
           "club": "marojoka",
           "name": "Marojoka HC",
           "state": "PA",
@@ -4702,7 +4742,7 @@
           ],
           "range": [
             71,
-            95
+            96
           ],
           "pTop": 0,
           "games": 4,
@@ -4727,7 +4767,7 @@
           ]
         },
         {
-          "rank": 92,
+          "rank": 93,
           "club": "rise-up",
           "name": "Rise Up FHC",
           "state": "SC",
@@ -4741,8 +4781,8 @@
             }
           ],
           "range": [
-            74,
-            95
+            75,
+            96
           ],
           "pTop": 0,
           "games": 5,
@@ -4767,7 +4807,7 @@
           ]
         },
         {
-          "rank": 93,
+          "rank": 94,
           "club": "peninsula",
           "name": "Peninsula Field Hockey",
           "state": "VA",
@@ -4776,8 +4816,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            75,
-            95
+            76,
+            96
           ],
           "pTop": 0,
           "games": 0,
@@ -4804,7 +4844,7 @@
           ]
         },
         {
-          "rank": 94,
+          "rank": 95,
           "club": "philly-hockey-club",
           "name": "Philly Hockey Club",
           "state": "PA",
@@ -4813,8 +4853,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            78,
-            95
+            79,
+            96
           ],
           "pTop": 0,
           "games": 0,
@@ -4850,7 +4890,7 @@
           ]
         },
         {
-          "rank": 95,
+          "rank": 96,
           "club": "dmv-prime",
           "name": "DMV Prime",
           "state": "MD",
@@ -4864,8 +4904,8 @@
             }
           ],
           "range": [
-            81,
-            96
+            82,
+            97
           ],
           "pTop": 0,
           "games": 5,
@@ -4890,7 +4930,7 @@
           ]
         },
         {
-          "rank": 96,
+          "rank": 97,
           "club": "seacoast-united",
           "name": "Seacoast United",
           "state": "NH",
@@ -4904,8 +4944,8 @@
             }
           ],
           "range": [
-            86,
-            97
+            87,
+            98
           ],
           "pTop": 0,
           "games": 7,
@@ -4938,7 +4978,7 @@
           ]
         },
         {
-          "rank": 97,
+          "rank": 98,
           "club": "cowtown",
           "name": "Cowtown FHC",
           "state": "TX",
@@ -4947,8 +4987,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            93,
-            97
+            94,
+            98
           ],
           "pTop": 0,
           "games": 0,
@@ -4975,18 +5015,7 @@
           ]
         }
       ],
-      "unranked": [
-        {
-          "club": "polar-bears",
-          "name": "Polar Bears",
-          "state": "Canada",
-          "why": "abroad",
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0
-        }
-      ],
+      "unranked": [],
       "unattachedAbove": []
     },
     "u16": {
@@ -7136,7 +7165,7 @@
           ],
           "range": [
             21,
-            47
+            48
           ],
           "pTop": 0,
           "games": 10,
@@ -7265,7 +7294,7 @@
           ],
           "range": [
             23,
-            49
+            50
           ],
           "pTop": 0,
           "games": 15,
@@ -7383,7 +7412,7 @@
           ],
           "range": [
             26,
-            52
+            53
           ],
           "pTop": 0,
           "games": 18,
@@ -7459,7 +7488,7 @@
           ],
           "range": [
             25,
-            53
+            54
           ],
           "pTop": 0,
           "games": 12,
@@ -7518,7 +7547,7 @@
           ],
           "range": [
             26,
-            52
+            53
           ],
           "pTop": 0,
           "games": 16,
@@ -7729,7 +7758,7 @@
           ],
           "range": [
             29,
-            52
+            53
           ],
           "pTop": 0,
           "games": 16,
@@ -7793,7 +7822,7 @@
           ],
           "range": [
             29,
-            60
+            61
           ],
           "pTop": 0,
           "games": 5,
@@ -7833,7 +7862,7 @@
           ],
           "range": [
             28,
-            62
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -7873,7 +7902,7 @@
           ],
           "range": [
             29,
-            62
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -7913,7 +7942,7 @@
           ],
           "range": [
             27,
-            56
+            57
           ],
           "pTop": 0,
           "games": 10,
@@ -8024,7 +8053,7 @@
           ],
           "range": [
             31,
-            56
+            57
           ],
           "pTop": 0,
           "games": 15,
@@ -8083,7 +8112,7 @@
           ],
           "range": [
             31,
-            64
+            65
           ],
           "pTop": 0,
           "games": 7,
@@ -8134,7 +8163,7 @@
           ],
           "range": [
             36,
-            66
+            67
           ],
           "pTop": 0,
           "games": 15,
@@ -8193,7 +8222,7 @@
           ],
           "range": [
             37,
-            69
+            70
           ],
           "pTop": 0,
           "games": 9,
@@ -8244,7 +8273,7 @@
           ],
           "range": [
             40,
-            68
+            70
           ],
           "pTop": 0,
           "games": 8,
@@ -8355,7 +8384,7 @@
           ],
           "range": [
             41,
-            68
+            70
           ],
           "pTop": 0,
           "games": 16,
@@ -8419,7 +8448,7 @@
           ],
           "range": [
             41,
-            75
+            76
           ],
           "pTop": 0,
           "games": 4,
@@ -8459,7 +8488,7 @@
           ],
           "range": [
             42,
-            76
+            77
           ],
           "pTop": 0,
           "games": 4,
@@ -8499,7 +8528,7 @@
           ],
           "range": [
             41,
-            77
+            79
           ],
           "pTop": 0,
           "games": 5,
@@ -8543,7 +8572,7 @@
           ],
           "range": [
             43,
-            74
+            75
           ],
           "pTop": 0,
           "games": 9,
@@ -8576,6 +8605,46 @@
         },
         {
           "rank": 57,
+          "club": "rob-short-academy",
+          "name": "Rob Short Academy",
+          "state": "Canada",
+          "rating": 0.95,
+          "effect": 0.93,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            42,
+            79
+          ],
+          "pTop": 0,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Rob Short Academy U16"
+              ],
+              "rating": 0.61,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 58,
           "club": "tcoyo",
           "name": "TCOYO Hockey",
           "state": "VA",
@@ -8590,7 +8659,7 @@
           ],
           "range": [
             42,
-            79
+            81
           ],
           "pTop": 0,
           "games": 5,
@@ -8615,7 +8684,7 @@
           ]
         },
         {
-          "rank": 58,
+          "rank": 59,
           "club": "adk",
           "name": "ADK",
           "state": "NY",
@@ -8630,7 +8699,7 @@
           ],
           "range": [
             43,
-            78
+            79
           ],
           "pTop": 0,
           "games": 5,
@@ -8655,7 +8724,7 @@
           ]
         },
         {
-          "rank": 59,
+          "rank": 60,
           "club": "cape-ann",
           "name": "Cape Ann FHC",
           "state": "MA",
@@ -8674,7 +8743,7 @@
           ],
           "range": [
             43,
-            74
+            75
           ],
           "pTop": 0,
           "games": 12,
@@ -8714,7 +8783,7 @@
           ]
         },
         {
-          "rank": 60,
+          "rank": 61,
           "club": "green-mountain-girls",
           "name": "Green Mountain Girls",
           "state": "VT",
@@ -8728,8 +8797,8 @@
             }
           ],
           "range": [
-            43,
-            79
+            44,
+            81
           ],
           "pTop": 0,
           "games": 4,
@@ -8754,7 +8823,7 @@
           ]
         },
         {
-          "rank": 61,
+          "rank": 62,
           "club": "saints-fhc",
           "name": "Saints FHC",
           "state": "VA",
@@ -8769,7 +8838,7 @@
           ],
           "range": [
             44,
-            76
+            77
           ],
           "pTop": 0,
           "games": 10,
@@ -8802,7 +8871,7 @@
           ]
         },
         {
-          "rank": 62,
+          "rank": 63,
           "club": "summit",
           "name": "Summit Field Hockey",
           "state": "NH",
@@ -8821,7 +8890,7 @@
           ],
           "range": [
             45,
-            76
+            77
           ],
           "pTop": 0,
           "games": 17,
@@ -8870,7 +8939,7 @@
           ]
         },
         {
-          "rank": 63,
+          "rank": 64,
           "club": "maryland-legacy",
           "name": "Maryland Legacy",
           "state": "MD",
@@ -8889,7 +8958,7 @@
           ],
           "range": [
             47,
-            78
+            80
           ],
           "pTop": 0,
           "games": 9,
@@ -8921,7 +8990,7 @@
           ]
         },
         {
-          "rank": 64,
+          "rank": 65,
           "club": "brave",
           "name": "BRAVE FHC",
           "state": "PA",
@@ -8936,7 +9005,7 @@
           ],
           "range": [
             49,
-            86
+            87
           ],
           "pTop": 0,
           "games": 5,
@@ -8961,7 +9030,7 @@
           ]
         },
         {
-          "rank": 65,
+          "rank": 66,
           "club": "maine-styx",
           "name": "Maine Styx",
           "state": "ME",
@@ -8976,7 +9045,7 @@
           ],
           "range": [
             50,
-            85
+            87
           ],
           "pTop": 0,
           "games": 5,
@@ -9001,7 +9070,47 @@
           ]
         },
         {
-          "rank": 66,
+          "rank": 67,
+          "club": "legacy-academy",
+          "name": "Legacy Academy",
+          "state": "Canada",
+          "rating": 0.53,
+          "effect": 0.39,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            50,
+            87
+          ],
+          "pTop": 0,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Legacy Academy"
+              ],
+              "rating": 1.07,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 68,
           "club": "norcal-impact",
           "name": "NorCal Impact",
           "state": "CA",
@@ -9016,7 +9125,7 @@
           ],
           "range": [
             50,
-            87
+            89
           ],
           "pTop": 0,
           "games": 5,
@@ -9042,7 +9151,7 @@
           ]
         },
         {
-          "rank": 67,
+          "rank": 69,
           "club": "true-grit",
           "name": "True Grit Field Hockey",
           "state": "MA",
@@ -9056,8 +9165,8 @@
             }
           ],
           "range": [
-            51,
-            86
+            52,
+            88
           ],
           "pTop": 0,
           "games": 4,
@@ -9082,7 +9191,7 @@
           ]
         },
         {
-          "rank": 68,
+          "rank": 70,
           "club": "sistas-with-stix",
           "name": "Sistas with Stix",
           "state": "NJ",
@@ -9101,7 +9210,7 @@
           ],
           "range": [
             50,
-            80
+            82
           ],
           "pTop": 0,
           "games": 13,
@@ -9142,7 +9251,7 @@
           ]
         },
         {
-          "rank": 69,
+          "rank": 71,
           "club": "souderton-strikers",
           "name": "Souderton Strikers",
           "state": "PA",
@@ -9157,7 +9266,7 @@
           ],
           "range": [
             51,
-            88
+            90
           ],
           "pTop": 0,
           "games": 4,
@@ -9182,7 +9291,7 @@
           ]
         },
         {
-          "rank": 70,
+          "rank": 72,
           "club": "fhcc",
           "name": "Field Hockey Club of Connecticut (FHCC)",
           "state": "CT",
@@ -9196,8 +9305,8 @@
             }
           ],
           "range": [
-            51,
-            85
+            52,
+            87
           ],
           "pTop": 0,
           "games": 5,
@@ -9222,7 +9331,7 @@
           ]
         },
         {
-          "rank": 71,
+          "rank": 73,
           "club": "strikers-fh",
           "name": "Strikers Field Hockey",
           "state": "MA",
@@ -9241,7 +9350,7 @@
           ],
           "range": [
             55,
-            86
+            88
           ],
           "pTop": 0,
           "games": 15,
@@ -9290,7 +9399,7 @@
           ]
         },
         {
-          "rank": 72,
+          "rank": 74,
           "club": "mid-jersey-knights",
           "name": "Mid-Jersey Knights",
           "state": "NJ",
@@ -9305,7 +9414,7 @@
           ],
           "range": [
             53,
-            87
+            89
           ],
           "pTop": 0,
           "games": 5,
@@ -9330,7 +9439,7 @@
           ]
         },
         {
-          "rank": 73,
+          "rank": 75,
           "club": "aim-athletes",
           "name": "AIM Athletes",
           "state": "CT",
@@ -9345,7 +9454,7 @@
           ],
           "range": [
             57,
-            90
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -9370,7 +9479,7 @@
           ]
         },
         {
-          "rank": 74,
+          "rank": 76,
           "club": "raiders",
           "name": "Raiders FH",
           "state": "NJ",
@@ -9384,8 +9493,8 @@
             }
           ],
           "range": [
-            60,
-            93
+            61,
+            95
           ],
           "pTop": 0,
           "games": 5,
@@ -9410,7 +9519,7 @@
           ]
         },
         {
-          "rank": 75,
+          "rank": 77,
           "club": "premier-fhc",
           "name": "Premier Field Hockey Club",
           "state": "MA",
@@ -9428,8 +9537,8 @@
             }
           ],
           "range": [
-            58,
-            88
+            59,
+            90
           ],
           "pTop": 0,
           "games": 12,
@@ -9469,7 +9578,7 @@
           ]
         },
         {
-          "rank": 76,
+          "rank": 78,
           "club": "majestx",
           "name": "Majestx",
           "state": "MD",
@@ -9483,8 +9592,8 @@
             }
           ],
           "range": [
-            59,
-            94
+            60,
+            96
           ],
           "pTop": 0,
           "games": 5,
@@ -9509,7 +9618,7 @@
           ]
         },
         {
-          "rank": 77,
+          "rank": 79,
           "club": "sf-hawks",
           "name": "San Francisco Hawks",
           "state": "CA",
@@ -9527,8 +9636,8 @@
             }
           ],
           "range": [
-            60,
-            92
+            61,
+            94
           ],
           "pTop": 0,
           "games": 9,
@@ -9562,7 +9671,7 @@
           ]
         },
         {
-          "rank": 78,
+          "rank": 80,
           "club": "elevate",
           "name": "Elevate Field Hockey",
           "state": "VA",
@@ -9576,8 +9685,8 @@
             }
           ],
           "range": [
-            60,
-            95
+            61,
+            97
           ],
           "pTop": 0,
           "games": 5,
@@ -9602,7 +9711,7 @@
           ]
         },
         {
-          "rank": 79,
+          "rank": 81,
           "club": "hammers",
           "name": "Hammers Field Hockey",
           "state": "VA",
@@ -9620,8 +9729,8 @@
             }
           ],
           "range": [
-            63,
-            90
+            64,
+            92
           ],
           "pTop": 0,
           "games": 22,
@@ -9679,7 +9788,7 @@
           ]
         },
         {
-          "rank": 80,
+          "rank": 82,
           "club": "total-dutch",
           "name": "Total Dutch",
           "state": "NJ",
@@ -9697,8 +9806,8 @@
             }
           ],
           "range": [
-            62,
-            93
+            63,
+            95
           ],
           "pTop": 0,
           "games": 8,
@@ -9730,7 +9839,7 @@
           ]
         },
         {
-          "rank": 81,
+          "rank": 83,
           "club": "typhoon-elite",
           "name": "Typhoon Elite",
           "state": "VA",
@@ -9748,8 +9857,8 @@
             }
           ],
           "range": [
-            65,
-            95
+            66,
+            97
           ],
           "pTop": 0,
           "games": 10,
@@ -9781,7 +9890,7 @@
           ]
         },
         {
-          "rank": 82,
+          "rank": 84,
           "club": "charlotte-ambush",
           "name": "Charlotte Ambush",
           "state": "NC",
@@ -9795,8 +9904,8 @@
             }
           ],
           "range": [
-            63,
-            96
+            64,
+            98
           ],
           "pTop": 0,
           "games": 5,
@@ -9821,7 +9930,7 @@
           ]
         },
         {
-          "rank": 83,
+          "rank": 85,
           "club": "central-penn",
           "name": "Central Penn Field Hockey (CPFH)",
           "state": "PA",
@@ -9839,8 +9948,8 @@
             }
           ],
           "range": [
-            62,
-            92
+            63,
+            94
           ],
           "pTop": 0,
           "games": 12,
@@ -9881,7 +9990,7 @@
           ]
         },
         {
-          "rank": 84,
+          "rank": 86,
           "club": "blue-lions",
           "name": "Blue Lions",
           "state": "PA",
@@ -9895,8 +10004,8 @@
             }
           ],
           "range": [
-            64,
-            96
+            65,
+            98
           ],
           "pTop": 0,
           "games": 5,
@@ -9921,7 +10030,7 @@
           ]
         },
         {
-          "rank": 85,
+          "rank": 87,
           "club": "steel-fhc",
           "name": "Steel FHC",
           "state": "PA",
@@ -9935,8 +10044,8 @@
             }
           ],
           "range": [
-            63,
-            94
+            64,
+            96
           ],
           "pTop": 0,
           "games": 10,
@@ -9969,7 +10078,7 @@
           ]
         },
         {
-          "rank": 86,
+          "rank": 88,
           "club": "wcufha",
           "name": "Worcester County United (WCUFHA)",
           "state": "MA",
@@ -9983,8 +10092,8 @@
             }
           ],
           "range": [
-            66,
-            97
+            67,
+            99
           ],
           "pTop": 0,
           "games": 5,
@@ -10009,7 +10118,7 @@
           ]
         },
         {
-          "rank": 87,
+          "rank": 89,
           "club": "ava-magic",
           "name": "AVA Magic",
           "state": "VA",
@@ -10027,8 +10136,8 @@
             }
           ],
           "range": [
-            68,
-            95
+            69,
+            97
           ],
           "pTop": 0,
           "games": 14,
@@ -10069,7 +10178,7 @@
           ]
         },
         {
-          "rank": 88,
+          "rank": 90,
           "club": "falcon",
           "name": "Falcon FHC",
           "state": "NJ",
@@ -10083,8 +10192,8 @@
             }
           ],
           "range": [
-            67,
-            97
+            68,
+            99
           ],
           "pTop": 0,
           "games": 5,
@@ -10109,7 +10218,7 @@
           ]
         },
         {
-          "rank": 89,
+          "rank": 91,
           "club": "elite-h",
           "name": "Elite H",
           "state": "NY",
@@ -10127,8 +10236,8 @@
             }
           ],
           "range": [
-            67,
-            97
+            69,
+            99
           ],
           "pTop": 0,
           "games": 8,
@@ -10160,7 +10269,7 @@
           ]
         },
         {
-          "rank": 90,
+          "rank": 92,
           "club": "peninsula",
           "name": "Peninsula Field Hockey",
           "state": "VA",
@@ -10174,8 +10283,8 @@
             }
           ],
           "range": [
-            71,
-            99
+            72,
+            101
           ],
           "pTop": 0,
           "games": 5,
@@ -10200,7 +10309,7 @@
           ]
         },
         {
-          "rank": 91,
+          "rank": 93,
           "club": "philly-hockey-club",
           "name": "Philly Hockey Club",
           "state": "PA",
@@ -10218,8 +10327,8 @@
             }
           ],
           "range": [
-            76,
-            99
+            78,
+            101
           ],
           "pTop": 0,
           "games": 10,
@@ -10260,7 +10369,7 @@
           ]
         },
         {
-          "rank": 92,
+          "rank": 94,
           "club": "capital-district-stampede",
           "name": "Capital District Stampede",
           "state": "NY",
@@ -10274,8 +10383,8 @@
             }
           ],
           "range": [
-            76,
-            100
+            77,
+            102
           ],
           "pTop": 0,
           "games": 4,
@@ -10300,7 +10409,7 @@
           ]
         },
         {
-          "rank": 93,
+          "rank": 95,
           "club": "new-york-elite",
           "name": "New York Elite Field Hockey",
           "state": "NY",
@@ -10318,8 +10427,8 @@
             }
           ],
           "range": [
-            75,
-            100
+            77,
+            101
           ],
           "pTop": 0,
           "games": 8,
@@ -10351,7 +10460,7 @@
           ]
         },
         {
-          "rank": 94,
+          "rank": 96,
           "club": "seacoast-united",
           "name": "Seacoast United",
           "state": "NH",
@@ -10369,8 +10478,8 @@
             }
           ],
           "range": [
-            79,
-            100
+            81,
+            102
           ],
           "pTop": 0,
           "games": 16,
@@ -10418,7 +10527,7 @@
           ]
         },
         {
-          "rank": 95,
+          "rank": 97,
           "club": "alpha-empower",
           "name": "Alpha/Empower",
           "state": "MD",
@@ -10436,8 +10545,8 @@
             }
           ],
           "range": [
-            78,
-            100
+            80,
+            102
           ],
           "pTop": 0,
           "games": 14,
@@ -10478,7 +10587,7 @@
           ]
         },
         {
-          "rank": 96,
+          "rank": 98,
           "club": "dime",
           "name": "DIME Field Hockey Club",
           "state": "NY",
@@ -10492,8 +10601,8 @@
             }
           ],
           "range": [
-            80,
-            102
+            82,
+            104
           ],
           "pTop": 0,
           "games": 4,
@@ -10518,7 +10627,7 @@
           ]
         },
         {
-          "rank": 97,
+          "rank": 99,
           "club": "st-storm",
           "name": "ST Storm",
           "state": "NY",
@@ -10532,8 +10641,8 @@
             }
           ],
           "range": [
-            81,
-            102
+            83,
+            104
           ],
           "pTop": 0,
           "games": 5,
@@ -10558,7 +10667,7 @@
           ]
         },
         {
-          "rank": 98,
+          "rank": 100,
           "club": "norlanco-stix",
           "name": "Norlanco Stix",
           "state": "PA",
@@ -10572,8 +10681,8 @@
             }
           ],
           "range": [
-            81,
-            102
+            83,
+            104
           ],
           "pTop": 0,
           "games": 4,
@@ -10598,7 +10707,7 @@
           ]
         },
         {
-          "rank": 99,
+          "rank": 101,
           "club": "st-james",
           "name": "St James FHC",
           "state": "VA",
@@ -10612,8 +10721,8 @@
             }
           ],
           "range": [
-            82,
-            102
+            84,
+            104
           ],
           "pTop": 0,
           "games": 4,
@@ -10638,7 +10747,7 @@
           ]
         },
         {
-          "rank": 100,
+          "rank": 102,
           "club": "rise-up",
           "name": "Rise Up FHC",
           "state": "SC",
@@ -10652,8 +10761,8 @@
             }
           ],
           "range": [
-            88,
-            103
+            90,
+            105
           ],
           "pTop": 0,
           "games": 5,
@@ -10678,7 +10787,7 @@
           ]
         },
         {
-          "rank": 101,
+          "rank": 103,
           "club": "williamsville-stampede",
           "name": "Williamsville Stampede",
           "state": "NY",
@@ -10696,8 +10805,8 @@
             }
           ],
           "range": [
-            84,
-            103
+            86,
+            105
           ],
           "pTop": 0,
           "games": 6,
@@ -10729,7 +10838,7 @@
           ]
         },
         {
-          "rank": 102,
+          "rank": 104,
           "club": "surf-and-sand",
           "name": "Surf & Sand FHC",
           "state": "NJ",
@@ -10743,8 +10852,8 @@
             }
           ],
           "range": [
-            92,
-            104
+            94,
+            106
           ],
           "pTop": 0,
           "games": 5,
@@ -10769,7 +10878,7 @@
           ]
         },
         {
-          "rank": 103,
+          "rank": 105,
           "club": "ram",
           "name": "RAM",
           "state": "PA",
@@ -10783,8 +10892,8 @@
             }
           ],
           "range": [
-            93,
-            104
+            95,
+            106
           ],
           "pTop": 0,
           "games": 4,
@@ -10809,7 +10918,7 @@
           ]
         },
         {
-          "rank": 104,
+          "rank": 106,
           "club": "dmv-prime",
           "name": "DMV Prime",
           "state": "MD",
@@ -10823,8 +10932,8 @@
             }
           ],
           "range": [
-            94,
-            104
+            96,
+            106
           ],
           "pTop": 0,
           "games": 5,
@@ -10856,26 +10965,6 @@
           "state": "MD",
           "why": "few-games",
           "games": 3,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0
-        },
-        {
-          "club": "legacy-academy",
-          "name": "Legacy Academy",
-          "state": "Canada",
-          "why": "abroad",
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0
-        },
-        {
-          "club": "rob-short-academy",
-          "name": "Rob Short Academy",
-          "state": "Canada",
-          "why": "abroad",
-          "games": 5,
           "openGames": 0,
           "smallGames": 0,
           "coedGames": 0
@@ -12058,7 +12147,7 @@
           ],
           "range": [
             11,
-            35
+            36
           ],
           "pTop": 0.09,
           "games": 16,
@@ -12126,7 +12215,7 @@
           ],
           "range": [
             11,
-            35
+            36
           ],
           "pTop": 0.1,
           "games": 15,
@@ -12365,7 +12454,7 @@
           ],
           "range": [
             13,
-            39
+            40
           ],
           "pTop": 0.05,
           "games": 9,
@@ -12576,7 +12665,7 @@
           ],
           "range": [
             14,
-            42
+            43
           ],
           "pTop": 0.04,
           "games": 7,
@@ -13027,7 +13116,7 @@
           ],
           "range": [
             21,
-            49
+            50
           ],
           "pTop": 0.01,
           "games": 19,
@@ -13221,7 +13310,7 @@
           ],
           "range": [
             24,
-            55
+            56
           ],
           "pTop": 0,
           "games": 15,
@@ -13276,7 +13365,7 @@
           ],
           "range": [
             24,
-            61
+            62
           ],
           "pTop": 0.01,
           "games": 5,
@@ -13356,7 +13445,7 @@
           ],
           "range": [
             24,
-            61
+            62
           ],
           "pTop": 0,
           "games": 5,
@@ -13498,7 +13587,7 @@
           ],
           "range": [
             26,
-            62
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -13538,7 +13627,7 @@
           ],
           "range": [
             25,
-            63
+            64
           ],
           "pTop": 0,
           "games": 5,
@@ -13581,7 +13670,7 @@
             }
           ],
           "range": [
-            29,
+            30,
             64
           ],
           "pTop": 0,
@@ -13629,7 +13718,7 @@
           ],
           "range": [
             29,
-            68
+            69
           ],
           "pTop": 0,
           "games": 5,
@@ -13673,7 +13762,7 @@
           ],
           "range": [
             27,
-            59
+            60
           ],
           "pTop": 0,
           "games": 13,
@@ -13772,7 +13861,7 @@
           ],
           "range": [
             35,
-            63
+            64
           ],
           "pTop": 0,
           "games": 15,
@@ -13837,7 +13926,7 @@
           ],
           "range": [
             33,
-            70
+            71
           ],
           "pTop": 0,
           "games": 5,
@@ -13877,7 +13966,7 @@
           ],
           "range": [
             33,
-            71
+            72
           ],
           "pTop": 0,
           "games": 7,
@@ -13928,8 +14017,8 @@
             }
           ],
           "range": [
-            34,
-            70
+            35,
+            71
           ],
           "pTop": 0,
           "games": 7,
@@ -13962,6 +14051,46 @@
         },
         {
           "rank": 53,
+          "club": "rob-short-academy",
+          "name": "Rob Short Academy",
+          "state": "Canada",
+          "rating": 1.3,
+          "effect": 1.09,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            36,
+            74
+          ],
+          "pTop": 0,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Rob Short Academy U19"
+              ],
+              "rating": 1.75,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 54,
           "club": "saints-fhc",
           "name": "Saints FHC",
           "state": "VA",
@@ -13976,7 +14105,7 @@
           ],
           "range": [
             37,
-            69
+            70
           ],
           "pTop": 0,
           "games": 10,
@@ -14009,7 +14138,7 @@
           ]
         },
         {
-          "rank": 54,
+          "rank": 55,
           "club": "sf-hawks",
           "name": "San Francisco Hawks",
           "state": "CA",
@@ -14028,7 +14157,7 @@
           ],
           "range": [
             36,
-            71
+            72
           ],
           "pTop": 0,
           "games": 8,
@@ -14062,7 +14191,7 @@
           ]
         },
         {
-          "rank": 55,
+          "rank": 56,
           "club": "total-dutch",
           "name": "Total Dutch",
           "state": "NJ",
@@ -14081,7 +14210,7 @@
           ],
           "range": [
             38,
-            70
+            71
           ],
           "pTop": 0,
           "games": 10,
@@ -14122,7 +14251,7 @@
           ]
         },
         {
-          "rank": 56,
+          "rank": 57,
           "club": "allegiance",
           "name": "Allegiance Field Hockey",
           "state": "RI",
@@ -14140,8 +14269,8 @@
             }
           ],
           "range": [
-            39,
-            73
+            40,
+            74
           ],
           "pTop": 0,
           "games": 9,
@@ -14173,7 +14302,7 @@
           ]
         },
         {
-          "rank": 57,
+          "rank": 58,
           "club": "seacoast-united",
           "name": "Seacoast United",
           "state": "NH",
@@ -14192,7 +14321,7 @@
           ],
           "range": [
             41,
-            70
+            71
           ],
           "pTop": 0,
           "games": 21,
@@ -14249,7 +14378,7 @@
           ]
         },
         {
-          "rank": 58,
+          "rank": 59,
           "club": "mid-jersey-knights",
           "name": "Mid-Jersey Knights",
           "state": "NJ",
@@ -14263,8 +14392,8 @@
             }
           ],
           "range": [
-            42,
-            80
+            43,
+            81
           ],
           "pTop": 0,
           "games": 5,
@@ -14289,7 +14418,7 @@
           ]
         },
         {
-          "rank": 59,
+          "rank": 60,
           "club": "htc-fhc",
           "name": "HTC FHC",
           "state": "CT",
@@ -14304,7 +14433,7 @@
           ],
           "range": [
             42,
-            79
+            80
           ],
           "pTop": 0,
           "games": 10,
@@ -14337,7 +14466,7 @@
           ]
         },
         {
-          "rank": 60,
+          "rank": 61,
           "club": "bsc-gryphons",
           "name": "BSC Gryphons",
           "state": "PA",
@@ -14352,7 +14481,7 @@
           ],
           "range": [
             43,
-            82
+            84
           ],
           "pTop": 0,
           "games": 5,
@@ -14377,7 +14506,7 @@
           ]
         },
         {
-          "rank": 61,
+          "rank": 62,
           "club": "centercourt",
           "name": "Centercourt FHC",
           "state": "NJ",
@@ -14396,7 +14525,7 @@
           ],
           "range": [
             40,
-            73
+            74
           ],
           "pTop": 0,
           "games": 13,
@@ -14436,7 +14565,7 @@
           ]
         },
         {
-          "rank": 62,
+          "rank": 63,
           "club": "elite-fhc",
           "name": "ELITE Field Hockey Club",
           "state": "NJ",
@@ -14454,8 +14583,8 @@
             }
           ],
           "range": [
-            42,
-            75
+            43,
+            77
           ],
           "pTop": 0,
           "games": 14,
@@ -14503,7 +14632,7 @@
           ]
         },
         {
-          "rank": 63,
+          "rank": 64,
           "club": "htc-ca",
           "name": "HTC-CA",
           "state": "CA",
@@ -14518,7 +14647,7 @@
           ],
           "range": [
             47,
-            85
+            87
           ],
           "pTop": 0,
           "games": 5,
@@ -14544,7 +14673,7 @@
           ]
         },
         {
-          "rank": 64,
+          "rank": 65,
           "club": "brave",
           "name": "BRAVE FHC",
           "state": "PA",
@@ -14558,8 +14687,8 @@
             }
           ],
           "range": [
-            50,
-            87
+            51,
+            89
           ],
           "pTop": 0,
           "games": 5,
@@ -14584,7 +14713,7 @@
           ]
         },
         {
-          "rank": 65,
+          "rank": 66,
           "club": "patriot",
           "name": "Patriot Field Hockey",
           "state": "MA",
@@ -14598,8 +14727,8 @@
             }
           ],
           "range": [
-            49,
-            88
+            50,
+            89
           ],
           "pTop": 0,
           "games": 5,
@@ -14624,7 +14753,7 @@
           ]
         },
         {
-          "rank": 66,
+          "rank": 67,
           "club": "new-jersey-starz",
           "name": "New Jersey Starz",
           "state": "NJ",
@@ -14639,7 +14768,7 @@
           ],
           "range": [
             50,
-            88
+            90
           ],
           "pTop": 0,
           "games": 5,
@@ -14664,7 +14793,7 @@
           ]
         },
         {
-          "rank": 67,
+          "rank": 68,
           "club": "alpha-empower",
           "name": "Alpha/Empower",
           "state": "MD",
@@ -14683,7 +14812,7 @@
           ],
           "range": [
             47,
-            82
+            83
           ],
           "pTop": 0,
           "games": 13,
@@ -14724,7 +14853,7 @@
           ]
         },
         {
-          "rank": 68,
+          "rank": 69,
           "club": "ppa",
           "name": "PPA",
           "state": "PA",
@@ -14743,7 +14872,7 @@
           ],
           "range": [
             49,
-            83
+            85
           ],
           "pTop": 0,
           "games": 9,
@@ -14775,7 +14904,7 @@
           ]
         },
         {
-          "rank": 69,
+          "rank": 70,
           "club": "true-grit",
           "name": "True Grit Field Hockey",
           "state": "MA",
@@ -14793,8 +14922,8 @@
             }
           ],
           "range": [
-            50,
-            83
+            51,
+            84
           ],
           "pTop": 0,
           "games": 13,
@@ -14835,7 +14964,7 @@
           ]
         },
         {
-          "rank": 70,
+          "rank": 71,
           "club": "fhcc",
           "name": "Field Hockey Club of Connecticut (FHCC)",
           "state": "CT",
@@ -14849,8 +14978,8 @@
             }
           ],
           "range": [
-            49,
-            89
+            50,
+            91
           ],
           "pTop": 0,
           "games": 5,
@@ -14875,7 +15004,7 @@
           ]
         },
         {
-          "rank": 71,
+          "rank": 72,
           "club": "high-styx",
           "name": "High Styx",
           "state": "PA",
@@ -14894,7 +15023,7 @@
           ],
           "range": [
             55,
-            88
+            90
           ],
           "pTop": 0,
           "games": 19,
@@ -14943,7 +15072,7 @@
           ]
         },
         {
-          "rank": 72,
+          "rank": 73,
           "club": "summit",
           "name": "Summit Field Hockey",
           "state": "NH",
@@ -14962,7 +15091,7 @@
           ],
           "range": [
             55,
-            88
+            90
           ],
           "pTop": 0,
           "games": 12,
@@ -15002,7 +15131,7 @@
           ]
         },
         {
-          "rank": 73,
+          "rank": 74,
           "club": "hartford-havoc",
           "name": "Hartford Havoc",
           "state": "CT",
@@ -15020,8 +15149,8 @@
             }
           ],
           "range": [
-            55,
-            93
+            56,
+            94
           ],
           "pTop": 0,
           "games": 9,
@@ -15053,7 +15182,7 @@
           ]
         },
         {
-          "rank": 74,
+          "rank": 75,
           "club": "hammers",
           "name": "Hammers Field Hockey",
           "state": "VA",
@@ -15071,8 +15200,8 @@
             }
           ],
           "range": [
-            56,
-            89
+            57,
+            91
           ],
           "pTop": 0,
           "games": 15,
@@ -15112,7 +15241,7 @@
           ]
         },
         {
-          "rank": 75,
+          "rank": 76,
           "club": "aim-athletes",
           "name": "AIM Athletes",
           "state": "CT",
@@ -15126,8 +15255,8 @@
             }
           ],
           "range": [
-            58,
-            96
+            59,
+            98
           ],
           "pTop": 0,
           "games": 5,
@@ -15152,7 +15281,7 @@
           ]
         },
         {
-          "rank": 76,
+          "rank": 77,
           "club": "maine-styx",
           "name": "Maine Styx",
           "state": "ME",
@@ -15166,8 +15295,8 @@
             }
           ],
           "range": [
-            59,
-            100
+            60,
+            102
           ],
           "pTop": 0,
           "games": 5,
@@ -15192,7 +15321,7 @@
           ]
         },
         {
-          "rank": 77,
+          "rank": 78,
           "club": "xtreme",
           "name": "NoVa Field Hockey Xtreme",
           "state": "VA",
@@ -15210,8 +15339,8 @@
             }
           ],
           "range": [
-            60,
-            94
+            61,
+            96
           ],
           "pTop": 0,
           "games": 10,
@@ -15243,7 +15372,47 @@
           ]
         },
         {
-          "rank": 78,
+          "rank": 79,
+          "club": "legacy-academy",
+          "name": "Legacy Academy",
+          "state": "Canada",
+          "rating": 0.02,
+          "effect": -0.18,
+          "depth": 1,
+          "deepest": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": 1
+            }
+          ],
+          "range": [
+            63,
+            103
+          ],
+          "pTop": 0,
+          "games": 5,
+          "openGames": 0,
+          "smallGames": 0,
+          "coedGames": 0,
+          "events": [
+            "national-hockey-festival-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2026",
+              "teams": [
+                "Legacy Academy"
+              ],
+              "rating": 0.81,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 80,
           "club": "elevate",
           "name": "Elevate Field Hockey",
           "state": "VA",
@@ -15257,8 +15426,8 @@
             }
           ],
           "range": [
-            63,
-            100
+            64,
+            102
           ],
           "pTop": 0,
           "games": 5,
@@ -15283,7 +15452,7 @@
           ]
         },
         {
-          "rank": 79,
+          "rank": 81,
           "club": "sistas-with-stix",
           "name": "Sistas with Stix",
           "state": "NJ",
@@ -15297,8 +15466,8 @@
             }
           ],
           "range": [
-            62,
-            101
+            63,
+            103
           ],
           "pTop": 0,
           "games": 5,
@@ -15323,7 +15492,7 @@
           ]
         },
         {
-          "rank": 80,
+          "rank": 82,
           "club": "oklahoma-fhc",
           "name": "Oklahoma Field Hockey Club",
           "state": "OK",
@@ -15337,8 +15506,8 @@
             }
           ],
           "range": [
-            62,
-            103
+            63,
+            105
           ],
           "pTop": 0,
           "games": 5,
@@ -15363,7 +15532,7 @@
           ]
         },
         {
-          "rank": 81,
+          "rank": 83,
           "club": "falcon",
           "name": "Falcon FHC",
           "state": "NJ",
@@ -15382,7 +15551,7 @@
           ],
           "range": [
             64,
-            101
+            103
           ],
           "pTop": 0,
           "games": 8,
@@ -15414,7 +15583,7 @@
           ]
         },
         {
-          "rank": 82,
+          "rank": 84,
           "club": "maryland-legacy",
           "name": "Maryland Legacy",
           "state": "MD",
@@ -15428,8 +15597,8 @@
             }
           ],
           "range": [
-            64,
-            102
+            65,
+            104
           ],
           "pTop": 0,
           "games": 5,
@@ -15454,7 +15623,7 @@
           ]
         },
         {
-          "rank": 83,
+          "rank": 85,
           "club": "prestige",
           "name": "Prestige",
           "state": "VA",
@@ -15468,8 +15637,8 @@
             }
           ],
           "range": [
-            64,
-            101
+            65,
+            103
           ],
           "pTop": 0,
           "games": 10,
@@ -15502,7 +15671,7 @@
           ]
         },
         {
-          "rank": 84,
+          "rank": 86,
           "club": "red-knots",
           "name": "South Jersey Red Knots FHC",
           "state": "NJ",
@@ -15516,8 +15685,8 @@
             }
           ],
           "range": [
-            66,
-            103
+            67,
+            105
           ],
           "pTop": 0,
           "games": 4,
@@ -15542,7 +15711,7 @@
           ]
         },
         {
-          "rank": 85,
+          "rank": 87,
           "club": "cape-ann",
           "name": "Cape Ann FHC",
           "state": "MA",
@@ -15560,8 +15729,8 @@
             }
           ],
           "range": [
-            67,
-            100
+            68,
+            102
           ],
           "pTop": 0,
           "games": 12,
@@ -15601,7 +15770,7 @@
           ]
         },
         {
-          "rank": 86,
+          "rank": 88,
           "club": "souderton-strikers",
           "name": "Souderton Strikers",
           "state": "PA",
@@ -15615,8 +15784,8 @@
             }
           ],
           "range": [
-            66,
-            103
+            67,
+            105
           ],
           "pTop": 0,
           "games": 5,
@@ -15641,7 +15810,7 @@
           ]
         },
         {
-          "rank": 87,
+          "rank": 89,
           "club": "majestx",
           "name": "Majestx",
           "state": "MD",
@@ -15655,8 +15824,8 @@
             }
           ],
           "range": [
-            66,
-            107
+            67,
+            109
           ],
           "pTop": 0,
           "games": 5,
@@ -15681,7 +15850,7 @@
           ]
         },
         {
-          "rank": 88,
+          "rank": 90,
           "club": "typhoon-elite",
           "name": "Typhoon Elite",
           "state": "VA",
@@ -15699,8 +15868,8 @@
             }
           ],
           "range": [
-            68,
-            102
+            69,
+            104
           ],
           "pTop": 0,
           "games": 10,
@@ -15732,7 +15901,7 @@
           ]
         },
         {
-          "rank": 89,
+          "rank": 91,
           "club": "krossfire",
           "name": "Krossfire",
           "state": "NJ",
@@ -15746,8 +15915,8 @@
             }
           ],
           "range": [
-            69,
-            106
+            70,
+            108
           ],
           "pTop": 0,
           "games": 5,
@@ -15772,7 +15941,7 @@
           ]
         },
         {
-          "rank": 90,
+          "rank": 92,
           "club": "ignite",
           "name": "Ignite Field Hockey",
           "state": "VA",
@@ -15786,8 +15955,8 @@
             }
           ],
           "range": [
-            68,
-            106
+            69,
+            108
           ],
           "pTop": 0,
           "games": 5,
@@ -15812,7 +15981,7 @@
           ]
         },
         {
-          "rank": 91,
+          "rank": 93,
           "club": "rise-field-hockey",
           "name": "Rise Field Hockey",
           "state": "IL",
@@ -15826,8 +15995,8 @@
             }
           ],
           "range": [
-            70,
-            107
+            71,
+            109
           ],
           "pTop": 0,
           "games": 5,
@@ -15852,7 +16021,7 @@
           ]
         },
         {
-          "rank": 92,
+          "rank": 94,
           "club": "st-storm",
           "name": "ST Storm",
           "state": "NY",
@@ -15866,8 +16035,8 @@
             }
           ],
           "range": [
-            74,
-            109
+            75,
+            111
           ],
           "pTop": 0,
           "games": 5,
@@ -15892,7 +16061,7 @@
           ]
         },
         {
-          "rank": 93,
+          "rank": 95,
           "club": "new-york-hc",
           "name": "New York H.C.",
           "state": "NY",
@@ -15906,8 +16075,8 @@
             }
           ],
           "range": [
-            72,
-            109
+            73,
+            111
           ],
           "pTop": 0,
           "games": 5,
@@ -15932,7 +16101,7 @@
           ]
         },
         {
-          "rank": 94,
+          "rank": 96,
           "club": "high-voltage",
           "name": "High Voltage",
           "state": "VA",
@@ -15946,8 +16115,8 @@
             }
           ],
           "range": [
-            73,
-            110
+            74,
+            112
           ],
           "pTop": 0,
           "games": 5,
@@ -15972,7 +16141,7 @@
           ]
         },
         {
-          "rank": 95,
+          "rank": 97,
           "club": "blue-lions",
           "name": "Blue Lions",
           "state": "PA",
@@ -15986,8 +16155,8 @@
             }
           ],
           "range": [
-            75,
-            110
+            76,
+            111
           ],
           "pTop": 0,
           "games": 5,
@@ -16012,7 +16181,7 @@
           ]
         },
         {
-          "rank": 96,
+          "rank": 98,
           "club": "charlotte-ambush",
           "name": "Charlotte Ambush",
           "state": "NC",
@@ -16026,8 +16195,8 @@
             }
           ],
           "range": [
-            78,
-            111
+            80,
+            113
           ],
           "pTop": 0,
           "games": 5,
@@ -16052,7 +16221,7 @@
           ]
         },
         {
-          "rank": 97,
+          "rank": 99,
           "club": "speedy-beast-dragons",
           "name": "Speedy Beast Dragons",
           "state": "VA",
@@ -16066,8 +16235,8 @@
             }
           ],
           "range": [
-            77,
-            112
+            79,
+            114
           ],
           "pTop": 0,
           "games": 5,
@@ -16092,7 +16261,7 @@
           ]
         },
         {
-          "rank": 98,
+          "rank": 100,
           "club": "wcufha",
           "name": "Worcester County United (WCUFHA)",
           "state": "MA",
@@ -16106,8 +16275,8 @@
             }
           ],
           "range": [
-            80,
-            111
+            81,
+            113
           ],
           "pTop": 0,
           "games": 5,
@@ -16132,7 +16301,7 @@
           ]
         },
         {
-          "rank": 99,
+          "rank": 101,
           "club": "peninsula",
           "name": "Peninsula Field Hockey",
           "state": "VA",
@@ -16146,8 +16315,8 @@
             }
           ],
           "range": [
-            79,
-            112
+            80,
+            114
           ],
           "pTop": 0,
           "games": 5,
@@ -16172,7 +16341,7 @@
           ]
         },
         {
-          "rank": 100,
+          "rank": 102,
           "club": "dime",
           "name": "DIME Field Hockey Club",
           "state": "NY",
@@ -16186,8 +16355,8 @@
             }
           ],
           "range": [
-            82,
-            113
+            83,
+            115
           ],
           "pTop": 0,
           "games": 4,
@@ -16212,7 +16381,7 @@
           ]
         },
         {
-          "rank": 101,
+          "rank": 103,
           "club": "atlanta-fhc",
           "name": "Atlanta Field Hockey Club",
           "state": "GA",
@@ -16226,8 +16395,8 @@
             }
           ],
           "range": [
-            82,
-            113
+            83,
+            115
           ],
           "pTop": 0,
           "games": 5,
@@ -16252,7 +16421,7 @@
           ]
         },
         {
-          "rank": 102,
+          "rank": 104,
           "club": "philly-hockey-club",
           "name": "Philly Hockey Club",
           "state": "PA",
@@ -16270,8 +16439,8 @@
             }
           ],
           "range": [
-            85,
-            111
+            87,
+            113
           ],
           "pTop": 0,
           "games": 10,
@@ -16312,7 +16481,7 @@
           ]
         },
         {
-          "rank": 103,
+          "rank": 105,
           "club": "marojoka",
           "name": "Marojoka HC",
           "state": "PA",
@@ -16330,8 +16499,8 @@
             }
           ],
           "range": [
-            81,
-            111
+            83,
+            113
           ],
           "pTop": 0,
           "games": 12,
@@ -16372,7 +16541,7 @@
           ]
         },
         {
-          "rank": 104,
+          "rank": 106,
           "club": "rise-up",
           "name": "Rise Up FHC",
           "state": "SC",
@@ -16386,8 +16555,8 @@
             }
           ],
           "range": [
-            83,
-            114
+            85,
+            116
           ],
           "pTop": 0,
           "games": 5,
@@ -16412,7 +16581,7 @@
           ]
         },
         {
-          "rank": 105,
+          "rank": 107,
           "club": "ram",
           "name": "RAM",
           "state": "PA",
@@ -16426,8 +16595,8 @@
             }
           ],
           "range": [
-            81,
-            113
+            83,
+            115
           ],
           "pTop": 0,
           "games": 7,
@@ -16460,7 +16629,7 @@
           ]
         },
         {
-          "rank": 106,
+          "rank": 108,
           "club": "williamsville-stampede",
           "name": "Williamsville Stampede",
           "state": "NY",
@@ -16478,8 +16647,8 @@
             }
           ],
           "range": [
-            86,
-            113
+            87,
+            115
           ],
           "pTop": 0,
           "games": 9,
@@ -16511,7 +16680,7 @@
           ]
         },
         {
-          "rank": 107,
+          "rank": 109,
           "club": "phoenix-elite",
           "name": "Phoenix Elite",
           "state": "NJ",
@@ -16529,8 +16698,8 @@
             }
           ],
           "range": [
-            89,
-            114
+            90,
+            116
           ],
           "pTop": 0,
           "games": 8,
@@ -16562,7 +16731,7 @@
           ]
         },
         {
-          "rank": 108,
+          "rank": 110,
           "club": "premier-fhc",
           "name": "Premier Field Hockey Club",
           "state": "MA",
@@ -16580,8 +16749,8 @@
             }
           ],
           "range": [
-            89,
-            114
+            90,
+            116
           ],
           "pTop": 0,
           "games": 8,
@@ -16613,7 +16782,7 @@
           ]
         },
         {
-          "rank": 109,
+          "rank": 111,
           "club": "albion",
           "name": "Albion Field Hockey Club",
           "state": "TX",
@@ -16627,8 +16796,8 @@
             }
           ],
           "range": [
-            87,
-            115
+            89,
+            117
           ],
           "pTop": 0,
           "games": 5,
@@ -16653,7 +16822,7 @@
           ]
         },
         {
-          "rank": 110,
+          "rank": 112,
           "club": "capital-district-stampede",
           "name": "Capital District Stampede",
           "state": "NY",
@@ -16667,8 +16836,8 @@
             }
           ],
           "range": [
-            88,
-            116
+            90,
+            118
           ],
           "pTop": 0,
           "games": 4,
@@ -16693,7 +16862,7 @@
           ]
         },
         {
-          "rank": 111,
+          "rank": 113,
           "club": "peak-fh",
           "name": "Peak FH",
           "state": "VT",
@@ -16707,8 +16876,8 @@
             }
           ],
           "range": [
-            91,
-            116
+            93,
+            118
           ],
           "pTop": 0,
           "games": 5,
@@ -16733,7 +16902,7 @@
           ]
         },
         {
-          "rank": 112,
+          "rank": 114,
           "club": "strong-island",
           "name": "Strong Island",
           "state": "NY",
@@ -16747,8 +16916,8 @@
             }
           ],
           "range": [
-            92,
-            117
+            94,
+            119
           ],
           "pTop": 0,
           "games": 4,
@@ -16773,7 +16942,7 @@
           ]
         },
         {
-          "rank": 113,
+          "rank": 115,
           "club": "bluegrass-premier",
           "name": "Bluegrass Premier",
           "state": "KY",
@@ -16787,8 +16956,8 @@
             }
           ],
           "range": [
-            94,
-            117
+            96,
+            119
           ],
           "pTop": 0,
           "games": 5,
@@ -16813,7 +16982,7 @@
           ]
         },
         {
-          "rank": 114,
+          "rank": 116,
           "club": "new-england-stars",
           "name": "New England Stars Field Hockey",
           "state": "MA",
@@ -16827,8 +16996,8 @@
             }
           ],
           "range": [
-            96,
-            117
+            98,
+            119
           ],
           "pTop": 0,
           "games": 5,
@@ -16853,7 +17022,7 @@
           ]
         },
         {
-          "rank": 115,
+          "rank": 117,
           "club": "frontier",
           "name": "Frontier",
           "state": "OH",
@@ -16867,8 +17036,8 @@
             }
           ],
           "range": [
-            98,
-            118
+            100,
+            120
           ],
           "pTop": 0,
           "games": 5,
@@ -16893,7 +17062,7 @@
           ]
         },
         {
-          "rank": 116,
+          "rank": 118,
           "club": "tidewater",
           "name": "Tidewater FHC (Undertow)",
           "state": "VA",
@@ -16907,8 +17076,8 @@
             }
           ],
           "range": [
-            97,
-            118
+            99,
+            120
           ],
           "pTop": 0,
           "games": 5,
@@ -16933,7 +17102,7 @@
           ]
         },
         {
-          "rank": 117,
+          "rank": 119,
           "club": "surf-and-sand",
           "name": "Surf & Sand FHC",
           "state": "NJ",
@@ -16947,8 +17116,8 @@
             }
           ],
           "range": [
-            101,
-            118
+            103,
+            120
           ],
           "pTop": 0,
           "games": 5,
@@ -16973,7 +17142,7 @@
           ]
         },
         {
-          "rank": 118,
+          "rank": 120,
           "club": "cowtown",
           "name": "Cowtown FHC",
           "state": "TX",
@@ -16987,8 +17156,8 @@
             }
           ],
           "range": [
-            113,
-            119
+            115,
+            121
           ],
           "pTop": 0,
           "games": 5,
@@ -17013,7 +17182,7 @@
           ]
         },
         {
-          "rank": 119,
+          "rank": 121,
           "club": "pittsburgh-venom",
           "name": "Pittsburgh Venom",
           "state": "PA",
@@ -17027,8 +17196,8 @@
             }
           ],
           "range": [
-            113,
-            119
+            115,
+            121
           ],
           "pTop": 0,
           "games": 5,
@@ -17075,16 +17244,6 @@
           "coedGames": 0
         },
         {
-          "club": "legacy-academy",
-          "name": "Legacy Academy",
-          "state": "Canada",
-          "why": "abroad",
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0
-        },
-        {
           "club": "new-york-elite",
           "name": "New York Elite Field Hockey",
           "state": "NY",
@@ -17098,16 +17257,6 @@
           "club": "red-lions",
           "name": "Red Lions Hockey Club",
           "state": "England",
-          "why": "abroad",
-          "games": 5,
-          "openGames": 0,
-          "smallGames": 0,
-          "coedGames": 0
-        },
-        {
-          "club": "rob-short-academy",
-          "name": "Rob Short Academy",
-          "state": "Canada",
           "why": "abroad",
           "games": 5,
           "openGames": 0,

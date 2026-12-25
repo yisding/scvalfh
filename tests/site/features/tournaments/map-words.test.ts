@@ -18,7 +18,7 @@ import { LABEL, at } from '../../../../src/site/features/tournaments/rankings/ma
 
 /** `n` clubs of each state, in turn. */
 const states = (counts: Record<string, number>) => Object.entries(counts).flatMap(([s, n]) => Array.from({ length: n }, () => s));
-const country = (over: Partial<Country>): Country => ({ view: 'overall', seen: [], all: 103, moved: true, wide: true, rest: 0, ...over });
+const country = (over: Partial<Country>): Country => ({ view: 'overall', seen: [], provinces: new Set(['Alberta', 'British Columbia', 'Ontario']), all: 103, moved: true, wide: true, rest: 0, ...over });
 
 describe('the view in words', () => {
   it('names each view after its places', () => {
@@ -69,6 +69,14 @@ describe('the whole country', () => {
     expect(nationalWords(country({ seen, all: 4 }))[0]).toBe('All 4 come from at least 2 states');
     // On one line of a phone.
     expect(nationalWords(country({ seen, wide: false }))[0]).toBe('The top 4: at least 2 states');
+  });
+
+  it('counts the provinces of Canada apart from the states (§79)', () => {
+    const seen = states({ Texas: 2, 'British Columbia': 3 });
+    expect(nationalWords(country({ seen }))).toEqual(['The top 5 come from 1 state and 1 province', 'British Columbia 3, Texas 2']);
+    expect(nationalWords(country({ seen: [...seen, 'Alberta', 'Ohio'], all: 7 }))[0]).toBe('All 7 come from 2 states and 2 provinces');
+    expect(nationalWords(country({ seen: states({ Ontario: 2 }) }))[0]).toBe('The top 2 come from 1 province');
+    expect(nationalWords(country({ seen: ['Ontario'] }))[0]).toBe('No. 1 is in Ontario');
   });
 
   it('says "all" at the last ranked row', () => {

@@ -211,6 +211,7 @@ describe('an open row', () => {
       'No U-16 or U-19 games at the events counted here, this season or last.',
       'One event this season at U-14.',
     ]);
+    expect(notes(club('x', { state: 'BC', notes: ['canada'] }), now)).toEqual(['Only its games at US events count here, not those at home in Canada.']);
     expect(notes(club('x', { notes: ['7v7-u14', '7v7-u16'] }), now)).toEqual(['Its U-14 and U-16 ranks rest mostly on 7v7 games.']);
   });
 });
@@ -348,6 +349,13 @@ describe('the words around the list', () => {
     expect(ranked(9, { championships: true, counts: { ...season.counts, u19: 160 } })).toBe(`${rule} The 9 ranked last season and not yet in this one are at the end of the list, without a number.`);
     expect(ranked(9, { championships: true })).toContain(longer);
     expect(listedOnce(season)).toBe('A club is listed once it has played 4 games at one age group, this season or last.');
+  });
+
+  it('says what Canada’s clubs are ranked on while there is one of them (§79)', () => {
+    const rule = (...clubs: Parameters<typeof howToRead>[2][number][]) => howToRead(season, 0, clubs)[4];
+    const at = [1, 1] as const;
+    expect(rule({ at, state: 'PA' })).not.toContain('Canad');
+    expect(rule({ at, state: 'PA' }, { at, state: 'AB' })).toContain('Canadian clubs are ranked on their games at US events alone.');
   });
 
   it('explains the marks on the map: a square, a waiting club’s ring, a squad’s second and a club on none, only while there is one', () => {

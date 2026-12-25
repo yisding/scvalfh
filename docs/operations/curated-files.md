@@ -69,6 +69,7 @@ names any that are not, and any one-word name, such as "Thunder", tied at other 
   were in each past season, under the age groups'.
 - `data/field-hockey/club-places.json`: where each club is, by hand, with the page that says so (DATA-SOURCES §1.16p). A club ranked for the first time needs a row, or a line under
   `unplaced` that says why it has none: the build names it, and `tests/data/club-places-file.test.ts` fails until it has one. Then build again, as the first file holds the spot.
+  A Canadian club's row has its province as `state` (DESIGN §79).
 
 **A volleyball club rating** (DESIGN §77) is built the same way from files of its own, `data/volleyball/ranking-results/<id>.json`, one an event
 (DATA-SOURCES §1.20, which lists the season's coming events and their numbers):

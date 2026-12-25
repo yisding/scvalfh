@@ -9,7 +9,8 @@
  * names an area, never a single town: what the club's page says is a county or several towns, or the page that says a
  * town is not one to rest on; the spot is then a town in the area, which `note` names.
  *
- * `state` is only there when it is not the registry's, which follows USA Field Hockey's rankings.
+ * `state` is only there when it is not the registry's, which follows USA Field Hockey's rankings: those print "Canada" for a
+ * Canadian club, so it has its province here (§79).
  *
  * `source` is the page that says where the club is, and its words. Where no page read says it, it is the owner's word: the
  * day it was given (`owner`), with the address the owner gave for it, if any (`link`, without a query string), and a
@@ -23,7 +24,7 @@ import { z } from 'zod';
 
 import { calendarDateKey, httpsUrl, slugId } from '../../core/schema-primitives';
 import { ClubEvidenceSchema } from '../tournaments/national-clubs-schema';
-import { inLower48 } from './us-projection';
+import { onMap } from './us-projection';
 
 const text = z.string().min(1);
 
@@ -38,7 +39,7 @@ export const ClubPlaceSchema = z.strictObject({
   place: text,
   state: z.string().regex(/^[A-Z]{2}$/).optional(),
   /** Longitude, then latitude. */
-  lonlat: z.tuple([z.number(), z.number()]).refine(inLower48, 'not in the lower 48 states: longitude first, west negative'),
+  lonlat: z.tuple([z.number(), z.number()]).refine(onMap, 'not in the lower 48 states or the south of Canada: longitude first, west negative'),
   precision: z.enum(['town', 'area']),
   source: z.union([ClubEvidenceSchema.strict(), OwnerWordSchema]),
   note: text.optional(),

@@ -12,6 +12,9 @@ const HOUSTON: LonLat = [-95.388806, 29.785743];
 const MIAMI: LonLat = [-80.208615, 25.775163];
 const NORTHBROOK: LonLat = [-87.835162, 42.128745];
 const ATLANTA: LonLat = [-84.422675, 33.762909];
+const VANCOUVER: LonLat = [-123.1139, 49.2611];
+const CALGARY: LonLat = [-114.0575, 51.0458];
+const BRAMPTON: LonLat = [-79.7608, 43.6883];
 
 describe('a town on the map', () => {
   it.each([
@@ -20,6 +23,9 @@ describe('a town on the map', () => {
     ['Miami', MIAMI, 822.3, 572.3],
     ['Northbrook, Ill.', NORTHBROOK, 634.3, 220.7],
     ['Atlanta', ATLANTA, 714.3, 404.9],
+    ['Vancouver', VANCOUVER, 96.5, 7.3],
+    ['Calgary', CALGARY, 236.1, 0.2],
+    ['Brampton, Ont.', BRAMPTON, 762, 168.4],
   ])('%s is where the map’s own projection puts it', (_, at, x, y) => {
     const [px, py] = project(at);
     expect(Math.abs(px - x)).toBeLessThan(0.1);
@@ -33,8 +39,15 @@ describe('a town on the map', () => {
     }
   });
 
-  it('is refused outside them: an Alaskan or Hawaiian town, or a latitude given first', () => {
-    for (const at of [[-149.9, 61.2], [-157.9, 21.3], [40.2, -75.5]] as const) expect(() => project(at), at.join(', ')).toThrow(/lower 48/);
+  it('is on it in Canada up to the 52nd parallel, above the lower 48 (§79)', () => {
+    for (const corner of [[-128.4, 50.8], [-114, 51.9], [-95.2, 51.9], [-67, 47]] as const) {
+      const [x, y] = project(corner);
+      expect(x > 0 && x < US_MAP.width && y > US_MAP.top && y < US_MAP.height, corner.join(', ')).toBe(true);
+    }
+  });
+
+  it('is refused outside them: an Alaskan or Hawaiian town, one north of the map, or a latitude given first', () => {
+    for (const at of [[-149.9, 61.2], [-157.9, 21.3], [-113.5, 53.5], [40.2, -75.5]] as const) expect(() => project(at), at.join(', ')).toThrow(/lower 48/);
   });
 });
 

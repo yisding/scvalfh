@@ -44,6 +44,8 @@ export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' |
 /** A state on the map: its box (left, top, right, bottom) and where its name goes, in map units (us-states.ts). */
 export interface PageState {
   name: string;
+  /** Of a province alone. */
+  country?: string;
   box: readonly [number, number, number, number];
   label: readonly [number, number];
 }

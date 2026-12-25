@@ -295,7 +295,7 @@ The weak pull of §51's exploratory model let a club seen at one showcase float:
   season did not see starts at 0, an average club.
 - **A club's rating** is its best side's strength (*since §60, its championship side's, or what its depth expects of that side*); it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
   state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
-  their games count, and not ranked.
+  their games count, and not ranked (*since §79, Canada's are ranked*).
 - **Ranges** (until §64.3): 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
   of each club's rank; `pTop` is the share of resamplings that put it in the top 10.
 - **Flags**: `west` (a western state, §51.6), `one-event` (seen at one event this season), `state-unknown`.
@@ -1834,7 +1834,7 @@ An age group in `data/field-hockey/club-rating/<season>.json` now has:
 - **`clubs`**, every ranked club, best first, each with what the top 10 had: rating, depth, range, games, flags and sides. It takes the
   place of `top`, `contenders` (the clubs whose range reached the top 10) and the count `ranked`.
 - **`unranked`**, every other club seen, by name, with why: `abroad`, or `few-games`. The rules for a rank are §52.4's and §70.2's as they
-  were: a club of the United States, or of unknown state, with four games of its own.
+  were: a club of the United States, or of unknown state, with four games of its own (*since §79, of Canada too*).
 
 | Clubs | U-14 | U-16 | U-19 |
 |---|---|---|---|
@@ -2160,7 +2160,7 @@ to a championship.
 - **It is a town's middle, from the Census Bureau's Gazetteer** (DATA-SOURCES §1.16p), never the pin of USA Field Hockey's club finder: its robots.txt
   keeps programs out, and a pin may be someone's home.
 - **A state of its own** only where the club is not in the state USA Field Hockey registers it in: Metro HC (Md.), NorthEast Elite (Mass.), Peak FH
-  (N.H.) and Rise Up (N.C.).
+  (N.H.) and Rise Up (N.C.); *since §79 a Canadian club has its province there*.
 - **Seven towns rest on the owner's word**, given on 2026-12-25, as no page that could be read names one: Beastie (Owings Mills, Md.), Dragon Runners,
   Kings and LA Tigers (Moorpark, Calif.), Oklahoma Field Hockey Club (Oklahoma City), Owego (Owego, N.Y.) and Rise Up (Waxhaw, N.C.). Each says so
   (`source.owner`), and whether the post it came with was read. A page that names a town replaces it.
@@ -2168,7 +2168,7 @@ to a championship.
 
 ### 78.7 The map
 
-- **The land** is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
+- **The land** (*since §79, with the south of Canada*) is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
   page. A town is put on it by `src/domain/club-rating/us-projection.ts`, the projection the shapes were drawn with. No map library, no tiles, no
   request to another site.
 - **It follows the list.** The clubs whose rows are on the screen are numbered discs, those passed solid dots, those to come hollow, so scrolling
@@ -2238,3 +2238,43 @@ to a championship.
 - **Weight**: 103 KB of HTML, gzipped, and 15 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
 - **After an event is captured**: `pnpm build-club-rating`, then a spot in `club-places.json` for each club it names, then the build again. The
   Sunshine Showcase does not end the word "Provisional"; the first regional championship does.
+
+## 79. Canada's clubs in the club rankings (2026-12-25)
+
+Owner ask, 2026-12-25: "Could we add Canadian clubs to the field hockey rankings?", then "Let's add the Canadian clubs in one list". It wins over
+§52.4 and §73 on who is ranked, and over §78.7 on what the map draws. USA Field Hockey's own rankings list Canadian clubs too, with "Canada" for a
+state.
+
+- **They are ranked as the states' clubs are, in the same numbered list**: four games at an age group, at the events the rating reads. They were always
+  in the fit, so that their opponents' games counted (§52.4); only the rule for a rank left them out. **No other club's rating moves**, in either
+  season, and at an age group none changes its order with another. A place moves by as many as the Canadian clubs above it: at U-14, U-16 and U-19 one
+  or two this season and up to five last. Six clubs change by one place among themselves at HS ages, since two more clubs are in its yardstick (78.2).
+- **On 2026-12-25** three have a place: Rob Short Academy (Vancouver), 54th overall, most likely 40th to 74th; Legacy Academy (Calgary), 78th, 61st to
+  93rd; and Polar Bears (Vancouver), 47th at U-14, too few age groups for an overall place. WVFHC, Halton Thrashers, GoA Reds and Highland were ranked
+  last season alone (78.5). The page lists 200 clubs: 145 ranked, 106 of them overall and 90 at high school ages, and 55 waiting.
+- **Is the rating fair to them?** By the forward chain (§53.1), 104 games between a Canadian and a US club in four seasons were forecast from the games
+  before them: the winner was picked in 65.6% of the 90 that had one, against 68.9% of the games between US clubs on the same dates, and the Canadian side did
+  0.08 ± 0.23 goals a game better than forecast. No lean either way.
+- **What it cannot see is said**: a Canadian club's open row has "Only its games at US events count here, not those at home in Canada", and "How to read
+  it" and `/about#club-rankings` say it once more. British Columbia's U-18 girls' club championships could be read (101 games, 2024 to 2026). Tried
+  and left out: they move a US club's rating by 0.01 at the most and improve no forecast, and they would rank some eight clubs a season that never came to a US event.
+- **The note on the West (§51.6) is not theirs.** In four seasons they met clubs of the states outside the West 163 times and the West's 16 times.
+- **Clubs from farther away stay unranked** (`abroad`). Red Lions, of England, is a touring squad put together for one festival. Jamaica's Excelsior was asked
+  about on the same day: it has four games on record, all at the 2026 festival in its adult division, and none at U-14, U-16 or U-19, so there is nothing to
+  rank it by. A girls' team of its own at an event the rating reads would reopen the question.
+
+**Provinces are treated as states**: a club is counted in its province (`state` in `data/field-hockey/club-places.json`, since the registry has the
+country, as USA Field Hockey prints it), `?state=bc` shows it, the select lists the provinces after the states, and the headline counts them apart: "The
+top 60 come from 17 states and 1 province". "All states" is now "US and Canada". A search for "Canada" finds them all. A Canadian club without a row in that
+file is ranked and printed as "Canada", and the test asks for its town.
+
+**The map** (`public/maps/us-states.svg`) has nine provinces above the states, drawn by the same projection from Natural Earth's outlines (DATA-SOURCES
+§1.16p). The owner asked for those without a club too, "like the US map", and then for a more natural right side without the island. So:
+
+- The land is cut along the 52nd parallel, which curves as the border does and is north of every club here, and from Ontario eastward the cut comes down
+  to 50.1° at the Gulf of St. Lawrence. Followed all the way, the parallel left a horn of Quebec's north shore pointing at Newfoundland.
+- Newfoundland and Labrador and Anticosti Island are left out: past the edge of the frame, they were scraps at the side of the stage.
+- The frame is 30 units taller, for Vancouver and Calgary, so the drawing is 5% smaller where its height sets the size. A club north of the 52nd parallel,
+  or on Canada's Atlantic coast, does not fit it: `onMap` (`src/domain/club-rating/us-projection.ts`) refuses its spot, and the frame has to grow first.
+- On a phone the headline lies over British Columbia. No dot is drawn under the words, and a line from a number to its town stops where they begin.
+- Pressed or chosen, Ontario shows its south alone, where its clubs are.

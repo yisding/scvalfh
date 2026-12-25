@@ -91,8 +91,8 @@ export const RatedClubSchema = z.object({
 });
 
 /**
- * Why a club seen this season has no rank (§73): `abroad`, a club of another country; `few-games`, fewer than `minGames` games
- * of its own in the age group, 7v7 ones counted and open and co-ed ones not.
+ * Why a club seen this season has no rank (§73): `abroad`, a club of a country other than the United States and Canada
+ * (§79); `few-games`, fewer than `minGames` games of its own in the age group, 7v7 ones counted and open and co-ed ones not.
  */
 export const UNRANKED_REASONS = ['abroad', 'few-games'] as const;
 
@@ -114,8 +114,8 @@ export const RatedAgeSchema = z.object({
   smallGames: z.number().int().min(0),
   coedGames: z.number().int().min(0),
   /**
-   * Every club ranked, best first (§73): tied to a club of national-clubs.json, in the United States (or of unknown state),
-   * with `minGames` games this season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
+   * Every club ranked, best first (§73): tied to a club of national-clubs.json, in the United States or Canada (or of unknown state),
+   * with `minGames` games this season. Unattached teams and clubs from farther abroad are rated (their games count) and never ranked.
    */
   clubs: z.array(RatedClubSchema),
   /** Every other club seen this season, by name, with why it has no rank. */

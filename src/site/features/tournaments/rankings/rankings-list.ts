@@ -1,6 +1,6 @@
 import { plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { LABEL, at } from './map-words';
+import { EVERYWHERE, LABEL, at } from './map-words';
 import type { MapEvents, RankingsMap, Seen } from './rankings-map';
 import { VIEWS, cells, clubAt, columns, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
 
@@ -290,7 +290,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (next && clubs[sel]?.state !== next) sel = -1;
     apply({
       scroll: sel >= 0 && (wide.matches || !next) ? 'bring' : 'top',
-      say: () => inState() || 'All states',
+      say: () => inState() || EVERYWHERE,
       focus: [next ? back : part('tally').querySelector(`[data-s="${was}"]`)],
     });
   }

@@ -1,10 +1,11 @@
-import { US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
 import type { PageState } from './rankings-view';
 
 /**
- * The states of public/maps/us-states.svg by postal code (DESIGN §78): each one's box (left, top, right, bottom) and the
- * point its name or a club with no known town goes at, in the map's units (src/domain/club-rating/us-projection.ts).
- * Measured from the shapes.
+ * The states of public/maps/us-states.svg by postal code (DESIGN §78), and the provinces beside them (§79): each one's box
+ * (left, top, right, bottom) and the point its name or a club with no known town goes at, in the map's units
+ * (src/domain/club-rating/us-projection.ts). Measured from the shapes; but Ontario's box is its south alone, where its clubs
+ * are, since the whole is wider than Texas.
  */
 const SHAPES: Readonly<Record<string, Omit<PageState, 'name'>>> = {
   AK: { box: [-57.6, 465, 202.9, 604.1], label: [102.5, 523.2] },
@@ -60,7 +61,25 @@ const SHAPES: Readonly<Record<string, Omit<PageState, 'name'>>> = {
   WY: { box: [243.5, 142, 369.1, 246.5], label: [307.9, 195.3] },
 };
 
+const PROVINCES: Readonly<Record<string, Omit<PageState, 'name'>>> = {
+  AB: { box: [195.8, -29.8, 297.6, 55.5], label: [256.9, 16.5] },
+  BC: { box: [32.1, -73.5, 227.8, 45.2], label: [166.3, -2.3] },
+  MB: { box: [416.9, 1.7, 510.7, 71], label: [449.7, 36.4] },
+  NB: { box: [909.4, 16.5, 996.2, 98.9], label: [955.7, 57.6] },
+  NS: { box: [972, 12.9, 1055.3, 116.7], label: [987.1, 97.7] },
+  ON: { box: [704, 95, 840.8, 215.4], label: [780, 140] },
+  PE: { box: [982.4, 31.4, 1019.6, 48.6], label: [1009.7, 41.4] },
+  QC: { box: [737.7, -20.2, 1019.1, 123.1], label: [811, 56.7] },
+  SK: { box: [287.8, -10.7, 417.2, 68.7], label: [355, 31.6] },
+};
+
 /** The same with their names. Server modules only: the page hands the browser what it needs as a prop. */
 export const US_STATES: Readonly<Record<string, PageState>> = Object.fromEntries(
   Object.entries(SHAPES).map(([code, shape]) => [code, { name: US_STATE_NAMES[code]!, ...shape }]),
 );
+
+/** Every shape of the map, the provinces first: along the border the states are drawn over them. */
+export const MAP_STATES: Readonly<Record<string, PageState>> = {
+  ...Object.fromEntries(Object.entries(PROVINCES).map(([code, shape]) => [code, { name: PROVINCE_NAMES[code]!, country: CANADA, ...shape }])),
+  ...US_STATES,
+};

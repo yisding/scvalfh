@@ -911,18 +911,25 @@ found by the search; 44 had none then, and the owner gave SYRindoorFH's the same
 
 ### 1.16p THE MAP OF THE CLUBS — outlines, coordinates and where a club is
 
-For `/rankings` (DESIGN §78.6, §78.7), read and drawn 2026-12-25. No script here fetches any of it, and the page asks no other site for anything.
+For `/rankings` (DESIGN §78.6, §78.7, §79), read and drawn 2026-12-25. No script here fetches any of it, and the page asks no other site for anything.
 
 - **State outlines**: the U.S. Census Bureau's 2017 cartographic boundary files, as the npm package `us-atlas` 3.0.1 publishes them (ISC licence;
   `states-albers-10m.json`, already in the map's projection). `public/maps/us-states.svg` holds them simplified (topojson-simplify, threshold 0.35) and rounded to
   one decimal, one path a state, its id the postal code: the 50 states and D.C., with Alaska and Hawaii as insets. Neither the package nor a map library is a
   dependency of this site; `src/domain/club-rating/us-projection.ts` works out the same projection for a club's town.
+- **Province outlines**: Natural Earth 5.1.1, public domain, `ne_10m_admin_1_states_provinces_lakes`
+  (https://www.naturalearthdata.com/downloads/10m-cultural-vectors/), nine provinces in the same file, `AB` to `SK`. Cut in longitude and latitude at 52° N, eased down by 1.9° between
+  95° W and 66° W (smoothstep) and level from there; put through the same projection; then simplified as one topology (topojson-simplify, threshold 1, rings under 3
+  square units dropped) and rounded as the states are. Newfoundland and Labrador and Anticosti Island are left out (DESIGN §79). Statistics Canada's boundary files, the
+  first choice, answered 403.
 - **Coordinates of towns**: the Census Bureau's 2025 Gazetteer files, places first, then county subdivisions (New England's towns and Pennsylvania's townships are often only
   there): https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html. Each row is a place's internal point,
   the middle of its land and water together. San Francisco's, Portland's (Maine) and Rye's (New York) fall in the sea, so the spots of SF Hawks, Maine STYX
   and Rye FHA are the middle of the city on land, and each entry's note says so.
-- **Where a club is** (`data/field-hockey/club-places.json`, 195 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
-  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 7 on the owner's word, and most of the others on the club's own site.
+- **Coordinates of Canadian towns**: Natural Resources Canada's Canadian Geographical Names, asked by name (https://geogratis.gc.ca/services/geoname/en/geonames,
+  2026-12-25): the point it gives the city or municipality. Open Government Licence – Canada, whose words and link are on the About page (docs/legal.md).
+- **Where a club is** (`data/field-hockey/club-places.json`, 202 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
+  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 8 on the owner's word (GoA Reds' Halton and Peel, Ontario, the latest), and most of the others on the club's own site.
 - **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
-- **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer; add the row with the page's words. `tests/data/club-places-file.test.ts`
+- **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer, or for Canada from the Geographical Names; add the row with the page's words. `tests/data/club-places-file.test.ts`
   says what is missing, and that the spot is in the club's state.

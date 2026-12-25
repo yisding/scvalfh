@@ -52,3 +52,22 @@ export const US_STATE_NAMES: Readonly<Record<string, string>> = {
   WI: 'Wisconsin',
   WY: 'Wyoming',
 };
+
+/**
+ * A province of Canada's, likewise (DESIGN §79): no province's code is a state's. Those of the map: the territories are north of
+ * it, and Newfoundland and Labrador is past its edge.
+ */
+export const PROVINCE_NAMES: Readonly<Record<string, string>> = {
+  AB: 'Alberta',
+  BC: 'British Columbia',
+  MB: 'Manitoba',
+  NB: 'New Brunswick',
+  NS: 'Nova Scotia',
+  ON: 'Ontario',
+  PE: 'Prince Edward Island',
+  QC: 'Quebec',
+  SK: 'Saskatchewan',
+};
+
+/** What the national club registry has for the state of a Canadian club, as USA Field Hockey's rankings print it. */
+export const CANADA = 'Canada';

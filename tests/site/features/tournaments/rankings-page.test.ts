@@ -16,7 +16,7 @@ import NationalIndexRoute from '../../../../app/national-clubs/page';
 import RankingsRoute, { generateMetadata } from '../../../../app/rankings/page';
 import sitemap from '../../../../app/sitemap';
 import TournamentsRoute from '../../../../app/tournaments/page';
-import { US_STATES } from '../../../../src/site/features/tournaments/rankings/us-states';
+import { MAP_STATES, US_STATES } from '../../../../src/site/features/tournaments/rankings/us-states';
 import { FOOTER_LINKS, MORE_LINKS, TOP_LINKS } from '../../../../src/site/shell/nav-links';
 import { getClubRankings } from '../../../../src/store/tournaments/club-rankings';
 import { clubPagePath, hasNationalClubPage } from '../../../../src/store/tournaments/national-club-directory';
@@ -145,12 +145,13 @@ describe('the page', () => {
     expect(generateMetadata().description).toMatch(new RegExp(`^Where ${file.clubs.length} girls’ .* Unofficial\\.$`));
   });
 
-  it('draws every state from the map’s file, and a dot for each club with a spot', () => {
+  it('draws every state and the south of Canada from the map’s file, and a dot for each club with a spot', () => {
     const shapes = new Set([...readFileSync(path.join(REPO, 'public/maps/us-states.svg'), 'utf8').matchAll(/ id="([A-Z]{2})"/g)].map((m) => m[1]!));
     const drawn = [...html.matchAll(/<use data-s="([A-Z]{2})" href="\/maps\/us-states\.svg#([A-Z]{2})"/g)];
     expect(drawn.map((m) => m[1])).toEqual(drawn.map((m) => m[2]));
     expect(new Set(drawn.map((m) => m[1]))).toEqual(shapes);
-    expect(shapes.size).toBe(51);
+    expect([...shapes].sort()).toEqual(Object.keys(MAP_STATES).sort());
+    expect([Object.keys(US_STATES).length, shapes.size]).toEqual([51, 60]);
     const dots = [...html.matchAll(/<circle data-i="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)];
     expect(dots.map((m) => Number(m[1])).sort((a, b) => a - b)).toEqual(clubs.flatMap((c, i) => (c.at ? [i] : [])));
     for (const [, i, x, y] of dots) expect([Number(x), Number(y)]).toEqual(clubs[Number(i)]!.at);
@@ -158,13 +159,14 @@ describe('the page', () => {
     expect(others.sort((a, b) => a[0]! - b[0]!)).toEqual(clubs.flatMap((c, i) => (c.also ?? []).map((spot) => [i, ...spot.at])));
   });
 
-  it('has a state to choose for each state of a club, with the number of rows it has, California first', () => {
+  it('has a state to choose for each state of a club, with the number of rows it has: California first, and Canada’s provinces last', () => {
     const options = [...part('state', 'select')!.matchAll(/<option value="([A-Z]*)"[^>]*>([^<]*)<\/option>/g)].map((m) => [m[1]!, decodeEntities(m[2]!)]);
     const states = clubs.flatMap((c) => c.state ?? []);
     expect(options.slice(0, 2).map((o) => o[0])).toEqual(['', 'CA']);
     expect(options.slice(1).map((o) => o[0]).sort()).toEqual([...new Set(states)].sort());
-    for (const [code, label] of options.slice(1)) expect(label).toBe(`${US_STATES[code!]!.name} (${states.filter((s) => s === code).length})`);
-    const names = options.slice(2).map((o) => o[1]!);
+    for (const [code, label] of options.slice(1)) expect(label).toBe(`${MAP_STATES[code!]!.name} (${states.filter((s) => s === code).length})`);
+    expect(options[0]![1]).toBe('US and Canada');
+    const names = options.slice(2).map(([code, name]) => `${code! in US_STATES ? 1 : 2} ${name}`);
     expect(names).toEqual([...names].sort());
   });
 

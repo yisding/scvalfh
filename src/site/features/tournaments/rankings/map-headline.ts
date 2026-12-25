@@ -21,6 +21,8 @@ export interface Country {
   view: RankingView;
   /** The state's name of each ranked club down to the last row on the screen, best first; '' when it is not known. */
   seen: readonly string[];
+  /** Which of those names are provinces. */
+  provinces: ReadonlySet<string>;
   /** How many clubs are ranked in the view. */
   all: number;
   /** The list has been scrolled. */
@@ -32,7 +34,7 @@ export interface Country {
 }
 
 /** The whole country: where the clubs down to the last row on the screen are. */
-export function nationalWords({ view, seen, all, moved, wide, rest }: Country): MapWords {
+export function nationalWords({ view, seen, provinces, all, moved, wide, rest }: Country): MapWords {
   if (rest > 0) {
     const one = rest === 1;
     if (placed(view)) return [`${plural(all, 'club has', 'clubs have')} a place ${at(view)}`, `${rest} more ${one ? 'does' : 'do'} not yet`];
@@ -43,7 +45,9 @@ export function nationalWords({ view, seen, all, moved, wide, rest }: Country): 
   const n = seen.length;
   const top = n >= all ? `All ${all}` : `The top ${n}`;
   const from = seen.includes('') ? `${wide ? ' come from' : ':'} at least` : ' come from';
-  const big = n < 2 ? (seen[0] ? `No. 1 is in ${seen[0]}` : 'No. 1') : `${top}${from} ${plural(by.size, 'state')}`;
+  const abroad = [...by.keys()].filter((s) => provinces.has(s)).length;
+  const homes = [(by.size > abroad || abroad === 0) && plural(by.size - abroad, 'state'), abroad > 0 && plural(abroad, 'province')].filter(Boolean).join(' and ');
+  const big = n < 2 ? (seen[0] ? `No. 1 is in ${seen[0]}` : 'No. 1') : `${top}${from} ${homes}`;
   // A state with one club is only one of several.
   if (moved) return [big, [...by].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, wide ? 3 : 2).map(([s, c]) => `${s} ${c}`).join(', ')];
   if (view === 'hs') return [big, 'U-16 and U-19 only, counted the same'];

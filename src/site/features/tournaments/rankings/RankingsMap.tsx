@@ -1,13 +1,14 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { tallyWords } from './map-headline';
+import { EVERYWHERE } from './map-words';
 import type { PageRankings } from './rankings-view';
 
 /**
- * The map on /rankings' band (DESIGN §78): the states, a dot for every club whose town or area is known, and the shell of
- * what the browser's code adds (rankings-map.ts): the numbers, the words over the map, and the count beside each state.
- * Without JavaScript it is the country with every club on it, the top ten larger, and a ring for a waiting club and for a
- * joint squad's second town.
+ * The map on /rankings' band (DESIGN §78): the states and the south of Canada (§79), a dot for every club whose town or
+ * area is known, and the shell of what the browser's code adds (rankings-map.ts): the numbers, the words over the map, and
+ * the count beside each state. Without JavaScript it is the land with every club on it, the top ten larger, and a ring for
+ * a waiting club and for a joint squad's second town.
  *
  * Both drawings are hidden from a screen reader: the list, the state select and the counts say everything they show. The
  * states' shapes are a file of their own (public/maps/us-states.svg), drawn by reference, so that they are neither in the
@@ -29,7 +30,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
   const ranked = (state: string) => clubs.filter((c) => c.state === state && c.views[VIEW]).length;
   return (
     <div className="sx-rk-stage sx-print-hide" data-rk="stage">
-      <svg className="sx-rk-map" data-rk="map" viewBox="8 6 954 594" aria-hidden="true">
+      <svg className="sx-rk-map" data-rk="map" viewBox="8 -24 954 624" aria-hidden="true">
         <g data-rk="geo">
           {Object.keys(states).map((code) => (
             <use key={code} data-s={code} href={`/maps/us-states.svg#${code}`} className={homes.has(code) ? 'has' : undefined} />
@@ -59,7 +60,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
           <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true">
             <path d="M7 1 2 6l5 5" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
-          All states
+          {EVERYWHERE}
         </button>
         <p className="sx-rk-big" data-rk="big" />
         <p className="sx-rk-hint" data-rk="hint" />

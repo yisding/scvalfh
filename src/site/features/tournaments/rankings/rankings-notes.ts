@@ -1,6 +1,7 @@
 import { monthDay } from '../../../../core/dates';
 import { listWords, ordinal, plural } from '../../../../core/words';
 import type { ClubRankings, RankingsClub } from '../../../../domain/club-rating/rankings-schema';
+import { PROVINCE_NAMES } from '../../../../domain/club-rating/us-states';
 import { LABEL, at } from './map-words';
 import { AGES, GOALS, type PageClub, type RankingAge } from './rankings-view';
 
@@ -19,7 +20,7 @@ export function metaLine({ asOf, championships }: Season): [counted: string, unt
 /** The page's description, for a search engine and a shared link. */
 export function rankingsDescription({ championships, season }: Season, clubs: number): string {
   const when = championships ? `in ${season.replace('-', '–')}` : 'so far this season';
-  return `Where ${clubs} girls’ field hockey clubs stand ${when}, overall and at U-14, U-16 and U-19, on a map of the country. This site’s own estimates from game scores. Unofficial.`;
+  return `Where ${clubs} girls’ field hockey clubs stand ${when}, overall and at U-14, U-16 and U-19, on a map. This site’s own estimates from game scores. Unofficial.`;
 }
 
 const agesWhere = (test: (age: RankingAge) => boolean) => AGES.filter(test).map((age) => LABEL[age]);
@@ -34,6 +35,7 @@ export function notes(c: Pick<RankingsClub, 'absent' | 'kinds' | 'views' | 'note
   if (once.length > 0) out.push(`One event ${championships ? 'this season' : 'so far'} at ${listWords(once)}.`);
   const small = agesWhere((age) => c.notes.includes(`7v7-${age}`));
   if (small.length > 0) out.push(`Its ${listWords(small)} ${small.length === 1 ? 'rank rests' : 'ranks rest'} mostly on 7v7 games.`);
+  if (c.notes.includes('canada')) out.push('Only its games at US events count here, not those at home in Canada.');
   if (c.notes.includes('west')) out.push('Few games tie the West to the rest of the country, so its ranks are less sure.');
   return out;
 }
@@ -52,8 +54,9 @@ export const listedOnce = ({ minGames }: Pick<Season, 'minGames'>): string =>
   `A club is listed once it has played ${plural(minGames, 'game')} at one age group, this season or last.`;
 
 /** Who is numbered, and the clubs still without a number, while there are any. */
-function numberedOnce({ championships, counts, lastCounts, minGames }: Season, waiting: number): string {
-  const rule = `A club is ranked once it has played ${plural(minGames, 'game')} at one age group this season.`;
+function numberedOnce({ championships, counts, lastCounts, minGames }: Season, waiting: number, clubs: readonly Placed[]): string {
+  const canada = clubs.some((c) => c.state !== null && PROVINCE_NAMES[c.state]) ? ' Canadian clubs are ranked on their games at US events alone.' : '';
+  const rule = `A club is ranked once it has played ${plural(minGames, 'game')} at one age group this season.${canada}`;
   if (waiting === 0) return rule;
   const them = `${waiting === 1 ? 'The one' : `The ${waiting}`} ranked last season and not yet in this one ${waiting === 1 ? 'is' : 'are'} at the end of the list, without a number.`;
   // Once a season's championships are in and its list is as long as the last one's, their places are out of much the same.
@@ -85,7 +88,7 @@ export function howToRead(season: Season, waiting: number, clubs: readonly Place
     'A rank is a best guess. The bar under each club runs across its likely places today. In the last two seasons, judged by later games, a club’s place was inside its bar about four times in five. The bar does not say where a club will finish. Below the first few, neighbors on the list are nearly tied.',
     `${GOALS} is how many goals a game a club is better or worse than an average team of the age group.`,
     'Overall counts each age group the same. A club has an overall place once it is ranked at two age groups and has played outdoors this season or last. HS ages counts U-16 and U-19 alone, so a club without U-14 games stands beside the rest.',
-    numberedOnce(season, waiting),
+    numberedOnce(season, waiting, clubs),
     mapKey(clubs),
   ];
 }

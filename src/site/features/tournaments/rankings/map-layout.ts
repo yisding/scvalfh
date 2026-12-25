@@ -243,6 +243,15 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
 export const outside = ([left, top, right, bottom]: Box, x: number, y: number): number =>
   Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
 
+/** A line from its start as far as the first of the boxes in its way: drawn on, it would run through the words there. */
+export function stopAt([a, b, c, d]: Line, boxes: readonly Box[]): Line {
+  for (let t = 0; t < 40; t++) {
+    const [x, y] = [a + ((c - a) * t) / 40, b + ((d - b) * t) / 40];
+    if (boxes.some((box) => outside(box, x, y) === 0)) return [a, b, x, y];
+  }
+  return [a, b, c, d];
+}
+
 /** The mark that a press at a point means, by its disc or its name, the nearer of them within `reach` pixels; -1 for none. */
 export function pressed(x: number, y: number, marks: readonly Pick<Mark, 'i' | 'x' | 'y' | 'r'>[], names: readonly Name[], reach: number): number {
   const near = [

@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { milesBetween, project } from '../../src/domain/club-rating/us-projection';
+import { CANADA, PROVINCE_NAMES } from '../../src/domain/club-rating/us-states';
 import { DEFAULT_BUILD, rateSeason } from '../../src/ingest/club-rating/build';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { readIdentity } from '../../src/ingest/club-rating/identity';
@@ -82,10 +83,13 @@ describe('the club rankings', () => {
     }
   });
 
-  it('carry the rating’s flags for the West and for 7v7 games', () => {
+  it('carry the rating’s flags for the West and for 7v7 games, and say which clubs are Canada’s', () => {
     for (const c of clubs) {
       const flags = RATING_AGES.flatMap((age) => (rankedAt(now, age).get(c.slug)?.flags ?? []).map((flag) => (flag === '7v7' ? `7v7-${age}` : flag)));
-      expect(c.notes, c.slug).toEqual([...new Set(flags)].filter((f) => f === 'west' || f.startsWith('7v7')).sort((a, b) => Number(b === 'west') - Number(a === 'west')));
+      const canada = registry.get(c.slug)!.state === CANADA;
+      expect(c.notes.includes('canada'), c.slug).toBe(canada);
+      expect(c.find.includes(CANADA), c.slug).toBe(canada);
+      expect(c.notes.filter((note) => note !== 'canada'), c.slug).toEqual([...new Set(flags)].filter((f) => f === 'west' || f.startsWith('7v7')).sort((a, b) => Number(b === 'west') - Number(a === 'west')));
     }
   });
 
@@ -102,6 +106,14 @@ describe('the club rankings', () => {
       if (!c.also) expect(c.place, c.slug).toBe(spot.place);
     }
     expect(everyone.filter((c) => c.at === null).map((c) => c.slug).sort()).toEqual(places.unplaced.map((c) => c.slug));
+  });
+
+  it('rank Canada’s clubs in the one list with the states’, each in its province, and England’s touring squad in none (§79)', () => {
+    const canadian = everyone.filter((c) => registry.get(c.slug)!.state === CANADA);
+    expect(canadian.length).toBeGreaterThan(0);
+    for (const c of canadian) expect(Object.keys(PROVINCE_NAMES), c.slug).toContain(c.state);
+    expect(everyone.filter((c) => c.state !== null && c.state in PROVINCE_NAMES)).toEqual(canadian);
+    expect(everyone.map((c) => c.slug)).not.toContain('red-lions');
   });
 
   it('put a joint squad at a spot for each of its clubs, and find it by their names', () => {
