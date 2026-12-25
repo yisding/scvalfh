@@ -251,4 +251,32 @@ describe('the assembly', () => {
     expect(edition.divisions).toEqual([]);
     expect(() => keptTmDivisions({ id: 'x', skipDivisions: ['Nope'] }, oneDivision.divisions)).toThrow(/Nope/);
   });
+
+  it('splits a division that holds several age groups by its pools’ names, each team’s games with it', () => {
+    const [a, b] = u14.pools;
+    const teams = (pool: typeof a) => new Set(pool!.rows.map((r) => r.teamId));
+    const own = (pool: typeof a) => u14.games.filter((g) => g.sides.every((s) => s.teamId !== null && teams(pool).has(s.teamId)));
+    const page = (games = [...own(a), ...own(b)], names = ['U14 Pool A', 'U12 Pool A'], champion: string | null = null): TmPageDivision => ({
+      champion,
+      pools: [{ ...a!, name: names[0]! }, { ...b!, name: names[1]! }],
+      games,
+    });
+    const listed = { ...oneDivision, divisions: oneDivision.divisions.map((d) => ({ ...d, champion: null })) };
+    const make = (read: TmPageDivision, change: Partial<TmEditionConfig> = {}) =>
+      assembleTmEdition({ ...config, clubs: {}, splitByPool: { 'U-14 Co-Ed': ['U14', 'U12'] }, ...change }, listed, new Map([[U14_COED, read]]), '2026-12-13', url);
+    const both = PastEditionSchema.parse(make(page())).divisions;
+    expect(both.map((d) => [d.slug, d.name, d.pools.map((p) => p.name), d.teams.length, d.games.length])).toEqual([
+      ['u12', 'U12', ['Pool A'], b!.rows.length, own(b).length],
+      ['u14', 'U14', ['Pool A'], a!.rows.length, own(a).length],
+    ]);
+    // One of them can be skipped, by the name the split gave it.
+    expect(make(page(), { skipDivisions: ['U12'] }).divisions.map((d) => d.name)).toEqual(['U14']);
+    expect(keptTmDivisions({ id: 'x', splitByPool: { 'U-14 Co-Ed': ['U14', 'U12'] }, skipDivisions: ['U12'] }, listed.divisions)).toEqual(listed.divisions);
+    const crossed = { ...own(a)[0]!, sides: [own(a)[0]!.sides[0], own(b)[0]!.sides[0]] as (typeof u14.games)[number]['sides'] };
+    expect(() => make(page([crossed]))).toThrow(/is not between two teams of one of U14, U12/);
+    expect(() => make(page(undefined, ['U14 Pool A', 'Pool B']))).toThrow(/pool Pool B begins with none of U14, U12/);
+    expect(() => make(page(undefined, ['U14 Pool A', 'U14 Pool B']))).toThrow(/has no pool of U12/);
+    expect(() => make(page(undefined, undefined, 'Somebody'))).toThrow(/names one champion, Somebody, and is split by pool/);
+    expect(() => make(page(), { splitByPool: { Nope: ['U14'] } })).toThrow(/splitByPool names divisions the page does not print: Nope/);
+  });
 });

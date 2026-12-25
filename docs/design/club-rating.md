@@ -1381,7 +1381,7 @@ fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-202
 
 **Watch for the TourneyMachine id while an event is current.** Its search
 (`https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100`) lists only current and coming events; a
-finished one is found only by its id. Check it weekly from October to June, and write new ids here.
+finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only by its id. Check it weekly from October to June, and write new ids here.
 
 *Next, in order of date:*
 
@@ -1396,6 +1396,7 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+| Windy City Pumpkin Classic 2027 | Oct 24, Northfield, Ill. | as 2026's (§76.10); on TourneyMachine about two weeks before |
 
 **The two in New Hampshire** (found 2026-12-23; TourneyMachine lists both under the organizer "Zero Gravity Basketball", as it
 does Shooting Star's Nor'easter and the Winter Escape) are in New England, one of the two places a new event would help most
@@ -1415,7 +1416,6 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 | Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
 | Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
 | United Club League, spring | Mar 28 to May 17, 2026 | 11v11 at United Sports. No results found (its 2026 Pre-Festival is rated since §76.1) |
-| Windy City Pumpkin Classic | Oct 25, 2026, Northfield, Ill. | 24 U-14 teams, in October, before any other event. On TourneyMachine about two weeks before |
 | Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
 | UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
@@ -1845,13 +1845,13 @@ own test (§65.2) was always over every ranked club, so it speaks for the whole 
 Owner ask, 2026-12-24: "improve our club rankings for field hockey … Search for additional events and games we can pull in to
 improve the ratings and also think through the methodology." **No page shows the rating** still.
 
-The rating now reads four seasons, 20,608 games of 163 events, where it read 12,682 of 104. Three terms are new: what a club calls a team,
+The rating now reads four seasons, 20,608 games of 163 events (20,846 of 166 since §76.10), where it read 12,682 of 104. Three terms are new: what a club calls a team,
 its best named team, and how its championship sides did last season. The first two were judged on 2023-24, a season that had chosen
 nothing (76.5).
 
 ### 76.1 What is new to read
 
-**The 2023-24 season** (`src/domain/club-rating/history-2023-24-editions.ts`; DATA-SOURCES §1.16n): 49 events and 6,258 rated games, from
+**The 2023-24 season** (`src/domain/club-rating/history-2023-24-editions.ts`; DATA-SOURCES §1.16n): 49 events and 6,258 rated games (51 and 6,436 since §76.10), from
 the 2023 Festival and Shooting Star to the 2024 National Club Championship. It gives 2024-25 a season to start from, so 5,767 of that
 season's games can be forecast where 3,116 could.
 
@@ -1977,8 +1977,37 @@ This constant was moved after looking, on the two Novembers that first chose it.
 
 ### 76.9 What is left
 
-- **Not found of 2023-24**: eight of its thirteen indoor qualifiers, and Performance Sport Events' winter and spring tournaments.
+- **Not found of 2023-24**: six of its thirteen indoor qualifiers, and Performance Sport Events' winter and spring tournaments.
 - **The summer of 2024 is carried by the wrong rule.** 2023-24's age groups were read as of January 1, so by birth dates a club's
   next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
   .015 (-1.6): too little for a rule only one past summer uses.
 - **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.
+
+### 76.10 Two more qualifiers of 2023-24, and the Pumpkin Classic (2026-12-25)
+
+Owner ask, 2026-12-25: "import the three tournaments", the ones found that day with a score for every game. The rating reads 20,846 games of
+166 events, 238 more:
+
+- **The 2023-24 qualifiers at Charlotte** (82 games, January 6-7, 2024) **and Downingtown** (96, January 7), U-16 and U-19, indoor. "Rebels" at
+  Downingtown is MD Rebels and "Baysharks" Delaware Sharks: USA Field Hockey's site assignments give that site "Rebels" and "DE Sharks".
+- **Windy City's Pumpkin Classic**, October 25, 2026: its U-14 alone, 24 teams and 60 games, eleven a side, rated as a showcase. It is the
+  season's first U-14 event for each of its ten clubs.
+
+The same later games, forecast without the three and with them (squared error and log loss, a game; below zero is better):
+
+| Season | Games | Winners picked | Squared error | Log loss |
+|---|---|---|---|---|
+| 2023-24 | 4,294 | 65.8% → 66.0% | -.051 (t -2.0) | -.0034 (t -3.0) |
+| *its championships* | 713 | 77.3% → 77.1% | -.102 (t -3.3) | -.0061 (t -3.1) |
+| 2024-25 | 5,767 | 69.1% → 69.3% | -.020 (t -3.2) | -.0008 (t -3.4) |
+| 2025-26 | 6,233 | 69.7% → 69.8% | -.004 (t -1.8) | -.0002 (t -2.1) |
+| 2026-27 so far | 1,557 | 69.0% → 68.9% | +.014 (t 1.0) | +.0017 (t 2.2) |
+
+- **The qualifiers help**, most at the championships of their own season. No club's rank in 2025-26's file moves by more than three.
+- **The Pumpkin Classic has not helped yet.** Its own games were forecast as well as any (70% of 37 winners), but the 54 later U-14 games with one of
+  its clubs were forecast a little worse with it (squared error +.12, t 0.4; log loss +.013, t 0.8), too few to tell from chance.
+- **It moves this season's U-14 list a good deal**: IFHCK from 19th to 6th, Fer De Lance 22nd to 12th, Windy City 17th to 9th, Pinnacle 45th to 21st
+  and Aim 60th to 32nd. Rise Field Hockey, San Francisco Hawks and Louisville Magic enter at 48th, 70th and 80th.
+- **Its games are short**, 28 minutes, and end closer: 1.9 goals apart on average against 3.0 at the other U-14 showcases, a quarter of them level
+  against 11%. Read half as far apart again, they forecast no better (54 games: +.25); read at a festival's weight, about the same as left out
+  (+.03). Neither is evidence enough for a rule of its own. **Look again** once these clubs have played January's and February's events.

@@ -35,9 +35,9 @@ const dupes = (xs: readonly string[]) => xs.filter((x, i) => xs.indexOf(x) !== i
 const LIVE_OVERLAP = ['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-ithaca-2027'];
 
 describe('every file is one edition at one address, and back', () => {
-  it('reads 16 past-results and 149 ranking-results files, the same the repository holds', () => {
+  it('reads 16 past-results and 152 ranking-results files, the same the repository holds', () => {
     expect(past).toHaveLength(16);
-    expect(ranking).toHaveLength(149);
+    expect(ranking).toHaveLength(152);
     expect(readPastEditions(REPO).map((e) => e.id)).toEqual(past.map((e) => e.id));
     expect(readRankingEditions(REPO).map((e) => e.id)).toEqual(ranking.map((e) => e.id));
   });
@@ -63,7 +63,7 @@ describe('every file is one edition at one address, and back', () => {
   it('every file but the live overlaps is an archive edition, found again by its params and its id', () => {
     const archive = archiveEditions();
     expect(archive.map((e) => e.archiveId).sort()).toEqual(files.map((f) => f.id).filter((id) => !LIVE_OVERLAP.includes(id)).sort());
-    expect(archive).toHaveLength(162);
+    expect(archive).toHaveLength(165);
     for (const e of archive) {
       expect(archiveEditionAt(e.series, e.edition)).toBe(e);
       expect(builtEdition(e.series, e.edition)).toBe(e);
@@ -107,14 +107,14 @@ describe('an overlap: the registry’s edition wins', () => {
 });
 
 describe('no route collisions', () => {
-  it('no archived division of the 453 is one of an edition’s static segments, nor any division of the three live overlaps', () => {
+  it('no archived division of the 458 is one of an edition’s static segments, nor any division of the three live overlaps', () => {
     const divisions = files.flatMap((f) => f.divisions.map((d) => `${f.id}/${d.slug}`));
-    expect(divisions).toHaveLength(453);
+    expect(divisions).toHaveLength(458);
     for (const f of files) for (const d of f.divisions) expect(EDITION_STATIC_SEGMENTS as readonly string[], `${f.id}/${d.slug}`).not.toContain(d.slug);
     // Six are the overlaps', and an edition of one division has no division page (DESIGN §74.2).
     const pages = archiveEditions().filter((e) => e.file.divisions.length > 1).flatMap((e) => e.file.divisions.map((d) => `${e.path}/${d.slug}`));
     expect(archiveDivisionParams().map((p) => `/tournaments/${p.series}/${p.edition}/${p.division}`).sort()).toEqual(pages.sort());
-    expect(pages).toHaveLength(453 - 6 - archiveEditions().filter((e) => e.file.divisions.length === 1).length);
+    expect(pages).toHaveLength(458 - 6 - archiveEditions().filter((e) => e.file.divisions.length === 1).length);
   });
 });
 
@@ -122,7 +122,7 @@ describe('the archive series', () => {
   const archiveSeries = new Set(archiveEditions().map((e) => e.series));
   const named = builtSeries().filter((s) => archiveSeries.has(s.slug));
 
-  it('are 60, each named, with an organizer, and each name reads well', () => {
+  it('are 61, each named, with an organizer, and each name reads well', () => {
     expect(Object.fromEntries(named.map((s) => [s.slug, s.name]))).toEqual({
       festival: 'National Hockey Festival',
       shootingstar: 'Shooting Star Thanksgiving',
@@ -179,13 +179,14 @@ describe('the archive series', () => {
       'nitq-spooky-nook': 'NIT Qualifier, Manheim',
       'nook-winter-series': 'Nook Sports Winter Field Hockey Series',
       'pre-festival': 'Premier Sticks Pre-Festival',
+      'pumpkin-classic': 'Windy City Pumpkin Classic',
       'regional-cup-northeast': 'Regional Cup Northeast',
       'shooting-star-easter': 'Shooting Star Easter',
       'shooting-star-jamboree': 'Shooting Star Jamboree',
       'summer-fling': 'Cape Ann Summer Fling',
       'winter-bash': 'Winter Bash',
     });
-    expect(named).toHaveLength(60);
+    expect(named).toHaveLength(61);
     for (const s of named) {
       expect(s.name, s.slug).not.toMatch(/\d{4}|\(|^\s|\s$/);
       expect(s.organizer.length, s.slug).toBeGreaterThan(0);

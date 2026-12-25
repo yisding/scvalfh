@@ -831,10 +831,15 @@ Read 2026-12-22 for DESIGN §68.
   | 2026 Winter Bash | `h2026112811100309764bc96d847d649` | Hampton, N.H., Dec 12-13, 2026; indoor |
 
   Limelight lists a team once for each day it entered: RAM and Stateline are two rows each, one team on the club's page.
+- **The 2026 Pumpkin Classic**, read 2026-12-25 for DESIGN §76.10 (`h2026100813410259581a7cd7bcffd4a`, Northfield, Ill., Oct 25, 2026): one
+  TourneyMachine division holds its U-14, U-12 and U-10, told apart by the first word of a pool's name, and "Texas Pride Red" is a team of
+  each. The capture splits it (`splitByPool`) and keeps U-14. The host's page, windycityfieldhockey.com/page/tournaments, has the format.
 - **A short link leads to a tournament**: `tourneymachine.com/R<number>`, numbered in the order tournaments are made. It is how an event no page
   links any more is found, by reading the numbers of the weeks it was probably made in, one a second.
 - **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
-  plain GET with JSON. It lists current and coming tournaments only, so an id must be saved before its event is over.
+  plain GET with JSON. It lists current and coming tournaments only.
+  `https://tourneymachine.com/public/mobile/TournamentList.aspx?sport=&state=&start=YYYY-MM-DD&end=YYYY-MM-DD` lists finished ones too, for
+  about 90 days (leave `sport` empty: "Field Hockey" there returns ice hockey). After that only a saved id or a short link finds one.
 - **What the Winter Escape's open division is.** The NFHCA's page (nfhca.org/events/winter-escape-showcase/): "11v11 games for
   2027-2030 grads. Each team has option to roster maximum of four 2031 grad athletes. … Two teams per club may participate
   per division."
@@ -851,13 +856,15 @@ Read 2026-12-22 for DESIGN §68.
 
 ### 1.16n FIELD HOCKEY'S 2023-24 SEASON — for the club rating
 
-Read 2026-12-24 for DESIGN §76, so that 2024-25 is rated with a season before it. Kept in `data/field-hockey/ranking-results/` as 49 files, listed with
+Read 2026-12-24 for DESIGN §76, so that 2024-25 is rated with a season before it. Kept in `data/field-hockey/ranking-results/` as 51 files, listed with
 their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
 
-- **TourneyMachine** (25 tournaments, `pnpm fetch-past-results --set ranking`): the 2023 Festival and Shooting Star, the 2024 Winter Escape, Sunshine
-  Showcase, National Indoor Tournament and Festival, National Club Championship and Shooting Star Jamboree, five indoor qualifiers, and the winter days of
+- **TourneyMachine** (27 tournaments, `pnpm fetch-past-results --set ranking`): the 2023 Festival and Shooting Star, the 2024 Winter Escape, Sunshine
+  Showcase, National Indoor Tournament and Festival, National Club Championship and Shooting Star Jamboree, seven indoor qualifiers, and the winter days of
   Premier Sticks, Nook Sports, the Winter Bash and the Arctic Bash. USA Field Hockey's event pages link the national ones; the rest were
   found by TourneyMachine's short links (§1.16m), R136486 to R136757, R138300 to R139457 and R164161 to R164260.
+  Two of the qualifiers came on 2026-12-25 (DESIGN §76.10), from 150 numbers read between R139458 and R140250: Charlotte
+  (`h2023122218450046096d5ec6ce71d40`, R139566) and Downingtown (`h20231221195524060fb7918e5804949`, R139543).
 - **USA Field Hockey's results pages** (22 files): the 2024 Regional Club Championships have no TourneyMachine link. Each region's page
   (`usafieldhockey.com/events/2024/may/04/rcc/result-<region>`) prints its games and final standings in tables. They were read once by hand and no reader is kept.
 - **Junior Premier Hockey** (`pnpm fetch-jph-results`, `jpil-2024` and `jpol-2024`): AltiusLive's competitions 195-197 and 201-214.
@@ -865,7 +872,7 @@ their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
   2025 (B37, B38, B41, B44). TourneyMachine prints each 0-0, as it prints a draw. USA Field Hockey's report of July 3, 2025 says "several placement
   games were not able to be played, leading to several co-finishes"; for 2024 it says nothing, but its rankings of October 18, 2024 share the
   places. The editions' `unplayed` leaves them out.
-- **Not found**: eight of the season's thirteen indoor qualifiers (State College, Ellicott City, Charlotte, Downingtown, Louisville, Lock Haven, Hampton and
+- **Not found**: six of the season's thirteen indoor qualifiers (State College, Ellicott City, Louisville, Lock Haven, Hampton and
   Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep Freeze, Lucky 7s, Showdown and Regional Cup of 2024.
 - **Unscored at the source**: 14 forfeits of the outdoor league, 26 placing games of Nook Sports' pools and one of Shooting Star's.
 

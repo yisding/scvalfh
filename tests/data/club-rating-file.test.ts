@@ -35,7 +35,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([20608, 872, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([20846, 872, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -364,6 +364,7 @@ describe('the rating files', () => {
       'nitq-ithaca-2027',
       'pre-festival-2026',
       'premier-sticks-winter-series-2026-12-19',
+      'pumpkin-classic-2026',
       'shootingstar-2026',
       'winter-bash-2026',
     ]);

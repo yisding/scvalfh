@@ -7828,6 +7828,14 @@
       "note": "Winter Escape 2024 (January): as \"Rebels FH\" at Shooting Star seven weeks before."
     },
     {
+      "name": "Rebels",
+      "club": "md-rebels",
+      "events": [
+        "nitq-downingtown-2024"
+      ],
+      "note": "United Sports’ qualifier of January 2024, U-19: USA Field Hockey’s 2023-24 site assignments list the club as \"Rebels\", and its December 2023 rankings give \"Rebels\" the state of Maryland."
+    },
+    {
       "name": "ELITE U19",
       "club": "elite-fhc",
       "events": [
@@ -7936,9 +7944,10 @@
       "name": "Baysharks",
       "club": "delaware-sharks",
       "events": [
-        "nit-richmond-2024"
+        "nit-richmond-2024",
+        "nitq-downingtown-2024"
       ],
-      "note": "NIT 2024 U-19: it qualified from United Sports, to which USA Field Hockey’s 2023-24 site assignments give DE Sharks and no other Sharks. \"DE Baysharks\" played Premier Sticks’ Winter Series in 2026."
+      "note": "United Sports’ qualifier of January 2024 and the NIT it led to, U-19: USA Field Hockey’s 2023-24 site assignments give United Sports DE Sharks and no other Sharks. \"DE Baysharks\" played Premier Sticks’ Winter Series in 2026."
     },
     {
       "name": "DE Hammerhead Sharks",

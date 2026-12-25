@@ -60,4 +60,23 @@ describe('tournaments run by clubs and the coaches’ association', () => {
     expect(series.map(([name]) => name).every((n) => /^U1[469] /.test(String(n)))).toBe(true);
     expect([series.length, series.reduce((n, d) => n + Number(d[2]), 0)]).toEqual([8, 100]);
   });
+
+  it('hold the Pumpkin Classic’s U-14 alone, of the three ages TourneyMachine lists as one division (§76.10)', () => {
+    const [d, ...more] = files.find((f) => f.id === 'pumpkin-classic-2026')!.divisions;
+    expect(more).toEqual([]);
+    expect([d!.name, d!.format, d!.teams.length, d!.games.length, d!.placements]).toEqual(['U14', '11v11', 24, 60, []]);
+    expect(d!.pools.map((p) => [p.name, p.rows.length])).toEqual([
+      ['Pool A - Witch', 6],
+      ['Pool B - Ghost', 6],
+      ['Pool C - Vampire', 6],
+      ['Pool D - Mummy', 6],
+    ]);
+    // "Texas Pride Red" is a U-10 and a U-12 team too: each team here played its own pool once round, and its row says so.
+    for (const row of d!.pools.flatMap((p) => p.rows)) {
+      const goals = d!.games.filter((g) => g.sides.some((s) => s.team === row.team)).map((g) => (g.sides[0].team === row.team ? g.score! : [g.score![1], g.score![0]]));
+      expect([goals.filter(([a, b]) => a! > b!).length, goals.filter(([a, b]) => a! < b!).length, goals.filter(([a, b]) => a === b).length], row.team).toEqual([row.w, row.l, row.t]);
+      expect(goals, row.team).toHaveLength(5);
+    }
+    expect(d!.teams.filter((t) => /^U1[02]\b/.test(t.name))).toEqual([]);
+  });
 });
