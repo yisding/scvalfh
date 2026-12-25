@@ -118,7 +118,13 @@ players once the varsity players are taken out, the school's on a tie. The other
 in the overlay, fill what the list of record leaves blank and are printed as disagreements where they differ. A
 player a list names twice is one row, and what her second row says differently is printed as the list disagreeing
 with itself; a player on the varsity squad is never also on the JV one; a row a school
-source marks JV on a MaxPreps varsity page that carries the whole program (Los Gatos) is on the JV squad. Where a
+source marks JV on a MaxPreps varsity page that carries the whole program (Los Gatos) is on the JV squad, unless the
+player's own season shows varsity (varsity box scores, say): the overlay's `level` is then `varsity`, `levelSource`
+the page that shows it, and `note` why it is taken over the school's list. `SCVAL_SPORT=<sport> pnpm squad-levels` lists
+who to look at: each player on a JV or freshman squad with a line in the box score of a varsity league game, which under
+SCVAL's by-laws makes a varsity player of anyone but a field hockey goalkeeper (three games allowed). A varsity game
+outside the league does not, and PCAL's by-laws let a player move back down at any time. The refreshes print the list as
+warnings on the run page, and nothing is moved by it (`src/domain/players/varsity-league-play.ts`). Where a
 team's MaxPreps roster is the worse one, a person says so in the overlay, per team and level:
 
 ```json

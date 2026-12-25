@@ -26,7 +26,8 @@
     "2026-12-15, NorCal Impact's blog post of 12/10/2026 on its members' 2026 high school post-season awards (the owner gave it), read with curl. It names 30 players. Six new ties, each high (the club's own page names the player and the school): Los Altos' Bree Van Wert, Saint Francis' Quinn Gossett (a JV award; she has a varsity and a JV row), Mitty's Josephine and Elizabeth Traverso, and Palo Alto's Ella Renazco-Sperling and Ela Aba. The other 23 were tied to the club already and now cite the post too, with asOf 2026-12-10 where their date was older or missing; three medium ties are now high, since the post names each in full with her school: Addison Januario and Magnolia Prentice (Willow Glen; the 2025 post used the nicknames Addie and Noli) and Emersyn Manion (Saint Francis JV; her SportsRecruits page names no school). Mitty's JV Anna Billante was on no tracked roster until the school's JV list was added the same day (jv-rosters-school-sites.json, from the owner's screenshots of the school's athletics app); she is tied as Annabella Billante, medium, since the post gives a short form of her name. The post spells Hannah Niebuhr 'Hannah Neibuhr'.",
     "2026-12-21, at the owner's pointing: a record for Kings Field Hockey Club (kings), which the owner places in Moorpark from its Instagram account (instagram.com/kingsfieldhockeyclub). The club has no site of its own and a social-media page is not citable here (nor could it be read from here: Instagram refuses automated reads), so the record has no website and cites the California Cup's pages. Its teams are the 2026 California Cup's U14 Girls runner-up (Kings) and the Super men's team that played as Kings FHC in 2025 and LA Kings in 2026 (the owner confirmed they are one club; the two Altius squads share most of their players). LA Tigers moved from los-angeles (no city) to Moorpark, ventura, also at the owner's word: the SoCal Field Hockey Federation, based in Moorpark with its games at Moorpark College, lists LA Tigers among its clubs. Neither club has a player tie.",
     "Round of 2026-12-22 (README, the 2026-12-22 round): one new tie, Zaylee Gonzales (Hollister) at Infinity (high, current: the player's NCSA page names the school and the club for 2026; read twice).",
-    "Round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): three new ties, high and current with no date, each from the player's own live page naming the school and the club: p45e6af6636 (Great Oak) at Myto, whose HTC tie is past now, pa9be87e668 (Saint Francis) at NorCal Impact and p3b7ab4d2fa (Redwood) at the SF Hawks."
+    "Round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): three new ties, high and current with no date, each from the player's own live page naming the school and the club: p45e6af6636 (Great Oak) at Myto, whose HTC tie is past now, pa9be87e668 (Saint Francis) at NorCal Impact and p3b7ab4d2fa (Redwood) at the SF Hawks.",
+    "2026-12-25, at the owner's pointing: a record for Dragon Runners Field Hockey (dragonrunners), which the owner places in Moorpark and whose Instagram account (instagram.com/dragon_runners_fh) the owner gave. As with Kings, no site of its own was found and a social-media page is not citable here, so the record has no website and cites the California Cup's games: its teams are the 2026 Cup's DragonRunners (U14 Girls) and U19 DragonRunners (U19 Womens). It has no player tie."
   ],
   "clubs": [
     {
@@ -1666,6 +1667,41 @@
         }
       ],
       "checkedOn": "2026-12-21"
+    },
+    {
+      "slug": "dragonrunners",
+      "name": "Dragon Runners Field Hockey",
+      "shortName": "Dragon Runners",
+      "aliases": [
+        "DragonRunners",
+        "U19 DragonRunners"
+      ],
+      "website": null,
+      "city": "Moorpark",
+      "region": "ventura",
+      "youth": true,
+      "description": "Moorpark field hockey club whose U14 girls' and U19 women's teams played the 2026 California Cup.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "U14 girls",
+          "detail": "Played the 2026 California Cup's U14 Girls division as DragonRunners: 11th place, after beating the SF Hawks 2-0 in the 11th-place game",
+          "source": "https://calcup.playbookapi.com/division/all_divisions/45427/"
+        },
+        {
+          "name": "U19 women",
+          "detail": "Played the 2026 California Cup's U19 Womens division as U19 DragonRunners: two wins, a loss and a tie in its pool",
+          "source": "https://calcup.playbookapi.com/division/all_divisions/45427/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://calcup.playbookapi.com/division/all_divisions/45427/",
+          "what": "California Cup 2026 on Playbook, every game, the U14 Girls' DragonRunners and the U19 Womens' U19 DragonRunners among them"
+        }
+      ],
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "la-tigers",

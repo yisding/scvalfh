@@ -162,6 +162,10 @@ available" is. A record still unopened says so in its note, and was kept only wh
 search result was plain. What opening them caught: six clubs' own sites link an account that is deleted or empty (Almaden
 FC, Bay Area Surf, Vibe, Oakland Soldiers, Ballerz United, HUSEL); these are in each file's `rejected`, with the namesakes.
 
+On 2026-12-25 the owner gave Dragon Runners' account, and the round for the national clubs' websites (§1.16o) added 18 more to `national`, each
+linked from the club's own site or given in its entry in USA Field Hockey's club finder. Dragon Runners' profile was opened; Instagram showed
+no profile to a signed-out browser when the 18 were tried, so their notes claim only where the handle was found.
+
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site
 
 Kept in `data/field-hockey/hudl-streams.json`.

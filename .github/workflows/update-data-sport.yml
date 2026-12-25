@@ -195,6 +195,13 @@ jobs:
         timeout-minutes: 5
         run: pnpm -s roster-drift --github
 
+      # Never fatal. A player shown on a JV or freshman squad who has played in a varsity league game may belong on the
+      # varsity one (src/domain/players/varsity-league-play.ts): a warning on the run page each, for a person to decide.
+      - name: Report JV players in varsity league games
+        continue-on-error: true
+        timeout-minutes: 5
+        run: pnpm -s squad-levels --github
+
       - name: Commit the data that changed
         id: commit
         env:
