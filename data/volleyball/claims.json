@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T05:37:29.517Z",
+  "fetchedAt": "2026-12-24T23:46:16.428Z",
   "fixtures": [
     {
       "claims": {
@@ -996,72 +996,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Watsonville",
-              "name": "Monte Vista Christian",
-              "result": "L",
-              "score": 1,
-              "slug": "monte-vista-christian",
-              "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
-            },
-            "contestId": "8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-08-24",
-            "dateLocal": "2026-08-24T19:00:00",
-            "dateUtc": "2026-08-25T02:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "Aptos",
-              "name": "Aptos",
-              "result": "W",
-              "score": 3,
-              "slug": "aptos",
-              "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-09-02T16:34:50",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": "https://gofan.co/event/6818595?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/aptos-vs-monte-vista-christian-watsonville/8-24-2026/?c=8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/aptos-high-school-aptos-ca/gamf74064302f?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Scrimmage"
-            }
-          },
-          "ref": "8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0"
-        }
-      },
-      "id": "2026-08-24-monte-vista-christian-at-aptos",
-      "published": [
-        {
-          "contestId": "8915986f-ff7f-4f3f-a8e5-16a0c2a64ef0"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "Aptos",
               "name": "Saint Abraham’s Classical Christian Academy",
               "result": "W",
@@ -1120,138 +1054,6 @@
       "published": [
         {
           "contestId": "a13f28e4-4730-48a1-b026-3bfcc1580a5c"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Pebble Beach",
-              "name": "Stevenson",
-              "result": "L",
-              "score": 0,
-              "slug": "stevenson",
-              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
-            },
-            "contestId": "26bd5c34-28e4-4f80-8725-31bfa008a5e8",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-08-24",
-            "dateLocal": "2026-08-24T18:00:00",
-            "dateUtc": "2026-08-25T01:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "Palma",
-              "result": "W",
-              "score": 3,
-              "slug": "palma",
-              "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-17T10:32:50",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": "https://gofan.co/event/6818592?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/palma-salinas-vs-stevenson-pebble-beach/8-24-2026/?c=26bd5c34-28e4-4f80-8725-31bfa008a5e8",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/palma-high-school-salinas-ca/gam0677c606f7?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Sportsmanship Scrimmage"
-            }
-          },
-          "ref": "26bd5c34-28e4-4f80-8725-31bfa008a5e8"
-        }
-      },
-      "id": "2026-08-24-stevenson-at-palma",
-      "published": [
-        {
-          "contestId": "26bd5c34-28e4-4f80-8725-31bfa008a5e8"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Salinas",
-              "name": "Alisal",
-              "result": null,
-              "score": null,
-              "slug": "alisal",
-              "teamId": "67ecee2b-27a0-4bb1-af2c-0eefe9197f9a"
-            },
-            "contestId": "22bde033-350a-487b-89ac-866e907d484c",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-08-25",
-            "dateLocal": "2026-08-25T18:00:00",
-            "dateUtc": "2026-08-26T01:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "North Salinas",
-              "result": null,
-              "score": null,
-              "slug": "north-salinas",
-              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-07-30T03:03:21",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": "https://gofan.co/event/6790402?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/alisal-salinas-vs-north-salinas/8-25-2026/?c=22bde033-350a-487b-89ac-866e907d484c",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/north-salinas-high-school-salinas-ca/gam8d2ac6c886?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "SCRIMMAGE"
-            }
-          },
-          "ref": "22bde033-350a-487b-89ac-866e907d484c"
-        }
-      },
-      "id": "2026-08-25-alisal-at-north-salinas",
-      "published": [
-        {
-          "contestId": "22bde033-350a-487b-89ac-866e907d484c"
         }
       ]
     },
@@ -1385,138 +1187,6 @@
       "published": [
         {
           "contestId": "f6fc7c1b-a804-403f-8a3d-5714aca579d4"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "San Jose",
-              "name": "Oak Grove",
-              "result": "L",
-              "score": 0,
-              "slug": "oak-grove",
-              "teamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a"
-            },
-            "contestId": "bcc209ca-473e-40ab-9693-78e06aa8be34",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-08-25",
-            "dateLocal": "2026-08-25T19:00:00",
-            "dateUtc": "2026-08-26T02:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Santa Teresa",
-              "result": "W",
-              "score": 3,
-              "slug": "santa-teresa",
-              "teamId": "fa386930-cf18-4a7d-8b90-1dbddfd399da"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-09-23T21:55:10",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/oak-grove-san-jose-vs-santa-teresa-san-jose/8-25-2026/?c=bcc209ca-473e-40ab-9693-78e06aa8be34",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "Scrimmmage"
-            }
-          },
-          "ref": "bcc209ca-473e-40ab-9693-78e06aa8be34"
-        }
-      },
-      "id": "2026-08-25-oak-grove-at-santa-teresa",
-      "published": [
-        {
-          "contestId": "bcc209ca-473e-40ab-9693-78e06aa8be34"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Salinas",
-              "name": "Rancho San Juan",
-              "result": "W",
-              "score": 3,
-              "slug": "rancho-san-juan",
-              "teamId": "df328832-de09-4e7a-b24a-aff523ff6aa5"
-            },
-            "contestId": "2c1b909d-07e2-4e3c-a998-9c92656f4f08",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-08-25",
-            "dateLocal": "2026-08-25T18:00:00",
-            "dateUtc": "2026-08-26T01:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "Everett Alvarez",
-              "result": "L",
-              "score": 1,
-              "slug": "everett-alvarez",
-              "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-09-04T05:02:50",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": "https://gofan.co/event/6839430?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/everett-alvarez-salinas-vs-rancho-san-juan-salinas/8-25-2026/?c=2c1b909d-07e2-4e3c-a998-9c92656f4f08",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/everett-alvarez-high-school-salinas-ca/gamc4a7104761?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Scrimmage"
-            }
-          },
-          "ref": "2c1b909d-07e2-4e3c-a998-9c92656f4f08"
-        }
-      },
-      "id": "2026-08-25-rancho-san-juan-at-everett-alvarez",
-      "published": [
-        {
-          "contestId": "2c1b909d-07e2-4e3c-a998-9c92656f4f08"
         }
       ]
     },
@@ -11818,6 +11488,24 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "santa-rosa",
+            "date": {
+              "source": "MaxPreps’ own location note names the NorCal Tournament at Rancho Cotate, whose other matches are all on Aug 29; MaxPreps dates this one Aug 30"
+            },
+            "dateKey": "2026-08-29",
+            "home": "westmoor",
+            "neutral": {
+              "source": "A tournament match at Rancho Cotate High School, as MaxPreps’ own location note says (“NorCal Tournament at Rancho Cotate”)",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/santa-rosa-vs-westmoor-daly-city/8-30-2026/?c=748ee9e6-0ce5-4b6d-a3ff-e0c0ed717d0d"
+            },
+            "sources": {
+              "maxpreps": "748ee9e6-0ce5-4b6d-a3ff-e0c0ed717d0d"
+            }
+          },
+          "ref": "2026-08-29-santa-rosa-at-westmoor"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -12511,6 +12199,20 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "santa-clara",
+            "date": {
+              "source": "a tournament match, which Lincoln entered on the evening of Aug 31 among its matches of the Aug 29 tournament; MaxPreps dates this one Aug 31, the day it was entered"
+            },
+            "dateKey": "2026-08-29",
+            "home": "lincoln",
+            "sources": {
+              "maxpreps": "aea858ac-d5dd-4247-8fe1-94900b29e68c"
+            }
+          },
+          "ref": "2026-08-29-santa-clara-at-lincoln"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -19145,6 +18847,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "yerba-buena",
+            "dateKey": "2026-09-03",
+            "home": "san-jose",
+            "host": {
+              "source": "The BVAL’s West Valley schedule has Yerba Buena at San Jose on Sep 3, and San Jose sold the ticket, for its own gym; MaxPreps lists Yerba Buena as host",
+              "url": "https://docs.google.com/document/d/1QD2tKBwVA-oPoN1vhKM6JEhemC7Fl66F/edit"
+            },
+            "sources": {
+              "maxpreps": "1f0fed4f-7a14-46cf-a57a-c0bf28b49c55"
+            }
+          },
+          "ref": "2026-09-03-yerba-buena-at-san-jose"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -19218,7 +18935,6 @@
             "source": "bval-docx",
             "time": "19:00"
           },
-          "hostNote": "the official BVAL schedule has San Jose hosting; MaxPreps has Yerba Buena, and MaxPreps is the only source of the two that states home and away.",
           "lastMatch": {
             "contestId": "1f0fed4f-7a14-46cf-a57a-c0bf28b49c55",
             "stamp": {
@@ -19228,7 +18944,7 @@
                 "dateKey": "2026-09-03",
                 "time": "17:30"
               },
-              "pass": "same-date-swapped",
+              "pass": "same-date",
               "scheduledDate": "2026-09-03",
               "source": "bval-docx"
             }
@@ -33996,6 +33712,20 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "leigh",
+            "dateKey": "2026-09-12",
+            "home": "mercy-burlingame",
+            "sources": {
+              "maxpreps": "65e1dbe1-509e-4ddc-a944-a08abdcc71e0",
+              "maxprepsDuplicates": {
+                "fa4f493b-8bed-426f-a776-6ce07227925f": "Mercy (San Francisco) vs Leigh, Sep 12: a second MaxPreps row for Leigh’s 4:00 PM Bay Area Classic match with Mercy of Burlingame (65e1dbe1), entered against the wrong Mercy, with the same set scores (26-24, 16-25, 15-8)"
+              }
+            }
+          },
+          "ref": "2026-09-12-leigh-at-mercy-burlingame"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -34722,67 +34452,35 @@
     },
     {
       "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Cupertino",
-              "name": "Monta Vista",
-              "result": "L",
-              "score": 1,
-              "slug": "monta-vista",
-              "teamId": "405614ad-a015-4270-b527-18e899c90824"
-            },
-            "contestId": "c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484",
-            "contestTypes": {
-              "away": 2,
-              "home": 2
-            },
-            "countsFor": null,
+        "editor": {
+          "fixture": {
+            "away": "monte-vista-christian",
             "dateKey": "2026-09-12",
-            "dateLocal": "2026-09-12T12:00:00",
-            "dateUtc": "2026-09-12T19:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "Burlingame",
-              "name": "Mercy Burlingame",
-              "result": "W",
-              "score": 2,
-              "slug": "mercy-burlingame",
-              "teamId": "5303348f-35e0-4054-aaa0-0cb11cce3b79"
+            "home": "mercy-burlingame",
+            "listing": {
+              "certainty": "reported",
+              "forfeitBy": null,
+              "from": "derived",
+              "goals": {
+                "mercy-burlingame": 2,
+                "monte-vista-christian": 1
+              },
+              "neutral": true,
+              "otPeriods": 0,
+              "source": "MaxPreps has this 2-1 match under Monta Vista, which played Heritage at the same hour and has its four matches of the tournament without it; Monte Vista Christian is the one team a match short",
+              "time": "12:00",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/mercy-burlingame-vs-monta-vista-cupertino/9-12-2026/?c=c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484"
             },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-10-26T02:04:21",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "neutral",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/mercy-burlingame-vs-monta-vista-cupertino/9-12-2026/?c=c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "Bay Area Classic"
-            }
+            "sources": {}
           },
-          "ref": "c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484"
+          "ref": "2026-09-12-monte-vista-christian-at-mercy-burlingame"
         }
       },
-      "id": "2026-09-12-monta-vista-at-mercy-burlingame",
+      "id": "2026-09-12-monte-vista-christian-at-mercy-burlingame",
       "published": [
         {
-          "contestId": "c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484"
+          "builtAt": "2026-12-24T23:46:16.428Z",
+          "contestId": "official:2026-09-12-monte-vista-christian-at-mercy-burlingame"
         }
       ]
     },
@@ -37159,72 +36857,6 @@
       "published": [
         {
           "contestId": "0400145a-d7ca-43a8-9890-2d5ecb8444e6"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "San Francisco",
-              "name": "Mercy",
-              "result": "L",
-              "score": 1,
-              "slug": null,
-              "teamId": "b07a69fe-640f-43ea-9156-e1ba0578a316"
-            },
-            "contestId": "fa4f493b-8bed-426f-a776-6ce07227925f",
-            "contestTypes": {
-              "away": 2,
-              "home": 2
-            },
-            "countsFor": null,
-            "dateKey": "2026-09-12",
-            "dateLocal": "2026-09-12T16:00:00",
-            "dateUtc": "2026-09-12T23:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Leigh",
-              "result": "W",
-              "score": 2,
-              "slug": "leigh",
-              "teamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-09-21T22:04:40",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "neutral",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/leigh-san-jose-vs-mercy-san-francisco/9-12-2026/?c=fa4f493b-8bed-426f-a776-6ce07227925f",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "fa4f493b-8bed-426f-a776-6ce07227925f"
-        }
-      },
-      "id": "2026-09-12-name:mercy-at-leigh",
-      "published": [
-        {
-          "contestId": "fa4f493b-8bed-426f-a776-6ce07227925f"
         }
       ]
     },
@@ -40525,72 +40157,6 @@
       "published": [
         {
           "contestId": "a511afab-c043-4689-b192-800e5439b93f"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Monterey",
-              "name": "Santa Catalina",
-              "result": null,
-              "score": null,
-              "slug": "santa-catalina",
-              "teamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8"
-            },
-            "contestId": "ef9fa0ae-dd53-48a1-b660-37e60bd9c8de",
-            "contestTypes": {
-              "away": 2,
-              "home": 2
-            },
-            "countsFor": null,
-            "dateKey": "2026-09-12",
-            "dateLocal": "2026-09-12T08:00:00",
-            "dateUtc": "2026-09-12T15:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Watsonville",
-              "name": "St. Francis",
-              "result": null,
-              "score": null,
-              "slug": "st-francis-watsonville",
-              "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-07-02T16:02:19",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/santa-catalina-monterey-vs-st-francis-watsonville/9-12-2026/?c=ef9fa0ae-dd53-48a1-b660-37e60bd9c8de",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "ef9fa0ae-dd53-48a1-b660-37e60bd9c8de"
-        }
-      },
-      "id": "2026-09-12-santa-catalina-at-st-francis-watsonville",
-      "published": [
-        {
-          "contestId": "ef9fa0ae-dd53-48a1-b660-37e60bd9c8de"
         }
       ]
     },
@@ -47793,72 +47359,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Los Olivos",
-              "name": "Midland",
-              "result": "L",
-              "score": 2,
-              "slug": null,
-              "teamId": "af22775a-8fe8-45fc-b7d6-27a5dff2c83c"
-            },
-            "contestId": "9829ee6a-f5cd-4515-ac97-618088b6ee82",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-09-16",
-            "dateLocal": "2026-09-16T15:00:00",
-            "dateUtc": "2026-09-16T22:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Oak Grove",
-              "result": "W",
-              "score": 3,
-              "slug": "oak-grove",
-              "teamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-09-29T22:15:52",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/midland-los-olivos-vs-oak-grove-san-jose/9-16-2026/?c=9829ee6a-f5cd-4515-ac97-618088b6ee82",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "9829ee6a-f5cd-4515-ac97-618088b6ee82"
-        }
-      },
-      "id": "2026-09-16-name:midland-at-oak-grove",
-      "published": [
-        {
-          "contestId": "9829ee6a-f5cd-4515-ac97-618088b6ee82"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "San Jose",
               "name": "Thomas More",
               "result": "L",
@@ -50694,6 +50194,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "xavier-college-prep",
+            "dateKey": "2026-09-17",
+            "home": "mitty",
+            "neutral": {
+              "source": "Played at Bishop Gorman High School in Las Vegas, as MaxPreps’ own location note says; MaxPreps lists Archbishop Mitty as host",
+              "url": "https://www.maxpreps.com/inter-state/volleyball/match/archbishop-mitty-san-jose-ca-vs-xavier-college-prep-phoenix-az/9-17-2026/?c=022bdf85-2df3-4995-984e-7289a6b4f24d"
+            },
+            "sources": {
+              "maxpreps": "022bdf85-2df3-4995-984e-7289a6b4f24d"
+            }
+          },
+          "ref": "2026-09-17-xavier-college-prep-at-mitty"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -52476,6 +51991,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "redondo-union",
+            "dateKey": "2026-09-18",
+            "home": "mitty",
+            "neutral": {
+              "source": "A match of the Durango Fall Classic in Las Vegas, where MaxPreps has Archbishop Mitty’s 1:00 PM and 6:00 PM matches of the same day at a neutral site; MaxPreps lists Archbishop Mitty as host of this one",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/archbishop-mitty-san-jose-vs-redondo-union-redondo-beach/9-18-2026/?c=de03bbbb-17df-41aa-b7c1-b8c61e894850"
+            },
+            "sources": {
+              "maxpreps": "de03bbbb-17df-41aa-b7c1-b8c61e894850"
+            }
+          },
+          "ref": "2026-09-18-redondo-union-at-mitty"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -55903,6 +55433,72 @@
       "published": [
         {
           "contestId": "609cd147-d37a-4163-bed6-f902d877992f"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Soledad",
+              "name": "Soledad",
+              "result": "W",
+              "score": 2,
+              "slug": "soledad",
+              "teamId": "41b63d87-2795-4ed9-9264-e6d7e19c5971"
+            },
+            "contestId": "b8b1b3e0-55fa-4e6e-9f39-02af25268644",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-09-19",
+            "dateLocal": "2026-09-19T08:00:00",
+            "dateUtc": "2026-09-19T15:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Salinas",
+              "name": "Rancho San Juan",
+              "result": "L",
+              "score": 1,
+              "slug": "rancho-san-juan",
+              "teamId": "df328832-de09-4e7a-b24a-aff523ff6aa5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-21T14:53:59",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/rancho-san-juan-salinas-vs-soledad/9-19-2026/?c=b8b1b3e0-55fa-4e6e-9f39-02af25268644",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Gonzales Varsity Tournament"
+            }
+          },
+          "ref": "b8b1b3e0-55fa-4e6e-9f39-02af25268644"
+        }
+      },
+      "id": "2026-09-19-soledad-at-rancho-san-juan~2",
+      "published": [
+        {
+          "contestId": "b8b1b3e0-55fa-4e6e-9f39-02af25268644"
         }
       ]
     },
@@ -67229,6 +66825,20 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "gonzales",
+            "dateKey": "2026-09-25",
+            "home": "king-city",
+            "sources": {
+              "maxpreps": "0a4d6b3a-3683-4695-be3a-ea4c9fd17567",
+              "maxprepsDuplicates": {
+                "b60c83d7-aeae-4964-bc06-2fc592106c95": "Gonzales at King City (Missouri), Sep 25: a second MaxPreps row for their 6:00 PM Mission match at King City, CA (0a4d6b3a), both 3-0, entered against the wrong King City"
+              }
+            }
+          },
+          "ref": "2026-09-25-gonzales-at-king-city"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -67290,72 +66900,6 @@
       "published": [
         {
           "contestId": "0a4d6b3a-3683-4695-be3a-ea4c9fd17567"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Gonzales",
-              "name": "Gonzales",
-              "result": "L",
-              "score": 0,
-              "slug": "gonzales",
-              "teamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2"
-            },
-            "contestId": "b60c83d7-aeae-4964-bc06-2fc592106c95",
-            "contestTypes": {
-              "away": 0,
-              "home": 0
-            },
-            "countsFor": null,
-            "dateKey": "2026-09-25",
-            "dateLocal": "2026-09-25T18:00:00",
-            "dateUtc": "2026-09-25T23:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "King City",
-              "name": "King City",
-              "result": "W",
-              "score": 3,
-              "slug": null,
-              "teamId": "3b025710-e7be-46a5-9c12-9c96d7295ac1"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": true,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-10-02T18:27:33",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/inter-state/volleyball/match/gonzales-ca-vs-king-city-mo/9-25-2026/?c=b60c83d7-aeae-4964-bc06-2fc592106c95",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "b60c83d7-aeae-4964-bc06-2fc592106c95"
-        }
-      },
-      "id": "2026-09-25-gonzales-at-name:kingcity",
-      "published": [
-        {
-          "contestId": "b60c83d7-aeae-4964-bc06-2fc592106c95"
         }
       ]
     },
@@ -71189,72 +70733,20 @@
     },
     {
       "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "San Francisco",
-              "name": "Balboa",
-              "result": null,
-              "score": null,
-              "slug": "balboa-sf",
-              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
-            },
-            "contestId": "030db3d8-cf56-47ac-afad-122c35db544d",
-            "contestTypes": {
-              "away": 2,
-              "home": 2
-            },
-            "countsFor": null,
+        "editor": {
+          "fixture": {
+            "away": "balboa-sf",
             "dateKey": "2026-09-26",
-            "dateLocal": "2026-09-26T08:00:00",
-            "dateUtc": "2026-09-26T15:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Francisco",
-              "name": "Sacred Heart Cathedral",
-              "result": null,
-              "score": null,
-              "slug": "sacred-heart-cathedral",
-              "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-10-19T21:01:28",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "neutral",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/balboa-san-francisco-vs-sacred-heart-cathedral-preparatory-san-francisco/9-26-2026/?c=030db3d8-cf56-47ac-afad-122c35db544d",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
+            "home": "sacred-heart-cathedral",
+            "sources": {
+              "maxpreps": "8da7ad2a-a753-4397-afe7-1f0bd64bc466",
+              "maxprepsDuplicates": {
+                "030db3d8-cf56-47ac-afad-122c35db544d": "Balboa vs Sacred Heart Cathedral, Sep 26 with no score: a second MaxPreps row for their 8:00 AM tournament match (8da7ad2a, Sacred Heart Cathedral 2-0), created seven seconds after it"
+              }
             }
           },
-          "ref": "030db3d8-cf56-47ac-afad-122c35db544d"
-        }
-      },
-      "id": "2026-09-26-name:balboa-at-sacred-heart-cathedral",
-      "published": [
-        {
-          "contestId": "030db3d8-cf56-47ac-afad-122c35db544d"
-        }
-      ]
-    },
-    {
-      "claims": {
+          "ref": "2026-09-26-balboa-sf-at-sacred-heart-cathedral"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -80297,6 +79789,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "carmel",
+            "dateKey": "2026-10-01",
+            "home": "pacific-grove",
+            "host": {
+              "source": "Played in the Pacific Grove gym: the NFHS Network has the match on Pacific Grove High School’s channel; MaxPreps lists it at a neutral site",
+              "url": "https://www.nfhsnetwork.com/events/pacific-grove-high-school-pacific-grove-ca/gam8c356ed058"
+            },
+            "sources": {
+              "maxpreps": "d776b84b-e0dd-45ad-aa28-05cfa16f20bf"
+            }
+          },
+          "ref": "2026-10-01-carmel-at-pacific-grove"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -93933,7 +93440,7 @@
             "source": "bval-docx",
             "time": "19:00"
           },
-          "hostNote": "the official BVAL schedule has Yerba Buena hosting; MaxPreps has San Jose, and MaxPreps is the only source of the two that states home and away.",
+          "hostNote": "the official BVAL schedule has Yerba Buena hosting; MaxPreps has San Jose, and this site follows MaxPreps.",
           "lastMatch": {
             "contestId": "47e79f62-f11f-49d2-9e43-a61219e3bd50",
             "stamp": {
@@ -101819,72 +101326,6 @@
             "away": {
               "city": "Sunnyvale",
               "name": "The King’s Academy",
-              "result": "W",
-              "score": 2,
-              "slug": "kings-academy",
-              "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9"
-            },
-            "contestId": "2423c119-7295-4e4f-886e-791f8e820a63",
-            "contestTypes": {
-              "away": 2,
-              "home": 2
-            },
-            "countsFor": null,
-            "dateKey": "2026-10-10",
-            "dateLocal": "2026-10-10T14:00:00",
-            "dateUtc": "2026-10-10T21:00:00Z",
-            "decider": "REG",
-            "forfeitBy": null,
-            "home": {
-              "city": "Fremont",
-              "name": "American",
-              "result": "L",
-              "score": 1,
-              "slug": null,
-              "teamId": "a8b730ad-94a0-4d67-a162-07f2298eb7e4"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-10-23T22:34:59",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "final",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/volleyball/match/american-fremont-vs-kings-academy-sunnyvale/10-10-2026/?c=2423c119-7295-4e4f-886e-791f8e820a63",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "2423c119-7295-4e4f-886e-791f8e820a63"
-        }
-      },
-      "id": "2026-10-10-kings-academy-at-name:american",
-      "published": [
-        {
-          "contestId": "2423c119-7295-4e4f-886e-791f8e820a63"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Sunnyvale",
-              "name": "The King’s Academy",
               "result": "L",
               "score": 0,
               "slug": "kings-academy",
@@ -103134,6 +102575,24 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "american",
+            "dateKey": "2026-10-10",
+            "home": "kings-academy",
+            "neutral": {
+              "source": "A tournament match, which MaxPreps lists at a neutral site, as it does The King’s Academy’s other three of the day",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/american-fremont-vs-kings-academy-sunnyvale/10-10-2026/?c=7fd40b6f-bc53-4c82-a00a-be2efae4fec5"
+            },
+            "sources": {
+              "maxpreps": "7fd40b6f-bc53-4c82-a00a-be2efae4fec5",
+              "maxprepsDuplicates": {
+                "2423c119-7295-4e4f-886e-791f8e820a63": "The King’s Academy at American, Oct 10: a second MaxPreps row for their 2:00 PM tournament match (7fd40b6f), created three seconds after it, with the same set scores (16-25, 25-20, 15-11) and box score"
+              }
+            }
+          },
+          "ref": "2026-10-10-american-at-kings-academy"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -125469,6 +124928,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "alisal",
+            "dateKey": "2026-10-20",
+            "home": "watsonville",
+            "host": {
+              "source": "Played at Watsonville: the NFHS Network has the match on Watsonville High School’s channel (“Watsonville vs Alisal”); MaxPreps has both of the pair’s matches at Alisal",
+              "url": "https://www.nfhsnetwork.com/events/watsonville-high-school-watsonville-ca/gam28fb634384"
+            },
+            "sources": {
+              "maxpreps": "89c2e64a-9768-4b2c-94a8-71a849f44d3a"
+            }
+          },
+          "ref": "2026-10-20-alisal-at-watsonville"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -127548,6 +127022,20 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "king-city",
+            "date": {
+              "source": "the PCAL’s 2026 Mission Division schedule (pcalathletics.org, Girls-Volleyball.PCAL-Mission.2026) has King City at Gonzales on Tue Oct 20 and both schools in other matches on Oct 22, the day MaxPreps gives; the JV match is listed on Oct 20 too"
+            },
+            "dateKey": "2026-10-20",
+            "home": "gonzales",
+            "sources": {
+              "maxpreps": "fb56c76d-b490-47b8-a27b-fee801642a87"
+            }
+          },
+          "ref": "2026-10-20-king-city-at-gonzales"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -137293,6 +136781,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "mountain-view",
+            "dateKey": "2026-10-31",
+            "home": "cupertino",
+            "host": {
+              "source": "The NFHS Network has the match on Cupertino High School’s channel, and CCS plays the rounds before the finals at home sites (Cupertino was the No. 7 seed, Mountain View the No. 10); MaxPreps lists the match at a neutral site",
+              "url": "https://www.nfhsnetwork.com/events/cupertino-high-school-cupertino-ca/gama0b54d7d60"
+            },
+            "sources": {
+              "maxpreps": "e431a239-5f18-42cc-981b-a9ac00661b38"
+            }
+          },
+          "ref": "2026-10-31-mountain-view-at-cupertino"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -137593,6 +137096,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "hollister",
+            "dateKey": "2026-10-31",
+            "home": "los-altos",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Los Altos, the No. 8 seed, hosted Hollister, the No. 9 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "84bc9863-e9d5-4825-9810-d5d0912f6f04"
+            }
+          },
+          "ref": "2026-10-31-hollister-at-los-altos"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -137818,6 +137336,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "sacred-heart-cathedral",
+            "dateKey": "2026-10-31",
+            "home": "mitty",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Archbishop Mitty, the No. 1 seed, hosted Sacred Heart Cathedral, the No. 8 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "13b17b1a-b954-44ef-b8e6-1f98b2ffccb3"
+            }
+          },
+          "ref": "2026-10-31-sacred-heart-cathedral-at-mitty"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -137893,6 +137426,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "half-moon-bay",
+            "dateKey": "2026-10-31",
+            "home": "monte-vista-christian",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Monte Vista Christian, the No. 8 seed, hosted Half Moon Bay, the No. 9 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "45e6a752-e81d-4f16-9702-5e43c913b685"
+            }
+          },
+          "ref": "2026-10-31-half-moon-bay-at-monte-vista-christian"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -138343,6 +137891,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "soledad",
+            "dateKey": "2026-10-31",
+            "home": "riordan",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Archbishop Riordan, the No. 4 seed, hosted Soledad, the No. 13 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "32c609d0-6bd9-4b2d-baa8-9078518e3898"
+            }
+          },
+          "ref": "2026-10-31-soledad-at-riordan"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -138418,6 +137981,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "mills",
+            "dateKey": "2026-10-31",
+            "home": "saratoga",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Saratoga, the No. 5 seed, hosted Mills, the No. 12 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "b1920d69-2e20-4ff9-ac88-29a907f96f2f"
+            }
+          },
+          "ref": "2026-10-31-mills-at-saratoga"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -138493,6 +138071,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "palo-alto",
+            "dateKey": "2026-10-31",
+            "home": "st-ignatius",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so St. Ignatius, the No. 3 seed, hosted Palo Alto, the No. 6 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "fa37edc3-c050-4490-b8e9-12014d9629f1"
+            }
+          },
+          "ref": "2026-10-31-palo-alto-at-st-ignatius"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -138568,6 +138161,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "seaside",
+            "dateKey": "2026-10-31",
+            "home": "stevenson",
+            "host": {
+              "source": "CCS plays the rounds before the finals at home sites, so Stevenson, the No. 7 seed, hosted Seaside, the No. 10 seed; MaxPreps lists the match at a neutral site",
+              "url": "https://cifccs.org/calendar/Girls_Volleyball"
+            },
+            "sources": {
+              "maxpreps": "29563386-02eb-4dba-9376-2f5e7bc5e4f2"
+            }
+          },
+          "ref": "2026-10-31-seaside-at-stevenson"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -140284,6 +139892,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "valley-christian",
+            "dateKey": "2026-11-04",
+            "home": "mitty",
+            "host": {
+              "source": "A CCS semifinal at Archbishop Mitty, as MaxPreps’ own location note says; MaxPreps lists it at a neutral site",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/archbishop-mitty-san-jose-vs-valley-christian-san-jose/11-4-2026/?c=f8692b39-71af-47e3-8a31-389a1da53995"
+            },
+            "sources": {
+              "maxpreps": "f8692b39-71af-47e3-8a31-389a1da53995"
+            }
+          },
+          "ref": "2026-11-04-valley-christian-at-mitty"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -140359,6 +139982,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "st-ignatius",
+            "dateKey": "2026-11-04",
+            "home": "saint-francis",
+            "host": {
+              "source": "A CCS semifinal at Saint Francis High School, as MaxPreps’ own location note says; MaxPreps lists it at a neutral site",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/saint-francis-mountain-view-vs-st-ignatius-college-preparatory-san-francisco/11-4-2026/?c=1e7da4b4-8ccf-40e5-ad6c-ef8d61adc614"
+            },
+            "sources": {
+              "maxpreps": "1e7da4b4-8ccf-40e5-ad6c-ef8d61adc614"
+            }
+          },
+          "ref": "2026-11-04-st-ignatius-at-saint-francis"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -141409,6 +141047,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "castilleja",
+            "dateKey": "2026-11-07",
+            "home": "palma",
+            "neutral": {
+              "source": "The CCS final at Gunn High School, as MaxPreps’ own location note says (“@ Gunn HS”); MaxPreps lists Palma as host",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/castilleja-palo-alto-vs-palma-salinas/11-7-2026/?c=0cae09b5-4489-42a9-87a1-b6b2119db69c"
+            },
+            "sources": {
+              "maxpreps": "0cae09b5-4489-42a9-87a1-b6b2119db69c"
+            }
+          },
+          "ref": "2026-11-07-castilleja-at-palma"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -141559,6 +141212,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "santa-cruz",
+            "dateKey": "2026-11-07",
+            "home": "harbor",
+            "neutral": {
+              "source": "The CCS final at Gunn High School, as MaxPreps’ own location note says (“@ Gunn HS”); MaxPreps lists Harbor as host",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/harbor-santa-cruz-vs-santa-cruz/11-7-2026/?c=e2ac856f-4a02-44d1-9ad5-ff2dea06d606"
+            },
+            "sources": {
+              "maxpreps": "e2ac856f-4a02-44d1-9ad5-ff2dea06d606"
+            }
+          },
+          "ref": "2026-11-07-santa-cruz-at-harbor"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -141784,6 +141452,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "los-gatos",
+            "dateKey": "2026-11-10",
+            "home": "marin-catholic",
+            "host": {
+              "source": "The NFHS Network has the match on Marin Catholic High School’s channel; MaxPreps lists it at a neutral site",
+              "url": "https://www.nfhsnetwork.com/events/marin-catholic-high-school-kentfield-ca/gam422f60ef57"
+            },
+            "sources": {
+              "maxpreps": "c8cc0cb3-49d5-4786-a3d2-5c35179bdbce"
+            }
+          },
+          "ref": "2026-11-10-los-gatos-at-marin-catholic"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -142431,7 +142114,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-12T16:45:42",
+              "maxprepsModifiedOn": "2026-12-16T23:12:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -144634,6 +144317,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "palma",
+            "dateKey": "2026-11-20",
+            "home": "north",
+            "neutral": {
+              "source": "The CIF State final at Santiago Canyon College, as MaxPreps’ own location note says (“@ Santiago Canyon College”); MaxPreps lists North of Bakersfield as host",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/north-bakersfield-vs-palma-salinas/11-20-2026/?c=d2bcb8e3-624e-47e4-a377-61cd78acc9ca"
+            },
+            "sources": {
+              "maxpreps": "d2bcb8e3-624e-47e4-a377-61cd78acc9ca"
+            }
+          },
+          "ref": "2026-11-20-palma-at-north"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -144784,6 +144482,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "santa-cruz",
+            "dateKey": "2026-11-21",
+            "home": "el-camino-real",
+            "neutral": {
+              "source": "The CIF State final at Santiago Canyon College, as MaxPreps’ own location note says (“@ Santiago Canyon College”); MaxPreps lists El Camino Real as host",
+              "url": "https://www.maxpreps.com/ca/volleyball/match/el-camino-real-woodland-hills-vs-santa-cruz/11-21-2026/?c=44406603-f5da-4bea-a191-227e1c8a64c5"
+            },
+            "sources": {
+              "maxpreps": "44406603-f5da-4bea-a191-227e1c8a64c5"
+            }
+          },
+          "ref": "2026-11-21-santa-cruz-at-el-camino-real"
+        },
         "maxpreps": {
           "game": {
             "away": {
