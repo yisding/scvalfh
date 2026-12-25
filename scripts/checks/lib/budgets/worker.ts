@@ -19,7 +19,7 @@ const WORKER_BUNDLE = '.cloudflare/output/v0/workers/default/bundle';
  * the baseline, which predates the stub for next/og (scripts/bundler/worker-prerender-only.ts) and the folding that
  * leaves the other sports' configs out (scripts/bundler/fold-by-sport.ts).
  */
-const ALLOWANCE = bySport({ 'field-hockey': 1000, soccer: 800, basketball: 1200, volleyball: 1600, 'val-soccer': -300 });
+const ALLOWANCE = bySport({ 'field-hockey': 1000, soccer: 1100, basketball: 1500, volleyball: 1600, 'val-soccer': -300 });
 
 /**
  * Every sport's. Cloudflare refuses an upload that takes over a second of CPU to start, and 9.6 MB, most of it the

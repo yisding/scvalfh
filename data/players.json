@@ -40,7 +40,7 @@
     "multiSeason": 1882,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37336,
+    "observations": 37354,
     "players": 18215,
     "review": 108,
     "stintConflicts": 257,
@@ -93107,6 +93107,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "S. Schafer",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -130539,6 +130543,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "J. Hong",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -183378,6 +183386,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "F. Tolich",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -352835,6 +352847,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "M. Sorto",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -403519,6 +403535,10 @@
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             },
             {
+              "name": "S. Werdebaugh",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "sportsrecruits",
               "src": "profile",
@@ -410679,6 +410699,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "B. Vivoli",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -527124,6 +527148,10 @@
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             },
             {
+              "name": "L. Moorehouse",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -556539,6 +556567,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "S. Bastien",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -711905,6 +711937,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "M. Gulesserian",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -743363,6 +743399,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "S. Maskalik",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -872976,7 +873016,7 @@
             },
             {
               "jersey": "14",
-              "name": "S. Maldonaldo",
+              "name": "S. Maldonado",
               "src": "maxpreps-stats"
             }
           ],
@@ -897178,6 +897218,10 @@
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             },
             {
+              "name": "S. Musser",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/los-gatos/los-gatos-wildcats/athletes/stella-musser/?careerid=0kog7g61e7vvf"
@@ -912650,6 +912694,10 @@
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             },
             {
+              "name": "C. von Klemperer",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "ncsa",
               "src": "profile",
@@ -915657,6 +915705,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "L. Collins",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -962838,6 +962890,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/RefreshRosterAthleteStyle2ViewComponent/139303?schoolYear=2026-2027"
+            },
+            {
+              "name": "B. Monk",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -1026494,6 +1026550,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "M. Maletic",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1055199,6 +1055259,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "T. Schubert",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1065356,6 +1065420,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "C. Carlson",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1069744,6 +1069812,10 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "name": "K. Welsh",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
