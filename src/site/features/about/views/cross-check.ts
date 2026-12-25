@@ -36,8 +36,11 @@ export interface AboutCrossCheck {
   perLeague: LeagueCrossCheckEntry[];
   sbliveCross: SbliveCrossCheck | undefined;
   cifssCross: CifssCrossCheck | undefined;
-  /** The games only cifsshome.org scores that this site shows as final (a ledger entry, src/domain/corrections/). */
-  cifssShown: ReadonlySet<string>;
+  /**
+   * The score this site shows, visitor first ("1–2"), for each game MaxPreps does not score that the ledger does
+   * (src/domain/corrections/), by contest id. It can differ from the widget's row, which a school can edit later.
+   */
+  cifssShown: ReadonlyMap<string, string>;
 }
 
 /** One group per team with rows or a flagged standing. */
@@ -83,8 +86,10 @@ function leagueEntry(summary: LeagueSummary): LeagueCrossCheckEntry {
 
 export function buildCrossCheck({ leagues }: AboutLeagues): AboutCrossCheck {
   const cifssCross = getCifssCrossCheck();
-  const cifssShown = new Set(
-    (cifssCross?.cifssOnlyScored ?? []).map((r) => r.contestId).filter((id) => getGameById(id)?.status === 'final'),
-  );
+  const cifssShown = new Map<string, string>();
+  for (const { contestId } of cifssCross?.cifssOnlyScored ?? []) {
+    const game = getGameById(contestId);
+    if (game?.provenance.resultCorrection) cifssShown.set(contestId, `${game.away.score}–${game.home.score}`);
+  }
   return { perLeague: leagues.map(leagueEntry), sbliveCross: getSbliveCrossCheck(), cifssCross, cifssShown };
 }

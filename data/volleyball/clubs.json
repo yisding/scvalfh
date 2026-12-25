@@ -4082,7 +4082,7 @@
       "sources": [
         {
           "url": "https://bayareaeagles.com/",
-          "what": "Home page: programs from age seven, clinics, facilities (1680 14th St, Oakland; Nothing But Net, 590 Whitney St, San Leandro)"
+          "what": "Home page: programs from age seven, clinics, facilities (1680 14th St, Oakland; Nothing But Net, 590 Whitney St, San Leandro); Home page: \"Since 2024, Bay Area Eagles Volleyball Club has nurtured young volleyball talent ages 7 & up\""
         },
         {
           "url": "https://bayareaeagles.com/about",
@@ -4115,10 +4115,6 @@
         {
           "url": "https://bayareaeagles.com/girls-program",
           "what": "Girls program page (rendered in a browser): shows only 'No publicly visible products'"
-        },
-        {
-          "url": "https://bayareaeagles.com/",
-          "what": "Home page: \"Since 2024, Bay Area Eagles Volleyball Club has nurtured young volleyball talent ages 7 & up\""
         }
       ],
       "checkedOn": "2026-12-25"
