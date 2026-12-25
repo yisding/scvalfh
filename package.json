@@ -14,6 +14,7 @@
     "fetch-rosters": "tsx scripts/refresh/fetch-rosters.ts",
     "roster-drift": "tsx scripts/checks/roster-drift.ts",
     "off-campus": "tsx scripts/checks/off-campus.ts",
+    "squad-levels": "tsx scripts/checks/squad-levels.ts",
     "fetch-player-stats": "tsx scripts/refresh/fetch-player-stats.ts",
     "fetch-jv": "tsx scripts/refresh/fetch-jv.ts",
     "fetch-festival": "tsx scripts/refresh/fetch-festival.ts",
