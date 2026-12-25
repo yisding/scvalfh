@@ -26,7 +26,7 @@ export interface PageStanding {
 
 /**
  * A club as the browser has it: the data file's club without what only an open row says, which the server writes. One that
- * is waiting (ranked last season, at no age group yet in this one) has `last` and no place in any view.
+ * is waiting (ranked last season, at no age group yet in this one) has `was` and no place in any view.
  */
 export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' | 'state' | 'place' | 'kinds' | 'absent'> {
   find: readonly string[];
@@ -36,9 +36,8 @@ export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' |
   also?: ReadonlyArray<{ name: string; at: readonly [number, number] }>;
   /** A joint squad's members, by slug: each one's address opens the squad. */
   members?: readonly string[];
-  last?: WaitingClub['last'];
-  /** Its games so far this season, too few for a rank. */
-  games?: number;
+  /** A waiting club's places last season. No other club has it, though the data file has every club's `last`. */
+  was?: WaitingClub['last'];
 }
 
 /** A state on the map: its box (left, top, right, bottom) and where its name goes, in map units (us-states.ts). */
@@ -50,7 +49,7 @@ export interface PageState {
   label: readonly [number, number];
 }
 
-/** What a page of rankings is made of. The data file with us-states.ts beside it is one, and so is what `unpack` gives. */
+/** What a page of rankings is made of: RankingsPage.tsx makes it of the data file and us-states.ts, and `unpack` gives it back. */
 export interface PageRankings {
   clubs: readonly PageClub[];
   counts: Readonly<Record<RankingView, number>>;
@@ -73,7 +72,7 @@ export type ClubTuple = readonly [
   /** In the order of VIEWS. */
   views: readonly StandingTuple[],
   /** What few clubs have: a joint squad's, and a waiting club's. */
-  few?: Pick<PageClub, 'also' | 'members' | 'last' | 'games'>,
+  few?: Pick<PageClub, 'also' | 'members' | 'was'>,
 ];
 
 /** What the page hands its client component: `PageRankings` with each club as a tuple, a third of the size. */
@@ -93,9 +92,9 @@ export function pack({ clubs, counts, championships, states }: PageRankings): Ra
         return s.goals === undefined ? [s.rank, ...s.range] : [s.rank, ...s.range, s.goals];
       });
       const club = [c.slug, c.name, c.short, c.find, c.state, c.place, c.at, c.kinds, c.absent, views] as const;
-      const { members, last, games } = c;
+      const { members, was } = c;
       const also = c.also?.map(({ name, at: spot }) => ({ name, at: spot }));
-      return also || members || last ? [...club, { also, members, last, games }] : club;
+      return also || members || was ? [...club, { also, members, was }] : club;
     }),
   };
 }
@@ -119,7 +118,11 @@ export function clubAt(clubs: readonly PageClub[], slug: string | null): number 
   return own < 0 && slug !== null ? clubs.findIndex((c) => c.members?.includes(slug)) : own;
 }
 
-const isAge = (view: RankingView): view is RankingAge => view !== 'overall' && view !== 'hs';
+/** Whether a view is one age group: the other two place a club from several. */
+export const isAge = (view: RankingView): view is RankingAge => view !== 'overall' && view !== 'hs';
+
+/** Whether a club stands within another's likely places: what the list marks when that one is open, and the map draws solid. */
+export const inRange = (s: PageStanding | undefined, range: PageStanding['range'] | undefined): boolean => !!s && !!range && s.rank >= range[0] && s.rank <= range[1];
 
 /** The age groups a view is made of. */
 const agesOf = (view: RankingView): readonly RankingAge[] => (isAge(view) ? [view] : view === 'hs' ? ['u16', 'u19'] : AGES);
@@ -137,7 +140,7 @@ export function goals(rating: number): string {
 }
 
 /** Where a waiting club stood last season: in the view, else at the view's age group it was best at, else nowhere in it. */
-function lastPlace(last: NonNullable<PageClub['last']>, view: RankingView): [rank: number, view: RankingView] | null {
+function lastPlace(last: NonNullable<PageClub['was']>, view: RankingView): [rank: number, view: RankingView] | null {
   if (last[view]) return [last[view], view];
   const best = agesOf(view).flatMap((age): Array<[number, RankingView]> => (last[age] ? [[last[age], age]] : []));
   return best.sort((a, b) => a[0] - b[0])[0] ?? null;
@@ -147,7 +150,7 @@ function lastPlace(last: NonNullable<PageClub['last']>, view: RankingView): [ran
  * '29th last season', '52nd at U-14 last season': what a waiting club's row has where another has its figures. With an
  * age group it is two lines and breaks before "last season": left to the browser, it breaks inside "U-14".
  */
-function lastWords(last: NonNullable<PageClub['last']>, view: RankingView): string {
+function lastWords(last: NonNullable<PageClub['was']>, view: RankingView): string {
   const place = lastPlace(last, view);
   if (!place) return `Not ranked ${at(view)}\nlast season`;
   return `${ordinal(place[0])}${place[1] === view ? ' ' : ` ${at(place[1])}\n`}last season`;
@@ -155,7 +158,7 @@ function lastWords(last: NonNullable<PageClub['last']>, view: RankingView): stri
 
 /** The cells at the right of a row, one a column, null for no rank; a waiting club has one, in words. */
 export function cells(c: PageClub, view: RankingView): Array<string | null> {
-  if (c.last) return [lastWords(c.last, view)];
+  if (c.was) return [lastWords(c.was, view)];
   return agesOf(view).map((age) => {
     const s = c.views[age];
     if (!s) return null;
@@ -184,7 +187,8 @@ export interface RankingOrder {
 
 /**
  * `state` (a postal code) and `q` (what is typed in "Find a club") each narrow the three lists; '' leaves them whole. A view
- * has the waiting clubs ranked last season at one of its age groups, and the open one (`sel`); a search looks through all.
+ * has the waiting clubs ranked last season at one of its age groups, and the open one (`sel`); a search looks through all of
+ * them, and a state has all of its own, or one with no other club would list nothing.
  */
 export function order({ clubs, states }: PageRankings, view: RankingView, { state = '', q = '', sel = -1 } = {}): RankingOrder {
   const kept = clubs.flatMap((c, i) => {
@@ -194,13 +198,13 @@ export function order({ clubs, states }: PageRankings, view: RankingView, { stat
   const rank = (i: number) => clubs[i]!.views[view]?.rank ?? 0;
   /** Below every place in the view, the clubs with a place only at one of its age groups. */
   const before = (i: number): number => {
-    const place = lastPlace(clubs[i]!.last!, view);
+    const place = lastPlace(clubs[i]!.was!, view);
     return place ? place[0] + (place[1] === view ? 0 : 1000) : 2000;
   };
   return {
     ranked: kept.filter(rank).sort((a, b) => rank(a) - rank(b)),
-    rest: kept.filter((i) => !rank(i) && !clubs[i]!.last).sort((a, b) => compareNames(clubs[a]!.name, clubs[b]!.name)),
-    waiting: kept.filter((i) => clubs[i]!.last && (q || i === sel || before(i) < 2000)).sort((a, b) => before(a) - before(b)),
+    rest: kept.filter((i) => !rank(i) && !clubs[i]!.was).sort((a, b) => compareNames(clubs[a]!.name, clubs[b]!.name)),
+    waiting: kept.filter((i) => clubs[i]!.was && (q || state || i === sel || before(i) < 2000)).sort((a, b) => before(a) - before(b)),
   };
 }
 
@@ -225,18 +229,18 @@ export function standing(c: PageClub, view: RankingView, page: PageRankings): [s
     if (isAge(view)) return [`Not ranked ${at(view)}.`, c.absent[view] === 'no-games' ? `No ${LABEL[view]} games counted this season or last.` : ''];
     const first = view === 'overall' ? 'No overall place yet.' : 'No place at high school ages yet.';
     if (c.kinds.includes('indoor-only')) return [first, 'All its games this season and last were indoors, and a place needs one outdoors.'];
-    return [first, view === 'overall' ? 'A place needs two age groups.' : 'A place needs both U-16 and U-19.'];
+    return [first, `It takes a rank at ${view === 'overall' ? 'two age groups' : 'both U-16 and U-19'}.`];
   }
   const stand = `${ordinal(s.rank)} of ${page.counts[view]} ${at(view)}${page.championships ? '' : ' so far'}, most likely ${places(s.range)}.`;
   if (c.state === null) return [stand, ''];
   const home = order(page, view, { state: c.state }).ranked;
   const name = page.states[c.state]!.name;
-  return [stand, home.length === 1 ? `The only one in ${name}.` : `${ordinal(home.indexOf(page.clubs.indexOf(c)) + 1)} of ${home.length} in ${name}.`];
+  return [stand, home.length === 1 ? `The only one ranked in ${name}.` : `${ordinal(home.indexOf(page.clubs.indexOf(c)) + 1)} of ${home.length} in ${name}.`];
 }
 
 /** A row's figures as a sentence, for a screen reader: they are hidden from it, and its rank, name and town are not. */
 export function sentence(c: PageClub, view: RankingView): string {
-  if (c.last) return `${lastWords(c.last, view)}, not ranked yet this season.`;
+  if (c.was) return `${lastWords(c.was, view)}, not ranked yet this season.`;
   const s = c.views[view];
   if (isAge(view)) {
     if (!s) return 'Not ranked.';

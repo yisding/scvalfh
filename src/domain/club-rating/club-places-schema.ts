@@ -25,6 +25,7 @@ import { z } from 'zod';
 import { calendarDateKey, httpsUrl, slugId } from '../../core/schema-primitives';
 import { ClubEvidenceSchema } from '../tournaments/national-clubs-schema';
 import { onMap } from './us-projection';
+import { isHomeCode } from '../../core/us-states';
 
 const text = z.string().min(1);
 
@@ -37,7 +38,7 @@ const OwnerWordSchema = z.strictObject({
 export const ClubPlaceSchema = z.strictObject({
   slug: slugId,
   place: text,
-  state: z.string().regex(/^[A-Z]{2}$/).optional(),
+  state: z.string().refine(isHomeCode, 'not the postal code of a state or a province').optional(),
   /** Longitude, then latitude. */
   lonlat: z.tuple([z.number(), z.number()]).refine(onMap, 'not in the lower 48 states or the south of Canada: longitude first, west negative'),
   precision: z.enum(['town', 'area']),

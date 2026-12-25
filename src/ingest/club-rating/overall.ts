@@ -10,7 +10,7 @@
 import { RATING_AGES, type GameRole, type RatingAge } from '../../domain/club-rating/rated-event';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
-import type { AgeRatings } from './rank-draws';
+import { placesOf, type AgeRatings } from './rank-draws';
 
 /** The two lists over several age groups: every one, of which a club needs two, and the high school ages, which it needs both of. */
 export const OVERALL_AGES = { overall: RATING_AGES, hs: ['u16', 'u19'] } as const satisfies Record<string, readonly RatingAge[]>;
@@ -47,12 +47,6 @@ export function overallRatings(ratings: AgeRatings, ages: readonly RatingAge[]):
     if (stands.length >= MIN_AGES) out.set(club, goals * mean(stands));
   }
   return out;
-}
-
-/** Club → its place, 1 the best; a tie goes by slug, so a rebuild is identical. Throws on a figure that is no number, which would sort by slug unseen. */
-export function placesOf(overall: ReadonlyMap<string, number>): Map<string, number> {
-  for (const [club, figure] of overall) if (!Number.isFinite(figure)) throw new Error(`club rating: ${club} is placed by ${figure}`);
-  return new Map([...overall].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([club], i) => [club, i + 1]));
 }
 
 /** The kinds of game that say nothing of a club outdoors: an indoor score is not the same game. */

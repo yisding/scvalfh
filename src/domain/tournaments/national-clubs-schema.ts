@@ -48,6 +48,7 @@
 import { z } from 'zod';
 
 import { calendarDateKey, httpUrl, httpsUrl, slugId } from '../../core/schema-primitives';
+import { US_STATE_NAMES } from '../../core/us-states';
 
 const text = z.string().min(1);
 
@@ -75,7 +76,10 @@ export const NationalClubSchema = z.object({
    * A US state's postal code, or a country ('Canada'): as USA Field Hockey's rankings list the club, else as its
    * `evidence` or a `note` says (DESIGN §63); absent where no page says.
    */
-  state: text.nullable().optional(),
+  state: text
+    .refine((state) => !/^[A-Z]{2}$/.test(state) || state in US_STATE_NAMES, 'not a US state’s postal code: a club in a province of Canada has "Canada"')
+    .nullable()
+    .optional(),
   /** The club's names in USA Field Hockey's December 2026 rankings (any age group); absent when it is not there. */
   usafh: z.array(text).optional(),
   /** Lower-case prefixes tried at a word boundary against a team name without its leading age token. */

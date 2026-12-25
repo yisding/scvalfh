@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { milesBetween, project } from '../../src/domain/club-rating/us-projection';
-import { CANADA, PROVINCE_NAMES } from '../../src/domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES } from '../../src/core/us-states';
 import { DEFAULT_BUILD, rateSeason } from '../../src/ingest/club-rating/build';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { readIdentity } from '../../src/ingest/club-rating/identity';
@@ -35,10 +35,11 @@ const rankedAt = (f: RatingFile, age: RatingAge) => new Map(f.ages[age].clubs.ma
 const rankedIn = (f: RatingFile) => new Set(RATING_AGES.flatMap((age) => f.ages[age].clubs.map((c) => c.club)));
 
 describe('the club rankings', () => {
-  it('are of the latest season, a line a club, under 100 KB', () => {
-    expect(rankings).toMatchObject({ season: '2026-27', lastSeason: now.priorSeason, asOf: now.asOf, championships: now.championships, minGames: now.method.minGames });
+  it('are of the season’s file, a line a club, under 700 bytes each', () => {
+    expect(rankings).toMatchObject({ season: now.season, lastSeason: now.priorSeason, asOf: now.asOf, championships: now.championships, minGames: now.method.minGames });
     expect(read(CLUB_RANKINGS_FILE)).toBe(rankingsText(rankings));
-    expect(statSync(path.join(REPO, CLUB_RANKINGS_FILE)).size).toBeLessThan(100_000);
+    // The page holds every line (docs/operations/budgets.md): ranked clubs' are the longest, some 490 bytes.
+    expect(statSync(path.join(REPO, CLUB_RANKINGS_FILE)).size / everyone.length).toBeLessThan(700);
   });
 
   it('list every club ranked at an age group, under the registry’s name', () => {
@@ -96,7 +97,9 @@ describe('the club rankings', () => {
   it('put each club where club-places.json does, and one with no spot in its state', () => {
     for (const c of everyone) {
       const spot = spots.get(c.slug);
-      expect(c.state, c.slug).toBe(spot?.state ?? registry.get(c.slug)!.state ?? null);
+      // The registry has a Canadian club's country, not its province: without a spot, no state is known.
+      const own = registry.get(c.slug)!.state ?? null;
+      expect(c.state, c.slug).toBe(spot?.state ?? (own === CANADA ? null : own));
       if (!spot) {
         expect([c.at, c.precision], c.slug).toEqual([null, c.state === null ? 'none' : 'state']);
         continue;
@@ -111,13 +114,16 @@ describe('the club rankings', () => {
   it('rank Canada’s clubs in the one list with the states’, each in its province, and England’s touring squad in none (§79)', () => {
     const canadian = everyone.filter((c) => registry.get(c.slug)!.state === CANADA);
     expect(canadian.length).toBeGreaterThan(0);
-    for (const c of canadian) expect(Object.keys(PROVINCE_NAMES), c.slug).toContain(c.state);
-    expect(everyone.filter((c) => c.state !== null && c.state in PROVINCE_NAMES)).toEqual(canadian);
+    for (const c of canadian) {
+      if (spots.has(c.slug)) expect(Object.keys(PROVINCE_NAMES), c.slug).toContain(c.state);
+      else expect([c.state, c.place], c.slug).toEqual([null, registry.get(c.slug)!.region ?? CANADA]);
+    }
+    expect(everyone.filter((c) => c.state !== null && c.state in PROVINCE_NAMES)).toEqual(canadian.filter((c) => spots.has(c.slug)));
     expect(everyone.map((c) => c.slug)).not.toContain('red-lions');
   });
 
   it('put a joint squad at a spot for each of its clubs, and find it by their names', () => {
-    const squads = everyone.filter((c) => registry.get(c.slug)!.joint?.together);
+    const squads = everyone.filter((c) => registry.get(c.slug)!.joint?.together).sort((a, b) => (a.slug < b.slug ? -1 : 1));
     expect(squads.map((c) => [c.slug, c.place, (c.also ?? []).map((m) => [m.slug, m.name, m.place])])).toEqual([
       ['alpha-empower', 'Alpha and Empower, Ellicott City, Md., and Newark, Del.', [['empower-fha', 'Empower', 'Newark, Del.']]],
       ['rush-devils', 'RUSH and VCRD, Encinitas and Moorpark, Calif.', [['vcrd', 'VCRD', 'Moorpark, Calif.']]],
@@ -157,8 +163,10 @@ describe('the club rankings', () => {
       expect(c.name).toBe(registry.get(c.slug)!.name);
       expect(c, c.slug).not.toHaveProperty('views');
       expect(c.last.hs === undefined, c.slug).toBe(c.last.u16 === undefined || c.last.u19 === undefined || c.last.overall === undefined);
-      const seen = RATING_AGES.flatMap((age) => now.ages[age].unranked.filter((u) => u.club === c.slug)).map((u) => u.games + u.smallGames);
-      expect(c.games, c.slug).toBe(Math.max(0, ...seen));
+      // Open-division and co-ed games are no part of the four a rank takes, but the page may not say it has played none.
+      const seen = RATING_AGES.flatMap((age) => now.ages[age].unranked.filter((u) => u.club === c.slug));
+      expect(c.games, c.slug).toBe(Math.max(0, ...seen.map((u) => u.games + u.smallGames)));
+      expect(c.uncounted === true || c.games > 0, c.slug).toBe(seen.length > 0);
     }
     // Best overall place first, then those that had none.
     const overall = waiting.map((c) => c.last.overall ?? Infinity);
@@ -191,7 +199,7 @@ describe('the season the rankings are of', () => {
   });
 
   it('has no list after its first small events', () => {
-    const games = readRatedGames(REPO).filter((g) => g.date <= '2026-10-04');
+    const games = readRatedGames(REPO).filter((g) => g.date <= `${rankings.season.slice(0, 4)}-10-04`);
     const rated = rateSeason(games, readIdentity(REPO), { ...DEFAULT_BUILD, draws: 1, season: rankings.season });
     expect(countOverall(rated, games, readIdentity(REPO))).toBeLessThan(MIN_OVERALL_PLACES);
   });

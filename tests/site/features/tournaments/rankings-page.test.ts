@@ -183,6 +183,24 @@ describe('the page', () => {
     for (const name of ['tabs', 'tools', 'findbtn', 'over', 'say', 'tally']) expect(new RegExp(`<[^>]*data-rk="${name}"[^>]*>`).exec(html)![0], name).toContain('sx-js-only');
   });
 
+  it('has in each row what the browser’s code writes to, once', () => {
+    const count = (of: string, what: RegExp) => [...of.matchAll(what)].length;
+    for (const r of every) {
+      // The row's own element, its `details` and its `summary` are read as each other's first child.
+      expect(r.html, r.slug).toMatch(/^<details name="club"><summary class="sx-rk-row">/);
+      // The rank's two halves, the labels, the sentence and the figures.
+      expect(r.html, r.slug).toMatch(/<span class="sx-rk-no"><span>[^<]*<\/span>\s*<small[^>]*>[^<]*<\/small><\/span>/);
+      for (const name of ['sx-rk-no', 'sx-rk-tg', 'sx-rk-co', 'sx-rk-st']) expect(count(r.html, new RegExp(`class="${name}"`, 'g')), `${r.slug} ${name}`).toBe(1);
+      expect(count(r.html, /data-say=""/g), r.slug).toBe(1);
+      // Where the club stands: the line in two parts, that a change of age group writes anew.
+      if (!r.waiting) expect(r.html, r.slug).toMatch(/<p class="sx-rk-st"><b>[^<]*<\/b>\s*<span>[^<]*<\/span><\/p>/);
+    }
+    const tally = part('tally', 'div')!;
+    const buttons = [...tally.matchAll(/<button[^>]* data-s="([A-Z]{2})"[^>]*>([^]*?)<\/button>/g)];
+    expect(buttons.map((m) => m[1])).toContain('CA');
+    for (const [, code, inside] of buttons) expect([count(inside!, /data-t=""/g), count(inside!, /data-n=""/g)], code).toEqual([1, 1]);
+  });
+
   it('names no player, and gives no address or number to reach anyone by', () => {
     // Every name a roster here prints: the archive's (DESIGN §45), the high school rosters' and the clubs' own.
     const names = new Set<string>();

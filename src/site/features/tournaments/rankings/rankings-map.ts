@@ -1,8 +1,8 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
-import { LARGER, fit, frameOf, meet, outside, placeNames, pressed, spread, stopAt, type Box, type Line, type Mark, type Name, type View } from './map-layout';
-import { cells, order, sentence, type PageRankings } from './rankings-view';
+import { LARGER, clamp, dotFace, fit, frameOf, meet, outside, placeNames, pressed, spread, stopAt, type Box, type Line, type Mark, type Name, type View } from './map-layout';
+import { cells, inRange, order, sentence, type PageRankings } from './rankings-view';
 
 /**
  * The map of /rankings once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
@@ -14,7 +14,7 @@ import { cells, order, sentence, type PageRankings } from './rankings-view';
 
 /**
  * The rows on the screen: the first and the last, as places in `ranked`, or in `rest` where none of `ranked` is there. With
- * none on the screen, `to` is the last that went by and `from` the one after it.
+ * none on the screen, `to` is the last that went by and `from` the one after it; before any has, both are the first.
  */
 export interface Seen {
   from: number;
@@ -62,6 +62,8 @@ interface DrawnMark extends Mark {
   /** Where it goes, in map units: its town, the middle of its state, or nowhere. */
   at: readonly [number, number] | undefined;
   g: SVGGElement;
+  /** Its name, in the drawing only while there is room for it. */
+  tag: SVGTextElement;
   dot: SVGElement | undefined;
   /** It is drawn as a disc, not as a dot. */
   on: boolean;
@@ -99,6 +101,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   const svg = part<SVGSVGElement>('map');
   const geo = part<SVGGElement>('geo');
   const [back, big, hint] = [part('back'), part('big'), part('hint')];
+  const tags = part<SVGGElement>('names');
   /** The open club's name as a button. */
   const see = document.createElement('button');
   const tally = [...part('tally').children] as HTMLButtonElement[];
@@ -106,7 +109,6 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   const homes = new Set(clubs.map((c) => c.state));
   const provinces = new Set(Object.values(states).flatMap((s) => (s.country ? [s.name] : [])));
   const wide = matchMedia('(min-width: 64rem)');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const off = new AbortController();
 
   const dots = [...part<SVGGElement>('dots').children] as SVGElement[];
@@ -114,7 +116,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     const state = clubs[club]!.state;
     const g = svgOf('g', {});
     g.append(town ? svgOf('circle', { r: 1 }) : svgOf('rect', { x: -1, y: -1, width: 2, height: 2 }), svgOf('text', { y: 4.5 }));
-    return { club, name, at: town ?? (state === null ? undefined : states[state]!.label), g, dot, spot: !!town, on: false, tx: 0, ty: 0, x: 0, y: 0, r: 0 };
+    return { club, name, at: town ?? (state === null ? undefined : states[state]!.label), g, tag: svgOf('text', {}, name), dot, spot: !!town, on: false, tx: 0, ty: 0, x: 0, y: 0, r: 0 };
   };
   const marks: DrawnMark[] = [
     ...clubs.map((c, i) => mark(i, c.short, c.at, dots.find((d) => d.dataset.i === String(i)))),
@@ -125,11 +127,6 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   ].map((m, i) => ({ ...m, i }));
   part('marks').replaceChildren(...marks.map((m) => m.g));
   svg.removeAttribute('viewBox');
-  for (const d of dots) {
-    d.removeAttribute('cx');
-    d.removeAttribute('cy');
-    d.setAttribute('r', '1');
-  }
   land.dataset.map = '';
 
   const pen = document.createElement('canvas').getContext('2d')!;
@@ -151,6 +148,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   /** What was drawn last that a press may mean: the discs, the names, the words. */
   let discs: DrawnMark[] = [];
   let names: Name[] = [];
+  /** Where each name was put, by its mark: it stays there while it can. */
+  let had = new Map<number, number>();
   let words: Box[] = [];
   /** The stage was closed when it was last measured. */
   let stale = false;
@@ -159,7 +158,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   /** What a press on a state without clubs says, until the next press or scroll. */
   let note = '';
   let mouse = false;
-  let timer = 0;
+  /** A drawing that a pointer has asked for. */
+  let due = 0;
 
   /** Fits the country or the chosen state into the stage, and stands the tally at its edge. */
   function measure(now: MapState): void {
@@ -170,8 +170,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
     const desk = wide.matches;
     const tight = W < 760;
-    /** Under the words, which have half the stage at the most. */
-    const under = (lines: number) => Math.min(H / 2, lines * rem);
+    /** What the words take at the top, half the stage at the most. */
+    const head = (lines: number) => Math.min(H / 2, lines * rem);
     let beside = false;
     if (now.state) {
       const home = states[now.state]!.box;
@@ -179,16 +179,16 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       const towns = marks.flatMap((m) => (m.spot && m.at && clubs[m.club]!.state === now.state && (m.i < clubs.length || inside(m.at)) ? [m.at] : []));
       const box = frameOf(home, towns);
       const gutter = desk ? parseFloat(getComputedStyle(part('say')).left) : 16;
-      const below = fit(box, W, H, desk ? [gutter, under(118), 24, 16] : [16, under(84), 16, 14]);
+      const below = fit(box, W, H, desk ? [gutter, head(118), 24, 16] : [16, head(84), 16, 14]);
       const right = fit(box, W, H, desk ? [gutter + 150 * rem, 20, 24, 16] : [128 * rem, 10, 12, 10]);
       beside = right.k > below.k * 1.08;
       view = beside ? right : below;
     } else {
-      view = fit(COUNTRY, W, H, desk ? [8, under(84), (tight ? 70 : 92) * rem, 4] : [2, W > 600 ? 8 : 12, CODES * rem, 2]);
+      // The first drawing has this frame too (`.sx-rk-map` in app/globals.css), so that nothing moves when this code comes.
+      view = fit(COUNTRY, W, H, desk ? [8, head(84), tight ? 70 * rem : Math.max(92 * rem, W / 10), 4] : [2, W > 600 ? 30 : 16, CODES * rem, 2]);
     }
     stage.toggleAttribute('data-side', beside);
-    geo.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
-    geo.style.setProperty('--sx-rk-k', String(view.k));
+    for (const key of ['x', 'y', 'k'] as const) geo.style.setProperty(`--sx-rk-${key}`, String(view[key]));
 
     // Between a phone and a desktop New England reaches under the names: the seven of a phone go below its coast.
     const covered = !desk && !tight && view.x + COUNTRY[2] * view.k > W - NAMES * rem;
@@ -213,6 +213,12 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   /** Draws the state of the list. `glide`: the place on the map changed, not only the numbers. */
   function draw(now: MapState, glide: boolean): void {
     const { ranked, rest, waiting, sel, seen, state } = now;
+    clearTimeout(due);
+    if (glide) {
+      had.clear();
+      // The names go at once, by the measuring below, and come back as the glide ends: the stylesheet has the delay.
+      stage.dataset.gliding = '';
+    }
     const desk = wide.matches;
     /** Room for names on the country: a phone has not. */
     const roomy = W >= 600;
@@ -220,10 +226,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     const at = new Map(ranked.map((i, j) => [i, j]));
     const listed = new Set([...ranked, ...rest, ...waiting]);
     const range = sel >= 0 ? place(sel)?.range : undefined;
-    const within = (i: number): boolean => {
-      const rank = place(i)?.rank;
-      return range !== undefined && rank !== undefined && rank >= range[0] && rank <= range[1];
-    };
+    const within = (i: number): boolean => inRange(place(i), range);
     /** Passed by the scroll, or on the screen. */
     const reached = (i: number): boolean => seen.rest || (at.get(i) ?? Infinity) <= seen.to;
     /** The club with the larger mark when none is pointed at. */
@@ -269,12 +272,10 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       if (m.on) discs.push(m);
       if (m.dot) {
         const size = state ? 4 : desk ? (solid ? 4 : 3) : solid ? 2.75 : 2.25;
-        // In the country a club without a place shows only with its row; one ranked last season, and a squad's other town, always.
-        // None lies under the words, but a chosen state's own: on a phone they are over British Columbia (§79).
-        const covered = words.some((w) => outside(w, m.tx, m.ty) === 0);
-        const none = state ? covered && !listed.has(i) : covered || (!has && !other && !clubs[i]!.last && !rings.has(i));
-        face(m.dot, none ? 'none' : solid ? 'on' : (state ? !listed.has(i) : has && j === undefined) && 'dim');
-        m.dot.style.transform = `translate(${m.tx}px,${m.ty}px) scale(${size})`;
+        const stays = other || !!clubs[i]!.was || rings.has(i);
+        face(m.dot, dotFace({ state: !!state, listed: listed.has(i), has, stays, solid, covered: words.some((w) => outside(w, m.tx, m.ty) === 0) }));
+        m.dot.style.translate = `${m.tx}px ${m.ty}px`;
+        m.dot.style.scale = String(size);
       }
       say(m.g.lastElementChild!, has ? String(place(i)!.rank) : '');
     }
@@ -304,7 +305,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       const one = !roomy && !state;
       const named = one ? (first && sel < 0 ? [first] : []) : first ? [first, ...discs.filter((m) => m !== first)] : discs;
       if (first) first.r += LARGER;
-      const laid = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : 56 });
+      const laid = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : 56, had });
       if (first) first.r -= LARGER;
       return { ...laid, first };
     };
@@ -312,12 +313,15 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     let laid = lay(main);
     if (hover >= 0 && !laid.names.some((n) => marks[n.i]!.club === hover)) laid = lay(hover);
     names = laid.names;
+    had = new Map(names.map((n) => [n.i, n.way]));
 
     // Larger only now, or every mark near it would move under the pointer.
     if (current >= 0) marks[current]!.r += LARGER;
     for (const m of marks) {
       face(m.g, 'sx-rk-mk', !m.spot && 'sq', m.club === current && (m.i === current || !place(current)) && 'cur', !m.on && 'off', !m.g.textContent && 'empty');
-      m.g.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`;
+      // Its town's place, which goes with the land's, and how far it is pushed from there, which does not.
+      m.g.style.translate = `${m.tx}px ${m.ty}px`;
+      m.g.style.transform = `translate(${(m.x - m.tx).toFixed(1)}px,${(m.y - m.ty).toFixed(1)}px)`;
       (m.g.firstElementChild as SVGElement).style.transform = `scale(${m.on ? m.r : 2})`;
       // A hollow dot that a name lies on would look like a letter of it.
       if (m.dot && !m.on && m.dot.getAttribute('class') !== 'on' && names.some((n) => outside(n.box, m.tx, m.ty) < 3)) face(m.dot, 'none');
@@ -327,30 +331,35 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     // A joint squad's towns, joined.
     const joint = discs.filter((m) => m.i >= clubs.length && marks[m.club]!.on).map((m): Line => [marks[m.club]!.x, marks[m.club]!.y, m.x, m.y]);
     part('lines').replaceChildren(...draws(joint, 'joint'), ...draws(laid.lines.map((l) => stopAt(l, words)), ''));
-    part('names').replaceChildren(
-      ...names.map((n) => svgOf('text', { x: n.x, y: n.y, class: n.i === laid.first?.i ? 'cur' : marks[n.i]!.club === hover ? 'lit' : '' }, marks[n.i]!.name)),
-    );
+    // The same element for as long as a name is there, or it could not move with its mark.
+    for (const { tag, i } of marks) if (!had.has(i)) tag.remove();
+    for (const { i, x, y } of names) {
+      const { tag, club } = marks[i]!;
+      face(tag, i === laid.first?.i ? 'cur' : club === hover && 'lit');
+      tag.style.translate = `${x}px ${y}px`;
+      if (!tag.isConnected) tags.append(tag);
+    }
 
     for (const s of shapes) {
       const code = s.dataset.s!;
       const held = current >= 0 && marks[current]!.on && !marks[current]!.spot && clubs[current]!.state === code;
       face(s, homes.has(code) && 'has', (code === state || code === hoverState || held) && 'on');
     }
+    count(ranked, range ? within : reached);
+
+    delete stage.dataset.gliding;
+  }
+
+  /** Writes the count beside each state: how many of its `ranked` clubs the map shows, and of how many. */
+  function count(ranked: readonly number[], shown: (i: number) => boolean): void {
     for (const b of tally) {
       const all = ranked.filter((i) => clubs[i]!.state === b.dataset.s);
-      const n = all.filter(range ? within : reached).length;
+      const n = all.filter(shown).length;
       b.style.setProperty('--n', String(all.length));
       b.style.setProperty('--k', String(n));
       b.toggleAttribute('data-nil', n === 0);
       say(b.querySelector('[data-t]')!, all.length ? `${n}/${all.length}` : EM_DASH);
       say(b.querySelector('[data-n]')!, tallyWords(all.length));
-    }
-
-    land.toggleAttribute('data-tick', !glide);
-    if (glide && land.dataset.go !== undefined && !calm.matches) {
-      stage.dataset.gliding = '';
-      clearTimeout(timer);
-      timer = window.setTimeout(() => delete stage.dataset.gliding, 500);
     }
   }
 
@@ -366,7 +375,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (note) return [note, ''];
     if (sel >= 0) {
       const c = clubs[sel]!;
-      if (c.last) return [c.name, wide.matches ? sentence(c, v).slice(0, -1) : `${cells(c, v)[0]}, not yet this one`];
+      if (c.was) return [c.name, wide.matches ? sentence(c, v).slice(0, -1) : `${cells(c, v)[0]}, not ranked yet`];
       return clubWords(v, c.name, c.views[v] ?? null, others);
     }
     if (state) return [name(state), [line(state), bestWaiting(page, v, state)].filter(Boolean).join('. ')];
@@ -408,7 +417,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (club === hover && state === hoverState) return;
     hover = club;
     hoverState = state;
-    again();
+    // Rows that a scroll takes past the pointer ask for a drawing each; the scroll's own shows the last of them.
+    clearTimeout(due);
+    due = window.setTimeout(again, 30);
   };
 
   const listen = <E extends Event>(where: Element, type: string, act: (e: E) => void): void =>
@@ -419,16 +430,10 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   });
   listen<MouseEvent>(svg, 'click', (e) => {
     const [club, state] = under(e);
-    note = '';
+    note = club < 0 && state && !homes.has(state) ? noClub(states[state]!.name) : '';
     if (club >= 0) on.club(club);
-    else if (!state) {
-      if (st?.state) on.state('');
-    } else if (homes.has(state)) {
-      if (state !== st?.state) on.state(state);
-    } else {
-      note = noClub(states[state]!.name);
-      again();
-    }
+    else if (!note && state !== st?.state) on.state(state);
+    else again();
   });
   listen<PointerEvent>(svg, 'pointermove', (e) => {
     mouse = e.pointerType === 'mouse';
@@ -468,6 +473,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       if (glide || st?.searching !== next.searching || stale) {
         hover = -1;
         hoverState = '';
+        light(-1);
         measure(next);
       }
       st = next;
@@ -492,20 +498,22 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       again();
     },
     slide(from) {
-      if (calm.matches) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const easing = getComputedStyle(root).getPropertyValue('--sx-rk-ease');
       const on = (y: number) => y > -80 && y < innerHeight;
-      for (const [row, y] of from) {
-        if (row.hidden) continue;
-        const z = row.getBoundingClientRect().top;
-        if (z === y || !(on(z) || on(y))) continue;
-        const d = Math.max(-innerHeight, Math.min(innerHeight, y - z));
-        row.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.3,0,.1,1)' });
+      // Every row is read before the first is moved, or each would have the page laid out again.
+      const ways = [...from].map(([row, y]) => [row, y, row.getBoundingClientRect().top] as const);
+      for (const [row, y, z] of ways) {
+        if (row.hidden || z === y || !(on(z) || on(y))) continue;
+        // One that was on the screen leaves from where it was; one from far off comes from a screen away.
+        const d = on(y) ? y - z : clamp(y - z, -innerHeight, innerHeight);
+        row.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 460, easing });
       }
     },
     destroy() {
       off.abort();
       sized.disconnect();
-      clearTimeout(timer);
+      clearTimeout(due);
     },
   };
 }

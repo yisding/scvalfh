@@ -55,18 +55,17 @@ export function rankingsMetadata(): Metadata {
 
 const clubHref = (slug: string): string | null => (hasNationalClubPage(slug) ? clubPagePath(slug) : null);
 
-/** The page's clubs: this season's, without last season's places, then those ranked last season alone, which have no place in any view. */
+/** The page's clubs: this season's, then those ranked last season alone, which have no place in any view but last season's. */
 function pageClubs({ clubs, waiting }: ClubRankings): PageClub[] {
   const joint = new Map(getNationalClubs().clubs.flatMap((c) => (c.joint ? [[c.slug, c.joint.members]] : [])));
   return [
-    ...clubs.map((c) => ({ ...c, members: joint.get(c.slug), last: undefined })),
-    ...waiting.map((c) => ({ ...c, members: joint.get(c.slug), kinds: [], absent: {}, views: {} })),
+    ...clubs.map((c) => ({ ...c, members: joint.get(c.slug) })),
+    ...waiting.map((c) => ({ ...c, members: joint.get(c.slug), was: c.last, kinds: [], absent: {}, views: {} })),
   ];
 }
 
 /** What a row says that no other view changes, and that is not in the data file: pages, a squad's clubs, a next event. */
-function linksOf(club: RankingsClub | WaitingClub, { members }: PageClub) {
-  const names = new Map(getNationalClubs().clubs.map((c) => [c.slug, c.name]));
+function linksOf(club: RankingsClub | WaitingClub, { members }: PageClub, names: ReadonlyMap<string, string>) {
   return {
     href: clubHref(club.slug),
     jointOf: members?.map((slug) => ({ name: names.get(slug)!, href: clubHref(slug) })) ?? null,
@@ -155,9 +154,10 @@ export function RankingsPage() {
   const { ranked, rest, waiting } = order(page, VIEW);
   const listed = [...file.clubs, ...file.waiting];
   const bySlug = new Map(listed.map((c) => [c.slug, c]));
+  const names = new Map(getNationalClubs().clubs.map((c) => [c.slug, c.name]));
   const row = (i: number) => {
     const club = listed[i]!;
-    return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!)} />;
+    return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!, names)} />;
   };
   const [counted, until, provisional] = metaLine(file);
   const inPennsylvania = clubs.filter((c) => c.state === 'PA' && c.views[VIEW]).length;
@@ -206,7 +206,7 @@ export function RankingsPage() {
         </h2>
         <ul data-rk="waiting">{waiting.map(row)}</ul>
         <p className="sx-rk-note" data-rk="none" hidden>
-          No club here matches “<span data-rk="noneq" />”. {listedOnce(file)} <CaliforniaClubs />
+          No club here matches “<span data-rk="noneq" />”. {listedOnce(file)} See <CaliforniaClubs />.
         </p>
         <section className="sx-rk-about" aria-labelledby="how-to-read">
           <h2 id="how-to-read">How to read it</h2>
@@ -215,7 +215,7 @@ export function RankingsPage() {
               <p key={p}>
                 {p}
                 {/* The count beside a state is on the map only where the browser's code draws it. */}
-                {i === all.length - 1 && inPennsylvania > 0 ? <span className="sx-js-only"> {howToCount('PA', US_STATES.PA!.name, inPennsylvania)}</span> : null}
+                {i === all.length - 1 && inPennsylvania > 0 ? <span className="sx-js-only"> {howToCount(US_STATES.PA!.name, inPennsylvania)}</span> : null}
               </p>
             ))}
             <p>

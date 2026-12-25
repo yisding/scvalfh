@@ -84,14 +84,15 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
   const card = page.clubs[index]!;
   const s = card.views[VIEW];
   const [low, high, place] = s ? track(s, page.counts[VIEW]) : [];
-  const [stand, more] = card.last ? waitingStand(card, file) : standing(card, VIEW, page);
-  const know = 'games' in club ? [] : notes(club, page);
+  const waits = 'games' in club;
+  const [stand, more] = waits ? waitingStand(club, file) : standing(card, VIEW, page);
+  const know = waits ? [] : notes(club, page);
   return (
     <li
       id={`c-${club.slug}`}
       data-c={index}
       data-un={s ? undefined : ''}
-      data-wait={card.last ? '' : undefined}
+      data-wait={waits ? '' : undefined}
       style={s ? ({ '--a': low, '--b': high, '--p': place } as CSSProperties) : undefined}
     >
       <details name="club">
@@ -99,7 +100,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
           <span className="sx-rk-no">
             <span>{rankText(card, VIEW)}</span> <small aria-hidden="true">{s ? span(s.range) : ''}</small>
           </span>{' '}
-          <span className="sx-rk-who">
+          <span>
             <span className="sx-rk-nm">{club.name}</span>{' '}
             <span className="sx-rk-sub">
               <span>{club.place}</span>{' '}

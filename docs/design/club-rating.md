@@ -2139,7 +2139,9 @@ to a championship.
 - **Ranked last season and at no age group yet this season** (51, none of which has played yet at an event this rating counts, though some have
   elsewhere, and the page says no more than that; 14 are California's): they stay on the page and on the map, after the ranked clubs, under "Ranked
   last season, not yet this season". They have last season's places in words and never a number, a range or a part in a count. The owner asked it of
-  RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. It is a
+  RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. (That is
+  the Winter Escape, one open division, whose games rank nobody (§68.2): they will still be waiting after it, and the page then says that their only games
+  so far were of that kind.) It is a
   rule for the whole country and not an exception for them: a club that plays its first event in January has not gone away. A state's headline names
   such a club when last season it stood above every club of the state ranked now.
 - **RUSH, VCRD and RUSH Devils are one entry**, as the rating has them (§52.2): "RUSH Devils", at two spots, Encinitas, where USA Field Hockey
@@ -2168,7 +2170,7 @@ to a championship.
 
 ### 78.7 The map
 
-- **The land** (*since §79, with the south of Canada*) is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
+- **The land** (*since §79, with the south of Canada: 60 shapes, 105 KB, 39 KB gzip*) is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
   page. A town is put on it by `src/domain/club-rating/us-projection.ts`, the projection the shapes were drawn with. No map library, no tiles, no
   request to another site.
 - **It follows the list.** The clubs whose rows are on the screen are numbered discs, those passed solid dots, those to come hollow, so scrolling
@@ -2177,11 +2179,11 @@ to a championship.
   state; there is none now.
 - **Marks keep clear of each other.** They are pushed apart, with a line back to the town where one is far from it, and three clubs or more of one
   town stand in a ring round it: Moorpark has five. A name goes beside its mark or on a short line out from it, where it covers nothing, or is left
-  out. The country on a phone names one club, the first in sight. A dot's size says nothing: the Northeast is too crowded to compare sizes in.
+  out. As the list scrolls it keeps the place it has while that is free, and a new name takes what room is left (78.12). The country on a phone names one club, the first in sight. A dot's size says nothing: the Northeast is too crowded to compare sizes in.
 - **A state** fills the map when it is pressed or chosen, with every club named where there is room and its neighbors' as hollow dots. Its clubs keep
   their national ranks. The select counts every club of the state that the page lists, ranked or not.
-- **Beside the sea, a button for each state from Maine to Virginia**, too small to press as shapes, with the clubs it has in the view counted ("PA
-  6/19": 6 of 19 are solid or numbered); on a phone, and wherever twelve do not fit one above another, the seven with the most. California has its
+- **Beside the sea, a button for each state from Maine to Virginia**, too small to press as shapes, with the clubs it has in the view counted
+  ("6/19": 6 of 19 are solid or numbered); on a phone, and wherever twelve do not fit one above another, the seven with the most. California has its
   own, over Nevada. The words and the buttons grow with the reader's text size; the drawing and the names in it do not.
 - **An open club** puts its likely places on the map too: the clubs it could really stand among are marked.
 
@@ -2206,7 +2208,8 @@ to a championship.
 - **The band** (`--sx-band`) also holds this page's map: the title, the switch and the country are one navy field. One color is new, `--sx-band-land`
   (`#3d4f75` in both themes), the state chosen or pointed at. Only white text is put on it, at 7 to 1 or more.
 - **Three things move**, all under `prefers-reduced-motion: no-preference`: the map glides between the country and a state (620 ms), rows slide when
-  the view changes (460 ms), and the marks change place or size as the list scrolls (200 ms). The states' borders keep their width on the way. Each
+  the view changes (460 ms), and the marks and their names change place or size as the list scrolls (200 ms). The names and the counts are out of sight
+  for the length of a glide. The states' borders keep their width on the way. Each
   shows where something went; without them a reader has to find a club again after each press.
 - **The states' buttons are 25 pixels high**, under this site's 44. It is above WCAG 2.2's 24; twelve at 44 would be taller than the coast they stand
   beside; and the State select beside the search does the same at 44 (40 from 1024 pixels, where the page is laid out for a mouse).
@@ -2234,10 +2237,39 @@ to a championship.
 - **Tests**: `tests/ingest/club-rating/overall.test.ts` (the formula), `tests/data/club-rankings-file.test.ts` (the file against the seasons' files),
   `tests/data/club-places-file.test.ts`, `tests/domain/club-rating/us-projection.test.ts`, `tests/site/features/tournaments/rankings-page.test.ts`
   with `rankings-view.test.ts`, `rankings-list.test.ts`, `map-words.test.ts` and `map-layout.test.ts` beside it,
+  `tests/ingest/club-rating/rankings.test.ts` (the file's builder, on made-up clubs),
   `tests/store/tournaments/club-rankings.test.ts` and `tests/site/features/about/club-rankings-section.test.ts`.
-- **Weight**: 103 KB of HTML, gzipped, and 15 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
+- **In a browser**: `scripts/checks/lib/a11y/rankings.mjs`, run by the axe check, works the page by keyboard and watches the map glide (78.12).
+- **Weight**: 105 KB of HTML, gzipped, and 15 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
 - **After an event is captured**: `pnpm build-club-rating`, then a spot in `club-places.json` for each club it names, then the build again. The
   Sunshine Showcase does not end the word "Provisional"; the first regional championship does.
+
+### 78.12 A review of the page (2026-12-25)
+
+Owner ask, 2026-12-25: "have subagents review all of the rankings work. Look at the fit and finish, animations, and code quality. Fix any findings".
+There were four reviews: of the data, the code, the looks and the motion. What a reader can see of it, and what would be easy to undo:
+
+- **The land and the clubs' dots glide on one clock.** The land moved by `transform`, which a browser may run apart from the page's own work, and a dot
+  that had just moved for a scroll went on at the scroll's 200 ms. So after any scroll, choosing New Jersey put its clubs over the Atlantic for part of
+  the way. Now the land moves by three registered numbers (`--sx-rk-x`, `-y`, `-k`), a mark by `translate` to its town at the same pace, and its
+  size and the push away from its neighbors by properties of their own. The browser check fails if a dot leaves the land by more than two pixels.
+- **Names stay where they are.** Walking the list a row at a time, a name that stayed on the map jumped in 21% of cases on a desktop and 27% on a
+  tablet; now in 14% on both, and then it slides with its mark. The rest is New England, where a new number takes the room.
+- **A view changed from far down the list** no longer empties it first: a row on the screen leaves from where it was.
+- **A chosen state lists all its clubs in every view.** Ontario's three waiting clubs were not ranked at U-14 last season, so there the page said that
+  no club matched.
+- **The headline is never "No. 1" alone.** With no row on the screen yet, as on a phone on its side, the map shows the first club.
+- **The map's first drawing is where the script puts it**, at any text size, with Nova Scotia and the top of British Columbia inside the stage.
+- **"The only one ranked in California"**, not "the only one": the page may list others.
+- **A reader who has scrolled before the script came is not taken to the linked club.**
+
+Left as they are:
+
+- **A link to a state moves a phone's list down 126 pixels when the script comes**, since the page is served with the whole country's lower map. It
+  would take a script before the first paint.
+- **On a slow network the dots come up to a second before the land**, which is a file of its own. A `preload` has no kind for a drawing that `<use>`
+  reads, so it might be fetched twice; not tried.
+- **The card of a shared link is the site's**, as for every tournament and club page.
 
 ## 79. Canada's clubs in the club rankings (2026-12-25)
 
@@ -2266,7 +2298,7 @@ state.
 **Provinces are treated as states**: a club is counted in its province (`state` in `data/field-hockey/club-places.json`, since the registry has the
 country, as USA Field Hockey prints it), `?state=bc` shows it, the select lists the provinces after the states, and the headline counts them apart: "The
 top 60 come from 17 states and 1 province". "All states" is now "US and Canada". A search for "Canada" finds them all. A Canadian club without a row in that
-file is ranked and printed as "Canada", and the test asks for its town.
+file is ranked in no province and printed by its `region` in the registry, else as "Canada", and the test asks for its town.
 
 **The map** (`public/maps/us-states.svg`) has nine provinces above the states, drawn by the same projection from Natural Earth's outlines (DATA-SOURCES
 §1.16p). The owner asked for those without a club too, "like the US map", and then for a more natural right side without the island. So:

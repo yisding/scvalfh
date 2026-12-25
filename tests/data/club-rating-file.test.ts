@@ -275,8 +275,9 @@ describe('the model', () => {
 
 describe('the rating files', () => {
   it('hold this season as the build makes it from today’s games, and so does what /rankings shows of it (§78)', () => {
-    const built = rateSeason(games, identity, { ...DEFAULT_BUILD, season: '2026-27' });
-    expect(ratingFile('2026-27')).toEqual(built.file);
+    const { season } = readClubRankings(REPO);
+    const built = rateSeason(games, identity, { ...DEFAULT_BUILD, season });
+    expect(ratingFile(season)).toEqual(built.file);
     // From the same draws: its overall ranges are read from them.
     const places = ClubPlacesFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, PLACES_FILE), 'utf8')));
     expect(readClubRankings(REPO)).toEqual(buildRankings(built, games, identity, places));

@@ -87,17 +87,18 @@ export function* drawRatings(
   }
 }
 
+/** Club → its place, 1 the best; a tie goes by slug, so a rebuild is identical. Throws on a figure that is no number, which would sort by slug unseen. */
+export function placesOf(overall: ReadonlyMap<string, number>): Map<string, number> {
+  for (const [club, figure] of overall) if (!Number.isFinite(figure)) throw new Error(`club rating: ${club} is placed by ${figure}`);
+  return new Map([...overall].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([club], i) => [club, i + 1]));
+}
+
 /** Each club's rank in each draw, per age group. */
 export function ranksIn(drawn: Iterable<AgeRatings>): RankDraws {
   const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
   for (const ratings of drawn) {
     for (const age of RATING_AGES) {
-      [...ratings[age]]
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([club], i) => {
-          if (!ranks[age].has(club)) ranks[age].set(club, []);
-          ranks[age].get(club)!.push(i + 1);
-        });
+      for (const [club, place] of placesOf(ratings[age])) (ranks[age].get(club) ?? ranks[age].set(club, []).get(club)!).push(place);
     }
   }
   return ranks;

@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import type { RatedGame } from '../../../src/ingest/club-rating/games';
 import { makeResolver } from '../../../src/ingest/club-rating/identity';
-import { clubsOutdoors, overallPlaces, overallRanksIn, overallRatings, OVERALL_AGES, placesOf } from '../../../src/ingest/club-rating/overall';
-import { likelyPlaces, type AgeRatings } from '../../../src/ingest/club-rating/rank-draws';
+import { clubsOutdoors, overallPlaces, overallRanksIn, overallRatings, OVERALL_AGES } from '../../../src/ingest/club-rating/overall';
+import { likelyPlaces, placesOf, type AgeRatings } from '../../../src/ingest/club-rating/rank-draws';
 import type { RatingIdentity } from '../../../src/ingest/club-rating/rating-schema';
 
 const ratings = (u14: Record<string, number>, u16: Record<string, number>, u19: Record<string, number>): AgeRatings => ({

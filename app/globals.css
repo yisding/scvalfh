@@ -1316,38 +1316,41 @@
      the browser's code (src/site/features/tournaments/rankings/rankings-map.ts) reads the stage it finds and draws to
      fit. The words and the counts over it are in rem, and that code gives them the room.
 
-     `--sx-rk-map` is the map's height below 1024, `--sx-rk-cols` that of the list's column heads. `--sx-rk-pin` is how tall
-     the parts pinned over the list are, so that a focused row is never under them (WCAG 2.4.11); html's own
+     `--sx-rk-map` is the map's height below 1024, `--sx-rk-tabs` the switch's, `--sx-rk-tools` that of the search with the
+     select, `--sx-rk-cols` that of the list's column heads. `--sx-rk-pin` is how tall the parts pinned over the list are, so that a focused row is never under them (WCAG 2.4.11); html's own
      scroll-padding-top, which has room for a second bar, is the header's height alone here, or the page would jump when the
      focus came to the pinned parts themselves. ── */
   html:has(.sx-rk) { scroll-padding-top: var(--sx-sticky-top); }
-  .sx-rk { --sx-rk-map: clamp(184px, 30svh, 214px); --sx-rk-cols: 2.25rem; --sx-rk-pin: 0px; --sx-rk-no: 3.375rem; --sx-rk-ease: cubic-bezier(0.3, 0, 0.1, 1); margin-inline: calc(50% - 50vw); }
+  .sx-rk { --sx-rk-map: clamp(184px, 30svh, 214px); --sx-rk-tabs: 2.75rem; --sx-rk-tools: 4rem; --sx-rk-cols: 2.25rem; --sx-rk-pin: 0px; --sx-rk-no: 3.375rem; --sx-rk-ease: cubic-bezier(0.3, 0, 0.1, 1); margin-inline: calc(50% - 50vw); }
   .sx-rk [hidden] { display: none !important; }
   /* What a finger needs of the column heads, the map gives up: what is above the first row stays as tall. */
   @media (pointer: coarse) { .sx-rk { --sx-rk-map: clamp(184px, 30svh - 0.5rem, 214px); --sx-rk-cols: 2.75rem; } }
   .sx-rk-land, .sx-rk-land :is(.sx-rk-title, .sx-rk-stick, .sx-rk-tabs, .sx-rk-stage) { background: var(--sx-band); color: var(--sx-band-text); }
   .sx-rk-land :focus-visible { outline-color: var(--sx-band-accent); outline-offset: -2px; }
   /* A pixel under what follows it, or at a screen's odd scale the page's own ground is a line between the two. */
-  .sx-rk-land .sx-rk-title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-bottom: -1px; padding: 0.625rem 1rem calc(0.25rem + 1px); }
+  .sx-rk-land .sx-rk-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem 0.75rem; margin-bottom: -1px; padding: 0.625rem 1rem calc(0.25rem + 1px); }
   .sx-rk-land h1 { margin: 0; font-size: clamp(2rem, 9.6vw, 2.25rem); }
-  .sx-rk-land .sx-rk-title > p { flex: 0 0 100%; margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.1875rem; color: var(--sx-band-muted); }
+  .sx-rk-land .sx-rk-title > p { flex: 0 0 100%; margin: 0; font-size: 0.875rem; line-height: 1.1875rem; text-wrap: balance; color: var(--sx-band-muted); }
   /* On the title's own line, or the line under it would cost a phone its third row. */
   .sx-rk-land .sx-rk-title > a { margin-block: -0.925rem; padding-block: 0.8rem; font-size: 0.875rem; line-height: 1.1875rem; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--sx-band-line); text-underline-offset: 3px; white-space: nowrap; }
   .sx-rk-land .sx-rk-tabs { display: flex; padding: 0 0.25rem; border-bottom: 1px solid var(--sx-band-3); }
-  .sx-rk-tabs > button { flex: 1 1 auto; height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; font: inherit; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; color: inherit; cursor: pointer; }
+  .sx-rk-tabs > button { flex: 1 1 auto; height: var(--sx-rk-tabs); padding: 0 0.5rem; border: 0; background: none; font: inherit; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; color: inherit; cursor: pointer; }
   .sx-rk-land .sx-rk-tabs > button:hover { box-shadow: inset 0 -3px 0 var(--sx-band-line); }
   .sx-rk-land .sx-rk-tabs > button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--sx-band-accent); }
 
   /* The stage: two drawings, the words and the counts, one over another. The first drawing's box is the frame the code
-     starts from (66px kept clear at the right for the counts); once it draws, the box is the whole stage. */
+     starts from (rankings-map.ts `measure`; at the right the counts' column is kept clear), so that nothing moves when it
+     comes; once it draws, the box is the whole stage. Without it the drawing leaves room for Canada beyond the frame. */
   .sx-rk-stage { container: sx-rk / inline-size; position: relative; overflow: hidden; }
-  .sx-rk-map { display: block; width: 100%; height: auto; overflow: visible; }
+  .sx-rk-map { display: block; width: 90%; height: auto; margin-top: 4.75%; overflow: visible; }
   [data-js] .sx-rk-stage { height: var(--sx-rk-map); }
-  [data-js] .sx-rk-map { position: absolute; left: 2px; top: 12px; width: calc(100% - 68px); height: calc(100% - 14px); }
-  @container sx-rk (min-width: 601px) { [data-js] .sx-rk-map { top: 8px; height: calc(100% - 10px); } }
+  [data-js] .sx-rk-map { position: absolute; left: 2px; top: 16px; width: calc(100% - 2px - 4.125rem); height: calc(100% - 18px); margin: 0; }
+  @container sx-rk (min-width: 601px) { [data-js] .sx-rk-map { top: 30px; height: calc(100% - 32px); } }
   .sx-rk-over { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .sx-rk-land[data-map] .sx-rk-map { left: 0; top: 0; width: 100%; height: 100%; }
   .sx-rk-stage :is([data-rk="geo"], [data-rk="dots"] > circle, .sx-rk-mk, .sx-rk-mk > *) { transform-origin: 0 0; transform-box: view-box; }
+  /* Where the code has put the land; without it these are 0, 0 and 1. */
+  .sx-rk-land[data-map] [data-rk="geo"] { transform: translate(calc(var(--sx-rk-x) * 1px), calc(var(--sx-rk-y) * 1px)) scale(var(--sx-rk-k)); }
   .sx-rk-land [data-rk="geo"] { stroke: var(--sx-band); stroke-width: calc(1px / var(--sx-rk-k, 1)); stroke-linejoin: round; }
   .sx-rk-land [data-rk="geo"] > use { fill: var(--sx-band-2); }
   .sx-rk-land [data-rk="geo"] > .has { fill: var(--sx-band-3); }
@@ -1355,7 +1358,7 @@
   /* A club that is neither numbered nor passed is a hollow dot, one passed is solid. */
   .sx-rk-land [data-rk="dots"] > circle { fill: var(--sx-band-text); stroke: var(--sx-band); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .sx-rk-land [data-rk="dots"] > .open { fill: var(--sx-band-3); stroke: var(--sx-band-muted); stroke-width: 1.25; }
-  .sx-rk-land[data-map] [data-rk="dots"] > circle { fill: var(--sx-band-3); stroke: var(--sx-band-muted); stroke-width: 1.25; pointer-events: none; }
+  .sx-rk-land[data-map] [data-rk="dots"] > circle { cx: 0; cy: 0; r: 1px; fill: var(--sx-band-3); stroke: var(--sx-band-muted); stroke-width: 1.25; pointer-events: none; }   /* the code places and sizes it */
   .sx-rk-land[data-map] [data-rk="dots"] > .on { fill: var(--sx-band-text); stroke: var(--sx-band); stroke-width: 1; }
   .sx-rk-land[data-map] [data-rk="dots"] > .dim { stroke-width: 0.75; }
   .sx-rk-land :is([data-rk="dots"] > .none, .sx-rk-mk.off) { opacity: 0; }
@@ -1405,6 +1408,11 @@
     .sx-rk-tally [data-t] { font-family: var(--font-num), var(--font-sans), sans-serif; font-size: 0.9375rem; font-weight: 600; }
     .sx-rk-land .sx-rk-tally i { --w: 3px; }
   }
+  /* California's is over Nevada, where a map as low as a phone's on its side has no room for the name. */
+  @media (max-width: 63.99rem) {
+    .sx-rk-tally > [data-s="CA"] > .sx-rk-code { display: inline; }
+    .sx-rk-tally > [data-s="CA"] > .sx-rk-full { position: absolute; clip-path: inset(50%); }
+  }
 
   /* The list. */
   .sx-rk-list { --sx-rk-gut: 1rem; min-width: 0; padding: 0 var(--sx-rk-gut); }
@@ -1450,7 +1458,8 @@
   .sx-rk-trk::before, .sx-rk-trk::after { content: ""; position: absolute; }
   .sx-rk-trk::before { top: 0; left: calc(var(--a) * 1%); width: max(3px, calc((var(--b) - var(--a)) * 1%)); height: 3px; background: var(--sx-border-strong); }
   .sx-rk-trk::after { top: -3px; left: calc(var(--p) * (100% - 3px) / 100); width: 3px; height: 9px; background: var(--sx-text); }
-  .sx-rk-list [data-un] > .sx-rk-trk { display: none; }
+  /* None over an open row either: brought to the top of the list, that would begin with the end of its neighbor's tick. */
+  .sx-rk-list :is([data-un], li:has(+ li > details[open])) > .sx-rk-trk { display: none; }
   /* In the open club's likely range: a bar at the left edge. Pointed at on the map: the name, as a hovered link. */
   .sx-rk-list [data-band]::before { content: ""; position: absolute; z-index: 1; left: 0; top: -1px; bottom: 0; width: 3px; background: var(--sx-accent); }
   .sx-rk-list [data-lit] .sx-rk-nm { color: var(--sx-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -1465,6 +1474,7 @@
   .sx-rk-more td { font-family: var(--font-num), var(--font-sans), sans-serif; font-size: 1rem; line-height: 1.25rem; font-weight: 500; }
   .sx-rk-more tbody th { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
   .sx-rk-more tr > :first-child { padding-left: 0; text-align: left; }
+  .sx-rk-more tr > :nth-child(3) { padding-left: 0.875rem; }   /* the likely places, apart from the rank */
   .sx-rk-list [data-wait] tr > :last-child { padding-left: 1.5rem; }
   .sx-rk-more tr[data-on] > * { font-weight: 700; }
   .sx-rk-more > .sx-rk-go { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
@@ -1487,26 +1497,26 @@
     /* The switch and the map stay under the header as the list goes by, and the list's head under them. `contents`, so
        that they stick for the length of the page and not of the band. */
     [data-js] .sx-rk-land { display: contents; }
-    [data-js] .sx-rk { --sx-rk-pin: calc(2.75rem + var(--sx-rk-cols) + 2px + var(--sx-rk-map)); }
+    [data-js] .sx-rk { --sx-rk-pin: calc(var(--sx-rk-tabs) + var(--sx-rk-cols) + 2px + var(--sx-rk-map)); }
     [data-js] .sx-rk-stick { position: sticky; top: var(--sx-sticky-top); z-index: 10; }
-    [data-js] .sx-rk-head { position: sticky; top: calc(var(--sx-sticky-top) + 2.75rem + 1px + var(--sx-rk-map)); z-index: 9; }
+    [data-js] .sx-rk-head { position: sticky; top: calc(var(--sx-sticky-top) + var(--sx-rk-tabs) + 1px + var(--sx-rk-map)); z-index: 9; }
     [data-js] .sx-rk[data-instate] { --sx-rk-map: clamp(252px, 44svh, 340px); }
     [data-js] .sx-rk-tools { display: none; margin-inline: calc(-1 * var(--sx-rk-gut)); padding: 0.625rem var(--sx-rk-gut); }
     [data-js] .sx-rk-club { visibility: hidden; }
     [data-js] .sx-rk-findbtn { position: absolute; left: var(--sx-rk-no); top: 0; bottom: 0; display: inline-flex; align-items: center; gap: 0.4375rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--sx-text); cursor: pointer; }
     .sx-rk-findbtn[aria-expanded="true"] > svg { rotate: 180deg; }
     /* While "Find a club" is open the map closes, so that what is found is above the keyboard. */
-    [data-js] .sx-rk[data-finding] { --sx-rk-map: 0px; --sx-rk-pin: calc(6.75rem + var(--sx-rk-cols) + 2px); }
+    [data-js] .sx-rk[data-finding] { --sx-rk-map: 0px; --sx-rk-pin: calc(var(--sx-rk-tabs) + var(--sx-rk-tools) + var(--sx-rk-cols) + 2px); }
     [data-js] .sx-rk[data-finding] .sx-rk-stage { display: none; }
     [data-js] .sx-rk[data-finding] .sx-rk-tools { display: flex; }
   }
   /* A state's map is a taller one, and goes by with the list where it would leave that too little room. */
   @media (max-width: 37.49rem), (max-width: 63.99rem) and (max-height: 50rem) {
-    [data-js] .sx-rk[data-instate] { --sx-rk-pin: calc(2.75rem + var(--sx-rk-cols) + 2px); }
+    [data-js] .sx-rk[data-instate] { --sx-rk-pin: calc(var(--sx-rk-tabs) + var(--sx-rk-cols) + 2px); }
     [data-js] .sx-rk[data-instate] .sx-rk-stick { display: contents; }
     [data-js] .sx-rk[data-instate] .sx-rk-tabs { position: sticky; top: var(--sx-sticky-top); z-index: 10; }
-    [data-js] .sx-rk[data-instate] .sx-rk-head { top: calc(var(--sx-sticky-top) + 2.75rem + 1px); }
-    [data-js] .sx-rk[data-instate][data-finding] { --sx-rk-pin: calc(6.75rem + var(--sx-rk-cols) + 2px); }
+    [data-js] .sx-rk[data-instate] .sx-rk-head { top: calc(var(--sx-sticky-top) + var(--sx-rk-tabs) + 1px); }
+    [data-js] .sx-rk[data-instate][data-finding] { --sx-rk-pin: calc(var(--sx-rk-tabs) + var(--sx-rk-tools) + var(--sx-rk-cols) + 2px); }
   }
   /* A low window, or a phone with its text at 125% and more: nothing is pinned. */
   @media (max-width: 63.99rem) and (max-height: 33rem), (max-width: 19.99rem) {
@@ -1516,11 +1526,13 @@
   @media (max-width: 19.99rem) {
     .sx-rk { --sx-rk-no: 2.75rem; }
     .sx-rk-tabs { flex-wrap: wrap; }
+    .sx-rk-tabs > button { padding: 0 0.25rem; }
     [data-js] .sx-rk-cols { padding-top: 2.25rem; }
     [data-js] .sx-rk-findbtn { left: 0.375rem; bottom: auto; height: 2.25rem; }
     .sx-rk-row { grid-template-columns: var(--sx-rk-no) minmax(0, 1fr); }
-    .sx-rk-row > .sx-rk-co { grid-column: 2; }
-    .sx-rk-row > .sx-rk-co > span { text-align: left; }
+    .sx-rk-row > .sx-rk-co { grid-column: 2; justify-self: end; }
+    /* A table too wide for the screen moves on its own. */
+    .sx-rk-more table { display: block; overflow-x: auto; }
   }
   @media (min-width: 37.5rem) and (max-width: 63.99rem) {
     .sx-rk { --sx-rk-map: clamp(184px, 40svh, min(400px, 50vw)); }
@@ -1544,8 +1556,8 @@
     .sx-rk-land .sx-rk-tabs { padding: 0 1.5rem 0 calc(var(--sx-rk-edge) - 0.75rem); }
     .sx-rk-tabs > button { flex: none; padding: 0 0.75rem; font-size: 1rem; }
     [data-js] .sx-rk-stage { flex: 1; height: auto; min-height: 0; }
-    [data-js] .sx-rk-map { left: 8px; top: 84px; width: calc(100% - 78px); height: calc(100% - 88px); }
-    @container sx-rk (min-width: 760px) { [data-js] .sx-rk-map { width: calc(100% - 100px); } }
+    [data-js] .sx-rk-map { left: 8px; top: min(50%, 5.25rem); width: calc(100% - 8px - 4.375rem); height: calc(100% - min(50%, 5.25rem) - 4px); }
+    @container sx-rk (min-width: 760px) { [data-js] .sx-rk-map { width: calc(100% - 8px - max(5.75rem, 10%)); } }
     .sx-rk-say { left: var(--sx-rk-edge); top: 1rem; right: 11rem; }
     .sx-rk-big { font-size: 1.75rem; line-height: 2rem; }
     .sx-rk-hint { margin-top: 0.125rem; font-size: 0.9375rem; line-height: 1.375rem; }
@@ -1572,11 +1584,14 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* A change of place glides, one of numbers alone is quick; the lines, names and counts wait for a glide to end. */
-    .sx-rk-land[data-go] :is([data-rk="geo"], .sx-rk-mk, [data-rk="dots"] > circle) { transition: transform 620ms var(--sx-rk-ease), --sx-rk-k 620ms var(--sx-rk-ease), opacity 160ms; }
-    .sx-rk-land[data-go][data-tick] :is(.sx-rk-mk, [data-rk="dots"] > circle) { transition: transform 200ms var(--sx-rk-ease), opacity 160ms; }
+    /* A change of place glides; a push aside, a size and a name's place are quick. The lines, names and counts go at once
+       and come back as a glide ends (`data-gliding` is there only while the code draws). The land glides by its three
+       numbers and not by `transform`, which a browser may run on another clock than the marks': they would leave it. */
+    .sx-rk-land[data-go] [data-rk="geo"] { transition: --sx-rk-x 620ms var(--sx-rk-ease), --sx-rk-y 620ms var(--sx-rk-ease), --sx-rk-k 620ms var(--sx-rk-ease); }
+    .sx-rk-land[data-go] :is(.sx-rk-mk, [data-rk="dots"] > circle) { transition: translate 620ms var(--sx-rk-ease), transform 200ms var(--sx-rk-ease), scale 200ms var(--sx-rk-ease), opacity 160ms; }
+    .sx-rk-land[data-go] [data-rk="names"] > text { transition: translate 200ms var(--sx-rk-ease); }
     .sx-rk-land[data-go] .sx-rk-mk > :first-child { transition: transform 200ms var(--sx-rk-ease), fill 120ms; }
-    .sx-rk-land[data-go] :is([data-rk="lines"], [data-rk="names"], .sx-rk-tally) { transition: opacity 160ms; }
+    .sx-rk-land[data-go] :is([data-rk="lines"], [data-rk="names"], .sx-rk-tally) { transition: opacity 140ms 560ms; }
     .sx-rk-land[data-go] [data-gliding] :is([data-rk="lines"], [data-rk="names"], .sx-rk-tally) { opacity: 0; transition: none; }
     .sx-rk-row { transition: background-color 120ms linear; }
     .sx-rk-stage use { transition: fill 120ms linear; }
@@ -1639,8 +1654,10 @@
   @keyframes sx-fade { from { opacity: 0; } }
 }
 
-/* How far the map of /rankings is zoomed in (DESIGN §78): registered, so that it moves with the zoom, and a state's border is
-   as thin on the way as at either end. */
+/* Where the map of /rankings has its land, and how large (DESIGN §78): registered, so that the three glide, and a state's border
+   is as thin on the way as at either end. */
+@property --sx-rk-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sx-rk-y { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --sx-rk-k { syntax: "<number>"; inherits: false; initial-value: 1; }
 
 /* ── Unlayered on purpose, to outrank Tailwind's `sr-only` utility: a visually hidden label keeps its

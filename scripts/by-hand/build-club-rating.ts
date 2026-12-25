@@ -13,7 +13,7 @@
  *   pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"
  *                                            a championship game's win chances as of the season's games (writes
  *                                            nothing)
- *   pnpm build-club-rating --draws 100       fewer draws for the rank ranges, for a quick look
+ *   pnpm build-club-rating --draws 100       fewer draws for the rank ranges, for a quick look (prints, writes nothing)
  *
  * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json;
  * tests/data/club-rating-file.test.ts fails until each is tied or listed), and it fails, writing nothing, when such a
@@ -57,7 +57,7 @@ function main(argv: string[]): void {
     else throw new Error(`build-club-rating: unknown argument ${a}`);
   }
   if (season !== undefined && !/^\d{4}-\d{2}$/.test(season)) throw new Error(`build-club-rating: --season takes 2026-27, not ${season}`);
-  if (!Number.isInteger(draws) || draws < 1) throw new Error('build-club-rating: --draws takes a whole number');
+  if (!Number.isInteger(draws) || draws < 1) throw new Error('build-club-rating: --draws takes a whole number, 1 or more');
 
   const games = readRatedGames();
   const identity = readIdentity();
@@ -139,24 +139,33 @@ function main(argv: string[]): void {
     );
     return;
   }
-  writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
-  console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
-
-  const { season: shown } = JSON.parse(readFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), 'utf8')) as { season: string };
-  const overall = countOverall(rated, games, identity);
-  if (!takesOver(target, overall, shown)) {
-    if (target > shown) console.warn(`build-club-rating: ${CLUB_RANKINGS_FILE} stays at ${shown}: ${overall} clubs have an overall place in ${target}, and /rankings moves on at ${MIN_OVERALL_PLACES} (docs/season-rollover.md)`);
+  if (draws !== DEFAULT_BUILD.draws) {
+    console.log(`\nwrote nothing: the files keep ranges of ${DEFAULT_BUILD.draws} draws, not ${draws}`);
     return;
   }
+
+  // Both files are made before either is written: they are committed together, and a place the rankings refuse stops both.
+  const { season: shown } = JSON.parse(readFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), 'utf8')) as { season: string };
+  const overall = countOverall(rated, games, identity);
   const places = ClubPlacesFileSchema.parse(JSON.parse(readFileSync(path.join(REPO_ROOT, PLACES_FILE), 'utf8')));
-  const rankings = buildRankings(rated, games, identity, places);
+  const rankings = takesOver(target, overall, shown) ? buildRankings(rated, games, identity, places) : null;
+
+  writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
+  console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
+  if (!rankings) {
+    // /rankings shows the season before `target` until that has enough places, or a later one that starts from it.
+    const why = target > shown ? `${overall} clubs have an overall place in ${target}, and /rankings moves on at ${MIN_OVERALL_PLACES} (docs/season-rollover.md)` : `it starts from ${target}`;
+    console.warn(`build-club-rating: ${CLUB_RANKINGS_FILE} stays at ${shown}: ${why}. To build that again: pnpm build-club-rating --season ${shown}`);
+    return;
+  }
   writeFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), rankingsText(rankings));
   const { clubs, waiting, counts } = rankings;
   console.log(
     `wrote ${CLUB_RANKINGS_FILE}: ${clubs.length} clubs, ${counts.overall} with an overall place, ${counts.hs} at high school ages; ${waiting.length} ranked last season alone`,
   );
   const known = new Set([...places.clubs, ...places.unplaced].map((c) => c.slug));
-  const missing = [...clubs, ...waiting].filter((c) => !known.has(c.slug)).map((c) => c.slug);
+  const squads = new Map(identity.clubs.map((c) => [c.slug, c.joint?.together ? c.joint.members : []]));
+  const missing = [...clubs, ...waiting].flatMap((c) => [c.slug, ...squads.get(c.slug)!]).filter((slug) => !known.has(slug));
   if (missing.length > 0) console.warn(`build-club-rating: ${missing.join(', ')}: not in ${PLACES_FILE}, so not on the map; add each, with a spot or under \`unplaced\``);
 }
 

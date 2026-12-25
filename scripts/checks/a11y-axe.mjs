@@ -19,6 +19,7 @@ import { probeLeagueRow, probeRegionSwitch } from './lib/a11y/keyboard.mjs';
 import { printFolds, printLayouts } from './lib/a11y/measurements.mjs';
 import { pageLoads } from './lib/a11y/page-loads.mjs';
 import { SAMPLE, runPool } from './lib/a11y/pool.mjs';
+import { probeRankings } from './lib/a11y/rankings.mjs';
 import { LEAGUE_SAMPLES, readRoutes } from './lib/a11y/routes.mjs';
 
 const tools = loadTools();
@@ -38,6 +39,8 @@ for (const context of contexts) await context.close();
 // One at a time from here: the probes wait on timeouts, and a measurement is best taken on a quiet machine.
 if (HAS_BVAL) await probeLeagueRow();
 if (FIELD_HOCKEY) await probeRegionSwitch();
+// Field hockey's too, and left out of a run whose routes leave the page out.
+if (routes.fixed.includes('/rankings')) await probeRankings();
 await printFolds();
 await printLayouts();
 

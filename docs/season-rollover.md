@@ -68,7 +68,8 @@ from the build's object, and `src/catalog/sports/all-seasons.ts` computes what i
    fetch-prior-season` reads it from MaxPreps for the four builds MaxPreps carries; the VAL's file is an empty
    placeholder, and the script writes nothing in that build. `/rankings` has a season of its own (field hockey):
    `pnpm build-club-rating` writes `data/field-hockey/club-rankings.json` for the new one once 40 clubs have an overall
-   place in it, and says until then that the file stays at the finished season (DESIGN §78.11).
+   place in it, and says until then that the file stays at the finished season (DESIGN §78.11). Until then a correction to the
+   finished season, or to `club-places.json`, is built with `--season`.
 9. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1 finds
    the finished season's file there, sees that its `season.year` is another season's, and starts from nothing
    (`src/ingest/pipeline/run-files.ts` `readPrevious`); the bootstrap step still aborts rather than write a season whose

@@ -16,6 +16,7 @@ import { z } from 'zod';
 import { calendarDateKey, slugId } from '../../core/schema-primitives';
 import { RATING_AGES } from './rated-event';
 import { US_MAP } from './us-projection';
+import { isHomeCode } from '../../core/us-states';
 
 /** The page's five lists: every age group, U-16 and U-19 alone, and each age group. */
 export const RANKING_VIEWS = ['overall', 'hs', 'u14', 'u16', 'u19'] as const;
@@ -24,6 +25,7 @@ export type RankingView = (typeof RANKING_VIEWS)[number];
 const text = z.string().min(1);
 const rank = z.number().int().min(1);
 const count = z.number().int().min(0);
+const homeCode = z.string().refine(isHomeCode, 'not the postal code of a state or a province');
 const season = z.string().regex(/^\d{4}-\d{2}$/);
 
 const ClubStandingSchema = z.strictObject({
@@ -43,7 +45,7 @@ const AbsentSchema = z.enum(['not-yet', 'no-games']);
 
 const placeOnMap = z.tuple([z.number().min(0).max(US_MAP.width), z.number().min(US_MAP.top).max(US_MAP.height)]);
 
-/** The nearest other club of the file, ranked or waiting, by whichever of their spots are nearest, in whole miles as the crow flies: 0 is the same town. */
+/** The nearest other club of the file, ranked or waiting, by whichever of their spots are nearest, in whole miles as the crow flies: 0 is under half a mile, most often one town. */
 const NearSchema = z.strictObject({ slug: slugId, miles: count });
 
 /** A squad's other spot: one of the clubs it is made of, in another town than its own. */
@@ -62,7 +64,7 @@ const card = {
    * The postal code of the state, or the province of Canada, it is counted in: data/field-hockey/club-places.json's where that
    * has one, else the registry's. Null for a club from no known state, and for a Canadian one whose province is not known.
    */
-  state: z.string().regex(/^[A-Z]{2}$/).nullable(),
+  state: homeCode.nullable(),
   /** Where it is, as printed: its town, the area its page names, its state, or "State not known"; a joint squad's clubs and their towns. */
   place: text,
   /** Its spot on the map (us-projection.ts), or null. */
@@ -103,8 +105,10 @@ export const RankingsClubSchema = z.strictObject({
 /** A club ranked at an age group last season and at none yet this season: on the page and the map, without a number. */
 export const WaitingClubSchema = z.strictObject({
   ...card,
-  /** Its games so far this season at the age group it has most at, co-ed ones left out: none, or fewer than `minGames`. */
+  /** Its games so far this season toward a rank, at the age group it has most at: none, or fewer than `minGames`. */
   games: count,
+  /** It has played this season, but only in open divisions or co-ed ones, whose games are not counted in `games` (§70.2, §73). */
+  uncounted: z.literal(true).optional(),
   near: NearSchema.optional(),
 });
 
@@ -172,6 +176,7 @@ function checkRankings(f: z.infer<typeof ClubRankingsObject>, ctx: Ctx): void {
     checkCard(c, at);
     if (RATING_AGES.every((age) => c.last[age] === undefined)) at('last', 'ranked at no age group last season');
     if (c.games >= f.minGames) at('games', `${c.games} games, which would rank it`);
+    if (c.uncounted && c.games > 0) at('uncounted', 'it has games toward a rank');
   });
 }
 

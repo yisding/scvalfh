@@ -1,4 +1,4 @@
-import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../core/us-states';
 import type { PageState } from './rankings-view';
 
 /**
@@ -19,7 +19,7 @@ const SHAPES: Readonly<Record<string, Omit<PageState, 'name'>>> = {
   DE: { box: [844.9, 241.2, 863.7, 272.5], label: [853.3, 260] },
   FL: { box: [660.3, 464.9, 824, 606.2], label: [767.6, 516] },
   GA: { box: [689.2, 373.7, 786.9, 476], label: [736, 428] },
-  HI: { box: [216.2, 528.1, 332.1, 603.1], label: [299.4, 573.1] },
+  HI: { box: [216.2, 528.1, 332.1, 603.1], label: [317.0, 587.7] },
   IA: { box: [487.5, 193.3, 596.1, 264.7], label: [539.9, 227.3] },
   ID: { box: [148.9, 35.9, 256, 209.6], label: [198.8, 146.6] },
   IL: { box: [575.1, 212.4, 646.8, 340.1], label: [615, 270.1] },
