@@ -59,12 +59,13 @@ describe('a score only cifsshome.org has', () => {
     cifssOnlyScored: [row],
     notOnMaxPreps: [],
   } as unknown as CifssCrossCheck;
-  const summary = (shown: ReadonlySet<string>) => plain(renderToStaticMarkup(createElement(CifssCrossCheckSummary, { cross, shown })));
+  const summary = (shown: ReadonlyMap<string, string>) => plain(renderToStaticMarkup(createElement(CifssCrossCheckSummary, { cross, shown })));
 
   it('is said to be added by hand when the site shows it, and to be unreported when it does not', () => {
-    expect(summary(new Set(['c1']))).toContain('Added here by hand, as a reported score.');
-    expect(summary(new Set(['c1']))).not.toContain('unreported');
-    expect(summary(new Set())).toContain('so it stays unreported here.');
+    const added = summary(new Map([['c1', '58–56']]));
+    expect(added).toContain('Added here by hand, as a reported score: 58–56.');
+    expect(added).not.toContain('unreported');
+    expect(summary(new Map())).toContain('so it stays unreported here.');
   });
 
   it('is shown for field hockey’s Helix-Bonita Vista, from the ledger', async () => {
@@ -72,6 +73,6 @@ describe('a score only cifsshome.org has', () => {
     vi.resetModules();
     const { buildAboutView } = await import('../../../../src/site/features/about/about-view');
     const { cifssCross, cifssShown } = buildAboutView().crossCheck;
-    expect(cifssCross?.cifssOnlyScored.map((r) => cifssShown.has(r.contestId))).toEqual([true]);
+    expect(cifssCross?.cifssOnlyScored.map((r) => cifssShown.get(r.contestId))).toEqual(['1–2']);
   }, 60_000);
 });

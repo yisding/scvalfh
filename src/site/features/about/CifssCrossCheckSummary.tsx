@@ -13,8 +13,8 @@ import ExternalLink from '../../ui/ExternalLink';
  */
 export interface CifssCrossCheckSummaryProps {
   cross: CifssCrossCheck;
-  /** The games of `cross.cifssOnlyScored` this site shows with a final score, by contest id. */
-  shown: ReadonlySet<string>;
+  /** The score this site shows for a game of `cross.cifssOnlyScored` ("1–2", visitor first), by contest id. */
+  shown: ReadonlyMap<string, string>;
 }
 
 /** `noteOf`: the line under a row; null where the intro says it for every row. */
@@ -100,7 +100,7 @@ export function CifssCrossCheckSummary({ cross, shown }: CifssCrossCheckSummaryP
         <OnlyList
           rows={cifssOnlyScored}
           intro={`cifsshome.org has a score for ${cifssOnlyScored.length} game${cifssOnlyScored.length === 1 ? '' : 's'} MaxPreps lists without one:`}
-          noteOf={(row) => (shown.has(row.contestId) ? 'Added here by hand, as a reported score.' : row.note)}
+          noteOf={(row) => (shown.has(row.contestId) ? `Added here by hand, as a reported score: ${shown.get(row.contestId)}.` : row.note)}
         />
       ) : null}
       {notOnMaxPreps.length > 0 ? (

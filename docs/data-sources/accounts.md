@@ -96,10 +96,6 @@ school or which team they are (`breakerbball`, `eahssoccer`, `thewoodsideway`,
 `comet_volleyball`, which still would not open. Most of the small charter and private schools of the PCAL
 and PSAL showed only their school's account.
 
-On 2026-12-25 five accounts were added from the schools' own pages, each found by the page's link and none opened, since
-Instagram's `robots.txt` disallows it: San Mateo volleyball (`smhs.volleyballl`) and basketball (`smhsbball`, left out in
-November when only the profile was known), Balboa and Pajaro Valley volleyball, and Salinas girls soccer.
-
 A third soccer round the same day began with three accounts from the owner: Cupertino
 `cupertinogirlssoccer`, Los Altos `lahs.girls.soccer` (not `losaltosgirlssoccer`, a Southern California
 Los Altos's) and Lynbrook `lynbrookgirlsoccer` (the owner also gave `lynbrookhs_girlssoccer`, a smaller
@@ -169,6 +165,10 @@ FC, Bay Area Surf, Vibe, Oakland Soldiers, Ballerz United, HUSEL); these are in 
 On 2026-12-25 the owner gave Dragon Runners' account, and the round for the national clubs' websites (§1.16o) added 18 more to `national`, each
 linked from the club's own site or given in its entry in USA Field Hockey's club finder. Dragon Runners' profile was opened; Instagram showed
 no profile to a signed-out browser when the 18 were tried, so their notes claim only where the handle was found.
+
+The same day five team accounts were added from the schools' own pages, each found by the page's link and none opened, since
+Instagram's `robots.txt` disallows it: San Mateo volleyball (`smhs.volleyballl`) and basketball (`smhsbball`, left out in
+November when only the profile was known), Balboa and Pajaro Valley volleyball, and Salinas girls soccer.
 
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site
 

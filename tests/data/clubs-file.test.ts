@@ -8,7 +8,7 @@
  * a rule is checked over whatever the file holds, on its first tie or on a roster row made up for the case.
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -41,6 +41,7 @@ import {
   loadClubs,
   type ClubJoinRows,
 } from '../../src/store/clubs/clubs';
+import { SPORT_IDS } from '../../src/catalog/sports/current';
 import { getAllEnrichedRosters, getAllJvSquads, getRosters } from '../../src/store/players/rosters';
 import { classOf, classYearAgrees } from '../../src/domain/players/class-years';
 import { type MergedPlayer } from '../../src/domain/players/roster-row';
@@ -179,6 +180,14 @@ describe('data/field-hockey/clubs.json', () => {
       expect(getTeamClubAffiliations(a.teamSlug)).toContain(a);
       expect(getClubAffiliations(a.club)).toContain(a);
     }
+  });
+});
+
+describe('every sport’s clubs.json', () => {
+  it.each(SPORT_IDS.filter((s) => existsSync(path.join(REPO, 'data', s, 'clubs.json'))))('%s: a club cites each page once', (sport) => {
+    const file = JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'clubs.json'), 'utf8')) as ClubsFile;
+    // Its page links each source, by address (src/site/features/clubs/ClubSources.tsx).
+    for (const c of file.clubs) expect(new Set(c.sources.map((s) => s.url)).size, c.slug).toBe(c.sources.length);
   });
 });
 
