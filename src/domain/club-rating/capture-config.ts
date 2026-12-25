@@ -57,6 +57,12 @@ export interface TmEditionConfig {
    * TourneyMachine "divisions" that are not a competition (a skills station, a showcase), by name: not read or kept.
    */
   skipDivisions?: readonly string[];
+  /**
+   * A TourneyMachine division that holds several age groups, told apart by the first word of its pools' names ("U14 Pool A
+   * - Witch") → those words. Each is then a division of the edition, by that name, with the word off its pools' names; and
+   * `skipDivisions` and the other fields can name it. Every pool must begin with one of them, and every game be between teams of one.
+   */
+  splitByPool?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface NitqSheet {

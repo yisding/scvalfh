@@ -269,8 +269,8 @@ describe('the 2024-25 events (src/domain/club-rating/history-editions.ts)', () =
 describe('the 2023-24 season', () => {
   const season = [...HISTORY_2023_24_TM_EDITIONS, ...HISTORY_2023_24_RCC_EDITIONS, ...HISTORY_2023_24_JPH_EDITIONS].map((c) => all.find((e) => e.id === c.id)!);
 
-  it('is 49 events from November 2023 to June 2024, each game on a day of its own event', () => {
-    expect(season).toHaveLength(49);
+  it('is 51 events from November 2023 to June 2024, each game on a day of its own event', () => {
+    expect(season).toHaveLength(51);
     for (const e of season) {
       expect(e.start >= '2023-11-24' && (e.end ?? e.start) <= '2024-06-30', e.id).toBe(true);
       for (const g of e.divisions.flatMap((d) => d.games)) expect(g.date! >= e.start && g.date! <= (e.end ?? e.start), `${e.id} ${g.number}`).toBe(true);
@@ -283,6 +283,24 @@ describe('the 2023-24 season', () => {
       expect(RATED_EVENTS).toContainEqual(r);
       const names = season.find((e) => e.id === r.id)!.divisions.map((d) => d.name);
       for (const division of Object.keys(r.divisions)) expect(names, r.id).toContain(division);
+    }
+  });
+
+  it('holds the qualifiers of Charlotte and Downingtown whole, every pool row what its games add up to (§76.10)', () => {
+    const held = ['nitq-charlotte-2024', 'nitq-downingtown-2024'].map((id) => season.find((e) => e.id === id)!);
+    expect(held.flatMap((e) => e.divisions.map((d) => [e.id, d.name, d.teams.length, d.games.length]))).toEqual([
+      ['nitq-charlotte-2024', 'U-16 Girls', 22, 41],
+      ['nitq-charlotte-2024', 'U-19 Girls', 22, 41],
+      ['nitq-downingtown-2024', 'U-16 Girls', 24, 48],
+      ['nitq-downingtown-2024', 'U-19 Girls', 24, 48],
+    ]);
+    for (const d of held.flatMap((e) => e.divisions)) {
+      expect(d.pools).toHaveLength(6);
+      expect(d.games.every((g) => g.score !== null)).toBe(true);
+      for (const row of d.pools.flatMap((p) => p.rows)) {
+        const margins = d.games.filter((g) => g.stage === 'pool' && g.sides.some((s) => s.team === row.team)).map((g) => (g.sides[0].team === row.team ? 1 : -1) * (g.score![0] - g.score![1]));
+        expect([margins.filter((m) => m > 0).length, margins.filter((m) => m < 0).length, margins.filter((m) => m === 0).length], row.team).toEqual([row.w, row.l, row.t]);
+      }
     }
   });
 

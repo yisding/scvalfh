@@ -301,7 +301,7 @@ largest club page, SF Hawks, 34.9 KB (0.33, so 0.4), beside `/national-clubs`' 3
 `/rankings` (DESIGN §78), 2026-12-25 (`SCVAL_BUILD_AT=2026-12-25T06:00:00Z`): 102,591 B on Next and 105,438 B on the
 Worker, 0.88 × `schedule`, so 1.0 (120,444 B). It is one page of 193 clubs, each with its open part, which the page
 holds twice, as markup and as the data React reads. A club's row is some 530 B, so the line has room for about 28
-more; the 52 clubs ranked last season alone are there already, and a club that plays its first event changes its row
+more; the 51 clubs ranked last season alone are there already, and a club that plays its first event changes its row
 and adds none. The state outlines are a file of their own (`public/maps/us-states.svg`, 89,338 B, 32,288 B gzip),
 fetched once and cached.
 

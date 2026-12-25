@@ -6,7 +6,8 @@
  * What is decided here, and nowhere else:
  *   - **Divisions** in age order (the first number in the name; a name with none last), then A–Z: TourneyMachine
  *     lists them in the order they were set up ("U-10", "U-14 Co-Ed", "U-12" …). A slug is the name with "U-14"
- *     read as "u14" ("U-14 Girls 11v11" → `u14-girls-11v11`).
+ *     read as "u14" ("U-14 Girls 11v11" → `u14-girls-11v11`). One that holds several age groups is split by its pools
+ *     where the config says so (`splitByPool`).
  *   - **Teams** are every team a pool row or a game names, keyed by the slug of the printed name (made unique in
  *     the division). A team is tied to a club only through the edition's hand-checked `clubs` map, never by name
  *     alone here, and a joint squad to its clubs only through the `joint` map (DESIGN §51.3); a name in either map
@@ -25,12 +26,48 @@ import type { TmPageDivision, TmPageTournament } from '../sources/tourneymachine
 // The capture config's types moved to src/domain/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
 import { wonOf } from '../../domain/tournaments/knockout';
 import type { TmEditionConfig } from '../../domain/club-rating/capture-config';
-/** The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. */
-export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions'>, divisions: readonly T[]): T[] {
+/**
+ * The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. A
+ * division `splitByPool` names is kept, as its page has to be read before it is split.
+ */
+export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions' | 'splitByPool'>, divisions: readonly T[]): T[] {
   const skip = new Set(config.skipDivisions ?? []);
-  const missing = [...skip].filter((n) => !divisions.some((d) => d.name === n));
+  const missing = [...skip].filter((n) => !divisions.some((d) => d.name === n || config.splitByPool?.[d.name]?.includes(n)));
   if (missing.length > 0) throw new Error(`${config.id}: skipDivisions names divisions the page does not print: ${missing.join(', ')}`);
   return divisions.filter((d) => !skip.has(d.name));
+}
+
+type TmListedDivision = TmPageTournament['divisions'][number];
+
+/**
+ * One division as the several `splitByPool` says it is, each with its own pools (the word off their names), their teams' games and
+ * no champion. Throws on a pool that begins with none of the words, a word no pool begins with, or a game not between two teams of
+ * one.
+ */
+function splitTmDivision(id: string, listed: TmListedDivision, page: TmPageDivision, words: readonly string[]): Array<{ listed: TmListedDivision; page: TmPageDivision }> {
+  const champion = page.champion ?? listed.champion;
+  if (champion) throw new Error(`${id}: ${listed.name} names one champion, ${champion}, and is split by pool`);
+  const wordOf = new Map<string, string>();
+  for (const pool of page.pools) {
+    const word = words.find((w) => pool.name.startsWith(`${w} `));
+    if (!word) throw new Error(`${id}: ${listed.name}'s pool ${pool.name} begins with none of ${words.join(', ')}`);
+    for (const row of pool.rows) wordOf.set(row.teamId, word);
+  }
+  const gameWord = (g: TmPageDivision['games'][number]) => {
+    const [a, b] = g.sides.map((s) => (s.teamId ? wordOf.get(s.teamId) : undefined));
+    if (!a || a !== b) throw new Error(`${id}: ${listed.name} ${g.number} is not between two teams of one of ${words.join(', ')}`);
+    return a;
+  };
+  const games = page.games.map((g) => ({ g, word: gameWord(g) }));
+  return words.map((word) => {
+    // The word is the division's name now: "U14 Pool A - Witch" is its "Pool A - Witch".
+    const pools = page.pools.filter((p) => p.name.startsWith(`${word} `)).map((p) => ({ ...p, name: p.name.slice(word.length + 1).trim() }));
+    if (pools.length === 0) throw new Error(`${id}: ${listed.name} has no pool of ${word}`);
+    return {
+      listed: { id: `${listed.id} ${word}`, name: word, champion: null },
+      page: { champion: null, pools, games: games.filter((x) => x.word === word).map((x) => x.g) },
+    };
+  });
 }
 
 /** "U-14 Girls 11v11" → "u14-girls-11v11". */
@@ -98,12 +135,19 @@ export function assembleTmEdition(
   const twice = Object.keys(config.joint ?? {}).filter((n) => n in config.clubs);
   if (twice.length > 0) throw new Error(`${config.id}: the club map and the joint map both name ${twice.join(', ')}`);
   const usedPlacements = new Set<string>();
-  const ordered = keptTmDivisions(config, tournament.divisions).sort((a, b) => ageOf(a.name) - ageOf(b.name) || a.name.localeCompare(b.name));
+  const unsplit = Object.keys(config.splitByPool ?? {}).filter((n) => !tournament.divisions.some((d) => d.name === n));
+  if (unsplit.length > 0) throw new Error(`${config.id}: splitByPool names divisions the page does not print: ${unsplit.join(', ')}`);
+  const read = keptTmDivisions(config, tournament.divisions).flatMap((listed) => {
+    const page = divisions.get(listed.id);
+    if (!page) throw new Error(`${config.id}: division ${listed.name} not read`);
+    const words = config.splitByPool?.[listed.name];
+    return words ? splitTmDivision(config.id, listed, page, words) : [{ listed, page }];
+  });
+  const skip = new Set(config.skipDivisions ?? []);
+  const kept = read.filter((d) => !skip.has(d.listed.name)).sort((a, b) => ageOf(a.listed.name) - ageOf(b.listed.name) || a.listed.name.localeCompare(b.listed.name));
   const divisionSlugs = new Set<string>();
 
-  const out: PastDivision[] = ordered.map((td) => {
-    const page = divisions.get(td.id);
-    if (!page) throw new Error(`${config.id}: division ${td.name} not read`);
+  const out: PastDivision[] = kept.map(({ listed: td, page }) => {
     const keys = new Set<string>();
     const byId = new Map<string, PastTeam>();
     const teamFor = (id: string, name: string): PastTeam => {
@@ -238,7 +282,7 @@ export function assembleTmEdition(
 
   const unplaced = Object.keys(config.placements ?? {}).filter((n) => !usedPlacements.has(n));
   if (unplaced.length > 0) throw new Error(`${config.id}: placements name divisions the edition does not keep: ${unplaced.join(', ')}`);
-  const unkept = Object.keys(config.unplayed ?? {}).filter((n) => !ordered.some((d) => d.name === n));
+  const unkept = Object.keys(config.unplayed ?? {}).filter((n) => !kept.some((d) => d.listed.name === n));
   if (unkept.length > 0) throw new Error(`${config.id}: unplayed games are of divisions the edition does not keep: ${unkept.join(', ')}`);
   const unused = Object.keys(config.clubs).filter((n) => !usedClubNames.has(n));
   if (unused.length > 0) throw new Error(`${config.id}: club map names teams the pages do not print: ${unused.join(', ')}`);

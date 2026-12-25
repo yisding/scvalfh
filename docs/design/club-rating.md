@@ -251,7 +251,8 @@ Counted on every rated game (2025-26 and 2026-27 so far):
   and was not read, as Instagram's robots.txt refuses programs). Elevate keeps its own teams. The team's five games are
   now Electric Surge's, which in 2026-27 is ranked at U-14 (26th, likely 16th to 46th), where it was not, is 17th at U-16
   from 19th and 18th at U-19 from 23rd, and is 21st overall from 17th, as a U-14 rank now counts in it (§78). No other club's
-  rank moved by more than one, but Hammers' at U-14, 73rd from 75th. 2025-26 is unchanged.*
+  rank moved by more than one, but Hammers' at U-14, 73rd from 75th. 2025-26 is unchanged. Those are its places before
+  §76.10's events, which came in later the same day.*
 
 Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
 
@@ -1392,7 +1393,7 @@ fetch-jph-results` reads them from AltiusLive, one edition per season (`jpil-202
 
 **Watch for the TourneyMachine id while an event is current.** Its search
 (`https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100`) lists only current and coming events; a
-finished one is found only by its id. Check it weekly from October to June, and write new ids here.
+finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only by its id. Check it weekly from October to June, and write new ids here.
 
 *Next, in order of date:*
 
@@ -1407,6 +1408,7 @@ finished one is found only by its id. Check it weekly from October to June, and 
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
+| Windy City Pumpkin Classic 2027 | Oct 24, Northfield, Ill. | as 2026's (§76.10); on TourneyMachine about two weeks before |
 
 **The two in New Hampshire** (found 2026-12-23; TourneyMachine lists both under the organizer "Zero Gravity Basketball", as it
 does Shooting Star's Nor'easter and the Winter Escape) are in New England, one of the two places a new event would help most
@@ -1426,7 +1428,6 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 | Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
 | Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
 | United Club League, spring | Mar 28 to May 17, 2026 | 11v11 at United Sports. No results found (its 2026 Pre-Festival is rated since §76.1) |
-| Windy City Pumpkin Classic | Oct 25, 2026, Northfield, Ill. | 24 U-14 teams, in October, before any other event. On TourneyMachine about two weeks before |
 | Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
 | UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
@@ -1856,13 +1857,13 @@ own test (§65.2) was always over every ranked club, so it speaks for the whole 
 Owner ask, 2026-12-24: "improve our club rankings for field hockey … Search for additional events and games we can pull in to
 improve the ratings and also think through the methodology." **No page shows the rating** still.
 
-The rating now reads four seasons, 20,608 games of 163 events, where it read 12,682 of 104. Three terms are new: what a club calls a team,
+The rating now reads four seasons, 20,608 games of 163 events (20,846 of 166 since §76.10), where it read 12,682 of 104. Three terms are new: what a club calls a team,
 its best named team, and how its championship sides did last season. The first two were judged on 2023-24, a season that had chosen
 nothing (76.5).
 
 ### 76.1 What is new to read
 
-**The 2023-24 season** (`src/domain/club-rating/history-2023-24-editions.ts`; DATA-SOURCES §1.16n): 49 events and 6,258 rated games, from
+**The 2023-24 season** (`src/domain/club-rating/history-2023-24-editions.ts`; DATA-SOURCES §1.16n): 49 events and 6,258 rated games (51 and 6,436 since §76.10), from
 the 2023 Festival and Shooting Star to the 2024 National Club Championship. It gives 2024-25 a season to start from, so 5,767 of that
 season's games can be forecast where 3,116 could.
 
@@ -1988,11 +1989,40 @@ This constant was moved after looking, on the two Novembers that first chose it.
 
 ### 76.9 What is left
 
-- **Not found of 2023-24**: eight of its thirteen indoor qualifiers, and Performance Sport Events' winter and spring tournaments.
+- **Not found of 2023-24**: six of its thirteen indoor qualifiers, and Performance Sport Events' winter and spring tournaments.
 - **The summer of 2024 is carried by the wrong rule.** 2023-24's age groups were read as of January 1, so by birth dates a club's
   next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
   .015 (-1.6): too little for a rule only one past summer uses.
 - **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.
+
+### 76.10 Two more qualifiers of 2023-24, and the Pumpkin Classic (2026-12-25)
+
+Owner ask, 2026-12-25: "import the three tournaments", the ones found that day with a score for every game. The rating reads 20,846 games of
+166 events, 238 more:
+
+- **The 2023-24 qualifiers at Charlotte** (82 games, January 6-7, 2024) **and Downingtown** (96, January 7), U-16 and U-19, indoor. "Rebels" at
+  Downingtown is MD Rebels and "Baysharks" Delaware Sharks: USA Field Hockey's site assignments give that site "Rebels" and "DE Sharks".
+- **Windy City's Pumpkin Classic**, October 25, 2026: its U-14 alone, 24 teams and 60 games, eleven a side, rated as a showcase. It is the
+  season's first U-14 event for each of its ten clubs.
+
+The same later games, forecast without the three and with them (squared error and log loss, a game; below zero is better):
+
+| Season | Games | Winners picked | Squared error | Log loss |
+|---|---|---|---|---|
+| 2023-24 | 4,294 | 65.8% → 66.0% | -.051 (t -2.0) | -.0034 (t -3.0) |
+| *its championships* | 713 | 77.3% → 77.1% | -.102 (t -3.3) | -.0061 (t -3.1) |
+| 2024-25 | 5,767 | 69.1% → 69.3% | -.020 (t -3.2) | -.0008 (t -3.4) |
+| 2025-26 | 6,233 | 69.7% → 69.8% | -.004 (t -1.8) | -.0002 (t -2.1) |
+| 2026-27 so far | 1,557 | 69.0% → 68.9% | +.014 (t 1.0) | +.0017 (t 2.2) |
+
+- **The qualifiers help**, most at the championships of their own season. No club's rank in 2025-26's file moves by more than three.
+- **The Pumpkin Classic has not helped yet.** Its own games were forecast as well as any (70% of 37 winners), but the 54 later U-14 games with one of
+  its clubs were forecast a little worse with it (squared error +.12, t 0.4; log loss +.013, t 0.8), too few to tell from chance.
+- **It moves this season's U-14 list a good deal**: IFHCK from 19th to 6th, Fer De Lance 22nd to 12th, Windy City 17th to 9th, Pinnacle 45th to 21st
+  and Aim 60th to 32nd. Rise Field Hockey, San Francisco Hawks and Louisville Magic enter at 48th, 70th and 80th.
+- **Its games are short**, 28 minutes, and end closer: 1.9 goals apart on average against 3.0 at the other U-14 showcases, a quarter of them level
+  against 11%. Read half as far apart again, they forecast no better (54 games: +.25); read at a festival's weight, about the same as left out
+  (+.03). Neither is evidence enough for a rule of its own. **Look again** once these clubs have played January's and February's events.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 
@@ -2014,8 +2044,8 @@ nothing links to.
   know: where it stands in the country and in its state, why it has no place, what its numbers rest on, a table of every view with last season's rank,
   the nearest other club of the list, ranked or not, by whichever towns of theirs are nearest, and its page. "How to read it" is under the list, and a
   link beside the title goes there.
-- **On 2026-12-25** it lists 193 clubs: 141 ranked at an age group this season, 103 of them overall and 88 at high school ages, and 52 ranked last
-  season alone (78.5). U-14 ranks 94, U-16 104 and U-19 119, from games through December 20.
+- **On 2026-12-25** it lists 193 clubs: 142 ranked at an age group this season, 104 of them overall and 88 at high school ages, and 51 ranked last
+  season alone (78.5). U-14 ranks 97, U-16 104 and U-19 119, from games through December 20.
 - **Provisional**: while the season's file has `championships: false`, the line under the title says "Provisional: no championship has been played
   yet."
 - **It is linked** from the More sheet and the footer, straight after Clubs, and by a line of text at the head of `/clubs`, `/national-clubs` and
@@ -2027,7 +2057,7 @@ nothing links to.
 
 `src/ingest/club-rating/overall.ts`, run by `pnpm build-club-rating` on ratings that are not rounded:
 
-1. **A yardstick**: the clubs ranked at every age group of the view, 70 now. Each age group is measured against the same clubs, whoever else is ranked
+1. **A yardstick**: the clubs ranked at every age group of the view, 71 now. Each age group is measured against the same clubs, whoever else is ranked
    there.
 2. **A club's standing at an age group**: its rating less the yardstick's average there, over the yardstick's spread there.
 3. **Its overall figure**: the plain average of its standings, times the average of the spreads. An age group it is not ranked at is left out: neither
@@ -2038,18 +2068,18 @@ Nobody has a place while the yardstick has fewer than three clubs or no spread a
 The figure orders the list and is neither printed nor stored. HS ages is the same over U-16 and U-19.
 
 **Who has one**: a club ranked at two age groups or more (at both, for HS ages) that has played a game outdoors this season or last. Indoor events,
-the National Indoor Festivals and co-ed divisions are not outdoor games; 7v7 ones are. Of the 103, 70 are ranked at all three ages, 18 at U-16 and
-U-19, 8 at U-14 and U-16 and 7 at U-14 and U-19. Of the 38 without, 35 are ranked at one age group, and three have played only indoors this
+the National Indoor Festivals and co-ed divisions are not outdoor games; 7v7 ones are. Of the 104, 71 are ranked at all three ages, 17 at U-16 and
+U-19, 8 at U-14 and U-16 and 8 at U-14 and U-19. Of the 38 without, 35 are ranked at one age group, and three have played only indoors this
 season and last: Capital District Stampede, Majestx and Steel FHC. They keep their age-group ranks, and are labelled "Indoor only lately": Majestx
 played outdoors before that.
 
-**A club for high school players only** is what the owner asked to have in mind. Fourteen ranked clubs have no U-14 game in either season. HS ages
-puts everyone on their terms. The page says only "No U-14 games": six of the fourteen had one in an earlier season, so games cannot say that a club is
+**A club for high school players only** is what the owner asked to have in mind. Thirteen ranked clubs have no U-14 game in either season. HS ages
+puts everyone on their terms. The page says only "No U-14 games": six of the thirteen had one in an earlier season, so games cannot say that a club is
 high school only.
 
 ### 78.3 What chose it
 
-Measured on 2026-12-25 on the committed games, by scripts that are not kept.
+Measured on 2026-12-25 on the committed games, §76.10's among them, by scripts that are not kept.
 
 **Predicting later games cannot choose among averages.** An overall figure was asked for the winners of later games in nine cases: each season from
 the one before it, three times, and the rest of a season from six dates within one. Every plain average of the ages picks as many winners as the next;
@@ -2061,44 +2091,44 @@ every figure that leans on one age group, or marks a club down for a missing one
 | Standings among all the clubs of each age group | 64.6% | .154 |
 | The plain average of the goals | 64.5% | .154 |
 | The average rank, as a share of the age group's clubs | 64.6% | .139 |
-| A missing age counted as an average club's | 63.6% | .141 |
+| A missing age counted as an average club's | 63.6% | .140 |
 | The best age group alone | 64.0% | .149 |
-| U-19 first, the others where it is missing | 62.7% | .125 |
-| The program's own effect (§53.3) | 56.7% | .058 |
+| U-19 first, the others where it is missing | 62.6% | .125 |
+| The program's own effect (§53.3) | 56.9% | .059 |
 
 So the choice is by what a reader would call fair:
 
-- **Not the plain average of goals**: the yardstick's clubs are spread 1.74 goals apart at U-16 and 1.52 at U-19, and its averages are 1.85 and 1.32
+- **Not the plain average of goals**: the yardstick's clubs are spread 1.74 goals apart at U-16 and 1.50 at U-19, and its averages are 1.82 and 1.40
   at U-16 and U-14. A plain average would let the wider age group count for more, and lift a club for having no U-14 rank.
-- **Not standings among all the clubs of each age group**: the field differs from one to the next (94, 104 and 119 clubs), so the same club would
+- **Not standings among all the clubs of each age group**: the field differs from one to the next (97, 104 and 119 clubs), so the same club would
   stand higher where more weak ones enter.
 - **Every age group the same.** Of ten other weightings the best, U-14 counted twice, raises the pooled R² of later games from .113 to .115. U-19
   counted twice lowers it to .109, and leaving U-14 out, to .099.
-- **Two age groups, not one.** With two of its three age groups hidden, a club moves 15 places on average in 2025-26 (10 this season); with one
-  hidden, 8 (5). And in later U-16 and U-19 games clubs ranked at U-19 alone did 1.06 ± 0.22 goals a game worse than an overall figure from that one
+- **Two age groups, not one.** With two of its three age groups hidden, a club moves 15 places on average in 2025-26 (10.5 this season); with one
+  hidden, 8 (5). And in later U-16 and U-19 games clubs ranked at U-19 alone did 1.03 ± 0.22 goals a game worse than an overall figure from that one
   rating said (315 games, 26 clubs).
-- **No mark against a club without U-14.** Clubs ranked at U-16 and U-19 do as their overall figure says, 0.09 ± 0.13 goals a game better (2,417
-  games). Those at U-14 and U-16 do 0.40 ± 0.14 better, and those at U-14 and U-19 0.81 ± 0.23 worse, on 303 games of 17 clubs: watched, not
+- **No mark against a club without U-14.** Clubs ranked at U-16 and U-19 do as their overall figure says, 0.08 ± 0.12 goals a game better (2,436
+  games). Those at U-14 and U-16 do 0.38 ± 0.15 better, and those at U-14 and U-19 0.80 ± 0.23 worse, on 304 games of 17 clubs: watched, not
   corrected.
 - **A game outdoors.** Clubs that had played only indoors so far in a season did 0.68 ± 0.33 goals a game worse outdoors than their rating says (150
-  games, 22 clubs), and 0.99 ± 0.39 worse if they had none the season before either (80 games, 10 clubs). Everyone else's ratings were right to within
+  games, 22 clubs), and 0.98 ± 0.38 worse if they had none the season before either (80 games, 10 clubs). Everyone else's ratings were right to within
   a tenth of a goal.
 - **Last season does not fill in for an age group not yet played.** For clubs with two age groups by December, the figure without the third agreed
-  with their season's end as well as one with last season's level put in its place: .883 against .858 in 2024-25, .846 against .850 in 2025-26.
+  with their season's end as well as one with last season's level put in its place: .884 against .858 in 2024-25, .847 against .850 in 2025-26.
 
 ### 78.4 Likely places
 
 A range is the middle 80% of the club's places over the 1,000 draws the age groups' ranges come from (§64.3, §65), a draw's three age groups together
 and the yardstick worked out afresh in each. It is widened to hold the rank where a percentile leaves that out. It is 22 places wide on average
-overall, 7 in the top ten; at HS ages 20 and 8, at U-14 28 and 10, at U-16 26 and 8, at U-19 31 and 13.
+overall, 7 in the top ten; at HS ages 19 and 8, at U-14 27 and 8, at U-16 26 and 8, at U-19 31 and 13.
 
 **Are they honest?** By §65.2's test, a range as it stood before a season's championships against where the whole season says the club stood that day
 (`pnpm build-club-rating --check`):
 
 | Ranges as of | Age groups | Overall | HS ages |
 |---|---|---|---|
-| 2025-04-26 | 81.4% of 403 | 81.3% of 130 | 81.1% of 114 |
-| 2026-04-04 | 81.0% of 414 | 81.0% of 136 | 81.8% of 126 |
+| 2025-04-26 | 81.3% of 403 | 81.3% of 130 | 81.4% of 114 |
+| 2026-04-04 | 80.9% of 414 | 81.0% of 136 | 81.7% of 126 |
 
 So the page says "about four times in five", and the test fails if Overall or HS ages leaves 77% to 90%. As §65.2 says, this is where a club stands
 today, not where it will finish, and the page says that too: a range knows nothing of players who stayed home, or of the side a club has yet to send
@@ -2106,7 +2136,7 @@ to a championship.
 
 ### 78.5 Clubs without a number
 
-- **Ranked last season and at no age group yet this season** (52, none of which has played yet at an event this rating counts, though some have
+- **Ranked last season and at no age group yet this season** (51, none of which has played yet at an event this rating counts, though some have
   elsewhere, and the page says no more than that; 14 are California's): they stay on the page and on the map, after the ranked clubs, under "Ranked
   last season, not yet this season". They have last season's places in words and never a number, a range or a part in a count. The owner asked it of
   RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. It is a
@@ -2116,7 +2146,7 @@ to a championship.
   registers it, and Moorpark, VCRD's town. Either spot opens it, a dashed line joins them, and RUSH, VCRD, Ventura, Red Devils, `?club=rush` and
   `?club=vcrd` all find it. It is counted once, in the state it is registered in. When it has a number, that is drawn at Encinitas alone.
   Alpha/Empower is the other squad ranked as one: Ellicott City, Md., and Newark, Del.
-- **Elevate/SURGE is Electric Surge's** (§52.2), whose overall place went from 17th to 21st as its U-14 came to count.
+- **Elevate/SURGE is Electric Surge's** (§52.2), whose overall place fell four places that day as its U-14 came to count.
 
 ### 78.6 Where the clubs are
 

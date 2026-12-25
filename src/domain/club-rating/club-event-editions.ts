@@ -38,6 +38,8 @@ interface ClubEvent {
   separateDivisions?: true;
   /** TourneyMachine divisions not captured: younger than any the rating reads, or no competition. */
   skipDivisions: readonly string[];
+  /** As TmEditionConfig's: a division that holds several age groups → the words its pools' names begin with. */
+  splitByPool?: TmEditionConfig['splitByPool'];
   notes: readonly string[];
 }
 
@@ -400,6 +402,30 @@ const EVENTS: readonly ClubEvent[] = [
     notes: ['Six teams over two Sundays, 25-minute games.', 'Its divisions younger than U-14 are not kept.'],
   },
   {
+    // One TourneyMachine division, "Pumpkin Classic", holds all three ages: "Texas Pride Red" is a team of each.
+    id: 'pumpkin-classic-2026',
+    series: 'pumpkin-classic',
+    tournamentId: 'h2026100813410259581a7cd7bcffd4a',
+    name: '2026 Windy City Pumpkin Classic',
+    organizer: 'Windy City Field Hockey',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-10-25',
+    end: '2026-10-25',
+    venue: 'New Trier High School, Northfield Campus',
+    place: 'Northfield, Ill.',
+    source: {
+      url: 'https://www.windycityfieldhockey.com/page/tournaments',
+      what: 'Windy City Field Hockey’s tournaments page (its ages, that U-14 is eleven a side and that each pool has its own winner; read for the 2027 event)',
+      quote:
+        'The Pumpkin Classic is a Windy City hosted tournament for U14, U12 and U10 age groups from clubs and junior high schools. … U14 - 11v11, 24 teams, 4 pools, competing in 28 minute games, single round robin tournament format (no half time and 2 minutes between games), 4 Pool Champions named',
+    },
+    divisions: { U14: 'u14' },
+    splitByPool: { 'Pumpkin Classic': ['U14', 'U12', 'U10'] },
+    skipDivisions: ['U12', 'U10'],
+    notes: ['Each pool played for a title of its own, in games of 28 minutes.', 'Its divisions younger than U-14 are not kept.'],
+  },
+  {
     id: 'summer-fling-2026',
     series: 'summer-fling',
     tournamentId: 'h20260529041401739382daf9ea2b04b',
@@ -439,6 +465,7 @@ export const CLUB_EVENT_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map((e)
   sources: [e.source],
   notes: [...e.notes],
   skipDivisions: e.skipDivisions,
+  ...(e.splitByPool ? { splitByPool: e.splitByPool } : {}),
   formats: Object.fromEntries(
     Object.keys(e.divisions).map((d) => [d, e.kind === 'indoor-tournament' ? 'indoor' : e.kinds?.[d] === 'small' ? '7v7' : '11v11']),
   ),

@@ -2,16 +2,11 @@
 
 Field hockey club events with results on TourneyMachine that this site does not hold yet, found on 2026-12-25. Nothing here
 is used by the club ratings. An event is taken in by `pnpm fetch-past-results --set ranking` after its edition is added: to
-`src/ingest/tournament-captures/ranking-results-editions.ts`, or, for 2023-24, to
+`src/domain/club-rating/club-event-editions.ts`, or, for 2023-24, to
 `src/domain/club-rating/history-2023-24-editions.ts`, which the same set reads.
 
-## Read in full: every game has a score
-
-| Event | Games | TourneyMachine id | What to know |
-|---|---|---|---|
-| 2026 Pumpkin Classic (Windy City) | 125 | `h2026100813410259581a7cd7bcffd4a` | One division holds three ages, told apart by pool: U14 60 games, 11v11; U12 40 and U10 25, 8v8. "Texas Pride Red" and "White" are each three teams, so a team is its name and pool |
-| 2023-24 National Indoor Tournament Qualifier, Charlotte | 82 | `h2023122218450046096d5ec6ce71d40` | Six pools an age, then one more game each; a qualifier names no champion |
-| 2023-24 National Indoor Tournament Qualifier, Downingtown | 96 | `h20231221195524060fb7918e5804949` | As Charlotte; some names start with a seed, "[1] " |
+The three that had a score for every game were taken in the same day (DESIGN §76.10): the 2026 Pumpkin Classic and the 2023-24
+qualifiers at Charlotte and Downingtown.
 
 ## Final standings only
 

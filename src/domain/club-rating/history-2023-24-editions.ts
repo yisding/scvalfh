@@ -15,11 +15,12 @@
  * - **AltiusLive** (HISTORY_2023_24_JPH_EDITIONS): Junior Premier Hockey's 2024 leagues, as jph-editions.ts has the
  *   later ones.
  *
- * Not found (December 2026): eight of the season's thirteen indoor qualifiers (State College, Ellicott City, Charlotte,
- * Downingtown, Louisville, Lock Haven, Hampton and Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep
- * Freeze, Lucky 7s, Showdown and Regional Cup of 2024. TourneyMachine lists no finished tournament, and no page found
- * links these. The short links tourneymachine.com/R<n> were read from R136486 to R136757, R138300 to R139457 (tournaments
- * created from November 26 to December 20, 2023) and R164161 to R164260; the ones not found were probably created between.
+ * Not found (December 2026): six of the season's thirteen indoor qualifiers (State College, Ellicott City, Louisville, Lock
+ * Haven, Hampton and Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep Freeze, Lucky 7s, Showdown and
+ * Regional Cup of 2024. TourneyMachine lists no tournament finished more than about 90 days ago, and no page found links
+ * these. The short links tourneymachine.com/R<n> were read from R136486 to R136757, R138300 to R139457 (tournaments created from
+ * November 26 to December 20, 2023) and R164161 to R164260, and 150 of those from R139458 to R140250 (to January 10, 2024),
+ * where Charlotte's and Downingtown's were. The ones not found are probably between.
  *
  * `seededPools` is left unset: whether these events' pools were drawn by strength has not been checked (DESIGN §72.2).
  */
@@ -292,6 +293,24 @@ const EVENTS: readonly HistoryEvent[] = [
     'Virginia Beach Field House',
     'Virginia Beach, Va.',
     'January 6 | Virginia Beach Field House | 24 | U-16 | Virginia Beach, Va. … January 7 | Virginia Beach Field House | 24 | U-19 | Virginia Beach, Va.',
+  ),
+  nitq(
+    'charlotte',
+    'h2023122218450046096d5ec6ce71d40',
+    '2024-01-06',
+    '2024-01-07',
+    'Sports Connection North Lake',
+    'Charlotte, N.C.',
+    'January 6 | Sports Connection North Lake | 24 | U-16 | Charlotte, N.C. … January 7 | Sports Connection North Lake | 24 | U-19 | Charlotte, N.C.',
+  ),
+  nitq(
+    'downingtown',
+    'h20231221195524060fb7918e5804949',
+    '2024-01-07',
+    '2024-01-07',
+    'United Sports Training Center',
+    'Downingtown, Pa.',
+    'January 7 | United Sports Training Center | 24 | U-16 | Downingtown, Pa. … January 7 | United Sports Training Center | 24 | U-19 | Downingtown, Pa.',
   ),
   {
     id: 'winter-bash-2023',
