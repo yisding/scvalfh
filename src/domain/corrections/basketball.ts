@@ -222,6 +222,7 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         otPeriods: 0,
         shootout: null,
         certainty: 'reported',
+        fillsOnly: true,
         source: 'cifsshome.org, the Central Coast Section’s score listing for Dec 22, 2026: Lincoln 58, MacDonald 56; MaxPreps lists the game with no score',
         url: 'https://www.cifsshome.org/widget/schedule-score?section_id=4&year=2026&sport_id=3&date_from=12%2F22%2F2026&date_to=12%2F22%2F2026',
       },

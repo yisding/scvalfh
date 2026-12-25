@@ -321,7 +321,8 @@ Diego Section rows record some level shootout games with the shootout goal added
 `src/ingest/crosscheck/cifss-crosscheck.ts`, pipeline step 11b `src/ingest/pipeline/steps/cifss-step.ts`, `/about#cross-check`).
 Nothing it says reaches a published score, record, classification or standings order by itself. **Owner decision,
 2026-12-25:** where MaxPreps lists a game with no score and the widget has one, the widget's is published, by hand,
-through the corrections ledger (`src/domain/corrections/`, `certainty: 'reported'`). Every varsity game then without a
+through the corrections ledger (`src/domain/corrections/`, `certainty: 'reported'`, `fillsOnly: true`: the entry does
+nothing once MaxPreps has a score of its own). Every varsity game then without a
 score was looked up: one had a widget score, Lincoln 58, MacDonald 56 (basketball, Dec 22). Field hockey's Helix 2, Bonita
 Vista 1 had been recorded the same way. A game only the widget lists is still not published. Each run reads
 every page of the listings its sport names (`Sport.cifss.sections`, below), season start through the run's date, and
@@ -372,7 +373,7 @@ latest. Two listings at that cap are about ten minutes, inside the refresh's 15-
 volleyball season (`Y=74` is 2026-27), one line a match with sets won ("Tue Sep 1 | at Gonzales | L 1-3"). It serves no
 `robots.txt` (404), over HTTP only. Read 2026-12-25 for seven PCAL and CCAL schools: it has the same score as MaxPreps on
 all 70 matches both score. Five varsity matches MaxPreps still had no score for are recorded from it in
-`src/domain/corrections/volleyball.ts`, as `reported`: the two schools' pages of a match are one site's entry, not two sources.
+`src/domain/corrections/volleyball.ts`, as `reported` and `fillsOnly`: the two schools' pages of a match are one site's entry, not two sources.
 
 ### 1.3 OFFICIAL — SCVAL schedule PDFs (read live)
 
