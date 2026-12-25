@@ -1,11 +1,12 @@
 {
-  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`). On 2026-12-25 the owner gave Dragon Runners’, and 18 national clubs’ were added from the links on their own websites or their entries in USA Field Hockey’s club finder; Instagram showed no profile to a signed-out browser that day, so none of the 18 was opened.",
+  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`). On 2026-12-25 the owner gave Dragon Runners’, and 18 national clubs’ were added from the links on their own websites or their entries in USA Field Hockey’s club finder; Instagram showed no profile to a signed-out browser that day, so none of the 18 was opened. On 2026-12-25 every team and club, the national clubs included, then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 21 national clubs’, NJ GRIT’s given by the owner, and none for the teams or the clubs with a page here.",
   "capturedAt": "2026-12-25",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its field hockey program’s own (level varsity), or its JV team’s own (level jv); never the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "No record means no account we could find and check on the day, not that there is none.",
-    "`national` holds the accounts of the clubs of national-clubs.json that have no page at /clubs; one that has reads its record in `clubs`."
+    "`national` holds the accounts of the clubs of national-clubs.json that have no page at /clubs; one that has reads its record in `clubs`.",
+    "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
     {
@@ -646,6 +647,13 @@
   ],
   "national": [
     {
+      "slug": "a-c-fha",
+      "handle": "acfhacademy",
+      "foundAt": "https://acfieldhockeyacademy.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "adk",
       "handle": "adkfieldhockey",
       "foundAt": null,
@@ -723,6 +731,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "ballyhoo",
+      "handle": "ballyhoofhclub",
+      "foundAt": null,
+      "note": "Found by search: \"Ballyhoo Field Hockey (@ballyhoofhclub)\", bio \"Premier Field Hockey Club in York, PA\". The academy’s site links only its soccer club’s account. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "bay-state-fhc",
+      "handle": "baystatefieldhockey",
+      "foundAt": null,
+      "note": "Found by search: \"Bay State Field Hockey Club (@baystatefieldhockey)\", the club’s full name; the text seen names no town, and no other club of the name was found. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "beastie",
       "handle": "beastiefieldhockey",
       "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Beastie&l=&d=",
@@ -793,6 +815,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "cape-ann",
+      "handle": "capeannfhc",
+      "foundAt": "https://www.capeannfhc.com/page/home",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "cape-cod",
+      "handle": "capecodfieldhockeyclub",
+      "foundAt": "https://capecodfhc.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "capital-district-stampede",
       "handle": "cd_stampede_field_hockey",
       "foundAt": "https://capitaldistrictstampede.com/",
@@ -849,6 +885,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "competitive-edge",
+      "handle": "cefh.club",
+      "foundAt": "https://www.cefh.club/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "cowtown",
       "handle": "cowtownfieldhockey",
       "foundAt": null,
@@ -891,6 +934,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "dime",
+      "handle": "dimefhc",
+      "foundAt": "https://dimefieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "dmv-prime",
+      "handle": "dmvprimefh",
+      "foundAt": "https://dmvprimefh.com/contact/",
+      "note": "Printed on the club’s own contact page: \"Follow us on IG @dmvprimefh\". Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "dynasty",
       "handle": "dynastyfieldhockey",
       "foundAt": "https://dynastyfieldhockey.com/",
@@ -917,6 +974,13 @@
       "foundAt": "https://www.elevatefieldhockey.com/",
       "note": "Linked from the club’s own website. Profile opened: \"Elevate Field Hockey Club\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "elite-fhc",
+      "handle": "sts_efhc",
+      "foundAt": "https://www.smalltownsticks.com/sts-elite-club",
+      "note": "Linked from the club’s page on Small Town Sticks’ site. Search result: \"Small Town Sticks / ELITE FHC\". Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "empower-fha",
@@ -989,6 +1053,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "halton-thrashers",
+      "handle": "haltonfieldhockey",
+      "foundAt": "https://www.haltonfieldhockey.com/",
+      "note": "Linked from the website of Halton Field Hockey Club, whose competitive teams are the Thrashers. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "hammers",
       "handle": "hammersfh",
       "foundAt": "https://hammersfh.org/",
@@ -1056,6 +1127,13 @@
       "handle": "ignite.fhc",
       "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Ignite&l=&d=",
       "note": "Given in the club’s entry in USA Field Hockey’s club finder",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "irondequoit-fury",
+      "handle": "irondequoitfury",
+      "foundAt": "https://irondequoitfury.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
       "checkedOn": "2026-12-25"
     },
     {
@@ -1213,6 +1291,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "nc-fusion",
+      "handle": "ncfusionfieldhockey",
+      "foundAt": null,
+      "note": "Found by search: \"NC Fusion Field Hockey (@ncfusionfieldhockey)\", bio naming Bermuda Run and Winston-Salem, North Carolina. The parent club’s site links only its all-sport account. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "new-england-stars",
       "handle": "starsfieldhockey",
       "foundAt": "https://www.nestarsfieldhockey.com/",
@@ -1260,6 +1345,20 @@
       "foundAt": null,
       "note": "Search result naming the club. Profile opened: \"Next Level Field Hockey Club (PA)\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "nj-grit",
+      "handle": "njgritfieldhockeyclub",
+      "foundAt": "https://njgritfieldhockey.com/",
+      "note": "Given by the site’s owner on 2026-12-25, and linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "nook-hockey",
+      "handle": "nookhockey",
+      "foundAt": null,
+      "note": "Found by search: \"Nook Hockey (@nookhockey) · Manheim, PA\", bio \"home of our Spooky Nook Field Hockey Club\". Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "north-east-elite",
@@ -1472,6 +1571,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "seatosky-fhc",
+      "handle": "seatoskyfhc",
+      "foundAt": "https://www.seatoskyfhc.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "sharks-select",
+      "handle": "sharksfhc",
+      "foundAt": "https://www.sharksfhc.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "shore-byrds",
       "handle": "shorebyrdshockey",
       "foundAt": "https://www.shorebyrdsfieldhockey.com",
@@ -1570,6 +1683,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "syr",
+      "handle": "syrindoorfh",
+      "foundAt": "https://www.syrfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "tcoyo",
       "handle": "tcoyohockey",
       "foundAt": "https://www.tcoyohockey.org/",
@@ -1598,6 +1718,20 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "true-grit",
+      "handle": "truegritfieldhockey",
+      "foundAt": null,
+      "note": "Found by search: \"True Grit Field Hockey (@truegritfieldhockey)\", the club’s full name and the name of its web address, which leads to its LeagueApps site; the text seen names no town. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "united-fhc",
+      "handle": "unitedfieldhockeyclub",
+      "foundAt": null,
+      "note": "Found by search: \"United Field Hockey Club (@unitedfieldhockeyclub)\", the name of the web address the club’s entry in national-clubs.json gives; the text seen names no state. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "uprise",
       "handle": "uprise_fhc",
       "foundAt": null,
@@ -1612,11 +1746,25 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "viper",
+      "handle": "viperfieldhockey",
+      "foundAt": "https://viperfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
       "slug": "warhawks",
       "handle": "warhawksfhc",
       "foundAt": "https://warhawksfieldhockey.com",
       "note": "Linked from the club’s own website. Profile opened: \"Warhawks Field Hockey Club\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "washington-wolves",
+      "handle": "washwolves",
+      "foundAt": "https://www.wolvesfieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "wcufha",
@@ -1699,6 +1847,138 @@
       "slug": "florida-united",
       "why": "a girls’ soccer academy",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "ncfusion_sports",
+      "slug": "nc-fusion",
+      "why": "the parent club’s account for every sport; field hockey has its own",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "fc.ballyhoo",
+      "slug": "ballyhoo",
+      "why": "the academy’s soccer club (FC Ballyhoo), linked across the academy’s site",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "broadneck_area_youth_sports",
+      "slug": "bays",
+      "why": "the parent organisation’s all-sport account; no field hockey account found",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "us_sports_scholarships",
+      "slug": "red-lions",
+      "why": "the organiser’s (U.S. Sports Scholarships), covering all its sports; not the touring squad’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "houston_velocity",
+      "slug": "houston-velocity",
+      "why": "a baseball organisation from East Houston",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "jhs_field_hockey",
+      "slug": "jhs",
+      "why": "a high school team: \"Home of the Eagles, Bay Rivers District\" (Virginia)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "shorestx",
+      "slug": "shore-sticks",
+      "why": "Shore STX of Sea Girt, New Jersey",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "shore.fhock",
+      "slug": "tc-shore",
+      "why": "\"Shore Field Hockey\": does not say which Shore, and nothing ties it to TC Shore",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "philadelphiahockeyclub",
+      "slug": "philly-hockey-club",
+      "why": "an ice hockey club’s (also phillyhockeyclub_ehl)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "phillysportcenterllc",
+      "slug": "philly-hockey-club",
+      "why": "a venue’s (\"home for field hockey and more\", Bucks County), not the club’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "rampagefieldhockeyclub",
+      "slug": "ram",
+      "why": "Rampage, a Northern Virginia club",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "saintsfieldhockey",
+      "slug": "saints-fhc",
+      "why": "Siena College’s club team",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "westonhockeyclub",
+      "slug": "weston",
+      "why": "a club in Lucan, Ireland",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "hockeyakofficial",
+      "slug": "yak-field-hockey",
+      "why": "YAK SPORTS, a brand; nothing ties it to the team",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "columbuscoyotes",
+      "slug": "coyotes",
+      "why": "a box lacrosse team",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "xlcrjamaica",
+      "slug": "excelsior-hockey-club",
+      "why": "\"Excelsior Jamaica\", no hockey named",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kingsxifhc",
+      "slug": "kings",
+      "why": "\"Kings XI Field Hockey Club\": another name, no place given",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "westcoastkingsfhs",
+      "slug": "kings",
+      "why": "a Canadian society",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "stevenson.fieldhockey",
+      "slug": "stevenson",
+      "why": "Stevenson High, Lincolnshire, Illinois",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ghfhockey",
+      "slug": "granite-hills",
+      "why": "\"ghfh\", \"2026 szn updates\": names no school; most likely Green Hope’s, Cary, North Carolina",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tigersfieldhockey",
+      "slug": "lick-wilmerding",
+      "why": "does not say whose; nothing ties it to Lick-Wilmerding",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "nighthawksfieldhockeyclub",
+      "slug": "del-norte",
+      "why": "a San Diego youth club (\"USA Field Hockey FUNdamental Field Hockey Site\"), not the school’s team",
+      "checkedOn": "2026-12-25"
     }
   ]
 }

@@ -39,11 +39,18 @@ checked, and what was turned down: DATA-SOURCES §1.10.
 On 2026-12-25 the owner gave Dragon Runners' (`dragon_runners_fh`), with the club's own page: 23 of the 30 field hockey
 clubs. A search for the national clubs' websites that day (DATA-SOURCES §1.16o) brought 18 accounts with it: 147.
 
+Later that day every team and club still without a record was searched for again, in the four sports and the national list
+(the VAL's middle schools left out, as before): 48 more accounts. National clubs 21 (168), NJ GRIT's (`njgritfieldhockeyclub`)
+given by the owner; soccer clubs 2 (57 of 61), basketball clubs 6 (34 of 59) and volleyball clubs 2 (69 of 77); teams, below. None for
+the field hockey teams or the 7 field hockey clubs left. No profile was opened, so each rests on the page or search result its
+note names (DATA-SOURCES §1.10).
+
 The soccer, basketball and volleyball builds read their own files (`data/soccer/`, `data/basketball/`,
 `data/volleyball/`), researched on 2026-11-14 under the same rule for that build's program: the girls
 soccer, boys basketball or girls volleyball program's own account, or one the school's boys and girls
-teams share (its note says so), never the other gender's alone. Coverage: **68 of the 123 soccer
-teams, 26 of the 133 basketball teams and 24 of the 60 volleyball teams** (2026-12-06, after a second round on 2026-11-27 over
+teams share (its note says so), never the other gender's alone. Coverage: **70 of the 138 soccer
+teams, 34 of the 158 basketball teams and 36 of the 160 volleyball teams** (2026-12-25, when 17 were added: soccer 1,
+basketball 7, volleyball 9). On 2026-12-06 it was 68 of 123, 26 of 133 and 24 of 60 (after a second round on 2026-11-27 over
 the teams the registries had gained and every team then without a record; Instagram showed most profiles that day
 only behind its login page, so those records were kept unopened, at the owner's direction, on the page or search
 result each note names. A third soccer round requested likely handles as profile pages in a headless browser and

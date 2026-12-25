@@ -1,11 +1,11 @@
 {
-  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school. The owner has since placed or given more, each note says so; the latest, Aptos’s (in place of a guessed account) on 2026-12-05, and Westmont’s and Sacred Heart Prep’s on 2026-12-06. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 55 of the 61 clubs have one.",
-  "capturedAt": "2026-12-23",
+  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school. The owner has since placed or given more, each note says so; the latest, Aptos’s (in place of a guessed account) on 2026-12-05, and Westmont’s and Sacred Heart Prep’s on 2026-12-06. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 55 of the 61 clubs have one. On 2026-12-25 every team and club then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 1 team’s and 2 clubs’: 70 of the 138 teams and 57 of the 61 clubs have one.",
+  "capturedAt": "2026-12-25",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls soccer program’s own, or one the school’s boys and girls soccer teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "A profile whose name and bio do not say which school it is (several schools here share a name with one elsewhere) is left out unless a page of the school’s links it, the profile links the school’s own page, or the site’s owner confirms it (its note then says it rests on the owner’s word).",
-    "No record means no account we could find and check on the day, not that there is none: 68 of the 123 teams have one (2026-12-06).",
+    "No record means no account we could find and check on the day, not that there is none: 70 of the 138 teams have one (2026-12-25).",
     "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
@@ -560,6 +560,14 @@
       "foundAt": "https://www.salinascowboys.com/",
       "note": "Linked from the \"Soccer, Girls\" entry of the sports menu on the school’s athletics site. Profile not opened: Instagram’s robots.txt disallows it.",
       "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "santa-cruz",
+      "level": "varsity",
+      "handle": "santacruzhighwsoccer",
+      "foundAt": "https://schscardinalclub.org/teams/girls-soccer/",
+      "note": "Linked from the Girls Soccer page of the Cardinal Club’s site (the school’s athletic boosters, who list each team’s own account). Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "clubs": [
@@ -947,6 +955,20 @@
       "foundAt": "https://www.newarksoccer.org/",
       "note": "Linked from the club’s own website. Profile opened: \"1974 Newark FC\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "alum-rock-fc",
+      "handle": "alumrockfutbolclub",
+      "foundAt": "https://alumrockfc.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "ravenswood-juniors-soccer-club",
+      "handle": "ravenswood_juniorsc",
+      "foundAt": "https://ravenswoodjuniorssoccerclub.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "rejected": [
@@ -1309,6 +1331,42 @@
       "slug": "svslv-soccer-club",
       "why": "the account is gone",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "ladybruinssoccer",
+      "slug": "branham",
+      "why": "\"Bloomington Girls Soccer\"",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lhsladyzebrasoccer",
+      "slug": "lincoln",
+      "why": "Lincoln, California’s Fighting Zebras",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "maasl.soccer",
+      "slug": "menlo-atherton",
+      "why": "an adult women’s league",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "bhs_girlssoccer",
+      "slug": "burlingame",
+      "why": "Brusly High’s, Louisiana, or another BHS: nothing places it at Burlingame",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "spartagirlssoccer",
+      "slug": "seaside",
+      "why": "\"SHS Girls Soccer\", Spartans, but no city and nothing about Seaside",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "grizzlies_girlssoccer",
+      "slug": "pajaro-valley",
+      "why": "Godinez High’s",
+      "checkedOn": "2026-12-25"
     }
   ]
 }
