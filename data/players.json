@@ -44,7 +44,7 @@
     "players": 18215,
     "review": 108,
     "stintConflicts": 257,
-    "stints": 21437,
+    "stints": 21438,
     "withCareer": 11087
   },
   "notes": [
@@ -912672,7 +912672,7 @@
           "grade": 10,
           "height": null,
           "jersey": null,
-          "level": "jv",
+          "level": "varsity",
           "name": "Colette von Klemperer",
           "observations": [
             {
@@ -912686,12 +912686,6 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://www.losgatosathletics.org/sport/RefreshRosterAthleteStyle2ViewComponent/139303?schoolYear=2026-2027"
-            },
-            {
-              "grade": 10,
-              "name": "Colette von Klemperer",
-              "src": "school-jv-roster",
-              "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             },
             {
               "name": "C. von Klemperer",
@@ -912720,6 +912714,27 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/los-gatos/los-gatos-wildcats/athletes/colette-von-klemperer/?careerid=8gjfhu3tm3nee"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "los-gatos"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Colette von Klemperer",
+          "observations": [
+            {
+              "grade": 10,
+              "name": "Colette von Klemperer",
+              "src": "school-jv-roster",
+              "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster"
             }
           ],
           "positions": [],
