@@ -96,7 +96,9 @@ describe('the club rankings', () => {
   it('put each club where club-places.json does, and one with no spot in its state', () => {
     for (const c of everyone) {
       const spot = spots.get(c.slug);
-      expect(c.state, c.slug).toBe(spot?.state ?? registry.get(c.slug)!.state ?? null);
+      // The registry has a Canadian club's country, not its province: without a spot, no state is known.
+      const own = registry.get(c.slug)!.state ?? null;
+      expect(c.state, c.slug).toBe(spot?.state ?? (own === CANADA ? null : own));
       if (!spot) {
         expect([c.at, c.precision], c.slug).toEqual([null, c.state === null ? 'none' : 'state']);
         continue;
@@ -111,8 +113,11 @@ describe('the club rankings', () => {
   it('rank Canada’s clubs in the one list with the states’, each in its province, and England’s touring squad in none (§79)', () => {
     const canadian = everyone.filter((c) => registry.get(c.slug)!.state === CANADA);
     expect(canadian.length).toBeGreaterThan(0);
-    for (const c of canadian) expect(Object.keys(PROVINCE_NAMES), c.slug).toContain(c.state);
-    expect(everyone.filter((c) => c.state !== null && c.state in PROVINCE_NAMES)).toEqual(canadian);
+    for (const c of canadian) {
+      if (spots.has(c.slug)) expect(Object.keys(PROVINCE_NAMES), c.slug).toContain(c.state);
+      else expect([c.state, c.place], c.slug).toEqual([null, registry.get(c.slug)!.region ?? CANADA]);
+    }
+    expect(everyone.filter((c) => c.state !== null && c.state in PROVINCE_NAMES)).toEqual(canadian.filter((c) => spots.has(c.slug)));
     expect(everyone.map((c) => c.slug)).not.toContain('red-lions');
   });
 
