@@ -11,7 +11,7 @@ import type { RatedGame } from '../../../src/ingest/club-rating/games';
 import { makeResolver, matchText } from '../../../src/ingest/club-rating/identity';
 import { DEFAULT_PARAMS, type RatingParams } from '../../../src/ingest/club-rating/params';
 import { deepestFirst, depthOf, expectedBest, type Showing } from '../../../src/ingest/club-rating/depth';
-import { drawRanks, quantile, seededRandom } from '../../../src/ingest/club-rating/rank-draws';
+import { drawRatings, quantile, ranksIn, seededRandom } from '../../../src/ingest/club-rating/rank-draws';
 import { fitSeason, priorFrom, type Fit } from '../../../src/ingest/club-rating/fit';
 import { forecastGames, gameOdds, predictStrength } from '../../../src/ingest/club-rating/forecast';
 import { gameWeight, sideOf } from '../../../src/ingest/club-rating/sides';
@@ -315,7 +315,7 @@ describe('the fit', () => {
   it('ranks clubs in draws when a kind of game weighs nothing', () => {
     const games = [game('ss', 'Alpha', 'Bravo', 2, 0), game('nit', 'Alpha', 'Bravo', 0, 5, 'indoor')];
     const rankable = { u14: new Set<string>(), u16: new Set(['alpha', 'bravo']), u19: new Set<string>() };
-    const ranks = drawRanks(games, resolver, noPriors, rankable, 50, 7, { ...DEFAULT_PARAMS, indoorWeight: 0 }).u16;
+    const ranks = ranksIn(drawRatings(games, resolver, noPriors, rankable, 50, 7, { ...DEFAULT_PARAMS, indoorWeight: 0 })).u16;
     expect(ranks.get('alpha')).toHaveLength(50);
     // The indoor loss is left out, so the club that won outdoors is first in most draws.
     expect(ranks.get('alpha')!.filter((r) => r === 1).length).toBeGreaterThan(25);
@@ -530,8 +530,8 @@ describe('the rank draws and the win odds', () => {
   const next = (a: string, b: string, role: RatedGame['role'] = 'championship') => game('ncc', a, b, 0, 0, role);
 
   it('are the same for the same seed, and rank every club in every draw', () => {
-    const a = drawRanks(games, resolver, noPriors, rankable, 20, 7);
-    const b = drawRanks(games, resolver, noPriors, rankable, 20, 7);
+    const a = ranksIn(drawRatings(games, resolver, noPriors, rankable, 20, 7));
+    const b = ranksIn(drawRatings(games, resolver, noPriors, rankable, 20, 7));
     expect([...a.u16]).toEqual([...b.u16]);
     expect([...a.u16.keys()].sort()).toEqual([...all]);
     for (const ranks of a.u16.values()) expect(ranks).toHaveLength(20);
@@ -546,7 +546,7 @@ describe('the rank draws and the win odds', () => {
       [[...games, game('rcc', 'Alpha', 'Delta', 1, 0, 'championship'), game('rcc', 'Charlie', 'Delta', 1, 0, 'championship')], 'both have played'],
     ] as const) {
       const [f] = forecastGames(soFar, [next('Alpha', 'Charlie')], resolver, priors);
-      const ranks = drawRanks(soFar, resolver, priors, pair, 4000, 3).u16.get('alpha')!;
+      const ranks = ranksIn(drawRatings(soFar, resolver, priors, pair, 4000, 3)).u16.get('alpha')!;
       const above = ranks.filter((r) => r === 1).length / ranks.length;
       // With no luck of its own and no draws, a game's odds are the chance one strength is above the other.
       const strengthOnly = { ...DEFAULT_PARAMS, gameVar: { outdoor: 0, indoor: 0, festival: 0, small: 0 }, drawMargin: 0 };

@@ -67,11 +67,12 @@ describe('the list', () => {
       for (const [, view, cells] of lines) {
         const s = c.views[view as 'overall'];
         const [rank, likely, goals, last] = [...cells!.matchAll(/<td>([^<]*)<\/td>/g)].map((m) => m[1]);
-        expect(rank, `${r.slug} ${view}`).toBe(s ? String(s.rank) : '—');
-        expect(likely, `${r.slug} ${view}`).toBe(s ? (s.range[0] === s.range[1] ? `${s.range[0]}` : s.range.join('–')) : '—');
+        // An empty cell is the no-value dash, written by the stylesheet.
+        expect(rank, `${r.slug} ${view}`).toBe(s ? String(s.rank) : '');
+        expect(likely, `${r.slug} ${view}`).toBe(s ? (s.range[0] === s.range[1] ? `${s.range[0]}` : s.range.join('–')) : '');
         // Goals are an age group's alone.
-        expect(goals === '—', `${r.slug} ${view}`).toBe(!s || view === 'overall' || view === 'hs');
-        expect(last, `${r.slug} ${view}`).toBe(s?.last ? String(s.last) : '—');
+        expect(goals === '', `${r.slug} ${view}`).toBe(!s || view === 'overall' || view === 'hs');
+        expect(last, `${r.slug} ${view}`).toBe(s?.last ? String(s.last) : '');
       }
     }
   });
@@ -83,13 +84,14 @@ describe('the list', () => {
     for (const r of waiting) {
       const c = file.waiting[r.index - file.clubs.length]!;
       expect(r.unplaced, r.slug).toBe(true);
-      expect(summary(r), r.slug).toMatch(/^— /);
+      expect(r.html, r.slug).toMatch(/^<details name="club"><summary class="sx-rk-row"><span class="sx-rk-no"><span><\/span>/);
       expect(summary(r), r.slug).toContain(`${c.name} ${c.place} `);
       expect(summary(r), r.slug).toMatch(/ \d+(st|nd|rd|th)( at U-1[469])? last season$/);
+      // Last season's places alone, and no table for one: the line above it says that one.
       const lines = [...r.html.matchAll(/<tr data-v="(\w+)"[^>]*>([^]*?)<\/tr>/g)];
-      expect(lines.map(([, view, cells]) => [view, ...[...cells!.matchAll(/<td>([^<]*)<\/td>/g)].map((m) => m[1])]), r.slug).toEqual(
-        (['overall', 'hs', 'u14', 'u16', 'u19'] as const).map((view) => [view, '—', '—', '—', c.last[view] ? String(c.last[view]) : '—']),
-      );
+      const had = (['overall', 'hs', 'u14', 'u16', 'u19'] as const).flatMap((view) => (c.last[view] ? [[view, String(c.last[view])]] : []));
+      expect(lines.map(([, view, cells]) => [view, ...[...cells!.matchAll(/<td>([^<]*)<\/td>/g)].map((m) => m[1])]), r.slug).toEqual(had.length > 1 ? had : []);
+      expect(r.html.includes('<table>'), r.slug).toBe(had.length > 1);
       expect(textOf(r.html), r.slug).toContain('Not ranked yet this season: ');
     }
   });
@@ -99,6 +101,7 @@ describe('the list', () => {
       // A waiting club's next tournament is the club page's, tested there.
       const links = [...r.html.replace(/<p>Next: [^]*?<\/p>/, '').matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]!);
       const { near } = clubs[r.index]!;
+      expect(!near || r.html.includes('Nearest in the list: '), r.slug).toBe(true);
       const members = getNationalClubs().clubs.find((c) => c.slug === r.slug)!.joint?.members ?? [];
       const pages = [...members, r.slug].flatMap((slug) => (hasNationalClubPage(slug) ? [clubPagePath(slug)] : []));
       expect(links, r.slug).toEqual([...pages, ...(near ? [`#c-${near.slug}`] : [])]);
@@ -128,6 +131,9 @@ describe('the page', () => {
     expect([...html.matchAll(/<h([1-6])[^>]*>/g)].map((m) => m[1])).toEqual(['1', '2', '2', '2']);
     expect(textOf(html)).toContain('Club rankings');
     expect(html.indexOf('id="how-to-read"')).toBeGreaterThan(html.lastIndexOf('</details>'));
+    // A hundred and more rows down: the title has a link there.
+    expect(html.indexOf('href="#how-to-read"')).toBeLessThan(html.indexOf('data-rk="tabs"'));
+    expect(html.indexOf('href="#how-to-read"')).toBeGreaterThan(html.indexOf('<h1'));
   });
 
   it('is provisional while no championship has been played', () => {
@@ -152,16 +158,12 @@ describe('the page', () => {
     expect(others.sort((a, b) => a[0]! - b[0]!)).toEqual(clubs.flatMap((c, i) => (c.also ?? []).map((spot) => [i, ...spot.at])));
   });
 
-  it('has a state to choose for each state of a club, with its count, California first', () => {
+  it('has a state to choose for each state of a club, with the number of rows it has, California first', () => {
     const options = [...part('state', 'select')!.matchAll(/<option value="([A-Z]*)"[^>]*>([^<]*)<\/option>/g)].map((m) => [m[1]!, decodeEntities(m[2]!)]);
     const states = clubs.flatMap((c) => c.state ?? []);
     expect(options.slice(0, 2).map((o) => o[0])).toEqual(['', 'CA']);
     expect(options.slice(1).map((o) => o[0]).sort()).toEqual([...new Set(states)].sort());
-    // A club that is waiting is not counted.
-    for (const [code, label] of options.slice(1)) {
-      const ranked = file.clubs.filter((c) => c.state === code).length;
-      expect(label).toBe(`${US_STATES[code!]!.name}${ranked ? ` (${ranked})` : ''}`);
-    }
+    for (const [code, label] of options.slice(1)) expect(label).toBe(`${US_STATES[code!]!.name} (${states.filter((s) => s === code).length})`);
     const names = options.slice(2).map((o) => o[1]!);
     expect(names).toEqual([...names].sort());
   });

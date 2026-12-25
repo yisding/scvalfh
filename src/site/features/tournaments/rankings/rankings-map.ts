@@ -1,8 +1,8 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
-import { LARGER, fit, frameOf, placeNames, spread, type Box, type Line, type Mark, type View } from './map-layout';
-import { cells, sentence, type PageRankings } from './rankings-view';
+import { LARGER, fit, frameOf, meet, outside, placeNames, pressed, spread, type Box, type Line, type Mark, type Name, type View } from './map-layout';
+import { cells, order, sentence, type PageRankings } from './rankings-view';
 
 /**
  * The map of /rankings once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
@@ -43,6 +43,8 @@ export interface MapEvents {
   club: (i: number) => void;
   /** A state was pressed; '' for the water around the one shown. */
   state: (code: string) => void;
+  /** The open club's name was pressed, where its row may be out of sight: on a phone, in a state. */
+  see: () => void;
 }
 
 export interface RankingsMap {
@@ -66,12 +68,13 @@ interface DrawnMark extends Mark {
 }
 
 const COUNTRY: Box = [8, 6, 962, 600];
-/** A tally button's height, and California's place for its own: over Nevada, in map units. */
-const ROW = 26;
+/** A tally button's height at the browser's own text size, and California's place for its own: over Nevada, in map units. */
+const ROW = 25;
 const NEVADA = [120, 268] as const;
 /** Where the tally's column starts when the map reaches under it: level with New England's coast, in map units. */
 const COAST = 227;
-/** How wide the tally's column is where it has the states' names. */
+/** How wide the tally's column is with the states' codes, and with their names, at that text size. */
+const CODES = 66;
 const NAMES = 152;
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -96,6 +99,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   const svg = part<SVGSVGElement>('map');
   const geo = part<SVGGElement>('geo');
   const [back, big, hint] = [part('back'), part('big'), part('hint')];
+  /** The open club's name as a button. */
+  const see = document.createElement('button');
   const tally = [...part('tally').children] as HTMLButtonElement[];
   const shapes = [...geo.children] as SVGUseElement[];
   const homes = new Set(clubs.map((c) => c.state));
@@ -138,8 +143,14 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   let view: View = { k: 1, x: 0, y: 0 };
   let W = 0;
   let H = 0;
+  /** How much larger than the browser's own the reader's text is: the words and the tally on the stage grow with it. */
+  let rem = 1;
   /** The top of the tally's column. */
   let shelf = 0;
+  /** What was drawn last that a press may mean: the discs, the names, the words. */
+  let discs: DrawnMark[] = [];
+  let names: Name[] = [];
+  let words: Box[] = [];
   /** The stage was closed when it was last measured. */
   let stale = false;
   let hover = -1;
@@ -155,8 +166,11 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (stale) return;
     W = stage.clientWidth;
     H = stage.clientHeight;
+    rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
     const desk = wide.matches;
     const tight = W < 760;
+    /** Under the words, which have half the stage at the most. */
+    const under = (lines: number) => Math.min(H / 2, lines * rem);
     let beside = false;
     if (now.state) {
       const home = states[now.state]!.box;
@@ -164,23 +178,27 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       const towns = marks.flatMap((m) => (m.spot && m.at && clubs[m.club]!.state === now.state && (m.i < clubs.length || inside(m.at)) ? [m.at] : []));
       const box = frameOf(home, towns);
       const gutter = desk ? parseFloat(getComputedStyle(part('say')).left) : 16;
-      const under = fit(box, W, H, desk ? [gutter, 118, 24, 16] : [16, 84, 16, 14]);
-      const right = fit(box, W, H, desk ? [gutter + 150, 20, 24, 16] : [128, 10, 12, 10]);
-      beside = right.k > under.k * 1.08;
-      view = beside ? right : under;
+      const below = fit(box, W, H, desk ? [gutter, under(118), 24, 16] : [16, under(84), 16, 14]);
+      const right = fit(box, W, H, desk ? [gutter + 150 * rem, 20, 24, 16] : [128 * rem, 10, 12, 10]);
+      beside = right.k > below.k * 1.08;
+      view = beside ? right : below;
     } else {
-      view = fit(COUNTRY, W, H, desk ? [8, 84, tight ? 70 : 92, 4] : [2, W > 600 ? 8 : 12, 66, 2]);
+      view = fit(COUNTRY, W, H, desk ? [8, under(84), (tight ? 70 : 92) * rem, 4] : [2, W > 600 ? 8 : 12, CODES * rem, 2]);
     }
     stage.toggleAttribute('data-side', beside);
     geo.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
-    geo.style.strokeWidth = String(1 / view.k);
+    geo.style.setProperty('--sx-rk-k', String(view.k));
 
     // Between a phone and a desktop New England reaches under the names: the seven of a phone go below its coast.
-    const covered = !desk && !tight && view.x + COUNTRY[2] * view.k > W - NAMES;
-    const column = tally.filter((b) => b.dataset.s !== 'CA' && (!(tight || covered) || b.dataset.phone !== undefined));
+    const covered = !desk && !tight && view.x + COUNTRY[2] * view.k > W - NAMES * rem;
+    const row = ROW * rem;
+    /** How many buttons the stage is tall enough for. A low window has the seven too, or the southern ones of them. */
+    const fits = Math.max(1, Math.floor((H - 6) / row));
+    const few = tight || covered || fits < 12;
+    const column = tally.filter((b) => b.dataset.s !== 'CA' && (!few || b.dataset.phone !== undefined)).slice(-fits);
     const low = desk || covered;
-    shelf = low ? Math.min(view.y + COAST * view.k, H - column.length * ROW - 4) : 4;
-    const step = low ? Math.max(24, Math.min(34, (H - shelf - 4) / column.length)) : Math.min(40, (H - 6) / column.length);
+    shelf = low ? Math.min(view.y + COAST * view.k, H - column.length * row - 4) : 4;
+    const step = Math.min(row + (low ? 8 : 14), (H - shelf - 2) / column.length);
     for (const b of tally) {
       const j = column.indexOf(b);
       const west = b.dataset.s === 'CA';
@@ -198,7 +216,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     /** Room for names on the country: a phone has not. */
     const roomy = W >= 600;
     const place = (i: number) => clubs[i]!.views[now.view];
-    const order = new Map(ranked.map((i, j) => [i, j]));
+    const at = new Map(ranked.map((i, j) => [i, j]));
     const listed = new Set([...ranked, ...rest, ...waiting]);
     const range = sel >= 0 ? place(sel)?.range : undefined;
     const within = (i: number): boolean => {
@@ -206,29 +224,34 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       return range !== undefined && rank !== undefined && rank >= range[0] && rank <= range[1];
     };
     /** Passed by the scroll, or on the screen. */
-    const reached = (i: number): boolean => seen.rest || (order.get(i) ?? Infinity) <= seen.to;
-    const current = hover >= 0 ? hover : sel >= 0 ? sel : roomy || state || seen.rest ? -1 : (ranked[seen.from] ?? -1);
+    const reached = (i: number): boolean => seen.rest || (at.get(i) ?? Infinity) <= seen.to;
+    /** The club with the larger mark when none is pointed at. */
+    const main = sel >= 0 ? sel : roomy || state || seen.rest ? -1 : (ranked[seen.from] ?? -1);
+    const current = hover >= 0 ? hover : main;
     const others = range ? ranked.filter(within).length : 0;
     const numbers = others <= (roomy ? 20 : 9);
     /** Without a place, and on the screen, or found. */
     const rings = new Set(now.searching && listed.size <= 20 ? [...rest, ...waiting] : !state && seen.rest ? rest.slice(seen.from, seen.to + 1) : []);
 
     // The words first: marks and names keep clear of them.
-    const words = wordsOf(now, range && desk && !state && others > 1 ? (numbers ? 'numbers' : 'dots') : null);
-    say(big, words[0]);
-    say(hint, words[1]);
+    const [name, line] = wordsOf(now, range && desk && !state && others > 1 ? (numbers ? 'numbers' : 'dots') : null);
+    const button = sel >= 0 && state !== '' && !desk;
+    if (button !== see.isConnected) big.replaceChildren(...(button ? [see] : []));
+    say(button ? see : big, name);
+    say(hint, line);
     const o = stage.getBoundingClientRect();
-    const taken: Box[] = [back, big, hint].filter((e) => !e.hidden && e.textContent).map((e) => {
+    words = [back, big, hint].filter((e) => !e.hidden && e.textContent).map((e) => {
       const text = document.createRange();
       text.selectNodeContents(e);
       const b = text.getBoundingClientRect();
       return [b.left - o.left - 6, b.top - o.top - 4, b.right - o.left + 8, b.bottom - o.top + 4];
     });
+    const taken = [...words];
 
-    const discs: DrawnMark[] = [];
+    discs = [];
     for (const m of marks) {
       const i = m.club;
-      const j = order.get(i);
+      const j = at.get(i);
       const other = m.i >= clubs.length;
       const has = !other && place(i) !== undefined;
       const solid = has && (range ? within(i) : j !== undefined && (state !== '' || reached(i)));
@@ -255,41 +278,60 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     }
 
     const tight = W < 760;
-    const right = state ? W - 6 : tight ? W - 66 : W - 8;
+    const right = state ? W - 6 : tight ? W - CODES * rem : W - 8;
     /** Whose name has the first choice of room: by rank, then last season's best, then the rest. */
     const turn = new Map([...ranked, ...waiting, ...rest].map((i, n) => [i, n]));
     discs.sort((a, b) => turn.get(a.club)! - turn.get(b.club)! || a.i - b.i);
     // Any of them may be the larger one, where it stands.
     const bounds: Box = [2 + LARGER, (state ? 8 : 2) + LARGER, (state || tight ? right : view.x + COUNTRY[2] * view.k + 40) - LARGER, H - 2 - LARGER];
-    spread(discs, bounds, state || tight ? taken : [...taken, [W - NAMES - LARGER, shelf - LARGER, W, H]]);
-    // Only now, or every mark near it would move under the pointer.
+    spread(discs, bounds, state || tight ? taken : [...taken, [W - NAMES * rem - LARGER, shelf - LARGER, W, H]]);
+    for (const b of tally) {
+      const box: Box = [b.offsetLeft - 6, b.offsetTop - 2, b.offsetLeft + b.offsetWidth, b.offsetTop + b.offsetHeight + 2];
+      // Words in a large type may reach down to California's.
+      const clear = !words.some((w) => meet(w, box));
+      b.style.visibility = clear ? '' : 'hidden';
+      if (!b.hidden && clear) taken.push(box);
+    }
+    if (!state) {
+      for (const m of marks) if (m.spot && !m.on && at.has(m.club) && reached(m.club)) taken.push([m.tx - 4, m.ty - 4, m.tx + 4, m.ty + 4]);
+    }
+    /** The names with one club's first, by its larger mark. */
+    const lay = (club: number) => {
+      const first = club >= 0 && marks[club]!.on ? marks[club]! : null;
+      // The country on a phone names one club at most, and none when one is open: the headline names it.
+      const one = !roomy && !state;
+      const named = one ? (first && sel < 0 ? [first] : []) : first ? [first, ...discs.filter((m) => m !== first)] : discs;
+      if (first) first.r += LARGER;
+      const laid = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : state ? 56 : 0 });
+      if (first) first.r -= LARGER;
+      return { ...laid, first };
+    };
+    // A club that is pointed at and has its name keeps it where it is, under the pointer: only one without is named first.
+    let laid = lay(main);
+    if (hover >= 0 && !laid.names.some((n) => marks[n.i]!.club === hover)) laid = lay(hover);
+    names = laid.names;
+
+    // Larger only now, or every mark near it would move under the pointer.
     if (current >= 0) marks[current]!.r += LARGER;
     for (const m of marks) {
       face(m.g, 'sx-rk-mk', !m.spot && 'sq', m.club === current && (m.i === current || !place(current)) && 'cur', !m.on && 'off', !m.g.textContent && 'empty');
       m.g.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`;
       (m.g.firstElementChild as SVGElement).style.transform = `scale(${m.on ? m.r : 2})`;
+      // A hollow dot that a name lies on would look like a letter of it.
+      if (m.dot && !m.on && m.dot.getAttribute('class') !== 'on' && names.some((n) => outside(n.box, m.tx, m.ty) < 3)) face(m.dot, 'none');
     }
 
-    for (const b of tally) {
-      if (!b.hidden) taken.push([b.offsetLeft - 6, b.offsetTop - 2, b.offsetLeft + b.offsetWidth, b.offsetTop + b.offsetHeight + 2]);
-    }
-    if (!state) {
-      for (const m of marks) if (m.spot && !m.on && order.has(m.club) && reached(m.club)) taken.push([m.tx - 4, m.ty - 4, m.tx + 4, m.ty + 4]);
-    }
-    const first = current >= 0 && marks[current]!.on ? marks[current]! : null;
-    // The country on a phone names one club at most, and none when one is open: the headline names it.
-    const one = !roomy && !state;
-    const named = one ? (first && sel < 0 ? [first] : []) : first ? [first, ...discs.filter((m) => m !== first)] : discs;
-    const { names, lines } = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : state ? 56 : 0 });
     const draws = (all: readonly Line[], name: string) => all.map(([x1, y1, x2, y2]) => svgOf('line', { x1, y1, x2, y2, class: name }));
     // A joint squad's towns, joined.
     const joint = discs.filter((m) => m.i >= clubs.length && marks[m.club]!.on).map((m): Line => [marks[m.club]!.x, marks[m.club]!.y, m.x, m.y]);
-    part('lines').replaceChildren(...draws(joint, 'joint'), ...draws(lines, ''));
-    part('names').replaceChildren(...names.map((n) => svgOf('text', { x: n.x, y: n.y, class: n.i === first?.i ? 'cur' : '' }, marks[n.i]!.name)));
+    part('lines').replaceChildren(...draws(joint, 'joint'), ...draws(laid.lines, ''));
+    part('names').replaceChildren(
+      ...names.map((n) => svgOf('text', { x: n.x, y: n.y, class: n.i === laid.first?.i ? 'cur' : marks[n.i]!.club === hover ? 'lit' : '' }, marks[n.i]!.name)),
+    );
 
     for (const s of shapes) {
       const code = s.dataset.s!;
-      const held = first !== null && !first.spot && clubs[first.club]!.state === code;
+      const held = current >= 0 && marks[current]!.on && !marks[current]!.spot && clubs[current]!.state === code;
       face(s, homes.has(code) && 'has', (code === state || code === hoverState || held) && 'on');
     }
     for (const b of tally) {
@@ -316,9 +358,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     /** A state's line in this view, chosen or pointed at. */
     const line = (code: string): string => {
       if (!homes.has(code)) return noClub(name(code));
-      const home = clubs.filter((c) => c.state === code && !c.last);
-      const places = home.flatMap((c) => c.views[v]?.rank ?? []);
-      return stateLine(v, places.length, home.length - places.length, Math.min(...places));
+      const home = order(page, v, { state: code });
+      return stateLine(v, home.ranked.length, home.rest.length + home.waiting.length, clubs[home.ranked[0]!]?.views[v]!.rank ?? 0);
     };
     if (note) return [note, ''];
     if (sel >= 0) {
@@ -328,7 +369,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     }
     if (state) return [name(state), [line(state), bestWaiting(page, v, state)].filter(Boolean).join('. ')];
     if (searching) return [`${ranked.length + rest.length + waiting.length} found`, ''];
-    const words = nationalWords({
+    const all = nationalWords({
       view: v,
       seen: ranked.slice(0, seen.to + 1).map((i) => (clubs[i]!.state === null ? '' : name(clubs[i]!.state!))),
       all: ranked.length,
@@ -336,25 +377,20 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       wide: wide.matches,
       rest: seen.rest ? rest.length : 0,
     });
-    if (hoverState) words[1] = homes.has(hoverState) ? `${name(hoverState)}: ${line(hoverState)}` : line(hoverState);
-    return words;
+    if (hoverState) all[1] = homes.has(hoverState) ? `${name(hoverState)}: ${line(hoverState)}` : line(hoverState);
+    return all;
   }
 
-  /** What is under the pointer: a club, or -1, and a state, or ''. A finger can press only a disc, a mouse any dot. */
+  /**
+   * What is under the pointer: a club, or -1, and a state, or ''. A finger can press a disc or a name, a mouse any dot too.
+   * The words over a state are the state's: a press on them does not leave it for a neighbor or the water beneath.
+   */
   function under(e: MouseEvent): [club: number, state: string] {
     const o = stage.getBoundingClientRect();
-    let club = -1;
-    let best = Infinity;
-    for (const m of marks) {
-      if (!m.on && !(mouse && m.dot && m.dot.getAttribute('class') !== 'none')) continue;
-      const d = Math.hypot(m.x + o.left - e.clientX, m.y + o.top - e.clientY);
-      // A disc wins over a dot as near.
-      const rank = m.on ? d - 6 : d;
-      if (d <= (m.on ? m.r + (mouse ? 2 : 6) : 7) && rank < best) {
-        club = m.club;
-        best = rank;
-      }
-    }
+    const [x, y] = [e.clientX - o.left, e.clientY - o.top];
+    const dots = mouse ? marks.filter((m) => !m.on && m.dot && m.dot.getAttribute('class') !== 'none').map((m) => ({ ...m, r: 4 })) : [];
+    const club = marks[pressed(x, y, [...discs, ...dots], names, mouse ? 3 : 6)]?.club ?? -1;
+    if (st?.state && words.some((b) => outside(b, x, y) === 0)) return [club, st.state];
     const shape = document.elementsFromPoint(e.clientX, e.clientY).find((s) => geo.contains(s)) as SVGElement | undefined;
     return [club, shape?.dataset.s ?? ''];
   }
@@ -408,6 +444,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (e.pointerType === 'mouse') point(rows.findIndex((row) => row.contains(e.target as Node)), '');
   });
   listen(part('list'), 'pointerleave', () => point(-1, ''));
+  see.type = 'button';
+  listen(see, 'click', on.see);
   listen(part('tally'), 'click', (e) => {
     const b = (e.target as Element).closest('button');
     if (b) on.state(b.dataset.s!);

@@ -31,11 +31,12 @@ Every line is a gate, not an aspiration; §10.9 lists which ones CI enforces.
    loss, loss, loss, loss, loss."* A score announces *"Saint Francis 7, Homestead 0, final."*
    `⊘` and `↻` are `aria-hidden` with the written label beside them. The em dash for a missing
    score is `aria-hidden` with the visually hidden words *"score not reported."* Bars are
-   `aria-hidden`; the numeral is the value.
+   `aria-hidden`; the numeral is the value. On `/rankings` the dash and its words are the stylesheet's
+   (`content: "—" / "not ranked"` on an empty cell): in the markup of a thousand cells they would weigh 15 KB.
 7. **Touch.** 44×44 minimum with **no overlapping hit areas** — the standings row is a 60px
    block-level `<a>` whose target is exactly the row (WCAG 2.5.8). Game rows 68px, chip links
    40px with 8px gaps, tab items 78×56. Bottom bar respects `env(safe-area-inset-bottom)`.
-   One exception: the states' buttons on the map of /rankings are 26px high (§78.9).
+   One exception: the states' buttons on the map of /rankings are 25px high (§78.9).
 8. **Zoom & reflow — 400%, not 200%.** No horizontal page scroll at 400px **or at 320px**.
    **400% zoom at 320px reflows to one column with no loss of content and no scrollable data
    table** — which is the actual reason the phone standings table is two lines of four columns

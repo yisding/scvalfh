@@ -244,6 +244,14 @@ describe('the club rankings’ map (DESIGN §78)', () => {
     }
   });
 
+  it('draws a dot or its ring in no other colour: the band’s line colour is under 3:1 on a state', () => {
+    for (const tokens of MODES) expect(ratio(tokens, '--sx-band-line', '--sx-band-3')).toBeLessThan(MARK_FLOOR);
+    const rules = [...CSS.matchAll(/^.*\[data-rk="dots"\][^{]*\{([^}]*)\}/gm)].flatMap((m) => [...m[1]!.matchAll(/(?:fill|stroke): var\((--sx-[\w-]+)\)/g)].map((v) => v[1]!));
+    expect(rules.length).toBeGreaterThan(5);
+    // The band itself and a state's plain ground are the inside of a ring and the line round a solid dot.
+    expect(new Set(rules)).toEqual(new Set(['--sx-band-text', '--sx-band-muted', '--sx-band', '--sx-band-3']));
+  });
+
   it('muted text is under AA on the chosen state, so none is set there', () => {
     for (const tokens of MODES) expect(ratio(tokens, '--sx-band-muted', '--sx-band-land')).toBeLessThan(AA);
   });

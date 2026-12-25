@@ -74,13 +74,13 @@ function linksOf(club: RankingsClub | WaitingClub, { members }: PageClub) {
   };
 }
 
-/** The states with a club of the page, and how many have a rank this season: California, then the others A to Z. */
+/** The states with a club of the page, and how many it lists of each: California, then the others A to Z. */
 function StateOptions({ clubs }: { clubs: readonly PageClub[] }) {
   const count = new Map<string, number>();
-  for (const { state, last } of clubs) if (state) count.set(state, (count.get(state) ?? 0) + (last ? 0 : 1));
+  for (const { state } of clubs) if (state) count.set(state, (count.get(state) ?? 0) + 1);
   const option = (code: string) => (
     <option key={code} value={code}>
-      {`${US_STATES[code]!.name}${count.get(code) ? ` (${count.get(code)})` : ''}`}
+      {`${US_STATES[code]!.name} (${count.get(code) ?? 0})`}
     </option>
   );
   const others = [...count.keys()].filter((code) => code !== HOME).sort((a, b) => compareNames(US_STATES[a]!.name, US_STATES[b]!.name));
@@ -151,7 +151,7 @@ export function RankingsPage() {
   const page: PageRankings = { clubs, counts: file.counts, championships: file.championships, states: US_STATES };
   const { ranked, rest, waiting } = order(page, VIEW);
   const listed = [...file.clubs, ...file.waiting];
-  const bySlug = new Map(file.clubs.map((c) => [c.slug, c]));
+  const bySlug = new Map(listed.map((c) => [c.slug, c]));
   const row = (i: number) => {
     const club = listed[i]!;
     return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!)} />;
@@ -163,12 +163,15 @@ export function RankingsPage() {
       <p className="sr-only" role="status" data-rk="live" />
       <div className="sx-rk-land" data-rk="land">
         <div className="sx-rk-title">
-          <h1>{TITLE}</h1>
+          <h1>{TITLE}</h1>{' '}
+          <a href="#how-to-read" className="sx-print-hide">
+            How to read it
+          </a>
           <p>
             {counted} <span className="whitespace-nowrap">{until}</span> {provisional}
           </p>
         </div>
-        <div className="sx-rk-stick sx-print-hide">
+        <div className="sx-rk-stick">
           <div className="sx-rk-tabs sx-js-only" data-rk="tabs" role="group" aria-label="Rank by">
             {VIEWS.flatMap((view, i) => [
               i > 0 ? ' ' : null,

@@ -2,11 +2,11 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 import { monthDay } from '../../../../core/dates';
-import { EM_DASH, plural } from '../../../../core/words';
+import { plural } from '../../../../core/words';
 import type { ClubRankings, RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { LABEL } from './map-words';
 import { notes, waitingStand } from './rankings-notes';
-import { VIEWS, cells, goals, rankText, sentence, span, standing, tags, track, type PageRankings, type PageStanding } from './rankings-view';
+import { GOALS, VIEWS, cells, goals, rankText, sentence, span, standing, tags, track, type PageClub, type PageRankings, type PageStanding } from './rankings-view';
 
 /**
  * One club of /rankings (DESIGN §78), as the server writes it: its Overall row, which opens on where it stands at every age
@@ -14,22 +14,56 @@ import { VIEWS, cells, goals, rankText, sentence, span, standing, tags, track, t
  * here; the open part's table is the same in every view. A waiting club (`data-wait`), ranked last season and not yet in
  * this one, has last season's place in words where the others have their figures.
  *
- * The figures at the right are read out as one sentence instead (`data-say`).
+ * The figures at the right are read out as one sentence instead (`data-say`). An empty figure is the no-value dash:
+ * app/globals.css writes it, and in the open part's table the words for a screen reader.
  */
 const VIEW: RankingView = 'overall';
 
 /** Last season's rank in a view: with this season's place, or a waiting club's alone. */
-const lastRank = (club: RankingsClub | WaitingClub, view: RankingView) => ('games' in club ? club.last[view] : club.views[view]?.last) ?? EM_DASH;
+const lastRank = (club: RankingsClub | WaitingClub, view: RankingView) => ('games' in club ? club.last[view] : club.views[view]?.last) ?? undefined;
 
-function ViewLine({ view, s, last }: { view: RankingView; s: PageStanding | undefined; last: number | string }) {
+function ViewLine({ view, s, last }: { view: RankingView; s: PageStanding | undefined; last: number | undefined }) {
   return (
     <tr data-v={view} data-on={view === VIEW ? '' : undefined}>
       <th scope="row">{LABEL[view]}</th>
-      <td>{s?.rank ?? EM_DASH}</td>
-      <td>{s ? span(s.range) : EM_DASH}</td>
-      <td>{s?.goals === undefined ? EM_DASH : goals(s.goals)}</td>
+      <td>{s?.rank}</td>
+      <td>{s && span(s.range)}</td>
+      <td>{s?.goals === undefined ? null : goals(s.goals)}</td>
       <td>{last}</td>
     </tr>
+  );
+}
+
+/** Where a club stands in every view. A waiting club's has last season's column alone, and none where its first line says it all. */
+function Standings({ club, views }: { club: RankingsClub | WaitingClub; views: PageClub['views'] }) {
+  const waits = !('games' in club) ? null : VIEWS.filter((view) => club.last[view]);
+  if (waits?.length === 1) return null;
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ages</th>
+          {waits ? null : (
+            <>
+              <th scope="col">Rank</th>
+              <th scope="col">Likely</th>
+              <th scope="col">{GOALS}</th>
+            </>
+          )}
+          <th scope="col">Last season</th>
+        </tr>
+      </thead>
+      <tbody>
+        {waits
+          ? waits.map((view) => (
+              <tr key={view} data-v={view} data-on={view === VIEW ? '' : undefined}>
+                <th scope="row">{LABEL[view]}</th>
+                <td>{lastRank(club, view)}</td>
+              </tr>
+            ))
+          : VIEWS.map((view) => <ViewLine key={view} view={view} s={views[view]} last={lastRank(club, view)} />)}
+      </tbody>
+    </table>
   );
 }
 
@@ -41,8 +75,8 @@ export interface RankingRowProps {
   file: Pick<ClubRankings, 'lastCounts' | 'minGames'>;
   /** Its page's address, or null for a club without one. */
   href: string | null;
-  /** The ranked club nearest to it. */
-  near: RankingsClub | null;
+  /** The club of the list nearest to it. */
+  near: RankingsClub | WaitingClub | null;
   /** The clubs a joint squad is made of, and their pages. */
   jointOf: ReadonlyArray<{ name: string; href: string | null }> | null;
   /** The next tournament of a waiting club, where one is known. */
@@ -81,34 +115,14 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
             {sentence(card, VIEW)}
           </span>{' '}
           <span className="sx-rk-co" aria-hidden="true">
-            {cells(card, VIEW).flatMap((text, i) => [
-              i > 0 ? ' ' : null,
-              <span key={i} data-no={text === null ? '' : undefined}>
-                {text ?? EM_DASH}
-              </span>,
-            ])}
+            {cells(card, VIEW).flatMap((text, i) => [i > 0 ? ' ' : null, <span key={i}>{text}</span>])}
           </span>
         </summary>
         <div className="sx-rk-more">
           <p className="sx-rk-st">
             <b>{stand}</b> <span>{more}</span>
           </p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Ages</th>
-                <th scope="col">Rank</th>
-                <th scope="col">Likely</th>
-                <th scope="col">Goals</th>
-                <th scope="col">Last season</th>
-              </tr>
-            </thead>
-            <tbody>
-              {VIEWS.map((view) => (
-                <ViewLine key={view} view={view} s={card.views[view]} last={lastRank(club, view)} />
-              ))}
-            </tbody>
-          </table>
+          <Standings club={club} views={card.views} />
           {know.length > 0 ? <p>{know.join(' ')}</p> : null}
           {next ? (
             <p>
@@ -146,7 +160,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
               ) : null}{' '}
               {club.near && near ? (
                 <a href={`#c-${club.near.slug}`} data-near={club.near.slug}>
-                  Nearest ranked club: {near.short}, {club.near.miles > 0 ? `about ${plural(club.near.miles, 'mile')}` : club.precision === 'town' && near.precision === 'town' ? 'in the same town' : 'in the same area'}
+                  Nearest in the list: {near.short}, {club.near.miles > 0 ? `about ${plural(club.near.miles, 'mile')}` : club.precision === 'town' && near.precision === 'town' ? 'in the same town' : 'in the same area'}
                 </a>
               ) : null}
             </p>

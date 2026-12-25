@@ -2,8 +2,9 @@
  * Builds a season's national club rating (DESIGN §52): reads the rated events' games
  * (src/domain/club-rating/rated-events.ts) and the national club registry (data/field-hockey/national-clubs.json,
  * DESIGN §56), and writes data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range
- * (DESIGN §73). For the latest season it also writes data/field-hockey/club-rankings.json, what /rankings shows (DESIGN
- * §78), with the clubs' places on the map from data/field-hockey/club-places.json.
+ * (DESIGN §73). For the season /rankings shows it also writes data/field-hockey/club-rankings.json (DESIGN §78), with the
+ * clubs' places on the map from data/field-hockey/club-places.json. A new season takes that file over once it has
+ * MIN_OVERALL_PLACES overall places (src/ingest/club-rating/rankings.ts); until then the finished one stays, and it says so.
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
@@ -28,7 +29,7 @@ import { GAME_ROLES, RATING_AGES, type RatingAge } from '../../src/domain/club-r
 import { readRatedGames, REPO_ROOT, type RatedGame } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
 import { forecastGames } from '../../src/ingest/club-rating/forecast';
-import { buildRankings, PLACES_FILE, rankingsText } from '../../src/ingest/club-rating/rankings';
+import { buildRankings, countOverall, MIN_OVERALL_PLACES, PLACES_FILE, rankingsText, takesOver } from '../../src/ingest/club-rating/rankings';
 import { CLUB_RANKINGS_FILE } from '../../src/store/tournaments/club-rankings';
 
 export const RATING_DIR = 'data/field-hockey/club-rating';
@@ -140,8 +141,13 @@ function main(argv: string[]): void {
   }
   writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
   console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
-  if (target !== latest) return;
 
+  const { season: shown } = JSON.parse(readFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), 'utf8')) as { season: string };
+  const overall = countOverall(rated, games, identity);
+  if (!takesOver(target, overall, shown)) {
+    if (target > shown) console.warn(`build-club-rating: ${CLUB_RANKINGS_FILE} stays at ${shown}: ${overall} clubs have an overall place in ${target}, and /rankings moves on at ${MIN_OVERALL_PLACES} (docs/season-rollover.md)`);
+    return;
+  }
   const places = ClubPlacesFileSchema.parse(JSON.parse(readFileSync(path.join(REPO_ROOT, PLACES_FILE), 'utf8')));
   const rankings = buildRankings(rated, games, identity, places);
   writeFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), rankingsText(rankings));

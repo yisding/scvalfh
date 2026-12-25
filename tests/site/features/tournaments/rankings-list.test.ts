@@ -95,8 +95,9 @@ describe('writing the address', () => {
     expect(write({}, '?age=u14&clubs=2')).toBe('?clubs=2');
   });
 
-  it("keeps a fragment, but not a row's", () => {
-    expect(write({ view: 'hs' }, '#how-to-read')).toBe('?age=hs#how-to-read');
+  it("keeps a fragment, but not the page's own: a row's, or the way to the words below, where a shared address would open", () => {
+    expect(write({ view: 'hs' }, '#main')).toBe('?age=hs#main');
+    expect(write({ state: 'CA' }, '#how-to-read')).toBe('?state=ca');
     expect(write({ sel: HAWKS }, '#c-sf-hawks')).toBe('?club=sf-hawks');
   });
 

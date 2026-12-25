@@ -28,7 +28,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
   const homes = new Set(clubs.map((c) => c.state));
   const ranked = (state: string) => clubs.filter((c) => c.state === state && c.views[VIEW]).length;
   return (
-    <div className="sx-rk-stage" data-rk="stage">
+    <div className="sx-rk-stage sx-print-hide" data-rk="stage">
       <svg className="sx-rk-map" data-rk="map" viewBox="8 6 954 594" aria-hidden="true">
         <g data-rk="geo">
           {Object.keys(states).map((code) => (

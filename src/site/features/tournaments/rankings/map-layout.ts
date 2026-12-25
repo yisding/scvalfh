@@ -30,11 +30,12 @@ export interface Mark {
   spot: boolean;
 }
 
-/** The name of mark `i`: the left end of its baseline. */
+/** The name of mark `i`: the left end of its baseline, and the box it is drawn in with a hair round it. */
 export interface Name {
   i: number;
   x: number;
   y: number;
+  box: Box;
 }
 
 const clamp = (v: number, low: number, high: number): number => Math.max(low, Math.min(high, v));
@@ -132,7 +133,7 @@ export function spread(marks: readonly Mark[], [x0, y0, x1, y1]: Box, taken: rea
 /** Whether a mark was pushed far enough from its town to need a line back to it. */
 const pushed = (m: Mark): boolean => m.spot && Math.hypot(m.tx - m.x, m.ty - m.y) > m.r * 0.8;
 
-const meet = (a: Box, b: Box): boolean => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+export const meet = (a: Box, b: Box): boolean => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
 /** Whether a line passes through a box, tried at 21 points of it. */
 function through([a, b, c, d]: Line, box: Box): boolean {
@@ -178,7 +179,6 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
   const names: Name[] = [];
   const lines: Line[] = [];
   const calls: Line[] = [];
-  const texts: Box[] = [];
   const boxes: Box[] = [...taken, ...marks.map((m): Box => [m.x - m.r - 1, m.y - m.r - 1, m.x + m.r + 1, m.y + m.r + 1])];
   for (const m of marks) {
     if (!pushed(m)) continue;
@@ -189,8 +189,7 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
     b[0] < x0 + 6 || b[2] > x1 - 4 || b[1] < y0 + 4 || b[3] > y1 - 4 || boxes.some((z) => meet(b, z)) || calls.some((l) => through(l, b));
   const put = (m: Mark, x: number, y: number, w: number, h: number): void => {
     boxes.push([x - 3, y - 2, x + w + 3, y + h + 2]);
-    texts.push([x - 2, y - 1, x + w + 2, y + h + 1]);
-    names.push({ i: m.i, x, y: y + h * 0.82 });
+    names.push({ i: m.i, x, y: y + h * 0.82, box: [x - 2, y - 1, x + w + 2, y + h + 1] });
   };
 
   /** Tries lines out from a mark, shortest first and leftmost first: the first that meets nothing takes the name. */
@@ -208,7 +207,7 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
         const line: Line = [m.x + cx * m.r, m.y + cy * m.r, ex, ey];
         if (hit([x - 3, y - 2, x + w + 3, y + 16])) continue;
         if (marks.some((q) => q !== m && distance(line, q.x, q.y) < q.r + 1)) continue;
-        if (lines.some((q) => cross(q, line)) || texts.some((b) => through(line, b))) continue;
+        if (lines.some((q) => cross(q, line)) || names.some((n) => through(line, n.box))) continue;
         calls.push(line);
         lines.push(line);
         put(m, x, y, w, 14);
@@ -238,4 +237,18 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
     else leadOut(m, w);
   }
   return { names, lines };
+}
+
+/** How far a point is from a box; 0 inside it. */
+export const outside = ([left, top, right, bottom]: Box, x: number, y: number): number =>
+  Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+
+/** The mark that a press at a point means, by its disc or its name, the nearer of them within `reach` pixels; -1 for none. */
+export function pressed(x: number, y: number, marks: readonly Pick<Mark, 'i' | 'x' | 'y' | 'r'>[], names: readonly Name[], reach: number): number {
+  const near = [
+    ...marks.map((m) => [m.i, Math.max(0, Math.hypot(m.x - x, m.y - y) - m.r)] as const),
+    ...names.map((n) => [n.i, outside(n.box, x, y)] as const),
+  ].filter(([, far]) => far <= reach);
+  // A stable sort: under the point itself a disc comes before a name.
+  return near.sort((a, b) => a[1] - b[1])[0]?.[0] ?? -1;
 }

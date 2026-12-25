@@ -44,14 +44,15 @@ export function nationalWords({ view, seen, all, moved, wide, rest }: Country): 
   const top = n >= all ? `All ${all}` : `The top ${n}`;
   const from = seen.includes('') ? `${wide ? ' come from' : ':'} at least` : ' come from';
   const big = n < 2 ? (seen[0] ? `No. 1 is in ${seen[0]}` : 'No. 1') : `${top}${from} ${plural(by.size, 'state')}`;
-  if (moved) return [big, n < 2 ? '' : [...by].sort((a, b) => b[1] - a[1]).slice(0, wide ? 3 : 2).map(([s, c]) => `${s} ${c}`).join(', ')];
+  // A state with one club is only one of several.
+  if (moved) return [big, [...by].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, wide ? 3 : 2).map(([s, c]) => `${s} ${c}`).join(', ')];
   if (view === 'hs') return [big, 'U-16 and U-19 only, counted the same'];
   return [big, `Scroll the list and the map fills in${wide ? '. Press a state to go there.' : ''}`];
 }
 
 /**
  * A state's clubs in the view: '20 clubs ranked at U-19, best 6th'. `best` is the first one's rank, `rest` how many others
- * of this season's list it has.
+ * the list has of it, those ranked last season alone too.
  */
 export function stateLine(view: RankingView, ranked: number, rest: number, best: number): string {
   if (ranked + rest === 0) return `None ranked ${at(view)} yet`;
@@ -71,7 +72,7 @@ export function bestWaiting({ clubs }: Pick<PageRankings, 'clubs'>, view: Rankin
     .flatMap((c) => over.flatMap((v) => (c.last?.[v] ? [{ c, v, rank: c.last[v] }] : [])))
     .sort((a, b) => a.rank - b.rank);
   if (!best || best.rank >= now) return '';
-  return `${best.c.name}, ${ordinal(best.rank)} ${at(best.v)} last season, have ${best.c.games ? 'too few games' : 'not played'} yet.`;
+  return `${best.c.name}, ${ordinal(best.rank)} ${at(best.v)} last season, are not ranked yet.`;
 }
 
 /** What a state's button in the tally adds to its name, for a screen reader: ', 19 clubs ranked'. */

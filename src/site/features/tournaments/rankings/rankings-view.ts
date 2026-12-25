@@ -1,5 +1,5 @@
 import { compareNames } from '../../../../core/name-order';
-import { EM_DASH, MINUS, ordinal, plural } from '../../../../core/words';
+import { MINUS, ordinal, plural } from '../../../../core/words';
 import type { RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { clubWords, findsClub } from '../clubs/club-find';
 import { LABEL, at, places } from './map-words';
@@ -122,8 +122,11 @@ const isAge = (view: RankingView): view is RankingAge => view !== 'overall' && v
 /** The age groups a view is made of. */
 const agesOf = (view: RankingView): readonly RankingAge[] => (isAge(view) ? [view] : view === 'hs' ? ['u16', 'u19'] : AGES);
 
+/** An age group's figure, named so that it is not read as goals scored. */
+export const GOALS = 'Goals vs. average';
+
 /** The heads of the columns at the right of a row: its ranks by age group, or an age group's goals. */
-export const columns = (view: RankingView): string[] => (isAge(view) ? ['Goals'] : agesOf(view).map((age) => LABEL[age]));
+export const columns = (view: RankingView): string[] => (isAge(view) ? [GOALS] : agesOf(view).map((age) => LABEL[age]));
 
 /** '+3.5', '−0.4', '0.0': a rating in goals. Rounded first, so there is no '−0.0'. */
 export function goals(rating: number): string {
@@ -138,11 +141,14 @@ function lastPlace(last: NonNullable<PageClub['last']>, view: RankingView): [ran
   return best.sort((a, b) => a[0] - b[0])[0] ?? null;
 }
 
-/** '29th last season', '52nd at U-14 last season': what a waiting club's row has where another has its figures. */
+/**
+ * '29th last season', '52nd at U-14 last season': what a waiting club's row has where another has its figures. With an
+ * age group it is two lines and breaks before "last season": left to the browser, it breaks inside "U-14".
+ */
 function lastWords(last: NonNullable<PageClub['last']>, view: RankingView): string {
   const place = lastPlace(last, view);
-  if (!place) return `Not ranked ${at(view)} last season`;
-  return `${ordinal(place[0])}${place[1] === view ? '' : ` ${at(place[1])}`} last season`;
+  if (!place) return `Not ranked ${at(view)}\nlast season`;
+  return `${ordinal(place[0])}${place[1] === view ? ' ' : ` ${at(place[1])}\n`}last season`;
 }
 
 /** The cells at the right of a row, one a column, null for no rank; a waiting club has one, in words. */
@@ -198,7 +204,7 @@ export function order({ clubs, states }: PageRankings, view: RankingView, { stat
 
 /** The labels beside a club's town, two at most: what sets its games apart, then the ages it has no rank at. */
 export function tags(c: PageClub, view: RankingView): string[] {
-  const out: string[] = c.kinds.map((k) => (k === 'indoor-only' ? 'Indoor only' : 'Indoor so far'));
+  const out: string[] = c.kinds.map((k) => (k === 'indoor-only' ? 'Indoor only lately' : 'Indoor so far'));
   if (!isAge(view) && AGES.filter((a) => c.views[a]).length === 1) return [...out, 'One age group'];
   for (const age of agesOf(view)) {
     const why = c.absent[age];
@@ -216,14 +222,14 @@ export function standing(c: PageClub, view: RankingView, page: PageRankings): [s
   if (!s) {
     if (isAge(view)) return [`Not ranked ${at(view)}.`, c.absent[view] === 'no-games' ? `No ${LABEL[view]} games counted this season or last.` : ''];
     const first = view === 'overall' ? 'No overall place yet.' : 'No place at high school ages yet.';
-    if (c.kinds.includes('indoor-only')) return [first, 'It has played only indoors, and a place needs an outdoor game.'];
+    if (c.kinds.includes('indoor-only')) return [first, 'All its games this season and last were indoors, and a place needs one outdoors.'];
     return [first, view === 'overall' ? 'A place needs two age groups.' : 'A place needs both U-16 and U-19.'];
   }
   const stand = `${ordinal(s.rank)} of ${page.counts[view]} ${at(view)}${page.championships ? '' : ' so far'}, most likely ${places(s.range)}.`;
   if (c.state === null) return [stand, ''];
   const home = order(page, view, { state: c.state }).ranked;
   const name = page.states[c.state]!.name;
-  return [stand, home.length === 1 ? `The only ranked club in ${name}.` : `${ordinal(home.indexOf(page.clubs.indexOf(c)) + 1)} of ${home.length} in ${name}.`];
+  return [stand, home.length === 1 ? `The only one in ${name}.` : `${ordinal(home.indexOf(page.clubs.indexOf(c)) + 1)} of ${home.length} in ${name}.`];
 }
 
 /** A row's figures as a sentence, for a screen reader: they are hidden from it, and its rank, name and town are not. */
@@ -247,5 +253,5 @@ export function restHeading(view: RankingView, n: number): string {
 /** The heading over the waiting clubs, in every view. */
 export const WAITING_HEADING = 'Ranked last season, not yet this season';
 
-/** The rank a row prints: the no-value dash for a club without a place. */
-export const rankText = (c: PageClub, view: RankingView): string => String(c.views[view]?.rank ?? EM_DASH);
+/** The rank a row prints; '' for a club without a place, which the stylesheet makes the no-value dash. */
+export const rankText = (c: PageClub, view: RankingView): string => String(c.views[view]?.rank ?? '');

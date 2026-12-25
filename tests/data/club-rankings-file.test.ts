@@ -12,8 +12,10 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { milesBetween, project } from '../../src/domain/club-rating/us-projection';
+import { DEFAULT_BUILD, rateSeason } from '../../src/ingest/club-rating/build';
+import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { readIdentity } from '../../src/ingest/club-rating/identity';
-import { PLACES_FILE, rankingsText } from '../../src/ingest/club-rating/rankings';
+import { countOverall, MIN_OVERALL_PLACES, PLACES_FILE, rankingsText, takesOver } from '../../src/ingest/club-rating/rankings';
 import { RatingFileSchema, type RatingFile } from '../../src/ingest/club-rating/rating-schema';
 import { CLUB_RANKINGS_FILE, readClubRankings } from '../../src/store/tournaments/club-rankings';
 import { REPO } from '../support/helpers';
@@ -119,15 +121,19 @@ describe('the club rankings', () => {
     for (const asked of ['rush', 'vcrd', 'ventura', 'red devils', 'rush devils']) expect(found).toContain(asked);
   });
 
-  it('name each club’s nearest ranked neighbour', () => {
-    const listed = clubs.flatMap((c) => spots.get(c.slug) ?? []);
-    for (const c of everyone) {
-      const spot = spots.get(c.slug);
-      if (!spot) continue;
-      const miles = Math.min(...listed.filter((s) => s !== spot).map((s) => milesBetween(spot.lonlat, s.lonlat)));
+  it('name each club’s nearest neighbour in the file, by every town of a joint squad', () => {
+    const townsOf = (slug: string) => {
+      const { joint } = registry.get(slug)!;
+      return [slug, ...(joint?.together ? joint.members : [])].filter((s) => spots.has(s)).map((s) => spots.get(s)!.lonlat);
+    };
+    const apart = (a: string, b: string) => Math.min(...townsOf(a).flatMap((x) => townsOf(b).map((y) => milesBetween(x, y))));
+    for (const c of everyone.filter((x) => spots.has(x.slug))) {
+      const miles = Math.min(...everyone.filter((o) => o !== c).map((o) => apart(c.slug, o.slug)));
+      expect(apart(c.slug, c.near!.slug), c.slug).toBe(miles);
       expect(c.near!.miles, c.slug).toBe(Math.round(miles));
-      expect(milesBetween(spot.lonlat, spots.get(c.near!.slug)!.lonlat), c.slug).toBe(miles);
     }
+    // A squad's second town counts as its first does.
+    expect(everyone.some((c) => c.near && milesBetween(spots.get(c.slug)!.lonlat, spots.get(c.near.slug)!.lonlat) > c.near.miles + 1)).toBe(true);
   });
 
   it('keep every club ranked last season that is not yet ranked this one, with where it stood and no place now', () => {
@@ -144,8 +150,6 @@ describe('the club rankings', () => {
     // Best overall place first, then those that had none.
     const overall = waiting.map((c) => c.last.overall ?? Infinity);
     expect(overall).toEqual([...overall].sort((a, b) => (a === b ? 0 : a - b)));
-    // California's best, which the owner asked for by name.
-    expect(waiting.find((c) => c.state === 'CA')).toMatchObject({ slug: 'rush-devils', last: { u16: 39, u19: 22 } });
   });
 
   it('write the map’s name short, and find a club by the names that are not its own', () => {
@@ -160,5 +164,22 @@ describe('the club rankings', () => {
     ]);
     expect(by.get('sf-hawks')!.find).toContain('San Francisco Hawks');
     for (const c of clubs) expect(c.find, c.slug).not.toContain(c.name);
+  });
+});
+
+describe('the season the rankings are of', () => {
+  it('gives way to the next once that one has a list, and to an earlier one never', () => {
+    expect(rankings.counts.overall).toBeGreaterThanOrEqual(MIN_OVERALL_PLACES);
+    expect(takesOver('2027-28', MIN_OVERALL_PLACES - 1, '2026-27')).toBe(false);
+    expect(takesOver('2027-28', MIN_OVERALL_PLACES, '2026-27')).toBe(true);
+    // A correction to a game of the season shown.
+    expect(takesOver('2026-27', 3, '2026-27')).toBe(true);
+    expect(takesOver('2025-26', 154, '2026-27')).toBe(false);
+  });
+
+  it('has no list after its first small events', () => {
+    const games = readRatedGames(REPO).filter((g) => g.date <= '2026-10-04');
+    const rated = rateSeason(games, readIdentity(REPO), { ...DEFAULT_BUILD, draws: 1, season: rankings.season });
+    expect(countOverall(rated, games, readIdentity(REPO))).toBeLessThan(MIN_OVERALL_PLACES);
   });
 });

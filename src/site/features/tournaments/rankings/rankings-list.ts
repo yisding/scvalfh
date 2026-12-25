@@ -1,4 +1,4 @@
-import { EM_DASH, plural } from '../../../../core/words';
+import { plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { LABEL, at } from './map-words';
 import type { MapEvents, RankingsMap, Seen } from './rankings-map';
@@ -27,7 +27,10 @@ export function readAddress({ search, hash }: { search: string; hash: string }, 
   return { view: VIEWS.find((v) => v === p.get('age')) ?? 'overall', state: known ? state : '', sel };
 }
 
-/** The query and fragment that say `choice`; every parameter that is not the page's own stays as it came. */
+/**
+ * The query and fragment that say `choice`; every parameter that is not the page's own stays as it came. A fragment of the
+ * page's own is spent once it has been followed.
+ */
 export function writeAddress({ search, hash }: { search: string; hash: string }, { view, state, sel }: Choice, clubs: PageRankings['clubs']): string {
   const query = [
     view !== 'overall' && `age=${view}`,
@@ -35,7 +38,7 @@ export function writeAddress({ search, hash }: { search: string; hash: string },
     sel >= 0 && `club=${clubs[sel]!.slug}`,
     ...search.slice(1).split('&').filter((p) => !/^(age|state|club)(=|$)/.test(p)),
   ].filter(Boolean);
-  return (query.length ? `?${query.join('&')}` : '') + (hash.startsWith('#c-') ? '' : hash);
+  return (query.length ? `?${query.join('&')}` : '') + (/^#(c-|how)/.test(hash) ? '' : hash);
 }
 
 /** What a change does besides showing the new list. */
@@ -58,22 +61,25 @@ interface Move {
    */
   focus?: ReadonlyArray<Element | null>;
   always?: boolean;
-  /** The router is about to write the address itself. */
+  /** The address is left as it is: the router is about to write it itself. */
   quiet?: boolean;
 }
 
 /** Shown: not hidden, nor inside a closed row. */
 const shows = (e: Element): boolean => e.getClientRects().length > 0 && !e.matches('details:not([open]) > :not(summary) *');
+/** The focus alone: the page has its own place to be. */
+const STILL = { preventScroll: true };
+/** The height of a bar of the site's, 0 where it has none. */
+const tall = (bar: string): number => document.querySelector<HTMLElement>(bar)?.offsetHeight ?? 0;
 /** A press that stays in this tab. */
 const plain = (e: MouseEvent): boolean => !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
-/** One `span` a word, a space between; null is the no-value dash. */
+/** One `span` a word, a space between; an empty one prints the no-value dash (app/globals.css). */
 function spans(into: Element, words: ReadonlyArray<string | null>): void {
   into.replaceChildren(
     ...words.flatMap((word, i) => {
       const s = document.createElement('span');
-      s.textContent = word ?? EM_DASH;
-      s.toggleAttribute('data-no', word === null);
+      s.textContent = word;
       return i ? [' ', s] : [s];
     }),
   );
@@ -109,8 +115,12 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   let q = '';
   /** The phone's search is open. */
   let finding = false;
-  let shown = order(page, view);
-  const listed = (): number[] => [...shown.ranked, ...shown.rest, ...shown.waiting];
+  /** The state select's last change came from a key: the next key may change it again. */
+  let typed = false;
+  /** What the rows are now: at first the server's list. */
+  let shown = order(page, 'overall');
+  const lists = () => [shown.ranked, shown.rest, shown.waiting];
+  const listed = (): number[] => lists().flat();
   let seen: Seen = { from: 0, to: -1, rest: false };
   let map: RankingsMap | null = null;
   let moved = false;
@@ -123,8 +133,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     const s = getComputedStyle(head);
     return s.position === 'sticky' ? parseFloat(s.top) + head.offsetHeight : mast();
   };
-  const mast = (): number => document.querySelector<HTMLElement>('.sx-mast')?.offsetHeight ?? 0;
-  const foot = (): number => innerHeight - (document.querySelector<HTMLElement>('.sx-tabbar')?.offsetHeight ?? 0);
+  const mast = (): number => tall('.sx-mast');
+  const foot = (): number => innerHeight - tall('.sx-tabbar');
   /** By nothing, too: that ends a smooth scroll the browser is still on. */
   const scroll = (by: number): void => {
     scrollBy({ top: Math.abs(by) < 1 ? 0 : by, behavior: 'instant' });
@@ -153,14 +163,14 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   /** Which clubs the list has now, in which order, and what is said around them. */
   function arrange(): void {
     const had = document.activeElement as HTMLElement | null;
-    const before = groups.map(placed).join('|');
+    const before = lists().join('|');
     shown = order(page, view, { state, q, sel });
-    const now = [shown.ranked, shown.rest, shown.waiting];
+    const now = lists();
     const on = new Set(listed());
     if (before !== now.join('|')) {
       groups.forEach((group, n) => group.append(...now[n]!.map((i) => li[i]!)));
       // A moved row loses the focus.
-      if (had !== document.activeElement) had?.focus({ preventScroll: true });
+      if (had !== document.activeElement) had?.focus(STILL);
     }
     part('resthead').hidden = !shown.rest.length || q !== '';
     part('resthead').textContent = restHeading(view, shown.rest.length);
@@ -178,7 +188,6 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (!clubs[sel]!.last) standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
     for (const line of li[sel]!.querySelectorAll<HTMLElement>('tr[data-v]')) line.toggleAttribute('data-on', line.dataset.v === view);
   }
-  const placed = (into: Element): number[] => [...into.children].flatMap((e) => ((e as HTMLElement).hidden ? [] : [Number((e as HTMLElement).dataset.c)]));
 
   /** Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`). */
   function look(): void {
@@ -211,9 +220,12 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   }
 
   function toTop(): void {
-    if (state && !wide.matches) return scroll(topOf(tabs) - mast());
-    const y = topOf(list) - (wide.matches ? mast() : pinned() - head.offsetHeight);
-    if (y < 0) scroll(y);
+    const narrow = !wide.matches;
+    const y = Math.min(
+      topOf(list) - (narrow ? pinned() - head.offsetHeight : mast()),
+      state && !finding ? topOf(part('stage')) - mast() - tabs.offsetHeight : Infinity,
+    );
+    if (y < 0 || (state && narrow)) scroll(y);
   }
 
   /** Shows what `view`, `state`, `sel`, `q` and `finding` say. */
@@ -228,6 +240,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     root.toggleAttribute('data-instate', state !== '');
     root.toggleAttribute('data-finding', finding);
     findbtn.setAttribute('aria-expanded', String(finding));
+    findbtn.firstChild!.textContent = states[state]?.name ?? 'Find a club';
     back.hidden = !state;
     select.value = state;
     if (!q) find.value = '';
@@ -251,7 +264,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (!quiet && url !== location.search + location.hash) history.replaceState(history.state, '', path + url);
     part('live').textContent = say?.() ?? '';
     if (always || (had && root.contains(had) && !shows(had))) {
-      ([...focus, select, findbtn].find((e) => e && shows(e)) as HTMLElement | undefined)?.focus({ preventScroll: true });
+      ([...focus, select, findbtn].find((e) => e && shows(e)) as HTMLElement | undefined)?.focus(STILL);
     }
   }
   const tell = (): void => map?.update({ view, state, sel, ...shown, searching: q !== '', seen, moved });
@@ -272,7 +285,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     const was = state;
     state = next;
     q = '';
-    finding = false;
+    finding &&= typed;
+    typed = false;
     if (next && clubs[sel]?.state !== next) sel = -1;
     apply({
       scroll: sel >= 0 && (wide.matches || !next) ? 'bring' : 'top',
@@ -361,12 +375,13 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     e.preventDefault();
     pick(first, 'link');
   });
+  listen(select, 'keydown', () => (typed = true));
   listen(select, 'change', () => setState(select.value));
   listen(back, 'click', () => setState(''));
   listen(findbtn, 'click', () => {
     finding = !finding;
     apply();
-    if (finding) find.focus({ preventScroll: true });
+    if (finding) find.focus(STILL);
   });
   listen<KeyboardEvent>(document, 'keydown', (e) => {
     // From the list, or from nowhere in particular: not from the More sheet or the header's search.
@@ -392,7 +407,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   listen(window, 'scroll', soon, { passive: true });
   listen(window, 'resize', soon);
 
-  apply({ scroll: 'bring' });
+  // An address of the words below stays until a change: the browser is still on its way there.
+  apply({ scroll: 'bring', quiet: location.hash.startsWith('#how') });
   // Again a frame later: the browser may still be on its own smooth way to `#c-<slug>`.
   requestAnimationFrame(() => {
     if (sel >= 0 && !signal.aborted) bring(sel);
@@ -403,6 +419,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
       map = create({
         club: (i) => pick(i, 'map'),
         state: setState,
+        see: () => pick(sel, 'link'),
       });
       look();
       tell();

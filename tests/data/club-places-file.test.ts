@@ -52,6 +52,20 @@ function isInside([x, y]: Point, rings: readonly Point[][]): boolean {
   return inside;
 }
 
+/** How far a point is from the nearest outline, in map units: some 3 miles each. */
+function offCoast([x, y]: Point): number {
+  let least = Infinity;
+  for (const ring of [...outlines.values()].flat()) {
+    ring.forEach(([ax, ay], i) => {
+      const [bx, by] = ring[(i + 1) % ring.length]!;
+      const [dx, dy] = [bx - ax, by - ay];
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      least = Math.min(least, Math.hypot(ax + dx * t - x, ay + dy * t - y));
+    });
+  }
+  return least;
+}
+
 describe('the clubs’ places', () => {
   it('cover every club ranked this season or last, and each club of a joint squad ranked as one', () => {
     const known = new Set([...clubs, ...unplaced].map((c) => c.slug));
@@ -127,7 +141,7 @@ describe('the clubs’ places', () => {
     expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats']);
   });
 
-  it('have each spot in the state the club is counted in, or off the simplified coast', () => {
+  it('have each spot in the state the club is counted in, or by a hair off its simplified coast', () => {
     expect(outlines.size).toBe(51);
     const off = clubs.filter((c) => {
       const spot = project(c.lonlat);
@@ -135,7 +149,8 @@ describe('the clubs’ places', () => {
       expect(inside.every((s) => s === stateOf(c)), `${c.slug} (${stateOf(c)}) is drawn in ${inside.join(', ')}`).toBe(true);
       return inside.length === 0;
     });
-    // By a hair: a town on the water.
+    // Farther out is in the water: the Gazetteer's middle of a city on the coast takes in its part of the sea.
+    for (const c of off) expect(offCoast(project(c.lonlat)), `${c.slug}: take the middle of the town on land`).toBeLessThan(0.2);
     expect(off.length).toBeLessThanOrEqual(12);
   });
 

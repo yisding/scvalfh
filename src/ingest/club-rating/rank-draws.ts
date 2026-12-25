@@ -103,9 +103,6 @@ export function ranksIn(drawn: Iterable<AgeRatings>): RankDraws {
   return ranks;
 }
 
-/** Each club's rank in each of `drawRatings`' draws. */
-export const drawRanks = (...args: Parameters<typeof drawRatings>): RankDraws => ranksIn(drawRatings(...args));
-
 /**
  * The likely places of a club that stands at `rank`, by its rank in each draw: the middle 80% of them, 10th percentile to
  * 90th, and the rank itself where a percentile leaves it out.

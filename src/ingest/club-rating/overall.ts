@@ -19,11 +19,15 @@ export type OverallView = keyof typeof OVERALL_AGES;
 /** Age groups a club must be ranked in to have a place over several. */
 export const MIN_AGES = 2;
 
+/** Clubs the yardstick needs: a spread of fewer measures nothing, and of one alone is 0. */
+export const MIN_YARDSTICK = 3;
+
 const mean = (values: readonly number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 
 /**
  * Club → what it is placed by, over `ages`. The figure is in goals, its zero the average of the yardstick's clubs: it
- * orders the list and is never shown, since an age group's own goals start from another zero.
+ * orders the list and is never shown, since an age group's own goals start from another zero. Nobody has one while the
+ * yardstick has under MIN_YARDSTICK clubs, or no spread at an age group: a season's first events.
  */
 export function overallRatings(ratings: AgeRatings, ages: readonly RatingAge[]): Map<string, number> {
   const yardstick = [...ratings[ages[0]!].keys()].filter((club) => ages.every((age) => ratings[age].has(club)));
@@ -32,6 +36,7 @@ export function overallRatings(ratings: AgeRatings, ages: readonly RatingAge[]):
     const middle = mean(values);
     return { age, middle, spread: Math.sqrt(mean(values.map((x) => (x - middle) ** 2))) };
   });
+  if (yardstick.length < MIN_YARDSTICK || norms.some((n) => n.spread === 0)) return new Map();
   const goals = mean(norms.map((n) => n.spread));
   const out = new Map<string, number>();
   for (const club of new Set(ages.flatMap((age) => [...ratings[age].keys()]))) {
@@ -44,8 +49,9 @@ export function overallRatings(ratings: AgeRatings, ages: readonly RatingAge[]):
   return out;
 }
 
-/** Club → its place, 1 the best; a tie goes by slug, so a rebuild is identical. */
+/** Club → its place, 1 the best; a tie goes by slug, so a rebuild is identical. Throws on a figure that is no number, which would sort by slug unseen. */
 export function placesOf(overall: ReadonlyMap<string, number>): Map<string, number> {
+  for (const [club, figure] of overall) if (!Number.isFinite(figure)) throw new Error(`club rating: ${club} is placed by ${figure}`);
   return new Map([...overall].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([club], i) => [club, i + 1]));
 }
 

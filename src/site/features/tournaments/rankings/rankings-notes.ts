@@ -2,7 +2,7 @@ import { monthDay } from '../../../../core/dates';
 import { listWords, ordinal, plural } from '../../../../core/words';
 import type { ClubRankings, RankingsClub } from '../../../../domain/club-rating/rankings-schema';
 import { LABEL, at } from './map-words';
-import { AGES, type PageClub, type RankingAge } from './rankings-view';
+import { AGES, GOALS, type PageClub, type RankingAge } from './rankings-view';
 
 /**
  * The words of /rankings that no press changes (DESIGN §78): the line under the title, what an open row says of a club's
@@ -42,7 +42,7 @@ export function notes(c: RankingsClub, { championships }: Pick<Season, 'champion
 export function waitingStand({ last = {}, games = 0 }: Pick<PageClub, 'last' | 'games'>, { lastCounts, minGames }: Pick<Season, 'lastCounts' | 'minGames'>): [stand: string, more: string] {
   const ages = AGES.filter((age) => last[age]).sort((a, b) => last[a]! - last[b]!);
   return [
-    `Not ranked yet this season: ${games === 0 ? 'no games so far' : `too few games so far, ${games} of the ${minGames} it needs`}.`,
+    `Not ranked yet this season: ${games === 0 ? 'no games yet at the events counted here' : `too few games so far, ${games} of the ${minGames} it needs`}.`,
     `Last season ${listWords(ages.map((age) => `${ordinal(last[age]!)} of ${lastCounts[age]} ${at(age)}`))}.`,
   ];
 }
@@ -61,16 +61,17 @@ function numberedOnce({ championships, counts, lastCounts, minGames }: Season, w
   return `${rule} ${them} Last season’s places were among more clubs: ${lastCounts.u19} at U-19, against ${counts.u19} so far.`;
 }
 
-type Placed = Pick<PageClub, 'at' | 'state'>;
+type Placed = Pick<PageClub, 'at' | 'state' | 'also' | 'last'>;
 
-/** What the marks on the map are; a square, and a club that is on none, only while there is one. */
+/** What the marks on the map are: each kind only while there is one of it. */
 function mapKey(clubs: readonly Placed[]): string {
   const unplaced = clubs.filter((c) => c.at === null);
   const nowhere = unplaced.filter((c) => c.state === null).length;
   return [
     'On the map a dot is a club’s town, or the middle of the area it names.',
     unplaced.length > nowhere && 'A square is a club whose town is not known, set in the middle of its state.',
-    'An empty ring is a club without a number: further down the list, with no place in it, or ranked last season and not yet in this one. A joint squad has one in its second town too.',
+    `An empty ring is a club without a number: further down the list, ${clubs.some((c) => c.last) ? 'with no place in it, or ranked last season and not yet in this one' : 'or with no place in it'}.`,
+    clubs.some((c) => c.also) && 'A joint squad has one in its second town too.',
     nowhere > 0 && `${plural(nowhere, 'club is', 'clubs are')} on the list alone: no page says where ${nowhere === 1 ? 'it is' : 'they are'} from.`,
   ]
     .filter(Boolean)
@@ -81,8 +82,8 @@ function mapKey(clubs: readonly Placed[]): string {
 export function howToRead(season: Season, waiting: number, clubs: readonly Placed[]): string[] {
   return [
     'These are this site’s own estimates from game scores and who was played, not USA Field Hockey’s rankings.',
-    'A rank is a best guess. The bar under each club runs across the places it could really hold: the truth is inside it about four times in five. Below the first few, neighbors on the list are nearly tied.',
-    'Goals is how many goals a game a club is better or worse than an average team of the age group.',
+    'A rank is a best guess. The bar under each club runs across its likely places today. In the last two seasons, judged by later games, a club’s place was inside its bar about four times in five. The bar does not say where a club will finish. Below the first few, neighbors on the list are nearly tied.',
+    `${GOALS} is how many goals a game a club is better or worse than an average team of the age group.`,
     'Overall counts each age group the same. A club has an overall place once it is ranked at two age groups and has played outdoors this season or last. HS ages counts U-16 and U-19 alone, so a club without U-14 games stands beside the rest.',
     numberedOnce(season, waiting),
     mapKey(clubs),

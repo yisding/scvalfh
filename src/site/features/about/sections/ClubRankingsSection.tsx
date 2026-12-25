@@ -48,8 +48,8 @@ export function ClubRankingsSection() {
           The likely places come from working the rankings out a thousand times, each time with every club a little stronger or weaker
           than its rating, by as much as its games leave open. They are the middle 80 percent of the places it came to. In 2024–25 and
           2025–26 that range, as it stood before the championships, held a club&rsquo;s place, as the whole season&rsquo;s games later told
-          it, about four times in five. Until a championship has been played in a season its rankings are provisional: the teams
-          clubs send to one have not been seen yet.
+          it, about four times in five. A range is about today: it does not say where a club will finish. Until a championship has
+          been played in a season its rankings are provisional: the teams clubs send to one have not been seen yet.
         </p>
         <h3>Where a club is</h3>
         <p>

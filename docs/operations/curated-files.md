@@ -64,7 +64,8 @@ names any that are not, and any one-word name, such as "Thunder", tied at other 
 **What `/rankings` shows** (DESIGN §78) is two files:
 
 - `data/field-hockey/club-rankings.json`: each club's place overall, at high school ages and at each age group, with its likely places and last season's. Never edited by hand:
-  `pnpm build-club-rating` writes it with the latest season's rating file, so commit the two together. `--check` prints how honest the overall and HS ages ranges
+  `pnpm build-club-rating` writes it with the latest season's rating file, so commit the two together. A new season's first events do not touch it: it moves on
+  once 40 clubs have an overall place, and the script says so until then. `--check` prints how honest the overall and HS ages ranges
   were in each past season, under the age groups'.
 - `data/field-hockey/club-places.json`: where each club is, by hand, with the page that says so (DATA-SOURCES §1.16p). A club ranked for the first time needs a row, or a line under
   `unplaced` that says why it has none: the build names it, and `tests/data/club-places-file.test.ts` fails until it has one. Then build again, as the first file holds the spot.

@@ -110,12 +110,12 @@ describe('the order of a view', () => {
 
 describe('a row', () => {
   it('has the ranks of the view’s age groups, or an age group’s goals', () => {
-    expect(VIEWS.map(columns)).toEqual([['U-14', 'U-16', 'U-19'], ['U-16', 'U-19'], ['Goals'], ['Goals'], ['Goals']]);
+    expect(VIEWS.map(columns)).toEqual([['U-14', 'U-16', 'U-19'], ['U-16', 'U-19'], ['Goals vs. average'], ['Goals vs. average'], ['Goals vs. average']]);
     const third = bySlug('third');
     expect(cells(third, 'overall')).toEqual([null, '2', '1']);
     expect(cells(third, 'u19')).toEqual(['+1.2']);
     expect(cells(third, 'u14')).toEqual([null]);
-    expect([rankText(third, 'overall'), rankText(third, 'u14')]).toEqual(['3', '—']);
+    expect([rankText(third, 'overall'), rankText(third, 'u14')]).toEqual(['3', '']);
   });
 
   it('prints goals with their sign, rounded first', () => {
@@ -146,7 +146,7 @@ describe('a row', () => {
     expect(tags(bySlug('young'), 'u16')).toEqual(['No U-16 games']);
     expect(tags(bySlug('young'), 'u19')).toEqual(['No U-19 rank yet']);
     const indoors = club('x', { kinds: ['indoor-only'], views: { u16: atAge(1) }, absent: { u14: 'no-games', u19: 'not-yet' } });
-    expect(tags(indoors, 'overall')).toEqual(['Indoor only', 'One age group']);
+    expect(tags(indoors, 'overall')).toEqual(['Indoor only lately', 'One age group']);
     expect(tags({ ...indoors, kinds: ['indoor-so-far'], views: { u16: atAge(1), u19: atAge(1) }, absent: { u14: 'no-games' } }, 'overall')).toEqual(['Indoor so far', 'No U-14 games']);
   });
 
@@ -164,7 +164,7 @@ describe('an open row', () => {
   it('says where the club stands in the country, then in its state', () => {
     expect(standing(bySlug('first'), 'overall', PAGE)).toEqual(['1st of 4 overall so far, most likely 1st.', '1st of 2 in Pennsylvania.']);
     expect(standing(bySlug('third'), 'overall', PAGE)).toEqual(['3rd of 4 overall so far, most likely 2nd to 4th.', '2nd of 2 in Pennsylvania.']);
-    expect(standing(bySlug('hawks'), 'overall', PAGE)[1]).toBe('The only ranked club in California.');
+    expect(standing(bySlug('hawks'), 'overall', PAGE)[1]).toBe('The only one in California.');
     expect(standing(bySlug('hawks'), 'u19', PAGE)).toEqual(['2nd of 5 at U-19 so far, most likely 2nd.', '1st of 2 in California.']);
     expect(standing(bySlug('nowhere'), 'overall', PAGE)).toEqual(['4th of 4 overall so far, most likely 4th.', '']);
   });
@@ -182,8 +182,10 @@ describe('an open row', () => {
 
   it('tells a club with indoor games alone that it needs an outdoor one, at high school ages with both of them too', () => {
     const indoors = club('x', { kinds: ['indoor-only'], views: { u16: atAge(1), u19: atAge(1) }, absent: { u14: 'not-yet' } });
-    expect(standing(indoors, 'overall', PAGE)).toEqual(['No overall place yet.', 'It has played only indoors, and a place needs an outdoor game.']);
-    expect(standing(indoors, 'hs', PAGE)).toEqual(['No place at high school ages yet.', 'It has played only indoors, and a place needs an outdoor game.']);
+    // The label is of two seasons: the club may have played outdoors before them.
+    const why = 'All its games this season and last were indoors, and a place needs one outdoors.';
+    expect(standing(indoors, 'overall', PAGE)).toEqual(['No overall place yet.', why]);
+    expect(standing(indoors, 'hs', PAGE)).toEqual(['No place at high school ages yet.', why]);
   });
 
   it('notes only what applies to the club', () => {
@@ -260,17 +262,18 @@ describe('a club ranked last season and not yet in this one', () => {
     expect(VIEWS.map((v) => cells(SQUAD, v))).toEqual([
       ['29th last season'],
       ['34th last season'],
-      ['Not ranked at U-14 last season'],
+      ['Not ranked at U-14\nlast season'],
       ['39th last season'],
       ['22nd last season'],
     ]);
-    expect(cells(late, 'overall')).toEqual(['52nd at U-14 last season']);
+    // The line breaks before "last season", never inside "U-14".
+    expect(cells(late, 'overall')).toEqual(['52nd at U-14\nlast season']);
     for (const view of VIEWS) {
-      expect(rankText(SQUAD, view)).toBe('—');
+      expect(rankText(SQUAD, view)).toBe('');
       expect(tags(SQUAD, view)).toEqual([]);
     }
     const file = { lastCounts: { overall: 154, hs: 140, u14: 149, u16: 155, u19: 164 }, minGames: 4 };
-    expect(waitingStand(SQUAD, file)).toEqual(['Not ranked yet this season: no games so far.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
+    expect(waitingStand(SQUAD, file)).toEqual(['Not ranked yet this season: no games yet at the events counted here.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
     expect(waitingStand(late, file)).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs.', 'Last season 52nd of 149 at U-14.']);
     expect(sentence(SQUAD, 'overall')).toBe('29th last season, not ranked yet this season.');
     // The others' figures are a cell a column.
@@ -282,16 +285,16 @@ describe('a club ranked last season and not yet in this one', () => {
       ...page,
       clubs: [club('hawks', { state: 'CA', views: { overall: place(67), u16: atAge(79), u19: atAge(rank) }, absent: { u14: 'not-yet' } }), SQUAD],
     });
-    expect(bestWaiting(now(54), 'overall', 'CA')).toBe('RUSH Devils, 22nd at U-19 last season, have not played yet.');
-    expect(bestWaiting(now(54), 'u16', 'CA')).toBe('RUSH Devils, 39th at U-16 last season, have not played yet.');
-    expect(bestWaiting(now(54), 'hs', 'CA')).toBe('RUSH Devils, 34th at high school ages last season, have not played yet.');
+    expect(bestWaiting(now(54), 'overall', 'CA')).toBe('RUSH Devils, 22nd at U-19 last season, are not ranked yet.');
+    expect(bestWaiting(now(54), 'u16', 'CA')).toBe('RUSH Devils, 39th at U-16 last season, are not ranked yet.');
+    expect(bestWaiting(now(54), 'hs', 'CA')).toBe('RUSH Devils, 34th at high school ages last season, are not ranked yet.');
     // Not ranked there last season, below a club ranked now, and in another state.
     expect(bestWaiting(now(54), 'u14', 'CA')).toBe('');
     expect(bestWaiting(now(20), 'u19', 'CA')).toBe('');
     expect(bestWaiting(now(20), 'overall', 'CA')).toBe('');
     expect(bestWaiting(now(54), 'overall', 'PA')).toBe('');
     // A state with no club ranked in the view.
-    expect(bestWaiting({ ...page, clubs: [waits('few', { u14: 60 }, { name: 'Few', games: 2 })] }, 'overall', 'CA')).toBe('Few, 60th at U-14 last season, have too few games yet.');
+    expect(bestWaiting({ ...page, clubs: [waits('few', { u14: 60 }, { name: 'Few', games: 2 })] }, 'overall', 'CA')).toBe('Few, 60th at U-14 last season, are not ranked yet.');
   });
 
   it('reaches the browser whole', () => {
@@ -344,18 +347,28 @@ describe('the words around the list', () => {
     expect(listedOnce(season)).toBe('A club is listed once it has played 4 games at one age group, this season or last.');
   });
 
-  it('explains the marks on the map: a square, and a club on none, only while there is one', () => {
+  it('explains the marks on the map: a square, a waiting club’s ring, a squad’s second and a club on none, only while there is one', () => {
     const town = { at: [1, 2] as const, state: 'PA' };
+    const squad = { ...town, also: [{ name: 'Other', at: [3, 4] as const }] };
+    const waits = { ...town, last: { u14: 1 } };
     const [square, nowhere] = [{ at: null, state: 'PA' }, { at: null, state: null }];
     const key = (...clubs: Parameters<typeof howToRead>[2][number][]) => howToRead(season, 0, clubs).at(-1)!;
-    expect(key(town)).toBe(
-      'On the map a dot is a club’s town, or the middle of the area it names. An empty ring is a club without a number: further down the list, with no place in it, or ranked last season and not yet in this one. A joint squad has one in its second town too.',
-    );
+    const dot = 'On the map a dot is a club’s town, or the middle of the area it names. An empty ring is a club without a number: further down the list,';
+    expect(key(town)).toBe(`${dot} or with no place in it.`);
+    expect(key(town, waits)).toBe(`${dot} with no place in it, or ranked last season and not yet in this one.`);
+    expect(key(town, squad)).toBe(`${dot} or with no place in it. A joint squad has one in its second town too.`);
     expect(key(town, square)).toContain(' A square is a club whose town is not known, set in the middle of its state. ');
     expect(key(square)).not.toContain('on the list alone');
     expect(key(town, nowhere)).toMatch(/ 1 club is on the list alone: no page says where it is from\.$/);
     expect(key(nowhere, nowhere)).toMatch(/ 2 clubs are on the list alone: no page says where they are from\.$/);
     expect(key(nowhere)).not.toContain('A square');
+  });
+
+  it('says what a range is of, and what an age group’s figure is, by the name the column has', () => {
+    const words = howToRead(season, 0, []).join(' ');
+    expect(words).toContain('its likely places today');
+    expect(words).toContain('The bar does not say where a club will finish.');
+    expect(words).toContain(`${columns('u14')[0]} is how many goals a game`);
   });
 
   it('explains the count beside a state by its own clubs', () => {

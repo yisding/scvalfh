@@ -44,9 +44,9 @@ describe('an overall place', () => {
 
   it('needs two age groups, and both of the high school ones in their own list', () => {
     expect(overallRatings(FIVE, OVERALL_AGES.overall).has('echo')).toBe(false);
-    const juniors = ratings({ alpha: 1, bravo: 0, delta: 5 }, { alpha: 1, bravo: 0, charlie: 3, delta: 5 }, { alpha: 1, bravo: 0, charlie: 3 });
-    expect(new Set(overallPlaces(juniors, 'overall', everyone).keys())).toEqual(new Set(['alpha', 'bravo', 'charlie', 'delta']));
-    expect(new Set(overallPlaces(juniors, 'hs', everyone).keys())).toEqual(new Set(['alpha', 'bravo', 'charlie']));
+    const juniors = ratings({ alpha: 1, bravo: 0, delta: 5, echo: 2 }, { alpha: 1, bravo: 0, charlie: 3, delta: 5, echo: 2 }, { alpha: 1, bravo: 0, charlie: 3, echo: 2 });
+    expect(new Set(overallPlaces(juniors, 'overall', everyone).keys())).toEqual(new Set(['alpha', 'bravo', 'charlie', 'delta', 'echo']));
+    expect(new Set(overallPlaces(juniors, 'hs', everyone).keys())).toEqual(new Set(['alpha', 'bravo', 'charlie', 'echo']));
   });
 
   it('keeps its order when an age group’s ratings are all shifted or scaled', () => {
@@ -59,6 +59,16 @@ describe('an overall place', () => {
 
   it('goes by slug when two clubs are level', () => {
     expect([...placesOf(new Map([['bravo', 1], ['alpha', 1], ['charlie', 2]]))]).toEqual([['charlie', 1], ['alpha', 2], ['bravo', 3]]);
+  });
+
+  it('is nobody’s while too few clubs are ranked at every age group to measure the others against, or they are all level at one', () => {
+    const [low, mid] = [{ alpha: -5, bravo: 0, charlie: 6 }, { alpha: -4, bravo: 1, charlie: 7 }];
+    const first: Record<string, number>[] = [{}, { alpha: 1 }, { alpha: 1, bravo: 2 }];
+    // As after a season's first events: a middle and a spread of none, one or two clubs.
+    for (const u14 of first) expect([...overallPlaces(ratings(u14, low, mid), 'overall', everyone)]).toEqual([]);
+    expect([...overallPlaces(ratings({ alpha: 1, bravo: 1, charlie: 1 }, low, mid), 'overall', everyone)]).toEqual([]);
+    expect([...overallPlaces(ratings({}, low, mid), 'hs', everyone).keys()]).toEqual(['charlie', 'bravo', 'alpha']);
+    expect(() => placesOf(new Map([['bravo', NaN], ['alpha', 1]]))).toThrow(/bravo is placed by NaN/);
   });
 
   it('leaves out a club that has only played indoors, which still counts in the yardstick', () => {

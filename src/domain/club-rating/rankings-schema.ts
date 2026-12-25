@@ -45,7 +45,7 @@ const AbsentSchema = z.enum(['not-yet', 'no-games']);
 
 const placeOnMap = z.tuple([z.number().min(0).max(US_MAP.width), z.number().min(0).max(US_MAP.height)]);
 
-/** The nearest other club ranked this season that has a spot, in whole miles as the crow flies: 0 is the same town. */
+/** The nearest other club of the file, ranked or waiting, by whichever of their spots are nearest, in whole miles as the crow flies: 0 is the same town. */
 const NearSchema = z.strictObject({ slug: slugId, miles: count });
 
 /** A squad's other spot: one of the clubs it is made of, in another town than its own. */
@@ -127,11 +127,11 @@ const ClubRankingsObject = z.strictObject({
 type Ctx = z.RefinementCtx;
 const issue = (ctx: Ctx, path: Array<string | number>, message: string) => ctx.addIssue({ code: 'custom', path, message });
 
-/** What one club's entry cannot show on its own: places without gaps, names apart, neighbours that are ranked clubs. */
+/** What one club's entry cannot show on its own: places without gaps, names apart, neighbours that are in the file. */
 function checkRankings(f: z.infer<typeof ClubRankingsObject>, ctx: Ctx): void {
-  const slugs = new Set(f.clubs.map((c) => c.slug));
   const everyone = [...f.clubs, ...f.waiting];
-  if (new Set(everyone.map((c) => c.slug)).size !== everyone.length) issue(ctx, ['clubs'], 'a club is listed twice');
+  const slugs = new Set(everyone.map((c) => c.slug));
+  if (slugs.size !== everyone.length) issue(ctx, ['clubs'], 'a club is listed twice');
   for (const view of RANKING_VIEWS) {
     const placed = f.clubs.flatMap((c) => c.views[view] ?? []);
     if (placed.length !== f.counts[view]) issue(ctx, ['counts', view], `${placed.length} clubs have a place, not ${f.counts[view]}`);
@@ -154,7 +154,7 @@ function checkRankings(f: z.infer<typeof ClubRankingsObject>, ctx: Ctx): void {
     if ((c.state === null) !== (c.precision === 'none')) at('state', 'a club has no state exactly when nothing says where it is');
     if (c.also && c.at === null) at('also', 'other spots, and none of its own');
     if (Boolean(c.near) !== (c.at !== null)) at('near', 'a club with a spot has a nearest club, and no other does');
-    if (c.near && (c.near.slug === c.slug || !slugs.has(c.near.slug))) at('near', `${c.near.slug} is not another ranked club`);
+    if (c.near && (c.near.slug === c.slug || !slugs.has(c.near.slug))) at('near', `${c.near.slug} is not another club of the file`);
   };
   f.clubs.forEach((c, i) => {
     const at = (path: string, message: string) => issue(ctx, ['clubs', i, path], `${c.slug}: ${message}`);

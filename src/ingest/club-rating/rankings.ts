@@ -3,7 +3,8 @@
  * page's lists this season and last, where it is, and the age groups it is not in; and the clubs ranked last season alone,
  * with where they stood. Pure: from the rating as built, its draws, the games, the registry
  * (data/field-hockey/national-clubs.json) and the clubs' places (data/field-hockey/club-places.json). `pnpm
- * build-club-rating` writes it, one club a line, to data/field-hockey/club-rankings.json beside the latest season's file.
+ * build-club-rating` writes it, one club a line, to data/field-hockey/club-rankings.json beside the season's file, once
+ * the season is one to show (`takesOver`).
  */
 
 import { compareNames } from '../../core/name-order';
@@ -30,6 +31,17 @@ import { clubsOutdoors, overallPlaces, overallRanksIn, placesOf, type OverallVie
 import { likelyPlaces, type AgeRatings } from './rank-draws';
 
 export const PLACES_FILE = 'data/field-hockey/club-places.json';
+
+/** The overall places a new season needs before /rankings moves on to it. Its first small events give a list of none. */
+export const MIN_OVERALL_PLACES = 40;
+
+/** Whether the rankings of `season`, with `overall` places, are written over the file of the season `shown`: a rebuild of that season always is. */
+export const takesOver = (season: string, overall: number, shown: string): boolean =>
+  season === shown || (season > shown && overall >= MIN_OVERALL_PLACES);
+
+/** How many clubs have an overall place in a season. */
+export const countOverall = ({ file, ratings }: Pick<RatedSeason, 'file' | 'ratings'>, games: readonly RatedGame[], identity: NationalClubsFile): number =>
+  overallPlaces(ratings, 'overall', outdoorClubs(games, makeResolver(identity), file.season)).size;
 
 type Places = Record<RankingView, ReadonlyMap<string, number>>;
 
@@ -75,11 +87,13 @@ function squadPlace(members: readonly { name: string; place: string }[]): string
   return `${names}, ${members.map((m) => m.place.split(', ')[0]).join(' and ')}, ${[...states][0]}`;
 }
 
-/** The nearest of `spots` to a club's, in whole miles; a tie goes by slug. */
-function nearest(club: ClubPlace, spots: readonly ClubPlace[]): RankingsClub['near'] {
-  const [first] = spots
-    .filter((s) => s.slug !== club.slug)
-    .map((s) => ({ slug: s.slug, miles: milesBetween(club.lonlat, s.lonlat) }))
+/** Every spot of a club, under the club's own slug: a joint squad's clubs' too. */
+type Homes = ReadonlyArray<{ slug: string; lonlat: ClubPlace['lonlat'] }>;
+
+/** The nearest of the other clubs' `spots` to any of a club's `homes`, in whole miles; a tie goes by slug. Null for a club without a spot. */
+function nearest(homes: Homes, spots: Homes): RankingsClub['near'] {
+  const [first] = homes
+    .flatMap((home) => spots.filter((s) => s.slug !== home.slug).map((s) => ({ slug: s.slug, miles: milesBetween(home.lonlat, s.lonlat) })))
     .sort((a, b) => a.miles - b.miles || (a.slug < b.slug ? -1 : 1));
   return first ? { slug: first.slug, miles: Math.round(first.miles) } : null;
 }
@@ -132,15 +146,20 @@ export function buildRankings(
   const present = <T extends object>(views: T) => Object.fromEntries(Object.entries(views).filter(([, v]) => v !== undefined)) as T;
 
   const listed = identity.clubs.filter((c) => isRanked(now, c.slug));
-  const listedSpots = listed.flatMap((c) => spots.get(c.slug) ?? []);
   const lastAlone = identity.clubs.filter((c) => isRanked(last, c.slug) && !isRanked(now, c.slug));
-  const shorts = shortNames([...listed, ...lastAlone]);
+  const everyone = [...listed, ...lastAlone];
+  const shorts = shortNames(everyone);
 
-  /** Who a club is and where, and the ranked club nearest to it. */
+  const squadOf = (club: NationalClub) => (club.joint?.together ? club.joint.members : []);
+  const homesOf = (club: NationalClub): Homes =>
+    [club.slug, ...squadOf(club)].flatMap((slug) => (spots.has(slug) ? [{ slug: club.slug, lonlat: spots.get(slug)!.lonlat }] : []));
+  const everySpot = everyone.flatMap(homesOf);
+
+  /** Who a club is and where, and the club of the page nearest to it. */
   const card = (club: NationalClub) => {
     const spot = spots.get(club.slug);
     const state = stateOf(club.slug);
-    const members = club.joint?.together ? club.joint.members.map((slug) => registry.get(slug)!) : [];
+    const members = squadOf(club).map((slug) => registry.get(slug)!);
     const homes = members.flatMap(({ slug, name }) => {
       const home = spots.get(slug);
       return home ? [{ slug, name, place: home.place, at: spotOnMap(home.lonlat) }] : [];
@@ -160,7 +179,7 @@ export function buildRankings(
       at,
       precision: spot?.precision ?? (state === null ? ('none' as const) : ('state' as const)),
       ...(also.length > 0 ? { also } : {}),
-      near: spot ? nearest(spot, listedSpots) : null,
+      near: spot ? nearest(homesOf(club), everySpot) : null,
     };
   };
 

@@ -10,7 +10,9 @@ import {
   LARGER,
   fit,
   frameOf,
+  outside,
   placeNames,
+  pressed,
   spread,
   type Box,
   type Mark,
@@ -178,5 +180,27 @@ describe('placeNames', () => {
     const input: Naming = { marks: [far], named: [], current: null, width: () => 30, taken: [], bounds: [0, 0, 200, 200], lead: 0 };
     expect(placeNames(input).lines).toEqual([]);
     expect(placeNames({ ...input, marks: [{ ...far, spot: true }] }).lines).toEqual([[90, 50, 50, 50]]);
+  });
+});
+
+describe('a press on the map', () => {
+  const [name, width, height, pad] = STAGES[2]!;
+  const marks = marksOn(width, height, pad);
+  const { names } = placeNames({ marks, named: marks, current: null, width: (i) => 40 + ((i * 17) % 70), taken: [], bounds: [0, 0, width, height], lead: 104 });
+
+  it.each([3, 6])(`on ${name} is the club’s whose number or name it is on, anywhere on it, with a reach of %i px`, (reach) => {
+    expect(names.length).toBeGreaterThan(10);
+    for (const m of marks) for (const [x, y] of [[m.x, m.y], [m.x + m.r * 0.9, m.y], [m.x, m.y - m.r * 0.9]] as Point[]) expect(pressed(x, y, marks, names, reach)).toBe(m.i);
+    for (const { i, box: [x0, y0, x1, y1] } of names) {
+      for (const x of [x0 + 2, (x0 + x1) / 2, x1 - 2]) for (const y of [y0 + 1, (y0 + y1) / 2, y1 - 1]) expect(pressed(x, y, marks, names, reach), String(i)).toBe(i);
+    }
+  });
+
+  it('is nobody’s farther off than its reach', () => {
+    const [m] = marks;
+    expect(pressed(m!.x + m!.r + 5, m!.y, [m!], [], 6)).toBe(m!.i);
+    expect(pressed(m!.x + m!.r + 5, m!.y, [m!], [], 3)).toBe(-1);
+    expect(outside([0, 0, 10, 10], 5, 5)).toBe(0);
+    expect(outside([0, 0, 10, 10], 13, 14)).toBe(5);
   });
 });

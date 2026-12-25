@@ -455,7 +455,7 @@ display face anywhere.
   12 between rows, 32 between kicker sections on phone, 48 on desktop.
 - **Tap targets:** 44×44 minimum, never overlapping. Standings row **60px** (the whole
   two-line row is one block-level `<a>`; its hit area is exactly the row). Game row 68px.
-  Chip links 40px tall with 8px gaps. Bottom tab items 78×56. *The states' buttons on the map of /rankings are 26px high
+  Chip links 40px tall with 8px gaps. Bottom tab items 78×56. *The states' buttons on the map of /rankings are 25px high
   (§78.9): the State select beside the search does the same.*
 - **Radii:** tag 4 · chip 6 · card 10 (phone) / 14 (desktop) · pill 999. **Tables and
   full-bleed phone lists have no radius** — they run edge to edge, buying 32px of width back

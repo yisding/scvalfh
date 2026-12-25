@@ -911,10 +911,11 @@ For `/rankings` (DESIGN §78.6, §78.7), read and drawn 2026-12-25. No script he
   one decimal, one path a state, its id the postal code: the 50 states and D.C., with Alaska and Hawaii as insets. Neither the package nor a map library is a
   dependency of this site; `src/domain/club-rating/us-projection.ts` works out the same projection for a club's town.
 - **Coordinates of towns**: the Census Bureau's 2025 Gazetteer files, places first, then county subdivisions (New England's towns and Pennsylvania's townships are often only
-  there): https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html. Each row is a place's internal point.
-  San Francisco's falls outside the simplified outline, so SF Hawks' spot is moved onto land.
-- **Where a club is** (`data/field-hockey/club-places.json`, 195 spots): a page's own words, kept with its address. 40 rest on USA Field Hockey's pages (its lists of qualified and regional
-  teams, its clubs of the year), 6 on MAX Field Hockey's directory (§1.16o), 7 on the owner's word, and most of the others on the club's own site.
+  there): https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html. Each row is a place's internal point,
+  the middle of its land and water together. San Francisco's, Portland's (Maine) and Rye's (New York) fall in the sea, so the spots of SF Hawks, Maine STYX
+  and Rye FHA are the middle of the city on land, and each entry's note says so.
+- **Where a club is** (`data/field-hockey/club-places.json`, 195 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
+  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 7 on the owner's word, and most of the others on the club's own site.
 - **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
 - **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer; add the row with the page's words. `tests/data/club-places-file.test.ts`
   says what is missing, and that the spot is in the club's state.

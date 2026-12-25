@@ -58,11 +58,14 @@ describe('the whole country', () => {
     expect(nationalWords(country({ seen, wide: false }))).toEqual(['The top 23 come from 5 states', 'Pennsylvania 8, Maryland 7']);
     expect(nationalWords(country({ seen: states({ Texas: 2 }) }))).toEqual(['The top 2 come from 1 state', 'Texas 2']);
     expect(nationalWords(country({ seen: ['Texas'] }))).toEqual(['No. 1 is in Texas', '']);
+    // A state with one club is no more than the others with one, which the line would leave out.
+    expect(nationalWords(country({ seen: states({ Texas: 1, Pennsylvania: 3, Ohio: 1 }) }))).toEqual(['The top 5 come from 3 states', 'Pennsylvania 3']);
+    expect(nationalWords(country({ seen: states({ Texas: 1, Ohio: 1 }) }))).toEqual(['The top 2 come from 2 states', '']);
   });
 
   it('says "at least" when a club of them has no known state', () => {
     const seen = [...states({ Texas: 2, Ohio: 1 }), ''];
-    expect(nationalWords(country({ seen }))).toEqual(['The top 4 come from at least 2 states', 'Texas 2, Ohio 1']);
+    expect(nationalWords(country({ seen }))).toEqual(['The top 4 come from at least 2 states', 'Texas 2']);
     expect(nationalWords(country({ seen, all: 4 }))[0]).toBe('All 4 come from at least 2 states');
     // On one line of a phone.
     expect(nationalWords(country({ seen, wide: false }))[0]).toBe('The top 4: at least 2 states');

@@ -1029,10 +1029,12 @@ the season's end by the same method:
 An 80% range should hold about 80%, a little more here because a range includes both its ends. The widths are over
 every ranked club; the top 15 span about 22 before the championships.
 
-**What it is now** (`drawRanks`). The fit's pulls are a prior, so the fit is the middle of a distribution over every
-strength at once. Each of 1,000 draws shakes every game's margin and every starting point by its own uncertainty, solves
-the season again and ranks the clubs; a club whose championship side has not played draws that side too. That is an
-exact draw from the model's posterior, not an approximation of it (but for §76.3's best team, which a club keeps in every draw). `strengthVar` sets its scale, 1 goal² per unit.
+**What it is now** (`drawRanks`; *since 2026-12-25 `drawRatings`, whose draws `ranksIn` ranks, §78.4*). The fit's pulls
+are a prior, so the fit is the middle of a distribution over every strength at once. Each of 1,000 draws shakes every
+game's margin and every starting point by its own uncertainty, solves the season again and ranks the clubs; a club whose
+championship side has not played draws that side too. That is an exact draw from the model's posterior, not an
+approximation of it (but for §76.3's best team, which a club keeps in every draw). `strengthVar` sets its scale, 1 goal²
+per unit.
 
 **Is that scale right?** Two games of one team at one event share its strength and not their luck, so how far the
 rating misses in both together measures the strength's uncertainty alone. Measured against what the model says:
@@ -1117,8 +1119,8 @@ not at the end of the season." **No page shows the rating** still.
 ### 65.1 The change
 
 Until a club's championship side has played, §64.3's ranges also drew how far that side would stand from what the club's
-depth expects of it, with a spread of a goal. That is a forecast: nothing about it is known in December, and it was about
-three quarters of a rating's variance and half of a top-10 range's width. `drawRanks` now ranks each draw by the rating
+depth expects of it, with a spread of a goal. That is a forecast: nothing about it is known in December, and it was
+about three quarters of a rating's variance and half of a top-10 range's width. Each draw is now ranked by the rating
 clubs are listed by, so a range is as unsure as the club's level is (the games so far and last season's start) and no
 more. A club whose championship side has played is read by that side, as before.
 
@@ -2005,12 +2007,13 @@ Showcase, the owner chose to publish it now, marked provisional. It wins over §
 nothing links to.
 
 - **One list, five views**: Overall, HS ages (U-16 and U-19), U-14, U-16 and U-19. Each is a rank among the country's clubs. The last three print
-  the goals the season's file has; the first two print the club's rank at each age group instead, and no goals, since their figure starts from another
-  zero (78.2).
+  the goals the season's file has, headed "Goals vs. average" so that they are not read as goals scored; the first two print the club's rank at each
+  age group instead, and no goals, since their figure starts from another zero (78.2).
 - **One row a club**: its rank, name, town and state, then the view's figures. The rule under the row is a scale from first to last, thick where the
   club could really stand and marked at its rank, so that the range is seen before the number is believed. It opens on a sentence for each thing to
   know: where it stands in the country and in its state, why it has no place, what its numbers rest on, a table of every view with last season's rank,
-  the nearest ranked club and its page.
+  the nearest other club of the list, ranked or not, by whichever towns of theirs are nearest, and its page. "How to read it" is under the list, and a
+  link beside the title goes there.
 - **On 2026-12-25** it lists 193 clubs: 141 ranked at an age group this season, 103 of them overall and 88 at high school ages, and 52 ranked last
   season alone (78.5). U-14 ranks 94, U-16 104 and U-19 119, from games through December 20.
 - **Provisional**: while the season's file has `championships: false`, the line under the title says "Provisional: no championship has been played
@@ -2030,12 +2033,15 @@ nothing links to.
 3. **Its overall figure**: the plain average of its standings, times the average of the spreads. An age group it is not ranked at is left out: neither
    guessed nor held against it. A tie goes by slug.
 
+Nobody has a place while the yardstick has fewer than three clubs or no spread at one of its ages, as after a season's first events.
+
 The figure orders the list and is neither printed nor stored. HS ages is the same over U-16 and U-19.
 
 **Who has one**: a club ranked at two age groups or more (at both, for HS ages) that has played a game outdoors this season or last. Indoor events,
 the National Indoor Festivals and co-ed divisions are not outdoor games; 7v7 ones are. Of the 103, 70 are ranked at all three ages, 18 at U-16 and
-U-19, 8 at U-14 and U-16 and 7 at U-14 and U-19. Of the 38 without, 35 are ranked at one age group, and three have played only indoors: Capital
-District Stampede, Majestx and Steel FHC. A club that has played only indoors keeps its age-group ranks, and is labelled.
+U-19, 8 at U-14 and U-16 and 7 at U-14 and U-19. Of the 38 without, 35 are ranked at one age group, and three have played only indoors this
+season and last: Capital District Stampede, Majestx and Steel FHC. They keep their age-group ranks, and are labelled "Indoor only lately": Majestx
+played outdoors before that.
 
 **A club for high school players only** is what the owner asked to have in mind. Fourteen ranked clubs have no U-14 game in either season. HS ages
 puts everyone on their terms. The page says only "No U-14 games": six of the fourteen had one in an earlier season, so games cannot say that a club is
@@ -2095,15 +2101,17 @@ overall, 7 in the top ten; at HS ages 20 and 8, at U-14 28 and 10, at U-16 26 an
 | 2026-04-04 | 81.0% of 414 | 81.0% of 136 | 81.8% of 126 |
 
 So the page says "about four times in five", and the test fails if Overall or HS ages leaves 77% to 90%. As §65.2 says, this is where a club stands
-today, not where it will finish: a range knows nothing of players who stayed home, or of the side a club has yet to send to a championship.
+today, not where it will finish, and the page says that too: a range knows nothing of players who stayed home, or of the side a club has yet to send
+to a championship.
 
 ### 78.5 Clubs without a number
 
-- **Ranked last season and at no age group yet this season** (52, none of which has played a game yet; 14 are California's): they stay on the page and
-  on the map, after the ranked clubs, under "Ranked last season, not yet this season". They have last season's places in words and never a number, a
-  range or a part in a count. The owner asked it of RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in
-  California, who first play on January 15. It is a rule for the whole country and not an exception for them: a club that plays its first event in
-  January has not gone away. A state's headline names such a club when last season it stood above every club of the state ranked now.
+- **Ranked last season and at no age group yet this season** (52, none of which has played yet at an event this rating counts, though some have
+  elsewhere, and the page says no more than that; 14 are California's): they stay on the page and on the map, after the ranked clubs, under "Ranked
+  last season, not yet this season". They have last season's places in words and never a number, a range or a part in a count. The owner asked it of
+  RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. It is a
+  rule for the whole country and not an exception for them: a club that plays its first event in January has not gone away. A state's headline names
+  such a club when last season it stood above every club of the state ranked now.
 - **RUSH, VCRD and RUSH Devils are one entry**, as the rating has them (§52.2): "RUSH Devils", at two spots, Encinitas, where USA Field Hockey
   registers it, and Moorpark, VCRD's town. Either spot opens it, a dashed line joins them, and RUSH, VCRD, Ventura, Red Devils, `?club=rush` and
   `?club=vcrd` all find it. It is counted once, in the state it is registered in. When it has a number, that is drawn at Encinitas alone.
@@ -2134,38 +2142,43 @@ today, not where it will finish: a range knows nothing of players who stayed hom
   page. A town is put on it by `src/domain/club-rating/us-projection.ts`, the projection the shapes were drawn with. No map library, no tiles, no
   request to another site.
 - **It follows the list.** The clubs whose rows are on the screen are numbered discs, those passed solid dots, those to come hollow, so scrolling
-  fills the country in, best first. A ring without a number is a club with no place in the view, one of 78.5's, or a squad's second town. A square
-  would be a club whose town is not known, in the middle of its state; there is none now.
+  fills the country in, best first. The line under the headline names the states with most of them, two clubs or more. A ring without a number is a
+  club with no place in the view, one of 78.5's, or a squad's second town. A square would be a club whose town is not known, in the middle of its
+  state; there is none now.
 - **Marks keep clear of each other.** They are pushed apart, with a line back to the town where one is far from it, and three clubs or more of one
   town stand in a ring round it: Moorpark has five. Names go where they cover nothing, or are left out. A dot's size says nothing: the Northeast is
   too crowded to compare sizes in.
 - **A state** fills the map when it is pressed or chosen, with every club named where there is room and its neighbors' as hollow dots. Its clubs keep
-  their national ranks.
+  their national ranks. The select counts every club of the state that the page lists, ranked or not.
 - **Beside the sea, a button for each state from Maine to Virginia**, too small to press as shapes, with the clubs it has in the view counted ("PA
-  6/19": 6 of 19 are solid or numbered); on a phone, the seven with the most. California has its own, over Nevada.
+  6/19": 6 of 19 are solid or numbered); on a phone, and wherever twelve do not fit one above another, the seven with the most. California has its
+  own, over Nevada. The words and the buttons grow with the reader's text size; the drawing and the names in it do not.
 - **An open club** puts its likely places on the map too: the clubs it could really stand among are marked.
 
 ### 78.8 What a press does
 
 - **The view, the state, the open club and the search** are the page's whole state. The address holds the first three
   (`?age=u16&state=CA&club=sf-hawks`), so a club can be sent to someone or kept as a bookmark; nothing is kept on the device. `#c-<slug>` opens a club
-  too.
+  too. That fragment and the link to "How to read it" are dropped from the address at the next press, or a shared state would open on the words.
 - **Changing the view keeps the open club where it is on the screen**, and the rows slide to their new places round it.
-- **Pressing a club on the map** opens its row, and opening a row picks out its mark. With a finger only the numbered discs are pressed; a dot there
-  is its state. Escape goes back a step: the search, the club, the state.
-- **Under 1024 pixels** the switch, the map and the list's head stay at the top as the list goes by. The map closes while Find a club is open, so that
-  what is found is above the keyboard, and on a window too low for it, it scrolls away.
+- **Pressing a club on the map**, its number or its name, opens its row, and opening a row picks out its mark. With a finger a dot is not pressed: it
+  is its state's. The pointer over a name lights it and its row, and moves neither. Escape goes back a step: the search, the club, the state.
+- **Under 1024 pixels** the switch, the map and the list's head stay at the top as the list goes by. In a state on a phone the taller map scrolls away
+  and the switch and the head stay, with the state's name where "Find a club" was; a club pressed there leaves the page still, and its name over the
+  map is the button that goes to its row. The map closes while Find a club is open, so that what is found is above the keyboard; a state chosen in it
+  with the keys leaves it open, since the next key may choose another. On a window too low for it, or with the text much enlarged, nothing is pinned.
 - **The headline on the map is spoken after a press only**, never as the page scrolls.
-- **Without JavaScript** the page is whole: the overall list, every row's open part, and the map with every club. On paper it is the list.
+- **Without JavaScript** the page is whole: the overall list, every row's open part, and the map with every club. On paper it is the list, headed by
+  the age group and the state it is of.
 
 ### 78.9 What §33 did not allow
 
 - **The band** (`--sx-band`) also holds this page's map: the title, the switch and the country are one navy field. One color is new, `--sx-band-land`
   (`#3d4f75` in both themes), the state chosen or pointed at. Only white text is put on it, at 7 to 1 or more.
 - **Three things move**, all under `prefers-reduced-motion: no-preference`: the map glides between the country and a state (620 ms), rows slide when
-  the view changes (460 ms), and the marks change place or size as the list scrolls (200 ms). Each shows where something went; without them a reader
-  has to find a club again after each press.
-- **The states' buttons are 26 pixels high**, under this site's 44. It is above WCAG 2.2's 24; twelve at 44 would be taller than the coast they stand
+  the view changes (460 ms), and the marks change place or size as the list scrolls (200 ms). The states' borders keep their width on the way. Each
+  shows where something went; without them a reader has to find a club again after each press.
+- **The states' buttons are 25 pixels high**, under this site's 44. It is above WCAG 2.2's 24; twelve at 44 would be taller than the coast they stand
   beside; and the State select beside the search does the same at 44 (40 from 1024 pixels, where the page is laid out for a mouse).
 
 ### 78.10 Left out, and why
@@ -2182,14 +2195,16 @@ today, not where it will finish: a range knows nothing of players who stayed hom
 
 ### 78.11 Files and gates
 
-- **Data**: `data/field-hockey/club-rankings.json` (80 KB, a line a club; `src/domain/club-rating/rankings-schema.ts`), written by
-  `pnpm build-club-rating` beside the latest season's file, since the overall ranges are read from the same draws and no file keeps those.
-  `src/store/tournaments/club-rankings.ts` reads it when the site is built, so the Worker holds none of it.
+- **Data**: `data/field-hockey/club-rankings.json` (80 KB, a line a club; `src/domain/club-rating/rankings-schema.ts`), written by `pnpm
+  build-club-rating` beside the latest season's file, since the overall ranges are read from the same draws and no file keeps those. A new season's
+  rating takes the file over once 40 clubs have an overall place (`MIN_OVERALL_PLACES`): its first small events, in September, give a list of none,
+  and the finished season stays until then. `src/store/tournaments/club-rankings.ts` reads it when the site is built, so the Worker holds none of it.
 - **The page**: `src/site/features/tournaments/rankings/`. `RankingsPage.tsx` writes every row and the still map; `rankings-list.ts` is the first
   script, and `rankings-map.ts` is loaded after the page is drawn.
 - **Tests**: `tests/ingest/club-rating/overall.test.ts` (the formula), `tests/data/club-rankings-file.test.ts` (the file against the seasons' files),
   `tests/data/club-places-file.test.ts`, `tests/domain/club-rating/us-projection.test.ts`, `tests/site/features/tournaments/rankings-page.test.ts`
-  with `rankings-view.test.ts` and `rankings-list.test.ts` beside it, and `tests/site/features/about/club-rankings-section.test.ts`.
-- **Weight**: 104 KB of HTML, gzipped, and 13 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
+  with `rankings-view.test.ts`, `rankings-list.test.ts`, `map-words.test.ts` and `map-layout.test.ts` beside it,
+  `tests/store/tournaments/club-rankings.test.ts` and `tests/site/features/about/club-rankings-section.test.ts`.
+- **Weight**: 103 KB of HTML, gzipped, and 15 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
 - **After an event is captured**: `pnpm build-club-rating`, then a spot in `club-places.json` for each club it names, then the build again. The
   Sunshine Showcase does not end the word "Provisional"; the first regional championship does.
