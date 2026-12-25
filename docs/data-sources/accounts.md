@@ -91,10 +91,14 @@ boys' because the girls keep their own (`cupertinogirlsbasketball`). Left out: s
 (`stevensongirlssoccer`, Illinois; `marinagirlssoccer`, Huntington Beach; `serrabasketball`, Gardena;
 `sfhs.hoops`, La Cañada Flintridge; `sihsbasketball`, Cleveland; `tka_basketball`'s namesakes in West Palm
 Beach), boys-only soccer accounts (`eahs.soccer`, `lelandboyssoccer`), and profiles that do not say which
-school or which team they are (`breakerbball`, `eahssoccer`, `smhsbball`, `thewoodsideway`,
+school or which team they are (`breakerbball`, `eahssoccer`, `thewoodsideway`,
 `seqboysbasketball`, `jhs.girlssoccer`, `pvhs_gsoccer`). James Lick's Fall Sports page still lists
 `comet_volleyball`, which still would not open. Most of the small charter and private schools of the PCAL
 and PSAL showed only their school's account.
+
+On 2026-12-25 five accounts were added from the schools' own pages, each found by the page's link and none opened, since
+Instagram's `robots.txt` disallows it: San Mateo volleyball (`smhs.volleyballl`) and basketball (`smhsbball`, left out in
+November when only the profile was known), Balboa and Pajaro Valley volleyball, and Salinas girls soccer.
 
 A third soccer round the same day began with three accounts from the owner: Cupertino
 `cupertinogirlssoccer`, Los Altos `lahs.girls.soccer` (not `losaltosgirlssoccer`, a Southern California

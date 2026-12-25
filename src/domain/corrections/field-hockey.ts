@@ -325,6 +325,7 @@ export const FIELD_HOCKEY_LEDGER: FixtureLedger = {
         otPeriods: 0,
         shootout: null,
         certainty: 'reported',
+        fillsOnly: true,
         source: 'cifsshome.org, the San Diego Section’s score listing for Oct 7, 2026: Helix 2, Bonita Vista 1; MaxPreps lists the game with no score',
         url: 'https://www.cifsshome.org/widget/schedule-score?section_id=3&year=2026&sport_id=30&date_from=10%2F07%2F2026&date_to=10%2F07%2F2026',
       },

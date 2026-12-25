@@ -7,14 +7,14 @@ import type { ScoreMarks } from './level-list-view';
  * The one line under every list of a level, ending with the link to how its games are shown (`/about#jv`,
  * `/freshman#about`), where the method text lives. The link sits inside the line (WCAG 2.5.8's inline exception).
  *
- * The JV's line starts with the legend of the † when the list has one: a mark is never left unexplained (DATA-SOURCES
- * §5.2). A freshman score comes from MaxPreps alone, so that line says where the games come from and what they count
- * for.
+ * The line starts with the legend of the † when the list has one: a mark is never left unexplained (DATA-SOURCES §5.2).
+ * The freshman line also says where the games come from and what they count for.
  */
 export function LevelFootnote({ level, marks }: { level: Level; marks?: ScoreMarks }) {
   if (level.key === 'freshman') {
     return (
       <p className="sx-note">
+        {marks ? daggerLegend(marks) : null}
         From MaxPreps’ freshman schedules; in no varsity or JV record.{' '}
         <HowShown level={level} />
       </p>

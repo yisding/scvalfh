@@ -13,6 +13,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { LEAGUES } from '../../src/catalog/leagues/leagues';
+import { SPORT_IDS } from '../../src/catalog/sports/current';
 import {
   ROSTER_TEAM_COUNT,
   RostersPartialSchema,
@@ -624,4 +625,21 @@ describe('scripts/refresh/fetch-rosters.ts in a GitHub Actions run: one warning 
     const local = runScript('scripts/refresh/fetch-rosters.ts', args, { env: { ...process.env, GITHUB_ACTIONS: '' } });
     expect(local.stdout).not.toContain('::warning');
   });
+});
+
+/**
+ * The tests run as field hockey, so a hand edit of another sport's file that left its `counts` behind passed them, and
+ * then stopped that sport's statistics and JV refresh, whose scripts refuse such a file (girls soccer, 2026-12-24).
+ */
+describe('the summary numbers of every sport’s roster files', () => {
+  for (const sport of SPORT_IDS) {
+    for (const name of ['rosters.json', 'jv-rosters.json', 'freshman-rosters.json']) {
+      const file = path.join(REPO, 'data', sport, name);
+      if (!existsSync(file)) continue;
+      it(`${sport}/${name}: counts are its rows’`, () => {
+        const rosters = JSON.parse(readFileSync(file, 'utf8')) as Rosters;
+        expect(rosters.counts).toEqual(countRosters(rosters.teams));
+      });
+    }
+  }
 });

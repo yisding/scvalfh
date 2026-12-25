@@ -1,6 +1,5 @@
 import { FRESHMAN } from './freshman';
 import { JV } from './jv';
-import type { LevelRow } from './level';
 import type { LevelDayView } from './level-list-view';
 import { LevelFootnote } from './LevelFootnote';
 import { LevelGameList } from './LevelGameList';
@@ -18,11 +17,11 @@ export function JvDayGames({ view }: { view: LevelDayView }) {
   );
 }
 
-export function FreshmanDayGames({ rows }: { rows: readonly LevelRow[] }) {
+export function FreshmanDayGames({ view }: { view: LevelDayView }) {
   return (
     <>
-      <LevelGameList level={FRESHMAN} rows={rows} />
-      <LevelFootnote level={FRESHMAN} />
+      <LevelGameList level={FRESHMAN} rows={view.rows} />
+      <LevelFootnote level={FRESHMAN} marks={view} />
     </>
   );
 }

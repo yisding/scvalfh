@@ -182,6 +182,11 @@ export interface ResultCorrection {
    * box on MaxPreps' own game page), which records as 'confirmed'.
    */
   certainty?: 'reported';
+  /**
+   * true for a score recorded only because MaxPreps has none: it does nothing once the game has a score. Absent for a
+   * result that stands over the feed's.
+   */
+  fillsOnly?: true;
 }
 
 /** One side of a contest. `teamId` null ⇒ a school outside the registry, name only (DATA-SOURCES §4). */

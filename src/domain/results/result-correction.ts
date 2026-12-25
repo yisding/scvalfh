@@ -17,7 +17,7 @@ export function overtimeDecider(otPeriods: number): Decider {
 /**
  * The result this contest's fixture records, applied to a final, or to a game listed with no score, between the two
  * teams it names; the same object otherwise (no correction, another status, already applied, or the slugs are not this
- * game's sides, which `correctionProblems` reports). The published score becomes the goals in play, the flags follow
+ * game's sides, which `correctionProblems` reports). A correction that `fillsOnly` leaves a game with a score as it is. The published score becomes the goals in play, the flags follow
  * the winner (the tally's, else the goals'), and `provenance.resultCorrection` keeps what MaxPreps had.
  */
 export function applyResultCorrection(
@@ -35,12 +35,14 @@ export function applyResultCorrection(
   // stored game is returned when that changes nothing, so an edited correction reaches a file written before it.
   const stored = game.provenance.resultCorrection;
   if (stored) {
+    if (c.fillsOnly && stored.maxpreps) return uncorrected(game, stored);
     const again = applyResultCorrection(uncorrected(game, stored), corrections);
     return again.provenance.resultCorrection && !sameCorrected(game, again) ? again : game;
   }
   const scored = game.status === 'final' && game.home.score !== null && game.away.score !== null;
   // A game MaxPreps lists with no score is scored by its correction; any other state is not a result to correct.
   if (!scored && game.status !== 'score-pending') return game;
+  if (scored && c.fillsOnly) return game;
   const { slug: h } = game.home;
   const { slug: a } = game.away;
   if (!h || !a || !(h in c.goals) || !(a in c.goals)) return game;

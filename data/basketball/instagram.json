@@ -215,6 +215,14 @@
       "foundAt": null,
       "note": "Found by search. Profile opened: \"Monterey High Boys Basketball\", bio \"Official account for the Monterey Boys Varsity Basketball team … CCS Champions: ’17 ’19 ’23 … NORCAL State Champions: ’24 … CIF STATE CHAMPIONS: ’24\".",
       "checkedOn": "2026-11-27"
+    },
+    {
+      "slug": "san-mateo",
+      "level": "varsity",
+      "handle": "smhsbball",
+      "foundAt": "https://www.sanmateoathletics.org/socialmedia",
+      "note": "Linked as \"Boys Basketball\" in the social media directory of the school’s athletics site; the girls’ row has another account. Left out in November, when only the profile was known and it named no school. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "clubs": [

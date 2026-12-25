@@ -322,6 +322,8 @@ const WCAL_BASKETBALL_JV_LEG = {
   source: 'MaxPreps has it as a league game for both JV teams, and only with it does each JV team have two games against each of the other seven WCAL schools; the varsities play this leg on Feb 16',
 };
 
+/** Why a basketball row a school's own schedule calls a scrimmage is no game. */
+const scrimmage = (what: string, says: string): string => `${what}: a scrimmage (${says} own schedule says so), not a game`;
 /** Why a basketball row from before the CCS calendar's first games (src/catalog/sports/basketball.ts) is no game. */
 const beforeFirstGames = (what: string): string => `${what}, with no score: the CCS calendar allows only scrimmages before Nov 19`;
 
@@ -334,6 +336,10 @@ const basketballJv = (): JvCorrections => ({
     '9eccee12-50bf-4c28-b28e-7c72ef9ac868': 'Westmoor at International, Nov 17: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     'ac8bd328-ce6f-4ca5-b380-af96b7b996e9': 'Wallenberg at International, Nov 19: a scrimmage (MaxPreps’ own note on the row says so), not a game',
     '51fe8a94-450b-4857-bbe3-e8bdebe0b458': 'Hillsdale at Sacred Heart Prep, Nov 24, 39-35: a scrimmage (MaxPreps’ own note on the row says so), not a game',
+    '17fdcfe4-3747-4392-926e-ef039b40b2ab': scrimmage('Palma at Saint Francis, Nov 21', 'Saint Francis’'),
+    'b0181e30-adc6-403a-b2cb-2c9c5eefe8cf': scrimmage('Sacred Heart Cathedral at Sacred Heart Prep, Nov 21', 'Sacred Heart Prep’s'),
+    '650840b4-333e-45d9-b141-cadca10ec508': scrimmage('Soledad at Everett Alvarez, Nov 20, 36-48', 'Everett Alvarez’s'),
+    '9a391106-394f-425d-87e8-37490d1b6858': scrimmage('Everett Alvarez at North Salinas, Nov 21', 'Everett Alvarez’s'),
     // Second copies of a game, or a game entered against another school of a like name.
     'b5948603-fbfa-41c1-8742-ed51f3cc81a1': 'Serra at Bellarmine, Feb 5: a second copy of the same game at the same start (36b3e05e)',
     'de872f3d-2b18-4bf0-aac8-d0438ec0aae0': '“Live Oak” at Westmont, Dec 10 with no score: a second copy of Westmont v Live Oak at that hour (ffb7e654, Westmont 51-45), entered against another school called Live Oak (a983a09b)',
@@ -387,13 +393,13 @@ const volleyballJv = (): JvCorrections => ({
     // Rows of a schedule since redrawn, never changed on MaxPreps and with no score.
     '5ac26a1b-ad1d-4e78-ba24-97b6e69e52a4': 'Willow Glen at Live Oak, Oct 22: both JV teams played other schools at that hour (7f5836cd, c6231554), and the pair’s two league matches were on Sep 22 and Oct 8',
     'b1166c81-2e17-4257-8d73-f559bd1d3660': 'Gunderson at Live Oak, Sep 15: the BVAL’s schedule has the pair on Oct 20 and Oct 26 only (b1e4532e, a3972ad1)',
+    'dd6275d7-0f35-4ac2-acf4-a932e08cdfd9': 'Pacific Collegiate at Everett Alvarez, Sep 15: canceled, by Everett Alvarez’s own JV schedule; the varsity match was played',
     '3eee4faf-51bf-45da-b261-d212a2c72c28': 'The King’s Academy at Notre Dame Belmont, Oct 22: The King’s Academy’s JV hosted Menlo that day (ba8234ff) and Notre Dame Belmont’s was at Presentation (e39e3c40)',
   },
   opponentFixes: {},
   leagueGames: {
     ...pcalJvMatches('cypress', 'Cypress', [
       '70c3b4cd-6c1b-4bba-8453-faa786a7988e',
-      'dd6275d7-0f35-4ac2-acf4-a932e08cdfd9',
       'b78a6e54-fa96-4b0c-a636-feb43fdc5f4d',
       '02976b0c-66b1-404c-af1d-19549bad34d0',
       '263565c5-5b10-4332-be32-85d1c6731724',
@@ -464,6 +470,11 @@ export const FRESHMAN_CORRECTIONS: JvCorrections = {
       '69167529-882c-4f63-9073-ad8d8bdf1f0d': beforeFirstGames('Salinas at Soledad, Nov 17'),
       '0b93f378-59c5-4c71-bf91-ad8f73360d01': 'Watsonville at Ann Sobrato, Nov 17: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
       '86cf4a02-64e8-4bd9-af4e-2f8278163e28': 'Westmont at Ann Sobrato, Nov 21: a scrimmage (Ann Sobrato’s own ticket page says so), not a game',
+      '5fe1bc2f-a22d-4021-a7d0-15caa5af9f73': scrimmage('Palma at Saint Francis, Nov 21', 'Saint Francis’'),
+      'cf951c41-b342-4c3d-bcdb-36d7e6a5b201': scrimmage('Los Altos at Saint Francis, Nov 21', 'Saint Francis’'),
+      '0e4431f2-0871-47d2-bbf0-06082442046a': scrimmage('Palo Alto at Saint Francis, Nov 23', 'Saint Francis’'),
+      'cb2d7262-0251-4160-8123-893a7bb21fbd': scrimmage('Soledad at Everett Alvarez, Nov 20', 'Everett Alvarez’s'),
+      '386c43a8-e879-498c-a03c-4d890c2b84c4': scrimmage('Everett Alvarez at North Salinas, Nov 21', 'Everett Alvarez’s'),
       '3752a404-1c5f-4b35-8deb-60834baeb7e9': 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',
     },
     volleyball: {},

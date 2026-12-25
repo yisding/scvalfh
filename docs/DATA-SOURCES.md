@@ -8,6 +8,7 @@ Code and data cite this record as `DATA-SOURCES §n`. A number is never reused o
 | 1.1 | [PRIMARY — MaxPreps "ghost API" (`https://production.api.maxpreps.com`)](data-sources/scores.md#11-primary--maxpreps-ghost-api-httpsproductionapimaxprepscom) | data-sources/scores.md |
 | 1.2 | [SECONDARY — SBLive / Scorebook Live (now `si.com/high-school/stats`)](data-sources/scores.md#12-secondary--sblive--scorebook-live-now-sicomhigh-schoolstats) | data-sources/scores.md |
 | 1.2a | [CROSS-CHECK ONLY — cifsshome.org schedule-and-score widget](data-sources/scores.md#12a-cross-check-only--cifsshomeorg-schedule-and-score-widget) | data-sources/scores.md |
+| 1.2b | [BY HAND — Monterey Bay Prep Report (`mbaypreps.com`)](data-sources/scores.md#12b-by-hand--monterey-bay-prep-report-mbayprepscom) | data-sources/scores.md |
 | 1.3 | [OFFICIAL — SCVAL schedule PDFs (read live)](data-sources/scores.md#13-official--scval-schedule-pdfs-read-live) | data-sources/scores.md |
 | 1.3a | [OFFICIAL — BVAL, PCAL and MCAL schedules (bundled, hash-checked)](data-sources/scores.md#13a-official--bval-pcal-and-mcal-schedules-bundled-hash-checked) | data-sources/scores.md |
 | 1.4 | [PLAYOFFS — CIF-CCS (cifccs.org, PrestoSports)](data-sources/scores.md#14-playoffs--cif-ccs-cifccsorg-prestosports) | data-sources/scores.md |

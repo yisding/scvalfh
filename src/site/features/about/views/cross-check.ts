@@ -9,6 +9,7 @@ import type { CifssCrossCheck, CrossCheckRow, SbliveCrossCheck } from '../../../
 import type { Team } from '../../../../model/team';
 import type { LeagueSummary } from '../../../../store/season/leagues';
 import { getCifssCrossCheck, getCrossCheck, getSbliveCrossCheck } from '../../../../store/season/source-report';
+import { getGameById } from '../../../../store/season/games';
 import { getAllStandings } from '../../../../store/season/standings';
 import type { AboutLeagues } from './about-leagues';
 
@@ -35,6 +36,8 @@ export interface AboutCrossCheck {
   perLeague: LeagueCrossCheckEntry[];
   sbliveCross: SbliveCrossCheck | undefined;
   cifssCross: CifssCrossCheck | undefined;
+  /** The games only cifsshome.org scores that this site shows as final (a ledger entry, src/domain/corrections/). */
+  cifssShown: ReadonlySet<string>;
 }
 
 /** One group per team with rows or a flagged standing. */
@@ -79,5 +82,9 @@ function leagueEntry(summary: LeagueSummary): LeagueCrossCheckEntry {
 }
 
 export function buildCrossCheck({ leagues }: AboutLeagues): AboutCrossCheck {
-  return { perLeague: leagues.map(leagueEntry), sbliveCross: getSbliveCrossCheck(), cifssCross: getCifssCrossCheck() };
+  const cifssCross = getCifssCrossCheck();
+  const cifssShown = new Set(
+    (cifssCross?.cifssOnlyScored ?? []).map((r) => r.contestId).filter((id) => getGameById(id)?.status === 'final'),
+  );
+  return { perLeague: leagues.map(leagueEntry), sbliveCross: getSbliveCrossCheck(), cifssCross, cifssShown };
 }

@@ -3726,7 +3726,7 @@
       "region": "east-bay",
       "youth": true,
       "description": "Vibe Volleyball Club says it is a non-profit offering club teams, development programs, camps and sand volleyball for players of all ages and skill levels, with its own gyms in Walnut Creek and Concord and rented gyms in Danville, Alamo and Orinda. For the 2026-27 season its site lists girls' teams in the 11s to 16s age groups.",
-      "founded": null,
+      "founded": 2005,
       "programs": [
         {
           "name": "Girls club teams, 11s-16s (2026-27)",
@@ -3825,9 +3825,13 @@
         {
           "url": "https://www.vbvibe.com/contact-impact",
           "what": "Contact: Walnut Creek address and phone"
+        },
+        {
+          "url": "https://www.vbvibe.com/about",
+          "what": "\"Club Vibe was established in 2005 with a group of enthusiastic 15-year-old players, a passionate coach, and a gym\""
         }
       ],
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "danville-volleyball-club",
@@ -4049,7 +4053,7 @@
       "region": "east-bay",
       "youth": true,
       "description": "Bay Area Eagles Volleyball Club says it trains players from age seven with local teams, camps, clinics and private lessons, and describes a \"supportive and family-style approach\". It lists two practice facilities, its own training facility in Oakland and Nothing But Net in San Leandro, and 2027 girls' Gold, Black and Red teams from 10s to 18s, plus a boys' program.",
-      "founded": null,
+      "founded": 2024,
       "programs": [
         {
           "name": "Girls club teams, 10s-18s (2027)",
@@ -4111,9 +4115,13 @@
         {
           "url": "https://bayareaeagles.com/girls-program",
           "what": "Girls program page (rendered in a browser): shows only 'No publicly visible products'"
+        },
+        {
+          "url": "https://bayareaeagles.com/",
+          "what": "Home page: \"Since 2024, Bay Area Eagles Volleyball Club has nurtured young volleyball talent ages 7 & up\""
         }
       ],
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "stream-valley-volleyball-club",
@@ -5479,7 +5487,7 @@
       "region": "elsewhere",
       "youth": true,
       "description": "Tstreet Sierra Nevada is the Northern Nevada branch of Tstreet Volleyball Club, an Irvine club that also has Inland Empire and Las Vegas branches; it trains at Tstreet Reno (4675 Aircenter Circle) and Tstreet Carson (5680 Morgan Mill Road, Carson City, its registered address), and holds its tryouts in Reno. Its 2025/2026 club packet describes Elite Travel and Regional Travel girls' teams from 11U to 18U practising three times a week; it also runs a beach club season, camps and clinics in Reno and Carson City, and private lessons.",
-      "founded": null,
+      "founded": 2024,
       "programs": [
         {
           "name": "Girls club teams, 11U-18U",
@@ -5542,9 +5550,13 @@
         {
           "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
           "what": "NCVA 2027 Girls Power League registration list: club Tstreet Sierra Nevada (team prefix Tstreet SN, USAV code TSRSN), 5680 Morgan Mill Road, Carson City, NV, no website given; 7 teams (15s to 18s)"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/sierranvgolf",
+          "what": "\"Founded in 2024, Tstreet Sierra Nevada Volleyball Club provides an enjoyable, serious teaching environment\": the branch, not the Irvine club"
         }
       ],
-      "checkedOn": "2026-12-14"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "golden-state-volleyball-club",

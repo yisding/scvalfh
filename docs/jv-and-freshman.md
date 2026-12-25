@@ -231,9 +231,9 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Cupertino of Sep 9 to Sep 11 (Homestead's weekly update). Basketball moves one, North Salinas at Soledad, from Feb 3 to
   Feb 2, by the PCAL's schedule and the game's NFHS listing, and withholds one score (`scoresWithheld`): MaxPreps' 42-21
   for Summit Shasta at South San Francisco of Dec 19 is of the first two quarters.
-  Basketball leaves out 17 rows (and 8 freshman ones), girls soccer 9 and volleyball 6: second copies, a game entered
+  Basketball leaves out 21 rows (and 13 freshman ones), girls soccer 9 and volleyball 7: second copies, a game entered
   against a school of a like name, rows left over from a schedule since redrawn, and scrimmages, by MaxPreps' note, a
-  school's ticket or a day before the season's first. Harbor's girls soccer game with "Fremont" of Dec 19,
+  school's ticket or own schedule, or a day before the season's first. Harbor's girls soccer game with "Fremont" of Dec 19,
   entered against another school of the name, is Fremont's.
   Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
@@ -298,7 +298,8 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   its si.com league record; with the cancellations left out the PCAL JV table is shown (18 of 27).
   York's row carries York's own athletics logo (york.org), drawn into `public/mascots/york-<px>.webp` by
   `pnpm fetch-mascots --only york`.
-- **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, after the si.com merge, same rules): Saint
+- **School athletics sites** (`src/domain/levels/jv-school-sites.ts`, after the si.com merge, same rules; the rows are in
+  `src/domain/levels/school-sites/`, one file per sport). Field hockey: Saint
   Francis' and St. Ignatius' JV schedule pages list results, transcribed on 2026-11-03 once JV league
   play had ended. They fill 11 scores and add 3 games (marked †, "Score via the school's athletics
   site"), and disagree with MaxPreps once (St. Ignatius at Homestead, Sep 21: 6-0 against MaxPreps'
@@ -318,6 +319,14 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   3-0 on MaxPreps) and Los Gatos at Santa Clara on Sep 15 (12-0 to Los Gatos there, 7-2 on MaxPreps), si.com agrees
   with Santa Clara, so a score fix in `src/domain/levels/jv-corrections.ts` (`scoreFixes`, by contest id, applied only while
   MaxPreps still has the score it names) shows the school's score, marked †.
+  The other sports (read 2026-12-25): the schools of every past JV and freshman game with no score were looked up, and
+  only the games MaxPreps has no score for were transcribed. Volleyball has 10 schools' pages, which give 49 finals (44
+  fill a MaxPreps row and 5, Yerba Buena's, are on no feed but the league's schedule); basketball six pages and 6 JV
+  finals, and eight and 12 for the freshmen; girls soccer one of each. Each page was held against the games MaxPreps does
+  score before it was used, and a page's entry says how far they agree. A page with a second team at the level (Saint
+  Francis' Brown and White freshmen) is an entry of its own, and where two schools meet twice in a day the start tells the
+  games apart. A game against a school outside the registry (Redwood, Las Lomas, De La Salle, California of San Ramon) is
+  scored by that school's MaxPreps team id, and is never added.
 
 `src/store/levels/jv.ts` is the read API; `src/site/features/levels/jv-view.ts` builds both lists
 (`src/site/features/levels/TeamJvGames.tsx`, `src/site/features/levels/LevelDayGames.tsx`).
@@ -352,8 +361,9 @@ varsity and the JV. Coaches enter freshman schedules on MaxPreps under a season 
 on MaxPreps) into `data/<sport>/freshman.json`, a file of the JV file's shape (`src/domain/levels/level-file-schema.ts`). The same run
 rules hold: one call per school through the MaxPreps client's gate, a failed school keeps its previous games
 (`carried-forward`), a `--leagues` run keeps the other leagues' rows, and the file is rewritten only when its content
-changed. MaxPreps is the only source: si.com is `unavailable` for every school, and none of the JV file's other
-sources (school sites, league schedules) has the level. Its rows take the same hand corrections as the JV's
+changed. MaxPreps is the file's only source: si.com is `unavailable` for every school, and the league schedules have no
+freshman games. Since 2026-12-25 a school's own page fills a score MaxPreps lacks, by the JV's rules (School athletics
+sites, above): 12 basketball games, marked †. Its rows take the same hand corrections as the JV's
 (`FRESHMAN_CORRECTIONS` in `src/domain/levels/jv-corrections.ts`): on 2026-12-24 three basketball games have the other
 school as host, and Burlingame at San Mateo of Jan 22 is left out, a second copy of the pair's Jan 23 game at Capuchino.
 `update-data-soccer.yml` and `update-data-basketball.yml`
