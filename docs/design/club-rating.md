@@ -2176,8 +2176,8 @@ to a championship.
   club with no place in the view, one of 78.5's, or a squad's second town. A square would be a club whose town is not known, in the middle of its
   state; there is none now.
 - **Marks keep clear of each other.** They are pushed apart, with a line back to the town where one is far from it, and three clubs or more of one
-  town stand in a ring round it: Moorpark has five. Names go where they cover nothing, or are left out. A dot's size says nothing: the Northeast is
-  too crowded to compare sizes in.
+  town stand in a ring round it: Moorpark has five. A name goes beside its mark or on a short line out from it, where it covers nothing, or is left
+  out. The country on a phone names one club, the first in sight. A dot's size says nothing: the Northeast is too crowded to compare sizes in.
 - **A state** fills the map when it is pressed or chosen, with every club named where there is room and its neighbors' as hollow dots. Its clubs keep
   their national ranks. The select counts every club of the state that the page lists, ranked or not.
 - **Beside the sea, a button for each state from Maine to Virginia**, too small to press as shapes, with the clubs it has in the view counted ("PA

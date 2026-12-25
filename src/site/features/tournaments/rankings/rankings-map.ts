@@ -302,7 +302,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       const one = !roomy && !state;
       const named = one ? (first && sel < 0 ? [first] : []) : first ? [first, ...discs.filter((m) => m !== first)] : discs;
       if (first) first.r += LARGER;
-      const laid = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : state ? 56 : 0 });
+      const laid = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : 56 });
       if (first) first.r -= LARGER;
       return { ...laid, first };
     };
