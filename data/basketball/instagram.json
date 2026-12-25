@@ -1,11 +1,12 @@
 {
-  "builtBy": "Research by hand on 2026-11-14 for the 41 boys basketball teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 122 boys basketball teams then without a record (the registry having grown to 133): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 28 of the 58 clubs have one.",
-  "capturedAt": "2026-12-23",
+  "builtBy": "Research by hand on 2026-11-14 for the 41 boys basketball teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 122 boys basketball teams then without a record (the registry having grown to 133): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 28 of the 58 clubs have one. On 2026-12-25 every team and club then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 7 teams’ and 6 clubs’: 34 of the 158 teams and 34 of the 59 clubs have one.",
+  "capturedAt": "2026-12-25",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its boys basketball program’s own, or one the school’s boys and girls teams share (its note says so); never a girls-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "A profile whose name and bio do not say which school it is (several schools here share a name with one elsewhere) is left out unless a page of the school’s links it or the profile links the school’s own page.",
-    "No record means no account we could find and check on the day, not that there is none: 26 of the 133 teams have one (2026-11-27)."
+    "No record means no account we could find and check on the day, not that there is none: 34 of the 158 teams have one (2026-12-25).",
+    "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
     {
@@ -223,6 +224,62 @@
       "foundAt": "https://www.sanmateoathletics.org/socialmedia",
       "note": "Linked as \"Boys Basketball\" in the social media directory of the school’s athletics site; the girls’ row has another account. Left out in November, when only the profile was known and it named no school. Profile not opened: Instagram’s robots.txt disallows it.",
       "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "santa-cruz",
+      "level": "varsity",
+      "handle": "schs_basketball",
+      "foundAt": "https://schscardinalclub.org/teams/boys-basketball/",
+      "note": "Linked from the Boys Basketball page of the Cardinal Club’s site (the school’s athletic boosters, who list each team’s own account); the girls’ page has another account. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "los-altos",
+      "level": "varsity",
+      "handle": "lahsboys_basketball",
+      "foundAt": null,
+      "note": "Found by search: \"Los Altos Boys Basketball (@lahsboys_basketball)\", bio \"@losaltosathletics\", the athletics account the school’s own site links, so not Hacienda Heights’ Los Altos. Left out in November, when nothing placed it. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "macdonald",
+      "level": "varsity",
+      "handle": "mhscondorsmbb",
+      "foundAt": null,
+      "note": "Found by search: \"Macdonald Boy’s Basketball (@mhscondorsmbb)\", bio \"Condor Hoops\": the school’s name and its mascot. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "sequoia",
+      "level": "varsity",
+      "handle": "seqboysbasketball",
+      "foundAt": null,
+      "note": "Found by search: \"Sequoia Boys Basketball (@seqboysbasketball)\", bio \"official Instagram for the Sequoia High School’s Boys Basketball Teams\"; its handle is formed as the girls soccer and volleyball teams’ are. The text seen names no city. Left out in November, when nothing placed it. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "mission-sf",
+      "level": "varsity",
+      "handle": "missionbasketball",
+      "foundAt": null,
+      "note": "Found by search: \"Mission Bears (@missionbasketball)\", bio \"1st ever SF public school team to win State Championship. 2016-17 D3 State Champs\", the Mission boys’ title. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "balboa-sf",
+      "level": "varsity",
+      "handle": "balboaboysbasketball",
+      "foundAt": null,
+      "note": "Found by search: \"Balboa HS Boys Basketball (@balboaboysbasketball)\", bio \"Official Balboa Boy’s Basketball Account\". The text seen names no city; the only other Balboa found with a boys team is a Florida academy. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "galileo",
+      "level": "varsity",
+      "handle": "galileobasketball",
+      "foundAt": null,
+      "note": "Found by search: (@galileobasketball), bio \"Galileo Lions Basketball\": the school’s name and its mascot. It does not say whether it is the boys’ or shared with the girls. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "clubs": [
@@ -421,6 +478,48 @@
       "foundAt": null,
       "note": "Search result naming the club. Profile not opened: Instagram asked for a login",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "north-bay-basketball-academy",
+      "handle": "nbbanorthbay",
+      "foundAt": null,
+      "note": "Found by search: \"North Bay Basketball Academy (@nbbanorthbay)\", bio tagging its Sonoma County branch and Cal Stars North Bay. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "fierce-basketball",
+      "handle": "fiercebasketball",
+      "foundAt": null,
+      "note": "Found by search: \"FIERCE Basketball (@fiercebasketball)\", bio \"AAU Teams, training, clinics & more\" and a coach at Branham, the San Jose high school. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "roadrunners-sports-club",
+      "handle": "roadrunners_sports_club",
+      "foundAt": "https://www.playroadrunners.com/",
+      "note": "Linked from the club’s own website. Search result: \"ROADRUNNERS (OHCC)\", with the motto on the club’s site. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "vegas-elite",
+      "handle": "vegas_elite_hoops",
+      "foundAt": "https://vegaselitebasketballclub.org/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "santa-cruz-premier",
+      "handle": "scpremierbasketball",
+      "foundAt": "https://www.scpremier.club/",
+      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "evolve-performance",
+      "handle": "evolveperformanceaau",
+      "foundAt": null,
+      "note": "Found by search: \"EvolvePerformanceaau (@evolveperformanceaau)\", bio giving @evolveperformance as its strength facility, whose own bio matches the Oakland gym’s listing. No one page names both Oakland and this account. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "rejected": [
@@ -447,6 +546,294 @@
       "slug": "bay-area-lakers",
       "why": "private, and does not say where it is",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "ballerz_united_academy_",
+      "slug": "ballerz-united",
+      "why": "a \"rep basketball\", Jr. NBA affiliate program: not placed in Santa Clara",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ballerz_united_family",
+      "slug": "ballerz-united",
+      "why": "does not say where it is",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "nbbasonomaco",
+      "slug": "north-bay-basketball-academy",
+      "why": "the Sonoma County branch’s account; the club’s own is nbbanorthbay",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "vegaselitegirls",
+      "slug": "vegas-elite",
+      "why": "the girls’ program’s account; the club’s site links vegas_elite_hoops",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "roninbball",
+      "slug": "ronin-basketball",
+      "why": "Alameda, a trainer with a 12U girls team: not the San Jose boys’ program",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "reapers.basketball",
+      "slug": "south-bay-reapers",
+      "why": "a Southern California program (Drew League, San Diego Swish League)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "furyhoops",
+      "slug": "sacramento-fury",
+      "why": "\"Bay Area, CA 10U - 14U\": not Sacramento’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "mvpflightelite",
+      "slug": "flight-academy-basketball",
+      "why": "another program (Flight Elite, Bay Area, 1997): not placed in Daly City",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "flight_basketball_academy",
+      "slug": "flight-academy-basketball",
+      "why": "nothing places it in Daly City",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "rbahoops",
+      "slug": "runtime-basketball-academy",
+      "why": "Ridgefield, Connecticut’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lahsboysbasketball",
+      "slug": "los-altos",
+      "why": "Los Amigos High School’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "losaltoshoop",
+      "slug": "los-altos",
+      "why": "Hacienda League titles: Hacienda Heights’ Los Altos",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "losalhoops",
+      "slug": "los-altos",
+      "why": "\"Los Al Boys Basketball\", CIF titles: not the Eagles",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "silvercreekbbb",
+      "slug": "silver-creek",
+      "why": "\"Sko Raptors\": Longmont, Colorado’s Silver Creek",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "dmhsbasketball",
+      "slug": "del-mar",
+      "why": "Desert Mountain, Arizona’s: links dmwolvesbasketball.com",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "gunnbasketball1850",
+      "slug": "gunn",
+      "why": "the Frederick Gunn School’s Highlanders",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "montavista4square",
+      "slug": "monta-vista",
+      "why": "\"4 square Team\": not the basketball program",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "evergreenhoops",
+      "slug": "evergreen-valley",
+      "why": "\"Official page of EHS Men’s basketball\": an Evergreen High, not Evergreen Valley",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "evergreencougarsmbb",
+      "slug": "evergreen-valley",
+      "why": "\"Evergreen Boys Basketball\": says neither Valley nor San Jose",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "schs_hoops",
+      "slug": "santa-clara",
+      "why": "Springfield Catholic’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "homesteadspartanboysbasketball",
+      "slug": "homestead",
+      "why": "Homestead Spartans, a 4A school elsewhere",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "gundersongrizzliesbasketball",
+      "slug": "gunderson",
+      "why": "a Gunderson middle school’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "priorygirlsbasketball",
+      "slug": "priory",
+      "why": "girls only",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "slvhoops",
+      "slug": "san-lorenzo-valley",
+      "why": "\"14 State Championship appearances, winning 8\" (2012-2022): not San Lorenzo Valley’s record; another SLV",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "eastsidebball",
+      "slug": "eastside",
+      "why": "\"Eastside Blazers Boys Basketball\": not the Panthers",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "echsboysbball",
+      "slug": "el-camino-ssf",
+      "why": "\"Division 4 Varsity, JV, & Novice\": another ECHS",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "dons.basketball",
+      "slug": "aragon",
+      "why": "\"Mens dons basketball\": does not say which Dons",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "burlingameenergy",
+      "slug": "burlingame",
+      "why": "a girls’ club program",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "carmel_bball",
+      "slug": "carmel",
+      "why": "boys basketball, but the profile does not say which Carmel; nothing ties it to the Padres",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "carmelhoops_",
+      "slug": "carmel",
+      "why": "Carmel, New York",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "marinagirlsbasketball",
+      "slug": "marina-mariners",
+      "why": "girls team; its CIF Division V Southern Regional title points to Southern California",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "stevensonhsboysbasketball",
+      "slug": "stevenson",
+      "why": "Illinois’s Stevenson (coach Pat Ambrose)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "sfhs.hoops",
+      "slug": "st-francis-watsonville",
+      "why": "Names coach Todd Wolfson and no city; nothing ties it to the Watsonville Sharks",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "seasidebasketball",
+      "slug": "seaside",
+      "why": "Seaside, Oregon (Seagulls)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "mustangsmbb",
+      "slug": "monte-vista-christian",
+      "why": "Monte Vista High, Danville",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kirbytrojanbasketball",
+      "slug": "kirby",
+      "why": "Trojans, not the Griffins",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lowellgirlsbball",
+      "slug": "lowell",
+      "why": "Lowell, San Francisco’s girls’ team only",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "balboagirlsbasketball",
+      "slug": "balboa-sf",
+      "why": "girls’ team only",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "oconnellbasketball",
+      "slug": "oconnell",
+      "why": "\"The Official DJO Boy’s Basketball Account\": Bishop (Denis J.) O’Connell’s, not John O’Connell’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ocwomensbb",
+      "slug": "oconnell",
+      "why": "\"Official Girls Varsity Basketball\": girls only, and no school or city",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lincolnhsbb",
+      "slug": "lincoln-sf",
+      "why": "Rhode Island’s Lincoln",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lincolntigersbasketball",
+      "slug": "lincoln-sf",
+      "why": "a Lincoln whose teams are the Tigers",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "burton.basketball",
+      "slug": "burton",
+      "why": "Leagues, camps and training for all ages: not the high school",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tmapantherpride",
+      "slug": "marshall-sf",
+      "why": "Thurgood Marshall Academy Panthers’, not the San Francisco Phoenix",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tmmsbball",
+      "slug": "marshall-sf",
+      "why": "Thurgood Marshall Mariners’, Tennessee",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kippuprepbasketball",
+      "slug": "kipp-sf",
+      "why": "KIPP University Prep’s, not San Francisco’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kipp_basketball",
+      "slug": "kipp-san-jose",
+      "why": "\"Official Instagram of the KIPP High School Boys Basketball Team\": does not say which KIPP",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "oceanaathletics",
+      "slug": "oceana",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
     }
   ]
 }

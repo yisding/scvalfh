@@ -149,7 +149,7 @@ school's, `northsalinas_soccer` the boys', and `vchs_girlssoccer` and `nmcgirlss
 **Rejected profiles.** From this round on, a profile checked and turned down is kept in the file's `rejected`
 list (handle, the team it was checked for, why, the day), so a later round need not check it again. It is
 never linked, and a handle cannot be both a record and rejected (invariant 5 of `src/store/links/instagram.ts`).
-Soccer's list holds 57: this round's, the earlier soccer rounds' named above, and `aptossoccer` (2026-12-05). The other builds'
+Soccer's list then held 57: this round's, the earlier soccer rounds' named above, and `aptossoccer` (2026-12-05). The other builds'
 files had none before the clubs' round below.
 
 **The clubs' round, 2026-12-23.** Every club without a record, in the four sports' `clubs.json` and in
@@ -169,6 +169,29 @@ no profile to a signed-out browser when the 18 were tried, so their notes claim 
 The same day five team accounts were added from the schools' own pages, each found by the page's link and none opened, since
 Instagram's `robots.txt` disallows it: San Mateo volleyball (`smhs.volleyballl`) and basketball (`smhsbball`, left out in
 November when only the profile was known), Balboa and Pajaro Valley volleyball, and Salinas girls soccer.
+
+**The second round of 2026-12-25.** Every team and club still without a record, but for the VAL's middle schools: 46 field
+hockey, 69 soccer, 131 basketball and 133 volleyball teams, 54 clubs and 84 national clubs. First the clubs' and schools' own
+websites, read by script and in Chromium, then searches limited to `instagram.com`, one or two for each. No profile was opened and
+no handle guessed: Instagram's `robots.txt` disallows it. A profile's name and bio were read only as the search result gave them,
+so nobody has seen whether an account that rests on a club's link alone is still live. It added 48:
+
+- **National clubs, 21**: 15 from the clubs' own sites (NJ GRIT's, `njgritfieldhockeyclub`, given by the owner and linked there),
+  6 by search.
+- **Clubs, 10**: Alum Rock FC, Ravenswood Juniors, Vegas Elite, Santa Cruz Premier, Roadrunners and Stream Valley from their own
+  sites; North Bay Basketball Academy, F.I.E.R.C.E, Evolve Performance and Morgan Hill Volleyball Club by search.
+- **Teams, 17**: Santa Cruz's three (girls soccer, boys basketball, girls volleyball) from the Cardinal Club, the school's
+  boosters, whose site has a page per team with the team's own account; the rest by search, each placed by its school's full
+  name, mascot, league or titles. Los Altos and Sequoia basketball had been left out in November, when nothing placed them.
+
+Left out because nothing seen places them, and the owner can confirm any of them: `lowellgirlssoccer`, `shcgirlsoccer`
+(Sacred Heart Cathedral's by its initials and shamrock, but it reads as the players' own), `homesteadbasketball`, `wghs.bball`,
+`evhsboysbball`, `oghoops`, `oghs_basketball`, `schsboysbasketball`, `hillsdalebball`, `thewoodsideway`, `gwhs.basketball`,
+`santa.teresavolleyball`, `silvercreekvb`, `vcsvolleyball_warriors`, `ec.girlsvolleyball`, `prioryvolleyball`,
+`schs_girlsvolleyball`, `york.falcons.soccer`; of the clubs, `teamunlimitedbasketball` (SDS Unlimited), `calilegendshoop`,
+`f.o.a._basketball`, `_friscobayvbc` (COV Team FB), `ltw_fh` (Lead the Way), `truenorthfhc`, `invasion_fh` (PG Invasion) and
+`fsc_field_hockey`. Carolina All-Stars' site refuses Claude's crawler in its `robots.txt`, so no account is taken from it. Omega Blue is a program
+of Omega, whose record has the club's account. The namesakes turned down are in each file's `rejected`.
 
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site
 

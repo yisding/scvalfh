@@ -1,11 +1,12 @@
 {
-  "builtBy": "Research by hand on 2026-11-13 and 2026-11-14. Clubs: the clubs’ own websites, read for the Instagram account each links. Teams (2026-11-14, the 41 girls volleyball teams): the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every team profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 50 girls volleyball teams then without a record (the registry having grown to 60): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 67 of the 77 clubs have one.",
-  "capturedAt": "2026-12-23",
+  "builtBy": "Research by hand on 2026-11-13 and 2026-11-14. Clubs: the clubs’ own websites, read for the Instagram account each links. Teams (2026-11-14, the 41 girls volleyball teams): the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every team profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 50 girls volleyball teams then without a record (the registry having grown to 60): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 67 of the 77 clubs have one. On 2026-12-25 every team and club then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 9 teams’ and 2 clubs’: 36 of the 160 teams and 69 of the 77 clubs have one.",
+  "capturedAt": "2026-12-25",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls volleyball program’s own, or one the school’s girls and boys teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "A profile whose name and bio do not say which school it is (several schools here share a name with one elsewhere) is left out unless a page of the school’s links it, the profile links the school’s own page, or the site’s owner confirms it (its note then says it rests on the owner’s word).",
-    "No record means no account we could find and check on the day, not that there is none: 24 of the 60 teams have one (2026-11-27)."
+    "No record means no account we could find and check on the day, not that there is none: 36 of the 160 teams have one (2026-12-25).",
+    "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
     {
@@ -222,6 +223,78 @@
       "handle": "pajarovalleyvolleyball",
       "foundAt": "https://pvhs.pvusd.net/Programs/Athletics/index.html",
       "note": "Listed under \"Instagram Links\" on the school’s athletics page, which says volleyball and not whose; the other accounts there are all fall teams’, when the girls play. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "santa-cruz",
+      "level": "varsity",
+      "handle": "schsgirlsvb",
+      "foundAt": "https://schscardinalclub.org/teams/girls-volleyball/",
+      "note": "Linked from the Girls Volleyball page of the Cardinal Club’s site (the school’s athletic boosters, who list each team’s own account). Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "menlo-atherton",
+      "level": "varsity",
+      "handle": "mabearsvolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"Menlo-Atherton Volleyball (@mabearsvolleyball)\", bio listing PAL, CCS and NorCal titles, the 2014 and 2021 section titles among them the girls’. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "hillsdale",
+      "level": "varsity",
+      "handle": "hillsdalevolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"HILLSDALE VOLLEYBALL (@hillsdalevolleyball)\", bio \"Official Page of the HHS Knights (Boys and Girls)\" with a PAL Bay title. Shared by the girls and boys teams. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "sequoia",
+      "level": "varsity",
+      "handle": "seq_girlsvolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"Sequoia High School Girls Volleyball (@seq_girlsvolleyball)\", bio \"Official Account of the Sequoia Girls Volleyball Program\" with the school’s purple; the text seen names no city. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "half-moon-bay",
+      "level": "varsity",
+      "handle": "hmbgirlsvolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"HMBHS Girls Volleyball (@hmbgirlsvolleyball)\", bio \"We are the Cougars! … Follow our official page\". Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "harbor",
+      "level": "varsity",
+      "handle": "hhs.girls.volleyball",
+      "foundAt": null,
+      "note": "Found by search: \"Harbor High Girls Volleyball (@hhs.girls.volleyball)\"; its bio tags @harbor.highschool, whose own bio says Santa Cruz. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "lowell",
+      "level": "varsity",
+      "handle": "lowellvball",
+      "foundAt": null,
+      "note": "Found by search: \"Lowell Volleyball (@lowellvball)\", bio \"2019 D3 Girls State Champions, 34x Girls Vars City Championships … 12x Boys Vars City Championships\"; the CIF has San Francisco’s Lowell winning that title. Shared by the girls and boys teams. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "galileo",
+      "level": "varsity",
+      "handle": "galileovolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"Galileo Lions Volleyball (@galileovolleyball)\": the school’s name and its mascot. It does not say whether it is the girls’ or shared with the boys. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "monte-vista-christian",
+      "level": "varsity",
+      "handle": "mvcsvolleyball",
+      "foundAt": null,
+      "note": "Found by search: \"MVC Volleyball (@mvcsvolleyball)\", bio naming it the official Instagram of Monte Vista Christian Volleyball. It does not say whether the boys share it. Profile not opened: Instagram’s robots.txt disallows it.",
       "checkedOn": "2026-12-25"
     }
   ],
@@ -694,6 +767,20 @@
       "foundAt": "https://www.ncvcvolleyball.com/",
       "note": "Linked from the club’s own website. Profile opened: \"NCVC\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "morgan-hill-volleyball-club",
+      "handle": "morganhillvolleyballclub",
+      "foundAt": null,
+      "note": "Found by search: \"MHVC (@morganhillvolleyballclub)\", bio \"since 2014\" with girls and boys teams, as the club says of itself. Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "stream-valley-volleyball-club",
+      "handle": "streamvalley_vb",
+      "foundAt": "https://streamvalleyvc.com/",
+      "note": "Linked from the club’s own website. Its footer icon misspells the handle (streamballey_vb). Profile not opened: Instagram’s robots.txt disallows it.",
+      "checkedOn": "2026-12-25"
     }
   ],
   "rejected": [
@@ -702,6 +789,306 @@
       "slug": "vibe-volleyball-club",
       "why": "linked from the club’s website, but the account is gone",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "handle": "soledadvolleyball22",
+      "slug": "soledad",
+      "why": "the school’s 2022 team’s: nothing newer seen",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "apexvolleyball",
+      "slug": "apex-volleyball-club",
+      "why": "Vancouver, B.C.’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "apexvolleyballclub",
+      "slug": "apex-volleyball-club",
+      "why": "Springfield, Missouri’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "apex_volleyball_club_ab",
+      "slug": "apex-volleyball-club",
+      "why": "a girls’ club that does not say where it is (the handle ends \"ab\")",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ndelitevb",
+      "slug": "sbnd-elite",
+      "why": "North Dakota Elite, Fargo",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "sc_beachclub",
+      "slug": "sand-santa-cruz-volleyball",
+      "why": "Santa Cruz Beach VB Club: another club",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "creekvolleyball",
+      "slug": "silver-creek",
+      "why": "\"2019 NCAC Conference Champs\": not a BVAL school",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "prospectgirlsvb",
+      "slug": "prospect",
+      "why": "\"Home of the Knights\": not the Panthers",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "mphsgirlsvb",
+      "slug": "mt-pleasant",
+      "why": "Wilmington, Delaware’s Mount Pleasant",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "vcsgirlsvball",
+      "slug": "valley-christian",
+      "why": "CIF Southern Section titles: a Southern California school",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "lincolncardsvb",
+      "slug": "lincoln",
+      "why": "\"Cards\", not the Lions; does not say which Lincoln",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ghsvolleyball_",
+      "slug": "gilroy",
+      "why": "\"official account for ghs volleyball\": does not say which GHS (also came up for Gunderson)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "chsgvolleyball",
+      "slug": "christopher",
+      "why": "Rams, not the Cougars",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "phhspatriotsvolleyball",
+      "slug": "piedmont-hills",
+      "why": "Patrick Henry Patriots",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "sequoia.volleyball",
+      "slug": "sequoia",
+      "why": "Sequoia’s (\"Sequoia HS Girls Volleyball\", \"go ravens!\"), but a small second account (98 followers, 13 posts); seq_girlsvolleyball calls itself the official one",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "sequoiaboysvb",
+      "slug": "sequoia",
+      "why": "boys only",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "woodsidegirlsvb",
+      "slug": "woodside",
+      "why": "Newport News, Virginia’s (13450 Woodside Lane)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "whs___volleyball",
+      "slug": "woodside",
+      "why": "Fremont, CA’s WHS",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tkalionsvolleyball",
+      "slug": "kings-academy",
+      "why": "\"The King’s Academy Lions Volleyball Program\": another King’s Academy; Sunnyvale’s are the Knights",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "phsgirlsvolleyball",
+      "slug": "terra-nova",
+      "why": "\"Pacifica Girls Volleyball\", PHS: a Pacifica High, not Terra Nova in Pacifica",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "chs.volleyballl",
+      "slug": "carlmont",
+      "why": "California High School’s (Condors)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "menlowvb",
+      "slug": "menlo",
+      "why": "Menlo College’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "portolavolleyball",
+      "slug": "priory",
+      "why": "Portola High’s (Irvine, Pacific Hills league)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "belmontvarsityvball",
+      "slug": "notre-dame-belmont",
+      "why": "\"BHS Varsity Volleyball\": a Belmont High, not Notre Dame",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "svhsgirlsvolleyball",
+      "slug": "scotts-valley",
+      "why": "Simi Valley’s",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tritongirlsvolleyball",
+      "slug": "santa-cruz",
+      "why": "San Clemente’s Tritons (South Coast League)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ec_boys.volleyball",
+      "slug": "el-camino-ssf",
+      "why": "boys only, and does not say which El Camino",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "mtcarmelgirlsvb",
+      "slug": "carmel",
+      "why": "a Mt. Carmel High, not Carmel",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "carmelcatholicvb",
+      "slug": "carmel",
+      "why": "Carmel Catholic, another school",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "carmelhoundsvb",
+      "slug": "carmel",
+      "why": "Carmel Greyhounds, not the Padres",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "marinagirlsvolleyball",
+      "slug": "marina-mariners",
+      "why": "Bio says Huntington Beach, CA",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "marinahighvolleyball",
+      "slug": "marina-mariners",
+      "why": "no city given; not placed at Marina in Monterey County, and Huntington Beach’s Marina is the likelier owner",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "stevensongirlsvolleyball",
+      "slug": "stevenson",
+      "why": "no city or Pirates mention; shows \"#rtv\" and appears with the Illinois Stevenson accounts",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "rahsvolleyball",
+      "slug": "rancho-san-juan",
+      "why": "RAHS / RanchoVolleyball.com; nothing ties it to Rancho San Juan (RSJ)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "pchsgvball",
+      "slug": "pacific-grove",
+      "why": "PCHS, not PGHS; no tie to Pacific Grove",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "sf_volleyball",
+      "slug": "st-francis-watsonville",
+      "why": "St. Francis High School Boys Volleyball: boys, and no city",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "_catalinaathletics",
+      "slug": "santa-catalina",
+      "why": "the school’s all-sport athletics account",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "pcsathletics_official",
+      "slug": "pacific-collegiate",
+      "why": "the athletic department’s all-sport account",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ranchoathletics",
+      "slug": "rancho-san-juan",
+      "why": "the school’s all-sport athletics account",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "international_sf_volleyball",
+      "slug": "sf-international",
+      "why": "International School of San Francisco’s (a private school), and its men’s titles",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kac_volleyball_",
+      "slug": "kipp-san-jose",
+      "why": "a KIPP volleyball account that does not say which school; \"KAC\" is not San Jose Collegiate",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "ksjcathletics",
+      "slug": "kipp-san-jose",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "kipp_navigate_athletics",
+      "slug": "kipp-navigate",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "dtech.athletics",
+      "slug": "design-tech",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "summitshastaathletics",
+      "slug": "summit-shasta",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "bisv.athletics",
+      "slug": "basis-silicon-valley",
+      "why": "whole athletics department",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "oakwoodathletics",
+      "slug": "oakwood",
+      "why": "North Hollywood’s Oakwood, and all sports",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "upjagsvolleyball",
+      "slug": "university-prep",
+      "why": "Victorville’s University Prep (Jaguars)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "tahoma_volleyball",
+      "slug": "summit-tahoma",
+      "why": "another Tahoma High (the Bears)",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "risevolleyball",
+      "slug": "rise-university-prep",
+      "why": "a volleyball academy, nothing ties it to the school",
+      "checkedOn": "2026-12-25"
     }
   ]
 }
