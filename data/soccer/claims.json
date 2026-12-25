@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T05:36:58.514Z",
+  "fetchedAt": "2026-12-25T14:36:43.442Z",
   "fixtures": [
     {
       "claims": {
@@ -3176,6 +3176,9 @@
           "sides": {
             "del-mar": {
               "goals": 16
+            },
+            "oakwood": {
+              "goalsAgainst": 15
             }
           }
         },
@@ -3241,7 +3244,7 @@
               "contestId": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
               "published": {
                 "away": 0,
-                "home": 16
+                "home": 15
               },
               "scoreConflict": {
                 "note": "Sources disagree: we show MaxPreps’ 0-15 (Oakwood–Del Mar); si.com reports 0-16. MaxPreps’ score stands.",
@@ -65441,7 +65444,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T03:01:04",
+              "maxprepsModifiedOn": "2026-12-25T08:28:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
