@@ -1096,11 +1096,11 @@
       "name": "South Bay Snipers",
       "shortName": null,
       "aliases": [],
-      "website": null,
+      "website": "https://www.southbaysnipers.org/",
       "city": "San Jose",
       "region": "south-bay",
       "youth": true,
-      "description": "A boys travel basketball program based in San Jose (South Bay), with 14U, 15U, 16U and 17U teams at Northern California events on The Passport; it has no website of its own.",
+      "description": "A boys travel basketball program based in San Jose (South Bay), with 14U, 15U, 16U and 17U teams at Northern California events on The Passport.",
       "founded": null,
       "programs": [
         {
@@ -1112,8 +1112,12 @@
       "rosterPages": [],
       "sources": [
         {
+          "url": "https://www.southbaysnipers.org/",
+          "what": "Home page: \"South Bay Snipers is a basketball organization based in Silicon Valley that offers guidance in year round AAU Tournaments in the Bay Area to youth members, 3rd grade thru high school\"; 2027 high school tryouts"
+        },
+        {
           "url": "https://api.the-passport.com/api/programs/public/13760",
-          "what": "The Passport public program record (program 13760, a CLUB): city San Jose, CA; no website. No site of its own was found; the record is the club record (owner decision 2026-11-27)"
+          "what": "The Passport public program record (program 13760, a CLUB): city San Jose, CA; no website listed"
         },
         {
           "url": "https://api.the-passport.com/api/events/11221",
@@ -1122,9 +1126,13 @@
         {
           "url": "https://api.the-passport.com/api/events/11222",
           "what": "The Passport event G365 NorCal Clash 2026 (2026-04-25, Oakland): lists the program's 16U team"
+        },
+        {
+          "url": "https://bayhoops.com/listing/southbay-snipers/",
+          "what": "Bay Hoops directory: South Bay Snipers, San Jose, boys, with this website"
         }
       ],
-      "checkedOn": "2026-11-27"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "pacifica-basketball-club",
@@ -1493,12 +1501,14 @@
       "slug": "sds-unlimited",
       "name": "SDS Unlimited",
       "shortName": null,
-      "aliases": [],
-      "website": null,
+      "aliases": [
+        "SDS Team Unlimited"
+      ],
+      "website": "https://www.sdsbasketballacademy.com/",
       "city": "Fremont",
       "region": "east-bay",
       "youth": true,
-      "description": "A boys travel basketball program based in Fremont (East Bay), with 14U teams at Northern California events on The Passport; it has no website of its own.",
+      "description": "The boys travel program of SDS Basketball Academy in Fremont (East Bay), with 14U teams at Northern California events on The Passport.",
       "founded": null,
       "programs": [
         {
@@ -1510,15 +1520,23 @@
       "rosterPages": [],
       "sources": [
         {
+          "url": "https://www.sdsbasketballacademy.com/",
+          "what": "Home page: \"Team Unlimited · SDS Basketball Academy · Fremont, CA\"; travel teams for grades 4-9, which it calls SDS Team Unlimited"
+        },
+        {
           "url": "https://api.the-passport.com/api/programs/public/15143",
-          "what": "The Passport public program record (program 15143, a CLUB): city Fremont, CA; no website. No site of its own was found (searched 2026-11-28); the record is the club record (owner decision 2026-11-27)"
+          "what": "The Passport public program record (program 15143, a CLUB): city Fremont, CA; no website listed"
         },
         {
           "url": "https://api.the-passport.com/api/events/11193",
           "what": "The Passport event G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): lists the program's 14U teams"
+        },
+        {
+          "url": "https://bayhoops.com/listing/sds-unlimited/",
+          "what": "Bay Hoops directory: SDS Unlimited, Fremont, with this website"
         }
       ],
-      "checkedOn": "2026-11-28"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "ronin-basketball",
@@ -1950,7 +1968,7 @@
       "region": "san-francisco",
       "youth": true,
       "description": "A San Francisco non-profit youth basketball academy whose competitive teams, for boys and girls in grades 6 to 10, play Northern California events on The Passport as EMA L.E.A.D.E.R.S.; it also runs clinics.",
-      "founded": null,
+      "founded": 2013,
       "programs": [
         {
           "name": "Competitive teams, grades 6-10",
@@ -1976,9 +1994,13 @@
         {
           "url": "https://api.the-passport.com/api/events/11193",
           "what": "The Passport event G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): lists the program's 16U team"
+        },
+        {
+          "url": "https://www.empowermeacademy.net/blog/10-years-of-ema",
+          "what": "Ten-year timeline: \"2013 : EMA was founded with free clinics at USF\""
         }
       ],
-      "checkedOn": "2026-12-07"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "all-in-elite",
@@ -2314,11 +2336,11 @@
         "Roadrunner Sports Club",
         "EPA Roadrunners"
       ],
-      "website": null,
+      "website": "https://www.playroadrunners.com/",
       "city": "East Palo Alto",
       "region": "peninsula",
       "youth": true,
-      "description": "A community youth sports club of East Palo Alto and East Menlo Park, founded in 2007, whose AAU basketball program the City of East Palo Alto lists among the basketball programs open to its youth; it has no website of its own.",
+      "description": "A community youth sports club of East Palo Alto and East Menlo Park, founded in 2007, whose AAU basketball program the City of East Palo Alto lists among the basketball programs open to its youth.",
       "founded": 2007,
       "programs": [
         {
@@ -2329,6 +2351,10 @@
       ],
       "rosterPages": [],
       "sources": [
+        {
+          "url": "https://www.playroadrunners.com/",
+          "what": "Home page: a community-based youth sports organization for the East Palo Alto and East Menlo Park communities, founded in 2007"
+        },
         {
           "url": "https://cityofepa.org/node/3921",
           "what": "City of East Palo Alto, Services for Children and Youth: \"Basketball: Roadrunners Basketball Club\" among the city's current youth programs"
@@ -2342,7 +2368,7 @@
           "what": "Viking Sports Magazine (Palo Alto High School), 2011: the Roadrunners, an AAU basketball program in East Palo Alto"
         }
       ],
-      "checkedOn": "2026-12-13"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "seattle-rotary",
@@ -2354,11 +2380,11 @@
         "Rotary Style",
         "Rotary Style Basketball"
       ],
-      "website": null,
+      "website": "https://positiveplace.org/rotary-style-basketball/",
       "city": "Seattle",
       "region": "elsewhere",
       "youth": true,
-      "description": "A Seattle boys travel program on Nike's EYBL circuit whose Prep Hoops program page lists players from Washington, Oregon and California; it has no website of its own.",
+      "description": "A Seattle boys travel program on Nike's EYBL circuit, run by the Boys & Girls Clubs of King County, whose Prep Hoops program page lists players from Washington, Oregon and California.",
       "founded": null,
       "programs": [
         {
@@ -2370,15 +2396,23 @@
       "rosterPages": [],
       "sources": [
         {
+          "url": "https://positiveplace.org/rotary-style-basketball/",
+          "what": "Boys & Girls Clubs of King County: \"Rotary Style Select Basketball Program (Style) is an elite AAU program for youth in 5th–12th grades\""
+        },
+        {
           "url": "https://prephoops.com/program/seattle-rotary-eybl/",
           "what": "Prep Hoops program page: Seattle Rotary (EYBL), Washington; its class of 2028 lists Boss Mhoon, 6'5\" SF, The King's Academy"
         },
         {
           "url": "https://basketball.realgm.com/aau/circuit/1/Nike-EYBL-17U/team/141/Seattle-Rotary-WA/rosters",
           "what": "RealGM's Nike EYBL 17U circuit listing: Seattle Rotary (WA)"
+        },
+        {
+          "url": "https://youthoop.org/teams.html",
+          "what": "Lists Seattle Rotary Style, Nike EYBL and JrEYBL, Seattle, with this page"
         }
       ],
-      "checkedOn": "2026-12-13"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "vegas-elite",
@@ -2388,12 +2422,12 @@
         "Vegas Elite",
         "EYBL Vegas Elite"
       ],
-      "website": null,
+      "website": "https://vegaselitebasketballclub.org/",
       "city": "Las Vegas",
       "region": "elsewhere",
       "youth": true,
-      "description": "A Las Vegas boys and girls program whose boys teams play Nike's EYBL circuit, 15U to 17U on its Prep Hoops program page; it has no website of its own.",
-      "founded": null,
+      "description": "A Las Vegas boys and girls program whose boys teams play Nike's EYBL circuit, 15U to 17U on its Prep Hoops program page.",
+      "founded": 2007,
       "programs": [
         {
           "name": "Nike EYBL boys program",
@@ -2404,11 +2438,19 @@
       "rosterPages": [],
       "sources": [
         {
+          "url": "https://vegaselitebasketballclub.org/history/",
+          "what": "History page: \"Vegas Elite Basketball Club was founded in 2007 and has since become the premier youth basketball program in Southern Nevada\""
+        },
+        {
           "url": "https://prephoops.com/program/eybl-vegas-elite/",
           "what": "Prep Hoops program page: EYBL Vegas Elite, Las Vegas, Nevada; ages 17U, 16U, 15U; players by class"
+        },
+        {
+          "url": "https://vegaselitebasketballclub.org/nike-eybl/",
+          "what": "\"Vegas Elite fields three Nike EYBL teams at the 15U, 16U, and 17U levels\""
         }
       ],
-      "checkedOn": "2026-12-13"
+      "checkedOn": "2026-12-25"
     },
     {
       "slug": "bay-area-tar-heels",

@@ -209,6 +209,25 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
       },
     },
 
+    // ------------------------------------------------------------ a result MaxPreps does not have
+    // The CCS's own score listing (cifsshome.org) has the result in one row and no score in a second, the other
+    // school's. One source, entered by a school, but the only one, as for field hockey's Helix-Bonita Vista.
+    {
+      dateKey: '2026-12-22',
+      home: 'macdonald',
+      away: 'lincoln',
+      sources: { maxpreps: '49864163-2087-440d-a4c7-cc8ec14915b7' },
+      result: {
+        goals: { macdonald: 56, lincoln: 58 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'cifsshome.org, the Central Coast Section’s score listing for Dec 22, 2026: Lincoln 58, MacDonald 56; MaxPreps lists the game with no score',
+        url: 'https://www.cifsshome.org/widget/schedule-score?section_id=4&year=2026&sport_id=3&date_from=12%2F22%2F2026&date_to=12%2F22%2F2026',
+      },
+    },
+
     // ------------------------------------------------------------ June Jordan's two forfeits
     // The AAA's schedule (the sheet src/catalog/leagues/config/basketball/aaa.ts cites, as of Dec 22, 2026) marks June
     // Jordan's first two Division 2 games "Forfeit June Jordan" and its other ten "Dropped June Jordan". The four of

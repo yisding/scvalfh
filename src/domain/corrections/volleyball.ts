@@ -4,11 +4,15 @@
  *    (src/ingest/claims/phantom-pairs.ts); these name a school of another league or one outside the registry, so they
  *    are named here.
  *  - Matches MaxPreps has on another day, at the other school or at the wrong site.
+ *  - Matches MaxPreps lists with no score, months after the season, that another source has.
  *  - Rows that are no match of the schools they name (`rejected`): scrimmages, a slot never played, a row entered under
  *    a school of nearly the same name.
  */
 
 import type { FixtureLedger } from './shape';
+
+/** A team's page on the Monterey Bay Prep Report (mbaypreps.com), 2026-27. */
+const prepReport = (team: number): string => `http://www.mbaypreps.com/SchoolSport.aspx?T=${team}&Y=74&S=3`;
 
 export const VOLLEYBALL_LEDGER: FixtureLedger = {
   fixtures: [
@@ -340,6 +344,83 @@ export const VOLLEYBALL_LEDGER: FixtureLedger = {
         certainty: 'reported',
         source: 'MaxPreps has this 2-1 match under Monta Vista, which played Heritage at the same hour and has its four matches of the tournament without it; Monte Vista Christian is the one team a match short',
         url: 'https://www.maxpreps.com/ca/volleyball/match/mercy-burlingame-vs-monta-vista-cupertino/9-12-2026/?c=c6bdaaa6-6275-4cb5-a9eb-6cbfb5984484',
+      },
+    },
+    // Read 2026-12-25. The Monterey Bay Prep Report lists each team's matches with sets won, and has the same score as
+    // this site on all 70 matches both score on the seven teams' pages read. Both teams' pages have each of these.
+    {
+      dateKey: '2026-09-01',
+      home: 'gonzales',
+      away: 'marina-mariners',
+      sources: { maxpreps: 'cdc111d8-a680-4f0d-a2ef-d653431f5e73' },
+      result: {
+        goals: { gonzales: 3, 'marina-mariners': 1 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'the Monterey Bay Prep Report, read Dec 25, 2026: Gonzales 3, Marina 1; MaxPreps lists the match with no score',
+        url: prepReport(32030),
+      },
+    },
+    {
+      dateKey: '2026-10-05',
+      home: 'hollister',
+      away: 'santa-catalina',
+      sources: { maxpreps: '7809a007-1ac6-4f7b-8b5b-85ca61300c51' },
+      result: {
+        goals: { hollister: 3, 'santa-catalina': 0 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'the Monterey Bay Prep Report, read Dec 25, 2026: Hollister 3, Santa Catalina 0; MaxPreps lists the match with no score',
+        url: prepReport(3014),
+      },
+    },
+    {
+      dateKey: '2026-10-28',
+      home: 'santa-catalina',
+      away: 'hollister',
+      sources: { maxpreps: 'cb370e0c-193e-41b2-ac15-8983df30b63b' },
+      result: {
+        goals: { 'santa-catalina': 3, hollister: 0 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'the Monterey Bay Prep Report, read Dec 25, 2026: Santa Catalina 3, Hollister 0; MaxPreps lists the match with no score',
+        url: prepReport(3014),
+      },
+    },
+    {
+      dateKey: '2026-10-26',
+      home: 'kirby',
+      away: 'trinity-christian',
+      sources: { maxpreps: '1350dee2-0735-4cf6-9aec-b095c60fafb7' },
+      result: {
+        goals: { kirby: 0, 'trinity-christian': 3 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'the Monterey Bay Prep Report, read Dec 25, 2026: Trinity Christian 3, Kirby 0; MaxPreps lists the match with no score',
+        url: prepReport(31968),
+      },
+    },
+    {
+      dateKey: '2026-10-27',
+      home: 'ceiba',
+      away: 'trinity-christian',
+      sources: { maxpreps: 'fd044986-e1ae-47f7-8ed4-0b771bbb2c72' },
+      result: {
+        goals: { ceiba: 0, 'trinity-christian': 3 },
+        otPeriods: 0,
+        shootout: null,
+        certainty: 'reported',
+        fillsOnly: true,
+        source: 'the Monterey Bay Prep Report, read Dec 25, 2026: Trinity Christian 3, Ceiba 0; MaxPreps lists the match with no score',
+        url: prepReport(31968),
       },
     },
   ],

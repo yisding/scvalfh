@@ -9,6 +9,7 @@ import type { CifssCrossCheck, CrossCheckRow, SbliveCrossCheck } from '../../../
 import type { Team } from '../../../../model/team';
 import type { LeagueSummary } from '../../../../store/season/leagues';
 import { getCifssCrossCheck, getCrossCheck, getSbliveCrossCheck } from '../../../../store/season/source-report';
+import { getGameById } from '../../../../store/season/games';
 import { getAllStandings } from '../../../../store/season/standings';
 import type { AboutLeagues } from './about-leagues';
 
@@ -35,6 +36,11 @@ export interface AboutCrossCheck {
   perLeague: LeagueCrossCheckEntry[];
   sbliveCross: SbliveCrossCheck | undefined;
   cifssCross: CifssCrossCheck | undefined;
+  /**
+   * The score this site shows, visitor first ("1–2"), for each game MaxPreps does not score that the ledger does
+   * (src/domain/corrections/), by contest id. It can differ from the widget's row, which a school can edit later.
+   */
+  cifssShown: ReadonlyMap<string, string>;
 }
 
 /** One group per team with rows or a flagged standing. */
@@ -79,5 +85,11 @@ function leagueEntry(summary: LeagueSummary): LeagueCrossCheckEntry {
 }
 
 export function buildCrossCheck({ leagues }: AboutLeagues): AboutCrossCheck {
-  return { perLeague: leagues.map(leagueEntry), sbliveCross: getSbliveCrossCheck(), cifssCross: getCifssCrossCheck() };
+  const cifssCross = getCifssCrossCheck();
+  const cifssShown = new Map<string, string>();
+  for (const { contestId } of cifssCross?.cifssOnlyScored ?? []) {
+    const game = getGameById(contestId);
+    if (game?.provenance.resultCorrection) cifssShown.set(contestId, `${game.away.score}–${game.home.score}`);
+  }
+  return { perLeague: leagues.map(leagueEntry), sbliveCross: getSbliveCrossCheck(), cifssCross, cifssShown };
 }

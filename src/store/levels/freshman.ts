@@ -1,5 +1,6 @@
 /**
- * The read API for data/<sport>/freshman.json: every registry school's freshman games, read from MaxPreps alone.
+ * The read API for data/<sport>/freshman.json: every registry school's freshman games, read from MaxPreps, with the
+ * scores a school's own site gives where MaxPreps has none.
  *
  * The freshman level is the third level, after varsity and the JV. Built by `scripts/refresh/fetch-jv.ts --level
  * freshman` into a file of the JV file's shape, held to its own rules (src/domain/levels/freshman-file.ts). A build with
@@ -9,20 +10,23 @@
  * Freshman games are kept apart from varsity and the JV, as the JV is kept apart from varsity: nothing here feeds a
  * standings table, a record, a leader board, a rating or a postseason picture of either level, and the site keeps no
  * freshman tables. A game is listed as MaxPreps files it, but for the rows named one by one in
- * src/domain/levels/jv-corrections.ts (`FRESHMAN_CORRECTIONS`): none of the JV file's other sources (si.com, school
- * sites, league schedules) has the freshman level, so no merge runs. A game against MaxPreps' "Non Freshman Opponent" names
- * that side in words (src/domain/games/cross-level.ts).
+ * src/domain/levels/jv-corrections.ts (`FRESHMAN_CORRECTIONS`) and the results in src/domain/levels/school-sites/, merged
+ * by the JV's rules (src/domain/levels/jv-school-sites.ts). The JV file's other sources (si.com, league schedules) have no
+ * freshman level. A game against MaxPreps' "Non Freshman Opponent" names that side in words
+ * (src/domain/games/cross-level.ts).
  *
  * `SCVAL_FRESHMAN` swaps in another file through node:fs (Node only; never set it on a Worker).
  */
 
 import { SPORT } from '../../catalog/sports/current';
 import { FRESHMAN_SPORT_SEASON_ID } from '../../catalog/sports/current-season';
+import { localDateKey } from '../../core/dates';
 import { validateData } from '../../core/schema-primitives';
 import { withCrossLevelNames } from '../../domain/games/cross-level';
 import { byDateThenId } from '../../domain/games/game-order';
 import { FreshmanFileSchema, type FreshmanFile } from '../../domain/levels/freshman-file';
 import { FRESHMAN_CORRECTIONS, applyJvCorrections, type JvCorrectionResult } from '../../domain/levels/jv-corrections';
+import { FRESHMAN_SCHOOL_SITES, mergeJvSchoolSites, type JvSchoolSiteMergeResult } from '../../domain/levels/jv-school-sites';
 import type { JvTeam } from '../../domain/levels/level-file-schema';
 import { levelGames } from '../../domain/levels/level-games';
 import { rehostedSlugs } from '../../domain/levels/level-hosts';
@@ -49,10 +53,19 @@ const file = load();
 const corrections: JvCorrectionResult | null = file && applyJvCorrections(withWorkingLinks(file.games, getBrokenLinks()), FRESHMAN_CORRECTIONS);
 const { listed, dropped } = withoutUnsetGames(corrections?.games ?? []);
 // A level final in a sport that cannot end level (basketball) is no result: its score is withheld, as on the JV
-// pages (src/domain/levels/tied-scores.ts). MaxPreps is the freshman level's only source, so nothing fills it.
+// pages (src/domain/levels/tied-scores.ts), for a school's own page to fill.
 const level = withholdLevelScores(withholdImplausibleStarts(listed).games, SPORT.scoring.allowsTies);
+const schoolSites: JvSchoolSiteMergeResult | null =
+  file &&
+  mergeJvSchoolSites({
+    games: level.games,
+    sites: FRESHMAN_SCHOOL_SITES,
+    today: localDateKey(file.fetchedAt),
+    fetchedAt: file.fetchedAt,
+  });
+const SCHOOL_SITE_DIFFERS = new Map(schoolSites?.differs.map((d) => [d.contestId, d.note]));
 const FRESHMAN = levelGames({
-  games: withCrossLevelNames(level.games).sort(byDateThenId),
+  games: withCrossLevelNames(schoolSites?.games ?? []).sort(byDateThenId),
   teams: file?.teams ?? [],
   withheld: level.withheld,
   gamePath: '/freshman/game',
@@ -61,6 +74,16 @@ const FRESHMAN = levelGames({
 /** The sentence beside a freshman game whose MaxPreps final was level in a sport with no ties (src/domain/levels/tied-scores.ts), or null. */
 export function getFreshmanLevelScoreNote(game: Game): string | null {
   return FRESHMAN.levelScoreNote(game);
+}
+
+/** What the schools' own sites (src/domain/levels/jv-school-sites.ts) filled, added and disagreed with; null in a build without the level. */
+export function getFreshmanSchoolSiteMerge(): JvSchoolSiteMergeResult | null {
+  return schoolSites;
+}
+
+/** The sentence beside a freshman final a school's own page scores differently, or null. */
+export function getFreshmanSchoolSiteDiffersNote(contestId: ContestId): string | null {
+  return SCHOOL_SITE_DIFFERS.get(contestId) ?? null;
 }
 
 /** Whether this build covers the freshman level at all (girls soccer and boys basketball). */

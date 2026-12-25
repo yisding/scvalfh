@@ -366,6 +366,34 @@ describe('a result recorded from a better source (the fixture ledger’s results
   });
 });
 
+describe('a score recorded only because MaxPreps has none (fillsOnly)', () => {
+  // Bonita Vista at Helix, Oct 7: cifsshome.org has 2-1, MaxPreps no score.
+  const id = '3a37744f-8264-47f8-baa3-6c660b8e3892';
+  const pending = game({ home: 'helix', away: 'bonita-vista', date: '2026-10-07', status: 'score-pending', contestId: id });
+  const scored = game({ home: 'helix', away: 'bonita-vista', date: '2026-10-07', hs: 3, as: 1, contestId: id });
+  const plain: ResultCorrections = {
+    [id]: { goals: { helix: 2, 'bonita-vista': 1 }, otPeriods: 0, shootout: null, source: 'a school’s listing', url: null, certainty: 'reported' },
+  };
+  const fills: ResultCorrections = { [id]: { ...plain[id], fillsOnly: true } };
+
+  it('scores the game while MaxPreps has no score, and leaves MaxPreps’ score alone once it has one', () => {
+    const filled = applyResultCorrection(pending, fills);
+    expect([filled.status, filled.home.score, filled.away.score]).toEqual(['final', 2, 1]);
+    expect(applyResultCorrection(filled, fills), 'applied once').toBe(filled);
+    expect(applyResultCorrection(scored, fills)).toBe(scored);
+    expect(applyResultCorrection(scored, plain).home.score, 'any other correction stands over the feed').toBe(2);
+  });
+
+  it('gives MaxPreps’ score back to a game stored with it corrected', () => {
+    const g = applyResultCorrection(applyResultCorrection(scored, plain), fills);
+    expect([g.home.score, g.away.score, g.provenance.resultCorrection]).toEqual([3, 1, undefined]);
+  });
+
+  it('is how the ledger records it', () => {
+    expect(LEDGER_VIEW.results[id].fillsOnly).toBe(true);
+  });
+});
+
 describe('a winner a source names with no score (a fixture’s result with no goals)', () => {
   // The San Diego Open final, Sat Nov 14: Canyon Hills v Bishop's, as MaxPreps first listed it, with no score. The
   // ledger carries no result for it; the correction here is the test's own.

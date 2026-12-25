@@ -127,7 +127,8 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               <a href="#cross-check" className="sx-link">
                 cross-check log
               </a>
-              . Nothing from it is published as a score, record or standing.
+              . It never replaces a MaxPreps score; where MaxPreps lists a game with no score, we may add its score
+              by hand, as reported.
             </span>
             {' '}
             <span className={LINKS}>

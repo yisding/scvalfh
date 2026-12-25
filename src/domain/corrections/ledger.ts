@@ -244,6 +244,7 @@ export function assertLedger(ledger: FixtureLedger): void {
     const c = f.result;
     if (!c) continue;
     if (!isCitation(c.source)) fail(`${key}: the result needs a source, one sentence without a final period`);
+    if (c.fillsOnly && (c.goals === null || c.certainty !== 'reported')) fail(`${key}: only a reported score fills a missing one`);
     if (c.goals === null) {
       if (!c.winner) fail(`${key}: a result with no goals names the winner`);
       if (c.winner !== f.home && c.winner !== f.away) fail(`${key}: the winner ${c.winner} is neither side of the fixture`);

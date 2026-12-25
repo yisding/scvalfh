@@ -66,7 +66,8 @@ Start with [ARCHITECTURE.md](ARCHITECTURE.md). The rest is reference: open the p
 | [MULTI-SPORT.md](MULTI-SPORT.md) | an index of the old multi-sport note |
 
 **Research logs.** [research/](research/) holds the notes of rounds of research done by hand, as they were written. They
-are the evidence behind records in `data/`, not a guide to anything.
+are the evidence behind records in `data/`, not a guide to anything. One lists what is still to be
+imported: [club event leads](research/club-event-leads.md).
 
 ## Where an old citation points
 
