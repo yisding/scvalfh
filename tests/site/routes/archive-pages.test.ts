@@ -149,7 +149,8 @@ describe('the tournaments index', () => {
         expect(row.won, row.series).toBeNull();
         continue;
       }
-      expect(row.won, row.series).toMatch(new RegExp(`^${newest!.label.replace(/[()]/g, '\\$&')}: .* won\\b`));
+      expect(row.won!.startsWith(`${newest!.label}: `), row.series).toBe(true);
+      expect(row.won, row.series).toMatch(/ won\b/);
       for (const { division, team } of won) {
         const club = archivedTeamClubPage(newest!.file, division.slug, team.key)?.name;
         expect([team.name, club].some((name) => name && row.won!.includes(name)), `${row.series} ${division.slug}`).toBe(true);

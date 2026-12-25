@@ -167,6 +167,13 @@ describe('an event of Advanced Event Systems', () => {
     expect(asked.filter((u) => /poolsheet\/71|division\/3/.test(u))).toEqual([]);
   });
 
+  it('keeps a match level in sets of a team with no win and no loss, in a division with few of the region’s teams', async () => {
+    const teams = [aesTeam(6, 'G16ALPHA1NC', 2, 0, 0), aesTeam(7, 'G16OTHER1SC', 2, 0, 0)];
+    const schedule = `${AES}/api/event/KEY=/division/2/team/6/schedule/past`;
+    const { get } = source({ ...aes, [TEAMS]: listed(teams), [schedule]: [{ Match: aesMatch(508, 6, 7, 0, [25, 18], [19, 25]) }] });
+    expect((await readAesResults(get, 'KEY=', DAY)).matches).toEqual([['2026-05-09', 0, 0, 1, '25-18 19-25']]);
+  });
+
   it('with a team list cut short is not read', async () => {
     const { get } = source({ ...aes, [TEAMS]: listed([aesTeam(1, 'G15ALPHA1NC', 1, 2, 1)], 9) });
     await expect(readAesResults(get, 'KEY=', DAY)).rejects.toThrow('lists 1 of 9 teams');

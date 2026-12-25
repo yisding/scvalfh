@@ -103,15 +103,12 @@ export async function readAesResults(get: Get, key: string, capturedOn: string, 
       // A forfeit has no time: `0001-01-01`.
       if (date > '2000') matches.set(m.MatchId, { date, division, a, b, sets, winner: m.FirstTeamWon ? 'a' : m.SecondTeamWon ? 'b' : null });
     };
-    /** The region's teams' own schedules, for those with matches not met yet: a crossover is in no pool and no bracket. */
-    const readSchedules = async () => {
-      for (const [team, played] of home) {
-        if ((decided.get(team)?.size ?? 0) >= played) continue;
-        for (const x of Schedule.parse(await get(`${at}/team/${team}/schedule/past`))) add(x.Match);
-      }
+    const readSchedule = async (team: number) => {
+      for (const x of Schedule.parse(await get(`${at}/team/${team}/schedule/past`))) add(x.Match);
     };
     if (!whole && home.size < MANY) {
-      await readSchedules();
+      // Every one, whatever its record: a match level in sets is in no team's wins or losses.
+      for (const team of home.keys()) await readSchedule(team);
       continue;
     }
     const walk = (n: Node | null | undefined): void => {
@@ -132,7 +129,8 @@ export async function readAesResults(get: Get, key: string, capturedOn: string, 
         for (const m of Sheet.parse(await get(`${SITE}/api/event/${key}/poolsheet/${pool.PlayId}`)).Matches ?? []) add(m);
       }
     }
-    await readSchedules();
+    // A crossover is in no pool and no bracket: the schedules of those with matches not met yet.
+    for (const [team, played] of home) if ((decided.get(team)?.size ?? 0) < played) await readSchedule(team);
   }
   return assembleResults({
     id: `aes-${event.EventId}`,
