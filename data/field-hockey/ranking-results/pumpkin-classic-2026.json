@@ -1,0 +1,1991 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-25",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL Hurricane",
+              "seed": null,
+              "team": "fdl-hurricane"
+            },
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U14 Aim Orange",
+              "seed": null,
+              "team": "u14-aim-orange"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            },
+            {
+              "label": "U14 Gateway Red Stars",
+              "seed": null,
+              "team": "u14-gateway-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL Tsunami",
+              "seed": null,
+              "team": "fdl-tsunami"
+            },
+            {
+              "label": "Pinnacle Ivory",
+              "seed": null,
+              "team": "pinnacle-ivory"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rise Field Hockey U14 Blue",
+              "seed": null,
+              "team": "rise-field-hockey-u14-blue"
+            },
+            {
+              "label": "IFHCK ICE",
+              "seed": null,
+              "team": "ifhck-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stars",
+              "seed": null,
+              "team": "u14-gateway-white-stars"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "FDL Tornado",
+              "seed": null,
+              "team": "fdl-tornado"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            },
+            {
+              "label": "U14 Gateway Red Stripes",
+              "seed": null,
+              "team": "u14-gateway-red-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Aim Blue",
+              "seed": null,
+              "team": "u14-aim-blue"
+            },
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Havoc",
+              "seed": null,
+              "team": "ifhck-havoc"
+            },
+            {
+              "label": "Windy City Purple",
+              "seed": null,
+              "team": "windy-city-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Rise Field Hockey U14 White",
+              "seed": null,
+              "team": "rise-field-hockey-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stripes",
+              "seed": null,
+              "team": "u14-gateway-white-stripes"
+            },
+            {
+              "label": "Louisville Magic 14 Purple",
+              "seed": null,
+              "team": "louisville-magic-14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL Hurricane",
+              "seed": null,
+              "team": "fdl-hurricane"
+            },
+            {
+              "label": "U14 Gateway Red Stars",
+              "seed": null,
+              "team": "u14-gateway-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            },
+            {
+              "label": "U14 Aim Orange",
+              "seed": null,
+              "team": "u14-aim-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL Tsunami",
+              "seed": null,
+              "team": "fdl-tsunami"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stars",
+              "seed": null,
+              "team": "u14-gateway-white-stars"
+            },
+            {
+              "label": "IFHCK ICE",
+              "seed": null,
+              "team": "ifhck-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rise Field Hockey U14 Blue",
+              "seed": null,
+              "team": "rise-field-hockey-u14-blue"
+            },
+            {
+              "label": "Pinnacle Ivory",
+              "seed": null,
+              "team": "pinnacle-ivory"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FDL Tornado",
+              "seed": null,
+              "team": "fdl-tornado"
+            },
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "U14 Aim Blue",
+              "seed": null,
+              "team": "u14-aim-blue"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            },
+            {
+              "label": "U14 Gateway Red Stripes",
+              "seed": null,
+              "team": "u14-gateway-red-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stripes",
+              "seed": null,
+              "team": "u14-gateway-white-stripes"
+            },
+            {
+              "label": "IFHCK Havoc",
+              "seed": null,
+              "team": "ifhck-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic 14 Purple",
+              "seed": null,
+              "team": "louisville-magic-14-purple"
+            },
+            {
+              "label": "Rise Field Hockey U14 White",
+              "seed": null,
+              "team": "rise-field-hockey-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Windy City Purple",
+              "seed": null,
+              "team": "windy-city-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL Hurricane",
+              "seed": null,
+              "team": "fdl-hurricane"
+            },
+            {
+              "label": "U14 Aim Orange",
+              "seed": null,
+              "team": "u14-aim-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            },
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "U14 Gateway Red Stars",
+              "seed": null,
+              "team": "u14-gateway-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL Tsunami",
+              "seed": null,
+              "team": "fdl-tsunami"
+            },
+            {
+              "label": "Rise Field Hockey U14 Blue",
+              "seed": null,
+              "team": "rise-field-hockey-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stars",
+              "seed": null,
+              "team": "u14-gateway-white-stars"
+            },
+            {
+              "label": "Pinnacle Ivory",
+              "seed": null,
+              "team": "pinnacle-ivory"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "IFHCK ICE",
+              "seed": null,
+              "team": "ifhck-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway Red Stripes",
+              "seed": null,
+              "team": "u14-gateway-red-stripes"
+            },
+            {
+              "label": "FDL Tornado",
+              "seed": null,
+              "team": "fdl-tornado"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            },
+            {
+              "label": "U14 Aim Blue",
+              "seed": null,
+              "team": "u14-aim-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "IFHCK Havoc",
+              "seed": null,
+              "team": "ifhck-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic 14 Purple",
+              "seed": null,
+              "team": "louisville-magic-14-purple"
+            },
+            {
+              "label": "Windy City Purple",
+              "seed": null,
+              "team": "windy-city-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stripes",
+              "seed": null,
+              "team": "u14-gateway-white-stripes"
+            },
+            {
+              "label": "Rise Field Hockey U14 White",
+              "seed": null,
+              "team": "rise-field-hockey-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "FDL Hurricane",
+              "seed": null,
+              "team": "fdl-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            },
+            {
+              "label": "U14 Gateway Red Stars",
+              "seed": null,
+              "team": "u14-gateway-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Aim Orange",
+              "seed": null,
+              "team": "u14-aim-orange"
+            },
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL Tsunami",
+              "seed": null,
+              "team": "fdl-tsunami"
+            },
+            {
+              "label": "IFHCK ICE",
+              "seed": null,
+              "team": "ifhck-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Pinnacle Ivory",
+              "seed": null,
+              "team": "pinnacle-ivory"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stars",
+              "seed": null,
+              "team": "u14-gateway-white-stars"
+            },
+            {
+              "label": "Rise Field Hockey U14 Blue",
+              "seed": null,
+              "team": "rise-field-hockey-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL Tornado",
+              "seed": null,
+              "team": "fdl-tornado"
+            },
+            {
+              "label": "U14 Aim Blue",
+              "seed": null,
+              "team": "u14-aim-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            },
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway Red Stripes",
+              "seed": null,
+              "team": "u14-gateway-red-stripes"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Rise Field Hockey U14 White",
+              "seed": null,
+              "team": "rise-field-hockey-u14-white"
+            },
+            {
+              "label": "IFHCK Havoc",
+              "seed": null,
+              "team": "ifhck-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stripes",
+              "seed": null,
+              "team": "u14-gateway-white-stripes"
+            },
+            {
+              "label": "Windy City Purple",
+              "seed": null,
+              "team": "windy-city-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Louisville Magic 14 Purple",
+              "seed": null,
+              "team": "louisville-magic-14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL Hurricane",
+              "seed": null,
+              "team": "fdl-hurricane"
+            },
+            {
+              "label": "Windy City Black",
+              "seed": null,
+              "team": "windy-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway Red Stars",
+              "seed": null,
+              "team": "u14-gateway-red-stars"
+            },
+            {
+              "label": "U14 Aim Orange",
+              "seed": null,
+              "team": "u14-aim-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P15",
+          "pool": "U14 Pool A - Witch",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stars",
+              "seed": null,
+              "team": "u14-gateway-white-stars"
+            },
+            {
+              "label": "FDL Tsunami",
+              "seed": null,
+              "team": "fdl-tsunami"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Rise Field Hockey U14 Blue",
+              "seed": null,
+              "team": "rise-field-hockey-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P15",
+          "pool": "U14 Pool C - Vampire",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK ICE",
+              "seed": null,
+              "team": "ifhck-ice"
+            },
+            {
+              "label": "Pinnacle Ivory",
+              "seed": null,
+              "team": "pinnacle-ivory"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL Tornado",
+              "seed": null,
+              "team": "fdl-tornado"
+            },
+            {
+              "label": "Windy City White",
+              "seed": null,
+              "team": "windy-city-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway Red Stripes",
+              "seed": null,
+              "team": "u14-gateway-red-stripes"
+            },
+            {
+              "label": "U14 Aim Blue",
+              "seed": null,
+              "team": "u14-aim-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P15",
+          "pool": "U14 Pool B - Ghost",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Pinnacle White",
+              "seed": null,
+              "team": "pinnacle-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 4",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic 14 Purple",
+              "seed": null,
+              "team": "louisville-magic-14-purple"
+            },
+            {
+              "label": "IFHCK Havoc",
+              "seed": null,
+              "team": "ifhck-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway White Stripes",
+              "seed": null,
+              "team": "u14-gateway-white-stripes"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-25",
+          "field": "New Trier High School - Northfield Campus - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U14 Pool D - Mummy",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rise Field Hockey U14 White",
+              "seed": null,
+              "team": "rise-field-hockey-u14-white"
+            },
+            {
+              "label": "Windy City Purple",
+              "seed": null,
+              "team": "windy-city-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Pool A - Witch",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "u14-gateway-red-stars",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "ifhck-fire",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "texas-pride-red",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "windy-city-black",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "fdl-hurricane",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 5,
+              "pts": null,
+              "t": 0,
+              "team": "u14-aim-orange",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 Pool B - Ghost",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "u14-gateway-red-stripes",
+              "w": 4
+            },
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "pinnacle-white",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "texas-pride-white",
+              "w": 3
+            },
+            {
+              "ga": 15,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "u14-aim-blue",
+              "w": 1
+            },
+            {
+              "ga": 19,
+              "gd": -18,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "fdl-tornado",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "windy-city-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 Pool C - Vampire",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "ifhck-ice",
+              "w": 4
+            },
+            {
+              "ga": 0,
+              "gd": 8,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "u14-gateway-white-stars",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "rise-field-hockey-u14-blue",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "sf-hawks",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "pinnacle-ivory",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 5,
+              "pts": null,
+              "t": 0,
+              "team": "fdl-tsunami",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 Pool D - Mummy",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "ifhck-havoc",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "texas-pride-blue",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": null,
+              "t": 3,
+              "team": "louisville-magic-14-purple",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "u14-gateway-white-stripes",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "windy-city-purple",
+              "w": 0
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "rise-field-hockey-u14-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "fdl-hurricane",
+          "name": "FDL Hurricane"
+        },
+        {
+          "club": null,
+          "key": "fdl-tornado",
+          "name": "FDL Tornado"
+        },
+        {
+          "club": null,
+          "key": "fdl-tsunami",
+          "name": "FDL Tsunami"
+        },
+        {
+          "club": null,
+          "key": "ifhck-fire",
+          "name": "IFHCK Fire"
+        },
+        {
+          "club": null,
+          "key": "ifhck-havoc",
+          "name": "IFHCK Havoc"
+        },
+        {
+          "club": null,
+          "key": "ifhck-ice",
+          "name": "IFHCK ICE"
+        },
+        {
+          "club": null,
+          "key": "louisville-magic-14-purple",
+          "name": "Louisville Magic 14 Purple"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-ivory",
+          "name": "Pinnacle Ivory"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-white",
+          "name": "Pinnacle White"
+        },
+        {
+          "club": null,
+          "key": "rise-field-hockey-u14-blue",
+          "name": "Rise Field Hockey U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "rise-field-hockey-u14-white",
+          "name": "Rise Field Hockey U14 White"
+        },
+        {
+          "club": null,
+          "key": "sf-hawks",
+          "name": "SF Hawks"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "u14-aim-blue",
+          "name": "U14 Aim Blue"
+        },
+        {
+          "club": null,
+          "key": "u14-aim-orange",
+          "name": "U14 Aim Orange"
+        },
+        {
+          "club": null,
+          "key": "u14-gateway-red-stars",
+          "name": "U14 Gateway Red Stars"
+        },
+        {
+          "club": null,
+          "key": "u14-gateway-red-stripes",
+          "name": "U14 Gateway Red Stripes"
+        },
+        {
+          "club": null,
+          "key": "u14-gateway-white-stars",
+          "name": "U14 Gateway White Stars"
+        },
+        {
+          "club": null,
+          "key": "u14-gateway-white-stripes",
+          "name": "U14 Gateway White Stripes"
+        },
+        {
+          "club": null,
+          "key": "windy-city-black",
+          "name": "Windy City Black"
+        },
+        {
+          "club": null,
+          "key": "windy-city-purple",
+          "name": "Windy City Purple"
+        },
+        {
+          "club": null,
+          "key": "windy-city-white",
+          "name": "Windy City White"
+        }
+      ]
+    }
+  ],
+  "end": "2026-10-25",
+  "id": "pumpkin-classic-2026",
+  "kind": "tournament",
+  "name": "2026 Windy City Pumpkin Classic",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Each pool played for a title of its own, in games of 28 minutes.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Windy City Field Hockey",
+  "place": "Northfield, Ill.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026100813410259581a7cd7bcffd4a",
+  "series": "pumpkin-classic",
+  "sources": [
+    {
+      "quote": "2026 Pumpkin Classic Oct 25, 2026 Northfield, IL",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026100813410259581a7cd7bcffd4a",
+      "what": "TourneyMachine’s results for the 2026 Pumpkin Classic"
+    },
+    {
+      "quote": "The Pumpkin Classic is a Windy City hosted tournament for U14, U12 and U10 age groups from clubs and junior high schools. … U14 - 11v11, 24 teams, 4 pools, competing in 28 minute games, single round robin tournament format (no half time and 2 minutes between games), 4 Pool Champions named",
+      "url": "https://www.windycityfieldhockey.com/page/tournaments",
+      "what": "Windy City Field Hockey’s tournaments page (its ages, that U-14 is eleven a side and that each pool has its own winner; read for the 2027 event)"
+    }
+  ],
+  "start": "2026-10-25",
+  "venue": "New Trier High School, Northfield Campus"
+}
