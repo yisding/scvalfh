@@ -1,7 +1,7 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
-import { LARGER, fit, frameOf, meet, outside, placeNames, pressed, spread, type Box, type Line, type Mark, type Name, type View } from './map-layout';
+import { LARGER, fit, frameOf, meet, outside, placeNames, pressed, spread, stopAt, type Box, type Line, type Mark, type Name, type View } from './map-layout';
 import { cells, order, sentence, type PageRankings } from './rankings-view';
 
 /**
@@ -67,7 +67,7 @@ interface DrawnMark extends Mark {
   on: boolean;
 }
 
-const COUNTRY: Box = [8, 6, 962, 600];
+const COUNTRY: Box = [8, -24, 962, 600];
 /** A tally button's height at the browser's own text size, and California's place for its own: over Nevada, in map units. */
 const ROW = 25;
 const NEVADA = [120, 268] as const;
@@ -104,6 +104,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   const tally = [...part('tally').children] as HTMLButtonElement[];
   const shapes = [...geo.children] as SVGUseElement[];
   const homes = new Set(clubs.map((c) => c.state));
+  const provinces = new Set(Object.values(states).flatMap((s) => (s.country ? [s.name] : [])));
   const wide = matchMedia('(min-width: 64rem)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const off = new AbortController();
@@ -269,8 +270,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       if (m.dot) {
         const size = state ? 4 : desk ? (solid ? 4 : 3) : solid ? 2.75 : 2.25;
         // In the country a club without a place shows only with its row; one ranked last season, and a squad's other town, always.
-        // In a state no neighbour's lies under the words.
-        const none = state ? !listed.has(i) && taken.some(([l, t, r, b]) => m.tx > l && m.tx < r && m.ty > t && m.ty < b) : !has && !other && !clubs[i]!.last && !rings.has(i);
+        // None lies under the words, but a chosen state's own: on a phone they are over British Columbia (§79).
+        const covered = words.some((w) => outside(w, m.tx, m.ty) === 0);
+        const none = state ? covered && !listed.has(i) : covered || (!has && !other && !clubs[i]!.last && !rings.has(i));
         face(m.dot, none ? 'none' : solid ? 'on' : (state ? !listed.has(i) : has && j === undefined) && 'dim');
         m.dot.style.transform = `translate(${m.tx}px,${m.ty}px) scale(${size})`;
       }
@@ -324,7 +326,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     const draws = (all: readonly Line[], name: string) => all.map(([x1, y1, x2, y2]) => svgOf('line', { x1, y1, x2, y2, class: name }));
     // A joint squad's towns, joined.
     const joint = discs.filter((m) => m.i >= clubs.length && marks[m.club]!.on).map((m): Line => [marks[m.club]!.x, marks[m.club]!.y, m.x, m.y]);
-    part('lines').replaceChildren(...draws(joint, 'joint'), ...draws(laid.lines, ''));
+    part('lines').replaceChildren(...draws(joint, 'joint'), ...draws(laid.lines.map((l) => stopAt(l, words)), ''));
     part('names').replaceChildren(
       ...names.map((n) => svgOf('text', { x: n.x, y: n.y, class: n.i === laid.first?.i ? 'cur' : marks[n.i]!.club === hover ? 'lit' : '' }, marks[n.i]!.name)),
     );
@@ -372,6 +374,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     const all = nationalWords({
       view: v,
       seen: ranked.slice(0, seen.to + 1).map((i) => (clubs[i]!.state === null ? '' : name(clubs[i]!.state!))),
+      provinces,
       all: ranked.length,
       moved,
       wide: wide.matches,

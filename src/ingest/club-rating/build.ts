@@ -6,6 +6,7 @@
 
 import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity, type UnrankedClub } from './rating-schema';
 import { previousSeason } from '../../domain/club-rating/rated-events';
+import { CANADA } from '../../domain/club-rating/us-states';
 import {
   GAME_AGES,
   GAME_ROLES,
@@ -27,7 +28,8 @@ import { type SeasonPriors } from './equations';
 /** States whose clubs reach the rest of the country through few games (§51.6). */
 export const WEST = new Set(['AK', 'AZ', 'CA', 'CO', 'HI', 'ID', 'MT', 'NM', 'NV', 'OR', 'UT', 'WA', 'WY']);
 
-const US_STATE = /^[A-Z]{2}$/;
+/** Whose clubs are ranked: a US state's, by its postal code, and Canada's (§79). */
+const isRankedFrom = (state: string) => /^[A-Z]{2}$/.test(state) || state === CANADA;
 
 export interface BuildOptions {
   season: string;
@@ -85,10 +87,10 @@ function resolverId(r: Resolver): number {
 
 const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
 
-/** Why a club is not ranked, or null when it is: in the United States or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
+/** Why a club is not ranked, or null when it is: in the United States or Canada or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
 function whyUnranked(c: ClubResult, resolver: Resolver, p: RatingParams): UnrankedClub['why'] | null {
   const state = resolver.club(c.club).state;
-  if (state !== null && !US_STATE.test(state)) return 'abroad';
+  if (state !== null && !isRankedFrom(state)) return 'abroad';
   return c.games + c.smallGames < p.minGames ? 'few-games' : null;
 }
 

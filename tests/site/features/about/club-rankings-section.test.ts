@@ -41,6 +41,9 @@ describe('how the club rankings are worked out', () => {
     expect(OVERALL_AGES.hs).toEqual(['u16', 'u19']);
     expect(DEFAULT_BUILD.draws).toBe(1000);
     expect(words).toContain('working the rankings out a thousand times');
+    // The licence of the Canadian towns' coordinates asks for these words and the link (docs/legal.md).
+    expect(words).toContain('contains information licensed under the Open Government Licence – Canada');
+    expect(section).toContain('href="https://open.canada.ca/en/open-government-licence-canada"');
   }, 60_000);
 
   for (const sport of ['volleyball', 'soccer']) {

@@ -305,7 +305,7 @@ describe('the rating files', () => {
         expect(a.unattachedAbove).toEqual([]);
         for (const c of a.clubs) {
           expect(c.range[0]).toBeLessThanOrEqual(c.range[1]);
-          expect(c.state === null || /^[A-Z]{2}$/.test(c.state), c.club).toBe(true);
+          expect(c.state === null || /^(?:[A-Z]{2}|Canada)$/.test(c.state), c.club).toBe(true);
         }
         // 7v7 and co-ed games are counted apart; a ranked club's games may be 7v7 ones, and it is flagged where they must be (§70.2).
         for (const c of a.clubs) {
@@ -335,7 +335,8 @@ describe('the rating files', () => {
         const seen = [...fits[age].clubs.values()].filter((c) => c.attached).map((c) => c.club);
         expect([...clubs, ...unranked].map((c) => c.club).sort(), age).toEqual(seen.sort());
         for (const c of unranked) {
-          expect(c.why === 'abroad', c.club).toBe(c.state !== null && !/^[A-Z]{2}$/.test(c.state));
+          // Canada's clubs are ranked as the states' are (§79).
+          expect(c.why === 'abroad', c.club).toBe(c.state !== null && !/^(?:[A-Z]{2}|Canada)$/.test(c.state));
           if (c.why === 'few-games') expect(c.games + c.smallGames, c.club).toBeLessThan(DEFAULT_PARAMS.minGames);
         }
       }

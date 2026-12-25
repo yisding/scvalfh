@@ -32,7 +32,8 @@ export function ClubRankingsSection() {
           and a game settled in a shoot-out counts as a draw. A club starts a season from last season&rsquo;s level at the age
           groups its players come from, and its new results take over from there. Its goals are how many goals a game its best team
           is expected to be better or worse than an average team of the age group. A club is ranked once it has played{' '}
-          {plural(rankings.minGames, 'game')} at the age group this season.
+          {plural(rankings.minGames, 'game')} at the age group this season. Canadian clubs are ranked on their games at tournaments in
+          the United States alone, and clubs from farther away are not ranked.
         </p>
         <h3>Overall</h3>
         <p>
@@ -55,7 +56,10 @@ export function ClubRankingsSection() {
         <p>
           A club&rsquo;s spot on the map is the town, or the area, named by its own site, USA Field Hockey, MAX Field Hockey&rsquo;s club
           directory or another public page; a few are towns this site was told. It stands for the town, not a field. The state outlines
-          are from the U.S. Census Bureau. A wrong town can be reported like a wrong score, under{' '}
+          are from the U.S. Census Bureau, and those of Canada&rsquo;s provinces from Natural Earth. The map places Canadian towns by
+          Natural Resources Canada&rsquo;s list of names, and contains information licensed under the{' '}
+          <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. A wrong town can be
+          reported like a wrong score, under{' '}
           <a href="#contact">Corrections &amp; contact</a>.
         </p>
       </div>

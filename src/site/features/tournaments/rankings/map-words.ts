@@ -9,6 +9,9 @@ import type { RankingView } from '../../../../domain/club-rating/rankings-schema
 /** A view's name on its button and in a table. */
 export const LABEL: Record<RankingView, string> = { overall: 'Overall', hs: 'HS ages', u14: 'U-14', u16: 'U-16', u19: 'U-19' };
 
+/** The whole map: in the state select, on the way back to it from a state, and in the status line. */
+export const EVERYWHERE = 'US and Canada';
+
 /** 'overall', 'at high school ages', 'at U-14'. */
 export function at(view: RankingView): string {
   if (view === 'overall') return 'overall';

@@ -56,6 +56,9 @@ of public schedules (dates, pairings and times), not copies of the documents.
 
 **The map on /rankings** is drawn from the U.S. Census Bureau's public files: its state outlines, as the npm package `us-atlas` publishes them under the
 ISC licence, and its Gazetteer's coordinates (DATA-SOURCES §1.16p). The About page names the Bureau.
+Canada's provinces on it are Natural Earth's, in the public domain. The points of Canadian towns are from Natural Resources Canada's Canadian Geographical
+Names, under the Open Government Licence – Canada, which asks for its attribution statement and a link: both are on the About page, and
+`tests/site/features/about/club-rankings-section.test.ts` holds them there.
 
 **The Southern California rules and dates** come from the CIF Southern Section (the Blue Book 2026-27 field hockey
 excerpt and its sports calendar), the CIF San Diego Section (the Green Book 2026-27, the 2026-27 League Alignment, the

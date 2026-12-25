@@ -22,7 +22,7 @@ import {
   type WaitingClub,
 } from '../../domain/club-rating/rankings-schema';
 import { milesBetween, project } from '../../domain/club-rating/us-projection';
-import { US_STATE_NAMES } from '../../domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../domain/club-rating/us-states';
 import type { NationalClub, NationalClubsFile } from '../../domain/tournaments/national-clubs-schema';
 import { outdoorClubs, seasonRatings, type RatedSeason } from './build';
 import type { RatedGame } from './games';
@@ -115,7 +115,14 @@ export function buildRankings(
   const resolver = makeResolver(identity);
   const registry = new Map(identity.clubs.map((c) => [c.slug, c]));
   const spots = new Map(placesFile.clubs.map((c) => [c.slug, c]));
-  const stateOf = (club: string) => spots.get(club)?.state ?? registry.get(club)!.state ?? null;
+  /** The registry has the country of a Canadian club: its province is club-places.json's to say. */
+  const stateOf = (club: string) => {
+    const own = registry.get(club)!.state ?? null;
+    return spots.get(club)?.state ?? (own === CANADA ? null : own);
+  };
+  /** What a club without a spot or a region prints. */
+  const stateName = (club: NationalClub, state: string | null) =>
+    state === null ? (club.state ?? 'State not known') : (US_STATE_NAMES[state] ?? PROVINCE_NAMES[state]!);
 
   const outdoors = outdoorClubs(games, resolver, season);
   const outdoorsNow = clubsOutdoors(games.filter((g) => g.season === season), resolver);
@@ -170,12 +177,12 @@ export function buildRankings(
       slug: club.slug,
       name: club.name,
       short: shorts.get(club.slug)!,
-      find: otherNames(club, members),
+      find: [...otherNames(club, members), ...(club.state === CANADA ? [CANADA] : [])],
       state,
       place:
         also.length > 0 && homes.length === members.length
           ? squadPlace(homes)
-          : (spot?.place ?? club.region ?? (state === null ? 'State not known' : US_STATE_NAMES[state]!)),
+          : (spot?.place ?? club.region ?? stateName(club, state)),
       at,
       precision: spot?.precision ?? (state === null ? ('none' as const) : ('state' as const)),
       ...(also.length > 0 ? { also } : {}),
@@ -195,6 +202,7 @@ export function buildRankings(
       views: present({ overall: over('overall', slug), hs: over('hs', slug), u14: at('u14', slug), u16: at('u16', slug), u19: at('u19', slug) }),
       absent: Object.fromEntries(missing.map((age) => [age, played.get(slug)?.has(age) ? 'not-yet' : 'no-games'])),
       notes: [
+        ...(club.state === CANADA ? (['canada'] as const) : []),
         ...(flags.some((f) => f.flags.includes('west')) ? (['west'] as const) : []),
         ...flags.flatMap((f) => (f.flags.includes('7v7') ? [`7v7-${f.age}` as const] : [])),
       ],

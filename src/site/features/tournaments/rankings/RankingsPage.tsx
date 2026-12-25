@@ -17,15 +17,15 @@ import { nationalClubView } from '../clubs/national-club-view';
 import RankingRow from './RankingRow';
 import RankingsControls from './RankingsControls';
 import RankingsMap from './RankingsMap';
-import { LABEL } from './map-words';
+import { EVERYWHERE, LABEL } from './map-words';
 import { howToCount, howToRead, listedOnce, metaLine, rankingsDescription } from './rankings-notes';
 import { VIEWS, WAITING_HEADING, columns, order, pack, restHeading, type PageClub, type PageRankings } from './rankings-view';
-import { US_STATES } from './us-states';
+import { MAP_STATES, US_STATES } from './us-states';
 
 /**
- * /rankings (DESIGN §78): the clubs of the national club rating in order, overall, at high school ages and at each age
- * group, beside a map of the country that fills in as the list is scrolled. The data is one file, written with the rating
- * (src/store/tournaments/club-rankings.ts).
+ * /rankings (DESIGN §78): the clubs of the national club rating in order, Canada's among them (§79), overall, at high
+ * school ages and at each age group, beside a map that fills in as the list is scrolled. The data is one file, written
+ * with the rating (src/store/tournaments/club-rankings.ts).
  *
  * The server writes the whole Overall list, every row with its open part, and the map with every club on it: without
  * JavaScript that is the page. RankingsControls.tsx then moves and rewrites those same rows, and adds the switch, the
@@ -74,22 +74,25 @@ function linksOf(club: RankingsClub | WaitingClub, { members }: PageClub) {
   };
 }
 
-/** The states with a club of the page, and how many it lists of each: California, then the others A to Z. */
+/** The states with a club of the page, and how many it lists of each: California, the others A to Z, then the provinces. */
 function StateOptions({ clubs }: { clubs: readonly PageClub[] }) {
   const count = new Map<string, number>();
   for (const { state } of clubs) if (state) count.set(state, (count.get(state) ?? 0) + 1);
   const option = (code: string) => (
     <option key={code} value={code}>
-      {`${US_STATES[code]!.name} (${count.get(code) ?? 0})`}
+      {`${MAP_STATES[code]!.name} (${count.get(code) ?? 0})`}
     </option>
   );
-  const others = [...count.keys()].filter((code) => code !== HOME).sort((a, b) => compareNames(US_STATES[a]!.name, US_STATES[b]!.name));
+  const others = [...count.keys()].filter((code) => code !== HOME).sort((a, b) => compareNames(MAP_STATES[a]!.name, MAP_STATES[b]!.name));
+  const provinces = others.filter((code) => MAP_STATES[code]!.country);
   return (
     <>
-      <option value="">All states</option>
+      <option value="">{EVERYWHERE}</option>
       {option(HOME)}
       <hr />
-      {others.map(option)}
+      {others.filter((code) => !provinces.includes(code)).map(option)}
+      {provinces.length > 0 ? <hr /> : null}
+      {provinces.map(option)}
     </>
   );
 }
@@ -111,7 +114,7 @@ function ListHead({ clubs }: { clubs: readonly PageClub[] }) {
           />
         </label>{' '}
         <label>
-          <span className="sr-only">State</span>
+          <span className="sr-only">State or province</span>
           <select data-rk="state" className="sx-select">
             <StateOptions clubs={clubs} />
           </select>
@@ -148,7 +151,7 @@ export function RankingsPage() {
   const file = HAS_CLUB_RANKINGS ? getClubRankings() : null;
   if (!file) notFound();
   const clubs = pageClubs(file);
-  const page: PageRankings = { clubs, counts: file.counts, championships: file.championships, states: US_STATES };
+  const page: PageRankings = { clubs, counts: file.counts, championships: file.championships, states: MAP_STATES };
   const { ranked, rest, waiting } = order(page, VIEW);
   const listed = [...file.clubs, ...file.waiting];
   const bySlug = new Map(listed.map((c) => [c.slug, c]));

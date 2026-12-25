@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES } from '../../src/domain/club-rating/rated-event';
 import { project } from '../../src/domain/club-rating/us-projection';
-import { US_STATE_NAMES } from '../../src/domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../src/domain/club-rating/us-states';
 import { readIdentity } from '../../src/ingest/club-rating/identity';
 import { RatingFileSchema } from '../../src/ingest/club-rating/rating-schema';
 import { PLACES_FILE } from '../../src/ingest/club-rating/rankings';
@@ -32,7 +32,7 @@ const ranked = (season: string) => {
 
 type Point = readonly [x: number, y: number];
 
-/** Each state's outline on the map: its rings, whose paths are straight lines between absolute points. */
+/** Each state's and province's outline on the map: its rings, whose paths are straight lines between absolute points. */
 const outlines = new Map(
   [...readFileSync(path.join(REPO, 'public/maps/us-states.svg'), 'utf8').matchAll(/<path id="([A-Z]{2})" d="([^"]+)"/g)].map(([, state, d]) => {
     expect(d, state).toMatch(/^(?:M[\d.,L-]+Z)+$/);
@@ -79,7 +79,7 @@ describe('the clubs’ places', () => {
 
   it('are of clubs of the registry, whose state each has', () => {
     for (const c of [...clubs, ...unplaced]) expect(registry.has(c.slug), c.slug).toBe(true);
-    for (const c of clubs) expect(Object.keys(US_STATE_NAMES), c.slug).toContain(stateOf(c));
+    for (const c of clubs) expect(Object.keys({ ...US_STATE_NAMES, ...PROVINCE_NAMES }), c.slug).toContain(stateOf(c));
   });
 
   it('print the registry’s region, or a note says why not; a state of their own differs from the registry’s, and says why', () => {
@@ -88,7 +88,9 @@ describe('the clubs’ places', () => {
       if (club.region !== undefined && c.place !== club.region) expect(c.note, `${c.slug}: ${c.place}, where the registry has ${club.region}`).toBeTruthy();
       if (c.state === undefined) continue;
       expect(c.state, c.slug).not.toBe(club.state);
-      expect(c.note, c.slug).toBeTruthy();
+      // A province needs none: it is in the country the registry has.
+      expect(club.state === CANADA, c.slug).toBe(c.state in PROVINCE_NAMES);
+      if (club.state !== CANADA) expect(c.note, c.slug).toBeTruthy();
     }
     // A club whose town the registry knows has a spot.
     for (const { slug } of unplaced) expect(registry.get(slug)!.region ?? '', slug).not.toContain(',');
@@ -108,7 +110,7 @@ describe('the clubs’ places', () => {
   it('are an area’s words where no page gives the town to rest on: never one town, and a note says which town the spot is', () => {
     const towns = new Set(clubs.filter((c) => c.precision === 'town').map((c) => c.place));
     for (const c of clubs.filter((x) => x.precision === 'area')) {
-      expect(c.place, `${c.slug}: name the area, as "Carroll County, Md."`).toMatch(/\b[Cc]ount(?:y|ies)\b|\band\b|^South|^Long Island|^Hampton Roads|^Hudson Valley/);
+      expect(c.place, `${c.slug}: name the area, as "Carroll County, Md."`).toMatch(/\b[Cc]ount(?:y|ies)\b|\band\b|^South|^Long Island|^Hampton Roads|^Hudson Valley|^Halton/);
       expect(towns.has(c.place), c.slug).toBe(false);
       expect(c.note, c.slug).toMatch(/\bspot is\b/);
     }
@@ -122,10 +124,10 @@ describe('the clubs’ places', () => {
     }
   });
 
-  it('rest on the owner’s word for seven towns no page read names, each with a note that says so', () => {
+  it('rest on the owner’s word for the seven towns and one area no page read names, each with a note that says so', () => {
     const given = clubs.filter((c) => 'owner' in c.source);
     // A page that names the town replaces the owner's word: then the club leaves this list.
-    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'rise-up']);
+    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'goa-reds', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'rise-up']);
     for (const c of given) expect(c.note, c.slug).toMatch(/^The owner’s word\b/);
     // Instagram refuses programs, so an address there is what the owner gave, never a page read.
     for (const c of clubs) if ('url' in c.source) expect(c.source.url, c.slug).not.toContain('instagram.com');
@@ -141,8 +143,8 @@ describe('the clubs’ places', () => {
     expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats']);
   });
 
-  it('have each spot in the state the club is counted in, or by a hair off its simplified coast', () => {
-    expect(outlines.size).toBe(51);
+  it('have each spot in the state or province the club is counted in, or by a hair off its simplified coast', () => {
+    expect([...outlines.keys()].sort()).toEqual([...Object.keys(US_STATE_NAMES), ...Object.keys(PROVINCE_NAMES)].sort());
     const off = clubs.filter((c) => {
       const spot = project(c.lonlat);
       const inside = [...outlines].filter(([, rings]) => isInside(spot, rings)).map(([state]) => state);

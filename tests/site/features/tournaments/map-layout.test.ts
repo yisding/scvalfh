@@ -14,6 +14,7 @@ import {
   placeNames,
   pressed,
   spread,
+  stopAt,
   type Box,
   type Mark,
   type Naming,
@@ -180,6 +181,20 @@ describe('placeNames', () => {
     const input: Naming = { marks: [far], named: [], current: null, width: () => 30, taken: [], bounds: [0, 0, 200, 200], lead: 0 };
     expect(placeNames(input).lines).toEqual([]);
     expect(placeNames({ ...input, marks: [{ ...far, spot: true }] }).lines).toEqual([[90, 50, 50, 50]]);
+  });
+});
+
+describe('a line to a town under the headline', () => {
+  const words: Box = [0, 0, 100, 50];
+
+  it('stops where the words begin, and is whole where there are none in its way', () => {
+    const [x0, y0, x1, y1] = stopAt([40, 90, 40, 10], [words]);
+    expect([x0, y0, x1]).toEqual([40, 90, 40]);
+    expect(y1).toBeGreaterThan(47);
+    expect(y1).toBeLessThanOrEqual(50);
+    expect(stopAt([140, 90, 140, 10], [words])).toEqual([140, 90, 140, 10]);
+    expect(stopAt([40, 90, 40, 60], [words])).toEqual([40, 90, 40, 60]);
+    expect(stopAt([40, 90, 40, 10], [])).toEqual([40, 90, 40, 10]);
   });
 });
 
