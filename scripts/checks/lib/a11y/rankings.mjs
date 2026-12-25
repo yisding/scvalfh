@@ -233,18 +233,19 @@ async function returns([name, width, height]) {
       return after;
     };
     /** Goes to an entry a press has left. The map follows the scroll a few frames later, or more on a busy machine. */
-    const goes = async (step, act) => {
+    const goes = async (step, entry, act) => {
       await act();
+      const was = left.get(entry);
       let is;
-      let was;
       for (let tries = 0; tries < 12; tries++) {
         await settle();
         is = await now();
-        was = left.get(is.entry);
-        if (is.shows === was?.shows && Math.abs(is.y - was.y) <= 2) return;
+        if (is.entry === entry && is.shows === was.shows && Math.abs(is.y - was.y) <= 2) return;
       }
-      fail(step, `the page is not as it was left: ${is.shows} at ${is.y} px, not ${was?.shows} at ${was?.y}`);
+      fail(step, `the page is not as it was left: entry ${is.entry}, ${is.shows} at ${is.y} px, not entry ${entry}, ${was.shows} at ${was.y}`);
     };
+    const back = () => page.evaluate(() => history.back());
+    const forward = () => page.evaluate(() => history.forward());
     const choose = (code) => page.evaluate((value) => {
       const select = document.querySelector('[data-rk="state"]');
       select.value = value;
@@ -252,26 +253,56 @@ async function returns([name, width, height]) {
     }, code);
     const row = (n) => page.evaluate((i) => [...document.querySelectorAll('li[data-c]')].filter((e) => !e.hidden)[i].querySelector('summary').click(), n);
 
+    /** The phone's search is behind a button. */
+    const find = async () => {
+      if (await page.locator('[data-rk="findbtn"]').isVisible()) await press('Find a club', 0, () => page.click('[data-rk="findbtn"]'));
+    };
+    const search = () => page.locator('[data-rk="find"]').pressSequentially('hawks');
+    /** From somewhere else, to the select, and these keys. */
+    const keys = async (...names) => {
+      await page.focus('[data-rk="find"]');
+      await page.focus('[data-rk="state"]');
+      for (const name of names) await page.keyboard.press(name);
+    };
+
     await page.evaluate(() => scrollTo(0, 1500));
     await page.waitForTimeout(1000);
     const start = await now();
-    await press('Pennsylvania', 1, () => choose('PA'));
-    await goes('out of Pennsylvania by its own button', () => page.click('[data-rk="back"]'));
-    if ((await now()).entry !== start.entry) fail('out of Pennsylvania by its own button', 'it made an entry of its own');
+    await press('"How to read it"', 1, () => page.evaluate(() => document.querySelector('a[href="#how-to-read"]').click()));
+    await find();
+    await press('a search typed there', 0, search);
+    await goes('Back from that search', start.entry, back);
+    const pennsylvania = await press('Pennsylvania', 1, () => choose('PA'));
+    left.set(pennsylvania.entry, pennsylvania);
+    await goes('out of Pennsylvania by its own button', start.entry, () => page.click('[data-rk="back"]'));
+    await find();
+    await press('a search, with Pennsylvania ahead', 0, search);
+    await goes('Forward to Pennsylvania', pennsylvania.entry, forward);
+    await page.click('[data-rk="back"]');
+    await settle();
+    const whole = await now();
+    if (whole.entry !== start.entry || JSON.parse(whole.shows).search || JSON.parse(whole.shows).rows !== JSON.parse(start.shows).rows) {
+      fail('out of Pennsylvania, with a search behind', `not the whole list: entry ${whole.entry}, ${whole.shows}`);
+    }
     await press('New Jersey', 1, () => choose('NJ'));
     await press('U-16', 1, () => page.click('[data-rk="tabs"] [data-v="u16"]'));
     await press('a row opened', 0, () => row(2));
     await press('another row opened', 0, () => row(4));
     await press('the nearest club, by its link', 1, () => page.evaluate(() => document.querySelector('details[open] [data-near]').click()));
-    if (await page.locator('[data-rk="findbtn"]').isVisible()) await press('Find a club', 0, () => page.click('[data-rk="findbtn"]'));
+    await find();
+    await press('three states gone through with the keys', 1, () => keys('ArrowDown', 'ArrowDown', 'ArrowDown'));
+    await press('the next one, after the select was left', 1, () => keys('ArrowDown'));
+    const twice = await press('one on, and back to it, by the keys', 1, () => keys('ArrowDown', 'ArrowUp'));
+    await goes('Back to the same state', twice.entry - 1, back);
+    await press('the next one from there', 1, () => page.keyboard.press('ArrowDown'));
     await press('Virginia', 1, () => choose('VA'));
-    if (await page.locator('[data-rk="findbtn"]').isVisible()) await press('Find a club, in Virginia', 0, () => page.click('[data-rk="findbtn"]'));
-    await press('a search, out of Virginia', 1, () => page.locator('[data-rk="find"]').pressSequentially('hawks'));
+    await find();
+    await press('a search, out of Virginia', 1, search);
     await press('the first club found', 1, () => page.keyboard.press('Enter'));
     const last = await now();
     left.set(last.entry, last);
-    for (let i = last.entry; i > start.entry; i--) await goes(`Back to entry ${i - start.entry}`, () => page.evaluate(() => history.back()));
-    for (let i = start.entry; i < last.entry; i++) await goes(`Forward to entry ${i - start.entry + 2}`, () => page.evaluate(() => history.forward()));
+    for (let i = last.entry - 1; i >= start.entry; i--) await goes(`Back to entry ${i - start.entry + 1}`, i, back);
+    for (let i = start.entry + 1; i <= last.entry; i++) await goes(`Forward to entry ${i - start.entry + 1}`, i, forward);
     if (wrong === 0) console.log(`${label}: ${last.entry - start.entry} entries, each as it was left, on the way back and forward`);
   }
   await ctx.close();

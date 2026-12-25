@@ -383,9 +383,9 @@ vinext, held to 15 KB by `scripts/checks/lib/budgets/late-js.ts`, which also fai
 scripts. With Canada's clubs (DESIGN §79) they are 494,426 B, 37 B under the line, and 15,017 B on Next: what the
 provinces needed went into the data, which is why a Canadian club has "Canada" among its `find` names.
 
-With what Back goes back to (DESIGN §78.13), the same day, the list needed 379 B more than it had. What only the map uses
-of it went behind the `import()`, as above: following the scroll, and reading which rows are on the screen. The first load
-is 494,287 B on Next, 176 B under the line. The map's script is 15,720 B there and 15,607 B on vinext, over its 15 KB, so
+With what Back goes back to (DESIGN §78.13), the same day, the list needed 430 B more than the line had. What only the map
+uses of it went behind the `import()`, as above: following the scroll, and reading which rows are on the screen. The first load
+is 494,337 B on Next, 126 B under the line. The map's script is 15,720 B there and 15,607 B on vinext, over its 15 KB, so
 that line is 16 KB (96 % used): less than the 1.12 × of the rule above, since nothing in it grows with the data.
 
 ### The Worker

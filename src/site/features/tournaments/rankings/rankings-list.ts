@@ -334,14 +334,16 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   }
 
   /**
-   * Takes up an address: Back, Forward, or a link to this page. The link ends a search too; an entry has its own, and one
-   * that this page has not written, as on the way to the words below, leaves the search as it is. Where the page was
-   * scrolled to is the browser's to restore, after this.
+   * Takes up an address: Back, Forward, or a link to this page. The link ends a search too; an entry has its own, or none.
+   * Only the browser's own, on the way to the words below, leaves the search as it is. Out of a state by its button, the
+   * whole list is what was asked for, whatever has been searched for there since. Where the page was scrolled to is the
+   * browser's to restore, after this.
    */
   function follow(where: { search: string; hash: string }, move: Move): void {
     const next = readAddress(where, clubs);
     const same = next.view === view && next.state === state && next.sel === sel;
-    const search = move.quiet ? '' : (kept().q ?? (same ? q : ''));
+    const search = move.quiet || (state && back.hidden) ? '' : (kept().q ?? (same && where.hash ? q : ''));
+    passing = false;
     if (same && search === q) return;
     const focus = [button(state)];
     ({ view, state, sel } = next);
@@ -409,6 +411,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     pick(first, 'link');
   });
   listen<KeyboardEvent>(select, 'keydown', (e) => (typed = e.key !== 'Tab'));
+  // Whoever has left the select has come to the state they meant: the next one is another place.
+  listen(select, 'blur', () => (typed = passing = false));
   listen(select, 'change', () => setState(select.value));
   listen(back, 'click', () => setState(''));
   listen(findbtn, 'click', () => {

@@ -2289,12 +2289,13 @@ at, so that the address is always right to copy, and does not come between them 
 | A club on the map | when its row is not on the screen | then the list goes to it; otherwise the row opens where it is |
 | A row, opened or closed | no | it unfolds in place, and the same press undoes it. Ten clubs read would be ten presses to leave |
 | A letter in the search | no | but the first one typed in a state leaves the state, so that one is |
-| A state gone through with the keys | one for them all | the select changes at each key on the way to the state that is meant |
+| A state gone through with the keys | one for them all, until the select is left | the select changes at each key on the way to the state that is meant |
 | "US and Canada", or Escape, out of a state | no: it goes back | see below |
 
 - **Out of a state is Back, when the list they came from is behind.** Otherwise a reader who looks into five states has ten entries to undo, half of
   them the same list. They find the country where they left it, and not at its top. It is a new entry where what is behind is something else: another
-  age group or state, a search's results, another site.
+  age group or state, a search's results, another site. Where they have since gone back there and searched, the search is ended: the button says the
+  whole list.
 - **An entry gives the page back as it was left**: the age group, the state, the open club, the search and the place on the page. The first three are in the
   address. The search is kept in the entry itself (`history.state`), so that Back from a club that was found shows what else was; like the entry, it
   goes when the tab is closed, and it is not in an address that is sent to someone. The place is the browser's to restore. It keeps it at the moment the entry
