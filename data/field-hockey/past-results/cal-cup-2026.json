@@ -1,7 +1,7 @@
 {
   "calendarId": "cal-cup-2026",
   "capturedOn": "2026-12-13",
-  "clubNote": "A team is listed with a club when it carries the club’s name. Kings (U14 Girls) and LA Kings (Super Mens) are Kings Field Hockey Club’s, of Moorpark: LA Kings’ squad is largely 2025’s Kings FHC. Norcal Wolves is NorCal Impact’s U16 girls’ team: the club’s own page says its U16 squad took 2nd place in the U16 division.",
+  "clubNote": "A team is listed with a club when it carries the club’s name. Kings (U14 Girls) and LA Kings (Super Mens) are Kings Field Hockey Club’s, of Moorpark: LA Kings’ squad is largely 2025’s Kings FHC. DragonRunners (U14 Girls) and U19 DragonRunners are Dragon Runners’, also of Moorpark. Norcal Wolves is NorCal Impact’s U16 girls’ team: the club’s own page says its U16 squad took 2nd place in the U16 division.",
   "divisions": [
     {
       "format": "7v7",
@@ -4017,7 +4017,7 @@
           "name": "Coastal Clash White"
         },
         {
-          "club": null,
+          "club": "dragonrunners",
           "key": "dragonrunners",
           "name": "DragonRunners"
         },
@@ -7402,7 +7402,7 @@
           "name": "SF Hawks"
         },
         {
-          "club": null,
+          "club": "dragonrunners",
           "key": "u19-dragonrunners",
           "name": "U19 DragonRunners"
         },

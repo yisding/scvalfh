@@ -36,6 +36,9 @@ list (129 records; a national club with a `siteClub` reads that club's record in
 /national-clubs pages and the tournaments' club and team pages link them beside the club's website. How each was
 checked, and what was turned down: DATA-SOURCES §1.10.
 
+On 2026-12-25 the owner gave Dragon Runners' (`dragon_runners_fh`), with the club's own page: 23 of the 30 field hockey
+clubs. A search for the national clubs' websites that day (DATA-SOURCES §1.16o) brought 18 accounts with it: 147.
+
 The soccer, basketball and volleyball builds read their own files (`data/soccer/`, `data/basketball/`,
 `data/volleyball/`), researched on 2026-11-14 under the same rule for that build's program: the girls
 soccer, boys basketball or girls volleyball program's own account, or one the school's boys and girls

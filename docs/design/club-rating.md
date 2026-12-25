@@ -929,6 +929,9 @@ Field Hockey's December 2026 rankings; the rating printed them bare and flagged 
   side), HB Field Hockey, Highland Field Hockey, Steel FHC and Elevate/SURGE, for which no page was found, and PlayPro
   Global, a touring agency for Latin American players. CFHC is read as Cleveland Field Hockey Club (its own
   abbreviation, its 2021 team name "CFHC U16 Kilimanjaro", its festival gold), not Centercourt, which enters by name.
+  *Since 2026-12-25 two of the eight have one (DATA-SOURCES §1.16o): Steel FHC is Pennsylvania's, by its own site, and
+  DragonRunners is Dragon Runners of Moorpark, Calif., the owner says, with a page at `/clubs/dragonrunners`. United FHC, Lions Cub Club
+  and Team Chesapeake, later without one, have theirs too.*
 
 ## 64. The national club rating: more teams tied, indoor depth, honest ranges, win odds (2026-12-22)
 

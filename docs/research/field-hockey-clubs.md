@@ -207,7 +207,8 @@ own sources, and the four recruiting-profile sweeps (§1.1j) recorded every club
   Strikers and the Orange County Field Hockey Club (`orange-county`). None was found in the Inland
   Empire. Left out: Poway Mystix (`powaymystix.com` does not resolve from here, and its SportsEngine
   listing is not the club's own site), Moorpark Coyotes and Ventura Roadrunners (sites unreachable),
-  Santa Monica FHC, Hollywood Field Hockey and DragonRunners (no site of their own), the Federation's
+  Santa Monica FHC, Hollywood Field Hockey and DragonRunners (no site of their own; DragonRunners has had a record since
+  2026-12-25, when the owner placed it in Moorpark and gave its Instagram account), the Federation's
   adult clubs (The Kings, Oh Yeah!, Y2K, Brewdogs), 79 Field Hockey (an empty redirect) and two ice
   hockey clubs. HTC's region moved from `elsewhere` to `san-diego`: every HTC California season
   trains at The Bishop's School in La Jolla or the Chula Vista Elite Athlete Training Center. Its

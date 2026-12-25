@@ -9184,8 +9184,8 @@
         {
           "rank": 115,
           "club": "dragonrunners",
-          "name": "DragonRunners",
-          "state": null,
+          "name": "Dragon Runners",
+          "state": "CA",
           "rating": -0.53,
           "effect": -0.53,
           "depth": 1,
@@ -9203,8 +9203,8 @@
             "cal-cup-2026"
           ],
           "flags": [
+            "west",
             "one-event",
-            "state-unknown",
             "7v7"
           ],
           "sides": [
@@ -37244,8 +37244,8 @@
         {
           "rank": 124,
           "club": "dragonrunners",
-          "name": "DragonRunners",
-          "state": null,
+          "name": "Dragon Runners",
+          "state": "CA",
           "rating": -0.55,
           "effect": -0.42,
           "depth": 1,
@@ -37268,8 +37268,8 @@
             "cal-cup-2026"
           ],
           "flags": [
-            "one-event",
-            "state-unknown"
+            "west",
+            "one-event"
           ],
           "sides": [
             {

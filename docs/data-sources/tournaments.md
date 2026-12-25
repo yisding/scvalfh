@@ -868,3 +868,27 @@ their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
 - **Not found**: eight of the season's thirteen indoor qualifiers (State College, Ellicott City, Charlotte, Downingtown, Louisville, Lock Haven, Hampton and
   Spring City), and Performance Sport Events' Whiteout, Nor'easter, Deep Freeze, Lucky 7s, Showdown and Regional Cup of 2024.
 - **Unscored at the source**: 14 forfeits of the outdoor league, 26 placing games of Nook Sports' pools and one of Shooting Star's.
+
+### 1.16o THE NATIONAL CLUBS' WEBSITES — the clubs that had none
+
+Read 2026-12-25 for the owner's ask, "Look for the other clubs we don't yet have sites for", with the two sites the owner gave: Steel FHC's
+(steelfhc.com) and PlayPro Global's (playproglobal.com). Kept in `data/field-hockey/national-clubs.json`. 43 clubs gained a website, 41 of them
+found by the search; 44 still have none.
+
+- **How they were found**: USA Field Hockey's club finder (`usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=<name>&l=&d=`), whose
+  entries can carry a website, a Facebook page and an Instagram handle; then web searches by name, state and town. A site counts only
+  when the page itself, or another page that names the club, ties it to this club, and each entry's `evidence` quotes that page.
+- **Sites a script cannot read**: Buffalo FHC's, MajestX's, Pittsburgh Venom's, Cape Cod's and Louisville Magic's sites answer scripts with a bot check or a
+  refusal. The first two were read with a plain page fetch. The last three were not read, and rest on another page that names the address:
+  a club listing (Venom), Longstreth's camp list (Cape Cod) and Field Hockey Kentucky's club page (Louisville Magic).
+- **Facebook pages stand in for a site** only where the club has no other and the page was read signed out, or the finder gives it as the club's
+  website: CNY, Saints FHC, Recon and Pine Tree Premier.
+- **States**: Steel FHC (Pa.), Lions Cub Club (N.J.) and Dragon Runners (Calif., the owner's word) from the pages above; Team Chesapeake (Md.) from MAX
+  Field Hockey's club directory; United FHC (Pa.) from USA Field Hockey's 2021 qualifier assignments. Five clubs have none.
+- **Found and not linked**: Metro HC's (metrohockeyclub.org, a bot check, and no readable page names it) and Bay State FHC's
+  (baystatefieldhockey.com, refused); sites with nothing on them yet or any more (JHS, Rise Up, Houston Velocity, NEPA Force, Coyotes, East End, Syr); and
+  Facebook pages that ask for a login (Club Lewy, Downingtown Drive, FSC, GoA Reds, Lead the Way, Maine Rapids, NEPA Force, Spirit of USA,
+  TC Shore, Team Chesapeake, Weston).
+- **Do not link**: `mainerapids.com` and `unitedfieldhockeyclub.com` were Maine Rapids' and United FHC's. Both clubs' Instagram profiles
+  still give them, and both now carry gambling pages.
+- **Instagram**: 18 accounts came with the round, from the clubs' own sites or their finder entries (§1.10).
