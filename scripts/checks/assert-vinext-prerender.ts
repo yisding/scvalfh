@@ -204,7 +204,7 @@ function checkCloudflare(): void {
   const ignorePath = path.join(assets, '.assetsignore');
   const ignored = new Set(['.assetsignore', ...(fs.existsSync(ignorePath) ? fs.readFileSync(ignorePath, 'utf8').split(/\r?\n/) : [])
     .map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/|\/$/g, ''))]);
-  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'mascots'].includes(f));
+  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', 'mascots'].includes(f));
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
   // mascots/ is public/mascots/ copied as is: the same .webp tiles, no subfolder, nothing extra.
   const mascotsOut = path.join(assets, 'mascots');

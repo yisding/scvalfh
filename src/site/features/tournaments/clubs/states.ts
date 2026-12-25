@@ -1,62 +1,9 @@
-/**
- * A US state's name from its postal code, for the national club pages' headings (DESIGN §59): the registry keeps the
- * code USA Field Hockey's rankings print ('PA'), or a country ('Canada'), which is its own name.
- */
-const STATES: Readonly<Record<string, string>> = {
-  AL: 'Alabama',
-  AK: 'Alaska',
-  AZ: 'Arizona',
-  AR: 'Arkansas',
-  CA: 'California',
-  CO: 'Colorado',
-  CT: 'Connecticut',
-  DE: 'Delaware',
-  DC: 'District of Columbia',
-  FL: 'Florida',
-  GA: 'Georgia',
-  HI: 'Hawaii',
-  ID: 'Idaho',
-  IL: 'Illinois',
-  IN: 'Indiana',
-  IA: 'Iowa',
-  KS: 'Kansas',
-  KY: 'Kentucky',
-  LA: 'Louisiana',
-  ME: 'Maine',
-  MD: 'Maryland',
-  MA: 'Massachusetts',
-  MI: 'Michigan',
-  MN: 'Minnesota',
-  MS: 'Mississippi',
-  MO: 'Missouri',
-  MT: 'Montana',
-  NE: 'Nebraska',
-  NV: 'Nevada',
-  NH: 'New Hampshire',
-  NJ: 'New Jersey',
-  NM: 'New Mexico',
-  NY: 'New York',
-  NC: 'North Carolina',
-  ND: 'North Dakota',
-  OH: 'Ohio',
-  OK: 'Oklahoma',
-  OR: 'Oregon',
-  PA: 'Pennsylvania',
-  RI: 'Rhode Island',
-  SC: 'South Carolina',
-  SD: 'South Dakota',
-  TN: 'Tennessee',
-  TX: 'Texas',
-  UT: 'Utah',
-  VT: 'Vermont',
-  VA: 'Virginia',
-  WA: 'Washington',
-  WV: 'West Virginia',
-  WI: 'Wisconsin',
-  WY: 'Wyoming',
-};
+import { US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
 
-/** 'PA' → 'Pennsylvania'; anything else ('Canada') as it is. */
+/**
+ * A state's name for the national club pages' headings (DESIGN §59): 'PA' → 'Pennsylvania'. The registry keeps the code USA
+ * Field Hockey's rankings print, or a country ('Canada'), which is its own name.
+ */
 export function stateName(state: string): string {
-  return STATES[state] ?? state;
+  return US_STATE_NAMES[state] ?? state;
 }

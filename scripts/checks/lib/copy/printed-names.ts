@@ -80,8 +80,10 @@ const ELIMINATORS = eventNames()
 
 /**
  * Next streams a page's RSC payload as one string cut into `self.__next_f.push` chunks wherever its buffer fills, so a
- * name can straddle two of them ("U19 SOMD Eliminat" | "ors Blue"). The seams are joined before the names are cut.
+ * name can straddle two of them ("U19 SOMD Eliminat" | "ors Blue"). vinext does the same with a script of its own
+ * ("Southern Mar" | "yland Eliminators"). The seams are joined before the names are cut.
  */
-const NEXT_FLIGHT_SEAM = /"\]\)<\/script><script>self\.__next_f\.push\(\[1,"/g;
+const FLIGHT_SEAM =
+  /"\]\)<\/script><script>self\.__next_f\.push\(\[1,"|"\)<\/script><script>\(\(self\[Symbol\.for\("vinext\.navigationRuntime"\)\][^<]*?\.rsc\.push\("/g;
 
-export const withoutEventNames = (html: string): string => ELIMINATORS.reduce((h, n) => h.split(n).join(''), html.replace(NEXT_FLIGHT_SEAM, ''));
+export const withoutEventNames = (html: string): string => ELIMINATORS.reduce((h, n) => h.split(n).join(''), html.replace(FLIGHT_SEAM, ''));

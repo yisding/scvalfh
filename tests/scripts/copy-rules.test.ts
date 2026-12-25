@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { getHistoryLeagues } from '../../src/store/history/history';
+import { getNationalClubs } from '../../src/store/tournaments/national-clubs';
 import { getLeague } from '../../src/catalog/leagues/leagues';
 import {
   EAL_SCHOOL_CLAIM,
@@ -42,6 +43,7 @@ import {
 } from '../../scripts/checks/lib/built-html';
 import { historyPageProblems } from '../../scripts/checks/lib/copy/history-page';
 import { noTiesSportClaims } from '../../scripts/checks/lib/copy/other-sport-words';
+import { withoutEventNames } from '../../scripts/checks/lib/copy/printed-names';
 
 describe('SCVAL_ONLY_CLAIM', () => {
   it.each([
@@ -901,5 +903,22 @@ describe('noTiesSportClaims (a basketball page prints no other sport’s words)'
     expect(noTiesSportClaims(text, ['Double Goal Coaches Classic at Tech'])).toEqual([]);
     // Whatever its case, and never the same word in the site's own sentence.
     expect(noTiesSportClaims('DOUBLE GOAL COACHES CLASSIC AT TECH: 1 goal', ['Double Goal Coaches Classic at Tech'])).toHaveLength(1);
+  });
+});
+
+describe('withoutEventNames', () => {
+  const name = getNationalClubs().clubs.find((c) => /eliminat/i.test(c.name))!.name;
+  const cut = (at: number, seam: string, word = name): string => `<script>${word.slice(0, at)}${seam}${word.slice(at)}</script>`;
+
+  it.each([
+    ['Next', '"])</script><script>self.__next_f.push([1,"'],
+    [
+      'vinext',
+      '")</script><script>((self[Symbol.for("vinext.navigationRuntime")]??={bootstrap:{routeManifest:null},functions:{}}).bootstrap.rsc??={rsc:[]}).rsc.push("',
+    ],
+  ])('cuts a name whole or split between two scripts of %s, and leaves the word where it is not a name', (_, seam) => {
+    expect(withoutEventNames(`<p>${name}</p>`)).toBe('<p></p>');
+    for (let at = 1; at < name.length; at++) expect(withoutEventNames(cut(at, seam)), `cut at ${at}`).toBe('<script></script>');
+    expect(withoutEventNames(cut(5, seam, 'eliminated'))).toMatch(/eliminat/i);
   });
 });

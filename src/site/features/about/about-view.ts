@@ -6,7 +6,7 @@
  */
 
 import { ordersByRecord } from '../../../domain/standings/order';
-import { HAS_RECRUITING } from '../../../catalog/sports/features';
+import { HAS_CLUB_RANKINGS, HAS_RECRUITING } from '../../../catalog/sports/features';
 import { getDropped } from '../../../store/season/source-report';
 import { getCounts } from '../../../store/season/snapshot';
 import type { LeagueSummary } from '../../../store/season/leagues';
@@ -99,6 +99,7 @@ function jumpListOf(leagues: readonly LeagueSummary[]): JumpListItem[] {
       region: l.region,
     })),
     { id: 'ratings', label: 'Ratings' },
+    ...(HAS_CLUB_RANKINGS ? [{ id: 'club-rankings', label: 'Club rankings' }] : []),
     { id: 'health', label: 'Data health, by league' },
     { id: 'conventions', label: 'How a score is shown' },
     { id: 'cross-check', label: 'Cross-check log' },

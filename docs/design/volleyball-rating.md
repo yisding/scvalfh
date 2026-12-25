@@ -6,7 +6,8 @@ Owner ask, 2026-12-24: improve field hockey's club rankings "and also do somethi
 additional events and games we can pull in to improve the ratings and also think through the methodology."
 
 `data/volleyball/club-rating/<season>.json` ranks the region's girls' clubs at each age group from 12s to 18s, from every match held
-of them. **No page shows it**, as none shows field hockey's (§52, §73): whether one should is the owner's to say.
+of them. **No page shows it**: whether one should is the owner's to say, as it was for field hockey's, which `/rankings` has shown since
+2026-12-25 (§78).
 
 `pnpm build-volleyball-rating` writes it (`--season 2025-26`; `--check` tests it), from `data/volleyball/ranking-results/`, which
 `pnpm fetch-volleyball-results` fills (DATA-SOURCES §1.20). The code is `src/ingest/volleyball-rating/`.

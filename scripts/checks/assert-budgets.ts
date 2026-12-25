@@ -11,6 +11,7 @@
  */
 import { checkClubSeasonPages } from './lib/budgets/club-pages';
 import { checkFirstLoadJs } from './lib/budgets/first-load-js';
+import { checkLateJs } from './lib/budgets/late-js';
 import { BudgetReport } from './lib/budgets/report';
 import { checkSeasonPages } from './lib/budgets/season-pages';
 import { checkTournamentPages } from './lib/budgets/tournament-pages';
@@ -23,6 +24,7 @@ if (!workerOnly) {
   checkTournamentPages(report);
   checkClubSeasonPages(report);
   checkFirstLoadJs(report);
+  checkLateJs(report);
 }
 checkWorker(report, workerOnly);
 if (!report.print()) process.exit(1);

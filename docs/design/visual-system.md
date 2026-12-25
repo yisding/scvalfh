@@ -17,7 +17,9 @@
 >   `#121417`). A solid navy band (`--sx-band` `#0c1b33`; dark `#0c1c3a` with a 1px edge) is the header,
 >   the footer and the LIVE BOARD. A tint (`--sx-surface-2` `#f1f4f9` / `#1c1f24`) is used for group
 >   title strips and row hover only. The grey canvas, ring cards and their radii and shadows (§26) are
->   gone. Rows are separated by a 1px light line; sections by space, never by a rule.
+>   gone. Rows are separated by a 1px light line; sections by space, never by a rule. *Since 2026-12-25 the band also
+>   holds the map of /rankings, title and switch included, with one color of its own for a chosen state,
+>   `--sx-band-land` `#3d4f75` in both themes (§78.9).*
 > - **Live board**: on the Scores page for today, while any game is live, the band continues under the
 >   header and holds the live games (white 40–48px scores, "Live", the period, "Updated 3:42 PM"). Those
 >   games are not repeated in the list below. No live game, no board.
@@ -63,7 +65,9 @@
 >   2026-11-16; no tile or border).
 > - **Your team**: an accent star after the name; a bold name in tables. No bar, tint or fill.
 > - **Motion**: row hover 120ms, the More sheet 160ms, a live-dot pulse; all under
->   `prefers-reduced-motion: no-preference`. Nothing else moves.
+>   `prefers-reduced-motion: no-preference`. Nothing else moves. *Since 2026-12-25 three things on /rankings do, under
+>   the same query: its map glides to a state (620ms), its rows slide to a new order (460ms), and the map's marks change
+>   as the list scrolls (200ms) (§78.9).*
 > - **Pages**: /teams is a team directory; standings live on /standings. Method prose lives on /about only.
 > Typeface-dependent proofs: tests/support/text-metrics.ts is Public Sans 12px/500.
 
@@ -451,7 +455,8 @@ display face anywhere.
   12 between rows, 32 between kicker sections on phone, 48 on desktop.
 - **Tap targets:** 44×44 minimum, never overlapping. Standings row **60px** (the whole
   two-line row is one block-level `<a>`; its hit area is exactly the row). Game row 68px.
-  Chip links 40px tall with 8px gaps. Bottom tab items 78×56.
+  Chip links 40px tall with 8px gaps. Bottom tab items 78×56. *The states' buttons on the map of /rankings are 25px high
+  (§78.9): the State select beside the search does the same.*
 - **Radii:** tag 4 · chip 6 · card 10 (phone) / 14 (desktop) · pill 999. **Tables and
   full-bleed phone lists have no radius** — they run edge to edge, buying 32px of width back
   at 390px.
@@ -504,7 +509,8 @@ is.
 | Playoff projection | **Table with written status words** | A categorical outcome per team, and we have no probability model. |
 | Playoff bracket | **CSS-grid tree** | A diagram, not a chart. |
 
-**Two charts ship. That is the entire data-viz surface area.**
+**Two charts ship. That is the entire data-viz surface area.** *Since 2026-12-25 /rankings has two more: a map, and a
+scale on each row's rule for the places a club could really hold (§78).*
 
 ### 6.2 Rejected charts, and why
 

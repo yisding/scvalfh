@@ -38,7 +38,7 @@ Ocean City (`src/domain/club-rating/nif-editions.ts`, §1.16k; DESIGN §55), che
 Hockey's leagues (`src/domain/club-rating/jph-editions.ts`), read by `pnpm fetch-jph-results`: run it with `--edition jpil-2027`, then
 `pnpm build-club-rating`, after each playing day until Feb 13, 2027. **Events still to capture: DESIGN §68.4.**
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70, §71, §72, §73, §76; where it stands, §76.6; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70, §71, §72, §73, §76, §78; where it stands, §76.6; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```
@@ -57,9 +57,18 @@ has played, by its teams' average level plus what its depth (the teams it fielde
 an indoor team counting 0.8 of an outdoor one and a second event not yet played as one team) expects of its best (DESIGN §60, §66). A team that keeps its name from one showcase or indoor event to the next carries part of its
 level with it (§61), and since §76 so does what a club calls a team ("Ruby", "1", "red"), at every age group and into the next season; the club's best named
 team, and how far its championship sides beat expectations last season, are part of what is expected of its championship side. Since §70 the rating also reads 7v7 divisions, girls' and co-ed, and co-ed indoor ones, from U-14 up: they tell about a club's level and
-not its depth, and 7v7 games count toward the four a club needs to be ranked (flagged `7v7` where it has too few others). No page shows it. A new event is added to
+not its depth, and 7v7 games count toward the four a club needs to be ranked (flagged `7v7` where it has too few others). `/rankings` shows the latest season's (below). A new event is added to
 `src/domain/club-rating/rated-events.ts` (a 7v7, 6v6 or co-ed division with its `kinds`), and its new team names tied in `data/field-hockey/national-clubs.json` (`tests/data/club-rating-file.test.ts`
 names any that are not, and any one-word name, such as "Thunder", tied at other events and not yet checked at this one).
+
+**What `/rankings` shows** (DESIGN §78) is two files:
+
+- `data/field-hockey/club-rankings.json`: each club's place overall, at high school ages and at each age group, with its likely places and last season's. Never edited by hand:
+  `pnpm build-club-rating` writes it with the latest season's rating file, so commit the two together. A new season's first events do not touch it: it moves on
+  once 40 clubs have an overall place, and the script says so until then. `--check` prints how honest the overall and HS ages ranges
+  were in each past season, under the age groups'.
+- `data/field-hockey/club-places.json`: where each club is, by hand, with the page that says so (DATA-SOURCES §1.16p). A club ranked for the first time needs a row, or a line under
+  `unplaced` that says why it has none: the build names it, and `tests/data/club-places-file.test.ts` fails until it has one. Then build again, as the first file holds the spot.
 
 **A volleyball club rating** (DESIGN §77) is built the same way from files of its own, `data/volleyball/ranking-results/<id>.json`, one an event
 (DATA-SOURCES §1.20, which lists the season's coming events and their numbers):

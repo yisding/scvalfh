@@ -46,12 +46,16 @@ SI or any other source named here.
 | AES (`results.advancedeventsystems.com`) | names ClaudeBot, anthropic-ai, Claude-Web and Claude-User, the agent for a person's own request, under `Disallow: /` | club volleyball's results, since 2026-12-24 (above) |
 | tourneymachine.com | names ClaudeBot, anthropic-ai and Claude-Web under `Disallow: /`, and disallows every agent it does not list | field hockey's tournaments (above) |
 | usafieldhockey.com | names ClaudeBot and anthropic-ai under `Disallow: /` | field hockey's championships and rankings (above) |
+| maxfh.longstreth.com (MAX Field Hockey's club directory) | allows it, with 10 seconds between requests (read 2026-12-25) | the towns of some national clubs; read once |
 | gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links' events read once, on 2026-12-24, at the site owner's request |
 | scval.com, cifccs.org, si.com, the VNN calendars, pcalathletics.org, mcalsports.org, cifns.org, fieldhockeyumpires.org, Google Drive | not verified | schedules, scores, calendars |
 
 **A robots policy is not a licence.** MaxPreps (CBS Interactive / Paramount) and SBLive / si.com both restrict
 republishing. The position taken is the list under "What we do". The bundled official fixtures are our own transcription
 of public schedules (dates, pairings and times), not copies of the documents.
+
+**The map on /rankings** is drawn from the U.S. Census Bureau's public files: its state outlines, as the npm package `us-atlas` publishes them under the
+ISC licence, and its Gazetteer's coordinates (DATA-SOURCES §1.16p). The About page names the Bureau.
 
 **The Southern California rules and dates** come from the CIF Southern Section (the Blue Book 2026-27 field hockey
 excerpt and its sports calendar), the CIF San Diego Section (the Green Book 2026-27, the 2026-27 League Alignment, the

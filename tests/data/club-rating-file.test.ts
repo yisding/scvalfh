@@ -1,7 +1,7 @@
 /**
  * The national club rating's data (DESIGN §52, §53, §56): the national club registry ties every team of every rated game, keeps
  * apart the clubs §51.2 found merged by name and joins the joint squads §51.3 decided; the rating files are what
- * `pnpm build-club-rating` makes of today's games. How well it predicts is tests/ingest/club-rating/club-rating-forecast.test.ts.
+ * `pnpm build-club-rating` makes of today's games, and so is what /rankings shows of the latest (DESIGN §78). How well it predicts is tests/ingest/club-rating/club-rating-forecast.test.ts.
  */
 
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,8 @@ import { describe, expect, it } from 'vitest';
 
 import { RatingFileSchema, type RatingFile } from '../../src/ingest/club-rating/rating-schema';
 import { UPCOMING_EVENTS } from '../../src/ingest/club-rating/forecast-events';
-import { buildRating, DEFAULT_BUILD, seasonFits } from '../../src/ingest/club-rating/build';
+import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
+import { buildRating, DEFAULT_BUILD, rateSeason, seasonFits } from '../../src/ingest/club-rating/build';
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { GAME_AGES, RATING_AGES } from '../../src/domain/club-rating/rated-event';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
@@ -20,6 +21,8 @@ import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identit
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
 import { predictStrength } from '../../src/ingest/club-rating/forecast';
+import { buildRankings, PLACES_FILE } from '../../src/ingest/club-rating/rankings';
+import { readClubRankings } from '../../src/store/tournaments/club-rankings';
 import { readPastEditions } from '../../src/store/tournaments/past-results';
 import { REPO } from '../support/helpers';
 
@@ -213,13 +216,13 @@ describe('the national club registry, as the rating reads it', () => {
     expect([of('Impact Badgers'), of('Fly19 Black'), of('U14 Hawks'), of('U14 Lafayette')]).toEqual(['norcal-impact', 'san-jose-fly', 'sf-hawks', 'summit']);
   });
 
-  it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE apart from both parents (§51.3)', () => {
+  it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE as Electric Surge (§51.3, §52.2)', () => {
     for (const t of ['Rush Devils', 'Rush Devils (Liberty)', 'RUSH', 'VCRD']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
     for (const t of ['Alpha', 'Empower', 'Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Empower U14']) {
       expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     }
     expect(resolver.resolve('Breakaway Recruit - Empower').club).toBeNull();
-    expect(resolver.resolve('Elevate/SURGE U14').club).toBe('elevate-surge');
+    expect(resolver.resolve('Elevate/SURGE U14').club).toBe('electric-surge');
     expect(resolver.resolve('Elevate U14').club).toBe('elevate');
     expect(resolver.resolve('Electric Surge U14').club).toBe('electric-surge');
     const joint = identity.clubs.filter((c) => c.joint);
@@ -271,9 +274,12 @@ describe('the model', () => {
 });
 
 describe('the rating files', () => {
-  it('hold this season as the build makes it from today’s games', () => {
-    const built = buildRating(games, identity, { ...DEFAULT_BUILD, season: '2026-27' });
-    expect(ratingFile('2026-27')).toEqual(built);
+  it('hold this season as the build makes it from today’s games, and so does what /rankings shows of it (§78)', () => {
+    const built = rateSeason(games, identity, { ...DEFAULT_BUILD, season: '2026-27' });
+    expect(ratingFile('2026-27')).toEqual(built.file);
+    // From the same draws: its overall ranges are read from them.
+    const places = ClubPlacesFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, PLACES_FILE), 'utf8')));
+    expect(readClubRankings(REPO)).toEqual(buildRankings(built, games, identity, places));
   }, 60_000);
 
   it('ranks a club on its 7v7 games, flagged, and not on co-ed indoor ones (§70.2)', () => {

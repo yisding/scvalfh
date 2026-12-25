@@ -16,8 +16,8 @@ import { PINNED_TEAM_KEY } from '../prefs/pinned-team-script';
  * not hold, the corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it, the
  * long Updated text.
  *
- * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on
- * Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
+ * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on a press on the row of
+ * the page itself, on Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
  *
  * It imports nothing but React, next and the prefs controls: the links, the names and the stamp
  * arrive as props from the server bar (tests/architecture/client-boundary.test.ts).
@@ -47,10 +47,11 @@ export interface MoreMenuProps {
 }
 
 /**
- * Routes the sheet's links lead to: on any of them the More tab is the lit one. /tournaments and /national-clubs are
- * listed in every build; only field hockey's has the pages (and the sheet's links to them), elsewhere they are 404s.
+ * Routes the sheet's links lead to: on any of them the More tab is the lit one. /tournaments, /national-clubs and
+ * /rankings are listed in every build; only field hockey's has the pages (and the sheet's links to them), elsewhere they
+ * are 404s.
  */
-const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs'];
+const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs', '/rankings'];
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
@@ -181,6 +182,8 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
                   href={link.href}
                   prefetch={false}
                   aria-current={moreRowCurrent(pathname, link)}
+                  // The page the reader is on: the route does not change, so nothing else would close the sheet.
+                  onClick={pathname === link.href ? () => close() : undefined}
                 >
                   {link.label}
                 </Link>

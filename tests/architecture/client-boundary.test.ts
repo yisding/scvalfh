@@ -44,6 +44,7 @@ const CLIENT_SAFE = new Set(mustExist([
   'src/model/team',
   'src/core/time-zone',
   'src/core/dates',
+  'src/core/name-order',
   'src/core/words',
   'src/catalog/leagues/shootout-phrases',
   'src/catalog/sports/deciders',

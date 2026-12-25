@@ -85,6 +85,8 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/national-clubs/rush-devils',
   '/clubs/htc',
   // ---- end national clubs
+  // The club rankings (DESIGN §78).
+  '/rankings',
 ]);
 
 /** Another build's fixed pages, each kept where its sitemap lists it (`/` always). */

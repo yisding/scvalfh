@@ -9,8 +9,8 @@
  * - no yellow;
  * - the reader's team is a star and a bold name: never a tint, a bar or a fill, and never reordered;
  * - sections are separated by space, table heads are untinted, logos are drawn as they are;
- * - navy fill is the band (header, footer) and nothing else; the tint is group strips
- *   and hover and nothing else;
+ * - navy fill is the band (the header, the footer, and the club rankings' map: DESIGN §78) and nothing else; the tint is
+ *   group strips and hover and nothing else;
  * - nothing moves except inside a `prefers-reduced-motion: no-preference` block.
  *
  * A source scan, modelled on tests/site/ui/class-join.test.ts.
@@ -224,9 +224,10 @@ describe('planes: space between sections, untinted table heads, logos as they ar
 });
 
 describe('fills: navy is the band, the tint is strips and hover', () => {
-  const BAND_OWNERS = ['.sx-mast', '.sx-wordmark', '.sx-navtop', '.sx-textbtn', '.sx-foot'];
+  // `.sx-rk-land` is the map of /rankings, where the header's band goes on (DESIGN §78).
+  const BAND_OWNERS = ['.sx-mast', '.sx-wordmark', '.sx-navtop', '.sx-textbtn', '.sx-foot', '.sx-rk-land'];
 
-  it('`var(--sx-band…)` is used only by the header and the footer', () => {
+  it('`var(--sx-band…)` is used only by the header, the footer and the club rankings’ map', () => {
     const users = RULES.filter((r) => /var\(--sx-band/.test(r.body) && r.selector !== ':root' && !r.selector.startsWith(':root'));
     // The floor only proves the parse still finds them.
     expect(users.length).toBeGreaterThan(15);

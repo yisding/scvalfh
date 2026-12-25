@@ -9,6 +9,7 @@ import {
   HAS_CLUB_CALENDAR,
   HAS_CLUB_HUB,
   HAS_CLUB_LEAGUE,
+  HAS_CLUB_RANKINGS,
   HAS_FESTIVAL,
   HAS_NATIONAL_CLUBS,
   HAS_RECRUITING,
@@ -37,6 +38,8 @@ export const ALL_FIXED_PAGES = [
   'tournaments',
   // National clubs (DESIGN §59).
   'national-clubs',
+  // The club rankings (DESIGN §78).
+  'rankings',
 ] as const;
 
 /**
@@ -60,6 +63,8 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
     // National clubs (DESIGN §59): field hockey's.
     (HAS_NATIONAL_CLUBS || p !== 'national-clubs') &&
+    // The club rankings (DESIGN §78): field hockey's.
+    (HAS_CLUB_RANKINGS || p !== 'rankings') &&
     (hasFreshmanLevel() || p !== 'freshman'),
 );
 
@@ -93,6 +98,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_FESTIVAL ? [] : TOURNAMENT_ROUTES),
   // National clubs (DESIGN §59): field hockey's; any other build renders the index as a 404 and has no club.
   ...(HAS_NATIONAL_CLUBS ? [] : ['/national-clubs', '/national-clubs/:club']),
+  // The club rankings (DESIGN §78): field hockey's; any other build renders them as a 404.
+  ...(HAS_CLUB_RANKINGS ? [] : ['/rankings']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
     ? []

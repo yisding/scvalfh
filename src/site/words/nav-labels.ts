@@ -23,4 +23,6 @@ export const NAV_LABELS = {
   // The two lists of clubs (DESIGN §75.3): this site's own state's, at /clubs, and every other state's.
   californiaClubs: 'California clubs',
   nationalClubs: 'National clubs',
+  // The national club rating's clubs in order (/rankings, DESIGN §78): field hockey's.
+  rankings: 'Club rankings',
 } as const;

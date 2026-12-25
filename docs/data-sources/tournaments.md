@@ -220,7 +220,7 @@ Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England
 article refused every fetch, so its words are not quoted); Rise Up and Rise (first put in Virginia, from a Region 8 South
 league match with Rise taken as Rise Up's league code; corrected 2026-12-22 to South Carolina and to Rise Field Hockey of
 Illinois, DESIGN §69.3); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
-Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
+Delaware Sharks' second U14 team, a grouping no page states; corrected 2026-12-25 to Rockville, Md., by its own site). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
 beautiful Moses Brown School, located in Providence, Rhode Island"). Shore Sticks is Worton, Md. (owner; its site: "a Recreational Youth Field
 Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is its own club,
 Ignite of Prince George, Va. (owner: first "probably Relentless", then, since Relentless's Ignite teams are U8-U12,
@@ -464,8 +464,8 @@ N.Y., from its Facebook page, the one page of its own found) and DIME (Camden, N
 description). **Elite H was wrong and is corrected:** the registry had given it CT Elite's Connecticut and website
 from a 2021 line for "Elite HC"; the club finder lists "Elite H (239147)" as a New York member club apart from "CT
 Elite Hockey Club (236088)", so its region was New York and it had no website (its own, in Binghamton, was found on 2026-12-25: §1.16o). Not found, so not claimed: a town for
-Elite H, ELITE Field Hockey Club (N.J.) and SYRindoorFH, whose site (www.SYRindoorFH.com in the finder) answers with
-a password page; any page of Capital District Stampede's own but a 2024 clinic form. Every quote was matched against
+Elite H, ELITE Field Hockey Club (N.J.) and SYRindoorFH, whose site (www.SYRindoorFH.com in the finder) answered with
+a password page (its later site names one: §1.16o); any page of Capital District Stampede's own but a 2024 clinic form. Every quote was matched against
 its page as fetched on 2026-12-21 (`curl`, or headless Chromium for the Facebook pages).
 
 A club page's address is its club's slug, so the 88 addresses of the name-made clubs that are gone
@@ -880,7 +880,7 @@ their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
 
 Read 2026-12-25 for the owner's ask, "Look for the other clubs we don't yet have sites for", with the two sites the owner gave: Steel FHC's
 (steelfhc.com) and PlayPro Global's (playproglobal.com). Kept in `data/field-hockey/national-clubs.json`. 43 clubs gained a website, 41 of them
-found by the search; 44 still have none.
+found by the search; 44 had none then, and the owner gave SYRindoorFH's the same day.
 
 - **How they were found**: USA Field Hockey's club finder (`usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=<name>&l=&d=`), whose
   entries can carry a website, a Facebook page and an Instagram handle; then web searches by name, state and town. A site counts only
@@ -891,11 +891,38 @@ found by the search; 44 still have none.
 - **Facebook pages stand in for a site** only where the club has no other and the page was read signed out, or the finder gives it as the club's
   website: CNY, Saints FHC, Recon and Pine Tree Premier.
 - **States**: Steel FHC (Pa.), Lions Cub Club (N.J.) and Dragon Runners (Calif., the owner's word) from the pages above; Team Chesapeake (Md.) from MAX
-  Field Hockey's club directory; United FHC (Pa.) from USA Field Hockey's 2021 qualifier assignments. Five clubs have none.
+  Field Hockey's club directory; United FHC (Pa.) from USA Field Hockey's 2021 qualifier assignments. Four clubs have none.
+- **Towns**: MAX Field Hockey's club directory (`maxfh.longstreth.com/club/?Club_ID=…`, all nine pages, read 2026-12-25; its robots.txt
+  allows it and asks 10 seconds between requests) prints a club's name over its town and state ("Delaware Surge", "Felton · DE"). It lists
+  neither Banana Devils nor Bearcats, which have no town here. SYRindoorFH's site is now `www.syrfieldhockey.com`; its
+  `/facilities` page (robots.txt allows it) gives its building in East Syracuse, N.Y.
+- **The owner's word**, 2026-12-25, where no page that can be read names the town: Kings and LA Tigers (Moorpark, Calif., as Dragon
+  Runners), Beastie (Owings Mills, Md.), Oklahoma Field Hockey Club (Oklahoma City), Owego (N.Y.) and Rise Up FHC (Waxhaw, N.C.; USA Field
+  Hockey registers it in South Carolina, across the line). `club-places.json` marks each as such (`source.owner`), with the post the
+  owner gave, if any. Posts on Instagram and Facebook are linked and were not read.
 - **Found and not linked**: Metro HC's (metrohockeyclub.org, a bot check, and no readable page names it) and Bay State FHC's
-  (baystatefieldhockey.com, refused); sites with nothing on them yet or any more (JHS, Rise Up, Houston Velocity, NEPA Force, Coyotes, East End, Syr); and
+  (baystatefieldhockey.com, refused); sites with nothing on them yet or any more (JHS, Rise Up, Houston Velocity, NEPA Force, Coyotes, East End, and
+  SYRindoorFH's old address); and
   Facebook pages that ask for a login (Club Lewy, Downingtown Drive, FSC, GoA Reds, Lead the Way, Maine Rapids, NEPA Force, Spirit of USA,
   TC Shore, Team Chesapeake, Weston).
 - **Do not link**: `mainerapids.com` and `unitedfieldhockeyclub.com` were Maine Rapids' and United FHC's. Both clubs' Instagram profiles
   still give them, and both now carry gambling pages.
 - **Instagram**: 18 accounts came with the round, from the clubs' own sites or their finder entries (§1.10).
+
+### 1.16p THE MAP OF THE CLUBS — outlines, coordinates and where a club is
+
+For `/rankings` (DESIGN §78.6, §78.7), read and drawn 2026-12-25. No script here fetches any of it, and the page asks no other site for anything.
+
+- **State outlines**: the U.S. Census Bureau's 2017 cartographic boundary files, as the npm package `us-atlas` 3.0.1 publishes them (ISC licence;
+  `states-albers-10m.json`, already in the map's projection). `public/maps/us-states.svg` holds them simplified (topojson-simplify, threshold 0.35) and rounded to
+  one decimal, one path a state, its id the postal code: the 50 states and D.C., with Alaska and Hawaii as insets. Neither the package nor a map library is a
+  dependency of this site; `src/domain/club-rating/us-projection.ts` works out the same projection for a club's town.
+- **Coordinates of towns**: the Census Bureau's 2025 Gazetteer files, places first, then county subdivisions (New England's towns and Pennsylvania's townships are often only
+  there): https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html. Each row is a place's internal point,
+  the middle of its land and water together. San Francisco's, Portland's (Maine) and Rye's (New York) fall in the sea, so the spots of SF Hawks, Maine STYX
+  and Rye FHA are the middle of the city on land, and each entry's note says so.
+- **Where a club is** (`data/field-hockey/club-places.json`, 195 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
+  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 7 on the owner's word, and most of the others on the club's own site.
+- **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
+- **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer; add the row with the page's words. `tests/data/club-places-file.test.ts`
+  says what is missing, and that the spot is in the club's state.
