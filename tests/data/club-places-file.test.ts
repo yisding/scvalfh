@@ -1,0 +1,126 @@
+/**
+ * Where the ranked clubs are (data/field-hockey/club-places.json, DESIGN §78): every club ranked this season or last, and
+ * each club of a joint squad among them, has a spot or a reason it has none, its printed place agrees with the registry's or says why not, and each spot is in the state
+ * the club is counted in, by the shapes of the map it is drawn on (public/maps/us-states.svg).
+ */
+
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
+import { RATING_AGES } from '../../src/domain/club-rating/rated-event';
+import { project } from '../../src/domain/club-rating/us-projection';
+import { US_STATE_NAMES } from '../../src/domain/club-rating/us-states';
+import { readIdentity } from '../../src/ingest/club-rating/identity';
+import { RatingFileSchema } from '../../src/ingest/club-rating/rating-schema';
+import { PLACES_FILE } from '../../src/ingest/club-rating/rankings';
+import { REPO } from '../support/helpers';
+
+const text = readFileSync(path.join(REPO, PLACES_FILE), 'utf8');
+const { clubs, unplaced } = ClubPlacesFileSchema.parse(JSON.parse(text));
+const registry = new Map(readIdentity(REPO).clubs.map((c) => [c.slug, c]));
+const stateOf = (c: (typeof clubs)[number]) => c.state ?? registry.get(c.slug)!.state;
+
+/** The clubs ranked at an age group in a season's file. */
+const ranked = (season: string) => {
+  const { ages } = RatingFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/club-rating', `${season}.json`), 'utf8')));
+  return RATING_AGES.flatMap((age) => ages[age].clubs.map((c) => c.club));
+};
+
+type Point = readonly [x: number, y: number];
+
+/** Each state's outline on the map: its rings, whose paths are straight lines between absolute points. */
+const outlines = new Map(
+  [...readFileSync(path.join(REPO, 'public/maps/us-states.svg'), 'utf8').matchAll(/<path id="([A-Z]{2})" d="([^"]+)"/g)].map(([, state, d]) => {
+    expect(d, state).toMatch(/^(?:M[\d.,L-]+Z)+$/);
+    return [state!, d!.split('Z').filter(Boolean).map((ring) => ring.slice(1).split('L').map((p) => p.split(',').map(Number) as unknown as Point))];
+  }),
+);
+
+/** Whether a point is inside a state's outline: a line from it crosses the rings an odd number of times. */
+function isInside([x, y]: Point, rings: readonly Point[][]): boolean {
+  let inside = false;
+  for (const ring of rings) {
+    ring.forEach(([ax, ay], i) => {
+      const [bx, by] = ring[(i + 1) % ring.length]!;
+      if (ay > y !== by > y && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) inside = !inside;
+    });
+  }
+  return inside;
+}
+
+describe('the clubs’ places', () => {
+  it('cover every club ranked this season or last, and each club of a joint squad ranked as one', () => {
+    const known = new Set([...clubs, ...unplaced].map((c) => c.slug));
+    const lines = [...new Set(['2025-26', '2026-27'].flatMap(ranked))];
+    const missing = lines.flatMap((slug) => [slug, ...(registry.get(slug)!.joint?.members ?? [])]).filter((slug) => !known.has(slug));
+    expect(
+      missing,
+      `add each to ${PLACES_FILE}: under "clubs" with its town as a page of its own prints it, that page's words and the town's longitude and latitude; or under "unplaced", with why no page says. Then run pnpm build-club-rating`,
+    ).toEqual([]);
+  });
+
+  it('are of clubs of the registry, whose state each has', () => {
+    for (const c of [...clubs, ...unplaced]) expect(registry.has(c.slug), c.slug).toBe(true);
+    for (const c of clubs) expect(Object.keys(US_STATE_NAMES), c.slug).toContain(stateOf(c));
+  });
+
+  it('print the registry’s region, or a note says why not; a state of their own differs from the registry’s, and says why', () => {
+    for (const c of clubs) {
+      const club = registry.get(c.slug)!;
+      if (club.region !== undefined && c.place !== club.region) expect(c.note, `${c.slug}: ${c.place}, where the registry has ${club.region}`).toBeTruthy();
+      if (c.state === undefined) continue;
+      expect(c.state, c.slug).not.toBe(club.state);
+      expect(c.note, c.slug).toBeTruthy();
+    }
+    // A club whose town the registry knows has a spot.
+    for (const { slug } of unplaced) expect(registry.get(slug)!.region ?? '', slug).not.toContain(',');
+  });
+
+  it('are a town and its state where the spot is a town’s, the state always written the same way', () => {
+    const written = new Map<string, string>();
+    for (const c of clubs.filter((x) => x.precision === 'town')) {
+      expect(c.place, c.slug).toMatch(/^[A-Z][A-Za-z.' -]+(?:, [A-Z][a-z]+ County)?, [A-Z][A-Za-z. ]+$/);
+      const state = c.place.split(', ').at(-1)!;
+      expect(written.get(state) ?? stateOf(c), `${c.slug}: ${state}`).toBe(stateOf(c));
+      written.set(state, stateOf(c)!);
+    }
+    expect(new Set(written.values()).size).toBe(written.size);
+  });
+
+  it('are an area’s words where no page gives the town to rest on: never one town, and a note says which town the spot is', () => {
+    const towns = new Set(clubs.filter((c) => c.precision === 'town').map((c) => c.place));
+    for (const c of clubs.filter((x) => x.precision === 'area')) {
+      expect(c.place, `${c.slug}: name the area, as "Carroll County, Md."`).toMatch(/\b[Cc]ount(?:y|ies)\b|\band\b|^South|^Long Island|^Hampton Roads/);
+      expect(towns.has(c.place), c.slug).toBe(false);
+      expect(c.note, c.slug).toMatch(/\bspot is\b/);
+    }
+  });
+
+  it('rest on words that name the town, or a note says what they show', () => {
+    const plain = (s: string) => s.toLowerCase().replace(/\bmt\b\.?/g, 'mount').replace(/[^a-z0-9]+/g, ' ');
+    for (const c of clubs.filter((x) => x.precision === 'town')) {
+      if (!plain(c.source.quote).includes(plain(c.place.split(',')[0]!))) expect(c.note, `${c.slug}: ${c.source.quote}`).toBeTruthy();
+    }
+  });
+
+  it('have each spot in the state the club is counted in, or off the simplified coast', () => {
+    expect(outlines.size).toBe(51);
+    const off = clubs.filter((c) => {
+      const spot = project(c.lonlat);
+      const inside = [...outlines].filter(([, rings]) => isInside(spot, rings)).map(([state]) => state);
+      expect(inside.every((s) => s === stateOf(c)), `${c.slug} (${stateOf(c)}) is drawn in ${inside.join(', ')}`).toBe(true);
+      return inside.length === 0;
+    });
+    // By a hair: a town on the water.
+    expect(off.length).toBeLessThanOrEqual(12);
+  });
+
+  it('hold no email address, phone number or link to a person’s page', () => {
+    expect(text).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
+    expect(text).not.toMatch(/\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/);
+    expect(text).not.toMatch(/\/(?:staff|coaches|roster|players?)\b/);
+  });
+});

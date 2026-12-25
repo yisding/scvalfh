@@ -12,6 +12,7 @@ import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import SectionHeader from '../../../ui/SectionHeader';
+import RankingsLink from '../RankingsLink';
 import TournamentTabs from '../TournamentTabs';
 import { NAV_LABELS } from '../../../words/nav-labels';
 import { siteClubInfo } from '../event/site-clubs';
@@ -54,6 +55,7 @@ export function NationalClubsIndexPage() {
         <TournamentTabs current="clubs" exact={false} />
       </PageHeader>
       <ClubLists current="national" />
+      <RankingsLink />
       <FindClub california={california} />
       <nav aria-label="States" data-club-browse="">
         <ul className="sx-linkrow">

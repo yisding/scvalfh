@@ -2,12 +2,13 @@
  * Builds a season's national club rating (DESIGN §52): reads the rated events' games
  * (src/domain/club-rating/rated-events.ts) and the national club registry (data/field-hockey/national-clubs.json,
  * DESIGN §56), and writes data/field-hockey/club-rating/<season>.json, every club of each age group with its rank range
- * (DESIGN §73).
+ * (DESIGN §73). For the latest season it also writes data/field-hockey/club-rankings.json, what /rankings shows (DESIGN
+ * §78), with the clubs' places on the map from data/field-hockey/club-places.json.
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
  *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing): winners,
- *                                            margins, win odds (§64.4), rank ranges (§64.3); --season for one season
+ *                                            margins, win odds (§64.4), rank ranges (§64.3, §78); --season for one season
  *   pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"
  *                                            a championship game's win chances as of the season's games (writes
  *                                            nothing)
@@ -18,14 +19,17 @@
  * team rates into the top ten (unattachedAbove).
  */
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { buildRating, checkRanges, checkRating, DEFAULT_BUILD, poolChecks, seasonPriors, type PooledCheck } from '../../src/ingest/club-rating/build';
+import { checkRanges, checkRating, DEFAULT_BUILD, poolChecks, rateSeason, seasonPriors, type PooledCheck } from '../../src/ingest/club-rating/build';
+import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { GAME_ROLES, RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { readRatedGames, REPO_ROOT, type RatedGame } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
 import { forecastGames } from '../../src/ingest/club-rating/forecast';
+import { buildRankings, PLACES_FILE, rankingsText } from '../../src/ingest/club-rating/rankings';
+import { CLUB_RANKINGS_FILE } from '../../src/store/tournaments/club-rankings';
 
 export const RATING_DIR = 'data/field-hockey/club-rating';
 
@@ -85,7 +89,10 @@ function main(argv: string[]): void {
     console.log('\nRank ranges (80%) before the first championship, against where the whole season says the clubs stood that day:');
     for (const s of seasons) {
       const c = checkRanges(games, identity, s);
-      if (c) console.log(`  ${s} before ${c.until}: ${percent(c.held)}% inside over ${c.clubs} clubs, ranges ${c.width.toFixed(1)} places wide on average, ${c.topWidth.toFixed(1)} in the top 10`);
+      if (!c) continue;
+      console.log(`  ${s} before ${c.until}: ${percent(c.held)}% inside over ${c.clubs} clubs, ranges ${c.width.toFixed(1)} places wide on average, ${c.topWidth.toFixed(1)} in the top 10`);
+      for (const [label, r] of [['overall', c.overall], ['high school ages', c.hs]] as const)
+        console.log(`    ${label.padEnd(16)} ${percent(r.held)}% inside over ${r.clubs} clubs, ranges ${r.width.toFixed(1)} places wide on average`);
     }
     return;
   }
@@ -108,7 +115,8 @@ function main(argv: string[]): void {
   if (untied.length > 0)
     console.warn(`build-club-rating: ${untied.length} team names no club or teams entry ties (rated alone): ${untied.join(', ')}`);
 
-  const rating = buildRating(games, identity, { ...DEFAULT_BUILD, draws, season: target });
+  const rated = rateSeason(games, identity, { ...DEFAULT_BUILD, draws, season: target });
+  const rating = rated.file;
   const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
   for (const age of RATING_AGES) {
     const a = rating.ages[age];
@@ -132,6 +140,18 @@ function main(argv: string[]): void {
   }
   writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
   console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
+  if (target !== latest) return;
+
+  const places = ClubPlacesFileSchema.parse(JSON.parse(readFileSync(path.join(REPO_ROOT, PLACES_FILE), 'utf8')));
+  const rankings = buildRankings(rated, games, identity, places);
+  writeFileSync(path.join(REPO_ROOT, CLUB_RANKINGS_FILE), rankingsText(rankings));
+  const { clubs, waiting, counts } = rankings;
+  console.log(
+    `wrote ${CLUB_RANKINGS_FILE}: ${clubs.length} clubs, ${counts.overall} with an overall place, ${counts.hs} at high school ages; ${waiting.length} ranked last season alone`,
+  );
+  const known = new Set([...places.clubs, ...places.unplaced].map((c) => c.slug));
+  const missing = [...clubs, ...waiting].filter((c) => !known.has(c.slug)).map((c) => c.slug);
+  if (missing.length > 0) console.warn(`build-club-rating: ${missing.join(', ')}: not in ${PLACES_FILE}, so not on the map; add each, with a spot or under \`unplaced\``);
 }
 
 main(process.argv.slice(2));

@@ -5118,24 +5118,25 @@
     {
       "slug": "sharks-select",
       "name": "Sharks Select",
-      "state": "DE",
+      "state": "MD",
       "match": [
         "sharks select"
       ],
-      "region": "Delaware",
-      "website": "https://www.delawaresharks.com/",
+      "note": "A club of its own in Maryland (\"Sharks Select FHC\"), not a second team of Delaware Sharks: its site names no Delaware club (read 2026-12-25).",
+      "region": "Rockville, Md.",
+      "website": "https://www.sharksfhc.org/",
       "evidence": [
         {
-          "url": "https://www.delawaresharks.com/contact-us",
-          "quote": "Mailing Address: Delaware Sharks PO BOX 224 Montchanin DE 19710"
+          "url": "https://www.sharksfhc.org/programs",
+          "quote": "9200 Corporate Blvd. Ste 320 Rockville, MD 20850"
         },
         {
-          "url": "https://www.delawaresharks.com/",
-          "quote": "U10 Boys Win State Championship"
+          "url": "https://www.sharksfhc.org/",
+          "quote": "Sharks Select FHC fall Club team tryouts"
         },
         {
-          "url": "https://www.delawaresharks.com/staff",
-          "quote": "Delaware Sharks FHC was founded in 2000 with the goal of providing an indoor field hockey experience, and training locally to Wilmington, Delaware for multi-sport athletes."
+          "url": "https://www.sharksfhc.org/programs",
+          "quote": "Shooting Stars Showcases"
         }
       ]
     },
@@ -5507,10 +5508,27 @@
     {
       "slug": "steel-fhc",
       "name": "Steel FHC",
+      "state": "PA",
       "match": [
         "steel fhc"
       ],
-      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\"). No page of its own was found (searched 2026-12-21), so it has no state."
+      "note": "Seen only at the 2026 Ocean City festival (\"Steel FHC\", \"Steel FHC Blue\", \"Steel FHC Cool Blue\"). Tied by its exact name to the club of steelfhc.com, whose winter schedule lists that festival on its days (read 2026-12-25); its state is from that site.",
+      "region": "Allentown, Pa.",
+      "website": "https://www.steelfhc.com/",
+      "evidence": [
+        {
+          "url": "https://www.steelfhc.com/winter-schedule",
+          "quote": "St. Luke's SportsPlex, 4636 Crackersport Rd, Allentown, PA"
+        },
+        {
+          "url": "https://www.steelfhc.com/winter-schedule",
+          "quote": "NIF Ocean City"
+        },
+        {
+          "url": "https://www.steelfhc.com/winter-schedule",
+          "quote": "Dec 19 – 20"
+        }
+      ]
     },
     {
       "slug": "strikers-fh",

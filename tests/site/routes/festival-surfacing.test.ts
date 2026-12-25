@@ -58,13 +58,15 @@ describe('the festival notice on /', () => {
 
 describe('the More sheet', () => {
   // A phone has no other row to them: its bar keeps to the season's four tabs (DESIGN §75.3).
-  it('lists the tournaments, then the clubs, once each and before History, as plain sheet rows', () => {
+  it('lists the tournaments, the clubs and the club rankings, once each and before History, as plain sheet rows', () => {
     const rows = MORE_LINKS.map((l) => l.href);
     const at = rows.indexOf('/tournaments');
-    expect(rows.slice(at, at + 3)).toEqual(['/tournaments', '/clubs', '/history/2025-26']);
-    for (const href of ['/tournaments', '/clubs']) expect(rows.filter((h) => h === href)).toHaveLength(1);
+    expect(rows.slice(at, at + 4)).toEqual(['/tournaments', '/clubs', '/rankings', '/history/2025-26']);
+    for (const href of ['/tournaments', '/clubs', '/rankings']) expect(rows.filter((h) => h === href)).toHaveLength(1);
     expect(MORE_LINKS[at]).toEqual({ href: '/tournaments', label: 'Tournaments' });
     expect(MORE_LINKS[at + 1]).toEqual({ href: '/clubs', label: 'Clubs' });
+    // DESIGN §78.
+    expect(MORE_LINKS[at + 2]).toEqual({ href: '/rankings', label: 'Club rankings' });
     // The other states' clubs are one switch away on that page, not a row of their own.
     expect(rows).not.toContain('/national-clubs');
     expect(rows.filter((h) => h.startsWith('/festival') || h.startsWith('/tournaments/'))).toEqual([]);

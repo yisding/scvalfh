@@ -81,7 +81,7 @@ describe('the win odds (§64.4)', () => {
   });
 });
 
-describe('the rank ranges (§64.3, §65)', () => {
+describe('the rank ranges (§64.3, §65, §78)', () => {
   it('hold four in five of the ranks the whole season says the clubs had that day', () => {
     for (const season of ['2024-25', '2025-26']) {
       const r = checkRanges(games, identity, season)!;
@@ -89,6 +89,12 @@ describe('the rank ranges (§64.3, §65)', () => {
       expect(r.held, season).toBeGreaterThan(0.77);
       expect(r.held, season).toBeLessThan(0.9);
       expect(r.topWidth, season).toBeLessThan(r.width);
+      // So do the places over several age groups, which /rankings says of them too: "four times in five".
+      for (const [view, over] of [['overall', r.overall], ['high school ages', r.hs]] as const) {
+        expect(over.clubs, `${season} ${view}`).toBeGreaterThan(100);
+        expect(over.held, `${season} ${view}`).toBeGreaterThan(0.77);
+        expect(over.held, `${season} ${view}`).toBeLessThan(0.9);
+      }
     }
     expect(checkRanges(games, identity, '2026-27')).toBeNull();
   });

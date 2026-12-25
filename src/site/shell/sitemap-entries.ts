@@ -26,7 +26,7 @@ import {
   jvStamp,
   scoreDayEntries,
 } from './sitemap/season-entries';
-import { nationalClubEntries, siteClubTournamentStamp, tournamentEntries } from './sitemap/tournament-entries';
+import { nationalClubEntries, rankingEntries, siteClubTournamentStamp, tournamentEntries } from './sitemap/tournament-entries';
 
 /**
  * /sitemap.xml — every route family (DESIGN §15.2).
@@ -47,6 +47,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     ...fixedPageEntries(),
     ...tournamentEntries(),
     ...nationalClubEntries(),
+    ...rankingEntries(),
     ...leagueAndTeamEntries(),
     // In the clubs' display order, so the first club page listed is the fullest one (scripts/checks/a11y-axe.mjs
     // samples it).

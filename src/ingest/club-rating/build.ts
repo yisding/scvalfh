@@ -17,7 +17,8 @@ import {
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
 import { DEFAULT_PARAMS, type RatingParams } from './params';
-import { drawRanks, quantile } from './rank-draws';
+import { clubsOutdoors, overallPlaces, overallRanksIn, type OverallView } from './overall';
+import { drawRatings, likelyPlaces, ranksIn, type AgeRatings } from './rank-draws';
 import { fitSeason, priorFrom, type ClubResult, type SeasonFit } from './fit';
 import { FORECAST_TOL, forecastGames, forecastMargins, type MarginForecast, type Odds } from './forecast';
 import { lift } from './depth';
@@ -100,7 +101,34 @@ function rankedClubs(fits: SeasonFit, resolver: Resolver, p: RatingParams): Reco
 const clubNames = (ranked: Record<RatingAge, ClubResult[]>) =>
   Object.fromEntries(RATING_AGES.map((age) => [age, new Set(ranked[age].map((c) => c.club))])) as Record<RatingAge, Set<string>>;
 
-export function buildRating(games: readonly RatedGame[], identity: RatingIdentity, options: BuildOptions): RatingFile {
+const ratingsOf = (ranked: Record<RatingAge, ClubResult[]>) =>
+  Object.fromEntries(RATING_AGES.map((age) => [age, new Map(ranked[age].map((c) => [c.club, c.rating]))])) as Record<RatingAge, Map<string, number>>;
+
+/** A season's ranked clubs' ratings as the fit has them, unrounded, best first at each age group. */
+export const seasonRatings = (games: readonly RatedGame[], resolver: Resolver, season: string, p: RatingParams = DEFAULT_PARAMS): AgeRatings =>
+  ratingsOf(rankedClubs(seasonFits(games, resolver, season, p).fits, resolver, p));
+
+/** The clubs that have played outdoors in `season` or the one before it, in games dated before `until` when given: only they have an overall place (§78). */
+export function outdoorClubs(games: readonly RatedGame[], resolver: Resolver, season: string, until?: string): Set<string> {
+  const seasons = [season, previousSeason(season)];
+  return clubsOutdoors(
+    games.filter((g) => seasons.includes(g.season) && (until === undefined || g.date < until)),
+    resolver,
+  );
+}
+
+/** A season's rating, and what its file does not keep: the ratings unrounded, and every draw of them behind the ranges. */
+export interface RatedSeason {
+  file: RatingFile;
+  params: RatingParams;
+  ratings: AgeRatings;
+  drawn: AgeRatings[];
+}
+
+export const buildRating = (games: readonly RatedGame[], identity: RatingIdentity, options: BuildOptions): RatingFile =>
+  rateSeason(games, identity, options).file;
+
+export function rateSeason(games: readonly RatedGame[], identity: RatingIdentity, options: BuildOptions): RatedSeason {
   const { season, topSize, draws, seed, params: p } = options;
   const resolver = makeResolver(identity);
   const own = games.filter((g) => g.season === season);
@@ -108,7 +136,8 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
   const { fits, priors } = seasonFits(games, resolver, season, p);
 
   const rankedOf = rankedClubs(fits, resolver, p);
-  const ranks = drawRanks(own, resolver, priors ?? NO_PRIORS, clubNames(rankedOf), draws, seed, p);
+  const drawn = [...drawRatings(own, resolver, priors ?? NO_PRIORS, clubNames(rankedOf), draws, seed, p)];
+  const ranks = ranksIn(drawn);
 
   const ages = Object.fromEntries(
     RATING_AGES.map((age) => {
@@ -130,7 +159,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           effect: round(c.effect),
           depth: round(c.depth),
           deepest: c.showings.slice(0, 2).map(({ event, teams }) => ({ event, teams })),
-          range: [quantile(r, 0.1), quantile(r, 0.9)],
+          range: likelyPlaces(r, rank),
           pTop: round(r.filter((x) => x <= topSize).length / draws),
           games: c.games,
           openGames: c.openGames,
@@ -171,7 +200,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
     }),
   ) as RatingFile['ages'];
 
-  return RatingFileSchema.parse({
+  const file = RatingFileSchema.parse({
     season,
     asOf: own.reduce((m, g) => (g.date > m ? g.date : m), own[0]!.date),
     topSize,
@@ -181,6 +210,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
     method: { ...p, draws, seed },
     ages,
   });
+  return { file, params: p, ratings: ratingsOf(rankedOf), drawn };
 }
 
 /** How often the side given a chance in a band of winning (draws apart) won. */
@@ -319,15 +349,21 @@ export function scoreForecasts(
     }));
 }
 
-export interface RangeCheck {
-  season: string;
-  /** The ranges are as of the games before this day. */
-  until: string;
+/** How honest a list's rank ranges were. */
+export interface RangeTally {
   clubs: number;
   /** The mean chance, with the whole season known, that a club's rank that day was inside its range: about 80% is honest. */
   held: number;
-  /** The mean number of places a range spans, over every ranked club and over the ten best. */
+  /** The mean number of places a range spans. */
   width: number;
+}
+
+/** The age groups' ranges together, and those of the places over several age groups (§78). */
+export interface RangeCheck extends RangeTally, Record<OverallView, RangeTally> {
+  season: string;
+  /** The ranges are as of the games before this day. */
+  until: string;
+  /** `width` over the ten best of each age group. */
   topWidth: number;
 }
 
@@ -354,31 +390,49 @@ export function checkRanges(
   const rankedThen = rankedClubs(fits, resolver, p);
   const names = clubNames(rankedThen);
   const soFar = own.filter((g) => g.date < day);
-  const then = drawRanks(soFar, resolver, priors, names, draws, DEFAULT_BUILD.seed, p);
+  const then = [...drawRatings(soFar, resolver, priors, names, draws, DEFAULT_BUILD.seed, p)];
   // A club is read as it was that day: by its championship side if that had played, else by its level and that day's depth.
-  const hindsight = drawRanks(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c) => {
-    const before = fits[c.age].clubs.get(c.club)!;
-    if (before.sides.some((s) => s.event === null)) return c.rating;
-    // Its best named team as the whole season tells it, and the depth it had shown by then.
-    return c.effect + lift(before.showings, p) + p.bestTeam * c.best + c.carried;
-  });
-  const rows = RATING_AGES.flatMap((age) =>
-    rankedThen[age].map((c, i) => {
-      const drawn = then[age].get(c.club)!;
-      const [low, high] = [quantile(drawn, 0.1), quantile(drawn, 0.9)];
-      const after = hindsight[age].get(c.club)!;
-      return { top: i < DEFAULT_BUILD.topSize, width: high - low + 1, held: after.filter((x) => x >= low && x <= high).length / after.length };
+  const hindsight = [
+    ...drawRatings(own, resolver, priors, names, draws, DEFAULT_BUILD.seed + 1, p, (c) => {
+      const before = fits[c.age].clubs.get(c.club)!;
+      if (before.sides.some((s) => s.event === null)) return c.rating;
+      // Its best named team as the whole season tells it, and the depth it had shown by then.
+      return c.effect + lift(before.showings, p) + p.bestTeam * c.best + c.carried;
     }),
+  ];
+  const [thenRanks, hindsightRanks] = [ranksIn(then), ranksIn(hindsight)];
+  const rows = RATING_AGES.flatMap((age) =>
+    rankedThen[age].map((c, i) => ({ top: i < DEFAULT_BUILD.topSize, ...rangeRow(i + 1, thenRanks[age].get(c.club)!, hindsightRanks[age].get(c.club)!) })),
   );
-  const even = () => 1;
+  const outdoors = outdoorClubs(games, resolver, season, day);
+  const over = (view: OverallView): RangeTally => {
+    const [said, after] = [then, hindsight].map((drawn) => overallRanksIn(drawn, view, outdoors)) as [Map<string, number[]>, Map<string, number[]>];
+    return tallyRanges([...overallPlaces(ratingsOf(rankedThen), view, outdoors)].map(([club, rank]) => rangeRow(rank, said.get(club)!, after.get(club)!)));
+  };
   return {
     season,
     until: day,
-    clubs: rows.length,
-    held: weighted(rows, (r) => r.held, even),
-    width: weighted(rows, (r) => r.width, even),
+    ...tallyRanges(rows),
     topWidth: weighted(rows, (r) => r.width, (r) => (r.top ? 1 : 0)),
+    overall: over('overall'),
+    hs: over('hs'),
   };
+}
+
+interface RangeRow {
+  width: number;
+  held: number;
+}
+
+/** The range a club at `rank` was given, and the share of `after`, its rank in each draw with hindsight, inside it. */
+function rangeRow(rank: number, said: readonly number[], after: readonly number[]): RangeRow {
+  const [low, high] = likelyPlaces(said, rank);
+  return { width: high - low + 1, held: after.filter((x) => x >= low && x <= high).length / after.length };
+}
+
+function tallyRanges(rows: readonly RangeRow[]): RangeTally {
+  const even = () => 1;
+  return { clubs: rows.length, held: weighted(rows, (r) => r.held, even), width: weighted(rows, (r) => r.width, even) };
 }
 
 /** The log loss of giving each side half of the decisive share, and the draw the rest. */

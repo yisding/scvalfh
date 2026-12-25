@@ -47,10 +47,11 @@ export interface MoreMenuProps {
 }
 
 /**
- * Routes the sheet's links lead to: on any of them the More tab is the lit one. /tournaments and /national-clubs are
- * listed in every build; only field hockey's has the pages (and the sheet's links to them), elsewhere they are 404s.
+ * Routes the sheet's links lead to: on any of them the More tab is the lit one. /tournaments, /national-clubs and
+ * /rankings are listed in every build; only field hockey's has the pages (and the sheet's links to them), elsewhere they
+ * are 404s.
  */
-const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs'];
+const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs', '/rankings'];
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 

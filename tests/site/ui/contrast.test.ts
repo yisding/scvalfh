@@ -9,7 +9,8 @@
  * One exclusion is asserted as a fact, not left to reviewer memory: in LIGHT mode `--sx-loss` on `--sx-surface-3`
  * is BELOW the 3:1 mark floor. Plane 3 is chrome only (the selected switch segment, disabled controls); row hover
  * is plane 2, where loss clears it. Nothing on the site puts a result mark on plane 3; if a token edit lifts the
- * pair over the floor, the exclusion (and this test) can go.
+ * pair over the floor, the exclusion (and this test) can go. The club rankings' map has one of its own (DESIGN §78):
+ * muted text never goes on the chosen state.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -211,6 +212,40 @@ describe('floors added by the 2026-11-12 refresh (DESIGN §33)', () => {
       ],
       MARK_FLOOR,
     );
+  });
+});
+
+describe('the club rankings’ map (DESIGN §78)', () => {
+  const MODES = [light, darkToggle];
+
+  it('clears AA for the text and the numbers on every ground of the map', () => {
+    for (const tokens of MODES) {
+      for (const [fg, bg] of [
+        // A club's name and a white number, over a state with a ranked club and over the chosen one.
+        ['--sx-band-text', '--sx-band-3'],
+        ['--sx-band-text', '--sx-band-land'],
+        // The current club's number, on its light disc.
+        ['--sx-band', '--sx-band-accent'],
+        // A number on a white disc.
+        ['--sx-band', '--sx-band-text'],
+      ] as const) {
+        expect(ratio(tokens, fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(AA);
+      }
+    }
+  });
+
+  it('clears 3:1 for its marks: a passed club’s dot, the ring of one not passed, the current club', () => {
+    for (const tokens of MODES) {
+      for (const mark of ['--sx-band-text', '--sx-band-muted', '--sx-band-accent']) {
+        for (const ground of ['--sx-band', '--sx-band-2', '--sx-band-3', '--sx-band-land']) {
+          expect(ratio(tokens, mark, ground), `${mark} on ${ground}`).toBeGreaterThanOrEqual(MARK_FLOOR);
+        }
+      }
+    }
+  });
+
+  it('muted text is under AA on the chosen state, so none is set there', () => {
+    for (const tokens of MODES) expect(ratio(tokens, '--sx-band-muted', '--sx-band-land')).toBeLessThan(AA);
   });
 });
 

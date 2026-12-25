@@ -1,6 +1,7 @@
-import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../catalog/sports/features';
+import { HAS_CLUB_RANKINGS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../catalog/sports/features';
 import { ARCHIVE_PATH } from '../../catalog/sports/current-season';
 import { HOME_IS_CLUB_SEASON, homeExact } from '../../catalog/sports/home';
+import { RANKINGS_PATH } from '../../domain/club-rating/rankings-path';
 import { DATA_CORRECTIONS_URL } from '../metadata/site';
 import { LEVELS_ARE_GRADES, SECOND_LEVEL } from '../words/level-words';
 import { NAV_LABELS } from '../words/nav-labels';
@@ -34,6 +35,8 @@ const CLUB_SEASON: SiteLink = { href: '/club-season', label: NAV_LABELS.clubSeas
 const TOURNAMENTS: readonly SiteLink[] = HAS_FESTIVAL ? [{ href: '/tournaments', label: NAV_LABELS.tournaments }] : [];
 /** Both lists of them: California's, and the other states' beside it (DESIGN §75.3). */
 const CLUBS: readonly SiteLink[] = HAS_NATIONAL_CLUBS ? [{ href: '/clubs', label: NAV_LABELS.clubs }] : [];
+/** Every rated club in order and on a map (DESIGN §78): field hockey's. */
+const RANKINGS: readonly SiteLink[] = HAS_CLUB_RANKINGS ? [{ href: RANKINGS_PATH, label: NAV_LABELS.rankings }] : [];
 
 /** The corrections thread, last in the More sheet and in the footer index. */
 export const REPORT_LINK: SiteLink = { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report };
@@ -86,10 +89,11 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
   JV,
   ...TOURNAMENTS,
   ...CLUBS,
+  ...RANKINGS,
   HISTORY,
   ABOUT,
   { ...REPORT_LINK, external: true },
 ];
 
 /** The footer's site index; the corrections thread follows it (Attribution.tsx). */
-export const FOOTER_LINKS: readonly SiteLink[] = [...TABS, LEADERS, JV, ...TOURNAMENTS, ...CLUBS, HISTORY, ABOUT];
+export const FOOTER_LINKS: readonly SiteLink[] = [...TABS, LEADERS, JV, ...TOURNAMENTS, ...CLUBS, ...RANKINGS, HISTORY, ABOUT];

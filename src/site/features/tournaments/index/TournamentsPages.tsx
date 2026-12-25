@@ -10,6 +10,7 @@ import SectionHeader from '../../../ui/SectionHeader';
 import { plural } from '../../../../core/words';
 import { HAS_CLUB_CALENDAR, HAS_FESTIVAL } from '../../../../catalog/sports/features';
 import { TOURNAMENTS_PATH, seriesPath } from '../../../../domain/tournaments/editions';
+import RankingsLink from '../RankingsLink';
 import TournamentTabs from '../TournamentTabs';
 import TournamentCrumbs from '../crumbs/TournamentCrumbs';
 import { buildSeriesView, buildTournamentsIndex, type EditionSummary, type SeriesRow } from './tournaments-view';
@@ -135,6 +136,7 @@ export function TournamentsIndexPage() {
           ))}
         </ul>
       </nav>
+      <RankingsLink />
 
       {view.current.length > 0 ? (
         <section aria-labelledby="current" className="sx-section">

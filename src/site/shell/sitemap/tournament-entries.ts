@@ -2,6 +2,7 @@ import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition } from '../../../d
 import { UPCOMING_EVENTS, type UpcomingEventId } from '../../../domain/tournaments/upcoming-events';
 import { isArchiveEdition } from '../../../domain/tournaments/archive-editions';
 import { type FestivalKey } from '../../../domain/tournaments/event-keys';
+import { RANKINGS_PATH } from '../../../domain/club-rating/rankings-path';
 import {
   NATIONAL_CLUBS_PATH,
   nationalClubPath,
@@ -16,13 +17,15 @@ import {
   nitqSites,
 } from '../../../store/tournaments/live-event-files';
 import { archiveDivisionParams } from '../../../store/tournaments/archive';
+import { getClubRankings } from '../../../store/tournaments/club-rankings';
 import { getNationalClubPage, getNationalOnlyPages, nationalPageOfSiteClub } from '../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../store/tournaments/national-clubs';
 import { builtEditions, builtSeries } from '../../../store/tournaments/tournaments';
 import { entry, latestOf, type SitemapEntry } from './entry';
 
 /**
- * The tournaments' and the national clubs' URLs (field hockey's, DESIGN §57 to §59); none in a build without them.
+ * The tournaments', the national clubs' and the club rankings' URLs (field hockey's, DESIGN §57 to §59, §78); none in a
+ * build without them.
  *
  * A live event's pages take its file's `fetchedAt`, which a refresh moves only when the results change
  * (festivalContentKey); its club index is built from the curated clubs file too, so it takes the later of it and that
@@ -97,4 +100,10 @@ export function nationalClubEntries(): SitemapEntry[] {
     entry(NATIONAL_CLUBS_PATH, latestOf(stamps), 'weekly', 0.5),
     ...pages.map((p, i) => entry(nationalClubPath(p.club.slug), new Date(stamps[i]!), 'weekly', 0.3)),
   ];
+}
+
+/** The club rankings: they move with the last day of play they count. */
+export function rankingEntries(): SitemapEntry[] {
+  const rankings = getClubRankings();
+  return rankings ? [entry(RANKINGS_PATH, new Date(rankings.asOf), 'weekly', 0.5)] : [];
 }

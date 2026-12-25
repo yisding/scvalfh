@@ -21,6 +21,7 @@ import { clubIndexLeagueLines, leagueClubsNote } from '../../club-season/club-le
 import { CLUB_FIND_TEAM_PATH } from '../../../shared/clubs/club-season-paths';
 import RecruitingFoot from '../../recruiting/RecruitingFoot';
 import RecruitingTabs from '../../recruiting/RecruitingTabs';
+import RankingsLink from '../../tournaments/RankingsLink';
 import TournamentTabs from '../../tournaments/TournamentTabs';
 import ClubLists from '../../tournaments/clubs/ClubLists';
 import ClubList from '../ClubList';
@@ -82,6 +83,7 @@ export function ClubsPage() {
       </PageHeader>
       {/* The region switch, as on /leaders: each club region below is one half's. */}
       {HAS_NATIONAL_CLUBS ? <ClubLists current="california" /> : view.clubCount > 0 ? <ScopeBar /> : null}
+      <RankingsLink />
       {HAS_CLUB_LEAGUE ? (
         // Volleyball's (DESIGN §46.5): the way to a team, then a jump to each area, since the list is thirteen phone
         // screens long. A branch of its own, so every other build's page carries nothing of it.

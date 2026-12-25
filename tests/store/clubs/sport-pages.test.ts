@@ -1,10 +1,10 @@
 /**
  * The pages a build other than field hockey's has and has not (src/catalog/sports/features.ts SPORT_FEATURES; DESIGN
  * §34, §35, §37, §38, §57): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none
- * has a field hockey event's pages. Soccer and basketball have neither the club calendar nor the club season's hub;
- * volleyball has both since 2026-12-06 (the NCVA's girls' events, data/volleyball/club-events.json; /club-season,
- * DESIGN §40). One set of checks for the three, each build loaded with its own SCVAL_SPORT; what the committed files
- * hold is tests/refresh/live-data.test.ts's.
+ * has a field hockey event's pages or the club rankings (§78). Soccer and basketball have neither the club calendar nor
+ * the club season's hub; volleyball has both since 2026-12-06 (the NCVA's girls' events, data/volleyball/club-events.json;
+ * /club-season, DESIGN §40). One set of checks for the three, each build loaded with its own SCVAL_SPORT; what the
+ * committed files hold is tests/refresh/live-data.test.ts's.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -81,6 +81,12 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     checker.nested('tournament series', /^tournaments\/[^/]+$/, families.tournamentSeries);
     checker.nested('tournament editions', /^tournaments\/[^/]+\/[^/]+$/, families.tournamentEditions);
     expect(fails).toEqual([]);
+  });
+
+  it('has no club rankings: the page is skipped and not expected', () => {
+    expect(m.features.HAS_CLUB_RANKINGS).toBe(false);
+    expect(m.expectations.FIXED_PAGES).not.toContain('rankings');
+    expect(m.expectations.SKIPPED_ROUTES).toContain('/rankings');
   });
 
   it('names its own sport in the commitments’ lede, and searches only areas the clubs file can name', () => {

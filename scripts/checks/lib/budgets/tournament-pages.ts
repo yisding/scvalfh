@@ -1,5 +1,6 @@
 /**
- * The budgets of the tournaments' pages (DESIGN §57, §58) and the national clubs' (§59), field hockey's build only.
+ * The budgets of the tournaments' pages (DESIGN §57, §58), the national clubs' (§59) and the club rankings (§78), field
+ * hockey's build only.
  * None has a baseline page, so each line is a multiple of `schedule`, the long list of games most of them are.
  *
  * A live event's lines are set on the larger of two builds: its file as committed, and the same file with every game
@@ -7,7 +8,7 @@
  */
 import path from 'node:path';
 
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
+import { HAS_CLUB_RANKINGS, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
 import { archiveEditionsOf } from '../../../../src/domain/tournaments/archive-editions';
 import { TOURNAMENT_EDITIONS } from '../../../../src/domain/tournaments/editions';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
@@ -51,6 +52,12 @@ const ARCHIVE = { index: 0.3, edition: 0.3, pastDivision: 0.8, rankingDivision: 
  */
 const CLUBS = { list: 0.2, club: 0.4 } as const;
 const NATIONAL_CLUBS = { index: 0.3, club: 0.4 } as const;
+
+/**
+ * Every club's row, open row included, with those ranked last season alone (DESIGN §78): it grows as clubs play their
+ * first games of the season.
+ */
+const RANKINGS = 0.7;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);
@@ -136,4 +143,5 @@ export function checkTournamentPages(report: BudgetReport): void {
   }
   if (HAS_CLUB_RESULTS && HAS_FESTIVAL) checkArchivePages(pages);
   if (HAS_NATIONAL_CLUBS) checkNationalClubPages(pages);
+  if (HAS_CLUB_RANKINGS) pages.html('/rankings', 'rankings.html', RANKINGS, 'schedule');
 }

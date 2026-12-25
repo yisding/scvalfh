@@ -146,7 +146,7 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # scripts/checks/lib/smoke-facts.ts names the fields and says what each line is.
 facts=$(node_modules/.bin/tsx scripts/checks/lib/smoke-facts.ts)
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_tournament_pages live_edition nitq_edition \
-  home_page has_hub n_national <<< "$(sed -n 1p <<< "$facts")"
+  home_page has_hub n_national has_rankings <<< "$(sed -n 1p <<< "$facts")"
 league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
@@ -229,6 +229,17 @@ else
   national_404='/national-clubs /national-clubs/nope'
 fi
 # ---- end national clubs
+# The club rankings (DESIGN §78), in the build that has them; a 404 in any other.
+if [ "$has_rankings" = 1 ]; then
+  grep -qxF /rankings <<< "$paths" || fail /sitemap.xml "does not list /rankings"
+  # The states' shapes, which the page draws from a file of their own.
+  expect /maps/us-states.svg 200 image/svg+xml ''
+  rankings_404=''
+elif grep -qE '^/rankings(/|$)' <<< "$paths"; then
+  fail /sitemap.xml "lists /rankings in a build without the page"
+else
+  rankings_404='/rankings'
+fi
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
 # `day` is no event's key (src/domain/club-season/ncva-events.ts), so the days' pages are counted apart and left out of
 # the age groups'.
@@ -470,7 +481,7 @@ for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /hi
   /tournaments/festival/2026/teams/nope /tournaments/nitq/2026-27/schedule /tournaments/sunshine-showcase/2027/clubs \
   /tournaments/cal-cup/1999 /tournaments/cal-cup/2026/nope /tournaments/cal-cup/2026/schedule /tournaments/cal-cup/2026/clubs \
   /tournaments/rcc-region-3/u14-2026/teams/x /club-results/nope /nitq/nope \
-  $national_404 \
+  $national_404 $rankings_404 \
   /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere \
   $(sed -n 's/^nope //p' <<< "$league"); do
   expect "$path" 404 text/html "$nostore"
