@@ -55,11 +55,11 @@ export function rankingsMetadata(): Metadata {
 
 const clubHref = (slug: string): string | null => (hasNationalClubPage(slug) ? clubPagePath(slug) : null);
 
-/** The page's clubs: this season's, then those ranked last season alone, which have no place in any view. */
+/** The page's clubs: this season's, without last season's places, then those ranked last season alone, which have no place in any view. */
 function pageClubs({ clubs, waiting }: ClubRankings): PageClub[] {
   const joint = new Map(getNationalClubs().clubs.flatMap((c) => (c.joint ? [[c.slug, c.joint.members]] : [])));
   return [
-    ...clubs.map((c) => ({ ...c, members: joint.get(c.slug) })),
+    ...clubs.map((c) => ({ ...c, members: joint.get(c.slug), last: undefined })),
     ...waiting.map((c) => ({ ...c, members: joint.get(c.slug), kinds: [], absent: {}, views: {} })),
   ];
 }

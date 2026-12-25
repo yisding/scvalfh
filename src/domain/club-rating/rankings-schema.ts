@@ -30,8 +30,6 @@ const ClubStandingSchema = z.strictObject({
   rank,
   /** The likely places: the middle 80% of the rating's draws, widened to hold `rank` where a percentile leaves it out. */
   range: z.tuple([rank, rank]),
-  /** Last season's rank in the same view. */
-  last: rank.nullable(),
 });
 
 const AgeStandingSchema = ClubStandingSchema.extend({
@@ -70,6 +68,8 @@ const card = {
   precision: z.enum(['town', 'area', 'state', 'none']),
   /** A joint squad's other spots (§52.2 `joint.together`): the towns of its clubs that are not `at`. */
   also: z.array(OtherSpotSchema).min(1).optional(),
+  /** Last season's rank in each view it had one in, ranked there this season or not, out of `lastCounts`. */
+  last: z.strictObject({ overall: rank.optional(), hs: rank.optional(), u14: rank.optional(), u16: rank.optional(), u19: rank.optional() }),
 };
 
 export const RankingsClubSchema = z.strictObject({
@@ -99,8 +99,6 @@ export const WaitingClubSchema = z.strictObject({
   ...card,
   /** Its games so far this season at the age group it has most at, co-ed ones left out: none, or fewer than `minGames`. */
   games: count,
-  /** Last season's ranks, out of `lastCounts`. */
-  last: z.strictObject({ overall: rank.optional(), hs: rank.optional(), u14: rank.optional(), u16: rank.optional(), u19: rank.optional() }),
   near: NearSchema.optional(),
 });
 
@@ -140,7 +138,7 @@ function checkRankings(f: z.infer<typeof ClubRankingsObject>, ctx: Ctx): void {
     if (placed.some((s) => s.range[0] > s.range[1] || s.range[1] > placed.length)) {
       issue(ctx, ['clubs'], `a range ${view} is not within 1 to ${placed.length}, lowest first`);
     }
-    const last = [...placed.map((s) => s.last), ...f.waiting.map((c) => c.last[view])].flatMap((r) => r ?? []);
+    const last = everyone.flatMap((c) => c.last[view] ?? []);
     if (new Set(last).size !== last.length || last.some((r) => r > f.lastCounts[view])) {
       issue(ctx, ['clubs'], `last season's places ${view} repeat, or pass ${f.lastCounts[view]}`);
     }

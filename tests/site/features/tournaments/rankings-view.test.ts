@@ -31,10 +31,13 @@ import {
 } from '../../../../src/site/features/tournaments/rankings/rankings-view';
 
 type Range = [number, number];
-const place = (rank: number, range: Range = [rank, rank]) => ({ rank, range, last: null });
+const place = (rank: number, range: Range = [rank, rank]) => ({ rank, range });
 const atAge = (rank: number, range: Range = [rank, rank], rating = 1.2, events = 2) => ({ ...place(rank, range), goals: rating, events });
 
-function club(slug: string, over: Partial<RankingsClub> = {}): RankingsClub {
+/** A ranked club as the page has it: without last season's places. */
+type Ranked = Omit<RankingsClub, 'last'>;
+
+function club(slug: string, over: Partial<Ranked> = {}): Ranked {
   return {
     slug,
     name: slug,
@@ -57,7 +60,7 @@ const box = [0, 0, 100, 100] as const;
 const STATES = { PA: { name: 'Pennsylvania', box, label: [50, 50] }, CA: { name: 'California', box, label: [50, 50] } } as const;
 
 /** Four ranked clubs in two states, and two without an overall place. */
-const CLUBS: RankingsClub[] = [
+const CLUBS: Ranked[] = [
   club('third', { name: 'Zebra', views: { overall: place(3, [2, 4]), u16: atAge(2), u19: atAge(1) }, absent: { u14: 'not-yet' } }),
   club('first', { name: 'Álamo Field Hockey', views: { overall: place(1), u14: atAge(1), u16: atAge(1), u19: atAge(3) } }),
   club('hawks', {

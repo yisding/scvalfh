@@ -51,9 +51,11 @@ describe('the club rankings', () => {
       expect([rankings.counts[age], rankings.lastCounts[age]]).toEqual([these.size, those.size]);
       for (const c of clubs) {
         const r = these.get(c.slug);
-        const expected = r && { rank: r.rank, range: r.range, last: those.get(c.slug)?.rank ?? null, goals: r.rating, events: r.events.length };
+        const expected = r && { rank: r.rank, range: r.range, goals: r.rating, events: r.events.length };
         expect(c.views[age], `${c.slug} ${age}`).toEqual(expected);
       }
+      // Ranked there this season or not.
+      for (const c of everyone) expect(c.last[age], `${c.slug} ${age}`).toBe(those.get(c.slug)?.rank);
     }
   });
 
@@ -142,7 +144,6 @@ describe('the club rankings', () => {
       expect(rankedIn(now).has(c.slug), c.slug).toBe(false);
       expect(c.name).toBe(registry.get(c.slug)!.name);
       expect(c, c.slug).not.toHaveProperty('views');
-      for (const age of RATING_AGES) expect(c.last[age], `${c.slug} ${age}`).toBe(rankedAt(last, age).get(c.slug)?.rank);
       expect(c.last.hs === undefined, c.slug).toBe(c.last.u16 === undefined || c.last.u19 === undefined || c.last.overall === undefined);
       const seen = RATING_AGES.flatMap((age) => now.ages[age].unranked.filter((u) => u.club === c.slug)).map((u) => u.games + u.smallGames);
       expect(c.games, c.slug).toBe(Math.max(0, ...seen));

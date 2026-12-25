@@ -19,9 +19,6 @@ import { GOALS, VIEWS, cells, goals, rankText, sentence, span, standing, tags, t
  */
 const VIEW: RankingView = 'overall';
 
-/** Last season's rank in a view: with this season's place, or a waiting club's alone. */
-const lastRank = (club: RankingsClub | WaitingClub, view: RankingView) => ('games' in club ? club.last[view] : club.views[view]?.last) ?? undefined;
-
 function ViewLine({ view, s, last }: { view: RankingView; s: PageStanding | undefined; last: number | undefined }) {
   return (
     <tr data-v={view} data-on={view === VIEW ? '' : undefined}>
@@ -58,10 +55,10 @@ function Standings({ club, views }: { club: RankingsClub | WaitingClub; views: P
           ? waits.map((view) => (
               <tr key={view} data-v={view} data-on={view === VIEW ? '' : undefined}>
                 <th scope="row">{LABEL[view]}</th>
-                <td>{lastRank(club, view)}</td>
+                <td>{club.last[view]}</td>
               </tr>
             ))
-          : VIEWS.map((view) => <ViewLine key={view} view={view} s={views[view]} last={lastRank(club, view)} />)}
+          : VIEWS.map((view) => <ViewLine key={view} view={view} s={views[view]} last={club.last[view]} />)}
       </tbody>
     </table>
   );

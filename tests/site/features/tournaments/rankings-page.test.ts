@@ -72,7 +72,7 @@ describe('the list', () => {
         expect(likely, `${r.slug} ${view}`).toBe(s ? (s.range[0] === s.range[1] ? `${s.range[0]}` : s.range.join('–')) : '');
         // Goals are an age group's alone.
         expect(goals === '', `${r.slug} ${view}`).toBe(!s || view === 'overall' || view === 'hs');
-        expect(last, `${r.slug} ${view}`).toBe(s?.last ? String(s.last) : '');
+        expect(last, `${r.slug} ${view}`).toBe(String(c.last[view as 'overall'] ?? ''));
       }
     }
   });

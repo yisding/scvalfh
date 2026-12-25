@@ -25,7 +25,7 @@ export function rankingsDescription({ championships, season }: Season, clubs: nu
 const agesWhere = (test: (age: RankingAge) => boolean) => AGES.filter(test).map((age) => LABEL[age]);
 
 /** What to know before trusting a club's numbers: only what applies, a sentence each. */
-export function notes(c: RankingsClub, { championships }: Pick<Season, 'championships'>): string[] {
+export function notes(c: Pick<RankingsClub, 'absent' | 'kinds' | 'views' | 'notes'>, { championships }: Pick<Season, 'championships'>): string[] {
   const out: string[] = [];
   const none = agesWhere((age) => c.absent[age] === 'no-games');
   if (none.length > 0) out.push(`No ${listWords(none, 'or')} games at the events counted here, this season or last.`);

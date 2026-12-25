@@ -137,11 +137,11 @@ export function buildRankings(
   const ranks = { overall: overallRanksIn(drawn, 'overall', outdoors), hs: overallRanksIn(drawn, 'hs', outdoors) };
   const over = (view: OverallView, club: string): ClubStanding | undefined => {
     const rank = now[view].get(club);
-    return rank === undefined ? undefined : { rank, range: likelyPlaces(ranks[view].get(club)!, rank), last: last[view].get(club) ?? null };
+    return rank === undefined ? undefined : { rank, range: likelyPlaces(ranks[view].get(club)!, rank) };
   };
   const at = (age: RatingAge, club: string): AgeStanding | undefined => {
     const c = file.ages[age].clubs.find((x) => x.club === club);
-    return c && { rank: c.rank, range: c.range, last: last[age].get(club) ?? null, goals: c.rating, events: c.events.length };
+    return c && { rank: c.rank, range: c.range, goals: c.rating, events: c.events.length };
   };
   const present = <T extends object>(views: T) => Object.fromEntries(Object.entries(views).filter(([, v]) => v !== undefined)) as T;
 
@@ -179,6 +179,7 @@ export function buildRankings(
       at,
       precision: spot?.precision ?? (state === null ? ('none' as const) : ('state' as const)),
       ...(also.length > 0 ? { also } : {}),
+      last: present(Object.fromEntries(RANKING_VIEWS.map((view) => [view, last[view].get(club.slug)]))),
       near: spot ? nearest(homesOf(club), everySpot) : null,
     };
   };
@@ -207,7 +208,6 @@ export function buildRankings(
     return {
       ...who,
       games: Math.max(0, ...seen.map((c) => c.games + c.smallGames)),
-      last: present(Object.fromEntries(RANKING_VIEWS.map((view) => [view, last[view].get(club.slug)]))),
       ...(near ? { near } : {}),
     };
   });
