@@ -371,7 +371,7 @@ only (scripts/bundler/fold-by-sport.ts, own-sport-data.ts). `pnpm build:cloudfla
 measured, with every sport's → with its own: soccer 2,208.1 → 2,181.6 KB (99.5 % of its line), basketball 2,575.1 → 2,551.3
 KB (98.4 %), volleyball 2,851.6 → 2,828.4 KB (94.5 %), the VAL's 1,073.9 → 1,041.4 KB (95.4 %). Soccer and basketball are
 in season and their data alone would have reached those lines, so the two moved by the rule of every move below: soccer
-+ 800 → + 1100 KB (2,181.6 KB, 87.5 % used), basketball + 1200 → + 1500 KB (2,551.4 KB, 88.2 %).
++ 800 → + 1100 KB (2,181.6 KB, 87.5 % used), basketball + 1200 → + 1500 KB (2,551.3 KB, 88.2 %).
 
 Every line moved down on 2026-12-15 ([deployment](../deployment.md#what-the-worker-ships)): the build now puts a stub in
 place of next/og once the prerender has drawn every image (scripts/bundler/worker-prerender-only.ts, about 950 KB of
