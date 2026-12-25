@@ -54,10 +54,10 @@ describe.each(REFRESHES)('what the $sport refresh must keep ($file)', ({ sport, 
   const steps = stepNames(yml);
   const at = (name: string) => steps.indexOf(name);
   /**
-   * The fetches after the snapshot's, the registry rebuild and the drift report: each may fail without costing the
+   * The fetches after the snapshot's, the registry rebuild and the reports: each may fail without costing the
    * snapshot.
    */
-  const optional = steps.filter((s) => (s.startsWith('Fetch ') && s !== 'Fetch data') || s === 'Rebuild the player registry' || s === 'Report roster drift');
+  const optional = steps.filter((s) => (s.startsWith('Fetch ') && s !== 'Fetch data') || s === 'Rebuild the player registry' || s.startsWith('Report '));
 
   it('fetches, then tests, then commits, then pushes', () => {
     const order = ['Fetch data', 'Test', 'Commit the data that changed', 'Push'].map(at);
@@ -68,12 +68,18 @@ describe.each(REFRESHES)('what the $sport refresh must keep ($file)', ({ sport, 
       expect(at(s), s).toBeLessThan(at('Commit the data that changed'));
     }
     // Everything fetched is fetched before the gate reads it.
-    for (const s of optional.filter((s) => s !== 'Report roster drift')) expect(at(s), s).toBeLessThan(at('Test'));
+    for (const s of optional.filter((s) => !s.startsWith('Report '))) expect(at(s), s).toBeLessThan(at('Test'));
   });
 
   it('never fails the run over a step that is allowed to fail, and never lets the snapshot or the gate fail quietly', () => {
     for (const s of optional) expect(stepBody(yml, s), s).toMatch(/^\s+continue-on-error: true$/m);
     for (const s of ['Fetch data', 'Test', 'Commit the data that changed', 'Push']) expect(uncommented(stepBody(yml, s)), s).not.toMatch(/continue-on-error/);
+  });
+
+  it.runIf(at('Fetch player stats') >= 0)('reports the JV players its varsity league box scores hold, from the files the gate left', () => {
+    const report = 'Report JV players in varsity league games';
+    expect(stepBody(yml, report)).toContain('run: pnpm -s squad-levels --github');
+    expect(at(report)).toBeGreaterThan(at('Test'));
   });
 
   it('passes a manual run’s inputs through env, never interpolated into a script', () => {

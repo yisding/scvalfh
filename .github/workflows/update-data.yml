@@ -240,6 +240,13 @@ jobs:
           held jv data/field-hockey/jv.json
           run
 
+      # Never fatal. A player shown on the JV squad who has played in a varsity league game may belong on the varsity one
+      # (src/domain/players/varsity-league-play.ts): a warning on the run page each, for a person to decide.
+      - name: Report JV players in varsity league games
+        continue-on-error: true
+        timeout-minutes: 5
+        run: pnpm -s squad-levels --github
+
       # One open issue per official schedule revised upstream (a stale official-revision-check
       # row) and per league frozen in this run AND the previous one, each with the published
       # reasons as its body (scripts/refresh/data-issues.ts builds them, typed and tested). Edited in place
