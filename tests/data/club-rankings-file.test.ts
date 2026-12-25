@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES, type RatingAge } from '../../src/domain/club-rating/rated-event';
 import { milesBetween, project } from '../../src/domain/club-rating/us-projection';
-import { CANADA, PROVINCE_NAMES } from '../../src/domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES } from '../../src/core/us-states';
 import { DEFAULT_BUILD, rateSeason } from '../../src/ingest/club-rating/build';
 import { readRatedGames } from '../../src/ingest/club-rating/games';
 import { readIdentity } from '../../src/ingest/club-rating/identity';

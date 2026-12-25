@@ -1,4 +1,4 @@
-import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../core/us-states';
 import type { PageState } from './rankings-view';
 
 /**

@@ -2,7 +2,7 @@ import { plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { EVERYWHERE, LABEL, at } from './map-words';
 import type { MapEvents, RankingsMap, Seen } from './rankings-map';
-import { VIEWS, cells, clubAt, columns, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
+import { VIEWS, cells, clubAt, columns, inRange, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
 
 /**
  * The list of /rankings as the reader works it (DESIGN §78): the switch of age groups, a state, one open club and the
@@ -91,6 +91,15 @@ export interface RankingsList {
   stop: () => void;
 }
 
+// Functions and not arrows: the minifier copies an arrow into every place that calls it, and this page's first script is at its limit.
+function topOf(e: Element): number {
+  return e.getBoundingClientRect().top;
+}
+/** The upper edge of the phone bar, or the screen's own. */
+function foot(): number {
+  return innerHeight - tall('.sx-tabbar');
+}
+
 export function startRankings(root: HTMLElement, page: PageRankings): RankingsList {
   const { clubs, counts, states } = page;
   const part = <T extends HTMLElement>(name: string): T => root.querySelector<T>(`[data-rk="${name}"]`)!;
@@ -104,7 +113,6 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   for (const e of root.querySelectorAll<HTMLElement>('[data-c]')) li[Number(e.dataset.c)] = e;
   const detailsOf = (i: number) => li[i]!.firstElementChild as HTMLDetailsElement;
   const summaryOf = (i: number) => detailsOf(i).firstElementChild as HTMLElement;
-  const topOf = (e: Element) => e.getBoundingClientRect().top;
 
   const wide = matchMedia('(min-width: 64rem)');
   const off = new AbortController();
@@ -121,20 +129,19 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   let shown = order(page, 'overall');
   const lists = () => [shown.ranked, shown.rest, shown.waiting];
   const listed = (): number[] => lists().flat();
-  let seen: Seen = { from: 0, to: -1, rest: false };
+  let seen: Seen;
   let map: RankingsMap | null = null;
   let moved = false;
   /** Where this code last left the page: any other place is the reader's scrolling. */
   let left = scrollY;
   let frame = 0;
 
-  /** The lower edge of what is pinned at the top of the screen, and the upper edge of the phone bar. */
+  /** The lower edge of what is pinned at the top of the screen. */
   const pinned = (): number => {
     const s = getComputedStyle(head);
     return s.position === 'sticky' ? parseFloat(s.top) + head.offsetHeight : mast();
   };
   const mast = (): number => tall('.sx-mast');
-  const foot = (): number => innerHeight - tall('.sx-tabbar');
   /** By nothing, too: that ends a smooth scroll the browser is still on. */
   const scroll = (by: number): void => {
     scrollBy({ top: Math.abs(by) < 1 ? 0 : by, behavior: 'instant' });
@@ -179,22 +186,25 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     part('noneq').textContent = q;
     const range = clubs[sel]?.views[view]?.range;
     li.forEach((e, i) => {
-      const rank = clubs[i]!.views[view]?.rank ?? 0;
       e.hidden = !on.has(i);
-      e.toggleAttribute('data-band', !!range && rank >= range[0] && rank <= range[1]);
+      e.toggleAttribute('data-band', inRange(clubs[i]!.views[view], range));
       detailsOf(i).open = i === sel;
     });
     if (sel < 0) return;
-    if (!clubs[sel]!.last) standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
+    if (!clubs[sel]!.was) standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
     for (const line of li[sel]!.querySelectorAll<HTMLElement>('tr[data-v]')) line.toggleAttribute('data-on', line.dataset.v === view);
   }
 
-  /** Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`). */
+  /**
+   * Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`), or
+   * the first while the list is still below: a phone on its side opens on the map alone.
+   */
   function look(): void {
     const low = pinned();
     const high = foot();
     // offsetTop, not the row's box: a row that is sliding counts where it is going.
     const shift = topOf(groups[0]) - groups[0].offsetTop;
+    seen = { from: 0, to: 0, rest: false };
     for (const part of [shown.ranked, shown.rest]) {
       let from = 0;
       let to = -1;
@@ -309,10 +319,13 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     else apply({ scroll: 'open' });
   }
 
-  /** Takes up an address the page did not write: Back, Forward, or a link to this page. */
+  /**
+   * Takes up an address the page did not write: Back, Forward, or a link to this page. The link ends a search too; the others
+   * do not, or going to the words below and back would.
+   */
   function follow(where: { search: string; hash: string }, move: Move): void {
     const next = readAddress(where, clubs);
-    if (next.view === view && next.state === state && next.sel === sel && !q) return;
+    if (next.view === view && next.state === state && next.sel === sel && !(q && move.quiet)) return;
     ({ view, state, sel } = next);
     q = '';
     finding = false;
@@ -375,7 +388,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     e.preventDefault();
     pick(first, 'link');
   });
-  listen(select, 'keydown', () => (typed = true));
+  listen<KeyboardEvent>(select, 'keydown', (e) => (typed = e.key !== 'Tab'));
   listen(select, 'change', () => setState(select.value));
   listen(back, 'click', () => setState(''));
   listen(findbtn, 'click', () => {
@@ -387,10 +400,11 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     // From the list, or from nowhere in particular: not from the More sheet or the header's search.
     if (e.key === 'Escape' && (root.contains(target(e)) || target(e).contains(root))) escape(e);
   });
-  // The page's own link in the More sheet or the footer: the page stays mounted, and the router writes the address.
+  // The page's own link in the More sheet or the footer: the page stays mounted, and the router writes the address. A link to
+  // some words of the page is the browser's.
   listen<MouseEvent>(document, 'click', (e) => {
     const a = target(e).closest?.('a');
-    if (a && plain(e) && a.origin === location.origin && a.pathname === path) follow(a, { scroll: 'top', quiet: true });
+    if (a && plain(e) && a.origin === location.origin && a.pathname === path && !a.hash) follow(a, { scroll: 'top', quiet: true });
   });
   listen(window, 'popstate', () => {
     if (location.pathname === path) follow(location, {});
@@ -407,11 +421,13 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   listen(window, 'scroll', soon, { passive: true });
   listen(window, 'resize', soon);
 
+  // A reader who has scrolled before this code came stays there, unless it was the browser on its way to `#c-<slug>`.
+  const brings = left < 1 || location.hash.startsWith('#c-');
   // An address of the words below stays until a change: the browser is still on its way there.
-  apply({ scroll: 'bring', quiet: location.hash.startsWith('#how') });
-  // Again a frame later: the browser may still be on its own smooth way to `#c-<slug>`.
+  apply({ scroll: brings ? 'bring' : undefined, quiet: location.hash.startsWith('#how') });
+  // Again a frame later: the browser may still be on its own smooth way.
   requestAnimationFrame(() => {
-    if (sel >= 0 && !signal.aborted) bring(sel);
+    if (brings && sel >= 0 && !signal.aborted) bring(sel);
   });
 
   return {

@@ -22,13 +22,13 @@ import {
   type WaitingClub,
 } from '../../domain/club-rating/rankings-schema';
 import { milesBetween, project } from '../../domain/club-rating/us-projection';
-import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../core/us-states';
 import type { NationalClub, NationalClubsFile } from '../../domain/tournaments/national-clubs-schema';
 import { outdoorClubs, seasonRatings, type RatedSeason } from './build';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
-import { clubsOutdoors, overallPlaces, overallRanksIn, placesOf, type OverallView } from './overall';
-import { likelyPlaces, type AgeRatings } from './rank-draws';
+import { clubsOutdoors, overallPlaces, overallRanksIn, type OverallView } from './overall';
+import { likelyPlaces, placesOf, type AgeRatings } from './rank-draws';
 
 export const PLACES_FILE = 'data/field-hockey/club-places.json';
 

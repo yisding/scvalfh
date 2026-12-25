@@ -92,7 +92,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
       id={`c-${club.slug}`}
       data-c={index}
       data-un={s ? undefined : ''}
-      data-wait={card.last ? '' : undefined}
+      data-wait={waits ? '' : undefined}
       style={s ? ({ '--a': low, '--b': high, '--p': place } as CSSProperties) : undefined}
     >
       <details name="club">
@@ -100,7 +100,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
           <span className="sx-rk-no">
             <span>{rankText(card, VIEW)}</span> <small aria-hidden="true">{s ? span(s.range) : ''}</small>
           </span>{' '}
-          <span className="sx-rk-who">
+          <span>
             <span className="sx-rk-nm">{club.name}</span>{' '}
             <span className="sx-rk-sub">
               <span>{club.place}</span>{' '}

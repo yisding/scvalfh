@@ -26,7 +26,7 @@ const CLUBS = [
   club('texas-pride', 'TX'),
   club('sf-hawks', 'CA'),
   club('roamers', null),
-  club('rush-devils', 'CA', { members: ['rush', 'vcrd'], last: { u19: 22 } }),
+  club('rush-devils', 'CA', { members: ['rush', 'vcrd'], was: { u19: 22 } }),
 ];
 const [TEXAS, HAWKS, NOWHERE, DEVILS] = [0, 1, 2, 3];
 

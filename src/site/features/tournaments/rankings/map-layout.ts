@@ -1,7 +1,8 @@
 /**
  * Where things go on the map of /rankings (DESIGN §78): the part of the country a view shows, numbers that do not cover
  * each other, names that do not cover anything. Pure geometry in two units: map units (the 975 by 610 projection) and CSS
- * pixels of the stage. The same input always gives the same answer, so a mark does not jump about while the list scrolls.
+ * pixels of the stage. The same input always gives the same answer, and a name is given the place it had while that is free, so
+ * that neither jumps about while the list scrolls.
  */
 
 /** Left, top, right, bottom. */
@@ -30,15 +31,16 @@ export interface Mark {
   spot: boolean;
 }
 
-/** The name of mark `i`: the left end of its baseline, and the box it is drawn in with a hair round it. */
+/** The name of mark `i`: the left end of its baseline, which of the places round the mark that is, and the box it is drawn in with a hair round it. */
 export interface Name {
   i: number;
+  way: number;
   x: number;
   y: number;
   box: Box;
 }
 
-const clamp = (v: number, low: number, high: number): number => Math.max(low, Math.min(high, v));
+export const clamp = (v: number, low: number, high: number): number => Math.max(low, Math.min(high, v));
 
 /** One axis of `frameOf`: the points and 9 units around them, but at least 55% of the state, and inside it. */
 function stretch(v: readonly number[], low: number, high: number): [number, number] {
@@ -118,10 +120,16 @@ export function spread(marks: readonly Mark[], [x0, y0, x1, y1]: Box, taken: rea
       m.x = clamp(m.x, x0 + m.r, x1 - m.r);
       m.y = clamp(m.y, y0 + m.r, y1 - m.r);
       for (const [left, top, right, bottom] of taken) {
-        // How far to go to be out on each side: the shortest way is taken, and the right one only where there is room.
-        const out = [m.x + m.r - left, right + 2 * m.r > x1 ? Infinity : right - m.x + m.r, m.y + m.r - top, bottom - m.y + m.r];
+        // How far to go to be out on each side: the shortest way is taken, and down unless there is room on another.
+        const wide = 2 * m.r;
+        const out = [
+          left - wide < x0 ? Infinity : m.x + m.r - left,
+          right + wide > x1 ? Infinity : right - m.x + m.r,
+          top - wide < y0 ? Infinity : m.y + m.r - top,
+          bottom - m.y + m.r,
+        ];
         const way = Math.min(...out);
-        if (way <= 0) continue;
+        if (way <= 0 || !meet([m.x - m.r, m.y - m.r, m.x + m.r, m.y + m.r], [left, top, right, bottom])) continue;
         if (way === out[0]) m.x -= way;
         else if (way === out[1]) m.x += way;
         else m.y += way === out[2] ? -way : way;
@@ -135,14 +143,13 @@ const pushed = (m: Mark): boolean => m.spot && Math.hypot(m.tx - m.x, m.ty - m.y
 
 export const meet = (a: Box, b: Box): boolean => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
-/** Whether a line passes through a box, tried at 21 points of it. */
-function through([a, b, c, d]: Line, box: Box): boolean {
-  for (let t = 0; t <= 20; t++) {
-    const x = a + ((c - a) * t) / 20;
-    const y = b + ((d - b) * t) / 20;
-    if (x > box[0] && x < box[2] && y > box[1] && y < box[3]) return true;
+/** The first of 21 points along a line that is in a box, if one is. */
+function enters([a, b, c, d]: Line, [x0, y0, x1, y1]: Box): Point | undefined {
+  for (let t = 0; t <= 1; t += 0.05) {
+    const [x, y] = [a + (c - a) * t, b + (d - b) * t];
+    if (x > x0 && x < x1 && y > y0 && y < y1) return [x, y];
   }
-  return false;
+  return undefined;
 }
 
 /** How near a line passes to a point. */
@@ -158,6 +165,11 @@ const side = ([a, b, c, d]: Line, x: number, y: number): number => Math.sign((c 
 const cross = (a: Line, b: Line): boolean =>
   side(a, b[0], b[1]) !== side(a, b[2], b[3]) && side(b, a[0], a[1]) !== side(b, a[2], a[3]);
 
+/** Where a name goes beside its mark, right and down of it (1), left and above (-1), or centred on it: the sides, then the corners. */
+const ASIDE: readonly Point[] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+/** How many ways a line goes out from a mark at each length. */
+const ROUND = 36;
+
 export interface Naming {
   marks: readonly Mark[];
   /** Those to name, the first to have its choice of places first. */
@@ -171,14 +183,15 @@ export interface Naming {
   bounds: Box;
   /** How long a line may lead a name without room out from its mark; 0 leaves the name out. */
   lead: number;
+  /** The way each name had on the last drawing of the same place. */
+  had?: ReadonlyMap<number, number>;
 }
 
 /** Names beside their marks where there is room, and the lines from pushed marks to their towns and from marks to led-out names. */
-export function placeNames({ marks, named, current, width, taken, bounds, lead }: Naming): { names: Name[]; lines: Line[] } {
+export function placeNames({ marks, named, current, width, taken, bounds, lead, had }: Naming): { names: Name[]; lines: Line[] } {
   const [x0, y0, x1, y1] = bounds;
   const names: Name[] = [];
   const lines: Line[] = [];
-  const calls: Line[] = [];
   const boxes: Box[] = [...taken, ...marks.map((m): Box => [m.x - m.r - 1, m.y - m.r - 1, m.x + m.r + 1, m.y + m.r + 1])];
   for (const m of marks) {
     if (!pushed(m)) continue;
@@ -186,56 +199,49 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
     boxes.push([m.tx - 2, m.ty - 2, m.tx + 2, m.ty + 2]);
   }
   const hit = (b: Box): boolean =>
-    b[0] < x0 + 6 || b[2] > x1 - 4 || b[1] < y0 + 4 || b[3] > y1 - 4 || boxes.some((z) => meet(b, z)) || calls.some((l) => through(l, b));
-  const put = (m: Mark, x: number, y: number, w: number, h: number): void => {
-    boxes.push([x - 3, y - 2, x + w + 3, y + h + 2]);
-    names.push({ i: m.i, x, y: y + h * 0.82, box: [x - 2, y - 1, x + w + 2, y + h + 1] });
-  };
-
-  /** Tries lines out from a mark, shortest first and leftmost first: the first that meets nothing takes the name. */
-  const leadOut = (m: Mark, w: number): void => {
-    for (let d = m.r + 14; d < lead; d += 9) {
-      for (let a = 0; a < 36; a++) {
-        const turn = Math.PI + ((a % 2 ? 1 : -1) * Math.ceil(a / 2) * Math.PI) / 18;
-        const cx = Math.cos(turn);
-        const cy = Math.sin(turn);
-        const ex = m.x + cx * d;
-        const ey = m.y + cy * d;
-        const beside = Math.abs(cx) > 0.35;
-        const x = !beside ? ex - w / 2 : cx > 0 ? ex + 3 : ex - w - 3;
-        const y = beside ? ey - 7 : cy > 0 ? ey + 1 : ey - 15;
-        const line: Line = [m.x + cx * m.r, m.y + cy * m.r, ex, ey];
-        if (hit([x - 3, y - 2, x + w + 3, y + 16])) continue;
-        if (marks.some((q) => q !== m && distance(line, q.x, q.y) < q.r + 1)) continue;
-        if (lines.some((q) => cross(q, line)) || names.some((n) => through(line, n.box))) continue;
-        calls.push(line);
-        lines.push(line);
-        put(m, x, y, w, 14);
-        return;
-      }
+    b[0] < x0 + 6 || b[2] > x1 - 4 || b[1] < y0 + 4 || b[3] > y1 - 4 || boxes.some((z) => meet(b, z)) || lines.some((l) => enters(l, b));
+  /**
+   * Puts a mark's name in one of its places, unless something is in the way there: 0 to 7 are beside it, and the rest at the
+   * end of a line out from it, the shortest first and of those the leftmost.
+   */
+  const put = (m: Mark, way: number): boolean => {
+    const large = m === current;
+    const [w, h] = [width(m.i, large), large ? 16 : 14];
+    const { r } = m;
+    // From which point the name goes to the right (1), to the left (-1) or centred, below (1), above (-1) or level, how far off.
+    let { x, y } = m;
+    let [right, down] = ASIDE[way] ?? [0, 0];
+    let [dx, dy] = [down ? r : r + 5, right ? r - 2 : r + 4];
+    let line: Line | undefined;
+    if (way >= ASIDE.length) {
+      const d = r + 14 + 9 * Math.floor((way - ASIDE.length) / ROUND);
+      if (d >= lead) return false;
+      const a = (way - ASIDE.length) % ROUND;
+      const turn = Math.PI + ((a % 2 ? 1 : -1) * Math.ceil(a / 2) * Math.PI) / (ROUND / 2);
+      const [cx, cy] = [Math.cos(turn), Math.sin(turn)];
+      line = [x + cx * r, y + cy * r, (x += cx * d), (y += cy * d)];
+      [right, down] = Math.abs(cx) > 0.35 ? [cx, 0] : [0, cy];
+      [dx, dy] = [3, 1];
     }
+    x += !right ? -w / 2 : right > 0 ? dx : -dx - w;
+    y += !down ? -h / 2 : down > 0 ? dy : -dy - h;
+    if (hit([x - 2, y - 2, x + w + 2, y + h + 2])) return false;
+    if (line) {
+      const out = line;
+      if (marks.some((q) => q !== m && distance(out, q.x, q.y) < q.r + 1) || lines.some((q) => cross(q, out)) || names.some((n) => enters(out, n.box))) return false;
+      lines.push(out);
+    }
+    boxes.push([x - 3, y - 2, x + w + 3, y + h + 2]);
+    names.push({ i: m.i, way, x, y: y + h * 0.82, box: [x - 2, y - 1, x + w + 2, y + h + 1] });
+    return true;
   };
-
-  for (const m of named) {
-    const h = m === current ? 16 : 14;
-    const w = width(m.i, m === current);
-    const { x, y, r } = m;
-    const g = r + 5;
-    // Right, left, below, above, then the four corners.
-    const spots: Point[] = [
-      [x + g, y - h / 2],
-      [x - g - w, y - h / 2],
-      [x - w / 2, y + g - 1],
-      [x - w / 2, y - g - h + 1],
-      [x + r, y + r - 2],
-      [x + r, y - r - h + 2],
-      [x - r - w, y + r - 2],
-      [x - r - w, y - r - h + 2],
-    ];
-    const free = spots.find(([sx, sy]) => !hit([sx - 2, sy - 2, sx + w + 2, sy + h + 2]));
-    if (free) put(m, free[0], free[1], w, h);
-    else leadOut(m, w);
-  }
+  const putAnywhere = (m: Mark): void => {
+    const ways = ASIDE.length + ROUND * Math.max(0, Math.ceil((lead - m.r - 14) / 9));
+    for (let way = 0; way < ways; way++) if (put(m, way)) return;
+  };
+  // The current one's comes first. Then each name that was there stays, and the others take what room is left.
+  if (current && named.includes(current)) putAnywhere(current);
+  named.filter((m) => m !== current && !put(m, had?.get(m.i) ?? Infinity)).forEach(putAnywhere);
   return { names, lines };
 }
 
@@ -243,14 +249,23 @@ export function placeNames({ marks, named, current, width, taken, bounds, lead }
 export const outside = ([left, top, right, bottom]: Box, x: number, y: number): number =>
   Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
 
-/** A line from its start as far as the first of the boxes in its way: drawn on, it would run through the words there. */
-export function stopAt([a, b, c, d]: Line, boxes: readonly Box[]): Line {
-  for (let t = 0; t < 40; t++) {
-    const [x, y] = [a + ((c - a) * t) / 40, b + ((d - b) * t) / 40];
-    if (boxes.some((box) => outside(box, x, y) === 0)) return [a, b, x, y];
-  }
-  return [a, b, c, d];
+/**
+ * How a club's dot is drawn: solid, faint, hollow (''), or not at all. `state`: one is chosen. `has`: the club has a place in
+ * the view. `stays`: without one, it still shows on the whole map: ranked last season, on the screen now, or a squad's
+ * other town. `covered`: it lies under the headline, where only a chosen state's own shows (§79).
+ */
+export function dotFace({ state, listed, has, stays, solid, covered }: Record<'state' | 'listed' | 'has' | 'stays' | 'solid' | 'covered', boolean>): 'none' | 'on' | 'dim' | '' {
+  if (covered ? !(state && listed) : !(state || has || stays)) return 'none';
+  if (solid) return 'on';
+  return !listed && (state || has) ? 'dim' : '';
 }
+
+/** A line from its start as far as the first of the boxes in its way: drawn on, it would run through the words there. */
+export const stopAt = (line: Line, boxes: readonly Box[]): Line =>
+  boxes.reduce((l, box): Line => {
+    const end = enters(l, box);
+    return end ? [l[0], l[1], ...end] : l;
+  }, line);
 
 /** The mark that a press at a point means, by its disc or its name, the nearer of them within `reach` pixels; -1 for none. */
 export function pressed(x: number, y: number, marks: readonly Pick<Mark, 'i' | 'x' | 'y' | 'r'>[], names: readonly Name[], reach: number): number {

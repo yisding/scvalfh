@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-schema';
 import { RATING_AGES } from '../../src/domain/club-rating/rated-event';
 import { project } from '../../src/domain/club-rating/us-projection';
-import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../src/domain/club-rating/us-states';
+import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../src/core/us-states';
 import { readIdentity } from '../../src/ingest/club-rating/identity';
 import { RatingFileSchema } from '../../src/ingest/club-rating/rating-schema';
 import { PLACES_FILE } from '../../src/ingest/club-rating/rankings';

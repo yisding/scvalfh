@@ -1,7 +1,7 @@
 import { monthDay } from '../../../../core/dates';
 import { listWords, ordinal, plural } from '../../../../core/words';
 import type { ClubRankings, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
-import { PROVINCE_NAMES } from '../../../../domain/club-rating/us-states';
+import { PROVINCE_NAMES } from '../../../../core/us-states';
 import { LABEL, at } from './map-words';
 import { AGES, GOALS, type PageClub, type RankingAge } from './rankings-view';
 
@@ -69,7 +69,7 @@ function numberedOnce({ championships, counts, lastCounts, minGames }: Season, w
   return `${rule} ${them} Last season’s places were among more clubs: ${lastCounts.u19} at U-19, against ${counts.u19} so far.`;
 }
 
-type Placed = Pick<PageClub, 'at' | 'state' | 'also' | 'last'>;
+type Placed = Pick<PageClub, 'at' | 'state' | 'also' | 'was'>;
 
 /** What the marks on the map are: each kind only while there is one of it. */
 function mapKey(clubs: readonly Placed[]): string {
@@ -78,7 +78,7 @@ function mapKey(clubs: readonly Placed[]): string {
   return [
     'On the map a dot is a club’s town, or the middle of the area it names.',
     unplaced.length > nowhere && 'A square is a club whose town is not known, set in the middle of its state.',
-    `An empty ring is a club without a number: further down the list, ${clubs.some((c) => c.last) ? 'with no place in it, or ranked last season and not yet in this one' : 'or with no place in it'}.`,
+    `An empty ring is a club without a number: further down the list, ${clubs.some((c) => c.was) ? 'with no place in it, or ranked last season and not yet in this one' : 'or with no place in it'}.`,
     clubs.some((c) => c.also) && 'A joint squad has one in its second town too.',
     nowhere > 0 && `${plural(nowhere, 'club is', 'clubs are')} on the list alone: no page says where ${nowhere === 1 ? 'it is' : 'they are'} from.`,
   ]
@@ -92,14 +92,14 @@ export function howToRead(season: Season, waiting: number, clubs: readonly Place
     'These are this site’s own estimates from game scores and who was played, not USA Field Hockey’s rankings.',
     'A rank is a best guess. The bar under each club runs across its likely places today. In the last two seasons, judged by later games, a club’s place was inside its bar about four times in five. The bar does not say where a club will finish. Below the first few, neighbors on the list are nearly tied.',
     `${GOALS} is how many goals a game a club is better or worse than an average team of the age group.`,
-    'Overall counts each age group the same. A club has an overall place once it is ranked at two age groups and has played outdoors this season or last. HS ages counts U-16 and U-19 alone, so a club without U-14 games stands beside the rest.',
+    'Overall counts each age group the same. A club has an overall place once it is ranked at two age groups and has played outdoors this season or last. HS ages counts U-16 and U-19 alone, so a club without U-14 games can be compared with the rest.',
     numberedOnce(season, waiting, clubs),
     mapKey(clubs),
   ];
 }
 
 /** The last of them, about the count beside a state on the map, by one state's own: a third of its clubs stand for "some". */
-export function howToCount(code: string, name: string, ranked: number): string {
+export function howToCount(name: string, ranked: number): string {
   const some = Math.max(1, Math.round(ranked / 3));
-  return `“${code} ${some}/${ranked}” means the map shows ${some} of ${name}’s ${ranked} ranked clubs solid or numbered.`;
+  return `“${some}/${ranked}” beside ${name} means the map shows ${some} of its ${ranked} ranked clubs solid or numbered.`;
 }

@@ -43,7 +43,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
               if (!c.at) return [];
               const r = (c.views[VIEW]?.rank ?? Infinity) <= TOP ? 6 : 3.5;
               return [
-                <circle key={c.slug} data-i={i} cx={c.at[0]} cy={c.at[1]} r={r} className={c.last ? 'open' : undefined} />,
+                <circle key={c.slug} data-i={i} cx={c.at[0]} cy={c.at[1]} r={r} className={c.was ? 'open' : undefined} />,
                 ...(c.also ?? []).map(({ name, at: [x, y] }) => <circle key={`${c.slug} ${name}`} data-also={i} cx={x} cy={y} r={3.5} className="open" />),
               ];
             })

@@ -48,7 +48,7 @@
 import { z } from 'zod';
 
 import { calendarDateKey, httpUrl, httpsUrl, slugId } from '../../core/schema-primitives';
-import { US_STATE_NAMES } from '../club-rating/us-states';
+import { US_STATE_NAMES } from '../../core/us-states';
 
 const text = z.string().min(1);
 

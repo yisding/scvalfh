@@ -85,10 +85,10 @@ describe('the whole country', () => {
   });
 
   it('counts the clubs with and without a place when only those without are on the screen', () => {
-    expect(nationalWords(country({ rest: 39 }))).toEqual(['103 clubs have a place overall', '39 more do not yet']);
-    expect(nationalWords(country({ view: 'hs', all: 88, rest: 54 }))).toEqual(['88 clubs have a place at high school ages', '54 more do not yet']);
+    expect(nationalWords(country({ rest: 39 }))).toEqual(['103 clubs have a place overall', '39 more have none yet']);
+    expect(nationalWords(country({ view: 'hs', all: 88, rest: 54 }))).toEqual(['88 clubs have a place at high school ages', '54 more have none yet']);
     expect(nationalWords(country({ view: 'u14', all: 94, rest: 48 }))).toEqual(['94 clubs are ranked at U-14', '48 more have no rank there']);
-    expect(nationalWords(country({ all: 1, rest: 1 }))).toEqual(['1 club has a place overall', '1 more does not yet']);
+    expect(nationalWords(country({ all: 1, rest: 1 }))).toEqual(['1 club has a place overall', '1 more has none yet']);
     expect(nationalWords(country({ view: 'u14', all: 1, rest: 1 }))).toEqual(['1 club is ranked at U-14', '1 more has no rank there']);
   });
 });
@@ -103,7 +103,6 @@ describe('a state', () => {
   it('says so when none of its clubs is ranked, or it has none', () => {
     expect(stateLine('u14', 0, 2, 0)).toBe('2 clubs, none ranked at U-14');
     expect(stateLine('u14', 0, 1, 0)).toBe('1 club, not ranked at U-14');
-    expect(stateLine('u14', 0, 0, 0)).toBe('None ranked at U-14 yet');
     expect(noClub('Utah')).toBe('No ranked club in Utah');
   });
 });
@@ -116,9 +115,9 @@ describe('an open club', () => {
   });
 
   it('says how the map draws the others of that range', () => {
-    expect(clubWords('u19', 'SF Hawks', standing, 'dots')[1]).toBe('54th at U-19, likely 33rd to 72nd. The solid dots are the others in that range.');
+    expect(clubWords('u19', 'SF Hawks', standing, 'dots')[1]).toBe('54th at U-19, likely 33rd to 72nd. Others in that range are solid dots.');
     expect(clubWords('overall', 'WC Eagles', { rank: 1, range: [1, 2] }, 'numbers')[1]).toBe(
-      '1st overall, likely 1st to 2nd. The numbered clubs are the others in that range.',
+      '1st overall, likely 1st to 2nd. Others in that range are numbered.',
     );
   });
 

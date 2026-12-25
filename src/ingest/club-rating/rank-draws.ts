@@ -12,7 +12,6 @@ import type { ClubLevel } from './fit';
 import { levelReader, solveSeason } from './fit';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
-import { placesOf } from './overall';
 import type { RatingParams } from './params';
 import { DEFAULT_PARAMS } from './params';
 import { solveNormal } from './solve-normal';
@@ -86,6 +85,12 @@ export function* drawRatings(
       RATING_AGES.map((age) => [age, new Map(drawn.filter((c) => c.age === age && rankable[age].has(c.club)).map((c) => [c.club, ratingOf(c)]))]),
     ) as Record<RatingAge, Map<string, number>>;
   }
+}
+
+/** Club → its place, 1 the best; a tie goes by slug, so a rebuild is identical. Throws on a figure that is no number, which would sort by slug unseen. */
+export function placesOf(overall: ReadonlyMap<string, number>): Map<string, number> {
+  for (const [club, figure] of overall) if (!Number.isFinite(figure)) throw new Error(`club rating: ${club} is placed by ${figure}`);
+  return new Map([...overall].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([club], i) => [club, i + 1]));
 }
 
 /** Each club's rank in each draw, per age group. */

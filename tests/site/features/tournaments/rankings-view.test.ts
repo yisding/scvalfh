@@ -167,7 +167,7 @@ describe('an open row', () => {
   it('says where the club stands in the country, then in its state', () => {
     expect(standing(bySlug('first'), 'overall', PAGE)).toEqual(['1st of 4 overall so far, most likely 1st.', '1st of 2 in Pennsylvania.']);
     expect(standing(bySlug('third'), 'overall', PAGE)).toEqual(['3rd of 4 overall so far, most likely 2nd to 4th.', '2nd of 2 in Pennsylvania.']);
-    expect(standing(bySlug('hawks'), 'overall', PAGE)[1]).toBe('The only one in California.');
+    expect(standing(bySlug('hawks'), 'overall', PAGE)[1]).toBe('The only one ranked in California.');
     expect(standing(bySlug('hawks'), 'u19', PAGE)).toEqual(['2nd of 5 at U-19 so far, most likely 2nd.', '1st of 2 in California.']);
     expect(standing(bySlug('nowhere'), 'overall', PAGE)).toEqual(['4th of 4 overall so far, most likely 4th.', '']);
   });
@@ -177,8 +177,8 @@ describe('an open row', () => {
   });
 
   it('says why a club has no place', () => {
-    expect(standing(bySlug('young'), 'overall', PAGE)).toEqual(['No overall place yet.', 'A place needs two age groups.']);
-    expect(standing(bySlug('young'), 'hs', PAGE)).toEqual(['No place at high school ages yet.', 'A place needs both U-16 and U-19.']);
+    expect(standing(bySlug('young'), 'overall', PAGE)).toEqual(['No overall place yet.', 'It takes a rank at two age groups.']);
+    expect(standing(bySlug('young'), 'hs', PAGE)).toEqual(['No place at high school ages yet.', 'It takes a rank at both U-16 and U-19.']);
     expect(standing(bySlug('young'), 'u16', PAGE)).toEqual(['Not ranked at U-16.', 'No U-16 games counted this season or last.']);
     expect(standing(bySlug('young'), 'u19', PAGE)).toEqual(['Not ranked at U-19.', '']);
   });
@@ -217,9 +217,9 @@ describe('an open row', () => {
 });
 
 describe('a club ranked last season and not yet in this one', () => {
-  const waits = (slug: string, last: PageClub['last'], over: Partial<PageClub> = {}): PageClub => ({
+  const waits = (slug: string, was: PageClub['was'], over: Partial<PageClub> = {}): PageClub => ({
     ...club(slug, { state: 'CA', place: 'Encinitas, Calif.' }),
-    last,
+    was,
     ...over,
   });
   const SQUAD = waits(
@@ -246,6 +246,11 @@ describe('a club ranked last season and not yet in this one', () => {
       const { ranked, rest } = order(page, view);
       expect([ranked, rest]).toEqual([order(PAGE, view).ranked, order(PAGE, view).rest]);
     }
+  });
+
+  it('is listed with its state in every view, so that no state of the select is empty in one', () => {
+    for (const view of VIEWS) expect(waiting(view, { state: 'CA' }).sort(), view).toEqual(['devils', 'late']);
+    expect(waiting('u14', { state: 'CA' })).toEqual(['late', 'devils']);
   });
 
   it('is found in every view, by the names of a joint squad’s clubs too, and stays listed while it is open', () => {
@@ -276,9 +281,9 @@ describe('a club ranked last season and not yet in this one', () => {
       expect(tags(SQUAD, view)).toEqual([]);
     }
     const file = { lastCounts: { overall: 154, hs: 140, u14: 149, u16: 155, u19: 164 }, minGames: 4 };
-    const stand = (over: Partial<Parameters<typeof waitingStand>[0]>) => waitingStand({ last: SQUAD.last!, games: 0, ...over }, file);
+    const stand = (over: Partial<Parameters<typeof waitingStand>[0]>) => waitingStand({ last: SQUAD.was!, games: 0, ...over }, file);
     expect(stand({})).toEqual(['Not ranked yet this season: no games yet at the events counted here.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
-    expect(stand({ last: late.last!, games: 3 })).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs at one age group.', 'Last season 52nd of 149 at U-14.']);
+    expect(stand({ last: late.was!, games: 3 })).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs at one age group.', 'Last season 52nd of 149 at U-14.']);
     // The Winter Escape's one division is open: its games rank nobody (§68.2).
     expect(stand({ uncounted: true })[0]).toBe('Not ranked yet this season: only open-division or co-ed games so far, which do not count toward the 4 it needs at one age group.');
     expect(sentence(SQUAD, 'overall')).toBe('29th last season, not ranked yet this season.');
@@ -305,9 +310,9 @@ describe('a club ranked last season and not yet in this one', () => {
 
   it('reaches the browser whole', () => {
     const got = unpack(JSON.parse(JSON.stringify(pack(page))) as ReturnType<typeof pack>);
-    expect(got.clubs[clubs.indexOf(SQUAD)]).toMatchObject({ last: SQUAD.last, also: SQUAD.also, members: SQUAD.members, views: {} });
+    expect(got.clubs[clubs.indexOf(SQUAD)]).toMatchObject({ was: SQUAD.was, also: SQUAD.also, members: SQUAD.members, views: {} });
     for (const view of VIEWS) expect(order(got, view)).toEqual(order(page, view));
-    expect(got.clubs[0]!.last).toBeUndefined();
+    expect(got.clubs[0]!.was).toBeUndefined();
   });
 });
 
@@ -363,7 +368,7 @@ describe('the words around the list', () => {
   it('explains the marks on the map: a square, a waiting club’s ring, a squad’s second and a club on none, only while there is one', () => {
     const town = { at: [1, 2] as const, state: 'PA' };
     const squad = { ...town, also: [{ name: 'Other', at: [3, 4] as const }] };
-    const waits = { ...town, last: { u14: 1 } };
+    const waits = { ...town, was: { u14: 1 } };
     const [square, nowhere] = [{ at: null, state: 'PA' }, { at: null, state: null }];
     const key = (...clubs: Parameters<typeof howToRead>[2][number][]) => howToRead(season, 0, clubs).at(-1)!;
     const dot = 'On the map a dot is a club’s town, or the middle of the area it names. An empty ring is a club without a number: further down the list,';
@@ -385,8 +390,8 @@ describe('the words around the list', () => {
   });
 
   it('explains the count beside a state by its own clubs', () => {
-    expect(howToCount('PA', 'Pennsylvania', 19)).toBe('“PA 6/19” means the map shows 6 of Pennsylvania’s 19 ranked clubs solid or numbered.');
-    expect(howToCount('PA', 'Pennsylvania', 1)).toContain('“PA 1/1”');
+    expect(howToCount('Pennsylvania', 19)).toBe('“6/19” beside Pennsylvania means the map shows 6 of its 19 ranked clubs solid or numbered.');
+    expect(howToCount('Pennsylvania', 1)).toContain('“1/1”');
   });
 });
 

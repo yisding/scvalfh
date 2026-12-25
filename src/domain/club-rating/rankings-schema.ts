@@ -16,7 +16,7 @@ import { z } from 'zod';
 import { calendarDateKey, slugId } from '../../core/schema-primitives';
 import { RATING_AGES } from './rated-event';
 import { US_MAP } from './us-projection';
-import { isHomeCode } from './us-states';
+import { isHomeCode } from '../../core/us-states';
 
 /** The page's five lists: every age group, U-16 and U-19 alone, and each age group. */
 export const RANKING_VIEWS = ['overall', 'hs', 'u14', 'u16', 'u19'] as const;

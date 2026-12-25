@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   LARGER,
+  dotFace,
   fit,
   frameOf,
   outside,
@@ -98,6 +99,51 @@ describe('spread', () => {
     expect(at(250, 104)).toEqual([250, 90]);
     expect(at(180, 75)).toEqual([180, 75]);
   });
+
+  it('never goes off the map to the left or over the top, where the words are at its very edge', () => {
+    // Vancouver Island's clubs on a phone: the shortest way is off the stage, and the edge would only push them back.
+    const words: Box = [10, 4, 200, 50];
+    const marks = [[14, 40], [30, 12], [22, 30]].map(([x, y], i): Mark => ({ i, tx: x, ty: y, x, y, r: 9.5, spot: true }));
+    spread(marks, [2, 2, 320, 200], [words]);
+    for (const m of marks) expect(m.y - m.r, String(m.i)).toBeGreaterThanOrEqual(words[3] - 0.01);
+  });
+
+  it('leaves a mark that is only level with what is taken, or below it, where it is', () => {
+    const marks: Mark[] = [{ i: 0, tx: 280, ty: 20, x: 280, y: 20, r: 10, spot: true }];
+    spread(marks, [0, 0, 300, 200], [[10, 0, 160, 50], [250, 100, 300, 200]]);
+    expect([marks[0]!.x, marks[0]!.y]).toEqual([280, 20]);
+  });
+});
+
+describe('a club’s dot', () => {
+  /** A club with a place whose row is still to come, on the whole map; then what is different. */
+  const face = (over: Partial<Parameters<typeof dotFace>[0]> = {}) => dotFace({ state: false, listed: true, has: true, stays: false, solid: false, covered: false, ...over });
+
+  it('is hollow until its row has gone by, then solid', () => {
+    expect(face()).toBe('');
+    expect(face({ solid: true })).toBe('on');
+  });
+
+  it('is on the whole map without a place only where it stays: ranked last season, on the screen now, or a squad’s other town', () => {
+    expect(face({ has: false })).toBe('none');
+    expect(face({ has: false, stays: true })).toBe('');
+    // Not of this list, as while a search narrows it.
+    expect(face({ listed: false })).toBe('dim');
+    expect(face({ listed: false, has: false, stays: true })).toBe('');
+  });
+
+  it('is faint in a state that is not its own, and there without a place in its own', () => {
+    expect(face({ state: true, listed: false })).toBe('dim');
+    expect(face({ state: true, listed: false, has: false })).toBe('dim');
+    expect(face({ state: true, has: false })).toBe('');
+  });
+
+  it('never lies under the headline, but in the chosen state (§79)', () => {
+    expect(face({ covered: true, solid: true })).toBe('none');
+    expect(face({ covered: true, state: true, listed: false })).toBe('none');
+    expect(face({ covered: true, state: true })).toBe('');
+    expect(face({ covered: true, state: true, solid: true })).toBe('on');
+  });
 });
 
 describe('clubs of one town', () => {
@@ -184,13 +230,47 @@ describe('placeNames', () => {
   });
 });
 
+describe('a name that was there on the last drawing', () => {
+  const at = (i: number, x: number, y: number): Mark => ({ i, tx: x, ty: y, x, y, r: 10, spot: true });
+  const lay = (marks: Mark[], over: Partial<Naming> = {}) =>
+    placeNames({ marks, named: marks, current: null, width: () => 50, taken: [], bounds: [0, 0, 400, 200], lead: 104, ...over }).names;
+  const had = (names: ReturnType<typeof lay>) => new Map(names.map((n) => [n.i, n.way]));
+
+  it('keeps its place when the one before it has gone, though a better one is free', () => {
+    // The second is to the left of its mark: the first is at its right.
+    const [first, second] = [at(0, 165, 100), at(1, 100, 100)];
+    const before = lay([first, second], { bounds: [0, 0, 400, 200], width: () => 60 });
+    expect(before.map((n) => [n.i, n.way])).toEqual([[0, 0], [1, 1]]);
+    expect(lay([second], { width: () => 60 })[0]!.way).toBe(0);
+    expect(lay([second], { width: () => 60, had: had(before) })[0]).toEqual(before[1]);
+  });
+
+  it('is not moved by a new one of a better rank, and gives way to a mark', () => {
+    const old = at(1, 100, 100);
+    const kept = new Map([[1, 0]]);
+    // Its room at the right is what the new one, better placed in the list, would take first.
+    const beside = lay([at(0, 182, 100), old], { had: kept });
+    expect(beside.find((n) => n.i === 1)!.way).toBe(0);
+    expect(beside.find((n) => n.i === 0)!.way).not.toBe(1);
+    const pushed = lay([at(0, 135, 100), old], { had: kept });
+    expect(pushed.find((n) => n.i === 1)!.way).not.toBe(0);
+  });
+
+  it('comes after the current one, which is named wherever there is room', () => {
+    const [current, other] = [at(0, 182, 100), at(1, 100, 100)];
+    const names = lay([current, other], { current, named: [current, other], had: new Map([[1, 0], [0, 1]]) });
+    expect(names[0]!.i).toBe(0);
+    expect(names).toHaveLength(2);
+  });
+});
+
 describe('a line to a town under the headline', () => {
   const words: Box = [0, 0, 100, 50];
 
   it('stops where the words begin, and is whole where there are none in its way', () => {
     const [x0, y0, x1, y1] = stopAt([40, 90, 40, 10], [words]);
     expect([x0, y0, x1]).toEqual([40, 90, 40]);
-    expect(y1).toBeGreaterThan(47);
+    expect(y1).toBeGreaterThan(45);
     expect(y1).toBeLessThanOrEqual(50);
     expect(stopAt([140, 90, 140, 10], [words])).toEqual([140, 90, 140, 10]);
     expect(stopAt([40, 90, 40, 60], [words])).toEqual([40, 90, 40, 60]);

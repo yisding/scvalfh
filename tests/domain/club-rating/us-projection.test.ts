@@ -46,8 +46,8 @@ describe('a town on the map', () => {
     }
   });
 
-  it('is refused outside them: an Alaskan or Hawaiian town, one north of the map, or a latitude given first', () => {
-    for (const at of [[-149.9, 61.2], [-157.9, 21.3], [-113.5, 53.5], [40.2, -75.5]] as const) expect(() => project(at), at.join(', ')).toThrow(/lower 48/);
+  it('is refused outside them: an Alaskan or Hawaiian town, one north or east of the map, or a latitude given first', () => {
+    for (const at of [[-149.9, 61.2], [-157.9, 21.3], [-113.5, 53.5], [-63.6, 44.6], [40.2, -75.5]] as const) expect(() => project(at), at.join(', ')).toThrow(/lower 48/);
   });
 });
 

@@ -25,7 +25,7 @@ import { z } from 'zod';
 import { calendarDateKey, httpsUrl, slugId } from '../../core/schema-primitives';
 import { ClubEvidenceSchema } from '../tournaments/national-clubs-schema';
 import { onMap } from './us-projection';
-import { isHomeCode } from './us-states';
+import { isHomeCode } from '../../core/us-states';
 
 const text = z.string().min(1);
 

@@ -91,7 +91,7 @@ describe('the rankings file', () => {
 
   it('is refused, and says what to add, for a spot whose province or state nobody gave', () => {
     const games = lastSeason('golf');
-    const { state: _, ...noProvince } = VANCOUVER as ReturnType<typeof spot> & { state: string };
+    const noProvince = { ...VANCOUVER, state: undefined };
     expect(() => made({ clubs: [registered('golf', { state: 'Canada' })], spots: [noProvince], games })).toThrow(/golf is in Canada: its row in .*club-places\.json needs the postal code of its state or province/);
     expect(() => made({ clubs: [registered('golf', { state: 'Canada' })], spots: [{ ...VANCOUVER, state: 'ZZ' }], games })).toThrow(/not the postal code/);
     expect(() => made({ clubs: [registered('golf', { state: 'BC' })], games })).toThrow(/a club in a province of Canada has/);

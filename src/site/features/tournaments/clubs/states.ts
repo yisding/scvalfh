@@ -1,4 +1,4 @@
-import { US_STATE_NAMES } from '../../../../domain/club-rating/us-states';
+import { US_STATE_NAMES } from '../../../../core/us-states';
 
 /**
  * A state's name for the national club pages' headings (DESIGN §59): 'PA' → 'Pennsylvania'. The registry keeps the code USA
