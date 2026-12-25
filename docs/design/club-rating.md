@@ -1,4 +1,4 @@
-# Design: the national club rating (§50-§53, §55, §56, §60-§73, §76)
+# Design: the national club rating (§50-§53, §55, §56, §60-§73, §76, §78)
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 
@@ -164,8 +164,9 @@ half its players by Thanksgiving, by rule. Before August 1, 2024 ages were read 
 
 ### 51.8 Decisions for the owner
 
-1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page). *Open: §52
-   builds the rating and its file, no page.*
+1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page). *Decided
+   2026-12-25: this season's is shown now, at /rankings (§78), marked provisional until a championship has been
+   played.*
 2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs. *Decided
    2026-12-19 (§52.2): a joint squad whose clubs play together a lot is ranked as one line, its clubs' own teams
    counted as its sides.*
@@ -177,8 +178,8 @@ half its players by Thanksgiving, by rule. Before August 1, 2024 ages were read 
 Owner asks, 2026-12-19: "Let's build the club identity file and the rating code. Let's rate clubs on a per age group
 basis. I think top 10 plus rank ranges makes sense for now." And on joint squads: "Can you see how often they play
 together? If it's a lot we can rank the joint team instead of the individual teams." This builds §51's design as
-scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
-the Sunshine Showcase (52.6).
+scripts and data; **no page shows it** (*since 2026-12-25 one does, §51.8 item 1*), and the season it rates today is
+provisional until the Sunshine Showcase (52.6).
 
 - `data/field-hockey/club-rating/club-identity.json` (gone): the club identity file (52.1), contract `src/ingest/club-rating/rating-schema.ts`.
   Since 2026-12-20 it is part of the national club registry, `data/field-hockey/national-clubs.json`, contract
@@ -234,7 +235,7 @@ Counted on every rated game (2025-26 and 2026-27 so far):
 | Alpha/Empower (Alpha Hockey + Empower FHA) | U-14 | 10 (Shooting Star 2026, Sunshine 2026) | Alpha 4 (Region 7), Empower 5 (Shooting Star 2025) |
 | | U-16 | 10 (Shooting Star 2025) | Alpha 5 (Shooting Star 2026), Empower 5 (Region 7) |
 | | U-19 | 16 (Shooting Star 2025, Sunshine 2026) | Alpha 9 (Region 7, Shooting Star 2026) |
-| Elevate/SURGE | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
+| Elevate/SURGE (*Electric Surge's, 2026-12-25: below*) | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
 
 - **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart. **Ranked as one line**, RUSH's and
   VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
@@ -246,6 +247,11 @@ Counted on every rated game (2025-26 and 2026-27 so far):
   U-16 and at U-19) and at Meadowbrook in 2025 (5-2) and 2026 (3-0). Those are read as games between two teams of one club. Whether
   either pair should be ranked apart is the owner's to say; nothing was changed.
 - **Elevate/SURGE** is one team at one event, and no page says which SURGE: its own line, both parents ranked apart.
+  *Since 2026-12-25 it is Electric Surge's: the owner says which SURGE, and gives a post (it is linked in the registry
+  and was not read, as Instagram's robots.txt refuses programs). Elevate keeps its own teams. The team's five games are
+  now Electric Surge's, which in 2026-27 is ranked at U-14 (26th, likely 16th to 46th), where it was not, is 17th at U-16
+  from 19th and 18th at U-19 from 23rd, and is 21st overall from 17th, as a U-14 rank now counts in it (§78). No other club's
+  rank moved by more than one, but Hammers' at U-14, 73rd from 75th. 2025-26 is unchanged.*
 
 Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
 
@@ -316,6 +322,9 @@ rebuilt here: USA Field Hockey's table is not in the repo).
   and 3–1–1, and the second is its best side so far. The file shows each listed club's sides, so such a case can be
   read, never edited away.
 - So `2026-27.json` is built, tested and marked `championships: false`; it is not for publishing.
+  *Overtaken 2026-12-25: told of this section, the owner chose to publish it now, marked provisional. While
+  `championships` is false /rankings says so under its title ("Provisional: no championship has been played yet."), and
+  gives each rank its likely range (§78). The two reasons above still hold.*
 
 **After Sunshine 2027** (January 22–24): capture it into the archive (`fetch-past-results`, a new entry beside
 `sunshine-showcase-2026` in `src/ingest/tournament-captures/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
@@ -493,7 +502,7 @@ never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 2
 Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20; now `national-clubs.json`, §56), most by the clubs' existing prefixes. New:
 
 - **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
-  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
+  "… U16 Pipeline"; never Electric Surge's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
   Sistas with Stix. None is in USA Field Hockey's December 2026 rankings, so none has a state.
 - **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own (*Sun Field Hockey,
   §62*). Shooting Star's
@@ -931,7 +940,7 @@ Field Hockey's December 2026 rankings; the rating printed them bare and flagged 
   abbreviation, its 2021 team name "CFHC U16 Kilimanjaro", its festival gold), not Centercourt, which enters by name.
   *Since 2026-12-25 two of the eight have one (DATA-SOURCES §1.16o): Steel FHC is Pennsylvania's, by its own site, and
   DragonRunners is Dragon Runners of Moorpark, Calif., the owner says, with a page at `/clubs/dragonrunners`. United FHC, Lions Cub Club
-  and Team Chesapeake, later without one, have theirs too.*
+  and Team Chesapeake, later without one, have theirs too. Elevate/SURGE is no club of its own any more (§52.2).*
 
 ## 64. The national club rating: more teams tied, indoor depth, honest ranges, win odds (2026-12-22)
 
@@ -1982,3 +1991,205 @@ This constant was moved after looking, on the two Novembers that first chose it.
   next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
   .015 (-1.6): too little for a rule only one past summer uses.
 - **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.
+
+## 78. The club rankings on a page and a map: /rankings (2026-12-25)
+
+Owner ask, 2026-12-25: put this rating on a page, with an overall ranking beside the age groups' that minds the clubs for high school players only and
+the clubs seen only indoors, and the clubs on a map. It answers §51.8's first question. Told that §52.6 holds this season's rating until the Sunshine
+Showcase, the owner chose to publish it now, marked provisional. It wins over §51.8 and §52.6 on that, over §33 on the band, motion and touch sizes
+(78.9), and over §75.3 on the More sheet and the footer (78.1).
+
+### 78.1 The page
+
+`/rankings`, "Club rankings", in field hockey's build alone (`HAS_CLUB_RANKINGS`, `src/catalog/sports/features.ts`); in the others it is a 404 that
+nothing links to.
+
+- **One list, five views**: Overall, HS ages (U-16 and U-19), U-14, U-16 and U-19. Each is a rank among the country's clubs. The last three print
+  the goals the season's file has; the first two print the club's rank at each age group instead, and no goals, since their figure starts from another
+  zero (78.2).
+- **One row a club**: its rank, name, town and state, then the view's figures. The rule under the row is a scale from first to last, thick where the
+  club could really stand and marked at its rank, so that the range is seen before the number is believed. It opens on a sentence for each thing to
+  know: where it stands in the country and in its state, why it has no place, what its numbers rest on, a table of every view with last season's rank,
+  the nearest ranked club and its page.
+- **On 2026-12-25** it lists 193 clubs: 141 ranked at an age group this season, 103 of them overall and 88 at high school ages, and 52 ranked last
+  season alone (78.5). U-14 ranks 94, U-16 104 and U-19 119, from games through December 20.
+- **Provisional**: while the season's file has `championships: false`, the line under the title says "Provisional: no championship has been played
+  yet."
+- **It is linked** from the More sheet and the footer, straight after Clubs, and by a line of text at the head of `/clubs`, `/national-clubs` and
+  `/tournaments` (`src/site/features/tournaments/RankingsLink.tsx`). It is not a fourth tab, which §75.3 found no room for on a phone, nor in the
+  header, which is full.
+- **The method** is on `/about#club-rankings` alone (§33), in words whose numbers a test holds to the code.
+
+### 78.2 An overall place
+
+`src/ingest/club-rating/overall.ts`, run by `pnpm build-club-rating` on ratings that are not rounded:
+
+1. **A yardstick**: the clubs ranked at every age group of the view, 70 now. Each age group is measured against the same clubs, whoever else is ranked
+   there.
+2. **A club's standing at an age group**: its rating less the yardstick's average there, over the yardstick's spread there.
+3. **Its overall figure**: the plain average of its standings, times the average of the spreads. An age group it is not ranked at is left out: neither
+   guessed nor held against it. A tie goes by slug.
+
+The figure orders the list and is neither printed nor stored. HS ages is the same over U-16 and U-19.
+
+**Who has one**: a club ranked at two age groups or more (at both, for HS ages) that has played a game outdoors this season or last. Indoor events,
+the National Indoor Festivals and co-ed divisions are not outdoor games; 7v7 ones are. Of the 103, 70 are ranked at all three ages, 18 at U-16 and
+U-19, 8 at U-14 and U-16 and 7 at U-14 and U-19. Of the 38 without, 35 are ranked at one age group, and three have played only indoors: Capital
+District Stampede, Majestx and Steel FHC. A club that has played only indoors keeps its age-group ranks, and is labelled.
+
+**A club for high school players only** is what the owner asked to have in mind. Fourteen ranked clubs have no U-14 game in either season. HS ages
+puts everyone on their terms. The page says only "No U-14 games": six of the fourteen had one in an earlier season, so games cannot say that a club is
+high school only.
+
+### 78.3 What chose it
+
+Measured on 2026-12-25 on the committed games, by scripts that are not kept.
+
+**Predicting later games cannot choose among averages.** An overall figure was asked for the winners of later games in nine cases: each season from
+the one before it, three times, and the rest of a season from six dates within one. Every plain average of the ages picks as many winners as the next;
+every figure that leans on one age group, or marks a club down for a missing one, picks fewer.
+
+| Overall as | Winners | R² of the margin |
+|---|---|---|
+| **Standings among the clubs ranked at every age (chosen)** | 64.5% | .154 |
+| Standings among all the clubs of each age group | 64.6% | .154 |
+| The plain average of the goals | 64.5% | .154 |
+| The average rank, as a share of the age group's clubs | 64.6% | .139 |
+| A missing age counted as an average club's | 63.6% | .141 |
+| The best age group alone | 64.0% | .149 |
+| U-19 first, the others where it is missing | 62.7% | .125 |
+| The program's own effect (§53.3) | 56.7% | .058 |
+
+So the choice is by what a reader would call fair:
+
+- **Not the plain average of goals**: the yardstick's clubs are spread 1.74 goals apart at U-16 and 1.52 at U-19, and its averages are 1.85 and 1.32
+  at U-16 and U-14. A plain average would let the wider age group count for more, and lift a club for having no U-14 rank.
+- **Not standings among all the clubs of each age group**: the field differs from one to the next (94, 104 and 119 clubs), so the same club would
+  stand higher where more weak ones enter.
+- **Every age group the same.** Of ten other weightings the best, U-14 counted twice, raises the pooled R² of later games from .113 to .115. U-19
+  counted twice lowers it to .109, and leaving U-14 out, to .099.
+- **Two age groups, not one.** With two of its three age groups hidden, a club moves 15 places on average in 2025-26 (10 this season); with one
+  hidden, 8 (5). And in later U-16 and U-19 games clubs ranked at U-19 alone did 1.06 ± 0.22 goals a game worse than an overall figure from that one
+  rating said (315 games, 26 clubs).
+- **No mark against a club without U-14.** Clubs ranked at U-16 and U-19 do as their overall figure says, 0.09 ± 0.13 goals a game better (2,417
+  games). Those at U-14 and U-16 do 0.40 ± 0.14 better, and those at U-14 and U-19 0.81 ± 0.23 worse, on 303 games of 17 clubs: watched, not
+  corrected.
+- **A game outdoors.** Clubs that had played only indoors so far in a season did 0.68 ± 0.33 goals a game worse outdoors than their rating says (150
+  games, 22 clubs), and 0.99 ± 0.39 worse if they had none the season before either (80 games, 10 clubs). Everyone else's ratings were right to within
+  a tenth of a goal.
+- **Last season does not fill in for an age group not yet played.** For clubs with two age groups by December, the figure without the third agreed
+  with their season's end as well as one with last season's level put in its place: .883 against .858 in 2024-25, .846 against .850 in 2025-26.
+
+### 78.4 Likely places
+
+A range is the middle 80% of the club's places over the 1,000 draws the age groups' ranges come from (§64.3, §65), a draw's three age groups together
+and the yardstick worked out afresh in each. It is widened to hold the rank where a percentile leaves that out. It is 22 places wide on average
+overall, 7 in the top ten; at HS ages 20 and 8, at U-14 28 and 10, at U-16 26 and 8, at U-19 31 and 13.
+
+**Are they honest?** By §65.2's test, a range as it stood before a season's championships against where the whole season says the club stood that day
+(`pnpm build-club-rating --check`):
+
+| Ranges as of | Age groups | Overall | HS ages |
+|---|---|---|---|
+| 2025-04-26 | 81.4% of 403 | 81.3% of 130 | 81.1% of 114 |
+| 2026-04-04 | 81.0% of 414 | 81.0% of 136 | 81.8% of 126 |
+
+So the page says "about four times in five", and the test fails if Overall or HS ages leaves 77% to 90%. As §65.2 says, this is where a club stands
+today, not where it will finish: a range knows nothing of players who stayed home, or of the side a club has yet to send to a championship.
+
+### 78.5 Clubs without a number
+
+- **Ranked last season and at no age group yet this season** (52, none of which has played a game yet; 14 are California's): they stay on the page and
+  on the map, after the ranked clubs, under "Ranked last season, not yet this season". They have last season's places in words and never a number, a
+  range or a part in a count. The owner asked it of RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in
+  California, who first play on January 15. It is a rule for the whole country and not an exception for them: a club that plays its first event in
+  January has not gone away. A state's headline names such a club when last season it stood above every club of the state ranked now.
+- **RUSH, VCRD and RUSH Devils are one entry**, as the rating has them (§52.2): "RUSH Devils", at two spots, Encinitas, where USA Field Hockey
+  registers it, and Moorpark, VCRD's town. Either spot opens it, a dashed line joins them, and RUSH, VCRD, Ventura, Red Devils, `?club=rush` and
+  `?club=vcrd` all find it. It is counted once, in the state it is registered in. When it has a number, that is drawn at Encinitas alone.
+  Alpha/Empower is the other squad ranked as one: Ellicott City, Md., and Newark, Del.
+- **Elevate/SURGE is Electric Surge's** (§52.2), whose overall place went from 17th to 21st as its U-14 came to count.
+
+### 78.6 Where the clubs are
+
+`data/field-hockey/club-places.json`, by hand; its rules are in `src/domain/club-rating/club-places-schema.ts` and
+`tests/data/club-places-file.test.ts` holds it to them.
+
+- **Every club ranked this season or last is in it**, and each club of a joint squad: 195 with a spot, 174 at a town and 21 in an area, and two
+  without. A newly ranked club fails the test until it is added, and `pnpm build-club-rating` names it.
+- **A spot rests on a page and its words**, the club's own page before another's. `place` is the registry's `region`, or a note says why not. Where
+  the page names a county or several towns the entry is an area, says so in words, and its spot is a town in it.
+- **It is a town's middle, from the Census Bureau's Gazetteer** (DATA-SOURCES §1.16p), never the pin of USA Field Hockey's club finder: its robots.txt
+  keeps programs out, and a pin may be someone's home.
+- **A state of its own** only where the club is not in the state USA Field Hockey registers it in: Metro HC (Md.), NorthEast Elite (Mass.), Peak FH
+  (N.H.) and Rise Up (N.C.).
+- **Seven towns rest on the owner's word**, given on 2026-12-25, as no page that could be read names one: Beastie (Owings Mills, Md.), Dragon Runners,
+  Kings and LA Tigers (Moorpark, Calif.), Oklahoma Field Hockey Club (Oklahoma City), Owego (Owego, N.Y.) and Rise Up (Waxhaw, N.C.). Each says so
+  (`source.owner`), and whether the post it came with was read. A page that names a town replaces it.
+- **Banana Devils and Bearcats** are in the list and not on the map: no page says where they are from, and the owner settled that they stay so.
+
+### 78.7 The map
+
+- **The land** is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
+  page. A town is put on it by `src/domain/club-rating/us-projection.ts`, the projection the shapes were drawn with. No map library, no tiles, no
+  request to another site.
+- **It follows the list.** The clubs whose rows are on the screen are numbered discs, those passed solid dots, those to come hollow, so scrolling
+  fills the country in, best first. A ring without a number is a club with no place in the view, one of 78.5's, or a squad's second town. A square
+  would be a club whose town is not known, in the middle of its state; there is none now.
+- **Marks keep clear of each other.** They are pushed apart, with a line back to the town where one is far from it, and three clubs or more of one
+  town stand in a ring round it: Moorpark has five. Names go where they cover nothing, or are left out. A dot's size says nothing: the Northeast is
+  too crowded to compare sizes in.
+- **A state** fills the map when it is pressed or chosen, with every club named where there is room and its neighbors' as hollow dots. Its clubs keep
+  their national ranks.
+- **Beside the sea, a button for each state from Maine to Virginia**, too small to press as shapes, with the clubs it has in the view counted ("PA
+  6/19": 6 of 19 are solid or numbered); on a phone, the seven with the most. California has its own, over Nevada.
+- **An open club** puts its likely places on the map too: the clubs it could really stand among are marked.
+
+### 78.8 What a press does
+
+- **The view, the state, the open club and the search** are the page's whole state. The address holds the first three
+  (`?age=u16&state=CA&club=sf-hawks`), so a club can be sent to someone or kept as a bookmark; nothing is kept on the device. `#c-<slug>` opens a club
+  too.
+- **Changing the view keeps the open club where it is on the screen**, and the rows slide to their new places round it.
+- **Pressing a club on the map** opens its row, and opening a row picks out its mark. With a finger only the numbered discs are pressed; a dot there
+  is its state. Escape goes back a step: the search, the club, the state.
+- **Under 1024 pixels** the switch, the map and the list's head stay at the top as the list goes by. The map closes while Find a club is open, so that
+  what is found is above the keyboard, and on a window too low for it, it scrolls away.
+- **The headline on the map is spoken after a press only**, never as the page scrolls.
+- **Without JavaScript** the page is whole: the overall list, every row's open part, and the map with every club. On paper it is the list.
+
+### 78.9 What §33 did not allow
+
+- **The band** (`--sx-band`) also holds this page's map: the title, the switch and the country are one navy field. One color is new, `--sx-band-land`
+  (`#3d4f75` in both themes), the state chosen or pointed at. Only white text is put on it, at 7 to 1 or more.
+- **Three things move**, all under `prefers-reduced-motion: no-preference`: the map glides between the country and a state (620 ms), rows slide when
+  the view changes (460 ms), and the marks change place or size as the list scrolls (200 ms). Each shows where something went; without them a reader
+  has to find a club again after each press.
+- **The states' buttons are 26 pixels high**, under this site's 44. It is above WCAG 2.2's 24; twelve at 44 would be taller than the coast they stand
+  beside; and the State select beside the search does the same at 44 (40 from 1024 pixels, where the page is laid out for a mouse).
+
+### 78.10 Left out, and why
+
+- **Climb arrows and a column of last season's ranks.** A range is 22 places wide on average, so an arrow would mostly report noise. Last season is in
+  the open row.
+- **A comparison of two clubs, win odds, weights to set, filters, a region's view, a legend.** Each was a control for a question a family does not ask
+  first. The marks are explained once, under "How to read it".
+- **Goals for Overall and HS ages.** Their zero is another than the age groups', so the two would look comparable and not be.
+- **A state colored by its number of clubs.** It says where clubs are many, not good.
+- **A correction for clubs whose committed U-19 players stay home at Thanksgiving.** The owner's word was to leave it without evidence from other
+  years, and the page claims nothing about it.
+- **A rank on each club's own page, a page a club for its rankings, ranks over time.** Not in this change; the first is worth doing next.
+
+### 78.11 Files and gates
+
+- **Data**: `data/field-hockey/club-rankings.json` (80 KB, a line a club; `src/domain/club-rating/rankings-schema.ts`), written by
+  `pnpm build-club-rating` beside the latest season's file, since the overall ranges are read from the same draws and no file keeps those.
+  `src/store/tournaments/club-rankings.ts` reads it when the site is built, so the Worker holds none of it.
+- **The page**: `src/site/features/tournaments/rankings/`. `RankingsPage.tsx` writes every row and the still map; `rankings-list.ts` is the first
+  script, and `rankings-map.ts` is loaded after the page is drawn.
+- **Tests**: `tests/ingest/club-rating/overall.test.ts` (the formula), `tests/data/club-rankings-file.test.ts` (the file against the seasons' files),
+  `tests/data/club-places-file.test.ts`, `tests/domain/club-rating/us-projection.test.ts`, `tests/site/features/tournaments/rankings-page.test.ts`
+  with `rankings-view.test.ts` and `rankings-list.test.ts` beside it, and `tests/site/features/about/club-rankings-section.test.ts`.
+- **Weight**: 104 KB of HTML, gzipped, and 13 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
+- **After an event is captured**: `pnpm build-club-rating`, then a spot in `club-places.json` for each club it names, then the build again. The
+  Sunshine Showcase does not end the word "Provisional"; the first regional championship does.

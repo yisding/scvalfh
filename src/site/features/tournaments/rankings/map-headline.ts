@@ -1,6 +1,7 @@
 import { ordinal, plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { at, places } from './map-words';
+import { AGES, type PageRankings } from './rankings-view';
 
 /**
  * What the map on /rankings says (DESIGN §78): a headline and one line under it, for the country, a state and the open
@@ -57,6 +58,24 @@ export function stateLine(view: RankingView, ranked: number, rest: number, best:
   if (ranked === 0) return `${plural(rest, 'club')}, ${rest === 1 ? 'not' : 'none'} ranked ${at(view)}`;
   return `${plural(ranked, 'club')} ranked ${at(view)}, ${ranked === 1 ? '' : 'best '}${ordinal(best)}`;
 }
+
+/**
+ * A state's best waiting club, after its line, when last season it stood above where every club of the state ranked now
+ * does: at the view's own place, or overall by its best age group beside theirs. '' when none did.
+ */
+export function bestWaiting({ clubs }: Pick<PageRankings, 'clubs'>, view: RankingView, state: string): string {
+  const home = clubs.filter((c) => c.state === state);
+  const over = view === 'overall' ? AGES : [view];
+  const now = Math.min(...home.flatMap((c) => over.flatMap((v) => c.views[v]?.rank ?? [])));
+  const [best] = home
+    .flatMap((c) => over.flatMap((v) => (c.last?.[v] ? [{ c, v, rank: c.last[v] }] : [])))
+    .sort((a, b) => a.rank - b.rank);
+  if (!best || best.rank >= now) return '';
+  return `${best.c.name}, ${ordinal(best.rank)} ${at(best.v)} last season, have ${best.c.games ? 'too few games' : 'not played'} yet.`;
+}
+
+/** What a state's button in the tally adds to its name, for a screen reader: ', 19 clubs ranked'. */
+export const tallyWords = (ranked: number): string => `, ${ranked === 0 ? 'no club' : plural(ranked, 'club')} ranked`;
 
 /** A state that has no club of the list. */
 export const noClub = (state: string): string => `No ranked club in ${state}`;

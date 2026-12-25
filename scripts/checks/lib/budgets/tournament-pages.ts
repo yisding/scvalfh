@@ -57,7 +57,7 @@ const NATIONAL_CLUBS = { index: 0.3, club: 0.4 } as const;
  * Every club's row, open row included, with those ranked last season alone (DESIGN §78): it grows as clubs play their
  * first games of the season.
  */
-const RANKINGS = 0.7;
+const RANKINGS = 1;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);

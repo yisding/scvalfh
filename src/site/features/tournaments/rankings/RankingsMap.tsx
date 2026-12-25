@@ -1,6 +1,7 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { tallyWords, type PageRankings } from './rankings-view';
+import { tallyWords } from './map-headline';
+import type { PageRankings } from './rankings-view';
 
 /**
  * The map on /rankings' band (DESIGN §78): the states, a dot for every club whose town or area is known, and the shell of

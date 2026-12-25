@@ -8,14 +8,12 @@
 import { describe, expect, it } from 'vitest';
 
 import type { RankingView, RankingsClub } from '../../../../src/domain/club-rating/rankings-schema';
-import { howToCount, howToRead, listedOnce, metaLine, notes, rankingsDescription } from '../../../../src/site/features/tournaments/rankings/rankings-notes';
+import { bestWaiting, tallyWords } from '../../../../src/site/features/tournaments/rankings/map-headline';
+import { howToCount, howToRead, listedOnce, metaLine, notes, rankingsDescription, waitingStand } from '../../../../src/site/features/tournaments/rankings/rankings-notes';
 import {
-  bestWaiting,
   cells,
   clubAt,
-  columnHead,
   columns,
-  figure,
   goals,
   order,
   pack,
@@ -25,7 +23,6 @@ import {
   span,
   standing,
   tags,
-  tallyWords,
   track,
   unpack,
   VIEWS,
@@ -77,8 +74,6 @@ const CLUBS: RankingsClub[] = [
 const PAGE: PageRankings = {
   clubs: CLUBS,
   counts: { overall: 4, hs: 0, u14: 4, u16: 3, u19: 5 },
-  lastCounts: { overall: 154, hs: 140, u14: 149, u16: 155, u19: 164 },
-  minGames: 4,
   championships: false,
   states: STATES,
 };
@@ -115,11 +110,11 @@ describe('the order of a view', () => {
 
 describe('a row', () => {
   it('has the ranks of the view’s age groups, or an age group’s goals', () => {
-    expect(VIEWS.map((v) => columns(v).map(columnHead))).toEqual([['U-14', 'U-16', 'U-19'], ['U-16', 'U-19'], ['Goals'], ['Goals'], ['Goals']]);
+    expect(VIEWS.map(columns)).toEqual([['U-14', 'U-16', 'U-19'], ['U-16', 'U-19'], ['Goals'], ['Goals'], ['Goals']]);
     const third = bySlug('third');
-    expect(columns('overall').map((c) => figure(third, 'overall', c))).toEqual([null, '2', '1']);
-    expect(figure(third, 'u19', 'goals')).toBe('+1.2');
-    expect(figure(third, 'u14', 'goals')).toBeNull();
+    expect(cells(third, 'overall')).toEqual([null, '2', '1']);
+    expect(cells(third, 'u19')).toEqual(['+1.2']);
+    expect(cells(third, 'u14')).toEqual([null]);
     expect([rankText(third, 'overall'), rankText(third, 'u14')]).toEqual(['3', '—']);
   });
 
@@ -227,7 +222,7 @@ describe('a club ranked last season and not yet in this one', () => {
     { overall: 29, hs: 34, u16: 39, u19: 22 },
     { name: 'RUSH Devils', find: ['VCRD', 'Ventura County Red Devils'], also: [{ name: 'VCRD', at: [76, 355] }], members: ['rush', 'vcrd'] },
   );
-  const clubs = [
+  const clubs: PageClub[] = [
     ...CLUBS,
     waits('late', { u14: 52 }, { name: 'Hayward', games: 3 }),
     SQUAD,
@@ -273,9 +268,10 @@ describe('a club ranked last season and not yet in this one', () => {
     for (const view of VIEWS) {
       expect(rankText(SQUAD, view)).toBe('—');
       expect(tags(SQUAD, view)).toEqual([]);
-      expect(standing(SQUAD, view, page)).toEqual(['Not ranked yet this season: no games so far.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
     }
-    expect(standing(late, 'overall', page)).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs.', 'Last season 52nd of 149 at U-14.']);
+    const file = { lastCounts: { overall: 154, hs: 140, u14: 149, u16: 155, u19: 164 }, minGames: 4 };
+    expect(waitingStand(SQUAD, file)).toEqual(['Not ranked yet this season: no games so far.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
+    expect(waitingStand(late, file)).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs.', 'Last season 52nd of 149 at U-14.']);
     expect(sentence(SQUAD, 'overall')).toBe('29th last season, not ranked yet this season.');
     // The others' figures are a cell a column.
     expect(cells(bySlug('third'), 'overall')).toEqual([null, '2', '1']);
@@ -336,7 +332,7 @@ describe('the words around the list', () => {
   });
 
   it('says who is ranked, and counts the clubs still without a number from the file', () => {
-    const ranked = (waiting: number, over: Partial<typeof season> = {}) => howToRead({ ...season, ...over }, waiting)[4];
+    const ranked = (waiting: number, over: Partial<typeof season> = {}) => howToRead({ ...season, ...over }, waiting, [])[4];
     const rule = 'A club is ranked once it has played 4 games at one age group this season.';
     const longer = 'Last season’s places were among more clubs: 164 at U-19, against 119 so far.';
     expect(ranked(52)).toBe(`${rule} The 52 ranked last season and not yet in this one are at the end of the list, without a number. ${longer}`);
@@ -346,6 +342,20 @@ describe('the words around the list', () => {
     expect(ranked(9, { championships: true, counts: { ...season.counts, u19: 160 } })).toBe(`${rule} The 9 ranked last season and not yet in this one are at the end of the list, without a number.`);
     expect(ranked(9, { championships: true })).toContain(longer);
     expect(listedOnce(season)).toBe('A club is listed once it has played 4 games at one age group, this season or last.');
+  });
+
+  it('explains the marks on the map: a square, and a club on none, only while there is one', () => {
+    const town = { at: [1, 2] as const, state: 'PA' };
+    const [square, nowhere] = [{ at: null, state: 'PA' }, { at: null, state: null }];
+    const key = (...clubs: Parameters<typeof howToRead>[2][number][]) => howToRead(season, 0, clubs).at(-1)!;
+    expect(key(town)).toBe(
+      'On the map a dot is a club’s town, or the middle of the area it names. An empty ring is a club without a number: further down the list, with no place in it, or ranked last season and not yet in this one. A joint squad has one in its second town too.',
+    );
+    expect(key(town, square)).toContain(' A square is a club whose town is not known, set in the middle of its state. ');
+    expect(key(square)).not.toContain('on the list alone');
+    expect(key(town, nowhere)).toMatch(/ 1 club is on the list alone: no page says where it is from\.$/);
+    expect(key(nowhere, nowhere)).toMatch(/ 2 clubs are on the list alone: no page says where they are from\.$/);
+    expect(key(nowhere)).not.toContain('A square');
   });
 
   it('explains the count beside a state by its own clubs', () => {
@@ -364,7 +374,7 @@ describe('what the browser gets', () => {
         expect(standing(c, view, got)).toEqual(standing(CLUBS[i]!, view, PAGE));
         expect(sentence(c, view)).toBe(sentence(CLUBS[i]!, view));
         expect(tags(c, view)).toEqual(tags(CLUBS[i]!, view));
-        expect(columns(view).map((column) => figure(c, view, column))).toEqual(columns(view).map((column) => figure(CLUBS[i]!, view, column)));
+        expect(cells(c, view)).toEqual(cells(CLUBS[i]!, view));
       });
     }
     expect(got.clubs.map((c) => [c.slug, c.name, c.short, c.state, c.place, c.at])).toEqual(CLUBS.map((c) => [c.slug, c.name, c.short, c.state, c.place, c.at]));

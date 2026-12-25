@@ -11,6 +11,10 @@
  *
  * `state` is only there when it is not the registry's, which follows USA Field Hockey's rankings.
  *
+ * `source` is the page that says where the club is, and its words. Where no page read says it, it is the owner's word: the
+ * day it was given (`owner`), with the address the owner gave for it, if any (`link`, without a query string), and a
+ * `note` that says so and whether the address was read. It gives way to a page that names a town.
+ *
  * A spot is from a published town, never from the pin of USA Field Hockey's club finder: its robots.txt keeps programs out,
  * and a pin may be someone's home. No quote, link or note holds a person's name.
  */
@@ -23,6 +27,12 @@ import { inLower48 } from './us-projection';
 
 const text = z.string().min(1);
 
+/** A town that rests on the owner's word: no page read says it. */
+const OwnerWordSchema = z.strictObject({
+  owner: calendarDateKey,
+  link: httpsUrl.refine((url) => !/[?#]/.test(url), 'an address without its query string').optional(),
+});
+
 export const ClubPlaceSchema = z.strictObject({
   slug: slugId,
   place: text,
@@ -30,8 +40,7 @@ export const ClubPlaceSchema = z.strictObject({
   /** Longitude, then latitude. */
   lonlat: z.tuple([z.number(), z.number()]).refine(inLower48, 'not in the lower 48 states: longitude first, west negative'),
   precision: z.enum(['town', 'area']),
-  /** The page that says so, and its words. */
-  source: ClubEvidenceSchema,
+  source: z.union([ClubEvidenceSchema.strict(), OwnerWordSchema]),
   note: text.optional(),
 });
 
@@ -49,6 +58,9 @@ export const ClubPlacesFileSchema = z
       if (seen.has(slug)) ctx.addIssue({ code: 'custom', path: ['clubs'], message: `${slug} is listed twice` });
       seen.add(slug);
     }
+    f.clubs.forEach((c, i) => {
+      if ('owner' in c.source && !c.note) ctx.addIssue({ code: 'custom', path: ['clubs', i, 'note'], message: `${c.slug} rests on the owner's word: a note says so` });
+    });
   });
 
 export type ClubPlace = z.infer<typeof ClubPlaceSchema>;

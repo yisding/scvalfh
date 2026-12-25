@@ -1,8 +1,8 @@
 import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { clubWords, nationalWords, noClub, stateLine, type MapWords } from './map-headline';
+import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
 import { LARGER, fit, frameOf, placeNames, spread, type Box, type Line, type Mark, type View } from './map-layout';
-import { bestWaiting, cells, sentence, tallyWords, type PageRankings } from './rankings-view';
+import { cells, sentence, type PageRankings } from './rankings-view';
 
 /**
  * The map of /rankings once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
@@ -12,7 +12,10 @@ import { bestWaiting, cells, sentence, tallyWords, type PageRankings } from './r
  * row and its mark that light each other. Every height is the stylesheet's: this reads the stage it finds.
  */
 
-/** The rows on the screen: the first and the last, as places in `ranked`, or in `rest` where none of `ranked` is there. */
+/**
+ * The rows on the screen: the first and the last, as places in `ranked`, or in `rest` where none of `ranked` is there. With
+ * none on the screen, `to` is the last that went by and `from` the one after it.
+ */
 export interface Seen {
   from: number;
   to: number;
@@ -192,6 +195,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   function draw(now: MapState, glide: boolean): void {
     const { ranked, rest, waiting, sel, seen, state } = now;
     const desk = wide.matches;
+    /** Room for names on the country: a phone has not. */
+    const roomy = W >= 600;
     const place = (i: number) => clubs[i]!.views[now.view];
     const order = new Map(ranked.map((i, j) => [i, j]));
     const listed = new Set([...ranked, ...rest, ...waiting]);
@@ -202,11 +207,23 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     };
     /** Passed by the scroll, or on the screen. */
     const reached = (i: number): boolean => seen.rest || (order.get(i) ?? Infinity) <= seen.to;
-    const current = hover >= 0 ? hover : sel >= 0 ? sel : desk || state || seen.rest ? -1 : (ranked[seen.from] ?? -1);
+    const current = hover >= 0 ? hover : sel >= 0 ? sel : roomy || state || seen.rest ? -1 : (ranked[seen.from] ?? -1);
     const others = range ? ranked.filter(within).length : 0;
-    const numbers = others <= (desk ? 20 : 9);
-    /** Without a place, and on the screen. */
-    const rings = new Set(!state && seen.rest ? rest.slice(seen.from, seen.to + 1) : []);
+    const numbers = others <= (roomy ? 20 : 9);
+    /** Without a place, and on the screen, or found. */
+    const rings = new Set(now.searching && listed.size <= 20 ? [...rest, ...waiting] : !state && seen.rest ? rest.slice(seen.from, seen.to + 1) : []);
+
+    // The words first: marks and names keep clear of them.
+    const words = wordsOf(now, range && desk && !state && others > 1 ? (numbers ? 'numbers' : 'dots') : null);
+    say(big, words[0]);
+    say(hint, words[1]);
+    const o = stage.getBoundingClientRect();
+    const taken: Box[] = [back, big, hint].filter((e) => !e.hidden && e.textContent).map((e) => {
+      const text = document.createRange();
+      text.selectNodeContents(e);
+      const b = text.getBoundingClientRect();
+      return [b.left - o.left - 6, b.top - o.top - 4, b.right - o.left + 8, b.bottom - o.top + 4];
+    });
 
     const discs: DrawnMark[] = [];
     for (const m of marks) {
@@ -222,38 +239,29 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       }
       // A squad's other town may be off the map of its state.
       const inState = !other || (m.tx > 0 && m.tx < W && m.ty > 0 && m.ty < H);
-      const inCountry = i === current || i === sel || (!other && (rings.has(i) || (has && (range ? solid && numbers : inView))));
+      const inCountry = i === current || i === sel || rings.has(i) || (has && (range ? solid && numbers : inView));
       m.on = m.at !== undefined && listed.has(i) && (state ? inState : inCountry);
       m.r = (state ? 10.5 : desk ? 11 : 9.5) + (!has ? -3 : place(i)!.rank > 99 ? 1.5 : 0);
       if (m.on) discs.push(m);
       if (m.dot) {
         const size = state ? 4 : desk ? (solid ? 4 : 3) : solid ? 2.75 : 2.25;
         // In the country a club without a place shows only with its row; one ranked last season, and a squad's other town, always.
-        const none = !state && !has && !other && !clubs[i]!.last && !rings.has(i);
+        // In a state no neighbour's lies under the words.
+        const none = state ? !listed.has(i) && taken.some(([l, t, r, b]) => m.tx > l && m.tx < r && m.ty > t && m.ty < b) : !has && !other && !clubs[i]!.last && !rings.has(i);
         face(m.dot, none ? 'none' : solid ? 'on' : (state ? !listed.has(i) : has && j === undefined) && 'dim');
         m.dot.style.transform = `translate(${m.tx}px,${m.ty}px) scale(${size})`;
       }
       say(m.g.lastElementChild!, has ? String(place(i)!.rank) : '');
     }
 
-    // The words first: marks and names keep clear of them.
-    const words = wordsOf(now, range && desk && !state && others > 1 ? (numbers ? 'numbers' : 'dots') : null);
-    say(big, words[0]);
-    say(hint, words[1]);
-    const o = stage.getBoundingClientRect();
-    const taken: Box[] = [back, big, hint].filter((e) => !e.hidden && e.textContent).map((e) => {
-      const text = document.createRange();
-      text.selectNodeContents(e);
-      const b = text.getBoundingClientRect();
-      return [b.left - o.left - 6, b.top - o.top - 4, b.right - o.left + 8, b.bottom - o.top + 4];
-    });
-
     const tight = W < 760;
     const right = state ? W - 6 : tight ? W - 66 : W - 8;
     /** Whose name has the first choice of room: by rank, then last season's best, then the rest. */
     const turn = new Map([...ranked, ...waiting, ...rest].map((i, n) => [i, n]));
     discs.sort((a, b) => turn.get(a.club)! - turn.get(b.club)! || a.i - b.i);
-    spread(discs, [2, state ? 8 : 2, state || tight ? right : view.x + COUNTRY[2] * view.k + 40, H - 2], state || tight ? taken : [...taken, [W - NAMES, shelf, W, H]]);
+    // Any of them may be the larger one, where it stands.
+    const bounds: Box = [2 + LARGER, (state ? 8 : 2) + LARGER, (state || tight ? right : view.x + COUNTRY[2] * view.k + 40) - LARGER, H - 2 - LARGER];
+    spread(discs, bounds, state || tight ? taken : [...taken, [W - NAMES - LARGER, shelf - LARGER, W, H]]);
     // Only now, or every mark near it would move under the pointer.
     if (current >= 0) marks[current]!.r += LARGER;
     for (const m of marks) {
@@ -270,9 +278,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     }
     const first = current >= 0 && marks[current]!.on ? marks[current]! : null;
     // The country on a phone names one club at most, and none when one is open: the headline names it.
-    const one = !desk && !state;
+    const one = !roomy && !state;
     const named = one ? (first && sel < 0 ? [first] : []) : first ? [first, ...discs.filter((m) => m !== first)] : discs;
-    const { names, lines } = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: desk ? 104 : state ? 56 : 0 });
+    const { names, lines } = placeNames({ marks: discs, named, current: first, width, taken, bounds: [0, 0, right, H], lead: roomy ? 104 : state ? 56 : 0 });
     const draws = (all: readonly Line[], name: string) => all.map(([x1, y1, x2, y2]) => svgOf('line', { x1, y1, x2, y2, class: name }));
     // A joint squad's towns, joined.
     const joint = discs.filter((m) => m.i >= clubs.length && marks[m.club]!.on).map((m): Line => [marks[m.club]!.x, marks[m.club]!.y, m.x, m.y]);
@@ -315,7 +323,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (note) return [note, ''];
     if (sel >= 0) {
       const c = clubs[sel]!;
-      if (c.last) return [c.name, wide.matches ? sentence(c, v).slice(0, -1) : cells(c, v)[0]!];
+      if (c.last) return [c.name, wide.matches ? sentence(c, v).slice(0, -1) : `${cells(c, v)[0]}, not yet this one`];
       return clubWords(v, c.name, c.views[v] ?? null, others);
     }
     if (state) return [name(state), [line(state), bestWaiting(page, v, state)].filter(Boolean).join('. ')];

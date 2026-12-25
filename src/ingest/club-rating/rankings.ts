@@ -1,10 +1,9 @@
 /**
  * What /rankings shows of a season's rating (DESIGN §78): every club ranked at an age group, with its place in each of the
  * page's lists this season and last, where it is, and the age groups it is not in; and the clubs ranked last season alone,
- * with where they stood. Pure: from the rating as built, its
- * draws, the games, the registry (data/field-hockey/national-clubs.json) and the clubs' places
- * (data/field-hockey/club-places.json). `pnpm build-club-rating` writes it, one club a line, to
- * data/field-hockey/club-rankings.json beside the latest season's file.
+ * with where they stood. Pure: from the rating as built, its draws, the games, the registry
+ * (data/field-hockey/national-clubs.json) and the clubs' places (data/field-hockey/club-places.json). `pnpm
+ * build-club-rating` writes it, one club a line, to data/field-hockey/club-rankings.json beside the latest season's file.
  */
 
 import { compareNames } from '../../core/name-order';

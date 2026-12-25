@@ -1,8 +1,9 @@
 /**
  * The Zod contract of data/field-hockey/club-rankings.json (DESIGN §78): what /rankings shows of the latest season's club
  * rating, one line a club, with each club's place overall, at high school ages and at each age group, and where it is on
- * the map; and the clubs ranked last season that are not yet ranked in this one (`waiting`). Written by `pnpm build-club-rating` alone, beside that season's rating file (src/ingest/club-rating/rankings.ts),
- * because the overall ranges are read from the same draws as the age groups' and no file keeps the draws. Read by
+ * the map; and the clubs ranked last season that are not yet ranked in this one (`waiting`). Written by `pnpm
+ * build-club-rating` alone, beside that season's rating file (src/ingest/club-rating/rankings.ts), because the overall
+ * ranges are read from the same draws as the age groups' and no file keeps the draws. Read by
  * src/store/tournaments/club-rankings.ts.
  *
  * A place is a rank among the clubs that have one in the view, 1 the best, with no gap and no tie. An overall place has no

@@ -19,7 +19,7 @@ import RankingsControls from './RankingsControls';
 import RankingsMap from './RankingsMap';
 import { LABEL } from './map-words';
 import { howToCount, howToRead, listedOnce, metaLine, rankingsDescription } from './rankings-notes';
-import { VIEWS, WAITING_HEADING, columnHead, columns, order, pack, restHeading, type PageClub, type PageRankings } from './rankings-view';
+import { VIEWS, WAITING_HEADING, columns, order, pack, restHeading, type PageClub, type PageRankings } from './rankings-view';
 import { US_STATES } from './us-states';
 
 /**
@@ -131,7 +131,7 @@ function ListHead({ clubs }: { clubs: readonly PageClub[] }) {
           </svg>
         </button>{' '}
         <span className="sx-rk-co" data-rk="cols" aria-hidden="true">
-          {columns(VIEW).flatMap((column, i) => [i > 0 ? ' ' : null, <span key={column}>{columnHead(column)}</span>])}
+          {columns(VIEW).flatMap((head, i) => [i > 0 ? ' ' : null, <span key={head}>{head}</span>])}
         </span>
       </div>
     </div>
@@ -148,14 +148,13 @@ export function RankingsPage() {
   const file = HAS_CLUB_RANKINGS ? getClubRankings() : null;
   if (!file) notFound();
   const clubs = pageClubs(file);
-  const { counts, lastCounts, minGames, championships } = file;
-  const page: PageRankings = { clubs, counts, lastCounts, minGames, championships, states: US_STATES };
+  const page: PageRankings = { clubs, counts: file.counts, championships: file.championships, states: US_STATES };
   const { ranked, rest, waiting } = order(page, VIEW);
   const listed = [...file.clubs, ...file.waiting];
   const bySlug = new Map(file.clubs.map((c) => [c.slug, c]));
   const row = (i: number) => {
     const club = listed[i]!;
-    return <RankingRow key={club.slug} club={club} index={i} page={page} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!)} />;
+    return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!)} />;
   };
   const [counted, until, provisional] = metaLine(file);
   const inPennsylvania = clubs.filter((c) => c.state === 'PA' && c.views[VIEW]).length;
@@ -206,7 +205,7 @@ export function RankingsPage() {
         <section className="sx-rk-about" aria-labelledby="how-to-read">
           <h2 id="how-to-read">How to read it</h2>
           <div className="sx-prose">
-            {howToRead(file, file.waiting.length).map((p, i, all) => (
+            {howToRead(file, file.waiting.length, clubs).map((p, i, all) => (
               <p key={p}>
                 {p}
                 {/* The count beside a state is on the map only where the browser's code draws it. */}
@@ -214,7 +213,7 @@ export function RankingsPage() {
               </p>
             ))}
             <p>
-              <Link href="/about#club-rankings" prefetch={false}>
+              <Link href="/about#club-rankings" prefetch={false} className="sx-action">
                 How the rankings are worked out
               </Link>
             </p>

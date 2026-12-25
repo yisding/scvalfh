@@ -16,8 +16,8 @@ import { PINNED_TEAM_KEY } from '../prefs/pinned-team-script';
  * not hold, the corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it, the
  * long Updated text.
  *
- * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on
- * Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
+ * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on a press on the row of
+ * the page itself, on Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
  *
  * It imports nothing but React, next and the prefs controls: the links, the names and the stamp
  * arrive as props from the server bar (tests/architecture/client-boundary.test.ts).
@@ -182,6 +182,8 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
                   href={link.href}
                   prefetch={false}
                   aria-current={moreRowCurrent(pathname, link)}
+                  // The page the reader is on: the route does not change, so nothing else would close the sheet.
+                  onClick={pathname === link.href ? () => close() : undefined}
                 >
                   {link.label}
                 </Link>

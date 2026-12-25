@@ -3,9 +3,9 @@ import type { CSSProperties } from 'react';
 
 import { monthDay } from '../../../../core/dates';
 import { EM_DASH, plural } from '../../../../core/words';
-import type { RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
+import type { ClubRankings, RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { LABEL } from './map-words';
-import { notes } from './rankings-notes';
+import { notes, waitingStand } from './rankings-notes';
 import { VIEWS, cells, goals, rankText, sentence, span, standing, tags, track, type PageRankings, type PageStanding } from './rankings-view';
 
 /**
@@ -38,6 +38,7 @@ export interface RankingRowProps {
   /** Its place in the page's clubs, by which the browser's code knows it. */
   index: number;
   page: PageRankings;
+  file: Pick<ClubRankings, 'lastCounts' | 'minGames'>;
   /** Its page's address, or null for a club without one. */
   href: string | null;
   /** The ranked club nearest to it. */
@@ -48,11 +49,11 @@ export interface RankingRowProps {
   next: { name: string; href: string; start: string } | null;
 }
 
-export function RankingRow({ club, index, page, href, near, jointOf, next }: RankingRowProps) {
+export function RankingRow({ club, index, page, file, href, near, jointOf, next }: RankingRowProps) {
   const card = page.clubs[index]!;
   const s = card.views[VIEW];
   const [low, high, place] = s ? track(s, page.counts[VIEW]) : [];
-  const [stand, more] = standing(card, VIEW, page);
+  const [stand, more] = card.last ? waitingStand(card, file) : standing(card, VIEW, page);
   const know = 'games' in club ? [] : notes(club, page);
   return (
     <li

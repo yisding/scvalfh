@@ -2,7 +2,7 @@ import { EM_DASH, plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { LABEL, at } from './map-words';
 import type { MapEvents, RankingsMap, Seen } from './rankings-map';
-import { VIEWS, cells, clubAt, columnHead, columns, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
+import { VIEWS, cells, clubAt, columns, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
 
 /**
  * The list of /rankings as the reader works it (DESIGN §78): the switch of age groups, a state, one open club and the
@@ -63,8 +63,7 @@ interface Move {
 }
 
 /** Shown: not hidden, nor inside a closed row. */
-const shows = (e: Element): boolean =>
-  e.getClientRects().length > 0 && (e.closest('details')?.open !== false || e.closest('summary') !== null);
+const shows = (e: Element): boolean => e.getClientRects().length > 0 && !e.matches('details:not([open]) > :not(summary) *');
 /** A press that stays in this tab. */
 const plain = (e: MouseEvent): boolean => !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
@@ -135,8 +134,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   /** The words and figures of every row for the view. */
   function paint(): void {
     root.dataset.view = view;
-    const cols = columns(view);
-    spans(part('cols'), cols.map(columnHead));
+    spans(part('cols'), columns(view));
     clubs.forEach((c, i) => {
       const e = li[i]!;
       const s = c.views[view];
@@ -159,7 +157,6 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     shown = order(page, view, { state, q, sel });
     const now = [shown.ranked, shown.rest, shown.waiting];
     const on = new Set(listed());
-    li.forEach((e, i) => (e.hidden = !on.has(i)));
     if (before !== now.join('|')) {
       groups.forEach((group, n) => group.append(...now[n]!.map((i) => li[i]!)));
       // A moved row loses the focus.
@@ -172,40 +169,34 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     part('noneq').textContent = q;
     const range = clubs[sel]?.views[view]?.range;
     li.forEach((e, i) => {
-      const rank = clubs[i]!.views[view]?.rank;
-      e.toggleAttribute('data-band', range !== undefined && rank !== undefined && rank >= range[0] && rank <= range[1]);
-      if (detailsOf(i).open !== (i === sel)) detailsOf(i).open = i === sel;
+      const rank = clubs[i]!.views[view]?.rank ?? 0;
+      e.hidden = !on.has(i);
+      e.toggleAttribute('data-band', !!range && rank >= range[0] && rank <= range[1]);
+      detailsOf(i).open = i === sel;
     });
     if (sel < 0) return;
-    standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
+    if (!clubs[sel]!.last) standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
     for (const line of li[sel]!.querySelectorAll<HTMLElement>('tr[data-v]')) line.toggleAttribute('data-on', line.dataset.v === view);
   }
   const placed = (into: Element): number[] => [...into.children].flatMap((e) => ((e as HTMLElement).hidden ? [] : [Number((e as HTMLElement).dataset.c)]));
 
-  /** Reads which rows are on the screen, by the middle of each; past the clubs of this season the last answer stands. */
+  /** Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`). */
   function look(): void {
     const low = pinned();
     const high = foot();
     // offsetTop, not the row's box: a row that is sliding counts where it is going.
     const shift = topOf(groups[0]) - groups[0].offsetTop;
-    const on = (of: readonly number[]): [number, number] => {
-      let from = -1;
+    for (const part of [shown.ranked, shown.rest]) {
+      let from = 0;
       let to = -1;
-      for (const [j, i] of of.entries()) {
+      for (const [j, i] of part.entries()) {
         const middle = shift + li[i]!.offsetTop + summaryOf(i).offsetHeight / 2;
         if (middle >= high) break;
-        if (middle > low) {
-          if (from < 0) from = j;
-          to = j;
-        }
+        to = j;
+        if (middle <= low) from = j + 1;
       }
-      return [from, to];
-    };
-    for (const part of [shown.ranked, shown.rest]) {
-      const [from, to] = on(part);
-      if (from < 0) continue;
-      seen = { from, to, rest: part === shown.rest };
-      return;
+      if (to >= 0) seen = { from, to, rest: part === shown.rest };
+      if (from <= to) return;
     }
   }
 
@@ -214,7 +205,9 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     const { top, bottom, height } = li[i]!.getBoundingClientRect();
     const low = pinned();
     const high = foot();
-    scroll(top < low || bottom > high ? top - low - Math.max(8, Math.min(120, (high - low - height) / 2)) : 0);
+    const above = (high - low - height) / 2;
+    // Too little for the row or the heading above it: better none of it than its lower edge.
+    scroll(top < low || bottom > high ? top - low - (above < 40 ? 0 : Math.min(120, above)) : 0);
   }
 
   function toTop(): void {
@@ -262,6 +255,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     }
   }
   const tell = (): void => map?.update({ view, state, sel, ...shown, searching: q !== '', seen, moved });
+  /** What the status line says of a state; '' when there is none. */
+  const inState = (): string => state && `${states[state]!.name}: ${shown.ranked.length} ranked ${at(view)}`;
 
   function setView(next: RankingView): void {
     if (next === view) return;
@@ -269,7 +264,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     apply({
       slide: true,
       scroll: sel >= 0 ? 'hold' : state ? undefined : 'top',
-      say: () => (state ? `${states[state]!.name}: ${shown.ranked.length} ranked ${at(view)}` : `${LABEL[view]}: ${plural(counts[view], 'club')} ranked`),
+      say: () => inState() || `${LABEL[view]}: ${plural(counts[view], 'club')} ranked`,
     });
   }
 
@@ -281,7 +276,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (next && clubs[sel]?.state !== next) sel = -1;
     apply({
       scroll: sel >= 0 && (wide.matches || !next) ? 'bring' : 'top',
-      say: () => (next ? `${states[next]!.name}: ${shown.ranked.length} ranked ${at(view)}` : 'All states'),
+      say: () => inState() || 'All states',
       focus: [next ? back : part('tally').querySelector(`[data-s="${was}"]`)],
     });
   }
@@ -370,8 +365,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   listen(back, 'click', () => setState(''));
   listen(findbtn, 'click', () => {
     finding = !finding;
-    root.toggleAttribute('data-finding', finding);
-    findbtn.setAttribute('aria-expanded', String(finding));
+    apply();
     if (finding) find.focus({ preventScroll: true });
   });
   listen<KeyboardEvent>(document, 'keydown', (e) => {

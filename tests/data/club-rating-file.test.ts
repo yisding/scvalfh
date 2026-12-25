@@ -216,13 +216,13 @@ describe('the national club registry, as the rating reads it', () => {
     expect([of('Impact Badgers'), of('Fly19 Black'), of('U14 Hawks'), of('U14 Lafayette')]).toEqual(['norcal-impact', 'san-jose-fly', 'sf-hawks', 'summit']);
   });
 
-  it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE apart from both parents (§51.3)', () => {
+  it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE as Electric Surge (§51.3, §52.2)', () => {
     for (const t of ['Rush Devils', 'Rush Devils (Liberty)', 'RUSH', 'VCRD']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
     for (const t of ['Alpha', 'Empower', 'Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Empower U14']) {
       expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     }
     expect(resolver.resolve('Breakaway Recruit - Empower').club).toBeNull();
-    expect(resolver.resolve('Elevate/SURGE U14').club).toBe('elevate-surge');
+    expect(resolver.resolve('Elevate/SURGE U14').club).toBe('electric-surge');
     expect(resolver.resolve('Elevate U14').club).toBe('elevate');
     expect(resolver.resolve('Electric Surge U14').club).toBe('electric-surge');
     const joint = identity.clubs.filter((c) => c.joint);

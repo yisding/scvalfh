@@ -85,6 +85,7 @@ says where that matters most. §33 is the look of the site today.
 | 75 | [California's clubs are listed once (2026-12-24)](design/tournaments.md#75-californias-clubs-are-listed-once-2026-12-24) | design/tournaments.md | wins over §17.6, §59.1, §59.4, §74.1, §74.3 and §74.6 on the clubs |
 | 76 | [The national club rating: 2023-24, ten more events, and what a club calls its teams (2026-12-24)](design/club-rating.md#76-the-national-club-rating-2023-24-ten-more-events-and-what-a-club-calls-its-teams-2026-12-24) | design/club-rating.md |  |
 | 77 | [A club rating for Northern California's girls' volleyball (2026-12-24)](design/volleyball-rating.md#77-a-club-rating-for-northern-californias-girls-volleyball-2026-12-24) | design/volleyball-rating.md |  |
+| 78 | [The club rankings on a page and a map: /rankings (2026-12-25)](design/club-rating.md#78-the-club-rankings-on-a-page-and-a-map-rankings-2026-12-25) | design/club-rating.md | wins over §51.8 and §52.6 on showing the rating, §33 on the band, motion and touch sizes there, and §75.3 on the More sheet and the footer |
 
 `§n.m` is a heading inside section n. Where section 10 or 11 has no such heading, `§10.9`, `§10.11` and `§11.6` are
 items of its numbered list.

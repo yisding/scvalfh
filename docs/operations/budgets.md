@@ -49,12 +49,14 @@ same change: the drawn brackets add about 8 KB.
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
 | `/national-clubs`; largest club page (DESIGN §59, §74) | 0.3, 0.4 × `schedule` |
 | `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.2, 0.4 × `schedule` |
+| `/rankings` (field hockey, DESIGN §78) | 1.0 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/club-season` and the club season's | `standings` + 24 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
+| the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 15 KB |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 300 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
 
@@ -296,6 +298,13 @@ California's clubs listed once (DESIGN §75), the same day and baseline: one of 
 its page at `/clubs`, so both routes have a line in field hockey's build. The list is 19.6 KB (0.19, so 0.2) and the
 largest club page, SF Hawks, 34.9 KB (0.33, so 0.4), beside `/national-clubs`' 30.8 and 34.8.
 
+`/rankings` (DESIGN §78), 2026-12-25 (`SCVAL_BUILD_AT=2026-12-25T06:00:00Z`): 103,439 B on Next and 106,279 B on the
+Worker, 0.88 × `schedule`, so 1.0 (120,444 B). It is one page of 193 clubs, each with its open part, which the page
+holds twice, as markup and as the data React reads. A club's row is some 550 B, so the line has room for about 25
+more; the 52 clubs ranked last season alone are there already, and a club that plays its first event changes its row
+and adds none. The state outlines are a file of their own (`public/maps/us-states.svg`, 89,338 B, 32,288 B gzip),
+fetched once and cached.
+
 ### The club season (volleyball)
 
 The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple of
@@ -362,7 +371,19 @@ routes. So the Next lines are kept, each raised by 33 KB, and a route has about 
 vinext upgrade that grows its runtime moves this number, measured the same way, as the dependency update of 2026-11-10
 moved the Next lines' allowance.
 
+`/rankings` (DESIGN §78) has a line of two parts since 2026-12-25. Its first-load JS is 494,335 B on Next, 128 B under
+`standings` + 24 KB (494,463 B), and 513.9 KB of 515.9 on vinext: the list, the search and the switch are one client
+module, `src/site/features/tournaments/rankings/rankings-list.ts`. The next line of code there has to go behind the
+`import()` with the map's, or take another's place. The map's script, `rankings-map.ts` with what it imports, comes by
+that `import()` after the page is drawn, so neither first-load number counts it: 13,712 B on Next and 13,567 B on
+vinext, held to 15 KB by `scripts/checks/lib/budgets/late-js.ts`, which also fails if the page loads it with its first
+scripts.
+
 ### The Worker
+
+Field hockey's measured 2,379,738 B on 2026-12-25, 97 % of its line (baseline + 1000 KB, 2,449,651 B), and its
+start-up JS 1,296.6 of 1600 KB. `/rankings` adds its code and none of its data, which is read when the site is built.
+The line is due to be measured again and moved by the rule above.
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
 

@@ -1458,7 +1458,9 @@ an event print the same description, one sentence of at most 40 words (the regis
 - **Both are the Clubs tab** of the tournaments' row (Tournaments, Clubs, Calendar), with one switch in the same place on
   each, California and National (`src/site/features/tournaments/clubs/ClubLists.tsx`). The NorCal and SoCal switch is beside
   it on `/clubs` alone: it is the site's own setting, and other states have no such half.
-- **The More sheet and the footer have one row, Clubs**, to `/clubs`.
+- **The More sheet and the footer have one row, Clubs**, to `/clubs`. *Since 2026-12-25 a second follows it, Club rankings,
+  to `/rankings` (§78), which `/clubs`, `/national-clubs` and `/tournaments` link in a line under their heads. It is not a
+  tab, for the reason below.*
 - **`/commits` and `/recruiting` keep a tab row of their two**, and the three link one another in the last line of each
   (`src/site/features/recruiting/RecruitingFoot.tsx`): a page has one tab row, and `/clubs` is now in the tournaments'.
   Only field hockey's build differs; the others have no national clubs, and their pages are what they were.

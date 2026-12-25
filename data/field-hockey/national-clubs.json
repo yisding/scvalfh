@@ -1513,7 +1513,14 @@
         "delaware surge",
         "de surge"
       ],
-      "note": "Plays the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"), Premier Sticks’ Winter Series and the Shooting Star Jamboree (\"De Surge\", \"DE Surge U19\" in 2024, \"Delaware Surge U14-Kona\" in 2025); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\". Its state is from its name: no page of its own was found (searched 2026-12-21)."
+      "note": "Plays the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"), Premier Sticks’ Winter Series and the Shooting Star Jamboree (\"De Surge\", \"DE Surge U19\" in 2024, \"Delaware Surge U14-Kona\" in 2025); not Electric Surge (Pa.), whose teams never write \"Delaware\". No page of its own was found (searched 2026-12-21).",
+      "region": "Felton, Del.",
+      "evidence": [
+        {
+          "url": "https://maxfh.longstreth.com/club/?Club_ID=ID-47852901",
+          "quote": "Delaware Surge Felton · DE"
+        }
+      ]
     },
     {
       "slug": "delta",
@@ -1771,8 +1778,10 @@
         "Electric Surge"
       ],
       "match": [
-        "electric surge"
+        "electric surge",
+        "elevate/surge"
       ],
+      "note": "\"Elevate/SURGE\" (U-14, Shooting Star 2026) is its team, at the owner’s word (2026-12-25; https://www.instagram.com/p/DgVQNA5g1H5/, a post that was not read: Instagram’s robots.txt refuses programs). The event’s own list agrees: Electric Surge and Elevate each entered U-16 and U-19 under their own names, and neither had another U-14 team.",
       "region": "Kingston, Pa.",
       "website": "https://www.surgefhc.com/",
       "evidence": [
@@ -1829,14 +1838,6 @@
           "quote": "6140 Brad McNeer Pkwy, Midlothian, VA, 23112"
         }
       ]
-    },
-    {
-      "slug": "elevate-surge",
-      "name": "Elevate/SURGE",
-      "match": [
-        "elevate/surge"
-      ],
-      "note": "One team at Shooting Star 2026; no page says which SURGE, so it is its own line and neither Elevate's nor Electric Surge's. Elevate's own site names no SURGE (read 2026-12-21)."
     },
     {
       "slug": "elite-fhc",
@@ -6270,7 +6271,18 @@
         "syr",
         "syrindoorfh"
       ],
-      "note": "USA Field Hockey’s club finder gives its site as www.SYRindoorFH.com, which answers with a password page, so no website is listed."
+      "region": "East Syracuse, N.Y.",
+      "website": "https://www.syrfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.syrfieldhockey.com/facilities",
+          "quote": "Game Point Sports 211 S Center St. East Syracuse, NY 13057"
+        },
+        {
+          "url": "https://www.syrfieldhockey.com/",
+          "quote": "Join the Syracuse premier youth field hockey club."
+        }
+      ]
     },
     {
       "slug": "tc-shore",
@@ -7343,7 +7355,7 @@
     {
       "name": "Surge Orange",
       "club": "electric-surge",
-      "note": "Monroeville NITQ 2026 U-16 and Ithaca NITQ 2027 U-19: Electric Surge names its teams Black and Orange (USA Field Hockey’s 2016 U-14 NIT team list, archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html: club \"Electric Surge\", teams \"Electric Surge Black\" and \"Electric Surge Orange\"; Premier Sticks’ 2026-27 United Club League, unitedsports.net/premiersticksfh/leagues/premier-sticks-united-club-league-winter/: \"Electric Surge U19 Black\"). Elevate/SURGE, the other SURGE, has played one event (Shooting Star 2026)."
+      "note": "Monroeville NITQ 2026 U-16 and Ithaca NITQ 2027 U-19: Electric Surge names its teams Black and Orange (USA Field Hockey’s 2016 U-14 NIT team list, archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html: club \"Electric Surge\", teams \"Electric Surge Black\" and \"Electric Surge Orange\"; Premier Sticks’ 2026-27 United Club League, unitedsports.net/premiersticksfh/leagues/premier-sticks-united-club-league-winter/: \"Electric Surge U19 Black\")."
     },
     {
       "name": "Thunder",
@@ -8574,11 +8586,6 @@
         "xtreme"
       ],
       "overrides": {
-        "elevate": {
-          "match": [
-            "elevate/surge"
-          ]
-        },
         "empower-fha": {
           "match": [
             "alpha - empower",
@@ -8952,11 +8959,6 @@
         "xtreme"
       ],
       "overrides": {
-        "elevate": {
-          "match": [
-            "elevate/surge"
-          ]
-        },
         "rise-field-hockey": {
           "match": [
             "rise"
