@@ -1,6 +1,6 @@
 import { monthDay } from '../../../../core/dates';
 import { listWords, ordinal, plural } from '../../../../core/words';
-import type { ClubRankings, RankingsClub } from '../../../../domain/club-rating/rankings-schema';
+import type { ClubRankings, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { PROVINCE_NAMES } from '../../../../domain/club-rating/us-states';
 import { LABEL, at } from './map-words';
 import { AGES, GOALS, type PageClub, type RankingAge } from './rankings-view';
@@ -41,10 +41,15 @@ export function notes(c: Pick<RankingsClub, 'absent' | 'kinds' | 'views' | 'note
 }
 
 /** A waiting club's first line in two parts: why it has no place, then last season's at each age group, best first. */
-export function waitingStand({ last = {}, games = 0 }: Pick<PageClub, 'last' | 'games'>, { lastCounts, minGames }: Pick<Season, 'lastCounts' | 'minGames'>): [stand: string, more: string] {
+export function waitingStand({ last, games, uncounted }: Pick<WaitingClub, 'last' | 'games' | 'uncounted'>, { lastCounts, minGames }: Pick<Season, 'lastCounts' | 'minGames'>): [stand: string, more: string] {
+  const why = uncounted
+    ? `only open-division or co-ed games so far, which do not count toward the ${minGames} it needs at one age group`
+    : games === 0
+      ? 'no games yet at the events counted here'
+      : `too few games so far, ${games} of the ${minGames} it needs at one age group`;
   const ages = AGES.filter((age) => last[age]).sort((a, b) => last[a]! - last[b]!);
   return [
-    `Not ranked yet this season: ${games === 0 ? 'no games yet at the events counted here' : `too few games so far, ${games} of the ${minGames} it needs`}.`,
+    `Not ranked yet this season: ${why}.`,
     `Last season ${listWords(ages.map((age) => `${ordinal(last[age]!)} of ${lastCounts[age]} ${at(age)}`))}.`,
   ];
 }

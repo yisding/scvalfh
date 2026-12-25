@@ -26,7 +26,7 @@ import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../domain/club-rating
 import type { NationalClub, NationalClubsFile } from '../../domain/tournaments/national-clubs-schema';
 import { outdoorClubs, seasonRatings, type RatedSeason } from './build';
 import type { RatedGame } from './games';
-import { makeResolver } from './identity';
+import { makeResolver, type Resolver } from './identity';
 import { clubsOutdoors, overallPlaces, overallRanksIn, placesOf, type OverallView } from './overall';
 import { likelyPlaces, type AgeRatings } from './rank-draws';
 
@@ -98,41 +98,27 @@ function nearest(homes: Homes, spots: Homes): RankingsClub['near'] {
   return first ? { slug: first.slug, miles: Math.round(first.miles) } : null;
 }
 
+const HOME_NAMES: Readonly<Record<string, string>> = { ...US_STATE_NAMES, ...PROVINCE_NAMES };
+
+/**
+ * The state or province a club is counted in: its spot's own, else the registry's; null where neither knows. The registry
+ * has a Canadian club's country, so its row in club-places.json has to give its province.
+ */
+function stateOf(club: NationalClub, spot: ClubPlace | undefined): string | null {
+  const state = spot?.state ?? (club.state === CANADA ? null : (club.state ?? null));
+  if (state === null ? spot : !(state in HOME_NAMES)) {
+    throw new Error(`club rankings: ${club.slug} is in ${state ?? club.state ?? 'no known state'}: its row in ${PLACES_FILE} needs the postal code of its state or province as \`state\``);
+  }
+  return state;
+}
+
 const spotOnMap = (at: ClubPlace['lonlat']) => project(at).map((x) => Math.round(x * 10) / 10) as [number, number];
 
-/** Orders by place, best first and none last: 0 for two without one. */
-const lowerFirst = (a: number | undefined, b: number | undefined) => (a === b ? 0 : (a ?? Infinity) - (b ?? Infinity));
-
-export function buildRankings(
-  rated: RatedSeason,
-  games: readonly RatedGame[],
-  identity: NationalClubsFile,
-  placesFile: ClubPlacesFile,
-): ClubRankings {
-  const { file, ratings, drawn, params } = rated;
-  const { season } = file;
-  const lastSeason = previousSeason(season);
-  const resolver = makeResolver(identity);
-  const registry = new Map(identity.clubs.map((c) => [c.slug, c]));
-  const spots = new Map(placesFile.clubs.map((c) => [c.slug, c]));
-  /** The registry has the country of a Canadian club: its province is club-places.json's to say. */
-  const stateOf = (club: string) => {
-    const own = registry.get(club)!.state ?? null;
-    return spots.get(club)?.state ?? (own === CANADA ? null : own);
-  };
-  /** What a club without a spot or a region prints. */
-  const stateName = (club: NationalClub, state: string | null) =>
-    state === null ? (club.state ?? 'State not known') : (US_STATE_NAMES[state] ?? PROVINCE_NAMES[state]!);
-
-  const outdoors = outdoorClubs(games, resolver, season);
-  const outdoorsNow = clubsOutdoors(games.filter((g) => g.season === season), resolver);
-  const now = allPlaces(ratings, outdoors);
-  const last = allPlaces(seasonRatings(games, resolver, lastSeason, params), outdoorClubs(games, resolver, lastSeason));
-
-  /** Club → the age groups it has a game at, of any kind, this season or last. */
+/** Club → the age groups it has a game at in one of `seasons`, of any kind. */
+function agesPlayed(games: readonly RatedGame[], seasons: readonly string[], resolver: Resolver): ReadonlyMap<string, ReadonlySet<RatingAge>> {
   const played = new Map<string, Set<RatingAge>>();
   for (const g of games) {
-    if (g.season !== season && g.season !== lastSeason) continue;
+    if (!seasons.includes(g.season)) continue;
     for (const team of g.teams) {
       const { club } = resolver.resolve(team);
       if (club === null) continue;
@@ -140,32 +126,22 @@ export function buildRankings(
       for (const age of g.age === 'open' ? OPEN_AGES : [g.age]) ages.add(age);
     }
   }
+  return played;
+}
 
-  const ranks = { overall: overallRanksIn(drawn, 'overall', outdoors), hs: overallRanksIn(drawn, 'hs', outdoors) };
-  const over = (view: OverallView, club: string): ClubStanding | undefined => {
-    const rank = now[view].get(club);
-    return rank === undefined ? undefined : { rank, range: likelyPlaces(ranks[view].get(club)!, rank) };
-  };
-  const at = (age: RatingAge, club: string): AgeStanding | undefined => {
-    const c = file.ages[age].clubs.find((x) => x.club === club);
-    return c && { rank: c.rank, range: c.range, goals: c.rating, events: c.events.length };
-  };
-  const present = <T extends object>(views: T) => Object.fromEntries(Object.entries(views).filter(([, v]) => v !== undefined)) as T;
+const present = <T extends object>(views: T) => Object.fromEntries(Object.entries(views).filter(([, v]) => v !== undefined)) as T;
 
-  const listed = identity.clubs.filter((c) => isRanked(now, c.slug));
-  const lastAlone = identity.clubs.filter((c) => isRanked(last, c.slug) && !isRanked(now, c.slug));
-  const everyone = [...listed, ...lastAlone];
+/** Who each club of the file is and where, and the club of the file nearest to it. `last` is last season's places. */
+function cardsOf(everyone: readonly NationalClub[], registry: ReadonlyMap<string, NationalClub>, spots: ReadonlyMap<string, ClubPlace>, last: Places) {
   const shorts = shortNames(everyone);
-
   const squadOf = (club: NationalClub) => (club.joint?.together ? club.joint.members : []);
   const homesOf = (club: NationalClub): Homes =>
     [club.slug, ...squadOf(club)].flatMap((slug) => (spots.has(slug) ? [{ slug: club.slug, lonlat: spots.get(slug)!.lonlat }] : []));
   const everySpot = everyone.flatMap(homesOf);
 
-  /** Who a club is and where, and the club of the page nearest to it. */
-  const card = (club: NationalClub) => {
+  return (club: NationalClub) => {
     const spot = spots.get(club.slug);
-    const state = stateOf(club.slug);
+    const state = stateOf(club, spot);
     const members = squadOf(club).map((slug) => registry.get(slug)!);
     const homes = members.flatMap(({ slug, name }) => {
       const home = spots.get(slug);
@@ -182,7 +158,7 @@ export function buildRankings(
       place:
         also.length > 0 && homes.length === members.length
           ? squadPlace(homes)
-          : (spot?.place ?? club.region ?? stateName(club, state)),
+          : (spot?.place ?? club.region ?? (state === null ? (club.state ?? 'State not known') : HOME_NAMES[state]!)),
       at,
       precision: spot?.precision ?? (state === null ? ('none' as const) : ('state' as const)),
       ...(also.length > 0 ? { also } : {}),
@@ -190,6 +166,43 @@ export function buildRankings(
       near: spot ? nearest(homesOf(club), everySpot) : null,
     };
   };
+}
+
+/** Orders by place, best first and none last: 0 for two without one. */
+const lowerFirst = (a: number | undefined, b: number | undefined) => (a === b ? 0 : (a ?? Infinity) - (b ?? Infinity));
+
+export function buildRankings(
+  rated: RatedSeason,
+  games: readonly RatedGame[],
+  identity: NationalClubsFile,
+  placesFile: ClubPlacesFile,
+): ClubRankings {
+  const { file, ratings, drawn, params } = rated;
+  const { season } = file;
+  const lastSeason = previousSeason(season);
+  const resolver = makeResolver(identity);
+  const registry = new Map(identity.clubs.map((c) => [c.slug, c]));
+  const spots = new Map(placesFile.clubs.map((c) => [c.slug, c]));
+
+  const outdoors = outdoorClubs(games, resolver, season);
+  const outdoorsNow = clubsOutdoors(games.filter((g) => g.season === season), resolver);
+  const now = allPlaces(ratings, outdoors);
+  const last = allPlaces(seasonRatings(games, resolver, lastSeason, params), outdoorClubs(games, resolver, lastSeason));
+
+  const played = agesPlayed(games, [season, lastSeason], resolver);
+  const ranks = { overall: overallRanksIn(drawn, 'overall', outdoors), hs: overallRanksIn(drawn, 'hs', outdoors) };
+  const over = (view: OverallView, club: string): ClubStanding | undefined => {
+    const rank = now[view].get(club);
+    return rank === undefined ? undefined : { rank, range: likelyPlaces(ranks[view].get(club)!, rank) };
+  };
+  const at = (age: RatingAge, club: string): AgeStanding | undefined => {
+    const c = file.ages[age].clubs.find((x) => x.club === club);
+    return c && { rank: c.rank, range: c.range, goals: c.rating, events: c.events.length };
+  };
+
+  const listed = identity.clubs.filter((c) => isRanked(now, c.slug));
+  const lastAlone = identity.clubs.filter((c) => isRanked(last, c.slug) && !isRanked(now, c.slug));
+  const card = cardsOf([...listed, ...lastAlone], registry, spots, last);
 
   const clubs = listed.map((club): RankingsClub => {
     const { slug } = club;
@@ -213,9 +226,11 @@ export function buildRankings(
   const waiting = lastAlone.map((club): WaitingClub => {
     const { near, ...who } = card(club);
     const seen = RATING_AGES.flatMap((age) => file.ages[age].unranked.filter((c) => c.club === club.slug));
+    const most = Math.max(0, ...seen.map((c) => c.games + c.smallGames));
     return {
       ...who,
-      games: Math.max(0, ...seen.map((c) => c.games + c.smallGames)),
+      games: most,
+      ...(most === 0 && seen.some((c) => c.openGames + c.coedGames > 0) ? { uncounted: true as const } : {}),
       ...(near ? { near } : {}),
     };
   });

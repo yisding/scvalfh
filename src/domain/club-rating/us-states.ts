@@ -71,3 +71,6 @@ export const PROVINCE_NAMES: Readonly<Record<string, string>> = {
 
 /** What the national club registry has for the state of a Canadian club, as USA Field Hockey's rankings print it. */
 export const CANADA = 'Canada';
+
+/** The postal code of a state or of a province the map has. */
+export const isHomeCode = (code: string): boolean => code in US_STATE_NAMES || code in PROVINCE_NAMES;

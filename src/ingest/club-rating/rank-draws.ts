@@ -12,6 +12,7 @@ import type { ClubLevel } from './fit';
 import { levelReader, solveSeason } from './fit';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
+import { placesOf } from './overall';
 import type { RatingParams } from './params';
 import { DEFAULT_PARAMS } from './params';
 import { solveNormal } from './solve-normal';
@@ -92,12 +93,7 @@ export function ranksIn(drawn: Iterable<AgeRatings>): RankDraws {
   const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
   for (const ratings of drawn) {
     for (const age of RATING_AGES) {
-      [...ratings[age]]
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([club], i) => {
-          if (!ranks[age].has(club)) ranks[age].set(club, []);
-          ranks[age].get(club)!.push(i + 1);
-        });
+      for (const [club, place] of placesOf(ratings[age])) (ranks[age].get(club) ?? ranks[age].set(club, []).get(club)!).push(place);
     }
   }
   return ranks;

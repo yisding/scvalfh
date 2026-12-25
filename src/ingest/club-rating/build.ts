@@ -85,7 +85,8 @@ function resolverId(r: Resolver): number {
   return resolverIds.get(r)!;
 }
 
-const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
+/** Best first; a tie goes by slug, as in overall.ts's `placesOf`. */
+const byRating = (fits: SeasonFit, age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating || (a.club < b.club ? -1 : 1));
 
 /** Why a club is not ranked, or null when it is: in the United States or Canada or of unknown state, with `minGames` games, 7v7 ones counted (§70.2). */
 function whyUnranked(c: ClubResult, resolver: Resolver, p: RatingParams): UnrankedClub['why'] | null {

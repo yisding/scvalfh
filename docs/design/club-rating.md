@@ -2139,7 +2139,9 @@ to a championship.
 - **Ranked last season and at no age group yet this season** (51, none of which has played yet at an event this rating counts, though some have
   elsewhere, and the page says no more than that; 14 are California's): they stay on the page and on the map, after the ranked clubs, under "Ranked
   last season, not yet this season". They have last season's places in words and never a number, a range or a part in a count. The owner asked it of
-  RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. It is a
+  RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. (That is
+  the Winter Escape, one open division, whose games rank nobody (§68.2): they will still be waiting after it, and the page then says that their only games
+  so far were of that kind.) It is a
   rule for the whole country and not an exception for them: a club that plays its first event in January has not gone away. A state's headline names
   such a club when last season it stood above every club of the state ranked now.
 - **RUSH, VCRD and RUSH Devils are one entry**, as the rating has them (§52.2): "RUSH Devils", at two spots, Encinitas, where USA Field Hockey
@@ -2168,7 +2170,7 @@ to a championship.
 
 ### 78.7 The map
 
-- **The land** (*since §79, with the south of Canada*) is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
+- **The land** (*since §79, with the south of Canada: 60 shapes, 105 KB, 39 KB gzip*) is `public/maps/us-states.svg`, 51 shapes the page draws by reference, so their 87 KB (32 KB gzip) are one cached file and not in the
   page. A town is put on it by `src/domain/club-rating/us-projection.ts`, the projection the shapes were drawn with. No map library, no tiles, no
   request to another site.
 - **It follows the list.** The clubs whose rows are on the screen are numbered discs, those passed solid dots, those to come hollow, so scrolling
@@ -2266,7 +2268,7 @@ state.
 **Provinces are treated as states**: a club is counted in its province (`state` in `data/field-hockey/club-places.json`, since the registry has the
 country, as USA Field Hockey prints it), `?state=bc` shows it, the select lists the provinces after the states, and the headline counts them apart: "The
 top 60 come from 17 states and 1 province". "All states" is now "US and Canada". A search for "Canada" finds them all. A Canadian club without a row in that
-file is ranked and printed as "Canada", and the test asks for its town.
+file is ranked in no province and printed by its `region` in the registry, else as "Canada", and the test asks for its town.
 
 **The map** (`public/maps/us-states.svg`) has nine provinces above the states, drawn by the same projection from Natural Earth's outlines (DATA-SOURCES
 §1.16p). The owner asked for those without a club too, "like the US map", and then for a more natural right side without the island. So:

@@ -37,8 +37,6 @@ export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' |
   /** A joint squad's members, by slug: each one's address opens the squad. */
   members?: readonly string[];
   last?: WaitingClub['last'];
-  /** Its games so far this season, too few for a rank. */
-  games?: number;
 }
 
 /** A state on the map: its box (left, top, right, bottom) and where its name goes, in map units (us-states.ts). */
@@ -73,7 +71,7 @@ export type ClubTuple = readonly [
   /** In the order of VIEWS. */
   views: readonly StandingTuple[],
   /** What few clubs have: a joint squad's, and a waiting club's. */
-  few?: Pick<PageClub, 'also' | 'members' | 'last' | 'games'>,
+  few?: Pick<PageClub, 'also' | 'members' | 'last'>,
 ];
 
 /** What the page hands its client component: `PageRankings` with each club as a tuple, a third of the size. */
@@ -93,9 +91,9 @@ export function pack({ clubs, counts, championships, states }: PageRankings): Ra
         return s.goals === undefined ? [s.rank, ...s.range] : [s.rank, ...s.range, s.goals];
       });
       const club = [c.slug, c.name, c.short, c.find, c.state, c.place, c.at, c.kinds, c.absent, views] as const;
-      const { members, last, games } = c;
+      const { members, last } = c;
       const also = c.also?.map(({ name, at: spot }) => ({ name, at: spot }));
-      return also || members || last ? [...club, { also, members, last, games }] : club;
+      return also || members || last ? [...club, { also, members, last }] : club;
     }),
   };
 }

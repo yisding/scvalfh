@@ -220,7 +220,6 @@ describe('a club ranked last season and not yet in this one', () => {
   const waits = (slug: string, last: PageClub['last'], over: Partial<PageClub> = {}): PageClub => ({
     ...club(slug, { state: 'CA', place: 'Encinitas, Calif.' }),
     last,
-    games: 0,
     ...over,
   });
   const SQUAD = waits(
@@ -230,7 +229,7 @@ describe('a club ranked last season and not yet in this one', () => {
   );
   const clubs: PageClub[] = [
     ...CLUBS,
-    waits('late', { u14: 52 }, { name: 'Hayward', games: 3 }),
+    waits('late', { u14: 52 }, { name: 'Hayward' }),
     SQUAD,
     waits('mid', { overall: 97, hs: 94, u14: 97, u16: 70, u19: 127 }, { state: 'PA' }),
   ];
@@ -277,8 +276,11 @@ describe('a club ranked last season and not yet in this one', () => {
       expect(tags(SQUAD, view)).toEqual([]);
     }
     const file = { lastCounts: { overall: 154, hs: 140, u14: 149, u16: 155, u19: 164 }, minGames: 4 };
-    expect(waitingStand(SQUAD, file)).toEqual(['Not ranked yet this season: no games yet at the events counted here.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
-    expect(waitingStand(late, file)).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs.', 'Last season 52nd of 149 at U-14.']);
+    const stand = (over: Partial<Parameters<typeof waitingStand>[0]>) => waitingStand({ last: SQUAD.last!, games: 0, ...over }, file);
+    expect(stand({})).toEqual(['Not ranked yet this season: no games yet at the events counted here.', 'Last season 22nd of 164 at U-19 and 39th of 155 at U-16.']);
+    expect(stand({ last: late.last!, games: 3 })).toEqual(['Not ranked yet this season: too few games so far, 3 of the 4 it needs at one age group.', 'Last season 52nd of 149 at U-14.']);
+    // The Winter Escape's one division is open: its games rank nobody (§68.2).
+    expect(stand({ uncounted: true })[0]).toBe('Not ranked yet this season: only open-division or co-ed games so far, which do not count toward the 4 it needs at one age group.');
     expect(sentence(SQUAD, 'overall')).toBe('29th last season, not ranked yet this season.');
     // The others' figures are a cell a column.
     expect(cells(bySlug('third'), 'overall')).toEqual([null, '2', '1']);
@@ -298,12 +300,12 @@ describe('a club ranked last season and not yet in this one', () => {
     expect(bestWaiting(now(20), 'overall', 'CA')).toBe('');
     expect(bestWaiting(now(54), 'overall', 'PA')).toBe('');
     // A state with no club ranked in the view.
-    expect(bestWaiting({ ...page, clubs: [waits('few', { u14: 60 }, { name: 'Few', games: 2 })] }, 'overall', 'CA')).toBe('Few, 60th at U-14 last season, are not ranked yet.');
+    expect(bestWaiting({ ...page, clubs: [waits('few', { u14: 60 }, { name: 'Few' })] }, 'overall', 'CA')).toBe('Few, 60th at U-14 last season, are not ranked yet.');
   });
 
   it('reaches the browser whole', () => {
     const got = unpack(JSON.parse(JSON.stringify(pack(page))) as ReturnType<typeof pack>);
-    expect(got.clubs[clubs.indexOf(SQUAD)]).toMatchObject({ last: SQUAD.last, games: 0, also: SQUAD.also, members: SQUAD.members, views: {} });
+    expect(got.clubs[clubs.indexOf(SQUAD)]).toMatchObject({ last: SQUAD.last, also: SQUAD.also, members: SQUAD.members, views: {} });
     for (const view of VIEWS) expect(order(got, view)).toEqual(order(page, view));
     expect(got.clubs[0]!.last).toBeUndefined();
   });

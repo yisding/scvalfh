@@ -17,6 +17,8 @@ import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../src/domain/club-ra
 import { readIdentity } from '../../src/ingest/club-rating/identity';
 import { RatingFileSchema } from '../../src/ingest/club-rating/rating-schema';
 import { PLACES_FILE } from '../../src/ingest/club-rating/rankings';
+import { MAP_STATES } from '../../src/site/features/tournaments/rankings/us-states';
+import { readClubRankings } from '../../src/store/tournaments/club-rankings';
 import { REPO } from '../support/helpers';
 
 const text = readFileSync(path.join(REPO, PLACES_FILE), 'utf8');
@@ -69,7 +71,8 @@ function offCoast([x, y]: Point): number {
 describe('the clubs’ places', () => {
   it('cover every club ranked this season or last, and each club of a joint squad ranked as one', () => {
     const known = new Set([...clubs, ...unplaced].map((c) => c.slug));
-    const lines = [...new Set(['2025-26', '2026-27'].flatMap(ranked))];
+    const { season, lastSeason } = readClubRankings(REPO);
+    const lines = [...new Set([lastSeason, season].flatMap(ranked))];
     const missing = lines.flatMap((slug) => [slug, ...(registry.get(slug)!.joint?.members ?? [])]).filter((slug) => !known.has(slug));
     expect(
       missing,
@@ -160,5 +163,18 @@ describe('the clubs’ places', () => {
     expect(text).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
     expect(text).not.toMatch(/\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/);
     expect(text).not.toMatch(/\/(?:staff|coaches|roster|players?)\b/);
+  });
+
+  it('are on a map whose states’ frames and names are their outlines’ own', () => {
+    expect(Object.keys(MAP_STATES).sort()).toEqual([...outlines.keys()].sort());
+    for (const [code, { box, label }] of Object.entries(MAP_STATES)) {
+      const points = outlines.get(code)!.flat();
+      const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+      const own = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      // Ontario is shown by its south alone, where its clubs are (§79).
+      if (code === 'ON') box.forEach((x, i) => expect(i < 2 ? x - own[i]! : own[i]! - x, `${code} ${i}`).toBeGreaterThan(-0.15));
+      else box.forEach((x, i) => expect(Math.abs(x - own[i]!), `${code} ${i}: ${x}, not ${own[i]}`).toBeLessThan(0.15));
+      expect(isInside(label as Point, outlines.get(code)!), `${code}'s name`).toBe(true);
+    }
   });
 });
