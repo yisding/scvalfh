@@ -1,13 +1,15 @@
-import { plural } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { EVERYWHERE, LABEL, at } from './map-words';
-import type { MapEvents, RankingsMap, Seen } from './rankings-map';
+import { EVERYWHERE, at } from './map-words';
+import type { MapEvents, RankingsMap } from './rankings-map';
 import { VIEWS, cells, clubAt, columns, inRange, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
 
 /**
  * The list of /rankings as the reader works it (DESIGN §78): the switch of age groups, a state, one open club and the
  * search. The rows are the server's; this rewrites, reorders and hides them, keeps the address and tells the map. All of
  * the page's state is `view`, `state`, `sel` and `q` below, and every change of it ends in `apply`.
+ *
+ * Back (DESIGN §78.13): a press that takes the reader somewhere else makes a history entry, and one that changes what is in
+ * front of them is written into the entry they are at.
  */
 
 /** What the address says: a view, a state's postal code or '', a club's index or -1. */
@@ -41,8 +43,18 @@ export function writeAddress({ search, hash }: { search: string; hash: string },
   return (query.length ? `?${query.join('&')}` : '') + (/^#(c-|how)/.test(hash) ? '' : hash);
 }
 
+/** What the page keeps with a history entry, beside the router's own. */
+interface Kept {
+  /** The search, which the address does not say. */
+  q?: string;
+  /** The query of the entry behind, where this page made this one from it, and from a list that was not a search's. */
+  from?: string;
+}
+
 /** What a change does besides showing the new list. */
 interface Move {
+  /** It takes the reader somewhere else: Back returns to where they are now. */
+  enter?: boolean;
   /**
    * The page: `hold` keeps the open row at its height on the screen, `open` does and then lifts it clear of the phone bar,
    * `bring` puts `row` on the screen, `top` goes to the first row (a state on a phone: to the map), and without one the
@@ -119,22 +131,22 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   const { signal } = off;
   const path = location.pathname;
 
+  const kept = (): Kept => history.state ?? {};
   let { view, state, sel } = readAddress(location, clubs);
-  let q = '';
+  let q = (find.value = kept().q ?? '');
   /** The phone's search is open. */
-  let finding = false;
+  let finding = q !== '';
   /** The state select's last change came from a key: the next key may change it again. */
   let typed = false;
+  /** The state on show was come to by such a key: the next one goes on from it, in the same history entry. */
+  let passing = false;
   /** What the rows are now: at first the server's list. */
   let shown = order(page, 'overall');
   const lists = () => [shown.ranked, shown.rest, shown.waiting];
   const listed = (): number[] => lists().flat();
-  let seen: Seen;
   let map: RankingsMap | null = null;
-  let moved = false;
   /** Where this code last left the page: any other place is the reader's scrolling. */
   let left = scrollY;
-  let frame = 0;
 
   /** The lower edge of what is pinned at the top of the screen. */
   const pinned = (): number => {
@@ -195,30 +207,6 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     for (const line of li[sel]!.querySelectorAll<HTMLElement>('tr[data-v]')) line.toggleAttribute('data-on', line.dataset.v === view);
   }
 
-  /**
-   * Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`), or
-   * the first while the list is still below: a phone on its side opens on the map alone.
-   */
-  function look(): void {
-    const low = pinned();
-    const high = foot();
-    // offsetTop, not the row's box: a row that is sliding counts where it is going.
-    const shift = topOf(groups[0]) - groups[0].offsetTop;
-    seen = { from: 0, to: 0, rest: false };
-    for (const part of [shown.ranked, shown.rest]) {
-      let from = 0;
-      let to = -1;
-      for (const [j, i] of part.entries()) {
-        const middle = shift + li[i]!.offsetTop + summaryOf(i).offsetHeight / 2;
-        if (middle >= high) break;
-        to = j;
-        if (middle <= low) from = j + 1;
-      }
-      if (to >= 0) seen = { from, to, rest: part === shown.rest };
-      if (from <= to) return;
-    }
-  }
-
   /** Puts a row on the screen with room above it, unless it is there. */
   function bring(i: number): void {
     const { top, bottom, height } = li[i]!.getBoundingClientRect();
@@ -238,9 +226,31 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (y < 0 || (state && narrow)) scroll(y);
   }
 
+  /** The address that says what is shown, or would with `next` for the state. */
+  function address(next = state): string {
+    return writeAddress(location, { view, state: next, sel }, clubs);
+  }
+
+  /** Writes what is shown into the history entry, or into a new one when the address changes and the reader `enter`s it. */
+  function keep(enter: boolean): void {
+    const url = address();
+    const same = url === location.search + location.hash;
+    const was = kept();
+    // Only what is new, and never to fail: Safari refuses the hundredth call in half a minute.
+    if (same && q === (was.q ?? '')) return;
+    enter &&= !same;
+    // The state is the page's own alone: the router adds its part, and learns the address.
+    try {
+      history[enter ? 'pushState' : 'replaceState']({ q, from: !enter ? was.from : was.q ? undefined : location.search }, '', path + url);
+    } catch {}
+  }
+
   /** Shows what `view`, `state`, `sel`, `q` and `finding` say. */
-  function apply({ scroll: how, row = sel, slide = false, say, focus = [], always = false, quiet = false }: Move = {}): void {
+  function apply({ enter = false, scroll: how, row = sel, slide = false, say, focus = [], always = false, quiet = false }: Move = {}): void {
     const had = document.activeElement;
+    // Before anything moves: the browser keeps the scroll with the entry that is left, and gives it back.
+    if (!quiet) keep(enter);
+    passing = false;
     // Where things are is read first: new words change the rows' heights.
     const held = sel >= 0 && !li[sel]!.hidden ? topOf(li[sel]!) : null;
     const from = new Map(slide ? listed().map((i) => [li[i]!, topOf(li[i]!)]) : []);
@@ -266,70 +276,78 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
         scroll(Math.max(0, Math.min(r.bottom - foot(), r.top - pinned())));
       }
     }
-    look();
     map?.slide(from);
     tell();
-    const url = writeAddress(location, { view, state, sel }, clubs);
-    // Only a new address: Safari refuses the hundredth call in half a minute.
-    if (!quiet && url !== location.search + location.hash) history.replaceState(history.state, '', path + url);
     part('live').textContent = say?.() ?? '';
     if (always || (had && root.contains(had) && !shows(had))) {
       ([...focus, select, findbtn].find((e) => e && shows(e)) as HTMLElement | undefined)?.focus(STILL);
     }
   }
-  const tell = (): void => map?.update({ view, state, sel, ...shown, searching: q !== '', seen, moved });
-  /** What the status line says of a state; '' when there is none. */
-  const inState = (): string => state && `${states[state]!.name}: ${shown.ranked.length} ranked ${at(view)}`;
+  const tell = (): void => map?.update({ view, state, sel, ...shown, searching: q !== '' });
+  /** What the status line says of the list. */
+  const told = (): string => (q ? `${listed().length} found` : `${states[state]?.name ?? EVERYWHERE}: ${shown.ranked.length} ranked ${at(view)}`);
 
   function setView(next: RankingView): void {
     if (next === view) return;
     view = next;
-    apply({
-      slide: true,
-      scroll: sel >= 0 ? 'hold' : state ? undefined : 'top',
-      say: () => inState() || `${LABEL[view]}: ${plural(counts[view], 'club')} ranked`,
-    });
+    apply({ enter: true, slide: true, scroll: sel >= 0 ? 'hold' : state ? undefined : 'top', say: told });
   }
 
+  /** A state's button on the map. */
+  const button = (code: string): Element | null => part('tally').querySelector(`[data-s="${code}"]`);
+
   function setState(next: string): void {
+    // Out of a state is back to where the reader came from, when that is the list they ask for: looking into one state after
+    // another leaves no trail. Once, however often it is pressed, and `follow` does the rest.
+    if (!next && address('') === kept().from) {
+      if (!back.hidden) history.back();
+      back.hidden = true;
+      return;
+    }
     const was = state;
+    const goes = typed;
+    const enter = !(goes && passing);
     state = next;
     q = '';
     finding &&= typed;
     typed = false;
     if (next && clubs[sel]?.state !== next) sel = -1;
-    apply({
-      scroll: sel >= 0 && (wide.matches || !next) ? 'bring' : 'top',
-      say: () => inState() || EVERYWHERE,
-      focus: [next ? back : part('tally').querySelector(`[data-s="${was}"]`)],
-    });
+    apply({ enter, scroll: sel >= 0 && (wide.matches || !next) ? 'bring' : 'top', say: told, focus: [next ? back : button(was)] });
+    passing = goes;
   }
 
   /** Opens a club, or closes the open one. One found by the search or by a link opens at its place in the whole list. */
   function pick(i: number, by: 'row' | 'map' | 'link'): void {
     const far = q !== '' || by === 'link';
     const closes = sel === i && !far;
+    // A row that is not in the list has its top at 0, under what is pinned.
+    const y = topOf(li[i]!);
+    const enter = far || y < pinned() || y > foot();
     sel = closes ? -1 : i;
     if (q || (state && clubs[i]!.state !== state)) state = q = '';
     finding &&= !far;
     if (closes) apply();
-    else if (far) apply({ scroll: 'bring', focus: [summaryOf(i)], always: true });
+    else if (far) apply({ enter, scroll: 'bring', focus: [summaryOf(i)], always: true });
     // On a phone in a state the map keeps its place: its headline names the club.
-    else if (by === 'map') apply({ scroll: state && !wide.matches ? undefined : 'bring' });
+    else if (by === 'map') apply(state && !wide.matches ? {} : { enter, scroll: 'bring' });
     else apply({ scroll: 'open' });
   }
 
   /**
-   * Takes up an address the page did not write: Back, Forward, or a link to this page. The link ends a search too; the others
-   * do not, or going to the words below and back would.
+   * Takes up an address: Back, Forward, or a link to this page. The link ends a search too; an entry has its own, and one
+   * that this page has not written, as on the way to the words below, leaves the search as it is. Where the page was
+   * scrolled to is the browser's to restore, after this.
    */
   function follow(where: { search: string; hash: string }, move: Move): void {
     const next = readAddress(where, clubs);
-    if (next.view === view && next.state === state && next.sel === sel && !(q && move.quiet)) return;
+    const same = next.view === view && next.state === state && next.sel === sel;
+    const search = move.quiet ? '' : (kept().q ?? (same ? q : ''));
+    if (same && search === q) return;
+    const focus = [button(state)];
     ({ view, state, sel } = next);
-    q = '';
-    finding = false;
-    apply({ scroll: sel >= 0 ? 'bring' : undefined, ...move });
+    q = find.value = search;
+    finding = q !== '' || (finding && typed);
+    apply({ scroll: sel >= 0 ? 'bring' : undefined, say: told, focus, ...move });
   }
 
   function escape(e: KeyboardEvent): void {
@@ -375,11 +393,13 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     const next = find.value.trim();
     if (next === q) return;
     q = next;
+    // Typing goes nowhere, but the first letter leaves the state.
+    const enter = state !== '';
     if (q) {
       state = '';
       sel = -1;
     }
-    apply({ scroll: 'top', say: () => (q ? `${listed().length} found` : '') });
+    apply({ enter, scroll: 'top', say: told });
   });
   listen<KeyboardEvent>(find, 'keydown', (e) => {
     const [first] = listed();
@@ -410,25 +430,10 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     if (location.pathname === path) follow(location, {});
   });
 
-  const soon = (): void => {
-    frame ||= requestAnimationFrame(() => {
-      frame = 0;
-      moved ||= Math.abs(scrollY - left) > 1;
-      look();
-      map?.window(seen, moved);
-    });
-  };
-  listen(window, 'scroll', soon, { passive: true });
-  listen(window, 'resize', soon);
-
   // A reader who has scrolled before this code came stays there, unless it was the browser on its way to `#c-<slug>`.
   const brings = left < 1 || location.hash.startsWith('#c-');
   // An address of the words below stays until a change: the browser is still on its way there.
   apply({ scroll: brings ? 'bring' : undefined, quiet: location.hash.startsWith('#how') });
-  // Again a frame later: the browser may still be on its own smooth way.
-  requestAnimationFrame(() => {
-    if (brings && sel >= 0 && !signal.aborted) bring(sel);
-  });
 
   return {
     attach(create) {
@@ -436,13 +441,12 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
         club: (i) => pick(i, 'map'),
         state: setState,
         see: () => pick(sel, 'link'),
+        room: () => [pinned(), foot(), left],
       });
-      look();
       tell();
     },
     stop() {
       off.abort();
-      cancelAnimationFrame(frame);
       map?.destroy();
     },
   };

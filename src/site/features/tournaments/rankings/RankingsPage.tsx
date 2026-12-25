@@ -162,7 +162,9 @@ export function RankingsPage() {
   const [counted, until, provisional] = metaLine(file);
   const inPennsylvania = clubs.filter((c) => c.state === 'PA' && c.views[VIEW]).length;
   return (
-    <div className="sx-rk" data-rk="root" data-view={VIEW}>
+    // `scroll-behavior: auto` on <html> while this page is mounted: Back puts the page where the reader left it, and a
+    // smooth scroll would run through the whole list to get there.
+    <div className="sx-rk [html:has(&)]:[scroll-behavior:auto]" data-rk="root" data-view={VIEW}>
       <p className="sr-only" role="status" data-rk="live" />
       <div className="sx-rk-land" data-rk="land">
         <div className="sx-rk-title">

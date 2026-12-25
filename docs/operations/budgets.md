@@ -56,7 +56,7 @@ same change: the drawn brackets add about 8 KB.
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
 | first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
-| the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 15 KB |
+| the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 16 KB |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 300 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
 
@@ -382,6 +382,11 @@ that `import()` after the page is drawn, so neither first-load number counts it:
 vinext, held to 15 KB by `scripts/checks/lib/budgets/late-js.ts`, which also fails if the page loads it with its first
 scripts. With Canada's clubs (DESIGN §79) they are 494,426 B, 37 B under the line, and 15,017 B on Next: what the
 provinces needed went into the data, which is why a Canadian club has "Canada" among its `find` names.
+
+With what Back goes back to (DESIGN §78.13), the same day, the list needed 379 B more than it had. What only the map uses
+of it went behind the `import()`, as above: following the scroll, and reading which rows are on the screen. The first load
+is 494,287 B on Next, 176 B under the line. The map's script is 15,720 B there and 15,607 B on vinext, over its 15 KB, so
+that line is 16 KB (96 % used): less than the 1.12 × of the rule above, since nothing in it grows with the data.
 
 ### The Worker
 

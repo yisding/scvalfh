@@ -2192,6 +2192,7 @@ to a championship.
 - **The view, the state, the open club and the search** are the page's whole state. The address holds the first three
   (`?age=u16&state=CA&club=sf-hawks`), so a club can be sent to someone or kept as a bookmark; nothing is kept on the device. `#c-<slug>` opens a club
   too. That fragment and the link to "How to read it" are dropped from the address at the next press, or a shared state would open on the words.
+  *What Back does is §78.13.*
 - **Changing the view keeps the open club where it is on the screen**, and the rows slide to their new places round it.
 - **Pressing a club on the map**, its number or its name, opens its row, and opening a row picks out its mark. With a finger a dot is not pressed: it
   is its state's. The pointer over a name lights it and its row, and moves neither. Escape goes back a step: the search, the club, the state.
@@ -2233,14 +2234,15 @@ to a championship.
   rating takes the file over once 40 clubs have an overall place (`MIN_OVERALL_PLACES`): its first small events, in September, give a list of none,
   and the finished season stays until then. `src/store/tournaments/club-rankings.ts` reads it when the site is built, so the Worker holds none of it.
 - **The page**: `src/site/features/tournaments/rankings/`. `RankingsPage.tsx` writes every row and the still map; `rankings-list.ts` is the first
-  script, and `rankings-map.ts` is loaded after the page is drawn.
+  script, and `rankings-map.ts`, loaded after the page is drawn, follows the scroll and reads which rows are on the screen.
 - **Tests**: `tests/ingest/club-rating/overall.test.ts` (the formula), `tests/data/club-rankings-file.test.ts` (the file against the seasons' files),
   `tests/data/club-places-file.test.ts`, `tests/domain/club-rating/us-projection.test.ts`, `tests/site/features/tournaments/rankings-page.test.ts`
   with `rankings-view.test.ts`, `rankings-list.test.ts`, `map-words.test.ts` and `map-layout.test.ts` beside it,
   `tests/ingest/club-rating/rankings.test.ts` (the file's builder, on made-up clubs),
   `tests/store/tournaments/club-rankings.test.ts` and `tests/site/features/about/club-rankings-section.test.ts`.
 - **In a browser**: `scripts/checks/lib/a11y/rankings.mjs`, run by the axe check, works the page by keyboard and watches the map glide (78.12).
-- **Weight**: 105 KB of HTML, gzipped, and 15 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
+  It then goes Back and Forward through a visit, on a desktop and a phone (78.13).
+- **Weight**: 105 KB of HTML, gzipped, and 16 KB of script for the map, each with a line of its own (docs/operations/budgets.md).
 - **After an event is captured**: `pnpm build-club-rating`, then a spot in `club-places.json` for each club it names, then the build again. The
   Sunshine Showcase does not end the word "Provisional"; the first regional championship does.
 
@@ -2270,6 +2272,44 @@ Left as they are:
 - **On a slow network the dots come up to a second before the land**, which is a file of its own. A `preload` has no kind for a drawing that `<use>`
   reads, so it might be fetched twice; not tried.
 - **The card of a shared link is the site's**, as for every tournament and club page.
+
+### 78.13 What Back goes back to (2026-12-25)
+
+Owner ask, 2026-12-25: "On the club ranking page is there a way to get the back button to work? Think carefully about what deserves a new history item."
+Until then no press made one: each was written over the entry the reader came by, so Back left the page, whatever had been looked at on it.
+
+**The rule**: a press that takes the reader somewhere else makes an entry; one that changes what is in front of them is written into the entry they are
+at, so that the address is always right to copy, and does not come between them and the way out.
+
+| A press | An entry | Why |
+|---|---|---|
+| A state or province, by the select or the map | yes | another list, another map, and the page goes to its top |
+| An age group | yes, each | another ranking: every rank, figure and row changes |
+| The nearest club's link, a club found by the search | yes | the page goes to another part of the list |
+| A club on the map | when its row is not on the screen | then the list goes to it; otherwise the row opens where it is |
+| A row, opened or closed | no | it unfolds in place, and the same press undoes it. Ten clubs read would be ten presses to leave |
+| A letter in the search | no | but the first one typed in a state leaves the state, so that one is |
+| A state gone through with the keys | one for them all | the select changes at each key on the way to the state that is meant |
+| "US and Canada", or Escape, out of a state | no: it goes back | see below |
+
+- **Out of a state is Back, when the list they came from is behind.** Otherwise a reader who looks into five states has ten entries to undo, half of
+  them the same list. They find the country where they left it, and not at its top. It is a new entry where what is behind is something else: another
+  age group or state, a search's results, another site.
+- **An entry gives the page back as it was left**: the age group, the state, the open club, the search and the place on the page. The first three are in the
+  address. The search is kept in the entry itself (`history.state`), so that Back from a club that was found shows what else was; like the entry, it
+  goes when the tab is closed, and it is not in an address that is sent to someone. The place is the browser's to restore. It keeps it at the moment the entry
+  is made, so that is done before anything on the page moves.
+- **No smooth scroll on this page**: the browser would take it for its own way back too, and run through the list. "How to read it" is a jump now.
+- **The status line says the list after Back**, as after a press ("US and Canada: 106 ranked overall"), in one sentence for every change of it.
+- **The router is told**: the page's entries are written as Next's guide to `pushState` has it, with the page's own state alone, and the router adds
+  its own. With a copy of the router's state, as before, vinext takes a new entry for the old one. Neither fetches anything on Back.
+
+Left out:
+
+- **An entry for each row opened, or one for the last of them**, so that Back closes it. The row is closed by the press that opened it, by Escape, and by
+  opening another.
+- **Going back when an age group is pressed that was shown just before**, as out of a state. The rows slide to their new places round the open club
+  when the age group changes (78.8), which the browser's own return to a place on the page would cut short.
 
 ## 79. Canada's clubs in the club rankings (2026-12-25)
 

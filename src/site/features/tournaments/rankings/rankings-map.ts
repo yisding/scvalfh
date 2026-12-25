@@ -7,16 +7,17 @@ import { cells, inRange, order, sentence, type PageRankings } from './rankings-v
 /**
  * The map of /rankings once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
  * as solid dots, those below hollow; a state filling the stage; and what a press on it means. It draws on the server's
- * two SVGs and knows of the list only what `update` and `window` tell it. RankingsControls.tsx loads it after the page is
- * drawn, and the list works without it. The movement that the list can do without comes with it: rows that slide, and a
- * row and its mark that light each other. Every height is the stylesheet's: this reads the stage it finds.
+ * two SVGs, and knows of the list what `update` tells it, and which rows are on the screen, which it reads as the page
+ * scrolls. RankingsControls.tsx loads it after the page is drawn, and the list works without it. The movement that the
+ * list can do without comes with it: rows that slide, and a row and its mark that light each other. Every height is the
+ * stylesheet's: this reads the stage it finds.
  */
 
 /**
  * The rows on the screen: the first and the last, as places in `ranked`, or in `rest` where none of `ranked` is there. With
  * none on the screen, `to` is the last that went by and `from` the one after it; before any has, both are the first.
  */
-export interface Seen {
+interface Seen {
   from: number;
   to: number;
   rest: boolean;
@@ -34,9 +35,6 @@ export interface MapState {
   rest: readonly number[];
   waiting: readonly number[];
   searching: boolean;
-  seen: Seen;
-  /** The reader has scrolled. */
-  moved: boolean;
 }
 
 export interface MapEvents {
@@ -45,11 +43,21 @@ export interface MapEvents {
   state: (code: string) => void;
   /** The open club's name was pressed, where its row may be out of sight: on a phone, in a state. */
   see: () => void;
+  /**
+   * The upper and the lower edge of the part of the screen where rows are read, and where the list last left the page: any
+   * other place is the reader's scrolling.
+   */
+  room: () => readonly [low: number, high: number, left: number];
+}
+
+/** What is drawn: the list, which of its rows are on the screen, and whether the reader has scrolled. */
+interface Drawn extends MapState {
+  seen: Seen;
+  moved: boolean;
 }
 
 export interface RankingsMap {
   update: (next: MapState) => void;
-  window: (seen: Seen, moved: boolean) => void;
   /** Rows go from their old heights on the screen to where they are now. */
   slide: (from: ReadonlyMap<HTMLElement, number>) => void;
   destroy: () => void;
@@ -137,7 +145,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     return pen.measureText(marks[i]!.name).width;
   };
 
-  let st: MapState | null = null;
+  let st: Drawn | null = null;
   let view: View = { k: 1, x: 0, y: 0 };
   let W = 0;
   let H = 0;
@@ -158,8 +166,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   /** What a press on a state without clubs says, until the next press or scroll. */
   let note = '';
   let mouse = false;
-  /** A drawing that a pointer has asked for. */
+  /** A drawing that a pointer has asked for, and one that a scroll has. */
   let due = 0;
+  let frame = 0;
 
   /** Fits the country or the chosen state into the stage, and stands the tally at its edge. */
   function measure(now: MapState): void {
@@ -211,7 +220,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   }
 
   /** Draws the state of the list. `glide`: the place on the map changed, not only the numbers. */
-  function draw(now: MapState, glide: boolean): void {
+  function draw(now: Drawn, glide: boolean): void {
     const { ranked, rest, waiting, sel, seen, state } = now;
     clearTimeout(due);
     if (glide) {
@@ -364,7 +373,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   }
 
   /** The headline and its line. */
-  function wordsOf({ view: v, state, sel, ranked, rest, waiting, seen, searching, moved }: MapState, others: 'numbers' | 'dots' | null): MapWords {
+  function wordsOf({ view: v, state, sel, ranked, rest, waiting, seen, searching, moved }: Drawn, others: 'numbers' | 'dots' | null): MapWords {
     const name = (code: string) => states[code]!.name;
     /** A state's line in this view, chosen or pointed at. */
     const line = (code: string): string => {
@@ -412,6 +421,31 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   };
   const rows: HTMLElement[] = [];
   for (const e of root.querySelectorAll<HTMLElement>('[data-c]')) rows[Number(e.dataset.c)] = e;
+  /**
+   * Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`), or
+   * the first while the list is still below: a phone on its side opens on the map alone.
+   */
+  function look(now: MapState): Drawn {
+    const { ranked, rest } = now;
+    const [low, high, left] = on.room();
+    const first = part('rows');
+    // offsetTop, not the row's box: a row that is sliding counts where it is going.
+    const shift = first.getBoundingClientRect().top - first.offsetTop;
+    let seen = { from: 0, to: 0, rest: false };
+    for (const group of [ranked, rest]) {
+      let from = 0;
+      let to = -1;
+      for (const [j, i] of group.entries()) {
+        const middle = shift + rows[i]!.offsetTop + rows[i]!.querySelector('summary')!.offsetHeight / 2;
+        if (middle >= high) break;
+        to = j;
+        if (middle <= low) from = j + 1;
+      }
+      if (to >= 0) seen = { from, to, rest: group === rest };
+      if (from <= to) break;
+    }
+    return { ...now, seen, moved: !!st?.moved || Math.abs(scrollY - left) > 1 };
+  }
   const light = (club: number): void => rows.forEach((e, i) => e.toggleAttribute('data-lit', i === club));
   const point = (club: number, state: string): void => {
     if (club === hover && state === hoverState) return;
@@ -422,7 +456,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     due = window.setTimeout(again, 30);
   };
 
-  const listen = <E extends Event>(where: Element, type: string, act: (e: E) => void): void =>
+  const listen = <E extends Event>(where: EventTarget, type: string, act: (e: E) => void): void =>
     where.addEventListener(type, act as EventListener, { signal: off.signal });
   // Not every browser's click says what pressed it.
   listen<PointerEvent>(svg, 'pointerdown', (e) => {
@@ -459,6 +493,22 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (b) on.state(b.dataset.s!);
   });
 
+  /** The page has scrolled, or has another size: draws again where that changed which rows are on the screen. */
+  const scrolled = (): void => {
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      if (!st) return;
+      const next = look(st);
+      const { seen, moved } = st;
+      if (next.seen.from === seen.from && next.seen.to === seen.to && next.seen.rest === seen.rest && next.moved === moved) return;
+      st = next;
+      note = '';
+      again();
+    });
+  };
+  listen(window, 'scroll', scrolled);
+  listen(window, 'resize', scrolled);
+
   const sized = new ResizeObserver(() => {
     if (!st || stage.clientHeight === 0 || (!stale && stage.clientWidth === W && stage.clientHeight === H)) return;
     measure(st);
@@ -476,9 +526,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
         light(-1);
         measure(next);
       }
-      st = next;
+      st = look(next);
       note = '';
-      draw(next, glide);
+      draw(st, glide);
       if (!first) return;
       // Names are placed by their width: again in the page's own type, and only then may anything move.
       void document.fonts.ready.then(() => {
@@ -488,14 +538,6 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
           land.dataset.go = '';
         });
       });
-    },
-    window(seen, moved) {
-      if (!st) return;
-      const same = seen.from === st.seen.from && seen.to === st.seen.to && seen.rest === st.seen.rest && moved === st.moved;
-      if (same) return;
-      st = { ...st, seen, moved };
-      note = '';
-      again();
     },
     slide(from) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -514,6 +556,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       off.abort();
       sized.disconnect();
       clearTimeout(due);
+      cancelAnimationFrame(frame);
     },
   };
 }
