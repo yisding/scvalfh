@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-19",
+  "capturedOn": "2026-12-24",
   "clubNote": null,
   "divisions": [
     {
@@ -377,7 +377,7 @@
           "number": "B3",
           "pool": null,
           "score": [
-            1,
+            0,
             0
           ],
           "sides": [
@@ -404,7 +404,7 @@
           "pool": null,
           "score": [
             0,
-            1
+            0
           ],
           "sides": [
             {

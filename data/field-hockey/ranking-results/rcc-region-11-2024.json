@@ -1,0 +1,708 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "Coastal Clash",
+              "seed": null,
+              "team": "coastal-clash"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            },
+            {
+              "label": "Hawks",
+              "seed": null,
+              "team": "hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Coastal Clash",
+              "seed": null,
+              "team": "coastal-clash"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hawks",
+              "seed": null,
+              "team": "hawks"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            },
+            {
+              "label": "Coastal Clash",
+              "seed": null,
+              "team": "coastal-clash"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "Hawks",
+              "seed": null,
+              "team": "hawks"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "Coastal Clash",
+              "seed": null,
+              "team": "coastal-clash"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "HTC CA qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "htc-ca"
+        },
+        {
+          "place": 2,
+          "team": "rush"
+        },
+        {
+          "place": 3,
+          "team": "colorado-bears"
+        },
+        {
+          "place": 4,
+          "team": "coastal-clash"
+        },
+        {
+          "place": 5,
+          "team": "hawks"
+        },
+        {
+          "place": 6,
+          "team": "norcal-impact"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "coastal-clash",
+          "name": "Coastal Clash"
+        },
+        {
+          "club": null,
+          "key": "colorado-bears",
+          "name": "Colorado Bears"
+        },
+        {
+          "club": null,
+          "key": "hawks",
+          "name": "Hawks"
+        },
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": null,
+          "key": "norcal-impact",
+          "name": "NorCal Impact"
+        },
+        {
+          "club": null,
+          "key": "rush",
+          "name": "RUSH"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            },
+            {
+              "label": "Myto",
+              "seed": null,
+              "team": "myto"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            },
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Myto",
+              "seed": null,
+              "team": "myto"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-04",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Myto",
+              "seed": null,
+              "team": "myto"
+            },
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            },
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "Myto",
+              "seed": null,
+              "team": "myto"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-05",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "RUSH",
+              "seed": null,
+              "team": "rush"
+            }
+          ],
+          "stage": "league",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "HTC CA qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "htc-ca"
+        },
+        {
+          "place": 2,
+          "team": "rush"
+        },
+        {
+          "place": 3,
+          "team": "norcal-impact"
+        },
+        {
+          "place": 4,
+          "team": "vcrd"
+        },
+        {
+          "place": 5,
+          "team": "myto"
+        }
+      ],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": null,
+          "key": "myto",
+          "name": "Myto"
+        },
+        {
+          "club": null,
+          "key": "norcal-impact",
+          "name": "NorCal Impact"
+        },
+        {
+          "club": null,
+          "key": "rush",
+          "name": "RUSH"
+        },
+        {
+          "club": null,
+          "key": "vcrd",
+          "name": "VCRD"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-05",
+  "id": "rcc-region-11-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 11",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Chula Vista, Calif.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-11",
+  "series": "rcc-region-11",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 11 … U-16 Region 11 … U-19 Region 11 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-11",
+      "what": "USA Field Hockey’s results for Region 11 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 11 … May 4-5 | U-16 | Chula Vista Elite Athlete Training Center | Chula Vista, Calif. | May 4-5 | U-19 | Chula Vista Elite Athlete Training Center | Chula Vista, Calif.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-04",
+  "venue": "Chula Vista Elite Athlete Training Center"
+}

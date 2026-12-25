@@ -1,0 +1,873 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool K",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool K",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "PA Revs Diamond",
+              "seed": null,
+              "team": "pa-revs-diamond"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool K",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool K",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool K",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool K",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Diamond",
+              "seed": null,
+              "team": "pa-revs-diamond"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool K",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool K",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Diamond",
+              "seed": null,
+              "team": "pa-revs-diamond"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool K",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook Black",
+              "seed": null,
+              "team": "nook-black"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool K",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "PA Revs Diamond",
+              "seed": null,
+              "team": "pa-revs-diamond"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 - K",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool K",
+          "rows": [
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "recon",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -7,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nook-black",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 21,
+              "gf": 22,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-thunder",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 7,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-lightning",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "high-styx-hail",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "pa-revs-diamond",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-k",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-hail",
+          "name": "High Styx Hail"
+        },
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "high-styx-thunder",
+          "name": "High Styx Thunder"
+        },
+        {
+          "club": null,
+          "key": "nook-black",
+          "name": "Nook Black"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-diamond",
+          "name": "PA Revs Diamond"
+        },
+        {
+          "club": null,
+          "key": "recon",
+          "name": "Recon"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool S",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "Nook White",
+              "seed": null,
+              "team": "nook-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool S",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shock",
+              "seed": null,
+              "team": "shock"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool S",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TGT",
+              "seed": null,
+              "team": "tgt"
+            },
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool S",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Nook White",
+              "seed": null,
+              "team": "nook-white"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool S",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool S",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TGT",
+              "seed": null,
+              "team": "tgt"
+            },
+            {
+              "label": "Shock",
+              "seed": null,
+              "team": "shock"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool S",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook White",
+              "seed": null,
+              "team": "nook-white"
+            },
+            {
+              "label": "Shock",
+              "seed": null,
+              "team": "shock"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool S",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "TGT",
+              "seed": null,
+              "team": "tgt"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool S",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 7",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool S",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nook White",
+              "seed": null,
+              "team": "nook-white"
+            },
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 6",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool S",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "TGT",
+              "seed": null,
+              "team": "tgt"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool S",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "Shock",
+              "seed": null,
+              "team": "shock"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 - S",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool S",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": -1,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "shock",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nook-white",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-storm",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "tgt",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -14,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "hammers-white",
+              "w": 0
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-fire",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u14-s",
+      "teams": [
+        {
+          "club": null,
+          "key": "hammers-white",
+          "name": "Hammers White"
+        },
+        {
+          "club": null,
+          "key": "high-styx-fire",
+          "name": "High Styx Fire"
+        },
+        {
+          "club": null,
+          "key": "high-styx-storm",
+          "name": "High Styx Storm"
+        },
+        {
+          "club": null,
+          "key": "nook-white",
+          "name": "Nook White"
+        },
+        {
+          "club": null,
+          "key": "shock",
+          "name": "Shock"
+        },
+        {
+          "club": null,
+          "key": "tgt",
+          "name": "TGT"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-16",
+  "id": "nook-winter-series-2023-12-16",
+  "kind": "indoor-tournament",
+  "name": "Nook Sports Winter Field Hockey Series, December 16, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Each pool is a division of its own here, as TourneyMachine lists it; a pool’s placing games, where it has any, have no score there.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312091805094594cbfd61a4f8443",
+  "series": "nook-winter-series",
+  "sources": [
+    {
+      "quote": "2023-2024 Winter Field Hockey Tournament Series 12/16 Dec 16, 2023 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312091805094594cbfd61a4f8443",
+      "what": "TourneyMachine’s results for the 2023-2024 Winter Field Hockey Tournament Series 12/16"
+    }
+  ],
+  "start": "2023-12-16",
+  "venue": "Spooky Nook Sports"
+}

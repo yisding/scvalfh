@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * Capture Junior Premier Hockey's league seasons (src/domain/club-rating/jph-editions.ts) into
- * data/field-hockey/ranking-results/<id>.json, inputs to the national club rating (DESIGN §68.3, DATA-SOURCES §1.16m).
+ * Capture Junior Premier Hockey's league seasons (src/domain/club-rating/jph-editions.ts; 2024's in
+ * history-2023-24-editions.ts) into data/field-hockey/ranking-results/<id>.json, inputs to the national club rating
+ * (DESIGN §68.3, DATA-SOURCES §1.16m).
  *
  *   pnpm fetch-jph-results                           every season in the list
  *   pnpm fetch-jph-results --edition <id>            one: jpil-2027 after each playing day of this winter's league
@@ -23,6 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { HISTORY_2023_24_JPH_EDITIONS } from '../../src/domain/club-rating/history-2023-24-editions';
 import { JPH_EDITIONS } from '../../src/domain/club-rating/jph-editions';
 import { PastEditionSchema, RANKING_RESULTS_DIR } from '../../src/domain/tournaments/past-results-schema';
 import { altiusMatchesUrl, altiusTeamsUrl, parseAltiusMatches, parseAltiusTeams } from '../../src/ingest/sources/altius';
@@ -30,6 +32,8 @@ import { HttpClient } from '../../src/ingest/sources/http';
 import { stableStringify } from '../../src/core/stable-json';
 import { runCliIfMain } from '../lib/cli';
 import { assembleJphEdition, type JphPages } from '../../src/ingest/tournament-captures/jph-results';
+
+const EDITIONS = [...HISTORY_2023_24_JPH_EDITIONS, ...JPH_EDITIONS];
 
 /** The saved page's file name in a --capture or --from directory. */
 export const jphPageFileName = (competition: number, page: 'matches' | 'teams') => `${competition}.${page}.html`;
@@ -45,8 +49,8 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
       'dry-run': { type: 'boolean', default: false },
     },
   });
-  const editions = JPH_EDITIONS.filter((e) => args.edition === undefined || e.id === args.edition);
-  if (editions.length === 0) throw new Error(`unknown edition ${args.edition}: expected one of ${JPH_EDITIONS.map((e) => e.id).join(', ')}`);
+  const editions = EDITIONS.filter((e) => args.edition === undefined || e.id === args.edition);
+  if (editions.length === 0) throw new Error(`unknown edition ${args.edition}: expected one of ${EDITIONS.map((e) => e.id).join(', ')}`);
   const capturedOn = args['captured-on'];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(capturedOn)) throw new Error('--captured-on takes YYYY-MM-DD');
 

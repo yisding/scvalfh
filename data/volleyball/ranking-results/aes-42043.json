@@ -1,0 +1,31 @@
+{
+  "id": "aes-42043",
+  "name": "2026 adidas LSC 1: 14O, 15OU,16OUL, 17s (HOUSTON)",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDIwNDM90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "17 American Blue"
+  ],
+  "teams": [
+    ["G17GCVBA1LS",null,"Gulf Coast Volleyball Association"],
+    ["G17INSTN2NT",null,"Instinct VBC"],
+    ["G17KYCTY2SU",null,"KEY CITY VOLLEYBALL"],
+    ["G17NPJSE1PS",null,"North Pacific Juniors - Seattle"],
+    ["G17NRGVC3NT",null,"NRG Volleyball"],
+    ["G17PULSE1NC","Pulse 17 Black","Pulse Volleyball Club"],
+    ["G17SLAMV1NT",null,"SLAM Volleyball"],
+    ["G17TBOOM1LS",null,"Texas Boom Volleyball"]
+  ],
+  "matches": [
+    ["2026-04-03",0,0,5,"25-8 25-11"],
+    ["2026-04-03",0,3,5,"25-18 25-15"],
+    ["2026-04-03",0,5,1,"28-26 27-25"],
+    ["2026-04-04",0,2,5,"25-14 25-14"],
+    ["2026-04-04",0,5,4,"26-24 20-25 11-15"],
+    ["2026-04-04",0,6,5,"23-25 22-25"],
+    ["2026-04-05",0,5,7,"18-25 24-26"]
+  ]
+}

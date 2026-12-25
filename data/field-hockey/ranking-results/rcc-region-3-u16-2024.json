@@ -1,0 +1,1213 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Lead the Way",
+              "seed": null,
+              "team": "lead-the-way"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lead the Way",
+              "seed": null,
+              "team": "lead-the-way"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lead the Way",
+              "seed": null,
+              "team": "lead-the-way"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-01",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "13th-15th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "9th-12th",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "9th-12th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "13th-15th",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Lead the Way",
+              "seed": null,
+              "team": "lead-the-way"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "5th-8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "9th/10th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "11th/12th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "13th-15th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Lead the Way",
+              "seed": null,
+              "team": "lead-the-way"
+            },
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "5th-8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "7th/8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-02",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "North East Elite and Wizards qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "north-east-elite"
+        },
+        {
+          "place": 2,
+          "team": "wizards"
+        },
+        {
+          "place": 3,
+          "team": "cape-cod"
+        },
+        {
+          "place": 4,
+          "team": "patriot"
+        },
+        {
+          "place": 5,
+          "team": "true-grit"
+        },
+        {
+          "place": 6,
+          "team": "strikers-stars"
+        },
+        {
+          "place": 7,
+          "team": "seacoast"
+        },
+        {
+          "place": 8,
+          "team": "premier"
+        },
+        {
+          "place": 9,
+          "team": "cape-ann"
+        },
+        {
+          "place": 10,
+          "team": "summit"
+        },
+        {
+          "place": 11,
+          "team": "maine-styx"
+        },
+        {
+          "place": 12,
+          "team": "wcufha"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance"
+        },
+        {
+          "club": null,
+          "key": "cape-ann",
+          "name": "Cape Ann"
+        },
+        {
+          "club": null,
+          "key": "cape-cod",
+          "name": "Cape Cod"
+        },
+        {
+          "club": null,
+          "key": "lead-the-way",
+          "name": "Lead the Way"
+        },
+        {
+          "club": null,
+          "key": "maine-styx",
+          "name": "Maine Styx"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite",
+          "name": "North East Elite"
+        },
+        {
+          "club": null,
+          "key": "patriot",
+          "name": "Patriot"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier",
+          "name": "Pine Tree Premier"
+        },
+        {
+          "club": null,
+          "key": "premier",
+          "name": "Premier"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers-stars",
+          "name": "Strikers Stars"
+        },
+        {
+          "club": null,
+          "key": "summit",
+          "name": "Summit"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-02",
+  "id": "rcc-region-3-u16-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 3 (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Worcester, Mass.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-3",
+  "series": "rcc-region-3",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 3 … U-16 Region 3 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-3",
+      "what": "USA Field Hockey’s results for Region 3 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 3 … June 1-2 | U-16 | College of the Holy Cross | Worcester, Mass.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-06-01",
+  "venue": "College of the Holy Cross"
+}

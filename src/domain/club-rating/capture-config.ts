@@ -48,6 +48,12 @@ export interface TmEditionConfig {
    */
   placements?: Readonly<Record<string, ReadonlyArray<string | null>>>;
   /**
+   * Games TourneyMachine prints as 0-0 that were never played, as a source says, by its division name and the games'
+   * numbers: left out, so that nobody reads one as a draw or as a game whose score is missing. Each must be printed 0-0.
+   * The division's own note says why.
+   */
+  unplayed?: Readonly<Record<string, readonly string[]>>;
+  /**
    * TourneyMachine "divisions" that are not a competition (a skills station, a showcase), by name: not read or kept.
    */
   skipDivisions?: readonly string[];

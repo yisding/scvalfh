@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-24",
   "clubNote": null,
   "divisions": [
     {
@@ -1712,13 +1712,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P23",
           "pool": "Pool F",
-          "score": [
-            0,
-            3
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Rye FH Academy U19",
@@ -1816,13 +1813,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P35",
           "pool": "Pool F",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "High Styx Stampede",
@@ -1920,13 +1914,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P11",
           "pool": "Pool F",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Hymax Sabres",
@@ -2076,13 +2067,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
-          "label": null,
+          "label": "Forfeit",
           "number": "P28",
           "pool": "Pool B",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "W C EAGLES E",
@@ -2154,13 +2142,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
-          "label": null,
+          "label": "Forfeit",
           "number": "P15",
           "pool": "Pool B",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Saints",
@@ -2284,13 +2269,10 @@
         {
           "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P4",
           "pool": "Pool B",
-          "score": [
-            0,
-            3
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Rye FHA U19",

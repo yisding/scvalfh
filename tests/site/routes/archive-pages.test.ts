@@ -149,7 +149,8 @@ describe('the tournaments index', () => {
         expect(row.won, row.series).toBeNull();
         continue;
       }
-      expect(row.won, row.series).toMatch(new RegExp(`^${newest!.label.replace(/[()]/g, '\\$&')}: .* won\\b`));
+      expect(row.won!.startsWith(`${newest!.label}: `), row.series).toBe(true);
+      expect(row.won, row.series).toMatch(/ won\b/);
       for (const { division, team } of won) {
         const club = archivedTeamClubPage(newest!.file, division.slug, team.key)?.name;
         expect([team.name, club].some((name) => name && row.won!.includes(name)), `${row.series} ${division.slug}`).toBe(true);
@@ -680,7 +681,10 @@ describe('a ranking-only edition (data/field-hockey/ranking-results, DESIGN §58
     expect(links(section(html, 'california')).filter((l) => l.startsWith('/tournaments/ncc/2025/')).length).toBeGreaterThan(0);
     expect(text).not.toContain('The next one');
     expect(text).toContain('The organizer, USA Field Hockey, calls it the 2025 National Club Championships.');
-    expect(text).toContain('from this page:');
+    expect(fileOf('ncc-2025').sources).toHaveLength(2);
+    expect(text).toContain('from these pages:');
+    expect(fileOf('nit-u14-2025').sources).toHaveLength(1);
+    expect(textOf(await editionPage('nit-u14-2025'))).toContain('from this page:');
     expect(text).toContain('Virginia Beach, Va.');
     // Its series' other year, past-results' 2026 edition.
     expect(links(html)).toContain('/tournaments/ncc/2026');

@@ -25,6 +25,9 @@ export interface SideKey {
   attached: boolean;
   /** The named team the side is one outing of (§61): club, age group, surface (or division kind) and name; null for a championship side or a team no club claims. */
   team: string | null;
+  /** What the club calls the named team, by club, and the number or colour in it (labels.ts); null for none, and wherever `team` is. */
+  label: string | null;
+  mark: string | null;
   /** Where the club's team played, for its depth; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
   surface: 'outdoor' | 'indoor' | null;
   /** Its division's kind, for a 7v7 or co-ed team (§70). */
@@ -46,16 +49,29 @@ const kindOf = (role: GameRole): DivisionKind | null => (role === 'small' || rol
  * name in an event's 11v11 and 7v7 divisions ("Warhawks U14" at the 2026 Sunshine Showcase) is two sides.
  */
 export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideKey {
+  // A check fits a season thirty times over, so a game's sides are read once for each registry.
+  if (!sidesRead.has(resolver)) sidesRead.set(resolver, new WeakMap());
+  const games = sidesRead.get(resolver)!;
+  if (!games.has(game)) games.set(game, new Map());
+  const sides = games.get(game)!;
+  if (!sides.has(team)) sides.set(team, readSide(game, team, resolver));
+  return sides.get(team)!;
+}
+
+const sidesRead = new WeakMap<Resolver, WeakMap<RatedGame, Map<string, SideKey>>>();
+
+function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
   const club = resolver.resolve(team).club;
   const { age } = game;
   const kind = kindOf(game.role);
   const name = `${kind === null ? '' : `${kind}:`}${team.trim().toLowerCase()}`;
   if (club === null) {
     const key = `team:${game.event}:${age}:${name}`;
-    return { club: key, age, side: key, event: game.event, attached: false, team: null, surface: null, kind };
+    return { club: key, age, side: key, event: game.event, attached: false, team: null, label: null, mark: null, surface: null, kind };
   }
-  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, surface: null, kind };
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, label: null, mark: null, surface: null, kind };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
+  const { own, mark } = resolver.label(team);
   return {
     club,
     age,
@@ -63,6 +79,8 @@ export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideK
     event: game.event,
     attached: true,
     team: `${club}|${age}|${kind ?? surface}|${name}`,
+    label: own === '' ? null : `${club}|${own}`,
+    mark: mark === '' ? null : mark,
     surface: age === 'open' || kind !== null ? null : surface,
     kind,
   };

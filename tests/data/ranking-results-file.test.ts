@@ -21,6 +21,12 @@ import {
   HISTORY_SHEET_EDITIONS,
   HISTORY_TM_EDITIONS,
 } from '../../src/domain/club-rating/history-editions';
+import {
+  HISTORY_2023_24_JPH_EDITIONS,
+  HISTORY_2023_24_RATED_EVENTS,
+  HISTORY_2023_24_RCC_EDITIONS,
+  HISTORY_2023_24_TM_EDITIONS,
+} from '../../src/domain/club-rating/history-2023-24-editions';
 import { RANKING_TM_EDITIONS, rccEdition } from '../../src/ingest/tournament-captures/ranking-results-editions';
 import { readRankingEditions } from '../../src/store/tournaments/ranking-results';
 import { RANKING_RESULTS_DIR } from '../../src/domain/tournaments/past-results-schema';
@@ -47,8 +53,9 @@ describe('the files', () => {
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
-    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS];
-    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES, ...HISTORY_SHEET_EDITIONS, ...JPH_EDITIONS].map((c) => c.id).sort());
+    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_2023_24_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS, ...CLUB_EVENT_TM_EDITIONS];
+    const others = [...NITQ_SHEET_SITES, ...HISTORY_SHEET_EDITIONS, ...HISTORY_2023_24_RCC_EDITIONS, ...HISTORY_2023_24_JPH_EDITIONS, ...JPH_EDITIONS];
+    expect(files).toEqual([...configs, ...others].map((c) => c.id).sort());
     expect(editions).toHaveLength(21);
     for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
   });
@@ -158,9 +165,25 @@ describe('the games', () => {
     }
   });
 
-  it('names no winner of a level game: TourneyMachine marks the first side of every one, whoever went on', () => {
-    const marked = editions.flatMap((e) => e.divisions.flatMap((d) => d.games)).filter((g) => g.score && g.score[0] === g.score[1] && g.winner !== null);
-    expect(marked).toEqual([]);
+  it('names a winner of a level game only where its scorer noted a shoot-out: TourneyMachine marks the first side of every one, whoever went on', () => {
+    const marked = editions.flatMap((e) =>
+      e.divisions.flatMap((d) => d.games.filter((g) => g.score && g.score[0] === g.score[1] && g.winner !== null).map((g) => `${e.id} ${g.number}`)),
+    );
+    // The championships' notes, each read on its page (§76.1).
+    expect(marked.sort()).toEqual(['rcc-region-3-u19-2026 B40', 'rcc-region-6-u19-2026 B3', 'rcc-region-6-u19-2026 B4', 'rcc-region-7-u16-2026 B4']);
+  });
+
+  it('holds the shoot-outs and forfeits the scorers of the other TourneyMachine events noted: shoot-outs in knockouts, forfeits with a winner and no score (§76.1)', () => {
+    const games = [...all, ...getPastEditions()]
+      .filter((e) => /tourneymachine/.test(e.resultsUrl ?? ''))
+      .flatMap((e) => e.divisions.flatMap((d) => d.games.map((g) => ({ id: e.id, g }))));
+    const shootOuts = games.filter(({ g }) => g.score && g.score[0] === g.score[1] && g.winner !== null);
+    const forfeits = games.filter(({ g }) => /forfeit$/i.test(g.label ?? ''));
+    const count = (list: typeof games) => Object.fromEntries([...new Set(list.map((x) => x.id))].sort().map((id) => [id, list.filter((x) => x.id === id).length]));
+    expect(shootOuts.every(({ g }) => g.stage === 'bracket')).toBe(true);
+    expect(count(shootOuts.filter(({ id }) => !rcc2026.has(id)))).toEqual({ 'ncc-2024': 2, 'ncc-2025': 18, 'ncc-2026': 12, 'nitq-ithaca-2024': 3, 'nitq-ithaca-2025': 3, 'nitq-ithaca-2027': 1 });
+    expect(count(forfeits)).toEqual({ 'ncc-2025': 2, 'nitq-collegeville-2026': 6, 'nitq-ithaca-2027': 4, 'rcc-region-3-u19-2025': 1 });
+    expect(forfeits.every(({ g }) => g.score === null && g.winner !== null)).toBe(true);
   });
 });
 
@@ -240,6 +263,40 @@ describe('the 2024-25 events (src/domain/club-rating/history-editions.ts)', () =
     }
     expect(HISTORY_RATED_EVENTS.filter((r) => r.role === 'championship')).toHaveLength(19);
     expect(RATED_EVENTS.find((r) => r.id === 'cal-cup-2025')?.divisions).toEqual({ 'Women’s U19': 'u19' });
+  });
+});
+
+describe('the 2023-24 season', () => {
+  const season = [...HISTORY_2023_24_TM_EDITIONS, ...HISTORY_2023_24_RCC_EDITIONS, ...HISTORY_2023_24_JPH_EDITIONS].map((c) => all.find((e) => e.id === c.id)!);
+
+  it('is 49 events from November 2023 to June 2024, each game on a day of its own event', () => {
+    expect(season).toHaveLength(49);
+    for (const e of season) {
+      expect(e.start >= '2023-11-24' && (e.end ?? e.start) <= '2024-06-30', e.id).toBe(true);
+      for (const g of e.divisions.flatMap((d) => d.games)) expect(g.date! >= e.start && g.date! <= (e.end ?? e.start), `${e.id} ${g.number}`).toBe(true);
+    }
+  });
+
+  it('is rated whole, every rated division one the file holds', () => {
+    expect(HISTORY_2023_24_RATED_EVENTS.map((r) => r.id).sort()).toEqual(season.map((e) => e.id).sort());
+    for (const r of HISTORY_2023_24_RATED_EVENTS) {
+      expect(RATED_EVENTS).toContainEqual(r);
+      const names = season.find((e) => e.id === r.id)!.divisions.map((d) => d.name);
+      for (const division of Object.keys(r.divisions)) expect(names, r.id).toContain(division);
+    }
+  });
+
+  it('has the regional championships as USA Field Hockey’s pages print them: 29 divisions of ten regions', () => {
+    const regions = HISTORY_2023_24_RCC_EDITIONS.map((c) => season.find((e) => e.id === c.id)!);
+    expect(new Set(regions.map((e) => e.series)).size).toBe(10);
+    const divisions = regions.flatMap((e) => e.divisions);
+    expect(divisions).toHaveLength(29);
+    // Every game has its score, and every winner is the side that scored more, or won the shoot-out of a level final.
+    for (const g of divisions.flatMap((d) => d.games)) {
+      expect(g.score).not.toBeNull();
+      if (g.score![0] !== g.score![1]) expect(g.winner).toBe(g.score![0] > g.score![1] ? 0 : 1);
+      else if (g.winner !== null) expect(g.stage).toBe('final');
+    }
   });
 });
 

@@ -35,6 +35,7 @@ import { JPH_RATED_EVENTS } from './jph-editions';
 import { NIF_RATED_EVENTS } from './nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from './nitq-editions';
 import { HISTORY_RATED_EVENTS } from './history-editions';
+import { HISTORY_2023_24_RATED_EVENTS } from './history-2023-24-editions';
 import { RATING_AGES } from './rated-event';
 import type { RatingAge, RatedEvent } from './rated-event';
 
@@ -76,6 +77,8 @@ const RCC_2026_IDS = [
 ] as const;
 
 export const RATED_EVENTS: readonly RatedEvent[] = [
+  // 2023-24, the prior of 2024-25 (src/domain/club-rating/history-2023-24-editions.ts).
+  ...HISTORY_2023_24_RATED_EVENTS,
   // 2024-25, the prior of 2025-26 (src/domain/club-rating/history-editions.ts), and Cal Cup 2025's one youth division.
   ...HISTORY_RATED_EVENTS,
   { id: 'cal-cup-2025', source: 'archive', role: 'showcase', divisions: { 'Women’s U19': 'u19' } },

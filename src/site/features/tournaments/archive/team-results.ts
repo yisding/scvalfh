@@ -33,6 +33,9 @@ export function knockoutOf(e: Edition, d: Division): DivisionKnockout {
   return k;
 }
 
+/** How many teams a division had: one listed a second time, for the other day it entered (the 2026 Limelight's), is one team. */
+export const teamCount = (d: Pick<PastDivision, 'teams'>): number => new Set(d.teams.map((t) => t.name)).size;
+
 /** A game that ended level: a tie in a pool; in a knockout, one that something else decided. */
 export const isLevel = (g: Pick<PastGame, 'score'>) => g.score !== null && g.score[0] === g.score[1];
 

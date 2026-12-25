@@ -9,12 +9,11 @@
  * 2025 National Club Championships (…/events/2025/June/24/ncc), the 2025 National Indoor Tournament
  * (…/events/2025/February/14/nit) and the 2025 Regional Club Championships
  * (…/events/2025/april/26/rcc/results/r<region>). The dates are TourneyMachine's, which the capture checks against its
- * pages. Only TourneyMachine's page is quoted: the rating reads the games alone, so no placement or qualifier from
- * another page is kept.
+ * pages. Only TourneyMachine's page is quoted, but where another says what its scores do not: the rating reads the games
+ * alone, so no placement or qualifier from another page is kept.
  *
- * Not captured, for want of a source: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no
- * TourneyMachine page found; the Winter Escape since: club-event-editions.ts), and the 2025 Region 7 U-16 and Region 8N
- * U-14 championships (USA Field Hockey links no results). Region 5's U-19 championship was posted as a PDF sheet only:
+ * Not captured, for want of a source: the 2025 Region 7 U-16 and Region 8N U-14 championships (USA Field Hockey links no
+ * results). The 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape are in club-event-editions.ts. Region 5's U-19 championship was posted as a PDF sheet only:
  * HISTORY_SHEET_EDITIONS, captured by `pnpm fetch-nitq-sheets` (DESIGN §71).
  */
 
@@ -42,6 +41,10 @@ interface HistoryEvent {
    * never reads.
    */
   skipDivisions?: readonly string[];
+  /** As TmEditionConfig's: games printed 0-0 and never played, with the pages that say so and a note for each division. */
+  unplayed?: TmEditionConfig['unplayed'];
+  sources?: TmEditionConfig['sources'];
+  divisionNotes?: TmEditionConfig['divisionNotes'];
 }
 
 function edition(e: HistoryEvent): TmEditionConfig {
@@ -59,7 +62,9 @@ function edition(e: HistoryEvent): TmEditionConfig {
     region: 'national',
     venue: null,
     next: { calendarId: null, href: null },
-    sources: [],
+    sources: e.sources ?? [],
+    ...(e.unplayed ? { unplayed: e.unplayed } : {}),
+    ...(e.divisionNotes ? { divisionNotes: e.divisionNotes } : {}),
     notes: [],
     clubs: {},
     clubNote: null,
@@ -192,6 +197,16 @@ const EVENTS: readonly HistoryEvent[] = [
     start: '2025-06-24',
     end: '2025-07-02',
     place: 'Virginia Beach, Va.',
+    unplayed: { 'U19 Girls': ['B37', 'B38', 'B41', 'B44'] },
+    sources: [
+      {
+        url: 'https://www.usafieldhockey.com/news/2025/july/03/2025-ncc-concludes-wc-eagles-garner-clean-sweep-with-u-19-gold',
+        what: 'USA Field Hockey’s report of the U-19 championship (the placing games the weather stopped, and the places they left shared)',
+        quote:
+          'Due to the weather delays, several placement games were not able to be played, leading to several co-finishes. … T-9. AGH T-9. Freedom HKY T-11. IFHCK T-11. Spirit of USA T-13. Pinnacle T-13. Washington Wolves T-15. HTC CA T-15. FHL',
+      },
+    ],
+    divisionNotes: { 'U19 Girls': 'Weather stopped the last four placing games. TourneyMachine prints them 0-0; USA Field Hockey says they were not played, and shares each place.' },
   },
 ];
 

@@ -1,0 +1,2657 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Cupid Pool",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Dancer Pool",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Cupid Pool",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Dancer Pool",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Cupid Pool",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            },
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Dancer Pool",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod White",
+              "seed": null,
+              "team": "cape-cod-white"
+            },
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Cupid Pool",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Dancer Pool",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Cupid Pool",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Dancer Pool",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "Cape Cod White",
+              "seed": null,
+              "team": "cape-cod-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Cupid Pool",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Dancer Pool",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Cupid Pool",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Dancer Pool",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape Cod White",
+              "seed": null,
+              "team": "cape-cod-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Cupid Pool",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Lincoln",
+              "seed": null,
+              "team": "summit-lincoln"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Dancer Pool",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Santa Pool",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": null,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Santa Pool",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Cupid Pool",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Dancer Pool",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Cupid Pool",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Dancer Pool",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Black",
+              "seed": null,
+              "team": "seacoast-black"
+            },
+            {
+              "label": "Cape Cod White",
+              "seed": null,
+              "team": "cape-cod-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Santa Pool",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Santa Pool",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": null,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Santa Pool",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Gold",
+              "seed": null,
+              "team": "seacoast-gold"
+            },
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Santa Pool",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": null,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Liberty",
+              "seed": 1,
+              "team": "summit-liberty"
+            },
+            {
+              "label": "Seacoast Gold",
+              "seed": 2,
+              "team": "seacoast-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-17",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": 3,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Wizards 1",
+              "seed": 4,
+              "team": "wizards-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Cupid Pool",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhw-navy",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "summit-lincoln",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "striker-stars-2",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -11,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dancer Pool",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-black",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "striker-stars-1",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": 4,
+              "gf": 12,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cape-cod-white",
+              "w": 2
+            },
+            {
+              "ga": 19,
+              "gd": -15,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-black",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -13,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Santa Pool",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 6,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "summit-liberty",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-gold",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nee-gold",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "wizards-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-cod-white",
+          "name": "Cape Cod White"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE Gold"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "seacoast-black",
+          "name": "Seacoast Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-gold",
+          "name": "Seacoast Gold"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhw-navy",
+          "name": "Seacoast NHW - Navy"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-1",
+          "name": "Striker Stars 1"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-2",
+          "name": "Striker Stars 2"
+        },
+        {
+          "club": null,
+          "key": "summit-liberty",
+          "name": "Summit Liberty"
+        },
+        {
+          "club": null,
+          "key": "summit-lincoln",
+          "name": "Summit Lincoln"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wizards-1",
+          "name": "Wizards 1"
+        },
+        {
+          "club": null,
+          "key": "wizards-2",
+          "name": "Wizards 2"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Prancer Pool",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Red",
+              "seed": null,
+              "team": "nee-red"
+            },
+            {
+              "label": "Seacoast NHS - White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Vixen Division",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Prancer Pool",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Red",
+              "seed": null,
+              "team": "nee-red"
+            },
+            {
+              "label": "Premier Blue 2",
+              "seed": null,
+              "team": "premier-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Vixen Division",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS - White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Vixen Division",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS - White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Premier Blue 2",
+              "seed": null,
+              "team": "premier-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Vixen Division",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Vixen Division",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS - White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Vixen Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Prancer Pool",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "NEE Red",
+              "seed": null,
+              "team": "nee-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Vixen Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue 2",
+              "seed": null,
+              "team": "premier-blue-2"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Vixen Division",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            },
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Prancer Pool",
+          "score": [
+            3,
+            7
+          ],
+          "sides": [
+            {
+              "label": "NEE Red",
+              "seed": null,
+              "team": "nee-red"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Vixen Division",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Premier Blue 2",
+              "seed": null,
+              "team": "premier-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Vixen Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Prancer Pool",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Vixen Division",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Prancer Pool",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Vixen Division",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Prancer Pool",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "summit-major",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 10,
+              "gf": 19,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nee-red",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -8,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "premier-blue-2",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhs-white",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "striker-stars-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Vixen Division",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 23,
+              "gf": 24,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "summit-monadnock",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 9,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cape-cod-blue",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 26,
+              "gf": 28,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 3
+            },
+            {
+              "ga": 16,
+              "gd": -13,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhs-navy",
+              "w": 1
+            },
+            {
+              "ga": 25,
+              "gd": -23,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhw-navy",
+              "w": 1
+            },
+            {
+              "ga": 23,
+              "gd": -22,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "striker-stars-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-cod-blue",
+          "name": "Cape Cod Blue"
+        },
+        {
+          "club": null,
+          "key": "nee-red",
+          "name": "NEE Red"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "premier-blue-2",
+          "name": "Premier Blue 2"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-navy",
+          "name": "Seacoast NHS - Navy"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-white",
+          "name": "Seacoast NHS - White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhw-navy",
+          "name": "Seacoast NHW - Navy"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-1",
+          "name": "Striker Stars 1"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-2",
+          "name": "Striker Stars 2"
+        },
+        {
+          "club": null,
+          "key": "summit-major",
+          "name": "Summit Major"
+        },
+        {
+          "club": null,
+          "key": "summit-monadnock",
+          "name": "Summit Monadnock"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Blitzen Division",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Dasher Division",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE White",
+              "seed": null,
+              "team": "nee-white"
+            },
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Blitzen Division",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Dasher Division",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE White",
+              "seed": null,
+              "team": "nee-white"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Blitzen Division",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Dasher Division",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Blitzen Division",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Dasher Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Blitzen Division",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Dasher Division",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Blitzen Division",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit U19",
+              "seed": null,
+              "team": "true-grit-u19"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Dasher Division",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue",
+              "seed": null,
+              "team": "premier-blue"
+            },
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Blitzen Division",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Dasher Division",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "NEE White",
+              "seed": null,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Blitzen Division",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            },
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Dasher Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Dasher Division",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE White",
+              "seed": null,
+              "team": "nee-white"
+            },
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Blitzen Division",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Blitzen Division",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Seacoast NHW - Navy",
+              "seed": null,
+              "team": "seacoast-nhw-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Dasher Division",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Blitzen Division",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 1",
+              "seed": null,
+              "team": "striker-stars-1"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Dasher Division",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS White",
+              "seed": null,
+              "team": "seacoast-nhs-white"
+            },
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Blitzen Division",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Silver",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Seacoast NHS - Navy",
+              "seed": null,
+              "team": "seacoast-nhs-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "The Rim Sports Complex - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Dasher Division",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Cape Cod Blue",
+              "seed": null,
+              "team": "cape-cod-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Blitzen Division",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit-u19",
+              "w": 4
+            },
+            {
+              "ga": 9,
+              "gd": -1,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "summit-washington",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-nhs-navy",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -10,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "striker-stars-1",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -9,
+              "gf": 5,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "seacoast-nhw-navy",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dasher Division",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "cape-cod-blue",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nee-white",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "summit-kearsarge",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "premier-blue",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 3,
+              "team": "striker-stars-2",
+              "w": 0
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "seacoast-nhs-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-cod-blue",
+          "name": "Cape Cod Blue"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE Silver"
+        },
+        {
+          "club": null,
+          "key": "nee-white",
+          "name": "NEE White"
+        },
+        {
+          "club": null,
+          "key": "premier-blue",
+          "name": "Premier Blue"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-navy",
+          "name": "Seacoast NHS - Navy"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-white",
+          "name": "Seacoast NHS White"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhw-navy",
+          "name": "Seacoast NHW - Navy"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-1",
+          "name": "Striker Stars 1"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-2",
+          "name": "Striker Stars 2"
+        },
+        {
+          "club": null,
+          "key": "summit-kearsarge",
+          "name": "Summit Kearsarge"
+        },
+        {
+          "club": null,
+          "key": "summit-washington",
+          "name": "Summit Washington"
+        },
+        {
+          "club": null,
+          "key": "true-grit-u19",
+          "name": "True Grit U19"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-17",
+  "id": "winter-bash-2023",
+  "kind": "indoor-tournament",
+  "name": "2023 Winter Bash",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its division younger than U-14 is not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312051348517487082469c4f6846",
+  "series": "winter-bash",
+  "sources": [
+    {
+      "quote": "Winter Bash Dec 16 - 17, 2023 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312051348517487082469c4f6846",
+      "what": "TourneyMachine’s results for the Winter Bash"
+    },
+    {
+      "quote": "Guaranteed 4 x 25 minute games – 6v6, indoor rules",
+      "url": "https://performancesportevents.com/tournament/winter-bash-2026/",
+      "what": "Performance Sport Events’ page for the tournament (that it is indoor, six a side; read for the 2026 one)"
+    }
+  ],
+  "start": "2023-12-16",
+  "venue": "The Rim Sports Complex"
+}

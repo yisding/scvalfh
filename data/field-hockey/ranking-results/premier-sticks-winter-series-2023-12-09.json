@@ -1,0 +1,3821 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake Field Hockey Club",
+              "seed": null,
+              "team": "team-chesapeake-field-hockey-club"
+            },
+            {
+              "label": "Hammers Blue U14",
+              "seed": null,
+              "team": "hammers-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "Downingtown Drive Blue",
+              "seed": null,
+              "team": "downingtown-drive-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U14B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Sharks",
+              "seed": null,
+              "team": "strong-island-sharks"
+            },
+            {
+              "label": "Hammers Gray U14",
+              "seed": null,
+              "team": "hammers-gray-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U14B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Downingtown Drive White",
+              "seed": null,
+              "team": "downingtown-drive-white"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammerheads",
+              "seed": null,
+              "team": "hammerheads"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U14B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            },
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U14A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U14",
+              "seed": null,
+              "team": "hammers-blue-u14"
+            },
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U14B",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Hammers Gray U14",
+              "seed": null,
+              "team": "hammers-gray-u14"
+            },
+            {
+              "label": "Downingtown Drive White",
+              "seed": null,
+              "team": "downingtown-drive-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U14A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake Field Hockey Club",
+              "seed": null,
+              "team": "team-chesapeake-field-hockey-club"
+            },
+            {
+              "label": "Hammerheads",
+              "seed": null,
+              "team": "hammerheads"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U14A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Downingtown Drive Blue",
+              "seed": null,
+              "team": "downingtown-drive-blue"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Sharks",
+              "seed": null,
+              "team": "strong-island-sharks"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U14B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U14",
+              "seed": null,
+              "team": "hammers-blue-u14"
+            },
+            {
+              "label": "Hammerheads",
+              "seed": null,
+              "team": "hammerheads"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "U14B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            },
+            {
+              "label": "Hammers Gray U14",
+              "seed": null,
+              "team": "hammers-gray-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P17",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            },
+            {
+              "label": "Downingtown Drive White",
+              "seed": null,
+              "team": "downingtown-drive-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "U14A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Downingtown Drive Blue",
+              "seed": null,
+              "team": "downingtown-drive-blue"
+            },
+            {
+              "label": "Team Chesapeake Field Hockey Club",
+              "seed": null,
+              "team": "team-chesapeake-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "U14B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Strong Island Sharks",
+              "seed": null,
+              "team": "strong-island-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "U14A",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U14",
+              "seed": null,
+              "team": "hammers-blue-u14"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P22",
+          "pool": "U14B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            },
+            {
+              "label": "Hammers Gray U14",
+              "seed": null,
+              "team": "hammers-gray-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "U14A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Downingtown Drive Blue",
+              "seed": null,
+              "team": "downingtown-drive-blue"
+            },
+            {
+              "label": "Hammerheads",
+              "seed": null,
+              "team": "hammerheads"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "U14A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "Team Chesapeake Field Hockey Club",
+              "seed": null,
+              "team": "team-chesapeake-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "U14B",
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Downingtown Drive White",
+              "seed": null,
+              "team": "downingtown-drive-white"
+            },
+            {
+              "label": "Strong Island Sharks",
+              "seed": null,
+              "team": "strong-island-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 26,
+              "gf": 28,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "downingtown-drive-blue",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "hammers-blue-u14",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "hammerheads",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "team-chesapeake-field-hockey-club",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -13,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "long-island-white",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -11,
+              "gf": 4,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "delaware-shore",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14B",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 20,
+              "gf": 24,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "downingtown-drive-white",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "leopard-sharks",
+              "w": 3
+            },
+            {
+              "ga": 17,
+              "gd": -8,
+              "gf": 9,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "hammers-gray-u14",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -3,
+              "gf": 9,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "strong-island-sharks",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "delaware-surge",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "delaware-shore",
+          "name": "Delaware Shore"
+        },
+        {
+          "club": null,
+          "key": "delaware-surge",
+          "name": "Delaware Surge"
+        },
+        {
+          "club": null,
+          "key": "downingtown-drive-blue",
+          "name": "Downingtown Drive Blue"
+        },
+        {
+          "club": null,
+          "key": "downingtown-drive-white",
+          "name": "Downingtown Drive White"
+        },
+        {
+          "club": null,
+          "key": "hammerheads",
+          "name": "Hammerheads"
+        },
+        {
+          "club": null,
+          "key": "hammers-blue-u14",
+          "name": "Hammers Blue U14"
+        },
+        {
+          "club": null,
+          "key": "hammers-gray-u14",
+          "name": "Hammers Gray U14"
+        },
+        {
+          "club": null,
+          "key": "leopard-sharks",
+          "name": "Leopard Sharks"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-white",
+          "name": "Long Island White"
+        },
+        {
+          "club": null,
+          "key": "strong-island-sharks",
+          "name": "Strong Island Sharks"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-field-hockey-club",
+          "name": "Team Chesapeake Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U16",
+              "seed": null,
+              "team": "hammers-blue-u16"
+            },
+            {
+              "label": "H2O U16 BLUE",
+              "seed": null,
+              "team": "h2o-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 Green",
+              "seed": null,
+              "team": "mayhem-u16-green"
+            },
+            {
+              "label": "U16 FSC Green",
+              "seed": null,
+              "team": "u16-fsc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U16B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-black"
+            },
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U16C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Pumas",
+              "seed": null,
+              "team": "strong-island-pumas"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U16C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Perfect Performance Mustangs U16 Orange",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-orange"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U16D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U16 Black",
+              "seed": null,
+              "team": "team-chesapeake-u16-black"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U16D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            },
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "U16A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O U16 BLUE",
+              "seed": null,
+              "team": "h2o-u16-blue"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "U16A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U16",
+              "seed": null,
+              "team": "hammers-blue-u16"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "U16B",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "U16 FSC Green",
+              "seed": null,
+              "team": "u16-fsc-green"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P15",
+          "pool": "U16B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 Green",
+              "seed": null,
+              "team": "mayhem-u16-green"
+            },
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "U16C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Orange",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "U16C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Pumas",
+              "seed": null,
+              "team": "strong-island-pumas"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "U16D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            },
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P19",
+          "pool": "U16D",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U16 Black",
+              "seed": null,
+              "team": "team-chesapeake-u16-black"
+            },
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "U16A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            },
+            {
+              "label": "H2O U16 BLUE",
+              "seed": null,
+              "team": "h2o-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "U16A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U16",
+              "seed": null,
+              "team": "hammers-blue-u16"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "U16B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "U16 FSC Green",
+              "seed": null,
+              "team": "u16-fsc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P26",
+          "pool": "U16B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 Green",
+              "seed": null,
+              "team": "mayhem-u16-green"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "U16C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "U16C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Pumas",
+              "seed": null,
+              "team": "strong-island-pumas"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Orange",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P29",
+          "pool": "U16D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P30",
+          "pool": "U16D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U16 Black",
+              "seed": null,
+              "team": "team-chesapeake-u16-black"
+            },
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 3,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "RECON",
+              "seed": 3,
+              "team": "recon"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O U16 BLUE",
+              "seed": 2,
+              "team": "h2o-u16-blue"
+            },
+            {
+              "label": "MAYHEM U16 Green",
+              "seed": 2,
+              "team": "mayhem-u16-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U16",
+              "seed": 1,
+              "team": "hammers-blue-u16"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": 1,
+              "team": "perfect-performance-mustangs-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Surge",
+              "seed": 4,
+              "team": "delaware-surge"
+            },
+            {
+              "label": "U16 FSC Green",
+              "seed": 4,
+              "team": "u16-fsc-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Pumas",
+              "seed": 4,
+              "team": "strong-island-pumas"
+            },
+            {
+              "label": "Long Island White",
+              "seed": 4,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "U16E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P32",
+          "pool": "U16E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U16 HONOR",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            },
+            {
+              "label": "Hammers Gray U16",
+              "seed": null,
+              "team": "hammers-gray-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "U16E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Perfect Performance Mustangs U16 Orange",
+              "seed": 3,
+              "team": "perfect-performance-mustangs-u16-orange"
+            },
+            {
+              "label": "Team Chesapeake U16 Black",
+              "seed": 3,
+              "team": "team-chesapeake-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": 2,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Souderton Strikers Black",
+              "seed": 2,
+              "team": "souderton-strikers-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:24",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": 1,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Strong Island Huskies",
+              "seed": 1,
+              "team": "strong-island-huskies"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P34",
+          "pool": "U16E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "UNITED FHC U16 HONOR",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "U16E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "U16E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "Hammers Gray U16",
+              "seed": null,
+              "team": "hammers-gray-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P37",
+          "pool": "U16E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Hammers Gray U16",
+              "seed": null,
+              "team": "hammers-gray-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P38",
+          "pool": "U16E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "UNITED FHC U16 HONOR",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P39",
+          "pool": "U16E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P40",
+          "pool": "U16E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P41",
+          "pool": "U16E",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "UNITED FHC U16 HONOR",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P42",
+          "pool": "U16E",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Hammers Gray U16",
+              "seed": null,
+              "team": "hammers-gray-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "hammers-blue-u16",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "h2o-u16-blue",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "delaware-surge",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "perfect-performance-mustangs-u16-black",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 11,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-u16-green",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "recon",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "u16-fsc-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16C",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "east-end-blue",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "perfect-performance-mustangs-u16-orange",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strong-island-pumas",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16D",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strong-island-huskies",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "souderton-strikers-black",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -8,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "team-chesapeake-u16-black",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16E",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "long-island-mint",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 10,
+              "gf": 13,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "uprise-purple",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "hammers-gray-u16",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -8,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "united-fhc-u16-honor",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "east-end-black",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -9,
+              "gf": 3,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "delaware-surge",
+          "name": "Delaware Surge"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "h2o-u16-blue",
+          "name": "H2O U16 BLUE"
+        },
+        {
+          "club": null,
+          "key": "hammers-blue-u16",
+          "name": "Hammers Blue U16"
+        },
+        {
+          "club": null,
+          "key": "hammers-gray-u16",
+          "name": "Hammers Gray U16"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "long-island-white",
+          "name": "Long Island White"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u16-green",
+          "name": "MAYHEM U16 Green"
+        },
+        {
+          "club": null,
+          "key": "perfect-performance-mustangs-u16-black",
+          "name": "Perfect Performance Mustangs U16 Black"
+        },
+        {
+          "club": null,
+          "key": "perfect-performance-mustangs-u16-orange",
+          "name": "Perfect Performance Mustangs U16 Orange"
+        },
+        {
+          "club": null,
+          "key": "recon",
+          "name": "RECON"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-black",
+          "name": "Souderton Strikers Black"
+        },
+        {
+          "club": null,
+          "key": "strong-island-huskies",
+          "name": "Strong Island Huskies"
+        },
+        {
+          "club": null,
+          "key": "strong-island-pumas",
+          "name": "Strong Island Pumas"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-u16-black",
+          "name": "Team Chesapeake U16 Black"
+        },
+        {
+          "club": null,
+          "key": "u16-fsc-green",
+          "name": "U16 FSC Green"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u16-honor",
+          "name": "UNITED FHC U16 HONOR"
+        },
+        {
+          "club": null,
+          "key": "uprise-purple",
+          "name": "UPRISE Purple"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U19E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U19E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P19",
+          "pool": "U19E",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Reef Sharks",
+              "seed": null,
+              "team": "reef-sharks"
+            },
+            {
+              "label": "Horizon U19",
+              "seed": null,
+              "team": "horizon-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            },
+            {
+              "label": "Hammers Gray U19",
+              "seed": null,
+              "team": "hammers-gray-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P20",
+          "pool": "U19E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P29",
+          "pool": "U19E",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P30",
+          "pool": "U19E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U19 Black",
+              "seed": null,
+              "team": "team-chesapeake-u19-black"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "U19D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Eagles",
+              "seed": null,
+              "team": "strong-island-eagles"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "U19C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Reef Sharks",
+              "seed": null,
+              "team": "reef-sharks"
+            },
+            {
+              "label": "Hammers Gray U19",
+              "seed": null,
+              "team": "hammers-gray-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P32",
+          "pool": "U19E",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "U19C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19",
+              "seed": null,
+              "team": "horizon-u19"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "U19D",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Eagles",
+              "seed": null,
+              "team": "strong-island-eagles"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P31",
+          "pool": "U19E",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P34",
+          "pool": "U19E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Shore",
+              "seed": null,
+              "team": "delaware-shore"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "U19B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Coral Sharks",
+              "seed": null,
+              "team": "coral-sharks"
+            },
+            {
+              "label": "Perfect Performance Mustangs U19 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "U19A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O U19 BLUE",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            },
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "U19A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "Hammers Blue U19",
+              "seed": null,
+              "team": "hammers-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P33",
+          "pool": "U19E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "U19B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "U19D",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U19 Black",
+              "seed": null,
+              "team": "team-chesapeake-u19-black"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "U19C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers Gray U19",
+              "seed": null,
+              "team": "hammers-gray-u19"
+            },
+            {
+              "label": "Horizon U19",
+              "seed": null,
+              "team": "horizon-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "U19C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Reef Sharks",
+              "seed": null,
+              "team": "reef-sharks"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U19B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Coral Sharks",
+              "seed": null,
+              "team": "coral-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U19B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Perfect Performance Mustangs U19 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u19-black"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U19A",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Hammers Blue U19",
+              "seed": null,
+              "team": "hammers-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U19A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "H2O U19 BLUE",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P27",
+          "pool": "U19D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "U19D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U19 Black",
+              "seed": null,
+              "team": "team-chesapeake-u19-black"
+            },
+            {
+              "label": "Strong Island Eagles",
+              "seed": null,
+              "team": "strong-island-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "RECON",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U19",
+              "seed": null,
+              "team": "hammers-blue-u19"
+            },
+            {
+              "label": "H2O U19 BLUE",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "U19B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Surge",
+              "seed": null,
+              "team": "delaware-surge"
+            },
+            {
+              "label": "Coral Sharks",
+              "seed": null,
+              "team": "coral-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:32",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "U19B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Perfect Performance Mustangs U19 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island White",
+              "seed": 3,
+              "team": "long-island-white"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": 3,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19",
+              "seed": 2,
+              "team": "horizon-u19"
+            },
+            {
+              "label": "Strong Island Eagles",
+              "seed": 2,
+              "team": "strong-island-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Reef Sharks",
+              "seed": 1,
+              "team": "reef-sharks"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": 1,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers Gray U19",
+              "seed": 4,
+              "team": "hammers-gray-u19"
+            },
+            {
+              "label": "Team Chesapeake U19 Black",
+              "seed": 4,
+              "team": "team-chesapeake-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O U19 BLUE",
+              "seed": 3,
+              "team": "h2o-u19-blue"
+            },
+            {
+              "label": "Coral Sharks",
+              "seed": 3,
+              "team": "coral-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RECON",
+              "seed": 2,
+              "team": "recon"
+            },
+            {
+              "label": "Delaware Surge",
+              "seed": 2,
+              "team": "delaware-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC Black",
+              "seed": 1,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Perfect Performance Mustangs U19 Black",
+              "seed": 1,
+              "team": "perfect-performance-mustangs-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-09",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue U19",
+              "seed": 4,
+              "team": "hammers-blue-u19"
+            },
+            {
+              "label": "East End Blue",
+              "seed": 4,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "22:28",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "fsc-black",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "recon",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "h2o-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -10,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-blue-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "perfect-performance-mustangs-u19-black",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "delaware-surge",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "coral-sharks",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "east-end-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "reef-sharks",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "horizon-u19",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "long-island-white",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "hammers-gray-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19D",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "uprise-u19-gray",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 2,
+              "gf": 3,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "strong-island-eagles",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "long-island-gray",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -10,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "team-chesapeake-u19-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19E",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "long-island-mint",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "east-end-black",
+              "w": 3
+            },
+            {
+              "ga": 12,
+              "gd": -8,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "souderton-strikers-silver",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "thresher-sharks",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -10,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "delaware-shore",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "coral-sharks",
+          "name": "Coral Sharks"
+        },
+        {
+          "club": null,
+          "key": "delaware-shore",
+          "name": "Delaware Shore"
+        },
+        {
+          "club": null,
+          "key": "delaware-surge",
+          "name": "Delaware Surge"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "fsc-black",
+          "name": "FSC Black"
+        },
+        {
+          "club": null,
+          "key": "h2o-u19-blue",
+          "name": "H2O U19 BLUE"
+        },
+        {
+          "club": null,
+          "key": "hammers-blue-u19",
+          "name": "Hammers Blue U19"
+        },
+        {
+          "club": null,
+          "key": "hammers-gray-u19",
+          "name": "Hammers Gray U19"
+        },
+        {
+          "club": null,
+          "key": "horizon-u19",
+          "name": "Horizon U19"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "long-island-white",
+          "name": "Long Island White"
+        },
+        {
+          "club": null,
+          "key": "perfect-performance-mustangs-u19-black",
+          "name": "Perfect Performance Mustangs U19 Black"
+        },
+        {
+          "club": null,
+          "key": "recon",
+          "name": "RECON"
+        },
+        {
+          "club": null,
+          "key": "reef-sharks",
+          "name": "Reef Sharks"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-silver",
+          "name": "Souderton Strikers Silver"
+        },
+        {
+          "club": null,
+          "key": "strong-island-eagles",
+          "name": "Strong Island Eagles"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-u19-black",
+          "name": "Team Chesapeake U19 Black"
+        },
+        {
+          "club": null,
+          "key": "thresher-sharks",
+          "name": "Thresher Sharks"
+        },
+        {
+          "club": null,
+          "key": "uprise-u19-gray",
+          "name": "UPRISE U19 Gray"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-09",
+  "id": "premier-sticks-winter-series-2023-12-09",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 9, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its adult divisions and those younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312042136008364963f1b8e51140",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "12/9 Premier Sticks Field Hockey Winter Indoor Dec 9, 2023 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312042136008364963f1b8e51140",
+      "what": "TourneyMachine’s results for the 12/9 Premier Sticks Field Hockey Winter Indoor"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (that it is indoor, and who may play; read for the 2026-27 series)"
+    }
+  ],
+  "start": "2023-12-09",
+  "venue": "United Sports"
+}

@@ -26,6 +26,8 @@
     "fetch-nitq-sheets": "tsx scripts/by-hand/fetch-nitq-sheets.ts",
     "fetch-jph-results": "tsx scripts/by-hand/fetch-jph-results.ts",
     "build-club-rating": "tsx scripts/by-hand/build-club-rating.ts",
+    "fetch-volleyball-results": "SCVAL_SPORT=volleyball tsx scripts/by-hand/fetch-volleyball-results.ts",
+    "build-volleyball-rating": "tsx scripts/by-hand/build-volleyball-rating.ts",
     "club-forecasts": "tsx scripts/by-hand/club-forecasts.ts",
     "build-players": "tsx scripts/refresh/build-players.ts",
     "fetch-club-rosters": "node scripts/by-hand/fetch-club-rosters.mjs",

@@ -5,9 +5,10 @@
 export function divisionWords(name: string): string {
   return name
     .replace(/\bU-(\d)/g, 'U$1')
-    .replace(/ (?:Team Division|RCC)$/, '')
+    .replace(/^(U\d+) ?- /, '$1 ')
+    .replace(/ (?:(?:Team )?Division|RCC)$/, '')
     .replace(/^Adults (Women|Men)$/, '$1')
-    .replace(/^OPEN DIVISION$/, 'Open')
+    .replace(/^OPEN(?: DIVISION)?$/, 'Open')
     .replace(/\((\d+v\d+)\)/, '$1')
     .replace(/\bGIRLS\b/, 'Girls')
     .replace(/\b(?:COED|Co-ed)\b/, 'Co-Ed')

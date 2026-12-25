@@ -54,7 +54,8 @@ export const RatedClubSchema = z.object({
   state: text.nullable(),
   /**
    * Goals a game better than an average team of the age group, for the club's championship side: as it played, or,
-   * before it has, as the club's depth expects of it (`effect` + the lift of `depth` teams, §60).
+   * before it has, as expected of it: `effect` + the lift of `depth` teams (§60) + part of how far the club's best named
+   * team stands above it (§76.3) + what last season's championships carry over (§76.4). The last two are not in the file.
    */
   rating,
   /**
@@ -151,6 +152,10 @@ export const RatingFileSchema = z.object({
     strengthVar: z.number(),
     gameVar: z.object({ outdoor: z.number(), indoor: z.number(), festival: z.number(), small: z.number() }),
     drawMargin: z.number(),
+    lambdaLabel: z.number(),
+    lambdaMark: z.number(),
+    bestTeam: z.number(),
+    surplusCarry: z.number(),
     draws: z.number().int().min(1),
     seed: z.number().int(),
   }),

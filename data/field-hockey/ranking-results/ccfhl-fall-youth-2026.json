@@ -1,0 +1,619 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc U14",
+              "seed": null,
+              "team": "hartford-havoc-u14"
+            },
+            {
+              "label": "Allegiance U14",
+              "seed": null,
+              "team": "allegiance-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot U14",
+              "seed": null,
+              "team": "patriot-u14"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": null,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot U14",
+              "seed": null,
+              "team": "patriot-u14"
+            },
+            {
+              "label": "Allegiance U14",
+              "seed": null,
+              "team": "allegiance-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            11,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": null,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-09-20",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Hartford Havoc U14",
+              "seed": null,
+              "team": "hartford-havoc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            },
+            {
+              "label": "Allegiance U14",
+              "seed": null,
+              "team": "allegiance-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc U14",
+              "seed": null,
+              "team": "hartford-havoc-u14"
+            },
+            {
+              "label": "Patriot U14",
+              "seed": null,
+              "team": "patriot-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": null,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:38",
+          "winner": null
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            },
+            {
+              "label": "Patriot U14",
+              "seed": null,
+              "team": "patriot-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:38",
+          "winner": null
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc U14",
+              "seed": null,
+              "team": "hartford-havoc-u14"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": null,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Allegiance U14",
+              "seed": null,
+              "team": "allegiance-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc U14",
+              "seed": null,
+              "team": "hartford-havoc-u14"
+            },
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Patriot U14",
+              "seed": null,
+              "team": "patriot-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U14",
+              "seed": null,
+              "team": "allegiance-u14"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": null,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": 5,
+              "team": "true-grit"
+            },
+            {
+              "label": "Allegiance U14 Blue",
+              "seed": 6,
+              "team": "allegiance-u14-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U14",
+              "seed": 3,
+              "team": "allegiance-u14"
+            },
+            {
+              "label": "Patriot U14",
+              "seed": 4,
+              "team": "patriot-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-04",
+          "field": "Moses Brown School - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc U14",
+              "seed": 1,
+              "team": "hartford-havoc-u14"
+            },
+            {
+              "label": "Premier U14",
+              "seed": 2,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:38",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "hartford-havoc-u14"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "hartford-havoc-u14",
+              "w": 5
+            },
+            {
+              "ga": 3,
+              "gd": 12,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "premier-u14",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "allegiance-u14",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "patriot-u14",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "true-grit",
+              "w": 0
+            },
+            {
+              "ga": 21,
+              "gd": -19,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "allegiance-u14-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-u14",
+          "name": "Allegiance U14"
+        },
+        {
+          "club": null,
+          "key": "allegiance-u14-blue",
+          "name": "Allegiance U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc-u14",
+          "name": "Hartford Havoc U14"
+        },
+        {
+          "club": null,
+          "key": "patriot-u14",
+          "name": "Patriot U14"
+        },
+        {
+          "club": null,
+          "key": "premier-u14",
+          "name": "Premier U14"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        }
+      ]
+    }
+  ],
+  "end": "2026-10-04",
+  "id": "ccfhl-fall-youth-2026",
+  "kind": "league",
+  "name": "2026 CCFHL Fall Youth League",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Six teams over two Sundays, 25-minute games.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Providence, R.I.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260826122422507a1f71b3970ef49",
+  "series": "ccfhl-fall-youth",
+  "sources": [
+    {
+      "quote": "CCFHL FALL YOUTH LEAGUE '26 Sep 20 - Oct 4, 2026 Providence, RI",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260826122422507a1f71b3970ef49",
+      "what": "TourneyMachine’s results for the CCFHL FALL YOUTH LEAGUE '26"
+    },
+    {
+      "quote": "Age Divisions: U10, U12, U14 … U10, U12, U14: 7 vs 7 (6 players & GK- no additional player without a GK)",
+      "url": "https://performancesportevents.com/league/ccfhl-fall-youth-league-26/",
+      "what": "Performance Sport Events’ page for the league (its ages and format)"
+    }
+  ],
+  "start": "2026-09-20",
+  "venue": "Moses Brown School"
+}

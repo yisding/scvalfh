@@ -1,0 +1,745 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            1,
+            14
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xcalibur",
+              "seed": null,
+              "team": "xcalibur"
+            },
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool C",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Xcalibur",
+              "seed": null,
+              "team": "xcalibur"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly HC",
+              "seed": null,
+              "team": "philly-hc"
+            },
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "Xcalibur",
+              "seed": null,
+              "team": "xcalibur"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Quarterfinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xcalibur",
+              "seed": null,
+              "team": "xcalibur"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "Crossover",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "crossover",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-05-26",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Xcalibur",
+              "seed": null,
+              "team": "xcalibur"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "WC Eagles, Xcalibur and CPFH qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        },
+        {
+          "place": 2,
+          "team": "xcalibur"
+        },
+        {
+          "place": 3,
+          "team": "cpfh"
+        },
+        {
+          "place": 4,
+          "team": "electric-surge"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "nepa-force-sierra",
+          "name": "NEPA Force Sierra"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "philly-hc",
+          "name": "Philly HC"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "xcalibur",
+          "name": "Xcalibur"
+        }
+      ]
+    }
+  ],
+  "end": "2024-05-26",
+  "id": "rcc-region-5-u16-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 5 (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Collegeville, Pa.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-5",
+  "series": "rcc-region-5",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 5 … U-16 Region 5 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-5",
+      "what": "USA Field Hockey’s results for Region 5 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 5 … May 25-26 | U-16 | Ursinus College | Collegeville, Pa.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-05-25",
+  "venue": "Ursinus College"
+}

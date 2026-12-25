@@ -10,22 +10,24 @@
 import { OPEN_AGES, RATING_AGES } from '../../domain/club-rating/rated-event';
 import type { RatingAge } from '../../domain/club-rating/rated-event';
 import type { Design, SeasonPriors, System } from './equations';
-import { EMPTY_PRIORS, design, marginsOf, offsets, system } from './equations';
+import { EMPTY_PRIORS, design, offsets } from './equations';
 import type { SeasonFit } from './fit';
-import { collect } from './fit';
+import { collect, solveSeason } from './fit';
 import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 import type { RatingParams } from './params';
 import { DEFAULT_PARAMS } from './params';
+import type { SideKey } from './sides';
 import { clubAgeKey, elevens, heldBack, levelsOf, sideOf } from './sides';
 import { solveNormal } from './solve-normal';
 
 /**
  * The strength the rating gives one team of a game before it is played (§53.4, §60): at a championship the club's
- * rating (its championship side's strength once it has played, till then what its depth expects of it), and at a
- * showcase or indoor event the club's effect, plus the named team's level when the team has played before (§61); else
- * its level before it has played (levelBefore). An open team's is the mean of its club's U-16 and U-19 (§68.2), or the
- * one that is known. Undefined for a team no club claims, or a club neither the fit nor the prior knows at the age.
+ * rating (its championship side's strength once it has played, till then what is expected of it, §60, §76), and at a
+ * showcase or indoor event the club's effect, plus the named team's level when the team has played before (§61) and what
+ * its label, number or colour means (calledLevel); else the club's level before it has played (levelBefore). An open team's
+ * is the mean of its club's U-16 and U-19 (§68.2), or the one that is known. Undefined for a team no club claims, or a club
+ * neither the fit nor the prior knows at the age.
  */
 export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: RatedGame, team: string, resolver: Resolver): number | undefined {
   const side = sideOf(game, team, resolver);
@@ -34,13 +36,22 @@ export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: Rate
     const known = OPEN_AGES.flatMap((age) => fit[age].clubs.get(side.club)?.effect ?? levelBefore(fit, priors, age, side.club) ?? []);
     if (known.length === 0) return undefined;
     const level = OPEN_AGES.map((age) => fit[age].clubs.get(side.club)?.teams.get(side.team!)).find((x) => x !== undefined);
-    return known.reduce((a, b) => a + b, 0) / known.length + (level ?? 0);
+    return known.reduce((a, b) => a + b, 0) / known.length + (level ?? 0) + calledLevel(fit, priors, side);
   }
   const club = fit[game.age].clubs.get(side.club);
   if (club) {
-    return game.role === 'championship' ? club.rating : club.effect + (club.teams.get(side.team!) ?? 0);
+    return game.role === 'championship' ? club.rating : club.effect + (club.teams.get(side.team!) ?? 0) + calledLevel(fit, priors, side);
   }
-  return levelBefore(fit, priors, game.age, side.club);
+  const before = levelBefore(fit, priors, game.age, side.club);
+  if (before === undefined) return undefined;
+  return before + (game.role === 'championship' ? (priors.surplus?.get(side.club) ?? 0) : calledLevel(fit, priors, side));
+}
+
+/** What a named team's label means at its club, and its number or colour at any: this season's where a team has shown it, else last season's. */
+function calledLevel(fit: SeasonFit, priors: SeasonPriors, side: SideKey): number {
+  const label = side.label === null ? undefined : (fit.labels?.get(side.label) ?? priors.labels?.get(side.label));
+  const mark = side.mark === null ? undefined : (fit.marks?.get(side.mark) ?? priors.marks?.get(side.mark));
+  return (label ?? 0) + (mark ?? 0);
 }
 
 /**
@@ -78,6 +89,9 @@ export function gameOdds(margin: number, variance: number, role: RatedGame['role
   const loss = normalCdf((-p.drawMargin - margin) / sd);
   return { win, draw: 1 - win - loss, loss };
 }
+
+/** solveNormal's tolerance where a season is fit to forecast from: within a ten-thousandth of a goal of the exact fit, in a third of the time. */
+export const FORECAST_TOL = 1e-6;
 
 export interface MarginForecast {
   game: RatedGame;
@@ -130,6 +144,8 @@ function strengthReader({ d, sys }: { d: Design; sys: System }, resolver: Resolv
   const clubAgeIdx = new Map(d.clubAges.map(({ club, age }, i) => [clubAgeKey(club, age), at.clubAge + i]));
   const sideIdx = new Map(d.sides.map((s, i) => [s.side, at.side + i]));
   const teamIdx = new Map(d.teams.map((t, i) => [t, at.team + i]));
+  const labelIdx = new Map(d.labels.map((l, i) => [l, at.label + i]));
+  const markIdx = new Map(d.marks.map((m, i) => [m, at.mark + i]));
   const readings = new Map<string, Reading>();
   // A variance's error is the square of the solution's, so a loose tolerance is within 0.2% of an exact one.
   return (game, team) => {
@@ -146,6 +162,8 @@ function strengthReader({ d, sys }: { d: Design; sys: System }, resolver: Resolv
       // A showcase or indoor side is new at every event; its named team may not be.
       unmet += 1 / p.lambdaSide;
       if (p.lambdaTeam > 0) read(teamIdx.get(s.team!), p.lambdaTeam);
+      if (p.lambdaLabel > 0 && s.label !== null) read(labelIdx.get(s.label), p.lambdaLabel);
+      if (p.lambdaMark > 0 && s.mark !== null) read(markIdx.get(s.mark), p.lambdaMark);
     }
     let inverse: Float64Array | null = null;
     if (params.length > 0) {
@@ -174,8 +192,8 @@ export function forecastGames(
   p: RatingParams = DEFAULT_PARAMS,
 ): GameForecast[] {
   const d = design(soFar, resolver, p);
-  const sys = system(d, priors, p);
-  const fit = collect(d, solveNormal(sys.apply, sys.diagonal, sys.rhs(marginsOf(d), sys.mean)), p);
+  const { sys, x } = solveSeason(d, priors, p, FORECAST_TOL);
+  const fit = collect(d, x, p, priors);
   const reading = strengthReader({ d, sys }, resolver, p);
   return forecastMargins(fit, priors, upcoming, resolver, p).map(({ game, margin }) => {
     const [a, b] = [reading(game, game.teams[0]), reading(game, game.teams[1])];

@@ -1,0 +1,1022 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "7th/8th",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "AGH and HTC qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "agh"
+        },
+        {
+          "place": 2,
+          "team": "htc"
+        },
+        {
+          "place": 3,
+          "team": "fhcc-premier"
+        },
+        {
+          "place": 4,
+          "team": "ct-elite"
+        },
+        {
+          "place": 7,
+          "team": "rye-fha"
+        },
+        {
+          "place": 8,
+          "team": "aim-athletes"
+        }
+      ],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim-athletes",
+          "name": "Aim Athletes"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "elite-h",
+          "name": "Elite H"
+        },
+        {
+          "club": null,
+          "key": "fhcc-premier",
+          "name": "FHCC Premier"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "nyhc",
+          "name": "NYHC"
+        },
+        {
+          "club": null,
+          "key": "rye-fha",
+          "name": "Rye FHA"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "DELTA",
+              "seed": null,
+              "team": "delta"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy",
+              "seed": null,
+              "team": "rye-academy"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DELTA",
+              "seed": null,
+              "team": "delta"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-08",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Rye Academy",
+              "seed": null,
+              "team": "rye-academy"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": null
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DELTA",
+              "seed": null,
+              "team": "delta"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            14,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "5th/6th",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "Semifinal",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Rye Academy",
+              "seed": null,
+              "team": "rye-academy"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "1st/2nd",
+          "number": null,
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2024-06-09",
+          "field": null,
+          "label": "3rd/4th",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Rye Academy",
+              "seed": null,
+              "team": "rye-academy"
+            }
+          ],
+          "stage": "placement",
+          "time": null,
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "AGH and HTC qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "agh"
+        },
+        {
+          "place": 2,
+          "team": "htc"
+        },
+        {
+          "place": 3,
+          "team": "rye-academy"
+        },
+        {
+          "place": 4,
+          "team": "new-york-h-c"
+        },
+        {
+          "place": 5,
+          "team": "ct-elite"
+        },
+        {
+          "place": 6,
+          "team": "fhcc-premier"
+        },
+        {
+          "place": 7,
+          "team": "delta"
+        }
+      ],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "delta",
+          "name": "DELTA"
+        },
+        {
+          "club": null,
+          "key": "fhcc-premier",
+          "name": "FHCC Premier"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "rye-academy",
+          "name": "Rye Academy"
+        }
+      ]
+    }
+  ],
+  "end": "2024-06-09",
+  "id": "rcc-region-4-u16-u19-2024",
+  "kind": "national-event",
+  "name": "2024 Regional Club Championship, Region 4 (U-16 and U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Read from USA Field Hockey’s results page, which prints each game’s day, its pool or the places it was for, and its score, and each division’s final standings."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Greenwich, Conn.",
+  "region": "national",
+  "resultsUrl": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-4",
+  "series": "rcc-region-4",
+  "sources": [
+    {
+      "quote": "2024 RCC Results - Region 4 … U-16 Region 4 … U-19 Region 4 … *qualified for NCC",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/result-4",
+      "what": "USA Field Hockey’s results for Region 4 of the 2024 Regional Club Championships"
+    },
+    {
+      "quote": "Region 4 … June 8-9 | U-16 | Sacred Heart Greenwich | Greenwich, Conn. | June 8-9 | U-19 | Sacred Heart Greenwich | Greenwich, Conn.",
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc",
+      "what": "USA Field Hockey’s page for the 2024 Regional Club Championships (each region’s dates and venues)"
+    }
+  ],
+  "start": "2024-06-08",
+  "venue": "Sacred Heart Greenwich"
+}

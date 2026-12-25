@@ -1,0 +1,3772 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 A - Group A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            },
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 A - Group A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            },
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 A - Group B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U14 White",
+              "seed": null,
+              "team": "mayhem-u14-white"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 A - Group B",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 White",
+              "seed": null,
+              "team": "horizon-u14-white"
+            },
+            {
+              "label": "PPA Ignite",
+              "seed": null,
+              "team": "ppa-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:58",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 A - Group A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 A - Group A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            },
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 A - Group B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            },
+            {
+              "label": "Horizon U14 White",
+              "seed": null,
+              "team": "horizon-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 A - Group B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U14 White",
+              "seed": null,
+              "team": "mayhem-u14-white"
+            },
+            {
+              "label": "PPA Ignite",
+              "seed": null,
+              "team": "ppa-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:54",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 A - Group A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black",
+              "seed": null,
+              "team": "souderton-strikers-black"
+            },
+            {
+              "label": "FSC Black",
+              "seed": null,
+              "team": "fsc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 A - Group A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            },
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 A - Group B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Ignite",
+              "seed": null,
+              "team": "ppa-ignite"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 A - Group B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U14 White",
+              "seed": null,
+              "team": "mayhem-u14-white"
+            },
+            {
+              "label": "Horizon U14 White",
+              "seed": null,
+              "team": "horizon-u14-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FSC Black",
+              "seed": 3,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": 3,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:46",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Krossfire u14",
+              "seed": 2,
+              "team": "krossfire-u14"
+            },
+            {
+              "label": "PPA Ignite",
+              "seed": 2,
+              "team": "ppa-ignite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:46",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Orange",
+              "seed": 1,
+              "team": "horizon-u14-orange"
+            },
+            {
+              "label": "MAYHEM U14 White",
+              "seed": 1,
+              "team": "mayhem-u14-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:46",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black",
+              "seed": 4,
+              "team": "souderton-strikers-black"
+            },
+            {
+              "label": "Horizon U14 White",
+              "seed": 4,
+              "team": "horizon-u14-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:46",
+          "winner": 1
+        }
+      ],
+      "name": "U14A",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "horizon-u14-orange"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U14 A - Group A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "horizon-u14-orange",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "krossfire-u14",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 8,
+              "gf": 12,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fsc-black",
+              "w": 1
+            },
+            {
+              "ga": 30,
+              "gd": -30,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 A - Group B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-u14-white",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ppa-ignite",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "horizon-u14-blue",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -8,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-u14-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14a",
+      "teams": [
+        {
+          "club": null,
+          "key": "fsc-black",
+          "name": "FSC Black"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-blue",
+          "name": "Horizon U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-orange",
+          "name": "Horizon U14 Orange"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-white",
+          "name": "Horizon U14 White"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u14",
+          "name": "Krossfire u14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u14-white",
+          "name": "MAYHEM U14 White"
+        },
+        {
+          "club": null,
+          "key": "ppa-ignite",
+          "name": "PPA Ignite"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-black",
+          "name": "Souderton Strikers Black"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Gray",
+              "seed": null,
+              "team": "horizon-u14-gray"
+            },
+            {
+              "label": "Horizon U14 Gold",
+              "seed": null,
+              "team": "horizon-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:14",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PPA Blaze",
+              "seed": null,
+              "team": "ppa-blaze"
+            },
+            {
+              "label": "SFH U14",
+              "seed": null,
+              "team": "sfh-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:14",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "PPA Blaze",
+              "seed": null,
+              "team": "ppa-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:42",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire",
+              "seed": null,
+              "team": "krossfire"
+            },
+            {
+              "label": "Horizon U14 Gray",
+              "seed": null,
+              "team": "horizon-u14-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SFH U14",
+              "seed": null,
+              "team": "sfh-u14"
+            },
+            {
+              "label": "Horizon U14 Gold",
+              "seed": null,
+              "team": "horizon-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Gold",
+              "seed": null,
+              "team": "horizon-u14-gold"
+            },
+            {
+              "label": "PPA Blaze",
+              "seed": null,
+              "team": "ppa-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:06",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SFH U14",
+              "seed": null,
+              "team": "sfh-u14"
+            },
+            {
+              "label": "Krossfire",
+              "seed": null,
+              "team": "krossfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:06",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Gray",
+              "seed": null,
+              "team": "horizon-u14-gray"
+            },
+            {
+              "label": "SFH U14",
+              "seed": null,
+              "team": "sfh-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:34",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Gray",
+              "seed": null,
+              "team": "horizon-u14-gray"
+            },
+            {
+              "label": "PPA Blaze",
+              "seed": null,
+              "team": "ppa-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:02",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 B",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Gold",
+              "seed": null,
+              "team": "horizon-u14-gold"
+            },
+            {
+              "label": "Krossfire",
+              "seed": null,
+              "team": "krossfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:02",
+          "winner": 0
+        }
+      ],
+      "name": "U14B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "sfh-u14",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "horizon-u14-gold",
+              "w": 3
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "ppa-blaze",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "horizon-u14-gray",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "krossfire",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14b",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-u14-gold",
+          "name": "Horizon U14 Gold"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-gray",
+          "name": "Horizon U14 Gray"
+        },
+        {
+          "club": null,
+          "key": "krossfire",
+          "name": "Krossfire"
+        },
+        {
+          "club": null,
+          "key": "ppa-blaze",
+          "name": "PPA Blaze"
+        },
+        {
+          "club": null,
+          "key": "sfh-u14",
+          "name": "SFH U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 A - Group A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flash",
+              "seed": null,
+              "team": "horizon-u16-flash"
+            },
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 A - Group A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            },
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:58",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 A - Group B",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:58",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 A - Group B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            },
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:58",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 A - Group A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            },
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:26",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 A - Group A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flash",
+              "seed": null,
+              "team": "horizon-u16-flash"
+            },
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:26",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 A - Group B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:54",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 A - Group B",
+          "score": [
+            0,
+            17
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            },
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:54",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 A - Group A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            },
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 A - Group A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flash",
+              "seed": null,
+              "team": "horizon-u16-flash"
+            },
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:50",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 A - Group B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 A - Group B",
+          "score": [
+            0,
+            18
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:50",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 2",
+              "seed": 3,
+              "team": "powerhouse-2"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": 3,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:46",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": 4,
+              "team": "fsc-white"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": 4,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:46",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flash",
+              "seed": 2,
+              "team": "horizon-u16-flash"
+            },
+            {
+              "label": "Warhawks U16",
+              "seed": 2,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:14",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 1",
+              "seed": 1,
+              "team": "powerhouse-1"
+            },
+            {
+              "label": "Viper Red",
+              "seed": 1,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:14",
+          "winner": 1
+        }
+      ],
+      "name": "U16A",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "viper-red"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U16 A - Group A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-1",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-u16-flash",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "powerhouse-2",
+              "w": 0
+            },
+            {
+              "ga": 12,
+              "gd": -12,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "fsc-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16 A - Group B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "viper-red",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "warhawks-u16",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 16,
+              "gf": 19,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "powerhouse-3",
+              "w": 1
+            },
+            {
+              "ga": 47,
+              "gd": -47,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-silver",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16a",
+      "teams": [
+        {
+          "club": null,
+          "key": "fsc-white",
+          "name": "FSC White"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-flash",
+          "name": "Horizon U16 Flash"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-1",
+          "name": "PowerHouse 1"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-2",
+          "name": "PowerHouse 2"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-3",
+          "name": "PowerHouse 3"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-silver",
+          "name": "Souderton Strikers Silver"
+        },
+        {
+          "club": null,
+          "key": "viper-red",
+          "name": "Viper Red"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16",
+          "name": "Warhawks U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 B - Group A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fire",
+              "seed": null,
+              "team": "horizon-u16-fire"
+            },
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:54",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 B - Group A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Blue Star U16 - Navy North",
+              "seed": null,
+              "team": "blue-star-u16-navy-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:54",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 B - Group B",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "PowerHouse 6",
+              "seed": null,
+              "team": "powerhouse-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:22",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 B - Group B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:22",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 B - Group A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:22",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 B - Group A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fire",
+              "seed": null,
+              "team": "horizon-u16-fire"
+            },
+            {
+              "label": "Blue Star U16 - Navy North",
+              "seed": null,
+              "team": "blue-star-u16-navy-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:22",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 B - Group B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 6",
+              "seed": null,
+              "team": "powerhouse-6"
+            },
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:18",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 B - Group B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:18",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 B - Group A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16 - Navy North",
+              "seed": null,
+              "team": "blue-star-u16-navy-north"
+            },
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:18",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 B - Group A",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fire",
+              "seed": null,
+              "team": "horizon-u16-fire"
+            },
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:18",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 B - Group B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 6",
+              "seed": null,
+              "team": "powerhouse-6"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:46",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 B - Group B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:46",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Viper White",
+              "seed": 3,
+              "team": "viper-white"
+            },
+            {
+              "label": "PowerHouse 5",
+              "seed": 3,
+              "team": "powerhouse-5"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:42",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fire",
+              "seed": 2,
+              "team": "horizon-u16-fire"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": 2,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:42",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": 1,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "MAYHEM U16 White",
+              "seed": 1,
+              "team": "mayhem-u16-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:42",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16 - Navy North",
+              "seed": 4,
+              "team": "blue-star-u16-navy-north"
+            },
+            {
+              "label": "PowerHouse 6",
+              "seed": 4,
+              "team": "powerhouse-6"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:42",
+          "winner": 1
+        }
+      ],
+      "name": "U16B",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "mayhem-u16-white"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U16 B - Group A",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "powerhouse-4",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": 5,
+              "gf": 10,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "horizon-u16-fire",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "viper-white",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-star-u16-navy-north",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16 B - Group B",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-u16-white",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "horizon-u16-flame",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-5",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-6",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16b",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-u16-navy-north",
+          "name": "Blue Star U16 - Navy North"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-fire",
+          "name": "Horizon U16 Fire"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-flame",
+          "name": "Horizon U16 Flame"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u16-white",
+          "name": "MAYHEM U16 White"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-4",
+          "name": "PowerHouse 4"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-5",
+          "name": "PowerHouse 5"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-6",
+          "name": "PowerHouse 6"
+        },
+        {
+          "club": null,
+          "key": "viper-white",
+          "name": "Viper White"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 8",
+              "seed": null,
+              "team": "powerhouse-8"
+            },
+            {
+              "label": "Horizon U16 Fury",
+              "seed": null,
+              "team": "horizon-u16-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:14",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            },
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:14",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 C",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Horizon U16 Fury",
+              "seed": null,
+              "team": "horizon-u16-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:42",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 8",
+              "seed": null,
+              "team": "powerhouse-8"
+            },
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:42",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 7",
+              "seed": null,
+              "team": "powerhouse-7"
+            },
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:42",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 7",
+              "seed": null,
+              "team": "powerhouse-7"
+            },
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            },
+            {
+              "label": "PowerHouse 8",
+              "seed": null,
+              "team": "powerhouse-8"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:38",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fury",
+              "seed": null,
+              "team": "horizon-u16-fury"
+            },
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:38",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "PowerHouse 7",
+              "seed": null,
+              "team": "powerhouse-7"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:06",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            },
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:34",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 8",
+              "seed": null,
+              "team": "powerhouse-8"
+            },
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:02",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 7",
+              "seed": null,
+              "team": "powerhouse-7"
+            },
+            {
+              "label": "Horizon U16 Fury",
+              "seed": null,
+              "team": "horizon-u16-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:02",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            },
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        }
+      ],
+      "name": "U16C",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "fsc-green",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "powerhouse-8",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "fsc-purple",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-u16-fierce",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -4,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-u16-fury",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -10,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-7",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "east-end-black-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16c",
+      "teams": [
+        {
+          "club": null,
+          "key": "east-end-black-u16",
+          "name": "East End Black U16"
+        },
+        {
+          "club": null,
+          "key": "fsc-green",
+          "name": "FSC Green"
+        },
+        {
+          "club": null,
+          "key": "fsc-purple",
+          "name": "FSC Purple"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-fierce",
+          "name": "Horizon U16 Fierce"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-fury",
+          "name": "Horizon U16 Fury"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-7",
+          "name": "PowerHouse 7"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-8",
+          "name": "PowerHouse 8"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19A - Group A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19A - Group A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            },
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19A - Group B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19 Pink",
+              "seed": null,
+              "team": "blue-star-u19-pink"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:38",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U19A - Group B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Horizon U19 Storm",
+              "seed": null,
+              "team": "horizon-u19-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:38",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19A - Group A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            },
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:06",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19A - Group A",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:06",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19A - Group B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:06",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19A - Group B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19 Pink",
+              "seed": null,
+              "team": "blue-star-u19-pink"
+            },
+            {
+              "label": "Horizon U19 Storm",
+              "seed": null,
+              "team": "horizon-u19-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:06",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19A - Group A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            },
+            {
+              "label": "PowerHouse 1",
+              "seed": null,
+              "team": "powerhouse-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:34",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U19A - Group A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "PowerHouse 2",
+              "seed": null,
+              "team": "powerhouse-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:34",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U19A - Group B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Storm",
+              "seed": null,
+              "team": "horizon-u19-storm"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": null,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:02",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U19A - Group B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19 Pink",
+              "seed": null,
+              "team": "blue-star-u19-pink"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:02",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 2",
+              "seed": 3,
+              "team": "powerhouse-2"
+            },
+            {
+              "label": "Blue Star U19 Pink",
+              "seed": 3,
+              "team": "blue-star-u19-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 2,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "PowerHouse 3",
+              "seed": 2,
+              "team": "powerhouse-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 1",
+              "seed": 1,
+              "team": "powerhouse-1"
+            },
+            {
+              "label": "Horizon U19 Storm",
+              "seed": 1,
+              "team": "horizon-u19-storm"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": 4,
+              "team": "fsc-white"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": 4,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:40",
+          "winner": 0
+        }
+      ],
+      "name": "U19A",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19A - Group A",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "powerhouse-1",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-2",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fsc-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19A - Group B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "horizon-u19-storm",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-3",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-star-u19-pink",
+              "w": 0
+            },
+            {
+              "ga": 13,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "viper-gold",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19a",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-u19-pink",
+          "name": "Blue Star U19 Pink"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "fsc-white",
+          "name": "FSC White"
+        },
+        {
+          "club": null,
+          "key": "horizon-u19-storm",
+          "name": "Horizon U19 Storm"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-1",
+          "name": "PowerHouse 1"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-2",
+          "name": "PowerHouse 2"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-3",
+          "name": "PowerHouse 3"
+        },
+        {
+          "club": null,
+          "key": "viper-gold",
+          "name": "Viper Gold"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:14",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            },
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:14",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Thunder",
+              "seed": null,
+              "team": "horizon-u19-thunder"
+            },
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 B",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:10",
+          "winner": null
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Thunder",
+              "seed": null,
+              "team": "horizon-u19-thunder"
+            },
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:38",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:38",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Thunder",
+              "seed": null,
+              "team": "horizon-u19-thunder"
+            },
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:34",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:34",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Thunder",
+              "seed": null,
+              "team": "horizon-u19-thunder"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:02",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            },
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:02",
+          "winner": null
+        }
+      ],
+      "name": "U19B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 B",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "east-end-black-u19",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u19",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-u19-thunder",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -2,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "souderton-strikers-white",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "powerhouse-4",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19b",
+      "teams": [
+        {
+          "club": null,
+          "key": "east-end-black-u19",
+          "name": "East End Black U19"
+        },
+        {
+          "club": null,
+          "key": "horizon-u19-thunder",
+          "name": "Horizon U19 Thunder"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-4",
+          "name": "PowerHouse 4"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19",
+          "name": "Warhawks U19"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:38",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Horizon U19 Hurricane",
+              "seed": null,
+              "team": "horizon-u19-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:38",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:34",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 C",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Horizon U19 Hurricane",
+              "seed": null,
+              "team": "horizon-u19-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:34",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U19 Hurricane",
+              "seed": null,
+              "team": "horizon-u19-hurricane"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": 3,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Horizon U19 Hurricane",
+              "seed": 4,
+              "team": "horizon-u19-hurricane"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:26",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-16",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": 1,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": 2,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:26",
+          "winner": 0
+        }
+      ],
+      "name": "U19C",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "powerhouse-5"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U19 C",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-5",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -11,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fsc-green",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -14,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-u19-hurricane",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19c",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "fsc-green",
+          "name": "FSC Green"
+        },
+        {
+          "club": null,
+          "key": "horizon-u19-hurricane",
+          "name": "Horizon U19 Hurricane"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-5",
+          "name": "PowerHouse 5"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-16",
+  "id": "premier-sticks-winter-series-2023-12-16",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 16, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its adult divisions and those younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231211150019403f8e7bb192a2240",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "12/16 Premier Sticks Field Hockey Winter Indoor Dec 16, 2023 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231211150019403f8e7bb192a2240",
+      "what": "TourneyMachine’s results for the 12/16 Premier Sticks Field Hockey Winter Indoor"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (that it is indoor, and who may play; read for the 2026-27 series)"
+    }
+  ],
+  "start": "2023-12-16",
+  "venue": "United Sports"
+}

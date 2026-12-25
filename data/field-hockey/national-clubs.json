@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-22",
+  "checkedOn": "2026-12-24",
   "sources": [
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
@@ -44,9 +44,53 @@
     {
       "url": "https://www.usafieldhockey.com/events/2026/February/13/nit/qualified-teams",
       "what": "2026 NIT Qualified Teams"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2023/december/06/usa-field-hockey-releases-updated-national-club-rankings-following-festival",
+      "what": "USA Field Hockey’s December 2023 rankings, with places at the 2023 Festival and Shooting Star"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2024/march/08/usa-field-hockey-releases-updated-club-rankings",
+      "what": "USA Field Hockey’s March 2024 rankings, with places at the 2024 Sunshine Showcase"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2024/october/18/usa-field-hockey-releases-updated-national-club-rankings-2024",
+      "what": "USA Field Hockey’s October 2024 rankings, with places at the 2024 regionals and NCC"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2023/september/26/usa-field-hockey-announces-2023-24-u-16-girls-nitq-site-assignments",
+      "what": "USA Field Hockey’s 2023-24 U-16 qualifier assignments"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/news/2023/october/11/usa-field-hockey-announces-2023-24-u-19-girls-nitq-site-assignments",
+      "what": "The same for U-19"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/events/2024/February/16/national-indoor-tournament/qualified-teams",
+      "what": "2024 NIT Qualified Teams"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+      "what": "The clubs of the 2024 Regional Club Championships, each with its town"
     }
   ],
   "clubs": [
+    {
+      "slug": "a-c-fha",
+      "name": "A&C Field Hockey Academy",
+      "ratingName": "A&C FHA",
+      "state": "Canada",
+      "match": [
+        "a&c"
+      ],
+      "note": "Plays the 2023 Festival and the 2024 Sunshine Showcase at U-19. Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "A&C FHA Canada 57.00 U19F8 2 34.00 17.00 U19A 5 80.00 40.00"
+        }
+      ]
+    },
     {
       "slug": "adk",
       "name": "ADK",
@@ -231,7 +275,8 @@
       ],
       "match": [
         "alley cats",
-        "alleycats"
+        "alleycats",
+        "alleycat"
       ],
       "region": "Palmyra, Pa.",
       "website": "https://alleycatsfieldhockey.com/",
@@ -251,7 +296,7 @@
           "empower-fha"
         ],
         "together": true,
-        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart, one club per age group (Alpha at U-14 and U-19, Empower at U-16); they have never played each other. About half their games are joint, so they are ranked as one line, and each club's own teams count as its sides (owner decision, 2026-12-19)."
+        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart: in 2026 one club per age group (Alpha at U-14 and U-19, Empower at U-16), in 2024 both at U-16 and U-19, where they met (Alpha 2-1 at each). They met twice more at Meadowbrook (Alpha 5-2 in 2025, 3-0 in 2026). About half their games are joint, so they are ranked as one line, and each club's own teams count as its sides (owner decision, 2026-12-19)."
       },
       "state": "MD",
       "match": [
@@ -388,6 +433,21 @@
       "note": "No page of its own was found (searched 2026-12-21), so it has no state."
     },
     {
+      "slug": "bay-state-fhc",
+      "name": "Bay State FHC",
+      "state": "MA",
+      "match": [
+        "bay state"
+      ],
+      "note": "Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Bay State FHC MA"
+        }
+      ]
+    },
+    {
       "slug": "bays",
       "name": "BAYS Field Hockey Club",
       "state": "MD",
@@ -447,7 +507,8 @@
       "name": "Black Bear Elite",
       "state": "ME",
       "match": [
-        "black bear"
+        "black bear",
+        "blackbear"
       ],
       "region": "Belmont, Maine",
       "website": "https://blackbearelite.com/",
@@ -468,6 +529,10 @@
         {
           "url": "https://blackbearelite.com/",
           "quote": "The Black Bear Elite Field Hockey Club is located in beautiful Mid Coast Maine and practices at Point Lookouts’ top-notch facilities for our spring through fall sessions. We have our own facility for our winter/indoor sessions. We provide field hockey training opportunities to all level athletes, beginners through elite."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Blackbear Elite ME"
         }
       ]
     },
@@ -782,6 +847,22 @@
       "note": "Plays under its full name; a bare \"Stampede\" is Williamsville’s (teams)."
     },
     {
+      "slug": "carolina-all-stars",
+      "name": "Carolina All-Stars FHC",
+      "state": "NC",
+      "match": [
+        "carolina all stars",
+        "carolina all-stars"
+      ],
+      "note": "Prints \"Carolina All Stars\". Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Carolina All-Stars FHC NC 67.5 U14A 6 85.0 42.5"
+        }
+      ]
+    },
+    {
       "slug": "centercourt",
       "name": "Centercourt Field Hockey",
       "ratingName": "Centercourt FHC",
@@ -1002,6 +1083,47 @@
       ]
     },
     {
+      "slug": "competitive-edge",
+      "name": "Competitive Edge Field Hockey",
+      "ratingName": "Competitive Edge",
+      "state": "CT",
+      "match": [
+        "competitive edge",
+        "cefh"
+      ],
+      "note": "Prints \"CEFH\": USA Field Hockey’s 2024 Region 4 U-14 list has Competitive Edge Field Hockey where the results print \"CEFH\", and its rankings give Competitive Edge that team’s third place. Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "region": "Norwalk, Conn.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "Competitive Edge Field Hockey Norwalk, Conn."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Competitive Edge CT 110.0 R4 3rd 110.0 110.0"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "Competitive Edge Field Hockey CT 11.00 U19F9 2 22.00 11.00"
+        }
+      ]
+    },
+    {
+      "slug": "country-strong",
+      "name": "Country Strong",
+      "state": "NY",
+      "match": [
+        "country strong"
+      ],
+      "note": "Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "Country Strong NY 36.50 U19F 5 73.00 36.50"
+        }
+      ]
+    },
+    {
       "slug": "cowtown",
       "name": "Cowtown Field Hockey",
       "ratingName": "Cowtown FHC",
@@ -1198,13 +1320,34 @@
       ]
     },
     {
+      "slug": "delaware-shore",
+      "name": "Delaware Shore Field Hockey",
+      "ratingName": "Delaware Shore",
+      "state": "DE",
+      "match": [
+        "delaware shore"
+      ],
+      "note": "Seen only at Premier Sticks’ Winter Series of December 9, 2023 (U-14 and U-19). Its state is from its name; the Cape Gazette, a Delaware newspaper, carries its programs, U-14 travel among them. Not Shore Byrds, Shore Sticks or Delaware Sharks, which play under their own names.",
+      "evidence": [
+        {
+          "url": "https://www.capegazette.com/blog-entry/delaware-shore-programs-2020-2021/199003",
+          "quote": "DELAWARE SHORE FIELD HOCKEY"
+        },
+        {
+          "url": "https://www.capegazette.com/blog-entry/delaware-shore-programs-2020-2021/199003",
+          "quote": "Grades 4-6 (and U12, U14 Travel)"
+        }
+      ]
+    },
+    {
       "slug": "delaware-surge",
       "name": "Delaware Surge",
       "state": "DE",
       "match": [
-        "delaware surge"
+        "delaware surge",
+        "de surge"
       ],
-      "note": "Seen only at the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\". Its state is from its name: no page of its own was found (searched 2026-12-21)."
+      "note": "Plays the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"), Premier Sticks’ Winter Series and the Shooting Star Jamboree (\"De Surge\", \"DE Surge U19\" in 2024, \"Delaware Surge U14-Kona\" in 2025); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\". Its state is from its name: no page of its own was found (searched 2026-12-21)."
     },
     {
       "slug": "delta",
@@ -1362,6 +1505,15 @@
       ]
     },
     {
+      "slug": "downingtown-drive",
+      "name": "Downingtown Drive",
+      "state": "PA",
+      "match": [
+        "downingtown drive"
+      ],
+      "note": "Seen only at Premier Sticks’ Winter Series of December 9, 2023, in Downingtown, Pa. (\"Downingtown Drive Blue\", \"Downingtown Drive White\"). Its state is from its name: no page of its own was found (searched 2026-12-24)."
+    },
+    {
       "slug": "dragonrunners",
       "name": "DragonRunners",
       "match": [
@@ -1411,6 +1563,25 @@
         {
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
           "quote": "East End Black East End Field Hockey NY"
+        }
+      ]
+    },
+    {
+      "slug": "east-stroudsburg-warriors",
+      "name": "East Stroudsburg Warriors",
+      "state": "PA",
+      "match": [
+        "east stroudsburg warriors"
+      ],
+      "note": "Seen only as \"Warriors U19 Amsterdam\" (teams). Its state is from its name: East Stroudsburg is in Pennsylvania, as Lock Haven, the qualifier USA Field Hockey assigned it to, is.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/2023/october/11/usa-field-hockey-announces-2023-24-u-19-girls-nitq-site-assignments",
+          "quote": "East Stroudsburg Warriors (2 teams )"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/February/16/national-indoor-tournament/qualified-teams",
+          "quote": "Warriors U-19 Amsterdam"
         }
       ]
     },
@@ -1609,7 +1780,8 @@
       "state": "NJ",
       "match": [
         "falcon",
-        "falcon fhc"
+        "falcon fhc",
+        "falconfhc"
       ],
       "region": "Township of Washington, N.J.",
       "website": "https://falconathleticsfieldhockey.sportngin.com/",
@@ -1973,6 +2145,31 @@
         {
           "url": "https://www.h2ofieldhockey.com/",
           "quote": "Shooting Stars, and Disney Showcase championships"
+        }
+      ]
+    },
+    {
+      "slug": "halton-thrashers",
+      "name": "Halton Thrashers",
+      "state": "Canada",
+      "match": [
+        "halton"
+      ],
+      "note": "The competitive teams of the Halton Field Hockey Club, Ontario.",
+      "region": "Halton, Ontario",
+      "website": "https://www.haltonfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.haltonfieldhockey.com/",
+          "quote": "COMPETITIVE PROGRAMS HALTON THRASHERS"
+        },
+        {
+          "url": "https://www.haltonfieldhockey.com/",
+          "quote": "Burlington, Oakville, Milton, Hamilton, GTA West"
+        },
+        {
+          "url": "https://www.haltonfieldhockey.com/",
+          "quote": "The Halton Field Hockey Club is a member of Field Hockey Ontario and Field Hockey Canada"
         }
       ]
     },
@@ -2681,6 +2878,26 @@
       ]
     },
     {
+      "slug": "lead-the-way",
+      "name": "Lead the Way",
+      "state": "RI",
+      "match": [
+        "lead the way"
+      ],
+      "note": "Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "region": "Saunderstown, R.I.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "Lead the Way Sauderstown, R.I."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398256/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Updated_Rankings_March_2025.pdf",
+          "quote": "Lead The Way RI 75.0 R3 15th 50.0 50.00"
+        }
+      ]
+    },
+    {
       "slug": "legacy-academy",
       "name": "Legacy Academy",
       "state": "Canada",
@@ -3091,6 +3308,15 @@
       "note": "USA Field Hockey lists Metro HC under Virginia at U-14 and U-16 and D.C. at U-19."
     },
     {
+      "slug": "metrowest-storm",
+      "name": "MetroWest Storm",
+      "state": "MA",
+      "match": [
+        "metrowest storm"
+      ],
+      "note": "Seen only at the 2024 Arctic Bash (\"Metrowest Storm U16\"). Its state is from its name: MetroWest is the part of Massachusetts west of Boston. No page says whether a bare \"Storm\" is its."
+    },
+    {
       "slug": "mid-jersey-knights",
       "name": "Mid-Jersey Knights FHC",
       "ratingName": "Mid-Jersey Knights",
@@ -3138,6 +3364,25 @@
       ]
     },
     {
+      "slug": "mustang-fhc",
+      "name": "Mustang FHC",
+      "state": "MD",
+      "match": [
+        "mustang fhc"
+      ],
+      "note": "Seen only in Junior Premier Hockey’s 2024 Region 7 (Chesapeake) U-16 league. Read as the \"Mustangs\" of Maryland in USA Field Hockey’s March 2025 U-14 rankings. Not tied to Perfect Performance Mustangs (Va.), which plays Region 8 and which the same rankings list by its full name.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Mustangs MD"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398256/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Updated_Rankings_March_2025.pdf",
+          "quote": "Perfect Performance Mustangs VA 83.5"
+        }
+      ]
+    },
+    {
       "slug": "myto",
       "name": "Myto",
       "state": "CA",
@@ -3163,6 +3408,26 @@
         {
           "url": "https://mytofieldhockey.com/about/",
           "quote": "Myto is excited to offer three regions in San Diego County!"
+        }
+      ]
+    },
+    {
+      "slug": "nc-fusion",
+      "name": "NC Fusion",
+      "state": "NC",
+      "match": [
+        "nc fusion"
+      ],
+      "note": "Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "region": "Kernersville, N.C.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "NC Fusion Kernersville, N.C."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "NC Fusion NC 90.0 R8S 5th 90.0 90.0"
         }
       ]
     },
@@ -3408,7 +3673,8 @@
       "match": [
         "next level pa",
         "next level-pa",
-        "next level (pa)"
+        "next level (pa)",
+        "next level - pa"
       ],
       "region": "Lancaster, Pa.",
       "website": "https://www.nextlevelfieldhockey.com/",
@@ -3456,6 +3722,30 @@
         {
           "url": "https://njgritfieldhockey.com/",
           "quote": "NJ GRIT Field Hockey Club North Caldwell, New Jersey, United States"
+        }
+      ]
+    },
+    {
+      "slug": "nook-hockey",
+      "name": "Nook Hockey",
+      "state": "PA",
+      "match": [
+        "nook"
+      ],
+      "note": "Prints \"Nook\" and \"Nook Hockey\": USA Field Hockey’s 2024 Region 5 lists have Nook Hockey where the results print \"Nook\". Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "region": "Manheim, Pa.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/may/04/rcc/teams",
+          "quote": "Nook Hockey Manheim, Pa."
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1743600337/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Updated_Rankings_March_2025_v3.pdf",
+          "quote": "Nook PA 50.0 R5 T9th 50.0 50.0"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "Nook Hockey PA 75.00 R5 13th 50 50"
         }
       ]
     },
@@ -3664,7 +3954,8 @@
       "name": "Oranje",
       "state": "DE",
       "match": [
-        "oranje"
+        "oranje",
+        "gottaloveit"
       ],
       "region": "Delaware",
       "evidence": [
@@ -4046,7 +4337,8 @@
       "slug": "playpro-global",
       "name": "PlayPro Global",
       "match": [
-        "playpro global"
+        "playpro global",
+        "play pro global"
       ],
       "note": "Not a club with a home state: an agency that brings Latin American players to the Florida showcases on tour (playproglobal.com, read 2026-12-21)."
     },
@@ -4306,6 +4598,26 @@
         {
           "url": "https://www.ramfieldhockey.com/",
           "quote": "We are a club team made up of players from south central PA and northern MD area."
+        }
+      ]
+    },
+    {
+      "slug": "rapid-fire-elite",
+      "name": "Rapid Fire Elite",
+      "state": "NJ",
+      "match": [
+        "rapid fire elite",
+        "rapidfireelite"
+      ],
+      "note": "Prints \"RapidFireElite\", as USA Field Hockey’s U-19 rankings do; its U-16 ones print \"Rapid Fire Elite\". Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398256/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Updated_Rankings_March_2025.pdf",
+          "quote": "Rapid Fire Elite NJ 27.5 U16L 6 55.0 27.50"
+        },
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "RapidFireElite NJ 55.00 U19L 6 55.00 55.00"
         }
       ]
     },
@@ -4597,7 +4909,7 @@
           "vcrd"
         ],
         "together": true,
-        "note": "Rush Devils is the joint squad of RUSH and the Ventura County Red Devils. Every one of its USA Field Hockey games (Region 11 and the NCC, nine at U-16 and nine at U-19 in 2025-26) is played as Rush Devils; the two clubs play only Cal Cup under their own names, and never each other. Ranked as one line: their Cal Cup teams count as Rush Devils sides (owner decision, 2026-12-19)."
+        "note": "Rush Devils is the joint squad of RUSH and the Ventura County Red Devils. Every one of its USA Field Hockey games (Region 11 and the NCC, nine at U-16 and nine at U-19 in 2025-26) is played as Rush Devils; that season the two clubs played only Cal Cup under their own names. In the seasons before they entered Region 11 apart and met there (RUSH 2-1 at U-19 in 2024, 6-0 at U-16 in 2025). Ranked as one line: their Cal Cup teams count as Rush Devils sides (owner decision, 2026-12-19)."
       },
       "state": "CA",
       "usafh": [
@@ -4744,6 +5056,21 @@
       ]
     },
     {
+      "slug": "seatosky-fhc",
+      "name": "SEAtoSKY FHC",
+      "state": "Canada",
+      "match": [
+        "seatosky"
+      ],
+      "note": "Not in USA Field Hockey’s December 2026 rankings; its state is as the March 2025 ones list it.",
+      "evidence": [
+        {
+          "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1742398257/NGB%20Field%20Hockey/Documents/Club%20Rankings/U19_Updated_Rankings_March_2025.pdf",
+          "quote": "SEAtoSKY FHC Canada 91.00 U19A 4 91.00 91.00"
+        }
+      ]
+    },
+    {
       "slug": "sf-hawks",
       "name": "SF Hawks",
       "ratingName": "San Francisco Hawks",
@@ -4883,7 +5210,8 @@
       "state": "NJ",
       "match": [
         "sistas with stix",
-        "sws"
+        "sws",
+        "sistas with sticks"
       ],
       "note": "Plays as \"SWS\" at USA Field Hockey's qualifiers and at Shooting Star (\"SWS Purple\", \"SWS FH Green\"), and under its full name at the Ocean City festivals. USA Field Hockey's 2021 qualifier list has it as SWS, of New Jersey.",
       "region": "South Jersey",
@@ -5432,6 +5760,24 @@
       ]
     },
     {
+      "slug": "team-chesapeake",
+      "name": "Team Chesapeake",
+      "match": [
+        "team chesapeake"
+      ],
+      "note": "Entered by name in USA Field Hockey’s 2023-24 qualifiers at Ursinus (U-16) and Spooky Nook (U-19). No page says where it is from (searched 2026-12-24), so it has no state.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/news/2023/september/26/usa-field-hockey-announces-2023-24-u-16-girls-nitq-site-assignments",
+          "quote": "Team Chesapeake"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/news/2023/october/11/usa-field-hockey-announces-2023-24-u-19-girls-nitq-site-assignments",
+          "quote": "Team Chesapeake"
+        }
+      ]
+    },
+    {
       "slug": "texas-pride",
       "name": "Texas Pride",
       "state": "TX",
@@ -5620,6 +5966,20 @@
         {
           "url": "https://www.typhoonelitefieldhockey.com/",
           "quote": "Typhoon Elite Field Hockey, founded in 2006, offers the serious field hockey athlete with year-round opportunities to compete against elite competition"
+        }
+      ]
+    },
+    {
+      "slug": "united-fhc",
+      "name": "United FHC",
+      "match": [
+        "united fhc"
+      ],
+      "note": "Its teams are \"Stars\", \"Stripes\", \"Liberty\", \"Triumph\" and \"Honor\". Not PA United or another club with United in its name, which write their names out. No page says where it is from (searched 2026-12-24), so it has no state.",
+      "evidence": [
+        {
+          "url": "https://www.usafieldhockey.com/events/2024/February/16/national-indoor-tournament/waves",
+          "quote": "United FHC 1"
         }
       ]
     },
@@ -6078,6 +6438,14 @@
           "quote": "2025 Region 8: South U16 JPOL … NoVa FH Xtreme"
         }
       ]
+    },
+    {
+      "slug": "yak-field-hockey",
+      "name": "YAK Field Hockey",
+      "match": [
+        "yak field hockey"
+      ],
+      "note": "Seen only at Nook Sports’ Winter Series of December 17, 2023 (U-16 and U-19). No page of its own was found (searched 2026-12-24), so it has no state."
     }
   ],
   "teams": [
@@ -6135,9 +6503,11 @@
       "name": "STYX 16",
       "club": "maine-styx",
       "events": [
-        "shootingstar-2026"
+        "shootingstar-2026",
+        "shooting-star-jamboree-2025",
+        "regional-cup-northeast-2026"
       ],
-      "note": "Shooting Star 2026: High Styx and Firestyx write their names out, High Styx in the same division; Maine Styx’s site calls the club STYX, and USA Field Hockey’s March 2025 rankings give MAINE STYX Shooting Star places at U-14, U-16 and U-19 in 2024."
+      "note": "Shooting Star 2026: High Styx and Firestyx write their names out, High Styx in the same division; Maine Styx’s site calls the club STYX, and USA Field Hockey’s March 2025 rankings give MAINE STYX Shooting Star places at U-14, U-16 and U-19 in 2024. The Shooting Star Jamboree of 2025 and the Northeast Regional Cup of 2026 (New England): the same."
     },
     {
       "name": "STYX 19",
@@ -6300,9 +6670,10 @@
       "name": "Bulldogs",
       "club": "bulldogs",
       "events": [
-        "sunshine-showcase-2025"
+        "sunshine-showcase-2025",
+        "sunshine-showcase-2024"
       ],
-      "note": "Sunshine 2025 U-19: USA Field Hockey’s rankings give Bulldogs Field Hockey Club (Calif.) this team’s place, tied third in flight 8."
+      "note": "Sunshine 2025 U-19: USA Field Hockey’s rankings give Bulldogs Field Hockey Club (Calif.) this team’s place, tied third in flight 8. Sunshine 2024 U-19: the rankings give it that team’s place too, tied fifth in flight 5."
     },
     {
       "name": "College Connection*",
@@ -6348,9 +6719,12 @@
       "name": "Shore Field Hockey",
       "club": "tc-shore",
       "events": [
-        "sunshine-showcase-2025"
+        "sunshine-showcase-2025",
+        "national-hockey-festival-2023",
+        "sunshine-showcase-2024",
+        "jpol-2024"
       ],
-      "note": "USA Field Hockey’s 2024-25 U-19 site assignments enter \"Shore Field Hockey\" at Ursinus, where the team that played is \"TC Shore\"; Shore Byrds are listed by name (Virginia Beach)."
+      "note": "USA Field Hockey’s 2024-25 U-19 site assignments enter \"Shore Field Hockey\" at Ursinus, where the team that played is \"TC Shore\"; Shore Byrds are listed by name (Virginia Beach). The rankings list a \"Shore Field Hockey\" of Maryland, credited with this team’s places at the 2023 Festival (U-16 pool A, third) and Sunshine 2024 (U-16 flight 6, tied fifth)."
     },
     {
       "name": "Stampede Field Hockey Black",
@@ -6383,9 +6757,10 @@
       "events": [
         "winter-escape-2026",
         "nitq-brighton-2025",
-        "winter-escape-2025"
+        "winter-escape-2025",
+        "winter-escape-2024"
       ],
-      "note": "No page says whose: Cleveland is the club one team short at Brighton’s 2025 U-16 qualifier, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out."
+      "note": "No page says whose: Cleveland is the club one team short at Brighton’s 2025 U-16 qualifier, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out. Winter Escape 2024: the same."
     },
     {
       "name": "Surge Orange",
@@ -6397,18 +6772,20 @@
       "club": "norlanco-stix",
       "events": [
         "nit-u16-2025",
-        "nitq-collegeville-2025"
+        "nitq-collegeville-2025",
+        "nit-u16-2024"
       ],
-      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-16 qualifier as \"Norlanco Stix Thunder\"."
+      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-16 qualifier as \"Norlanco Stix Thunder\". The 2024 U-16 NIT’s team came from the Nittany qualifier, to which USA Field Hockey assigned Norlanco Stix; \"Norlanco Stix Thunder\" played U-16 at Nook that December."
     },
     {
       "name": "Tsunami",
       "club": "norlanco-stix",
       "events": [
         "nit-richmond-2025",
-        "nitq-collegeville-2025"
+        "nitq-collegeville-2025",
+        "nit-richmond-2024"
       ],
-      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-19 qualifier as \"Norlanco Stix Tsunami\"."
+      "note": "The 2025 NIT Qualified Teams page prints Ursinus’s U-19 qualifier as \"Norlanco Stix Tsunami\". The 2024 U-19 NIT’s came from the Nittany qualifier, to which USA Field Hockey assigned Norlanco Stix; \"Norlanco Stix Tsunami\" played U-19 at Nook that December."
     },
     {
       "name": "U16 Chi",
@@ -6442,9 +6819,10 @@
       "events": [
         "nit-u16-2025",
         "nitq-ithaca-2025",
-        "nitq-fitchburg-2025"
+        "nitq-fitchburg-2025",
+        "nit-u14-2024"
       ],
-      "note": "Worcester County United’s own site is headed \"UN1TED FIELD HOCKEY\"; the 2024-25 site assignments give WCUFHA one team at each of the two qualifiers, where no other team is its."
+      "note": "Worcester County United’s own site is headed \"UN1TED FIELD HOCKEY\"; the 2024-25 site assignments give WCUFHA one team at each of the two qualifiers, where no other team is its. The 2024 U-14 NIT: the same name."
     },
     {
       "name": "Little FireStyx",
@@ -6485,9 +6863,10 @@
       "name": "Hockey Rocks Gold",
       "club": null,
       "events": [
-        "nif-2025"
+        "nif-2025",
+        "nif-2024"
       ],
-      "note": "NIF 2025 U-16: Saints FHC's teams play as \"Saints Hockey Rocks\", but no page says whether a bare \"Hockey Rocks\" is Saints'."
+      "note": "NIF 2025 U-16: Saints FHC's teams play as \"Saints Hockey Rocks\", but no page says whether a bare \"Hockey Rocks\" is Saints'. NIF 2024: the same."
     },
     {
       "name": "Hockey Rocks",
@@ -6545,15 +6924,20 @@
     {
       "name": "Surge Black",
       "club": "electric-surge",
-      "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\"."
+      "note": "Ithaca NITQ 2027 U-19: as \"Surge Orange\". Winter Escape 2024: the same color; Delaware Surge, the other Surge, names its teams for surfing.",
+      "events": [
+        "winter-escape-2024",
+        "nitq-ithaca-2027"
+      ]
     },
     {
       "name": "Typhoon",
       "club": "norlanco-stix",
       "events": [
-        "nitq-collegeville-2025"
+        "nitq-collegeville-2025",
+        "nit-richmond-2024"
       ],
-      "note": "Not Typhoon Elite (Va.), which USA Field Hockey’s 2024-25 U-19 site assignments send to North Lake alone: they give Norlanco Stix two teams at Ursinus, and \"Tsunami\" is the other."
+      "note": "Not Typhoon Elite (Va.), which USA Field Hockey’s 2024-25 U-19 site assignments send to North Lake alone: they give Norlanco Stix two teams at Ursinus, and \"Tsunami\" is the other. The 2024 U-19 NIT’s came from the Nittany qualifier, as \"Tsunami\" did, and \"Norlanco Stix Typhoon\" played U-19 at Nook that December; Typhoon Elite qualified from Virginia Beach under its own name. USA Field Hockey’s 2023-24 list for Nittany gives \"Typhoon\" a place beside Norlanco Stix, so for 2024 the tie is an inference from the name at Nook."
     },
     {
       "name": "STYX",
@@ -6604,9 +6988,12 @@
       "name": "STYX White",
       "club": "maine-styx",
       "events": [
-        "winter-escape-2025"
+        "winter-escape-2025",
+        "winter-escape-2024",
+        "shooting-star-jamboree-2024",
+        "new-england-college-classic-2026"
       ],
-      "note": "Winter Escape 2025: as \"STYX 16\"."
+      "note": "Winter Escape 2025: as \"STYX 16\". The Winter Escape and Shooting Star Jamboree of 2024 and the New England College Classic of 2026: the same."
     },
     {
       "name": "NFHCA House Team 1",
@@ -6676,9 +7063,11 @@
       "name": "STYX U14",
       "club": "maine-styx",
       "events": [
-        "shootingstar-2026"
+        "shootingstar-2026",
+        "shooting-star-jamboree-2024",
+        "shootingstar-2024"
       ],
-      "note": "Shooting Star 2026 U-14 (7v7): as \"STYX 16\" and \"STYX 19\" there."
+      "note": "Shooting Star 2026 U-14 (7v7): as \"STYX 16\" and \"STYX 19\" there. The Shooting Star Jamboree and Shooting Star of 2024: the same."
     },
     {
       "name": "Philly Hockey U14",
@@ -6767,6 +7156,661 @@
         "premier-sticks-winter-series-2026-12-19"
       ],
       "note": "Premier Sticks Winter Series, December 19, 2026, U-19: inferred. Delaware Sharks plays as \"DE Sharks\", and its three teams there are each \"DE\" and a kind of shark (silvertips, bullsharks, \"baysharks\"). No page names them."
+    },
+    {
+      "name": "STYX U19",
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2023",
+        "shooting-star-jamboree-2024",
+        "shootingstar-2024"
+      ],
+      "note": "USA Field Hockey’s December 2023 rankings give MAINE STYX this team’s place at Shooting Star 2023 (U-19 pool E, third), and the March 2025 ones its place in 2024 (pool D, fifth). The 2024 Shooting Star Jamboree: as \"STYX 16\"."
+    },
+    {
+      "name": "STYX U16",
+      "club": "maine-styx",
+      "events": [
+        "shooting-star-jamboree-2024",
+        "shootingstar-2024",
+        "new-england-college-classic-2026"
+      ],
+      "note": "USA Field Hockey’s March 2025 rankings give MAINE STYX this team’s place at Shooting Star 2024 (U-16 pool K, second). The Shooting Star Jamboree of 2024 and the New England College Classic of 2026: as \"STYX 16\"."
+    },
+    {
+      "name": "STYX U16*",
+      "club": "maine-styx",
+      "events": [
+        "shootingstar-2023"
+      ],
+      "note": "Shooting Star 2023 U-16: as \"STYX U19\", which played the same event."
+    },
+    {
+      "name": "STYX White*",
+      "club": "maine-styx",
+      "events": [
+        "new-england-college-classic-2026"
+      ],
+      "note": "New England College Classic 2026 U-14 (its star is TourneyMachine’s): as \"STYX White\", which played the same event."
+    },
+    {
+      "name": "STYX BLACK",
+      "club": "maine-styx",
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024: beside \"STYX White\"; as \"STYX 16\"."
+    },
+    {
+      "name": "STYX 14",
+      "club": "maine-styx",
+      "events": [
+        "shooting-star-jamboree-2025"
+      ],
+      "note": "Shooting Star Jamboree 2025 U-14 (7v7): as \"STYX 16\", which played the same event."
+    },
+    {
+      "name": "STYX 19*",
+      "club": "maine-styx",
+      "events": [
+        "shooting-star-jamboree-2025"
+      ],
+      "note": "Shooting Star Jamboree 2025 U-19: as \"STYX 16\", which played the same event."
+    },
+    {
+      "name": "STYX 14 Green",
+      "club": "maine-styx",
+      "events": [
+        "regional-cup-northeast-2026"
+      ],
+      "note": "Northeast Regional Cup 2026 U-14: as \"STYX 16\", which played the same event."
+    },
+    {
+      "name": "STYX 14 White",
+      "club": "maine-styx",
+      "events": [
+        "regional-cup-northeast-2026"
+      ],
+      "note": "Northeast Regional Cup 2026 U-14: as \"STYX 16\", which played the same event."
+    },
+    {
+      "name": "Rebels FH",
+      "club": "md-rebels",
+      "events": [
+        "shootingstar-2023",
+        "shootingstar-2024"
+      ],
+      "note": "USA Field Hockey’s December 2023 rankings give \"Rebels\" of Maryland this team’s place at Shooting Star 2023 (U-19 pool E, fifth), and the March 2025 ones its place in 2024 (pool K, fourth)."
+    },
+    {
+      "name": "Rebels FH*",
+      "club": "md-rebels",
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024 (January): as \"Rebels FH\" at Shooting Star seven weeks before."
+    },
+    {
+      "name": "ELITE U19",
+      "club": "elite-fhc",
+      "events": [
+        "shootingstar-2023"
+      ],
+      "note": "Shooting Star 2023 U-19: USA Field Hockey’s December 2023 rankings give Elite FHC (N.J.) this team’s place (pool M, fifth); its U-14 team there is \"ELITE FHC U14\"."
+    },
+    {
+      "name": "Surge U14",
+      "club": "electric-surge",
+      "events": [
+        "shootingstar-2024"
+      ],
+      "note": "Shooting Star 2024: USA Field Hockey’s March 2025 rankings give Electric Surge this team’s place (U-14 pool B, sixth)."
+    },
+    {
+      "name": "Surge U16",
+      "club": "electric-surge",
+      "events": [
+        "shootingstar-2024"
+      ],
+      "note": "Shooting Star 2024: USA Field Hockey’s March 2025 rankings give Electric Surge this team’s place (U-16 pool B, fifth)."
+    },
+    {
+      "name": "Surge U19",
+      "club": "electric-surge",
+      "events": [
+        "shootingstar-2024"
+      ],
+      "note": "Shooting Star 2024: USA Field Hockey’s March 2025 rankings give Electric Surge this team’s place (U-19 pool L, second)."
+    },
+    {
+      "name": "H.C. Blue*",
+      "club": "new-york-hc",
+      "events": [
+        "national-hockey-festival-2023"
+      ],
+      "note": "Festival 2023 U-19: USA Field Hockey’s December 2023 rankings give New York H.C. this team’s place (pool B, fifth)."
+    },
+    {
+      "name": "NYHC",
+      "club": "new-york-hc",
+      "events": [
+        "rcc-region-4-u16-u19-2024"
+      ],
+      "note": "Region 4 2024 U-16: USA Field Hockey’s October 2024 rankings give New York H.C. a tie for fifth there, this team’s place, and its U-19 team at the same regional is \"New York H.C.\"."
+    },
+    {
+      "name": "NYHC u19",
+      "club": "new-york-hc",
+      "events": [
+        "nitq-fitchburg-2024"
+      ],
+      "note": "Fitchburg NITQ 2024 U-19: New York H.C.’s letters, as at Region 4 that spring (\"NYHC\"), beside its \"New York H.C.\" and \"New York H.C. 2\". USA Field Hockey assigned it two teams there, so this would be a third."
+    },
+    {
+      "name": "Hawks",
+      "club": "sf-hawks",
+      "events": [
+        "sunshine-showcase-2024",
+        "rcc-region-11-2024"
+      ],
+      "note": "Region 11 2024 U-16: USA Field Hockey’s list of the region’s clubs has San Francisco Youth Field Hockey and no other Hawks. The October 2024 rankings give San Francisco Hawks fifth there, this team’s place, and its Sunshine 2024 place at U-16 (flight 9, tied fifth); the U-14 co-ed team there goes by the same name."
+    },
+    {
+      "name": "Rise",
+      "club": "rise-field-hockey",
+      "events": [
+        "rcc-region-10-2024"
+      ],
+      "note": "Region 10 2024 U-16: USA Field Hockey’s October 2024 rankings give Rise Field Hockey (Oak Park, Ill.) this team’s sixth place."
+    },
+    {
+      "name": "Rise Blue",
+      "club": "rise-field-hockey",
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024 (January): as \"Rise U19\", whose club had U-16 and U-19 teams at Shooting Star seven weeks before; Rise Up FHC plays under its own name."
+    },
+    {
+      "name": "Rise White",
+      "club": "rise-field-hockey",
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024 (January): as \"Rise Blue\"."
+    },
+    {
+      "name": "Warriors U19 Amsterdam",
+      "club": "east-stroudsburg-warriors",
+      "events": [
+        "nit-richmond-2024"
+      ],
+      "note": "NIT 2024 U-19: USA Field Hockey’s 2024 NIT Qualified Teams page has it from Lock Haven, and USA Field Hockey’s 2023-24 site assignments give Lock Haven two teams of East Stroudsburg Warriors and no other Warriors."
+    },
+    {
+      "name": "DE Mako Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "nit-u16-2024"
+      ],
+      "note": "NIT 2024 U-16: Delaware Sharks plays as \"DE Sharks\". It qualified from The Training Center, to which USA Field Hockey’s 2023-24 site assignments give DE Sharks and no other Sharks."
+    },
+    {
+      "name": "Baysharks",
+      "club": "delaware-sharks",
+      "events": [
+        "nit-richmond-2024"
+      ],
+      "note": "NIT 2024 U-19: it qualified from United Sports, to which USA Field Hockey’s 2023-24 site assignments give DE Sharks and no other Sharks. \"DE Baysharks\" played Premier Sticks’ Winter Series in 2026."
+    },
+    {
+      "name": "DE Hammerhead Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "nit-u14-2024"
+      ],
+      "note": "NIT 2024 U-14: Delaware Sharks plays as \"DE Sharks\", and this is its name with a kind of shark in it, as \"DE Mako Sharks\" is."
+    },
+    {
+      "name": "DE Stinger Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "nit-u14-2024"
+      ],
+      "note": "NIT 2024 U-14: as \"DE Hammerhead Sharks\"."
+    },
+    {
+      "name": "DE Reef Sharks U16",
+      "club": "delaware-sharks",
+      "events": [
+        "pre-festival-2026"
+      ],
+      "note": "Pre-Festival 2026 U-16: as \"DE Mako Sharks\"; its U-14 and U-19 teams there, and another at U-16, are \"Delaware Sharks\"."
+    },
+    {
+      "name": "Hammerheads",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2023-12-09"
+      ],
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-14: \"DE Hammerhead Sharks\" at the U-14 NIT that winter."
+    },
+    {
+      "name": "Stinger Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2023-12-23"
+      ],
+      "note": "Premier Sticks Winter Series, December 23, 2023, U-14: \"DE Stinger Sharks\" at the U-14 NIT that winter."
+    },
+    {
+      "name": "Reef Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2023-12-09"
+      ],
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-19: Delaware Sharks has a \"DE Reef Sharks\"."
+    },
+    {
+      "name": "Coral Sharks",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2023-12-09"
+      ],
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-19: Delaware Sharks names its teams for kinds of shark (\"DE Mako Sharks\", \"DE Hammerhead Sharks\", \"DE Stinger Sharks\" that winter), and \"Reef Sharks\" and \"Thresher Sharks\" play the same division, but no page says whose it is."
+    },
+    {
+      "name": "Thresher Sharks",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2023-12-09"
+      ],
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-19: as \"Coral Sharks\", no page says whose it is."
+    },
+    {
+      "name": "Leopard Sharks",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2023-12-09"
+      ],
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-14: Delaware Sharks names its teams for kinds of shark (\"DE Mako Sharks\", \"DE Hammerhead Sharks\", \"DE Stinger Sharks\" that winter), and \"Hammerheads\" play the same division, but no page says whose it is."
+    },
+    {
+      "name": "Great White Sharks",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2023-12-23"
+      ],
+      "note": "Premier Sticks Winter Series, December 23, 2023, U-19: Delaware Sharks names its teams for kinds of shark (\"DE Mako Sharks\", \"DE Hammerhead Sharks\", \"DE Stinger Sharks\" that winter), and \"Stinger Sharks\" play the same event, but no page says whose it is."
+    },
+    {
+      "name": "Silvertips",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2023-12-23"
+      ],
+      "note": "Premier Sticks Winter Series, December 23, 2023, U-16: inferred, as \"DE Silvertips U16\" at the same series in 2026."
+    },
+    {
+      "name": "SB Blue Jays",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Blue Jays\" plays elsewhere."
+    },
+    {
+      "name": "SB Cardinals",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Cardinals\" plays elsewhere."
+    },
+    {
+      "name": "SB Cranes",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Cranes\" plays elsewhere."
+    },
+    {
+      "name": "SB Crows",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and the other nine \"SB\" teams there are named for birds it has elsewhere."
+    },
+    {
+      "name": "SB Orioles",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Orioles\" plays elsewhere."
+    },
+    {
+      "name": "SB Owls",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Owls\" plays elsewhere."
+    },
+    {
+      "name": "SB Parrots",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Parrots\" plays elsewhere."
+    },
+    {
+      "name": "SB Pelicans",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Pelicans\" plays elsewhere."
+    },
+    {
+      "name": "SB Ravens",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Ravens\" plays elsewhere."
+    },
+    {
+      "name": "SB Woodpeckers",
+      "club": "shore-byrds",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: Shore Byrds names its teams for birds, and \"Shore Byrds Woodpeckers\" plays elsewhere."
+    },
+    {
+      "name": "AC Jaguars",
+      "club": "alley-cats",
+      "events": [
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: Alley Cats’ teams in the same series are \"Alleycats Jaguars\" and other cats."
+    },
+    {
+      "name": "AC Lions",
+      "club": "alley-cats",
+      "events": [
+        "nook-winter-series-2023-12-09",
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: Alley Cats’ teams in the same series are \"Alleycats Lions\" and other cats."
+    },
+    {
+      "name": "AC Pumas",
+      "club": "alley-cats",
+      "events": [
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: Alley Cats’ teams in the same series are \"Alleycats Pumas\" and other cats."
+    },
+    {
+      "name": "AC Tigers",
+      "club": "alley-cats",
+      "events": [
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: Alley Cats’ teams in the same series are \"Alleycats Tigers\" and other cats."
+    },
+    {
+      "name": "Shore Bryds U16*",
+      "club": "shore-byrds",
+      "note": "Shooting Star Easter 2026 U-19: a misprint, one USA Field Hockey makes too (\"Shore Bryds, Delmar, Del.\")."
+    },
+    {
+      "name": "Grene Mountain Girls",
+      "club": "green-mountain-girls",
+      "note": "Arctic Bash 2024 U-16: a misprint of Green Mountain Girls."
+    },
+    {
+      "name": "Marajoka U19",
+      "club": "marojoka",
+      "note": "Pre-Festival 2026 U-19: a misprint of Marojoka."
+    },
+    {
+      "name": "Souderon Strikers",
+      "club": "souderton-strikers",
+      "note": "Shooting Star Easter 2026 U-19: a misprint of Souderton Strikers."
+    },
+    {
+      "name": "Cape FHC White",
+      "club": "cape-ann",
+      "events": [
+        "summer-fling-2026"
+      ],
+      "note": "Summer Fling 2026 U-14: Cape Ann’s own event, where its U-16 team is \"Cape Ann FHC White\"."
+    },
+    {
+      "name": "Havoc U19",
+      "club": "hartford-havoc",
+      "events": [
+        "winter-bash-2026"
+      ],
+      "note": "Winter Bash 2026 U-19: as \"Havoc Blue\"; no other club is called Havoc."
+    },
+    {
+      "name": "Venom 3",
+      "club": "pittsburgh-venom",
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: beside \"Pittsburgh Venom 1\" and \"Pittsburgh Venom 2\" that day."
+    },
+    {
+      "name": "Storm Chasers",
+      "club": "norlanco-stix",
+      "events": [
+        "nit-u14-2024"
+      ],
+      "note": "NIT 2024 U-14 co-ed: \"Norlanco Stix Storm Chaser\" played U-14 at Nook that December."
+    },
+    {
+      "name": "Lafayette",
+      "club": "summit",
+      "events": [
+        "nif-2024"
+      ],
+      "note": "NIF 2024 U-14: a White Mountains peak, as \"U14 Lafayette\"; Summit Madison, Monroe and Kinsman play the same festival."
+    },
+    {
+      "name": "Next Level Maize",
+      "club": "next-level-pa",
+      "events": [
+        "premier-sticks-winter-series-2023-12-23",
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook and Premier Sticks Winter Series, December 2023, U-16: Maize is the Pennsylvania club’s (\"Next Level (PA) U14 Maize\" at the U-14 NIT that winter, \"Next Level (PA) U16 Maize\", \"Next Level-PA Maize\"); the Maryland club has never used it."
+    },
+    {
+      "name": "Next Level Blue",
+      "club": "next-level-pa",
+      "events": [
+        "premier-sticks-winter-series-2023-12-23"
+      ],
+      "note": "Premier Sticks Winter Series, December 23, 2023, U-14: the event’s other Next Level team is \"Next Level Maize\", the Pennsylvania club’s, which sent a Blue and a Maize together to the U-14 NIT that winter; the Maryland club’s own Blue team of that age prints it (\"Next Level u14 Blue\")."
+    },
+    {
+      "name": "Next Level Maine U16",
+      "club": null,
+      "events": [
+        "shooting-star-easter-2026"
+      ],
+      "note": "Shooting Star Easter 2026 U-16: no Next Level of Maine was found. It may be a misprint of \"Maize\", the Pennsylvania club’s team, but no page says so."
+    },
+    {
+      "name": "DE Shore/ Krossfire",
+      "club": null,
+      "events": [
+        "shootingstar-2023"
+      ],
+      "note": "Shooting Star 2023 U-19: a joint squad, by its name of Delaware Shore and Krossfire, so neither’s; USA Field Hockey’s rankings give its place to no club."
+    },
+    {
+      "name": "Stealth Renegades/ A&C*",
+      "club": null,
+      "events": [
+        "national-hockey-festival-2023"
+      ],
+      "note": "Festival 2023 U-16: a joint squad, by its name of Stealth and A&C Field Hockey Academy, so neither’s."
+    },
+    {
+      "name": "RapidFire/Jersey Intensity",
+      "club": null,
+      "events": [
+        "shootingstar-2024"
+      ],
+      "note": "Shooting Star 2024 U-14: a joint squad, by its name of Rapid Fire Elite and Jersey Intensity, so neither’s; USA Field Hockey’s rankings give its place to no club."
+    },
+    {
+      "name": "SWS/FHCC",
+      "club": null,
+      "events": [
+        "shootingstar-2024"
+      ],
+      "note": "Shooting Star 2024 U-16: a joint squad, by its name of Sistas With Stix and FHCC, so neither’s; USA Field Hockey’s rankings give its place to no club."
+    },
+    {
+      "name": "Premier/CAFHC U19",
+      "club": null,
+      "events": [
+        "summer-fling-2026"
+      ],
+      "note": "Summer Fling 2026 U-19: a joint squad, by its name of Premier FHC and Cape Ann FHC, so neither’s."
+    },
+    {
+      "name": "Storm U14",
+      "club": null,
+      "events": [
+        "regional-cup-northeast-2026"
+      ],
+      "note": "Northeast Regional Cup 2026 U-14: as \"Storm\"; no page says whose."
+    },
+    {
+      "name": "Storm U19",
+      "club": null,
+      "events": [
+        "new-england-college-classic-2026",
+        "regional-cup-northeast-2026"
+      ],
+      "note": "New England College Classic and Northeast Regional Cup 2026 U-19: as \"Storm\"; MetroWest Storm (Mass.) and ST Storm (N.Y.) are both near, and no page says whose."
+    },
+    {
+      "name": "Stampede U16",
+      "club": null,
+      "events": [
+        "shooting-star-jamboree-2025"
+      ],
+      "note": "Shooting Star Jamboree 2025 U-16: Williamsville Stampede and Capital District Stampede are both New York clubs; no page says whose."
+    },
+    {
+      "name": "Stampede (NY) U19",
+      "club": null,
+      "events": [
+        "shooting-star-jamboree-2025"
+      ],
+      "note": "Shooting Star Jamboree 2025 U-19: as \"Stampede U16\"; \"NY\" fits both."
+    },
+    {
+      "name": "Tigers",
+      "club": null,
+      "events": [
+        "nook-winter-series-2023-12-09"
+      ],
+      "note": "Nook Winter Series, December 9, 2023: \"Alleycats Tigers\" plays the same U-19 division and Hymax has Tigers too; no page says whose."
+    },
+    {
+      "name": "Shock",
+      "club": null,
+      "events": [
+        "nook-winter-series-2023-12-16",
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: no page says whose."
+    },
+    {
+      "name": "Shock 2",
+      "club": null,
+      "events": [
+        "nook-winter-series-2023-12-17"
+      ],
+      "note": "Nook Winter Series, December 2023: as \"Shock\"."
+    },
+    {
+      "name": "Riversharks",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2023-12-23"
+      ],
+      "note": "Premier Sticks Winter Series, December 23, 2023, U-16: Delaware Sharks has \"DE Baysharks\" and \"DE Bullsharks\", but nothing ties this name to it."
+    },
+    {
+      "name": "Shore STX Blue",
+      "club": null,
+      "events": [
+        "shooting-star-jamboree-2024",
+        "shooting-star-jamboree-2025"
+      ],
+      "note": "Shooting Star Jamboree 2024 and 2025 U-19: reads like Shore Sticks (Md.), a recreational league, but no page says whose."
+    },
+    {
+      "name": "Shore STX White",
+      "club": null,
+      "events": [
+        "shooting-star-jamboree-2024"
+      ],
+      "note": "Shooting Star Jamboree 2024 U-14: as \"Shore STX Blue\"."
+    },
+    {
+      "name": "SLC Shimmer & Strike",
+      "club": null,
+      "events": [
+        "limelight-showcase-2026"
+      ],
+      "note": "Limelight Showcase 2026 U-19: no page says whose."
+    },
+    {
+      "name": "Solanco Pink Power",
+      "club": null,
+      "events": [
+        "limelight-showcase-2026"
+      ],
+      "note": "Limelight Showcase 2026 U-14: Solanco is a school district in Lancaster County, Pa.; no club of the name was found, and no page says whose."
+    },
+    {
+      "name": "The Strokes U16",
+      "club": null,
+      "events": [
+        "pre-festival-2026"
+      ],
+      "note": "Pre-Festival 2026 U-16: no page says whose."
+    },
+    {
+      "name": "NFHCA House Team 1*",
+      "club": null,
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024: the organizer’s own team, no club’s."
+    },
+    {
+      "name": "NFHCA House Team 2*",
+      "club": null,
+      "events": [
+        "winter-escape-2024"
+      ],
+      "note": "Winter Escape 2024: as \"NFHCA House Team 1*\"."
     }
   ],
   "events": {

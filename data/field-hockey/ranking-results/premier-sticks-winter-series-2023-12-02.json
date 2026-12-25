@@ -1,0 +1,1029 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "United FHC Stars",
+              "seed": null,
+              "team": "united-fhc-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U14",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            },
+            {
+              "label": "United FHC Stripes",
+              "seed": null,
+              "team": "united-fhc-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "United FHC Stars",
+              "seed": null,
+              "team": "united-fhc-stars"
+            },
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "United FHC Stripes",
+              "seed": null,
+              "team": "united-fhc-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "United FHC Stripes",
+              "seed": null,
+              "team": "united-fhc-stripes"
+            },
+            {
+              "label": "United FHC Stars",
+              "seed": null,
+              "team": "united-fhc-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Krossfire u14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": 3,
+              "team": "powerhouse"
+            },
+            {
+              "label": "United FHC Stripes",
+              "seed": 4,
+              "team": "united-fhc-stripes"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire u14",
+              "seed": 1,
+              "team": "krossfire-u14"
+            },
+            {
+              "label": "United FHC Stars",
+              "seed": 2,
+              "team": "united-fhc-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:16",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "krossfire-u14",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "united-fhc-stars",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 0,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "united-fhc-stripes",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "krossfire-u14",
+          "name": "Krossfire u14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-stars",
+          "name": "United FHC Stars"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-stripes",
+          "name": "United FHC Stripes"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U16",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Huskies",
+              "seed": null,
+              "team": "strong-island-field-hockey-huskies"
+            },
+            {
+              "label": "Horizon 1",
+              "seed": null,
+              "team": "horizon-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            },
+            {
+              "label": "Strong Island Field Hockey Wolves",
+              "seed": null,
+              "team": "strong-island-field-hockey-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U16",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 1",
+              "seed": null,
+              "team": "horizon-1"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Wolves",
+              "seed": null,
+              "team": "strong-island-field-hockey-wolves"
+            },
+            {
+              "label": "Horizon 2",
+              "seed": null,
+              "team": "horizon-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U16",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Huskies",
+              "seed": null,
+              "team": "strong-island-field-hockey-huskies"
+            },
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U16",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 2",
+              "seed": null,
+              "team": "horizon-2"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Wolves",
+              "seed": null,
+              "team": "strong-island-field-hockey-wolves"
+            },
+            {
+              "label": "Horizon 1",
+              "seed": null,
+              "team": "horizon-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U16",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Huskies",
+              "seed": null,
+              "team": "strong-island-field-hockey-huskies"
+            },
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 2",
+              "seed": null,
+              "team": "horizon-2"
+            },
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 1",
+              "seed": null,
+              "team": "horizon-1"
+            },
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 2",
+              "seed": null,
+              "team": "horizon-2"
+            },
+            {
+              "label": "Strong Island Field Hockey Huskies",
+              "seed": null,
+              "team": "strong-island-field-hockey-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "U16",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver",
+              "seed": null,
+              "team": "souderton-strikers-silver"
+            },
+            {
+              "label": "Strong Island Field Hockey Wolves",
+              "seed": null,
+              "team": "strong-island-field-hockey-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 30,
+              "gf": 31,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "horizon-1",
+              "w": 4
+            },
+            {
+              "ga": 0,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "horizon-2",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 5,
+              "gf": 12,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "strong-island-field-hockey-huskies",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -8,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "strong-island-field-hockey-wolves",
+              "w": 2
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-blue",
+              "w": 0
+            },
+            {
+              "ga": 29,
+              "gd": -29,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-silver",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-1",
+          "name": "Horizon 1"
+        },
+        {
+          "club": null,
+          "key": "horizon-2",
+          "name": "Horizon 2"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-blue",
+          "name": "Souderton Strikers Blue"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-silver",
+          "name": "Souderton Strikers Silver"
+        },
+        {
+          "club": null,
+          "key": "strong-island-field-hockey-huskies",
+          "name": "Strong Island Field Hockey Huskies"
+        },
+        {
+          "club": null,
+          "key": "strong-island-field-hockey-wolves",
+          "name": "Strong Island Field Hockey Wolves"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Sun Field Hockey",
+              "seed": null,
+              "team": "sun-field-hockey"
+            },
+            {
+              "label": "Krossfire u19",
+              "seed": null,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Eagles",
+              "seed": null,
+              "team": "strong-island-field-hockey-eagles"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Krossfire u19",
+              "seed": null,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Sun Field Hockey",
+              "seed": null,
+              "team": "sun-field-hockey"
+            },
+            {
+              "label": "Strong Island Field Hockey Eagles",
+              "seed": null,
+              "team": "strong-island-field-hockey-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U19",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Krossfire u19",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "Strong Island Field Hockey Eagles",
+              "seed": null,
+              "team": "strong-island-field-hockey-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U19",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Sun Field Hockey",
+              "seed": null,
+              "team": "sun-field-hockey"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Sun Field Hockey",
+              "seed": 3,
+              "team": "sun-field-hockey"
+            },
+            {
+              "label": "Krossfire u19",
+              "seed": 4,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-02",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Field Hockey Eagles",
+              "seed": 1,
+              "team": "strong-island-field-hockey-eagles"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": 2,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:04",
+          "winner": null
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strong-island-field-hockey-eagles",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "souderton-strikers-white",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "sun-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "krossfire-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "krossfire-u19",
+          "name": "Krossfire u19"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        },
+        {
+          "club": null,
+          "key": "strong-island-field-hockey-eagles",
+          "name": "Strong Island Field Hockey Eagles"
+        },
+        {
+          "club": null,
+          "key": "sun-field-hockey",
+          "name": "Sun Field Hockey"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-02",
+  "id": "premier-sticks-winter-series-2023-12-02",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 2, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its adult divisions and those younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231127190818150ef86688cda6549",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "12/2 Premier Sticks Field Hockey Winter Indoor Dec 2, 2023 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231127190818150ef86688cda6549",
+      "what": "TourneyMachine’s results for the 12/2 Premier Sticks Field Hockey Winter Indoor"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (that it is indoor, and who may play; read for the 2026-27 series)"
+    }
+  ],
+  "start": "2023-12-02",
+  "venue": "United Sports"
+}

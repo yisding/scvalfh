@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-21",
+  "capturedOn": "2026-12-24",
   "clubNote": null,
   "divisions": [
     {
@@ -794,7 +794,7 @@
           "pool": null,
           "score": [
             1,
-            2
+            1
           ],
           "sides": [
             {
@@ -893,13 +893,10 @@
         {
           "date": "2026-12-19",
           "field": "Ithaca College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P19",
           "pool": "Pool D",
-          "score": [
-            0,
-            3
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Spirit of USA 2",
@@ -997,13 +994,10 @@
         {
           "date": "2026-12-19",
           "field": "Ithaca College - Court 1",
-          "label": null,
+          "label": "Forfeit",
           "number": "P7",
           "pool": "Pool D",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "SI Huskies",
@@ -1101,13 +1095,10 @@
         {
           "date": "2026-12-19",
           "field": "Ithaca College - Court 1",
-          "label": null,
+          "label": "Forfeit",
           "number": "P31",
           "pool": "Pool D",
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "Centercourt FHC I",
@@ -1179,13 +1170,10 @@
         {
           "date": "2026-12-19",
           "field": "Ithaca College - Court 1",
-          "label": null,
+          "label": "Forfeit",
           "number": "B12",
           "pool": null,
-          "score": [
-            3,
-            0
-          ],
+          "score": null,
           "sides": [
             {
               "label": "New Heights U16 Pink",

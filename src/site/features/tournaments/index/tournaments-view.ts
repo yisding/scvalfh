@@ -20,6 +20,7 @@ import { datesWithYear } from '../../../words/date-spans';
 import { eventPlace } from '../../../words/event-place';
 import { divisionWords } from '../archive/division-words';
 import { playedGames } from '../archive/edition-view';
+import { teamCount } from '../archive/team-results';
 import { underWay } from '../archive/under-way';
 import { calendarTournaments } from '../clubs/club-next';
 import { statusLine } from '../event/event-hub-view';
@@ -178,7 +179,7 @@ function announcedSummary(e: TournamentEdition): EditionSummary {
 }
 
 function counts(e: PastEdition): string {
-  const teams = e.divisions.reduce((n, d) => n + d.teams.length, 0);
+  const teams = e.divisions.reduce((n, d) => n + teamCount(d), 0);
   const games = e.divisions.reduce((n, d) => n + d.games.length, 0);
   return [plural(e.divisions.length, 'division'), teams > 0 ? plural(teams, 'team') : null, games > 0 ? plural(games, 'game') : null].filter(Boolean).join(' · ');
 }

@@ -13,10 +13,16 @@ SI or any other source named here.
 - **Few requests.** A refresh runs once or twice a day in season, at most three requests at a time to MaxPreps and at
   least half a second apart. An event's refresh on a game day first asks only whether anything changed, where the
   source can say so. A visitor's page view never causes a request to a source.
-- **A refusal is respected where the source names us.** AES (Advanced Event Systems) disallows this crawler by name in
-  its `robots.txt`, and is linked, never read. GoFan disallows everything: it is linked, and no refresh or script
-  here reads it. The events the site's ticket links open were read once, on 2026-12-24, at the site owner's request, by
-  Claude Code outside the repository, to find the dead links (DATA-SOURCES §1.19).
+- **A refusal is respected, with exceptions only the owner makes.** GoFan disallows everything: it is linked, and no
+  refresh or script here reads it. The events the site's ticket links open were read once, on 2026-12-24, at the site
+  owner's request, by Claude Code outside the repository, to find the dead links (DATA-SOURCES §1.19). Three sources
+  whose `robots.txt` names Anthropic's agents are read, on the owner's decision of 2026-12-24: TourneyMachine, USA
+  Field Hockey and AES (Advanced Event Systems). The owner's reason: the reader is not ClaudeBot, which is claude.ai's
+  crawler. Finished events' public results are read by hand, one request at a time, a second apart. TourneyMachine is
+  also read by the scheduled jobs of the events the site follows live, and USA Field Hockey's list of qualified teams
+  once a day in the qualifiers' season (docs/operations/refreshes.md). Nothing is read past a sign-in or a block. AES
+  was linked and never read until that day. No other source that names those agents or disallows the pages needed is
+  read.
 - **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
   player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle
   school site names no player (DESIGN §17.2, §21.2).
@@ -36,7 +42,10 @@ SI or any other source named here.
 | circuitstats.com | allows all crawlers | basketball club rosters |
 | the-passport.com | has none; its pages say `noindex` | basketball club rosters |
 | sportsrecruits.com | disallows `/cms` and `/krumo` only | club player lists |
-| AES | names this crawler under `Disallow: /` | not read |
+| SportWrench (`eventslegacy.ottoevent.ai`) and vbschedule.com | disallow nothing (read 2026-12-24) | club volleyball's results |
+| AES (`results.advancedeventsystems.com`) | names ClaudeBot, anthropic-ai, Claude-Web and Claude-User, the agent for a person's own request, under `Disallow: /` | club volleyball's results, since 2026-12-24 (above) |
+| tourneymachine.com | names ClaudeBot, anthropic-ai and Claude-Web under `Disallow: /`, and disallows every agent it does not list | field hockey's tournaments (above) |
+| usafieldhockey.com | names ClaudeBot and anthropic-ai under `Disallow: /` | field hockey's championships and rankings (above) |
 | gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links' events read once, on 2026-12-24, at the site owner's request |
 | scval.com, cifccs.org, si.com, the VNN calendars, pcalathletics.org, mcalsports.org, cifns.org, fieldhockeyumpires.org, Google Drive | not verified | schedules, scores, calendars |
 

@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { HISTORY_2023_24_TM_EDITIONS } from '../../src/domain/club-rating/history-2023-24-editions';
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import {
   NITQ_SHEET_SITES,
@@ -18,6 +19,9 @@ import { readRankingEditions } from '../../src/store/tournaments/ranking-results
 import { REPO } from '../support/helpers';
 
 const qualifiers = readRankingEditions(REPO).filter((e) => e.series.startsWith('nitq-'));
+/** The 2023-24 season's qualifiers are listed with that season (§76.1), the rest in nitq-editions.ts. */
+const past = HISTORY_2023_24_TM_EDITIONS.filter((c) => c.series.startsWith('nitq-'));
+const tmEditions = [...NITQ_TM_EDITIONS, ...past];
 
 describe('reading a result sheet', () => {
   const sheet = [
@@ -92,8 +96,8 @@ describe('reading a result sheet', () => {
 
 describe('the qualifier files', () => {
   it('are the lists’, each from its TourneyMachine tournament or USA Field Hockey’s result sheets', () => {
-    expect(qualifiers.map((e) => e.id).sort()).toEqual([...NITQ_TM_EDITIONS, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
-    for (const c of NITQ_TM_EDITIONS) expect(qualifiers.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
+    expect(qualifiers.map((e) => e.id).sort()).toEqual([...tmEditions, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
+    for (const c of tmEditions) expect(qualifiers.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
     for (const site of NITQ_SHEET_SITES) {
       const e = qualifiers.find((q) => q.id === site.id)!;
       expect(e.sources.map((s) => s.url).slice(0, site.sheets.length), site.id).toEqual(site.sheets.map((s) => s.url));
@@ -120,8 +124,9 @@ describe('the qualifier files', () => {
       for (const d of e.divisions) {
         expect(d.games.length, `${e.id} ${d.name}`).toBeGreaterThan(0);
         // A few crossovers TourneyMachine never scored (Lock Haven 2025's "Pool A 4th Place" v "Pool F 4th Place",
-        // Fitchburg's last bracket games) stay unscored, and the rating skips them.
-        const unscored = d.games.filter((g) => g.score === null);
+        // Fitchburg's last bracket games) stay unscored, and the rating skips them. A forfeit its scorer noted has a
+        // winner and no score (§76.1).
+        const unscored = d.games.filter((g) => g.score === null && !/forfeit$/i.test(g.label ?? ''));
         expect(
           unscored.filter((g) => g.stage !== 'bracket').map((g) => g.number),
           `${e.id} ${d.name}`,
@@ -134,7 +139,7 @@ describe('the qualifier files', () => {
   it('hold the U-16 and U-19 girls’ divisions the rating reads, tied to no club of the site', () => {
     for (const e of qualifiers) {
       expect(e.kind, e.id).toBe('national-event');
-      expect(e.divisions.map((d) => d.name).sort(), e.id).toEqual(Object.keys(nitqDivisions(e.id)).sort());
+      expect(e.divisions.map((d) => d.name).sort(), e.id).toEqual(Object.keys(past.some((c) => c.id === e.id) ? RATED_EVENTS.find((r) => r.id === e.id)!.divisions : nitqDivisions(e.id)).sort());
       expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
       expect(
         e.sources.some((s) => s.url.startsWith('https://www.usafieldhockey.com/events/')),

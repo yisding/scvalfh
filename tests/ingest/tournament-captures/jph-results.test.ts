@@ -136,6 +136,9 @@ describe('a season as an edition', () => {
     for (const s of ['Finals', 'U19 Finals', 'Championship', 'Classification 1st/2nd', 'Classification 1/2nd Pool B']) expect(stage(s), s).toBe('final');
     for (const s of ['Semi Finals 2', 'Crossover A', 'Crossovers 1']) expect(stage(s), s).toBe('bracket');
     expect(jphStage('Classfication 3/4th')).toEqual({ stage: 'placement', label: 'Classification 3/4th', pool: null });
+    // 2024's words.
+    expect(jphStage('9-11th Classification A')).toEqual({ stage: 'placement', label: 'Classification 9-11th A', pool: null });
+    expect([stage('Round Robin'), stage('Championships'), stage('Corssover 1')]).toEqual(['league', 'final', 'bracket']);
     expect(() => jphStage('Skills test')).toThrow(/no stage/);
   });
 });

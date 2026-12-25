@@ -174,7 +174,7 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   left until they post again). Where both leagues list a player at different clubs, the 2027 league's club is the one compared
   (`clubSeason`). 63 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
   NCVC (Grass Valley) is not Morgan Hill's North Coast. AES (Advanced Event Systems), which also holds NorCal teams'
-  rosters at national events, disallows this crawler by name in its robots.txt and was not read.
+  rosters at national events, disallows this crawler by name in its robots.txt, and no roster is read there.
 - **Boys basketball: The Passport (667 teams, 5,685 players).** The Passport (Open Gym Premier's
   platform) runs the events of G365, adidas 3SSB, The Stage, the Breakthrough Circuit, Strictly Hoops and For the Love
   of the Game, and its public JSON API (`api.the-passport.com/api/…`) gives each team's roster at an event with each

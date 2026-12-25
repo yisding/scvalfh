@@ -29,7 +29,7 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 
 `tests/data/ranking-results-file.test.ts` checks every file against the list and USA Field Hockey's pages (DATA-SOURCES
 §1.16e), and that no module imports a file of the folder and the site reads it through `src/store/tournaments/ranking-results.ts`
-alone. The same folder holds the 2024-25 season (the 2024 Festival,
+alone. The same folder holds the 2023-24 season (`src/domain/club-rating/history-2023-24-editions.ts`, DATA-SOURCES §1.16n; DESIGN §76), the 2024-25 season (the 2024 Festival,
 the 2025 Sunshine Showcase, NIT, regionals and NCC: `src/domain/club-rating/history-editions.ts`, DATA-SOURCES §1.16h) and
 the indoor qualifiers of 2024-25 to 2026-27 (`src/domain/club-rating/nitq-editions.ts`, §1.16g), captured the same way, the
 qualifiers and the one regional posted as PDF sheets by `pnpm fetch-nitq-sheets` (DESIGN §71), and the National Indoor Festivals of Virginia Beach and
@@ -38,14 +38,14 @@ Ocean City (`src/domain/club-rating/nif-editions.ts`, §1.16k; DESIGN §55), che
 Hockey's leagues (`src/domain/club-rating/jph-editions.ts`), read by `pnpm fetch-jph-results`: run it with `--edition jpil-2027`, then
 `pnpm build-club-rating`, after each playing day until Feb 13, 2027. **Events still to capture: DESIGN §68.4.**
 
-**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70, §71, §72, §73; where it stands, §66.4; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
+**A national club rating** (DESIGN §52, §53, §55, §60, §61, §64, §65, §66, §68, §69, §70, §71, §72, §73, §76; where it stands, §76.6; against the 2026 NCC, §67), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): the national club registry, `data/field-hockey/national-clubs.json` (§56),
 ties each TourneyMachine team to a club by hand, and
 
 ```
 pnpm build-club-rating                    # the latest season: data/field-hockey/club-rating/<season>.json
 pnpm build-club-rating --season 2025-26   # another season
 pnpm build-club-rating --check            # the forward-chain test: each event predicted from the season's games before it,
-                                          # its win odds, and the rank ranges (about 25 s; --season 2025-26 for one season)
+                                          # its win odds, and the rank ranges (about 30 s a season; --season 2025-26 for one)
 pnpm build-club-rating --odds u19 "WC Eagles" "Windy City"   # a championship game's win chances as of today
 pnpm club-forecasts                       # freeze forecasts of the coming events' games, before they are played (§72.3)
 pnpm club-forecasts --score               # how the frozen forecasts did
@@ -55,10 +55,23 @@ writes every ranked club of each age group, best first, with rank ranges, and na
 (§64.3, §65), not where it will finish. A club is rated by its championship side, or, before that side
 has played, by its teams' average level plus what its depth (the teams it fielded at its two deepest events, averaged,
 an indoor team counting 0.8 of an outdoor one and a second event not yet played as one team) expects of its best (DESIGN §60, §66). A team that keeps its name from one showcase or indoor event to the next carries part of its
-level with it (§61). Since §70 the rating also reads 7v7 divisions, girls' and co-ed, and co-ed indoor ones, from U-14 up: they tell about a club's level and
+level with it (§61), and since §76 so does what a club calls a team ("Ruby", "1", "red"), at every age group and into the next season; the club's best named
+team, and how far its championship sides beat expectations last season, are part of what is expected of its championship side. Since §70 the rating also reads 7v7 divisions, girls' and co-ed, and co-ed indoor ones, from U-14 up: they tell about a club's level and
 not its depth, and 7v7 games count toward the four a club needs to be ranked (flagged `7v7` where it has too few others). No page shows it. A new event is added to
 `src/domain/club-rating/rated-events.ts` (a 7v7, 6v6 or co-ed division with its `kinds`), and its new team names tied in `data/field-hockey/national-clubs.json` (`tests/data/club-rating-file.test.ts`
 names any that are not, and any one-word name, such as "Thunder", tied at other events and not yet checked at this one).
+
+**A volleyball club rating** (DESIGN §77) is built the same way from files of its own, `data/volleyball/ranking-results/<id>.json`, one an event
+(DATA-SOURCES §1.20, which lists the season's coming events and their numbers):
+
+```
+pnpm fetch-volleyball-results --tm2sign 2585    # or --sportwrench <key>, --aes <key>: a request a second; a league again as it goes on
+pnpm build-volleyball-rating                    # the latest season: data/volleyball/club-rating/<season>.json, and the lists printed
+pnpm build-volleyball-rating --check            # each day of a season predicted from the days before it (about a minute)
+```
+
+`tests/data/volleyball-rating-file.test.ts` holds the rating files to the results, so commit both together. A club met under a new code or
+with no code is tied by hand in `src/ingest/volleyball-rating/home-clubs.ts`. No page shows it.
 
 **Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published
 them, a name and a shirt number each, and only in a division whose `age` is U14 or older (open, adult, U19, U18, U16,

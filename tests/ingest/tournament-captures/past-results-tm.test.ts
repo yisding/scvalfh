@@ -84,6 +84,25 @@ describe('a division page', () => {
     }
   });
 
+  it('reads from the note under a game a shoot-out or a forfeit, and nothing else that was typed', () => {
+    const page = read(`sunshine-showcase-2026.division-${U14_COED}.html`);
+    const row = /<tr class='schedule_row date_\d{8}[^']*'\s+data-gameid='([^']+)'[\s\S]*?<\/tr>/.exec(page)!;
+    const typed = (note: string) => {
+      const under = `<tr class='schedule_row'><td><div class="tournamentResultsGameNote"><div><button type="button">&times;</button>${note}</div></div></td></tr>`;
+      const at = row.index + row[0].length;
+      return parseTmDivisionPage(page.slice(0, at) + under + page.slice(at)).games;
+    };
+    expect(u14.games.every((g) => g.settledBy === null)).toBe(true);
+    for (const note of ['Shootout', '2-2 Regular Play. Shoot-Out Win', '1-1 Regular Play. Shootout win.']) {
+      const games = typed(note);
+      expect(games.filter((g) => g.settledBy !== null).map((g) => [g.id, g.settledBy]), note).toEqual([[row[1], 'shoot-out']]);
+    }
+    expect(typed('Forfeit').find((g) => g.id === row[1])!.settledBy).toBe('forfeit');
+    // Some scorers list who scored: read past, and never kept.
+    const listed = typed('No. 99 twice');
+    expect(listed).toEqual(u14.games);
+  });
+
   it('reads a page with no champion line as no champion', () => {
     const page = read(`sunshine-showcase-2026.division-${U14_COED}.html`).replace(/<div class="row tournamentChampion">/, '<div class="row">');
     expect(parseTmDivisionPage(page).champion).toBeNull();
@@ -190,6 +209,41 @@ describe('the assembly', () => {
       /TourneyMachine's champion/,
     );
     expect(() => assembleTmEdition({ ...config, clubs, placements: { 'U-99': ['x'] } }, oneDivision, pages, '2026-12-13', url)).toThrow(/U-99/);
+  });
+
+  it('leaves out a game printed 0-0 that was never played, and refuses one with goals, one not printed or a division not kept', () => {
+    const level = u14.games.find((g) => g.score !== null && g.score[0] === 0 && g.score[1] === 0) ?? { ...u14.games[0]!, score: [0, 0] as [number, number] };
+    const goals = u14.games.find((g) => g.score !== null && g.score[0] !== g.score[1] && g.number !== level.number)!;
+    const printed = new Map<string, TmPageDivision>([[U14_COED, { ...u14, games: u14.games.map((g) => (g.number === level.number ? level : g)) }]]);
+    const make = (unplayed: Record<string, string[]>) => assembleTmEdition({ ...config, clubs, unplayed }, oneDivision, printed, '2026-12-13', url).divisions[0]!;
+    const at = (d: ReturnType<typeof make>, number: string) => d.games.find((g) => g.number === number)!;
+    expect(at(make({}), level.number).score).toEqual([0, 0]);
+    const without = make({ 'U-14 Co-Ed': [level.number] });
+    expect(at(without, level.number)).toBeUndefined();
+    expect(without.games).toHaveLength(make({}).games.length - 1);
+    expect(() => make({ 'U-14 Co-Ed': [goals.number] })).toThrow(/is not printed 0-0/);
+    expect(() => make({ 'U-14 Co-Ed': ['X99'] })).toThrow(/prints no game X99/);
+    expect(() => make({ 'U-99': ['X99'] })).toThrow(/U-99/);
+  });
+
+  it('makes a game its scorer noted a shoot-out level with a winner, and a forfeit a winner with no score', () => {
+    const one = u14.games.find((g) => g.score !== null && Math.abs(g.score[0] - g.score[1]) === 1)!;
+    const wide = u14.games.find((g) => g.score !== null && Math.abs(g.score[0] - g.score[1]) > 1)!;
+    const level = { ...one, score: [1, 1] as [number, number] };
+    const make = (game: typeof one, settledBy: typeof one.settledBy) => {
+      const noted = new Map<string, TmPageDivision>([[U14_COED, { ...u14, games: u14.games.map((g) => (g.number === game.number ? { ...game, settledBy } : g)) }]]);
+      return assembleTmEdition({ ...config, clubs }, oneDivision, noted, '2026-12-13', url).divisions[0]!.games.find((g) => g.number === game.number)!;
+    };
+    const winner = one.score![0] > one.score![1] ? 0 : 1;
+    const low = Math.min(...one.score!);
+    expect(make(one, null)).toMatchObject({ score: one.score, winner });
+    expect(make(one, 'shoot-out')).toMatchObject({ score: [low, low], winner });
+    expect(make(one, 'forfeit')).toMatchObject({ score: null, winner });
+    expect(make(one, 'forfeit').label).toMatch(/forfeit$/i);
+    // Printed level, the shoot-out's winner is not known: TourneyMachine marks the first side of every level game.
+    expect(make(level, 'shoot-out')).toMatchObject({ score: [1, 1], winner: null });
+    expect(() => make(wide, 'shoot-out')).toThrow(/is noted a shoot-out and printed/);
+    expect(() => make(level, 'forfeit')).toThrow(/is noted a forfeit and names no winner/);
   });
 
   it('leaves out the divisions a config skips, and refuses a skip the page does not print', () => {

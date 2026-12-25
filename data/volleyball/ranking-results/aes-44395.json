@@ -1,0 +1,43 @@
+{
+  "id": "aes-44395",
+  "name": "2026 WCVBA Sac Girls Juniors League #1",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDQzOTU90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "12 Girls"
+  ],
+  "teams": [
+    ["G10OMNIV1NC","OMNI Black","OMNI Volleyball Club"],
+    ["G10OMNIV2NC","OMNI Orange","OMNI Volleyball Club"],
+    ["G10OMNIV3NC","OMNI White","OMNI Volleyball Club"],
+    ["G11FOLSO2NC","Aspire Rising Black","Aspire Volleyball Club"],
+    ["G11FOLSO3NC","Aspire Rising Pink","Aspire Volleyball Club"],
+    ["G11FOLSO4NC","Aspire Rising Teal","Aspire Volleyball Club"],
+    ["G11FOLSO5NC","Aspire Rising White","Aspire Volleyball Club"],
+    ["G12ACVBC1NC","ACVC 12 White","ACVC - Amador County Volleyball Club"],
+    ["G12ACVBC2NC","ACVC 12 Blue","ACVC - Amador County Volleyball Club"],
+    ["G12EVSNV2NC","EVC Junior","Envision Volleyball Club"],
+    ["G12FORCE8NC","SynergyForce Junior Novas","SynergyForce Volleyball Club"],
+    ["G12FORCE9NC","SynergyForce Junior Rays","SynergyForce Volleyball Club"]
+  ],
+  "matches": [
+    ["2026-02-07",0,0,3,"15-25 15-25"],
+    ["2026-02-07",0,1,5,"24-7 24-7"],
+    ["2026-02-07",0,1,9,"31-21 31-22"],
+    ["2026-02-07",0,1,10,"24-17 20-25 11-16"],
+    ["2026-02-07",0,1,11,"18-24 20-21"],
+    ["2026-02-07",0,2,8,"12-17 14-20"],
+    ["2026-02-07",0,2,11,"20-21 16-24"],
+    ["2026-02-07",0,3,8,"13-16 19-18 10-1"],
+    ["2026-02-07",0,3,10,"20-12 22-11"],
+    ["2026-02-07",0,3,11,"28-8 21-12"],
+    ["2026-02-07",0,4,5,"20-5 16-18 20-15"],
+    ["2026-02-07",0,4,11,"20-23 22-20 14-6"],
+    ["2026-02-07",0,6,9,"17-27 22-23"],
+    ["2026-02-07",0,6,10,"12-17 24-27"],
+    ["2026-02-07",0,7,0,"15-17 18-21"]
+  ]
+}

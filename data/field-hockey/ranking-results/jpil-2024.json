@@ -1,0 +1,4936 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:50",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            16,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            }
+          ],
+          "stage": "league",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "IND CRK - Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            9,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-13",
+          "field": "422 - Court 1",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            },
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-20",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            15
+          ],
+          "sides": [
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": "Classification 7/8th",
+          "number": "29",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars FHC",
+              "seed": null,
+              "team": "blue-stars-fhc"
+            },
+            {
+              "label": "Sistas With Sticks",
+              "seed": null,
+              "team": "sistas-with-sticks"
+            }
+          ],
+          "stage": "placement",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": "Classification 5/6th",
+          "number": "30",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": "Classification 3/4th",
+          "number": "31",
+          "pool": null,
+          "score": [
+            5,
+            7
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "MAC - Pitch 1",
+          "label": "Championship",
+          "number": "32",
+          "pool": null,
+          "score": [
+            4,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "final",
+          "time": "14:50",
+          "winner": 1
+        }
+      ],
+      "name": "U-14",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "uprise-fhc"
+        },
+        {
+          "place": 2,
+          "team": "central-penn-fh"
+        },
+        {
+          "place": 3,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 4,
+          "team": "south-jersey-edge"
+        },
+        {
+          "place": 5,
+          "team": "warhawks-fh"
+        },
+        {
+          "place": 6,
+          "team": "main-line-mayhem-fhc"
+        },
+        {
+          "place": 7,
+          "team": "sistas-with-sticks"
+        },
+        {
+          "place": 8,
+          "team": "blue-stars-fhc"
+        }
+      ],
+      "pools": [],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "central-penn-fh",
+          "name": "Central Penn FH"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fh",
+          "name": "Warhawks FH"
+        },
+        {
+          "club": null,
+          "key": "main-line-mayhem-fhc",
+          "name": "Main Line (Mayhem) FHC"
+        },
+        {
+          "club": null,
+          "key": "sistas-with-sticks",
+          "name": "Sistas With Sticks"
+        },
+        {
+          "club": null,
+          "key": "blue-stars-fhc",
+          "name": "Blue Stars FHC"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            3,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            16,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            23,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            11,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            19,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            17,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "49",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "50",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "51",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "52",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "53",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "54",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": null
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "55",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "56",
+          "pool": null,
+          "score": [
+            10,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "57",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": null
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "58",
+          "pool": null,
+          "score": [
+            0,
+            15
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "59",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "60",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "61",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "62",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "63",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "64",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "65",
+          "pool": null,
+          "score": [
+            3,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "66",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "19:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Crossover 1",
+          "number": "67",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Crossover 2",
+          "number": "68",
+          "pool": null,
+          "score": [
+            6,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Classification 9/10th",
+          "number": "69",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 11/12th",
+          "number": "70",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stars North",
+              "seed": null,
+              "team": "blue-stars-north"
+            },
+            {
+              "label": "Blue Stars South",
+              "seed": null,
+              "team": "blue-stars-south"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Crossover 3",
+          "number": "71",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Crossover 4",
+          "number": "72",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Classification 5/6th",
+          "number": "73",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC",
+              "seed": null,
+              "team": "uprise-fhc"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 7/8th",
+          "number": "74",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Semi Final 1",
+          "number": "75",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Semi Final 2",
+          "number": "76",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Championship",
+          "number": "77",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "final",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 3/4th",
+          "number": "78",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "placement",
+          "time": "17:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-16",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "alley-cats"
+        },
+        {
+          "place": 2,
+          "team": "central-penn-fh"
+        },
+        {
+          "place": 3,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 4,
+          "team": "warhawks-fh"
+        },
+        {
+          "place": 5,
+          "team": "main-line-mayhem-fhc"
+        },
+        {
+          "place": 6,
+          "team": "uprise-fhc"
+        },
+        {
+          "place": 7,
+          "team": "h2o"
+        },
+        {
+          "place": 8,
+          "team": "fsc"
+        },
+        {
+          "place": 9,
+          "team": "south-jersey-edge"
+        },
+        {
+          "place": 10,
+          "team": "philly-hockey-club"
+        },
+        {
+          "place": 11,
+          "team": "blue-stars-south"
+        },
+        {
+          "place": 12,
+          "team": "blue-stars-north"
+        }
+      ],
+      "pools": [],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "central-penn-fh",
+          "name": "Central Penn FH"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fh",
+          "name": "Warhawks FH"
+        },
+        {
+          "club": null,
+          "key": "main-line-mayhem-fhc",
+          "name": "Main Line (Mayhem) FHC"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc",
+          "name": "Uprise FHC"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club",
+          "name": "Philly Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "blue-stars-south",
+          "name": "Blue Stars South"
+        },
+        {
+          "club": null,
+          "key": "blue-stars-north",
+          "name": "Blue Stars North"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            12,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-30",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            10,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Court 2",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            7,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "league",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 2",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-20",
+          "field": "Court 1",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "league",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "49",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "50",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "league",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "51",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            },
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "52",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "league",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "53",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 2",
+          "label": null,
+          "number": "54",
+          "pool": null,
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "league",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-10",
+          "field": "Court 1",
+          "label": null,
+          "number": "55",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "league",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Classification 9-11th A",
+          "number": "56",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Classification 9-11th B",
+          "number": "57",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Uprise FHC Purple",
+              "seed": null,
+              "team": "uprise-fhc-purple"
+            }
+          ],
+          "stage": "placement",
+          "time": "10:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Crossover 1",
+          "number": "58",
+          "pool": null,
+          "score": [
+            8,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Crossover 2",
+          "number": "59",
+          "pool": null,
+          "score": [
+            6,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 9-11th C",
+          "number": "60",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Main Line (Mayhem) FHC",
+              "seed": null,
+              "team": "main-line-mayhem-fhc"
+            }
+          ],
+          "stage": "placement",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Classification 5/6",
+          "number": "61",
+          "pool": null,
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "FSC",
+              "seed": null,
+              "team": "fsc"
+            },
+            {
+              "label": "Warhawks FH",
+              "seed": null,
+              "team": "warhawks-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 7/8",
+          "number": "62",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "placement",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Semi Final 1",
+          "number": "63",
+          "pool": null,
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Semi Final 2",
+          "number": "64",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 1",
+          "label": "Championship",
+          "number": "65",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Uprise FHC Gold",
+              "seed": null,
+              "team": "uprise-fhc-gold"
+            }
+          ],
+          "stage": "final",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-02-17",
+          "field": "Court 2",
+          "label": "Classification 3/4th",
+          "number": "66",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Central Penn FH",
+              "seed": null,
+              "team": "central-penn-fh"
+            }
+          ],
+          "stage": "placement",
+          "time": "18:10",
+          "winner": 1
+        }
+      ],
+      "name": "U-19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 2,
+          "team": "uprise-fhc-gold"
+        },
+        {
+          "place": 3,
+          "team": "central-penn-fh"
+        },
+        {
+          "place": 4,
+          "team": "alley-cats"
+        },
+        {
+          "place": 5,
+          "team": "warhawks-fh"
+        },
+        {
+          "place": 6,
+          "team": "fsc"
+        },
+        {
+          "place": 7,
+          "team": "philly-hockey-club"
+        },
+        {
+          "place": 8,
+          "team": "h2o"
+        },
+        {
+          "place": 9,
+          "team": "main-line-mayhem-fhc"
+        },
+        {
+          "place": 10,
+          "team": "uprise-fhc-purple"
+        },
+        {
+          "place": 11,
+          "team": "south-jersey-edge"
+        }
+      ],
+      "pools": [],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc-gold",
+          "name": "Uprise FHC Gold"
+        },
+        {
+          "club": null,
+          "key": "central-penn-fh",
+          "name": "Central Penn FH"
+        },
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fh",
+          "name": "Warhawks FH"
+        },
+        {
+          "club": null,
+          "key": "fsc",
+          "name": "FSC"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club",
+          "name": "Philly Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "main-line-mayhem-fhc",
+          "name": "Main Line (Mayhem) FHC"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc-purple",
+          "name": "Uprise FHC Purple"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        }
+      ]
+    }
+  ],
+  "end": "2024-02-17",
+  "id": "jpil-2024",
+  "kind": "league",
+  "name": "2024 Junior Premier Indoor League",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "A forfeit is listed with no score."
+  ],
+  "organizer": "Junior Premier Hockey",
+  "place": null,
+  "region": "national",
+  "resultsUrl": "https://jph.altiusrt.com/competitions",
+  "series": "jpil",
+  "sources": [
+    {
+      "quote": "JPIL U14 Division",
+      "url": "https://jph.altiusrt.com/competitions/197",
+      "what": "Junior Premier Hockey’s results for U-14, on AltiusLive"
+    },
+    {
+      "quote": "JPIL Elite U16",
+      "url": "https://jph.altiusrt.com/competitions/196",
+      "what": "Junior Premier Hockey’s results for U-16, on AltiusLive"
+    },
+    {
+      "quote": "JPIL Elite U19",
+      "url": "https://jph.altiusrt.com/competitions/195",
+      "what": "Junior Premier Hockey’s results for U-19, on AltiusLive"
+    }
+  ],
+  "start": "2023-12-23",
+  "venue": null
+}

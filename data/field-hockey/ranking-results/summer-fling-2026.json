@@ -1,0 +1,1508 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCU White",
+              "seed": null,
+              "team": "wcu-white"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Premier U14 Blue",
+              "seed": null,
+              "team": "premier-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCU White",
+              "seed": null,
+              "team": "wcu-white"
+            },
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            },
+            {
+              "label": "Cape FHC White",
+              "seed": null,
+              "team": "cape-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU White",
+              "seed": null,
+              "team": "wcu-white"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": null
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier U14 Blue",
+              "seed": null,
+              "team": "premier-u14-blue"
+            },
+            {
+              "label": "Cape FHC White",
+              "seed": null,
+              "team": "cape-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": 1,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "Wizards",
+              "seed": 2,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:35",
+          "winner": null
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU White",
+              "seed": 3,
+              "team": "wcu-white"
+            },
+            {
+              "label": "Strikers",
+              "seed": 4,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape FHC White",
+              "seed": null,
+              "team": "cape-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U14 Blue",
+              "seed": null,
+              "team": "premier-u14-blue"
+            },
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U14 Blue",
+              "seed": null,
+              "team": "premier-u14-blue"
+            },
+            {
+              "label": "Wizards 2",
+              "seed": null,
+              "team": "wizards-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool D",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Cape FHC White",
+              "seed": null,
+              "team": "cape-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 1
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-local-1",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 10,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "wizards",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "wcu-white",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -22,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "strikers",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 6,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "cape-fhc-white",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "premier-u14-blue",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "nee-local-2",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "wizards-2",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -8,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-fhc-white",
+          "name": "Cape FHC White"
+        },
+        {
+          "club": null,
+          "key": "nee-local-1",
+          "name": "NEE Local 1"
+        },
+        {
+          "club": null,
+          "key": "nee-local-2",
+          "name": "NEE Local 2"
+        },
+        {
+          "club": null,
+          "key": "premier-u14-blue",
+          "name": "Premier U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcu-white",
+          "name": "WCU White"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        },
+        {
+          "club": null,
+          "key": "wizards-2",
+          "name": "Wizards 2"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            },
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier U16 Blue",
+              "seed": null,
+              "team": "premier-u16-blue"
+            },
+            {
+              "label": "Cape Ann FHC White II",
+              "seed": null,
+              "team": "cape-ann-fhc-white-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:25",
+          "winner": null
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White II",
+              "seed": null,
+              "team": "cape-ann-fhc-white-ii"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Premier U16 Blue",
+              "seed": null,
+              "team": "premier-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": null
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "WCU Red",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Cape Ann FHC White II",
+              "seed": null,
+              "team": "cape-ann-fhc-white-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U16 Blue",
+              "seed": null,
+              "team": "premier-u16-blue"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCU Red",
+              "seed": 4,
+              "team": "wcu-red"
+            },
+            {
+              "label": "Strikers",
+              "seed": 4,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": 3,
+              "team": "true-grit"
+            },
+            {
+              "label": "Premier U16 Blue",
+              "seed": 3,
+              "team": "premier-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:55",
+          "winner": null
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": 1,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "NEE Local 2",
+              "seed": 1,
+              "team": "nee-local-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 2,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Cape Ann FHC White II",
+              "seed": 2,
+              "team": "cape-ann-fhc-white-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-local-1",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "true-grit",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "wcu-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "nee-local-2",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "cape-ann-fhc-white-ii",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "premier-u16-blue",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "strikers",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white-ii",
+          "name": "Cape Ann FHC White II"
+        },
+        {
+          "club": null,
+          "key": "nee-local-1",
+          "name": "NEE Local 1"
+        },
+        {
+          "club": null,
+          "key": "nee-local-2",
+          "name": "NEE Local 2"
+        },
+        {
+          "club": null,
+          "key": "premier-u16-blue",
+          "name": "Premier U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcu-red",
+          "name": "WCU Red"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool G",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers #1",
+              "seed": null,
+              "team": "strikers-1"
+            },
+            {
+              "label": "Premier/CAFHC U19",
+              "seed": null,
+              "team": "premier-cafhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool G",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool G",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "Strikers #1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool G",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Premier/CAFHC U19",
+              "seed": null,
+              "team": "premier-cafhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool G",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": null,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "Premier/CAFHC U19",
+              "seed": null,
+              "team": "premier-cafhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool G",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 2",
+              "seed": null,
+              "team": "nee-local-2"
+            },
+            {
+              "label": "Strikers #1",
+              "seed": null,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Local 1",
+              "seed": 1,
+              "team": "nee-local-1"
+            },
+            {
+              "label": "NEE Local 2",
+              "seed": 2,
+              "team": "nee-local-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Game On Fitchburg - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier/CAFHC U19",
+              "seed": 3,
+              "team": "premier-cafhc-u19"
+            },
+            {
+              "label": "Strikers #1",
+              "seed": 4,
+              "team": "strikers-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool G",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "nee-local-1",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nee-local-2",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "premier-cafhc-u19",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "strikers-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "nee-local-1",
+          "name": "NEE Local 1"
+        },
+        {
+          "club": null,
+          "key": "nee-local-2",
+          "name": "NEE Local 2"
+        },
+        {
+          "club": null,
+          "key": "premier-cafhc-u19",
+          "name": "Premier/CAFHC U19"
+        },
+        {
+          "club": null,
+          "key": "strikers-1",
+          "name": "Strikers #1"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-13",
+  "id": "summer-fling-2026",
+  "kind": "tournament",
+  "name": "2026 Cape Ann Summer Fling",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Cape Ann Field Hockey Club",
+  "place": "Fitchburg, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260529041401739382daf9ea2b04b",
+  "series": "summer-fling",
+  "sources": [
+    {
+      "quote": "2026 Summer Fling Jun 13, 2026 Fitchburg, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260529041401739382daf9ea2b04b",
+      "what": "TourneyMachine’s results for the 2026 Summer Fling"
+    },
+    {
+      "quote": "SPRING FLING 7V7 OUTDOOR TURF Dates: June 14th, 2025: U12-U19 Location: Game On Fitchburg MA Invitations will be sent to clubs who have previously attended our Summer Fling",
+      "url": "https://www.capeannfhc.com/page/tournaments",
+      "what": "Cape Ann Field Hockey Club’s tournaments page (that it is seven a side outdoors, and its ages and venue; it still gave the 2025 date when read)"
+    }
+  ],
+  "start": "2026-06-13",
+  "venue": "Game On"
+}

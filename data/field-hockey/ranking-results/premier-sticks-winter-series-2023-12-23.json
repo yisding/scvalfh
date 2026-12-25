@@ -1,0 +1,1975 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U14",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo U-14",
+              "seed": null,
+              "team": "ballyhoo-u-14"
+            },
+            {
+              "label": "H2O U14 PINK",
+              "seed": null,
+              "team": "h2o-u14-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U14",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U14",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level Blue",
+              "seed": null,
+              "team": "next-level-blue"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U14",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O U14 PINK",
+              "seed": null,
+              "team": "h2o-u14-pink"
+            },
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U14",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo U-14",
+              "seed": null,
+              "team": "ballyhoo-u-14"
+            },
+            {
+              "label": "Next Level Blue",
+              "seed": null,
+              "team": "next-level-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U14",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level Blue",
+              "seed": null,
+              "team": "next-level-blue"
+            },
+            {
+              "label": "H2O U14 PINK",
+              "seed": null,
+              "team": "h2o-u14-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U14",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            },
+            {
+              "label": "Ballyhoo U-14",
+              "seed": null,
+              "team": "ballyhoo-u-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O U14 PINK",
+              "seed": null,
+              "team": "h2o-u14-pink"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level Blue",
+              "seed": null,
+              "team": "next-level-blue"
+            },
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U14",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "Ballyhoo U-14",
+              "seed": null,
+              "team": "ballyhoo-u-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "h2o-u14-pink",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 12,
+              "gf": 19,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "next-level-blue",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "uprise-purple",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "stinger-sharks",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": 8,
+              "gf": 14,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "warhawks-u14",
+              "w": 1
+            },
+            {
+              "ga": 43,
+              "gd": -43,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "ballyhoo-u-14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "ballyhoo-u-14",
+          "name": "Ballyhoo U-14"
+        },
+        {
+          "club": null,
+          "key": "h2o-u14-pink",
+          "name": "H2O U14 PINK"
+        },
+        {
+          "club": null,
+          "key": "next-level-blue",
+          "name": "Next Level Blue"
+        },
+        {
+          "club": null,
+          "key": "stinger-sharks",
+          "name": "Stinger Sharks"
+        },
+        {
+          "club": null,
+          "key": "uprise-purple",
+          "name": "UPRISE Purple"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14",
+          "name": "Warhawks U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            },
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            },
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Riversharks",
+              "seed": null,
+              "team": "riversharks"
+            },
+            {
+              "label": "Ballyhoo Purple",
+              "seed": null,
+              "team": "ballyhoo-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 B",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Next Level Maize",
+              "seed": null,
+              "team": "next-level-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 FSC White",
+              "seed": null,
+              "team": "u16-fsc-white"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo Elite",
+              "seed": null,
+              "team": "ballyhoo-elite"
+            },
+            {
+              "label": "Silvertips",
+              "seed": null,
+              "team": "silvertips"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            },
+            {
+              "label": "Riversharks",
+              "seed": null,
+              "team": "riversharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            },
+            {
+              "label": "U16 FSC White",
+              "seed": null,
+              "team": "u16-fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            },
+            {
+              "label": "Ballyhoo Elite",
+              "seed": null,
+              "team": "ballyhoo-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 B",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo Purple",
+              "seed": null,
+              "team": "ballyhoo-purple"
+            },
+            {
+              "label": "Next Level Maize",
+              "seed": null,
+              "team": "next-level-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "Silvertips",
+              "seed": null,
+              "team": "silvertips"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "U16 B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "U16 B",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level Maize",
+              "seed": null,
+              "team": "next-level-maize"
+            },
+            {
+              "label": "Riversharks",
+              "seed": null,
+              "team": "riversharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "U16 B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo Purple",
+              "seed": null,
+              "team": "ballyhoo-purple"
+            },
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo Elite",
+              "seed": null,
+              "team": "ballyhoo-elite"
+            },
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Silvertips",
+              "seed": null,
+              "team": "silvertips"
+            },
+            {
+              "label": "U16 FSC White",
+              "seed": null,
+              "team": "u16-fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U16 A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "U16 B",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            },
+            {
+              "label": "Next Level Maize",
+              "seed": null,
+              "team": "next-level-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "U16 B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Ballyhoo Purple",
+              "seed": null,
+              "team": "ballyhoo-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P24",
+          "pool": "U16 B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Riversharks",
+              "seed": null,
+              "team": "riversharks"
+            },
+            {
+              "label": "Warhawks U16",
+              "seed": null,
+              "team": "warhawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "U16 A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            },
+            {
+              "label": "Silvertips",
+              "seed": null,
+              "team": "silvertips"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "U16 A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo Elite",
+              "seed": null,
+              "team": "ballyhoo-elite"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P21",
+          "pool": "U16 A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 FSC White",
+              "seed": null,
+              "team": "u16-fsc-white"
+            },
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "u16-fsc-white",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-revs-quartz",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "powerhouse-red",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-storm",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -5,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "ballyhoo-elite",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -7,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "silvertips",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16 B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 39,
+              "gf": 40,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "next-level-maize",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "warhawks-u16",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": 5,
+              "gf": 15,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "riversharks",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-hurricanes",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "viper-gold",
+              "w": 1
+            },
+            {
+              "ga": 23,
+              "gd": -23,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "ballyhoo-purple",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "ballyhoo-elite",
+          "name": "Ballyhoo Elite"
+        },
+        {
+          "club": null,
+          "key": "ballyhoo-purple",
+          "name": "Ballyhoo Purple"
+        },
+        {
+          "club": null,
+          "key": "next-level-maize",
+          "name": "Next Level Maize"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-quartz",
+          "name": "PA REVS QUARTZ"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-hurricanes",
+          "name": "PowerHouse Hurricanes"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-red",
+          "name": "PowerHouse Red"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-storm",
+          "name": "PowerHouse Storm"
+        },
+        {
+          "club": null,
+          "key": "riversharks",
+          "name": "Riversharks"
+        },
+        {
+          "club": null,
+          "key": "silvertips",
+          "name": "Silvertips"
+        },
+        {
+          "club": null,
+          "key": "u16-fsc-white",
+          "name": "U16 FSC White"
+        },
+        {
+          "club": null,
+          "key": "viper-gold",
+          "name": "Viper Gold"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16",
+          "name": "Warhawks U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            },
+            {
+              "label": "Great White Sharks",
+              "seed": null,
+              "team": "great-white-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 A",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            },
+            {
+              "label": "Great White Sharks",
+              "seed": null,
+              "team": "great-white-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 B",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U19 B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Great White Sharks",
+              "seed": null,
+              "team": "great-white-sharks"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": null
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U19 B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "U19 B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            },
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U19 A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            },
+            {
+              "label": "Great White Sharks",
+              "seed": null,
+              "team": "great-white-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U19 B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "U19 A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            },
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "U19 B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "U19 B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 0
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "U19 A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2023-12-23",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "U19 A",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "Viper White",
+              "seed": null,
+              "team": "viper-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 A",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 10,
+              "gf": 15,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "viper-red",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-gold",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-bolts",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "great-white-sharks",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "viper-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U19 B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "viper-gold",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-strikers",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "h2o-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-silver",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -5,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revs-carbon",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "great-white-sharks",
+          "name": "Great White Sharks"
+        },
+        {
+          "club": null,
+          "key": "h2o-u19-blue",
+          "name": "H2O U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-carbon",
+          "name": "PA REVS CARBON"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bolts",
+          "name": "PowerHouse Bolts"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold",
+          "name": "PowerHouse Gold"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver",
+          "name": "PowerHouse Silver"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers",
+          "name": "PowerHouse Strikers"
+        },
+        {
+          "club": null,
+          "key": "viper-gold",
+          "name": "Viper Gold"
+        },
+        {
+          "club": null,
+          "key": "viper-red",
+          "name": "Viper Red"
+        },
+        {
+          "club": null,
+          "key": "viper-white",
+          "name": "Viper White"
+        }
+      ]
+    }
+  ],
+  "end": "2023-12-23",
+  "id": "premier-sticks-winter-series-2023-12-23",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 23, 2023",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312112305265920a87a072eead45",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "12/23 Premier Sticks Field Hockey Winter Indoor Dec 23, 2023 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202312112305265920a87a072eead45",
+      "what": "TourneyMachine’s results for the 12/23 Premier Sticks Field Hockey Winter Indoor"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (that it is indoor, and who may play; read for the 2026-27 series)"
+    }
+  ],
+  "start": "2023-12-23",
+  "venue": "United Sports"
+}

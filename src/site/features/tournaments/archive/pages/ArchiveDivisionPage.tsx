@@ -11,6 +11,7 @@ import { buildDivisionView } from '../division-view';
 import { divisionHref } from '../archive-links';
 import { divisionWords } from '../division-words';
 import { editionHeading } from '../../../../../store/tournaments/tournaments';
+import { teamCount } from '../team-results';
 
 /**
  * One division of an archived edition, /tournaments/<series>/<edition>/<division> (DESIGN §44, §58, §74.2), under the
@@ -26,7 +27,7 @@ export function archiveDivisionMetadata(edition: ArchiveEdition, slug: string): 
   const name = divisionWords(d.name);
   const heading = editionHeading(edition);
   const title = `${name} · ${heading}`;
-  const parts = [plural(d.teams.length, 'team')];
+  const parts = [plural(teamCount(d), 'team')];
   if (d.pools.length > 0) parts.push(plural(d.pools.length, 'pool'));
   if (d.games.length > 0) parts.push(plural(d.games.length, 'game'));
   const description = `${name} results of the ${heading}: ${parts.join(', ')}, as ${e.organizer} published them. Unofficial.`;

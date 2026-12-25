@@ -1,4 +1,4 @@
-# Design: the national club rating (§50-§53, §55, §56, §60-§73)
+# Design: the national club rating (§50-§53, §55, §56, §60-§73, §76)
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 
@@ -108,7 +108,8 @@ Cal Cup teams ("Funky Monkeys", "Sushi Rolls", "Burritos") show the opposite cas
 
 WC Eagles U-19 won Region 5 (5–0, 38–0) and the NCC (6–0, 41–1); at Shooting Star 2026 "WC Eagles U19 1" went 0–5,
 0–27, and lost 9–0 to South Jersey Edge's *second* team, while "WC Eagles U19 2" went 3–1–1. A team's name says
-nothing about who played, and a number on it says nothing about which side is stronger.
+nothing about who played, and a number on it says nothing about which side is stronger. *(Of one event. Over four seasons a "1" is
+the stronger: §76.2.)*
 
 - **A team at an event is its own entity, tied to its club.** The club's RCC and NCC entry is its A side, one entity
   across both (the events where a club enters one team per age group); every showcase team is a separate entity whose
@@ -120,7 +121,8 @@ nothing about who played, and a number on it says nothing about which side is st
   club's usual", with the games); dropping games by hand invites arguments about which.
 - **Margins are capped at 5 goals**: 273 games in the repo's results (every division, indoor included) have one side scoring 10 or more; past 5 a margin
   says little more about strength.
-- **A shoot-out is a draw**: the score is the result, whoever won a shoot-out after it.
+- **A shoot-out is a draw**: the score is the result, whoever won a shoot-out after it. TourneyMachine prints the shoot-out's goal in the
+  score, so only a scorer's note tells it from a one-goal win (§76.1).
 
 ### 51.5 Seasons and age-ups
 
@@ -128,7 +130,8 @@ USA Field Hockey's 2026-27 club-events age chart ("effective August 1, 2026 … 
 2026 - July 31, 2027)", events page, `Events_Age_Chart_2026-27.pdf`) makes each age group two school-year birth
 cohorts: U-19 born August 2008 to July 2010, U-16 August 2010 to July 2012, U-14 August 2012 to July 2014. So on
 August 1 half of every age group moves up and U-19's older half leaves: the U-19 side that won the NCC in June has lost
-half its players by Thanksgiving, by rule.
+half its players by Thanksgiving, by rule. Before August 1, 2024 ages were read as of January 1 instead (USA Field Hockey, May 15,
+2024); §76.9 measures what that costs.
 
 - **A season is August 1 to July 31.** Within it, games count fully; a club's rating does not decay inside a season.
 - **A new season starts from a prior, not from last season's rating**: a club's new U-16 from half its old U-16 and
@@ -149,9 +152,8 @@ half its players by Thanksgiving, by rule.
   than an East club's of the same rating, and the output should say so.
 - **Unanchored clubs**, seen only at showcases with no RCC or NCC side, are flagged: their best side may never have
   played.
-- **Still missing**: the 2025 RCCs, summer and fall club events, and anything not on TourneyMachine; no forfeit is
-  marked on TourneyMachine's pages and none was seen in §50's, but a rating should drop any game an organizer later
-  marks as one.
+- **Still missing**: the 2025 RCCs, summer and fall club events, and anything not on TourneyMachine. A forfeit is marked on
+  TourneyMachine's pages only where its scorer typed a note; the 13 so noted are not rated (§76.1).
 
 ### 51.7 Checking it
 
@@ -234,11 +236,15 @@ Counted on every rated game (2025-26 and 2026-27 so far):
 | | U-19 | 16 (Shooting Star 2025, Sunshine 2026) | Alpha 9 (Region 7, Shooting Star 2026) |
 | Elevate/SURGE | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
 
-- **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart, never each other. **Ranked as
-  one line**, RUSH's and VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
+- **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart. **Ranked as one line**, RUSH's and
+  VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
 - **Alpha/Empower** is about half joint; at Region 7 only one of the two enters each age group (Alpha U-14 and U-19,
-  Empower U-16) and they have never met. It behaves as one program: **ranked as one line**, each club's teams its
-  sides. "Breakaway Recruit - Empower" is left out: no page says whose players it had.
+  Empower U-16). It behaves as one program: **ranked as one line**, each club's teams its sides. "Breakaway Recruit - Empower"
+  is left out: no page says whose players it had.
+- **Neither pair has always been one** (found 2026-12-24, when 2023-24 was captured; this section first said they had never
+  met). RUSH and VCRD met at Region 11 in 2024 (2-1, U-19) and 2025 (6-0, U-16). Alpha and Empower met at Region 7 in 2024 (2-1 at
+  U-16 and at U-19) and at Meadowbrook in 2025 (5-2) and 2026 (3-0). Those are read as games between two teams of one club. Whether
+  either pair should be ranked apart is the owner's to say; nothing was changed.
 - **Elevate/SURGE** is one team at one event, and no page says which SURGE: its own line, both parents ranked apart.
 
 Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
@@ -413,13 +419,13 @@ two teams of one club is one of the club's games.
   (`src/ingest/tournament-captures/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
   crossovers need ("NL Blue" for "Next Level u16 Blue"). Most of 2025-26's sites turned out to be on TourneyMachine
   after all (§53.8); Meadowbrook alone posted sheets, and The Training Center's results are nowhere to be found.
-- **2024-25**: captured (§53.8), but for the 2024 Shooting Star, two 2025 regional brackets and Region 5's U-19 sheet.
+- **2024-25**: captured (§53.8, §71, §76.1), but for two 2025 regional brackets. **2023-24**: §76.1.
 - The Winter Escape's open division, left out here because its teams name no age, is rated since §68.2, 2025's with it.
 - **Every other event still to capture is listed in §68.4.**
 
 ### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
 
-> Where it stands now: §66.4.
+> Where it stands now: §76.6. The 2024 Shooting Star, not found here, is rated since §76.1.
 
 Owner asks, 2026-12-20, before merging: "So before merging I thought we said we could get the accuracy up to 80+.
 What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80% was never measured: the best was
@@ -1014,7 +1020,7 @@ every ranked club; the top 15 span about 22 before the championships.
 **What it is now** (`drawRanks`). The fit's pulls are a prior, so the fit is the middle of a distribution over every
 strength at once. Each of 1,000 draws shakes every game's margin and every starting point by its own uncertainty, solves
 the season again and ranks the clubs; a club whose championship side has not played draws that side too. That is an
-exact draw from the model's posterior, not an approximation of it. `strengthVar` sets its scale, 1 goal² per unit.
+exact draw from the model's posterior, not an approximation of it (but for §76.3's best team, which a club keeps in every draw). `strengthVar` sets its scale, 1 goal² per unit.
 
 **Is that scale right?** Two games of one team at one event share its strength and not their luck, so how far the
 rating misses in both together measures the strength's uncertainty alone. Measured against what the model says:
@@ -1203,6 +1209,8 @@ games show, which is §60.5's finding that events attended predict championships
 
 ### 66.4 Where the rating stands
 
+> Superseded by 76.6.
+
 | | §64.5 | Now |
 |---|---|---|
 | 2024-25 championships | 73.1% of 580, 2.228 | 73.3%, 2.205 |
@@ -1284,7 +1292,7 @@ The gain is one club's, one to one and a half standard errors, and the club's ow
 (2.198 to 2.205, 2.338 to 2.347). Leaving indoor games out takes Texas Pride's gap to 1.0 but helps the other clubs in no
 consistent way; counting only the games since January, or since March, widens it. A term for one club would be a fit to its past, so there is none.
 Read Texas Pride's rank as probably a little low, and **try the carry again after the 2027 NCC**, the first with two seasons
-behind it.
+behind it. (Since §76.4 it is carried: 2023-24 gave a second season to try it on.)
 
 ### 67.4 Level forecasts
 
@@ -1403,7 +1411,7 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 |---|---|---|
 | Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
 | Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
-| United Club League, spring, and Pre-Festival | Mar 28 to May 17, 2026; November | 11v11 at United Sports. No results found |
+| United Club League, spring | Mar 28 to May 17, 2026 | 11v11 at United Sports. No results found (its 2026 Pre-Festival is rated since §76.1) |
 | Windy City Pumpkin Classic | Oct 25, 2026, Northfield, Ill. | 24 U-14 teams, in October, before any other event. On TourneyMachine about two weeks before |
 | Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
@@ -1744,6 +1752,8 @@ calling every game level.
 
 ### 72.2 Pools drawn by strength
 
+> `seededMargin` is .8 since §76.7.
+
 At Shooting Star and the National Hockey Festival, forecasts ran too sure: a goal of forecast margin came true as 0.52 of a goal
 in 2025 and 0.68 in 2026. The reason is the draw. Of the variance in last season's levels among the teams entered, 27% to 30%
 lay between pools, where a random draw puts 15% to 16% (1,000 shuffles each; p 0.001 to 0.03 at all four). The 2026 Sunshine
@@ -1826,3 +1836,146 @@ own test (§65.2) was always over every ranked club, so it speaks for the whole 
 - **`topSize` stays 10**, as the top that `pTop` speaks of and that no team without a club may rate into (`unattachedAbove`). Below it
   such a team is left out, as `teams` in the registry says and why: in 2026-27 one with five games, "Breakaway Recruit -
   Empower", which would be 41st at U-19.
+
+## 76. The national club rating: 2023-24, ten more events, and what a club calls its teams (2026-12-24)
+
+Owner ask, 2026-12-24: "improve our club rankings for field hockey … Search for additional events and games we can pull in to
+improve the ratings and also think through the methodology." **No page shows the rating** still.
+
+The rating now reads four seasons, 20,608 games of 163 events, where it read 12,682 of 104. Three terms are new: what a club calls a team,
+its best named team, and how its championship sides did last season. The first two were judged on 2023-24, a season that had chosen
+nothing (76.5).
+
+### 76.1 What is new to read
+
+**The 2023-24 season** (`src/domain/club-rating/history-2023-24-editions.ts`; DATA-SOURCES §1.16n): 49 events and 6,258 rated games, from
+the 2023 Festival and Shooting Star to the 2024 National Club Championship. It gives 2024-25 a season to start from, so 5,767 of that
+season's games can be forecast where 3,116 could.
+
+**Ten more events of the later seasons** (§1.16m): the 2024 Shooting Star, which §53.8 could not find (540 games); Shooting Star's 2025
+Jamboree (299) and 2026 Easter (304); the 2026 Regional Cup Northeast (132), New England College Classic (110), Limelight Showcase (80), Summer Fling
+(42), Pre-Festival (72), Winter Bash (88) and CCFHL Fall Youth League (18).
+
+Are they any use? Each was taken out in turn, and all ten together, and the same later games forecast without them. None hurts. With all
+ten, squared error is .030 lower over the rest of 2024-25 (t -0.9), .044 over 2025-26 (-1.6) and .144 over 2026-27 (-1.7): the same sign
+three times, and small.
+
+**Games printed 0-0 that nobody played.** The last placing games of the U-19 National Club Championship in 2024 (three) and 2025 (four) are
+printed 0-0, which the rating read as draws. In 2025 weather stopped them: USA Field Hockey said they "were not able to be played". For
+2024 it gives no reason, but shares each place they would have settled, so they are read the same way. They are left out (`unplayed` in the
+edition's config, which refuses a game not printed 0-0). A 0-0 placing game with no such page stays a draw.
+
+**Shoot-outs and forfeits, from the scorers' notes.** Under some games TourneyMachine prints a line its scorer typed. The notes of all 136
+events' 19,560 games were read, and 57 say something the score does not:
+
+- **44 shoot-outs**, 31 of them at the 2025 and 2026 National Club Championships. The score printed holds the shoot-out's goal, so 43 one-goal
+  "wins" are now level with their winner kept (one was printed level already).
+- **13 forfeits**, at four events. Their scores were typed in, so they keep a winner and lose the score, and are not rated.
+
+Some notes hold players' shirt numbers, so the reader looks for those two words and keeps no text. **A shoot-out nobody noted still counts
+as a one-goal win**, and there are surely more: at the 2025 championship, where the notes look complete, 15% of bracket games were level
+after play, and at the regional championships 3%.
+
+**Clubs.** The registry has 252. A name only guessed at ("Coral Sharks", which could be Delaware Sharks) is left out with its reason.
+
+### 76.2 What a club calls a team
+
+"WC Eagles Ruby" is a name, and WC Eagles gives the same names every year and at every age group. §61 knew a team by its whole name at one age group and
+surface, and forgot it each summer. Now the words left of a name, once the club, the age and the filler are off
+(`src/ingest/club-rating/labels.ts`), are a term of their own:
+
+- **A label at its club**: "ruby" at WC Eagles is one level, shared by its teams of that name at every age group, indoors and out, and carried
+  whole into the next season (`lambdaLabel`, 2). One name in 25 is tied to its club whole and starts with none of the registry's prefixes
+  ("Havoc Blue", "SB Owls"), so it keeps the club's word; taking it off moves the margin error by about .001.
+- **A number or a colour at any club** (`lambdaMark`, 10): by the end of 2025-26 a "1" stood 1.1 goals above its club's level, "red" .7 above, a "2"
+  .4 below and "white" .6 below. This corrects §51.4, which held that a number says nothing of which side is stronger.
+
+Shuffling the labels among a club's teams at one event takes the whole gain away, so it is in the names. A championship side plays under the club's
+own name and reads none of this.
+
+### 76.3 A club's best named team
+
+A championship side is expected .4 (`bestTeam`) of how far the club's best named team at the age group stands above the club, on top of what its depth
+says (§60). §60.1 turned a like idea down when a "best team" was one noisy side at one event; a team's level now rests on every event,
+age group and season it has played.
+
+### 76.4 What championships said last season
+
+.4 (`surplusCarry`) of how far a club's championship sides finished above what was expected of them, averaged over its age groups, is
+expected of them again. It moves few at the top of this December's lists: at U-16 it takes Focus from 22nd to 13th, and at U-19 Wizards from
+21st to 13th.
+
+### 76.5 Judged by rules written first
+
+Two explorations tried some 160 variants on 2024-25 to 2026-27 (76.8), and that many looks find something by luck. So before any
+game of 2023-24 was forecast, a rule was written for each term that was worth a trial, and no constant was moved after:
+
+| Term | It had to | It did | |
+|---|---|---|---|
+| Labels | lower squared error by .10 with t below -2, and log loss | -.234 (t -2.5), log loss -.009 (-2.3) | in |
+| Best named team | lower both at championships | -.279 (-5.1), log loss -.021 (-4.7) | in |
+| Last season's surplus | lower both at 2024-25's championships | -.237 (-2.8), log loss -.013 (-3.3) | in |
+| Championship side pulled 3 times as hard | lower squared error by .05 at championships | -.069 | passed alone; out, below |
+| Odds that know a bracket's game from a pool's | lower log loss by .005 | -.004; championships -.018 (-4.0) | out |
+| A one-goal win in a bracket worth half | lower squared error | -.001, and championships' .008 higher | out |
+| A side sent away on its club's championship day | be 1.5 goals below forecast in 10 games | 4.25 below, in 6 games | too few |
+
+- **The surplus had a weaker test than the rest.** 2023-24 has no season before it, so it was judged on 2024-25's championships, a season that
+  had helped choose other constants, though never this one. Labels were judged on 2023-24, but only within the season: carrying them over
+  a summer has had no such test.
+- **The harder pull is not needed beside the surplus**: on top of it, all games' squared error rises in each season after the first (.02 to .05).
+- **The odds for brackets came nearest, and should not be tried again as they are.** They said bracket games are drawn far less than the odds
+  say. That is mostly how shoot-outs are typed (76.1): where the notes look complete, bracket games are level as often as a pool's (15% and 12.5%).
+- The rules were judged before 76.1's unplayed games, shoot-outs and forfeits were found. On the corrected games the three terms pass again: labels
+  -.233 and -.009, best team -.274 and -.021, surplus -.245 and -.014. The tables below are of the corrected games.
+
+### 76.6 Where the rating stands
+
+The forward-chain test (§53.1) on the same games, without the three terms and with them:
+
+| Season | Forecasts | Winners picked | Margin error | Log loss |
+|---|---|---|---|---|
+| **2023-24** | 4,294 | 64.5% → **65.8%** | 2.910 → **2.861** | .885 → **.872** |
+| 2024-25 | 5,767 | 67.3% → 69.1% | 2.827 → 2.718 | .866 → .842 |
+| 2025-26 | 6,233 | 66.2% → 69.7% | 2.832 → 2.688 | .878 → .844 |
+| 2026-27 so far | 1,557 | 64.4% → 69.0% | 2.804 → 2.683 | .933 → .904 |
+| *Championships* 2023-24 | 713 | 76.2% → 77.3% | 2.153 → 2.090 | .730 → .711 |
+| 2024-25 | 692 | 76.1% → 78.0% | 2.175 → 2.046 | .728 → .701 |
+| 2025-26 | 742 | 78.7% → 81.0% | 2.049 → 1.931 | .712 → .674 |
+
+**Read the first line as the honest size.** The later seasons chose the terms, so their gains flatter them; but 2023-24 also has no season before it, and
+labels and the surplus are worth most from the second season on.
+
+- **The rank ranges** still hold four in five: 81% of clubs in each of the three seasons. They are narrower: in 2025-26's file a U-19 club's
+  is 30 places on average where it was 36.
+- **A median club moves 4 or 5 places.** The top three of each age group in 2025-26 are who they were, and WC Eagles is first at all three.
+- **The frozen forecasts of §72.3** keep the model they were made with. New ones are made with this one.
+
+### 76.7 Pools drawn by strength, again
+
+§72.2 pulled Thanksgiving's margins to .6 of themselves, because two teams put in one pool are closer than their clubs' levels say. Labels
+now say part of that. With them, .6 makes 2026's forecasts worse than none, so `seededMargin` is .8:
+
+| Showcase games, margin error | None | .8 | .6 |
+|---|---|---|---|
+| Thanksgiving 2025 (729) | 2.491 | 2.464 | 2.468 |
+| Thanksgiving 2026 (725) | 2.403 | 2.390 | 2.415 |
+
+This constant was moved after looking, on the two Novembers that first chose it. It moves odds alone.
+
+### 76.8 Tried, and left out
+
+- **What a game says**: a model of goals with attack and defence, five other ways to read a rout, variance that grows with a mismatch, a
+  layer that recalibrates the odds, an average of two models. None beats the capped margin.
+- **Drift within a season, a wider start for a club not seen, other weights for last season**: nothing, or worse.
+- **The best team at .8, or from outdoor teams alone; the surplus by age group; labels fading over the summer**: no better.
+- **A term for a club with one event before the championships.** Such clubs do worse than forecast (1.5 goals in 2024-25, .6 in 2025-26). It would pay clubs for
+  attending events, which §51.1 rules out.
+
+### 76.9 What is left
+
+- **Not found of 2023-24**: eight of its thirteen indoor qualifiers, and Performance Sport Events' winter and spring tournaments.
+- **The summer of 2024 is carried by the wrong rule.** 2023-24's age groups were read as of January 1, so by birth dates a club's
+  next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
+  .015 (-1.6): too little for a rule only one past summer uses.
+- **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.

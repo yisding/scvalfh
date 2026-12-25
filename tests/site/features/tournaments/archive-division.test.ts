@@ -521,7 +521,7 @@ describe('the words', () => {
       expect(new Set(names).size, e.id).toBe(names.length);
       for (const n of names) expect(n, e.id).not.toMatch(/U-\d|GIRLS|COED|Co-ed|Division$|RCC$/);
     }
-    expect(['U-14 Girls 11v11', 'Girls U-14', 'U14 7v7 GIRLS Team Division', 'Co-Ed U-10', 'Adults Women', 'OPEN DIVISION', 'U10 (7v7)'].map(divisionWords)).toEqual([
+    expect(['U-14 Girls 11v11', 'Girls U-14', 'U14 7v7 GIRLS Team Division', 'Co-Ed U-10', 'Adults Women', 'OPEN DIVISION', 'U10 (7v7)', 'U14 Division', 'OPEN', 'U14 - C', 'U19- F'].map(divisionWords)).toEqual([
       'U14 Girls 11v11',
       'U14 Girls',
       'U14 7v7 Girls',
@@ -529,6 +529,10 @@ describe('the words', () => {
       'Women',
       'Open',
       'U10 7v7',
+      'U14',
+      'Open',
+      'U14 C',
+      'U19 F',
     ]);
     expect(['U-16 Girls', 'U16 Boys', 'U-14 Girls 7v7'].map(ageWords)).toEqual(['U16', 'U16 Boys', 'U14 Girls 7v7']);
   });

@@ -1,9 +1,11 @@
 /**
  * A season's games as ridge least squares: one row a game, saying side A beat side B by its capped margin (a level game is 0,
- * a shoot-out a draw). The strength of a side is its club's program + the club's age-group effect + its named team's level +
- * the side's own deviation (§53.3, §61), and each is pulled toward what is expected of it before a game is played: the
- * program toward 0, the age-group effect toward last season's aged up (priorFrom), a championship side's deviation toward what
- * the club's depth expects (lift), a held-back 7v7 side's below its club's level (§70.3), and the rest toward 0.
+ * a shoot-out a draw). The strength of a side is its club's program + the club's age-group effect + its named team's level
+ * (§61) + what its label means at the club and its number or colour at any (§76.2) + the side's own deviation (§53.3). Each is
+ * pulled toward what is expected of it before a game is played: the age-group effect toward last season's aged up (priorFrom),
+ * a label, number or colour toward what it meant last season, a championship side's deviation toward what the club's depth
+ * (lift), best named team (§76.3) and last championships (§76.4) expect, a held-back 7v7 side's below its club's level
+ * (§70.3), and the rest toward 0.
  */
 
 import type { GameAge, RatingAge } from '../../domain/club-rating/rated-event';
@@ -18,7 +20,13 @@ import { clubAgeKey, elevens, gameWeight, heldBack, levelsOf, playedKey, sideOf 
 /** Club priors for one age group: club slug → prior club effect. */
 export type Priors = ReadonlyMap<string, number>;
 
-export type SeasonPriors = Readonly<Record<RatingAge, Priors>>;
+export interface SeasonPriors extends Readonly<Record<RatingAge, Priors>> {
+  /** What each label meant at its club last season, and each number or colour at every club (RatingParams.lambdaLabel, lambdaMark). */
+  readonly labels?: Priors;
+  readonly marks?: Priors;
+  /** Club slug → how far its championship sides are expected above what its depth says, from last season's (RatingParams.surplusCarry). */
+  readonly surplus?: Priors;
+}
 
 interface Row {
   /** Parameter indexes with their coefficients (+1 side A, −1 side B; an open team's shares, §68.2), merged and nonzero. */
@@ -35,6 +43,9 @@ export interface Design {
   showings: Map<string, Showing[]>;
   /** SideKey.team values, when lambdaTeam is set. */
   teams: string[];
+  /** SideKey.label and SideKey.mark values, when lambdaLabel and lambdaMark are set. */
+  labels: string[];
+  marks: string[];
   /** `${club}|${age}`; the age `open` is only a team's that no club claims. */
   clubAges: Array<{ club: string; age: GameAge }>;
   sides: SideKey[];
@@ -61,6 +72,8 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
   const clubGames = new Map<string, number[]>();
   const keyed: Array<{ ab: [SideKey, SideKey]; y: number; w: number }> = [];
   const teamIndex = new Map<string, number>();
+  const labelIndex = new Map<string, number>();
+  const markIndex = new Map<string, number>();
   games.forEach((g, gi) => {
     const ab: [SideKey, SideKey] = [sideOf(g, g.teams[0], resolver), sideOf(g, g.teams[1], resolver)];
     ab.forEach((s, k) => {
@@ -80,6 +93,8 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
         teamsOf.set(s.side, new Set());
       }
       if (p.lambdaTeam > 0 && s.team !== null && !teamIndex.has(s.team)) teamIndex.set(s.team, teamIndex.size);
+      if (p.lambdaLabel > 0 && s.label !== null && !labelIndex.has(s.label)) labelIndex.set(s.label, labelIndex.size);
+      if (p.lambdaMark > 0 && s.mark !== null && !markIndex.has(s.mark)) markIndex.set(s.mark, markIndex.size);
       teamsOf.get(s.side)!.add(g.teams[k]!.trim());
       gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
       const played = playedKey(s.club, s.age, s.kind);
@@ -93,6 +108,8 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
   const nP = programIndex.size;
   const nC = clubAgeIndex.size;
   const nS = sideIndex.size;
+  const nT = teamIndex.size;
+  const nL = labelIndex.size;
   const rows = keyed.map(({ ab, y, w }): Row => {
     const v = new Map<number, number>();
     ab.forEach((s, k) => {
@@ -102,6 +119,8 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
       for (const { age, share } of levelsOf(s)) add(nP + clubAgeIndex.get(clubAgeKey(s.club, age))!, share);
       add(nP + nC + sideIndex.get(s.side)!);
       if (p.lambdaTeam > 0 && s.team !== null) add(nP + nC + nS + teamIndex.get(s.team)!);
+      if (p.lambdaLabel > 0 && s.label !== null) add(nP + nC + nS + nT + labelIndex.get(s.label)!);
+      if (p.lambdaMark > 0 && s.mark !== null) add(nP + nC + nS + nT + nL + markIndex.get(s.mark)!);
     });
     const kept = [...v].filter(([, c]) => c !== 0);
     return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
@@ -117,17 +136,19 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
   }
   const eleven = elevens(games, resolver);
   const held = sides.map((s) => heldBack(s, eleven, p));
-  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, held, eventsOf };
+  return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], labels: [...labelIndex.keys()], marks: [...markIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, held, eventsOf };
 }
 
 export const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
-/** Where each kind of parameter starts in the solution: programs, club age groups, sides, named teams. */
+/** Where each kind of parameter starts in the solution: programs, club age groups, sides, named teams, labels, marks. */
 export const offsets = (d: Design) => {
   const clubAge = d.programs.length;
   const side = clubAge + d.clubAges.length;
   const team = side + d.sides.length;
-  return { clubAge, side, team, n: team + d.teams.length };
+  const label = team + d.teams.length;
+  const mark = label + d.labels.length;
+  return { clubAge, side, team, label, mark, n: mark + d.marks.length };
 };
 
 /** A season's normal equations: the matrix as a product, its diagonal, each parameter's pull and what it is pulled toward. */
@@ -149,12 +170,16 @@ export function system(d: Design, priors: SeasonPriors, p: RatingParams): System
   penalty.fill(p.lambdaProgram, 0, at.clubAge);
   penalty.fill(p.lambdaClub, at.clubAge, at.side);
   penalty.fill(p.lambdaSide, at.side, at.team);
-  penalty.fill(p.lambdaTeam, at.team);
+  penalty.fill(p.lambdaTeam, at.team, at.label);
+  penalty.fill(p.lambdaLabel, at.label, at.mark);
+  penalty.fill(p.lambdaMark, at.mark);
+  d.labels.forEach((l, i) => (mean[at.label + i] = priors.labels?.get(l) ?? 0));
+  d.marks.forEach((m, i) => (mean[at.mark + i] = priors.marks?.get(m) ?? 0));
   d.clubAges.forEach(({ club, age }, i) => {
     mean[at.clubAge + i] = age === 'open' ? 0 : (priors[age].get(club) ?? 0);
   });
   d.sides.forEach((s, k) => {
-    if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p);
+    if (s.attached && s.event === null) mean[at.side + k] = lift(d.showings.get(clubAgeKey(s.club, s.age)), p) + (priors.surplus?.get(s.club) ?? 0);
     else mean[at.side + k] = -d.held[k]!;
   });
   // The rows end to end, so a product reads three flat arrays.

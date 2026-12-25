@@ -1,0 +1,2817 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-24",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Saturday A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC U12/14",
+              "seed": null,
+              "team": "blue-stripe-fhc-u12-14"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Saturday A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Green",
+              "seed": null,
+              "team": "pa-revs-u14-green"
+            },
+            {
+              "label": "Shore Byrds U14",
+              "seed": null,
+              "team": "shore-byrds-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Saturday B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Ruby",
+              "seed": null,
+              "team": "pa-revs-u14-ruby"
+            },
+            {
+              "label": "PA Revs U14 Diamond",
+              "seed": null,
+              "team": "pa-revs-u14-diamond"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Saturday B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Solanco Pink Power",
+              "seed": null,
+              "team": "solanco-pink-power"
+            },
+            {
+              "label": "Souderton Strikers U14",
+              "seed": null,
+              "team": "souderton-strikers-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Saturday A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC U12/14",
+              "seed": null,
+              "team": "blue-stripe-fhc-u12-14"
+            },
+            {
+              "label": "PA Revs U14 Green",
+              "seed": null,
+              "team": "pa-revs-u14-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Saturday A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Shore Byrds U14",
+              "seed": null,
+              "team": "shore-byrds-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Saturday B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Solanco Pink Power",
+              "seed": null,
+              "team": "solanco-pink-power"
+            },
+            {
+              "label": "PA Revs U14 Ruby",
+              "seed": null,
+              "team": "pa-revs-u14-ruby"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Saturday B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Diamond",
+              "seed": null,
+              "team": "pa-revs-u14-diamond"
+            },
+            {
+              "label": "Souderton Strikers U14",
+              "seed": null,
+              "team": "souderton-strikers-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Saturday A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds U14",
+              "seed": null,
+              "team": "shore-byrds-u14"
+            },
+            {
+              "label": "Blue Stripe FHC U12/14",
+              "seed": null,
+              "team": "blue-stripe-fhc-u12-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Saturday A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Green",
+              "seed": null,
+              "team": "pa-revs-u14-green"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Saturday B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers U14",
+              "seed": null,
+              "team": "souderton-strikers-u14"
+            },
+            {
+              "label": "PA Revs U14 Ruby",
+              "seed": null,
+              "team": "pa-revs-u14-ruby"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Saturday B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Diamond",
+              "seed": null,
+              "team": "pa-revs-u14-diamond"
+            },
+            {
+              "label": "Solanco Pink Power",
+              "seed": null,
+              "team": "solanco-pink-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Green",
+              "seed": 1,
+              "team": "pa-revs-u14-green"
+            },
+            {
+              "label": "Shore Byrds U14",
+              "seed": 2,
+              "team": "shore-byrds-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": 3,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "Blue Stripe FHC U12/14",
+              "seed": 4,
+              "team": "blue-stripe-fhc-u12-14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers U14",
+              "seed": 1,
+              "team": "souderton-strikers-u14"
+            },
+            {
+              "label": "PA Revs U14 Ruby",
+              "seed": 2,
+              "team": "pa-revs-u14-ruby"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U14 Diamond",
+              "seed": 3,
+              "team": "pa-revs-u14-diamond"
+            },
+            {
+              "label": "Solanco Pink Power",
+              "seed": 4,
+              "team": "solanco-pink-power"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Sunday",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U14 Beastie Black",
+              "seed": null,
+              "team": "u14-beastie-black"
+            },
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Sunday",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United NAVY",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Sunday",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U14 Beastie Black",
+              "seed": null,
+              "team": "u14-beastie-black"
+            },
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Sunday",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Sunday",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            },
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Sunday",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United NAVY",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Sunday",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P29",
+          "pool": "Sunday",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            },
+            {
+              "label": "U14 Beastie Black",
+              "seed": null,
+              "team": "u14-beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Sunday",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Sunday",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United NAVY",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "U14 Beastie Black",
+              "seed": null,
+              "team": "u14-beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Sunday",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Sunday",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United NAVY",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Horizon U14 Orange",
+              "seed": null,
+              "team": "horizon-u14-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Sunday",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P26",
+          "pool": "Sunday",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Saturday A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 8,
+              "gf": 8,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-u14-green",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-u14",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "philly-hockey-club",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-stripe-fhc-u12-14",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Saturday B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-u14",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-u14-ruby",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-u14-diamond",
+              "w": 0
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "solanco-pink-power",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Sunday",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 0,
+              "t": 1,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-lions-fhc-u14",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 14,
+              "gf": 19,
+              "l": 0,
+              "pts": 0,
+              "t": 2,
+              "team": "horizon-u14-orange",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-u14-blue",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -5,
+              "gf": 7,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "the-st-james-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 1,
+              "team": "u14-beastie-black",
+              "w": 0
+            },
+            {
+              "ga": 17,
+              "gd": -16,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-lions-fhc-u14",
+          "name": "Blue Lions FHC U14"
+        },
+        {
+          "club": null,
+          "key": "blue-stripe-fhc-u12-14",
+          "name": "Blue Stripe FHC U12/14"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-blue",
+          "name": "Horizon U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-orange",
+          "name": "Horizon U14 Orange"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-u14-diamond",
+          "name": "PA Revs U14 Diamond"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-u14-green",
+          "name": "PA Revs U14 Green"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-u14-ruby",
+          "name": "PA Revs U14 Ruby"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United NAVY"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club",
+          "name": "Philly Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-u14",
+          "name": "Shore Byrds U14"
+        },
+        {
+          "club": null,
+          "key": "solanco-pink-power",
+          "name": "Solanco Pink Power"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u14",
+          "name": "Souderton Strikers U14"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey",
+          "name": "The St. James Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "u14-beastie-black",
+          "name": "U14 Beastie Black"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Saturday A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "PA Revs U16 Iron",
+              "seed": null,
+              "team": "pa-revs-u16-iron"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Saturday A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "PPA U16 Flame",
+              "seed": null,
+              "team": "ppa-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Saturday B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "BAYS BLACK",
+              "seed": null,
+              "team": "bays-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Saturday B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Saturday A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs U16 Iron",
+              "seed": null,
+              "team": "pa-revs-u16-iron"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Saturday A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "PPA U16 Flame",
+              "seed": null,
+              "team": "ppa-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Saturday B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BAYS BLACK",
+              "seed": null,
+              "team": "bays-black"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Saturday B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Saturday A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U16 Flame",
+              "seed": null,
+              "team": "ppa-u16-flame"
+            },
+            {
+              "label": "PA Revs U16 Iron",
+              "seed": null,
+              "team": "pa-revs-u16-iron"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P14",
+          "pool": "Saturday A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Saturday B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "BAYS BLACK",
+              "seed": null,
+              "team": "bays-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Saturday B",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U16 Flame",
+              "seed": 1,
+              "team": "ppa-u16-flame"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": 2,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": 3,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "PA Revs U16 Iron",
+              "seed": 4,
+              "team": "pa-revs-u16-iron"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BAYS BLACK",
+              "seed": 3,
+              "team": "bays-black"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": 4,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": 1,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": 2,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P15",
+          "pool": "Sunday",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            },
+            {
+              "label": "RNY Select U16",
+              "seed": null,
+              "team": "rny-select-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Sunday",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U16",
+              "seed": null,
+              "team": "blue-lions-fhc-u16"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Sunday",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RNY Select U16",
+              "seed": null,
+              "team": "rny-select-u16"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Sunday",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U16",
+              "seed": null,
+              "team": "blue-lions-fhc-u16"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Sunday",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U16",
+              "seed": null,
+              "team": "blue-lions-fhc-u16"
+            },
+            {
+              "label": "RNY Select U16",
+              "seed": null,
+              "team": "rny-select-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Sunday",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Horizon U16 Flame",
+              "seed": null,
+              "team": "horizon-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U16",
+              "seed": 3,
+              "team": "blue-lions-fhc-u16"
+            },
+            {
+              "label": "RNY Select U16",
+              "seed": 4,
+              "team": "rny-select-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Flame",
+              "seed": 1,
+              "team": "horizon-u16-flame"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": 2,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Saturday A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ppa-u16-flame",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -3,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "philly-hockey-club",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-u16-iron",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Saturday B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-stripe-fhc",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bays-black",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -15,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Sunday",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-u16-flame",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 0,
+              "t": 1,
+              "team": "electric-surge",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-lions-fhc-u16",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 1,
+              "team": "rny-select-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "bays-black",
+          "name": "BAYS BLACK"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc-u16",
+          "name": "Blue Lions FHC U16"
+        },
+        {
+          "club": null,
+          "key": "blue-stripe-fhc",
+          "name": "Blue Stripe FHC"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-flame",
+          "name": "Horizon U16 Flame"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-u16-iron",
+          "name": "PA Revs U16 Iron"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club",
+          "name": "Philly Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "ppa-u16-flame",
+          "name": "PPA U16 Flame"
+        },
+        {
+          "club": null,
+          "key": "rny-select-u16",
+          "name": "RNY Select U16"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds",
+          "name": "Shore Byrds"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Saturday B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            },
+            {
+              "label": "BAYS GOLD",
+              "seed": null,
+              "team": "bays-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Saturday B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            },
+            {
+              "label": "SLC Shimmer & Strike",
+              "seed": null,
+              "team": "slc-shimmer-and-strike"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Saturday A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Saturday A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            },
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Saturday B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BAYS GOLD",
+              "seed": null,
+              "team": "bays-gold"
+            },
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Saturday B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SLC Shimmer & Strike",
+              "seed": null,
+              "team": "slc-shimmer-and-strike"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Saturday A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Saturday A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Saturday B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BAYS GOLD",
+              "seed": null,
+              "team": "bays-gold"
+            },
+            {
+              "label": "SLC Shimmer & Strike",
+              "seed": null,
+              "team": "slc-shimmer-and-strike"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Saturday B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            },
+            {
+              "label": "The St. James Field Hockey",
+              "seed": null,
+              "team": "the-st-james-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Saturday A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram"
+            },
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Saturday A",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey",
+              "seed": 1,
+              "team": "the-st-james-field-hockey"
+            },
+            {
+              "label": "Souderton Strikers U19",
+              "seed": 2,
+              "team": "souderton-strikers-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SLC Shimmer & Strike",
+              "seed": 3,
+              "team": "slc-shimmer-and-strike"
+            },
+            {
+              "label": "BAYS GOLD",
+              "seed": 4,
+              "team": "bays-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Saturday A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Spooky Nook Sports - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Saturday A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club",
+              "seed": null,
+              "team": "philly-hockey-club"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Sunday",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey-2"
+            },
+            {
+              "label": "Blue Lions FHC U19",
+              "seed": null,
+              "team": "blue-lions-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P18",
+          "pool": "Sunday",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Sunday",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "RNY Aspire U19",
+              "seed": null,
+              "team": "rny-aspire-u19"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P24",
+          "pool": "Sunday",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey-2"
+            },
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Sunday",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U19",
+              "seed": null,
+              "team": "blue-lions-fhc-u19"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P19",
+          "pool": "Sunday",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "RNY Aspire U19",
+              "seed": null,
+              "team": "rny-aspire-u19"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Sunday",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U19",
+              "seed": null,
+              "team": "blue-lions-fhc-u19"
+            },
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Sunday",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "RNY Aspire U19",
+              "seed": null,
+              "team": "rny-aspire-u19"
+            },
+            {
+              "label": "RAM",
+              "seed": null,
+              "team": "ram-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Sunday",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Spooky Nook Sports - Field 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Sunday",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "RNY Aspire U19",
+              "seed": null,
+              "team": "rny-aspire-u19"
+            },
+            {
+              "label": "Blue Lions FHC U19",
+              "seed": null,
+              "team": "blue-lions-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Saturday A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ppa-u19-fury",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "stateline-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": 0,
+              "t": 0,
+              "team": "ram",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 1,
+              "team": "philly-hockey-club",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 1,
+              "team": "h2o",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Saturday B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 0,
+              "t": 1,
+              "team": "the-st-james-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 0,
+              "t": 1,
+              "team": "souderton-strikers-u19",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "slc-shimmer-and-strike",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bays-gold",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Sunday",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 0,
+              "t": 1,
+              "team": "stateline-field-hockey-2",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 8,
+              "gf": 14,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-lions-fhc-u19",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": 0,
+              "t": 1,
+              "team": "pa-united",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ram-2",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -10,
+              "gf": 3,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "rny-aspire-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "bays-gold",
+          "name": "BAYS GOLD"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc-u19",
+          "name": "Blue Lions FHC U19"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club",
+          "name": "Philly Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "ppa-u19-fury",
+          "name": "PPA U19 Fury"
+        },
+        {
+          "club": null,
+          "key": "ram",
+          "name": "RAM"
+        },
+        {
+          "club": null,
+          "key": "ram-2",
+          "name": "RAM"
+        },
+        {
+          "club": null,
+          "key": "rny-aspire-u19",
+          "name": "RNY Aspire U19"
+        },
+        {
+          "club": null,
+          "key": "slc-shimmer-and-strike",
+          "name": "SLC Shimmer & Strike"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u19",
+          "name": "Souderton Strikers U19"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey",
+          "name": "Stateline Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-2",
+          "name": "Stateline Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey",
+          "name": "The St. James Field Hockey"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-07",
+  "id": "limelight-showcase-2026",
+  "kind": "tournament",
+  "name": "2026 Limelight Showcase",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "A team enters for Saturday, for Sunday or for both; each day has pools of its own.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Spooky Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260528125434690e185908ebaa546",
+  "series": "limelight-showcase",
+  "sources": [
+    {
+      "quote": "2026 Limelight Field Hockey Showcase Jun 6 - 7, 2026 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260528125434690e185908ebaa546",
+      "what": "TourneyMachine’s results for the 2026 Limelight Field Hockey Showcase"
+    },
+    {
+      "quote": "Limelight Showcase is a premier field hockey tournament and instructional clinic designed for athletes interested in playing collegiate field hockey. … Each Limelight team roster can have a maximum of 12 players.",
+      "url": "https://www.spookynooksports.com/nook-fh-limelight-showcase",
+      "what": "Spooky Nook Sports’ page for the showcase (what it is, and its rosters of twelve, which are a seven-a-side team’s)"
+    }
+  ],
+  "start": "2026-06-06",
+  "venue": "Spooky Nook Sports"
+}

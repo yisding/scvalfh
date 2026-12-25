@@ -32,6 +32,11 @@ export function teamEditionStart(t: NationalTeam['team']): string {
   return t.kind === 'live' ? getFestival(t.edition.festivalKey).tournament.startDate : t.edition.start;
 }
 
+/** Its last day: the one its title is won on. A league that begins in December ends in the year it is called by. */
+export function teamEditionEnd(t: NationalTeam['team']): string {
+  return t.kind === 'live' ? getFestival(t.edition.festivalKey).tournament.endDate : t.edition.end ?? t.edition.start;
+}
+
 /** The season a team's edition falls in, as the rating's seasons run (August to July): '2026-27'. */
 export function teamSeason(t: NationalTeam['team']): string {
   return seasonOf(teamEditionStart(t));

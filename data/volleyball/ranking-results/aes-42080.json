@@ -1,0 +1,32 @@
+{
+  "id": "aes-42080",
+  "name": "2026 adidas LSC 2: 13s (OKLAHOMA CITY)",
+  "source": "aes",
+  "url": "https://results.advancedeventsystems.com/event/PTAwMDAwNDIwODA90/home",
+  "season": "2025-26",
+  "capturedOn": "2026-12-24",
+  "partial": true,
+  "divisions": [
+    "13 Open"
+  ],
+  "teams": [
+    ["G13ACDVP1NC","Academy North 13 National","Academy of Volleyball Club"],
+    ["G13ALAMO1LS",null,"Alamo VBA"],
+    ["G13EXCEL1NT",null,"Excel Volleyball Club, LLC"],
+    ["G13FRFLY1NT",null,"Frisco Flyers Volleyball Club"],
+    ["G13HOSKY1LS",null,"Houston Skyline Juniors"],
+    ["G13OJVBC1DE",null,"Ozark Juniors Volleyball Club"],
+    ["G13OPEAK1OK",null,"Oklahoma PEAK"],
+    ["G13SKYLN1NT",null,"Skyline Juniors"]
+  ],
+  "matches": [
+    ["2026-04-10",0,0,5,"25-19 25-23"],
+    ["2026-04-10",0,1,0,"25-20 25-12"],
+    ["2026-04-10",0,7,0,"25-14 25-12"],
+    ["2026-04-11",0,0,2,"11-25 16-25"],
+    ["2026-04-11",0,0,5,"25-23 25-17"],
+    ["2026-04-11",0,4,0,"25-23 18-25 15-12"],
+    ["2026-04-12",0,0,3,"25-13 23-25 15-5"],
+    ["2026-04-12",0,0,6,"12-25 16-25"]
+  ]
+}

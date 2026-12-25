@@ -353,11 +353,15 @@ export function readKnockout(d: KnockoutDivision): DivisionKnockout {
 }
 
 /**
- * Whether a team's knockout was a lower one of several: an event can split a division into knockouts by pool place, and no
- * pool's winner was in this one while others were. TourneyMachine prints one "Champion" for such a division, which may be
- * the winner of any of them.
+ * What a team that won its knockout won of its division. TourneyMachine prints one "Champion" for a division played as
+ * several knockouts, which may be the winner of any of them:
+ *
+ * - `lower`: the knockouts are split by pool place, and no pool's winner was in this one while others were.
+ * - `part`: some pool's winner was not in it, as where a division is played in halves; but not where that winner has a
+ *   bracket seed below every one in it, so that one seeding of the whole division put it in a lower knockout.
+ * - `whole`: every pool's winner was in it, or was seeded below it.
  */
-export function inLowerFlight(d: Pick<PastDivision, 'games' | 'pools'>, team: string): boolean {
+export function wonOf(d: Pick<PastDivision, 'games' | 'pools'>, team: string): 'whole' | 'lower' | 'part' {
   const games = d.games.filter(isKnockout).map((g) => g.sides.map((s) => s.team!));
   const flight = new Set([team]);
   for (let size = 0; size < flight.size; ) {
@@ -366,7 +370,10 @@ export function inLowerFlight(d: Pick<PastDivision, 'games' | 'pools'>, team: st
   }
   const winners = new Set(d.pools.flatMap((p) => (p.rows[0] ? [p.rows[0].team] : [])));
   const met = games.flat().filter((t) => winners.has(t));
-  return met.length > 0 && !met.some((t) => flight.has(t));
+  if (met.length > 0 && !met.some((t) => flight.has(t))) return 'lower';
+  const seeds = new Map(d.games.flatMap((g) => g.sides.flatMap((s) => (s.team !== null && s.seed !== null ? [[s.team, s.seed] as const] : []))));
+  const last = Math.max(...[...flight].map((t) => seeds.get(t) ?? 0));
+  return [...winners].every((t) => flight.has(t) || (last > 0 && (seeds.get(t) ?? 0) > last)) ? 'whole' : 'part';
 }
 
 /** A team's games in the order it played them, as indexes into the division's games: pools first by date and time. */

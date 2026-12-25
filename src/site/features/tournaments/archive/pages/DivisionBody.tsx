@@ -12,6 +12,7 @@ import TeamRun from '../TeamRun';
 import type { DivisionView, GameGroupView } from '../division-view';
 import { divisionWords, noteWords } from '../division-words';
 import { underWay } from '../under-way';
+import { teamCount } from '../team-results';
 
 /**
  * What an archived division's page says, in the order a reader asks it (DESIGN §74.2): who won and how, the bracket,
@@ -113,7 +114,7 @@ export function DivisionBody({ view }: { view: DivisionView }) {
 
       {teams ? (
         <section aria-labelledby="teams" className="sx-section">
-          <SectionHeader id="teams" kicker={teams.heading} meta={plural(d.teams.length, 'team')} />
+          <SectionHeader id="teams" kicker={teams.heading} meta={plural(teamCount(d), 'team')} />
           <TeamFinishes rows={teams.rows} more={teams.more} />
           {teams.note ? <p className="mt-2 mb-0 max-w-prose text-cell text-ink-2">{teams.note}</p> : null}
         </section>
