@@ -1,9 +1,9 @@
 # Club event leads, 2026-12-25
 
 Field hockey club events with results on TourneyMachine that this site does not hold yet, found on 2026-12-25. Nothing here
-is used by the club ratings. An event is taken in by `pnpm fetch-past-results --set ranking`, or the history set for
-2023-24, after its edition is added (`src/ingest/tournament-captures/ranking-results-editions.ts`,
-`src/domain/club-rating/`).
+is used by the club ratings. An event is taken in by `pnpm fetch-past-results --set ranking` after its edition is added: to
+`src/ingest/tournament-captures/ranking-results-editions.ts`, or, for 2023-24, to
+`src/domain/club-rating/history-2023-24-editions.ts`, which the same set reads.
 
 ## Read in full: every game has a score
 
