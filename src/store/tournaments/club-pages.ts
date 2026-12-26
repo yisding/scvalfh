@@ -6,6 +6,7 @@
  * tests/store/tournaments/club-pages.test.ts holds the rule.
  */
 
+import { teamEditionKey } from '../../domain/club-rating/national-club-teams';
 import { archiveAddress, editionAnchor } from '../../domain/tournaments/editions';
 import { isCaliforniaClub } from '../../domain/tournaments/national-club-registry';
 import type { NationalClub } from '../../domain/tournaments/national-clubs-schema';
@@ -34,8 +35,14 @@ export function archivedTeamClubPage(e: Edition, division: string, team: string)
   return page ? pageAt(e, page.club) : null;
 }
 
-/** The tournament page of a /clubs club, at the edition; null for a club with none. */
+/**
+ * The tournament page of a /clubs club, at the edition; null for a club with none. Its top where the page does not have the
+ * edition: RUSH's lists no team at an event RUSH Devils, its joint squad and a club of its own, played (DESIGN §52.2).
+ */
 export function siteClubTournamentPage(e: Edition, siteClub: string): ClubPageLink | null {
   const club = nationalPageOfSiteClub(siteClub);
-  return club ? pageAt(e, club) : null;
+  if (!club) return null;
+  const { own, squads } = getNationalClubPage(club.slug)!;
+  const listed = [...own, ...squads.flatMap((s) => s.teams)].some(({ team }) => [e.id, archiveAddress(e).path].includes(teamEditionKey(team)));
+  return listed ? pageAt(e, club) : { ...pageAt(e, club), href: clubPagePath(club.slug) };
 }

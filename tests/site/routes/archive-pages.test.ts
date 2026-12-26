@@ -553,8 +553,9 @@ describe('a team’s name', () => {
     for (const { archiveId, file } of all) {
       const htmls = [await editionPage(archiveId), ...(file.divisions.length > 1 ? await Promise.all(file.divisions.map((d) => divisionPage(archiveId, d.slug))) : [])];
       for (const l of new Set(htmls.flatMap(links).filter(isClubPath))) {
+        const [, anchor] = l.split('#');
         const club = clubOfPath(l);
-        if (club === null || !clubPage(club).includes(` id="${l.split('#')[1]}"`)) missing.add(l);
+        if (club === null || (anchor !== undefined && !clubPage(club).includes(` id="${anchor}"`))) missing.add(l);
       }
     }
     expect([...missing]).toEqual([]);
@@ -593,28 +594,27 @@ describe('a joint squad of clubs on this site (Rush Devils, DESIGN §51.3)', () 
     }
   });
 
-  it('is on both clubs’ pages, labelled with the other club, and on the squad’s own', async () => {
-    for (const [club, other] of [['rush', 'VCRD'], ['vcrd', 'RUSH'], ['rush-devils', null]] as const) {
-      const html = clubPage(club);
-      for (const [edition, division] of squad) {
-        const row = html.split('<li').filter((r) => r.includes(`href="${games(edition, division)}"`));
-        expect(row.length, `${club} ${edition}`).toBeGreaterThan(0);
-        expect(row.some((r) => /joint squad with/.test(textOf(r))), `${club} ${edition}`).toBe(other !== null);
-        if (other) expect(row.map((r) => textOf(`<li${r}`)).join(), `${club} ${edition}`).toContain(`joint squad with ${other}`);
-      }
+  it('is on the squad’s own page, and on neither club’s (§52.2)', () => {
+    for (const [edition, division] of squad) {
+      const link = `href="${games(edition, division)}"`;
+      expect(clubPage('rush-devils'), edition).toContain(link);
+      for (const club of ['rush', 'vcrd']) expect(clubPage(club), `${club} ${edition}`).not.toContain(link);
     }
   });
 });
 
 describe('a club named beside a team', () => {
   it('leads to its one page, opened at the event, as the team’s own name does (DESIGN §74.1)', async () => {
-    // Where the team's name does not say the club ("SJK"), and a joint squad's clubs.
+    // Where the team's name does not say the club ("SJK"), and a joint squad's clubs: RUSH and VCRD had no team of their own
+    // at RUSH Devils' events, so there the links are to the tops of their pages.
     const elsewhere = new Set<string>();
     for (const { archiveId } of all) {
       const at = `#${href(archiveId).split('/').slice(2).join('-')}`;
-      for (const { club, anchor } of clubLinks(await editionPage(archiveId))) if (club === null || anchor !== at) elsewhere.add(`${href(archiveId)} to ${club}${anchor}`);
+      for (const { club, anchor } of clubLinks(await editionPage(archiveId))) if (club === null || anchor !== at) elsewhere.add(`${href(archiveId)} to ${club}${anchor ?? ''}`);
     }
-    expect([...elsewhere]).toEqual([]);
+    expect([...elsewhere].sort()).toEqual(
+      ['/tournaments/ncc/2026', '/tournaments/rcc-region-11/2026'].flatMap((e) => ['rush', 'vcrd'].map((club) => `${e} to ${club}`)),
+    );
   });
 });
 

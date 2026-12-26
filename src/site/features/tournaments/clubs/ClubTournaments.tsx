@@ -85,13 +85,13 @@ export function ClubTournaments({ view }: { view: NationalClubView }) {
   );
 }
 
-/** What is listed here with the club's own teams. */
+/** What is listed here with the club's own teams, and a joint squad that is a club of its own (DESIGN §52.2). */
 function Together({ view }: { view: NationalClubView }) {
   return (
     <>
       {view.jointOf ? (
         <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">
-          A joint squad of <ClubList clubs={view.jointOf} />. Its teams are listed on their pages too.
+          A joint squad of <ClubList clubs={view.jointOf} />. {view.jointListed ? 'Its teams are listed on their pages too.' : 'Their own teams are on their own pages.'}
         </p>
       ) : null}
       {view.squads.map((q) => (
@@ -99,8 +99,8 @@ function Together({ view }: { view: NationalClubView }) {
           Its teams with {q.with.join(' and ')} play as{' '}
           <Link href={q.href} prefetch={false} className="sx-link">
             {q.name}
-          </Link>{' '}
-          and are listed here too.
+          </Link>
+          {q.listed ? ' and are listed here too.' : ', which has a page of its own.'}
         </p>
       ))}
       {view.programs.length > 0 ? (

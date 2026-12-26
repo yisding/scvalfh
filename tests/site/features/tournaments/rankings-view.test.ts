@@ -225,7 +225,7 @@ describe('a club ranked last season and not yet in this one', () => {
   const SQUAD = waits(
     'devils',
     { overall: 29, hs: 34, u16: 39, u19: 22 },
-    { name: 'RUSH Devils', find: ['VCRD', 'Ventura County Red Devils'], also: [{ name: 'VCRD', at: [76, 355] }], members: ['rush', 'vcrd'] },
+    { name: 'Golf Devils', find: ['Hotel', 'Hotel County Red Devils'], also: [{ name: 'Hotel', at: [76, 355] }], members: ['golf', 'hotel'] },
   );
   const clubs: PageClub[] = [
     ...CLUBS,
@@ -254,15 +254,15 @@ describe('a club ranked last season and not yet in this one', () => {
   });
 
   it('is found in every view, by the names of a joint squad’s clubs too, and stays listed while it is open', () => {
-    for (const q of ['rush', 'vcrd', 'ventura', 'red devils', 'RUSH Devils']) expect(waiting('u14', { q }), q).toEqual(['devils']);
+    for (const q of ['golf', 'hotel', 'county', 'red devils', 'Golf Devils']) expect(waiting('u14', { q }), q).toEqual(['devils']);
     expect(waiting('u19', { sel: clubs.findIndex((c) => c.slug === 'late') })).toEqual(['devils', 'mid', 'late']);
   });
 
   it('is what an address with a joint squad’s own slug or a member’s names', () => {
     const at = clubs.indexOf(SQUAD);
-    expect(['devils', 'rush', 'vcrd', 'nobody', null].map((slug) => clubAt(clubs, slug))).toEqual([at, at, at, -1, -1]);
+    expect(['devils', 'golf', 'hotel', 'nobody', null].map((slug) => clubAt(clubs, slug))).toEqual([at, at, at, -1, -1]);
     // A member that is a club of the list itself is that club.
-    expect(clubAt([...clubs, club('rush')], 'rush')).toBe(clubs.length);
+    expect(clubAt([...clubs, club('golf')], 'golf')).toBe(clubs.length);
   });
 
   it('has last season’s place in words, and no number of this season’s', () => {
@@ -296,9 +296,9 @@ describe('a club ranked last season and not yet in this one', () => {
       ...page,
       clubs: [club('hawks', { state: 'CA', views: { overall: place(67), u16: atAge(79), u19: atAge(rank) }, absent: { u14: 'not-yet' } }), SQUAD],
     });
-    expect(bestWaiting(now(54), 'overall', 'CA')).toBe('RUSH Devils, 22nd at U-19 last season, are not ranked yet.');
-    expect(bestWaiting(now(54), 'u16', 'CA')).toBe('RUSH Devils, 39th at U-16 last season, are not ranked yet.');
-    expect(bestWaiting(now(54), 'hs', 'CA')).toBe('RUSH Devils, 34th at high school ages last season, are not ranked yet.');
+    expect(bestWaiting(now(54), 'overall', 'CA')).toBe('Golf Devils, 22nd at U-19 last season, are not ranked yet.');
+    expect(bestWaiting(now(54), 'u16', 'CA')).toBe('Golf Devils, 39th at U-16 last season, are not ranked yet.');
+    expect(bestWaiting(now(54), 'hs', 'CA')).toBe('Golf Devils, 34th at high school ages last season, are not ranked yet.');
     // Not ranked there last season, below a club ranked now, and in another state.
     expect(bestWaiting(now(54), 'u14', 'CA')).toBe('');
     expect(bestWaiting(now(20), 'u19', 'CA')).toBe('');

@@ -95,7 +95,8 @@ results never move the parents'.
 
 *2026-12-20 (§44.1)*: an archived team now carries `joint`, its clubs, with `club` null, so Rush Devils' results
 are listed with RUSH and with VCRD, labelled as their joint squad. It ties a team's results only: a player is still
-tied to neither club through it.
+tied to neither club through it. *Since 2026-12-26 the proposal above holds for Rush Devils, in the rankings and on the club
+pages: §52.2.*
 
 **The same pattern elsewhere**: Alpha Hockey (Md.) and Empower FHA (Del.) enter Region 7 apart and USA Field Hockey
 ranks them apart, but play the showcases together as "Alpha/Empower" and "Alpha-Empower" (Shooting Star 2025 and
@@ -169,7 +170,7 @@ half its players by Thanksgiving, by rule. Before August 1, 2024 ages were read 
    played.*
 2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs. *Decided
    2026-12-19 (§52.2): a joint squad whose clubs play together a lot is ranked as one line, its clubs' own teams
-   counted as its sides.*
+   counted as its sides. Since 2026-12-26 that is Alpha/Empower alone: Rush Devils, RUSH and VCRD are three clubs.*
 3. Whether the identity file (51.2) is worth building by hand: it is most of the work, and the rating is only as good
    as it. *Built, §52.1.*
 
@@ -238,7 +239,7 @@ Counted on every rated game (2025-26 and 2026-27 so far):
 | Elevate/SURGE (*Electric Surge's, 2026-12-25: below*) | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
 
 - **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart. **Ranked as one line**, RUSH's and
-  VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
+  VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`). *Until 2026-12-26: below.*
 - **Alpha/Empower** is about half joint; at Region 7 only one of the two enters each age group (Alpha U-14 and U-19,
   Empower U-16). It behaves as one program: **ranked as one line**, each club's teams its sides. "Breakaway Recruit - Empower"
   is left out: no page says whose players it had.
@@ -255,6 +256,32 @@ Counted on every rated game (2025-26 and 2026-27 so far):
   §76.10's events, which came in later the same day.*
 
 Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
+
+**RUSH, VCRD and Rush Devils are three clubs (2026-12-26).** Owner ask: "In the rankings and in the clubs pages RUSH should have a
+separate identity to RUSH Devils." So `together` is false for Rush Devils, and it now decides the club pages as well as the rating:
+
+- **Each is ranked on the games played under its name.** VCRD is on its own too: Rush Devils is half its squad, so it can no more hold
+  VCRD's Cal Cup team than RUSH's. RUSH's own record is a real one: the U-16 Region 11 won and the NCC in 2025, both seasons of
+  Region 11 before the squad entered, and a Sunshine Showcase. Its games with VCRD there count again, as games between two clubs.
+- **Each club page lists its own teams, titles and next event**, and says in a line that the clubs' teams together play as RUSH
+  Devils, with a link; RUSH Devils' page links both (tournaments.md §59.4). RUSH had shown RUSH Devils' two Region 11 titles as its own.
+- **The tie is still said**: "Joint squad of RUSH and VCRD" on the lists of clubs and at the events, and in the open rows of /rankings.
+- **Alpha/Empower stays one**: nobody asked, and it plays about half its games as the squad.
+
+| 2025-26 | U-16 | U-19 | Overall |
+|---|---|---|---|
+| As one line | 39th | 22nd | 29th |
+| RUSH Devils | 40th | 27th | 32nd |
+| RUSH | 62nd | 64th | 60th |
+| VCRD | — | 101st | — |
+
+RUSH's and VCRD's places rest on one Cal Cup each, and their ranges say so (RUSH 48th to 89th at U-19). This season none of the three
+has played an event that ranks, so all three wait (§78.5). Of the clubs that have, none moves by more than four places at an age group.
+
+**The forecasts are as good** (§53.1): over all four seasons the margin error is 2.739 goals and the log loss .855 either way. At the
+championships of 2024-25 it is 2.022 from 2.044, as RUSH and VCRD entered apart; at those of 2025-26, 1.947 from 1.931, as the squad came
+to its first Region 11 from nothing. §51.3's head start from the stronger club is not built: it would matter in a squad's first season
+alone, and Rush Devils now has one of its own to start from.
 
 ### 52.3 What is rated
 
@@ -1994,6 +2021,7 @@ This constant was moved after looking, on the two Novembers that first chose it.
   next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
   .015 (-1.6): too little for a rule only one past summer uses.
 - **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.
+  *Said of Rush Devils on 2026-12-26: it, RUSH and VCRD are ranked apart (§52.2).*
 
 ### 76.10 Two more qualifiers of 2023-24, and the Pumpkin Classic (2026-12-25)
 
@@ -2144,10 +2172,12 @@ to a championship.
   so far were of that kind.) It is a
   rule for the whole country and not an exception for them: a club that plays its first event in January has not gone away. A state's headline names
   such a club when last season it stood above every club of the state ranked now.
-- **RUSH, VCRD and RUSH Devils are one entry**, as the rating has them (§52.2): "RUSH Devils", at two spots, Encinitas, where USA Field Hockey
-  registers it, and Moorpark, VCRD's town. Either spot opens it, a dashed line joins them, and RUSH, VCRD, Ventura, Red Devils, `?club=rush` and
-  `?club=vcrd` all find it. It is counted once, in the state it is registered in. When it has a number, that is drawn at Encinitas alone.
-  Alpha/Empower is the other squad ranked as one: Ellicott City, Md., and Newark, Del.
+- **RUSH, VCRD and RUSH Devils are three entries** *(since 2026-12-26; they were one, "RUSH Devils", at two spots)*, as the rating has them
+  (§52.2): RUSH and RUSH Devils in Encinitas, where USA Field Hockey registers both, and VCRD in Moorpark. `?club=rush` and
+  `?club=vcrd` open the club they name. Last season's 27th at U-19 is RUSH Devils', still the best in California. An open row of RUSH or VCRD
+  leads to RUSH Devils' row, and that one says its clubs' own games do not count there.
+- **Alpha/Empower is one entry** at two spots: Ellicott City, Md., where the squad is counted, and Newark, Del. Either spot opens it, a dashed line
+  joins them, and Alpha, Empower, `?club=alpha-hockey` and `?club=empower-fha` all find it. When it has a number, that is drawn at Ellicott City alone.
 - **Elevate/SURGE is Electric Surge's** (§52.2), whose overall place fell four places that day as its U-14 came to count.
 
 ### 78.6 Where the clubs are

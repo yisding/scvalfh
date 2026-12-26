@@ -12,8 +12,8 @@
  *
  * A team is tied to the club its name names: a club, a program of one (`programOf`) or a joint squad (`joint`). A page
  * is a ROOT club's: a program's teams show on its parent's page, under the program's name; a joint squad has its own
- * page, and each of its member clubs' pages lists the squad's teams too. Nothing here folds a member's own teams into
- * its squad (the rating does, for its own purposes; the pages do not).
+ * page, and where it and its clubs are one (`joint.together`, §52.2) each of their pages lists the squad's teams too.
+ * Nothing here folds a member's own teams into its squad (the rating does, for such a squad; the pages do not).
  */
 
 import type { FestivalClub } from '../tournaments/event-clubs';
@@ -109,19 +109,19 @@ export function liveTies(
   });
 }
 
-/** One national club's page: its own teams (its programs' among them), and its joint squads' teams. */
+/** One national club's page: its own teams (its programs' among them), and those of the joint squads it is one with. */
 export interface NationalClubPage {
   club: NationalClub;
   /** The club's own teams and its programs' (`team.club` is the program's slug for those). */
   own: NationalTeam[];
-  /** For a member club: each joint squad it is in that has teams, with the squad's teams. */
+  /** For a member club: each joint squad it is in that has teams, with those teams, or none for a squad that is a club of its own. */
   squads: Array<{ squad: NationalClub; teams: NationalTeam[] }>;
 }
 
 /**
  * Every page: one per root club (no program) with at least one team of its own, a joint squad's included, in the
- * registry's order. A member club's page lists its squads' teams beside its own; a club whose only teams are its
- * squad's has no page of its own (its squad's page lists it, unlinked).
+ * registry's order. A member club's page lists the teams of a squad it is one with (`joint.together`) beside its own; a
+ * club whose only teams are its squad's has no page of its own (its squad's page lists it, unlinked).
  */
 export function nationalClubPages(file: NationalClubsFile, teams: readonly NationalTeam[]): NationalClubPage[] {
   const bySlug = new Map(file.clubs.map((c) => [c.slug, c]));
@@ -139,7 +139,7 @@ export function nationalClubPages(file: NationalClubsFile, teams: readonly Natio
       own: ownOf.get(club.slug)!,
       squads: (squadsOf.get(club.slug) ?? []).flatMap((squad) => {
         const list = ownOf.get(squad.slug) ?? [];
-        return list.length > 0 ? [{ squad: bySlug.get(squad.slug)!, teams: list }] : [];
+        return list.length > 0 ? [{ squad: bySlug.get(squad.slug)!, teams: squad.joint!.together ? list : [] }] : [];
       }),
     }));
 }

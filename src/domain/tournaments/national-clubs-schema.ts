@@ -13,8 +13,9 @@
  * December 2026 rankings list the club, and `ratingName` is the name the rating prints where it is not `name`.
  * `aliases` are the slugs the club had before (its tournament pages' old URLs). A club with `programOf` is a team or
  * program of another club ('NorCal Wolves', a NorCal Impact team): it has pages of its own, and the rating counts its
- * games as the parent's. A **joint squad** (§51.3) is a club with `joint.members`; with `together` its members'
- * teams are the joint squad's sides in the rating.
+ * games as the parent's. A **joint squad** (§51.3) is a club with `joint.members`. With `together` the squad and its
+ * members are one: their teams are its sides in the rating, and its teams are listed on their pages. Without, each is a
+ * club of its own at both (§52.2).
  *
  * The profile facts (`region`, `california`, `norCal`, `siteClub`, `website`, `description`) are each claimed only
  * with `evidence`: the page it was read from and the words it says.
@@ -88,7 +89,7 @@ export const NationalClubSchema = z.object({
   joint: z
     .object({
       members: z.array(slugId).min(2),
-      /** Ranked as one line: the members' own teams count as the joint squad's sides. */
+      /** One club with its members: ranked as one line, the squad's teams on their pages too. False: ranked and listed apart. */
       together: z.boolean(),
       note: text,
     })

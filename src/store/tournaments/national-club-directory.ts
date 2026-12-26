@@ -80,7 +80,7 @@ export function getNationalClubPage(slug: string): NationalClubPage | undefined 
   return build().pages.find((p) => p.club.slug === slug);
 }
 
-/** How many tournaments on this site a registry club has a team at, its joint squads' among them; 0 for one with none. */
+/** How many tournaments its page lists: those a registry club has a team at, or a joint squad it is one with; 0 for one with none. */
 export function tournamentsPlayed(slug: string): number {
   const page = getNationalClubPage(slug);
   return page ? new Set([...page.own, ...page.squads.flatMap((s) => s.teams)].map((t) => teamEditionKey(t.team))).size : 0;

@@ -216,8 +216,10 @@ describe('the national club registry, as the rating reads it', () => {
     expect([of('Impact Badgers'), of('Fly19 Black'), of('U14 Hawks'), of('U14 Lafayette')]).toEqual(['norcal-impact', 'san-jose-fly', 'sf-hawks', 'summit']);
   });
 
-  it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE as Electric Surge (§51.3, §52.2)', () => {
-    for (const t of ['Rush Devils', 'Rush Devils (Liberty)', 'RUSH', 'VCRD']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
+  it('ranks Alpha/Empower as one line, Rush Devils apart from RUSH and VCRD, and Elevate/SURGE as Electric Surge (§51.3, §52.2)', () => {
+    for (const t of ['Rush Devils', 'RUSH Devils', 'Rush Devils (Liberty)']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
+    for (const t of ['RUSH', 'Rush', 'Rush Field Hockey']) expect(resolver.resolve(t).club, t).toBe('rush');
+    expect(resolver.resolve('VCRD').club).toBe('vcrd');
     for (const t of ['Alpha', 'Empower', 'Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Empower U14']) {
       expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     }
@@ -228,7 +230,7 @@ describe('the national club registry, as the rating reads it', () => {
     const joint = identity.clubs.filter((c) => c.joint);
     expect(joint.map((c) => [c.slug, c.joint!.members, c.joint!.together])).toEqual([
       ['alpha-empower', ['alpha-hockey', 'empower-fha'], true],
-      ['rush-devils', ['rush', 'vcrd'], true],
+      ['rush-devils', ['rush', 'vcrd'], false],
     ]);
   });
 
@@ -240,20 +242,18 @@ describe('the national club registry, as the rating reads it', () => {
 });
 
 describe('the model', () => {
-  it('rates Rush Devils from its championship side, its Winter Escape team and the two clubs’ Cal Cup teams', () => {
+  it('rates Rush Devils from its championship side and its Winter Escape team, and RUSH and VCRD each from its own Cal Cup team (§52.2)', () => {
     const u19 = fitOf('2025-26').u19;
-    const rush = u19.clubs.get('rush-devils')!;
-    const sides = rush.sides.map((s) => JSON.stringify([s.event, s.teams])).sort();
-    expect(sides).toEqual([
-      JSON.stringify(['cal-cup-2026', ['RUSH']]),
-      JSON.stringify(['cal-cup-2026', ['VCRD']]),
-      JSON.stringify([null, ['Rush Devils']]),
-      JSON.stringify(['winter-escape-2026', ['RUSH Devils']]),
-    ].sort());
+    const sidesOf = (club: string) => u19.clubs.get(club)!.sides.map((s) => JSON.stringify([s.event, s.teams])).sort();
+    expect(sidesOf('rush-devils')).toEqual([JSON.stringify([null, ['Rush Devils']]), JSON.stringify(['winter-escape-2026', ['RUSH Devils']])].sort());
+    expect(sidesOf('rush')).toEqual([JSON.stringify(['cal-cup-2026', ['RUSH']])]);
+    expect(sidesOf('vcrd')).toEqual([JSON.stringify(['cal-cup-2026', ['VCRD']])]);
     const championship = games.filter((g) => g.age === 'u19' && g.role === 'championship' && g.teams.includes('Rush Devils'));
     expect(new Set(championship.map((g) => g.event))).toEqual(new Set(['rcc-region-11-2026', 'ncc-2026']));
-    expect(u19.clubs.has('rush')).toBe(false);
-    expect(u19.clubs.has('vcrd')).toBe(false);
+    // Before the squad entered, RUSH and VCRD met at Region 11: a game between two clubs.
+    const met = games.filter((g) => g.event === 'rcc-region-11-2024' && g.age === 'u19' && g.teams.includes('RUSH') && g.teams.includes('VCRD'));
+    expect(met).toHaveLength(1);
+    expect(fitOf('2023-24').u19.clubs.get('rush')!.games).toBe(4);
   });
 
   it('keeps a weak showcase side apart from the club’s best: WC Eagles at Shooting Star 2026 (§51.4)', () => {

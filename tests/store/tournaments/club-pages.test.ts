@@ -124,7 +124,9 @@ describe('siteClubTournamentPage', () => {
 
   it('leads from a /clubs club to its one page at the event, a squad’s member to its own', () => {
     expect(siteClubTournamentPage(ncc, 'htc')).toEqual({ name: 'HTC CA', href: '/clubs/htc#ncc-2026', california: true });
-    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/clubs/rush#ncc-2026', california: true });
+    // RUSH's page has its own events, and the top of it stands in for one that RUSH Devils, a club of its own, played (§52.2).
+    expect(siteClubTournamentPage({ id: 'cal-cup-2026', series: 'cal-cup' }, 'rush')).toEqual({ name: 'RUSH', href: '/clubs/rush#cal-cup-2026', california: true });
+    expect(siteClubTournamentPage(ncc, 'rush')).toEqual({ name: 'RUSH', href: '/clubs/rush', california: true });
     for (const [national, site] of siteClubsOfNational()) {
       if (getNationalClubPage(national)) expect(slugOf(siteClubTournamentPage(ncc, site)!.href), site).toBe(national);
     }
