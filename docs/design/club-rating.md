@@ -95,8 +95,8 @@ results never move the parents'.
 
 *2026-12-20 (§44.1)*: an archived team now carries `joint`, its clubs, with `club` null, so Rush Devils' results
 are listed with RUSH and with VCRD, labelled as their joint squad. It ties a team's results only: a player is still
-tied to neither club through it. *Since 2026-12-26 the proposal above holds for Rush Devils, in the rankings and on the club
-pages: §52.2.*
+tied to neither club through it. *Since 2026-12-26 the proposal above holds for Rush Devils and for Alpha/Empower, in the
+rankings and on the club pages: §52.2.*
 
 **The same pattern elsewhere**: Alpha Hockey (Md.) and Empower FHA (Del.) enter Region 7 apart and USA Field Hockey
 ranks them apart, but play the showcases together as "Alpha/Empower" and "Alpha-Empower" (Shooting Star 2025 and
@@ -170,7 +170,8 @@ half its players by Thanksgiving, by rule. Before August 1, 2024 ages were read 
    played.*
 2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs. *Decided
    2026-12-19 (§52.2): a joint squad whose clubs play together a lot is ranked as one line, its clubs' own teams
-   counted as its sides. Since 2026-12-26 that is Alpha/Empower alone: Rush Devils, RUSH and VCRD are three clubs.*
+   counted as its sides. Since 2026-12-26 none is: Rush Devils and Alpha/Empower are each a club of its own, and so are
+   their clubs.*
 3. Whether the identity file (51.2) is worth building by hand: it is most of the work, and the rating is only as good
    as it. *Built, §52.1.*
 
@@ -241,8 +242,8 @@ Counted on every rated game (2025-26 and 2026-27 so far):
 - **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart. **Ranked as one line**, RUSH's and
   VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`). *Until 2026-12-26: below.*
 - **Alpha/Empower** is about half joint; at Region 7 only one of the two enters each age group (Alpha U-14 and U-19,
-  Empower U-16). It behaves as one program: **ranked as one line**, each club's teams its sides. "Breakaway Recruit - Empower"
-  is left out: no page says whose players it had.
+  Empower U-16). It behaves as one program: **ranked as one line**, each club's teams its sides. *Until 2026-12-26: below.*
+  "Breakaway Recruit - Empower" is left out: no page says whose players it had.
 - **Neither pair has always been one** (found 2026-12-24, when 2023-24 was captured; this section first said they had never
   met). RUSH and VCRD met at Region 11 in 2024 (2-1, U-19) and 2025 (6-0, U-16). Alpha and Empower met at Region 7 in 2024 (2-1 at
   U-16 and at U-19) and at Meadowbrook in 2025 (5-2) and 2026 (3-0). Those are read as games between two teams of one club. Whether
@@ -266,7 +267,7 @@ separate identity to RUSH Devils." So `together` is false for Rush Devils, and i
 - **Each club page lists its own teams, titles and next event**, and says in a line that the clubs' teams together play as RUSH
   Devils, with a link; RUSH Devils' page links both (tournaments.md §59.4). RUSH had shown RUSH Devils' two Region 11 titles as its own.
 - **The tie is still said**: "Joint squad of RUSH and VCRD" on the lists of clubs and at the events, and in the open rows of /rankings.
-- **Alpha/Empower stays one**: nobody asked, and it plays about half its games as the squad.
+- **Alpha/Empower stayed one** in this change, as nobody had asked. *It was split later the same day: below.*
 
 | 2025-26 | U-16 | U-19 | Overall |
 |---|---|---|---|
@@ -282,6 +283,28 @@ has played an event that ranks, so all three wait (§78.5). Of the clubs that ha
 championships of 2024-25 it is 2.022 from 2.044, as RUSH and VCRD entered apart; at those of 2025-26, 1.947 from 1.931, as the squad came
 to its first Region 11 from nothing. §51.3's head start from the stronger club is not built: it would matter in a squad's first season
 alone, and Rush Devils now has one of its own to start from.
+
+**Alpha, Empower and Alpha/Empower are three clubs too (2026-12-26, later).** The owner asked whether they were not already, and then for
+the split. The table above counts outdoor games by age group, and says "about half joint". Every rated event of 2025-26 and of 2026-27 so
+far, indoor and open ones too, says otherwise: the squad's teams played 36 games at three events (Shooting Star 2025 and 2026, Sunshine
+2026), and under their own names Alpha's played 112 and Empower's 40. The one line was mostly Alpha.
+
+| | U-14 | U-16 | U-19 | Overall | Overall, 2025-26 |
+|---|---|---|---|---|---|
+| As one line | 85th | 97th | 69th | 88th | 70th |
+| Alpha | 75th | 93rd | 63rd | 80th | 64th |
+| Alpha/Empower | 81st | — | — | — | 73rd |
+| Empower | — | — | — | — | 94th |
+
+- **Empower waits** (§78.5): its one rated event this season is a qualifier, three games. The squad has played U-14 alone.
+- **No other club moves** by more than two places overall, or three at an age group, this season; or by more than four and five in the last.
+- **The forecasts are a shade better**: the margin error over all four seasons is 2.738 goals from 2.739, the log loss .855 either way, and at the
+  championships 2.060 from 2.066, 2.005 from 2.022 and 1.946 from 1.947.
+- **At Shooting Star 2026 "Alpha - Empower" is the squad's.** The event's own list had tied it to Empower by hand, from before there was an entry
+  for a squad, so Empower's page would have listed the two teams the rating gives to Alpha/Empower.
+- **The forecasts frozen on 2026-12-23** (§72.3) for the Resolution Rumble read "Alpha" as the one line. They stay as they were frozen.
+- **The switch stays**: `joint.together` true still makes one club of a squad and its clubs, in the rating, on the map and on the club pages. No
+  squad has it, so made-up ones hold it in the tests.
 
 ### 52.3 What is rated
 
@@ -2021,7 +2044,7 @@ This constant was moved after looking, on the two Novembers that first chose it.
   next U-16 was 17/24 its old U-16 and 7/24 its old U-14, not half and half (§51.5). Carrying clubs that way lowers 2024-25's squared error by .003 (t -0.4) and its championships' by
   .015 (-1.6): too little for a rule only one past summer uses.
 - **Rush Devils and Alpha/Empower** are ranked as one club each, and in earlier seasons their halves played each other (§52.2). That is the owner's to say.
-  *Said of Rush Devils on 2026-12-26: it, RUSH and VCRD are ranked apart (§52.2).*
+  *Said on 2026-12-26: each squad and each of its clubs is ranked apart (§52.2).*
 
 ### 76.10 Two more qualifiers of 2023-24, and the Pumpkin Classic (2026-12-25)
 
@@ -2165,7 +2188,8 @@ to a championship.
 ### 78.5 Clubs without a number
 
 - **Ranked last season and at no age group yet this season** (51, none of which has played yet at an event this rating counts, though some have
-  elsewhere, and the page says no more than that; 14 are California's): they stay on the page and on the map, after the ranked clubs, under "Ranked
+  elsewhere, and the page says no more than that; 14 are California's; *58 since 2026-12-26, Empower among them with three games, one
+  short of a rank, which its row says*): they stay on the page and on the map, after the ranked clubs, under "Ranked
   last season, not yet this season". They have last season's places in words and never a number, a range or a part in a count. The owner asked it of
   RUSH Devils ("They definitely need to be on the map"), last season's 22nd at U-19 and the best in California, who first play on January 15. (That is
   the Winter Escape, one open division, whose games rank nobody (§68.2): they will still be waiting after it, and the page then says that their only games
@@ -2176,8 +2200,9 @@ to a championship.
   (§52.2): RUSH and RUSH Devils in Encinitas, where USA Field Hockey registers both, and VCRD in Moorpark. `?club=rush` and
   `?club=vcrd` open the club they name. Last season's 27th at U-19 is RUSH Devils', still the best in California. An open row of RUSH or VCRD
   leads to RUSH Devils' row, and that one says its clubs' own games do not count there.
-- **Alpha/Empower is one entry** at two spots: Ellicott City, Md., where the squad is counted, and Newark, Del. Either spot opens it, a dashed line
-  joins them, and Alpha, Empower, `?club=alpha-hockey` and `?club=empower-fha` all find it. When it has a number, that is drawn at Ellicott City alone.
+- **So are Alpha, Empower and Alpha/Empower** *(since later that day; they were one entry at two spots)*: Alpha and the squad in Ellicott City, Md.,
+  and Empower in Newark, Del. A squad that is one with its clubs (`joint.together`) would still be one entry with a dot in each town, a dashed line
+  between them, found by each club's name and address.
 - **Elevate/SURGE is Electric Surge's** (§52.2), whose overall place fell four places that day as its U-14 came to count.
 
 ### 78.6 Where the clubs are

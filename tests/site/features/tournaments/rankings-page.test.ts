@@ -128,13 +128,17 @@ describe('the list', () => {
     if (clubs.findIndex((c) => c.slug === 'rush-devils') >= file.clubs.length) expect(file.waiting.find((c) => c.state === 'CA')!.slug).toBe('rush-devils');
   });
 
-  it('has Alpha/Empower once, at the towns of both its clubs, with neither of them beside it', () => {
-    const at = clubs.findIndex((c) => c.slug === 'alpha-empower');
-    expect(every.filter((r) => /^(alpha|empower)/.test(r.slug)).map((r) => r.slug)).toEqual(['alpha-empower']);
-    const text = textOf(every.find((r) => r.index === at)!.html).replace(/\s+/g, ' ');
-    expect(text).toContain('Ellicott City, Md., and Newark, Del.');
-    expect(text).toContain('Alpha/Empower is the joint squad of Alpha and Empower .');
-    expect(html).toMatch(new RegExp(`<circle data-also="${at}" `));
+  it('has Alpha, Empower and Alpha/Empower once each, in the one town each is in, and each leading to the others (§52.2)', () => {
+    const rowOf = (slug: string) => every.find((r) => r.slug === slug)!;
+    const textIn = (slug: string) => textOf(rowOf(slug).html).replace(/\s+/g, ' ');
+    expect(every.filter((r) => /^(alpha|empower)/.test(r.slug)).map((r) => r.slug).sort()).toEqual(['alpha-empower', 'alpha-hockey', 'empower-fha']);
+    expect(textIn('alpha-empower')).toContain('Alpha/Empower is the joint squad of Alpha and Empower , whose own games do not count here.');
+    for (const [slug, other] of [['alpha-hockey', 'Empower'], ['empower-fha', 'Alpha']] as const) {
+      expect(textIn(slug)).toContain(`Its teams with ${other} play as Alpha/Empower , ranked apart.`);
+      expect(rowOf(slug).html).toContain('href="#c-alpha-empower" data-near="alpha-empower"');
+    }
+    expect(html).not.toContain('data-also=');
+    expect(textOf(html)).not.toContain('A joint squad has one in its second town too.');
   });
 
   it('says what the list holds where a search finds nothing', () => {
@@ -259,6 +263,40 @@ describe('the ways in', () => {
     const entries = (await sitemap()).filter((e) => new URL(e.url).pathname === '/rankings');
     expect(entries).toHaveLength(1);
     expect(entries[0]!.lastModified).toEqual(new Date(file.asOf));
+  });
+});
+
+describe('a joint squad that is one with its clubs (`joint.together`, §52.2), which none is now', () => {
+  const STORES = ['../../../../src/store/tournaments/club-rankings', '../../../../src/store/tournaments/national-clubs'] as const;
+  afterEach(() => {
+    for (const store of STORES) vi.doUnmock(store);
+    vi.resetModules();
+  });
+
+  it('has one row and a dot in each of its towns, and says whose squad it is', async () => {
+    const MEMBERS = ['alpha-hockey', 'empower-fha'];
+    const { place, at } = clubs.find((c) => c.slug === 'empower-fha')!;
+    const kept = <T extends (typeof clubs)[number]>(list: readonly T[]): T[] =>
+      list
+        .filter((c) => !MEMBERS.includes(c.slug))
+        .map((c) => ({
+          ...c,
+          near: c.near && MEMBERS.includes(c.near.slug) ? null : c.near,
+          ...(c.slug === 'alpha-empower' ? { also: [{ slug: 'empower-fha', name: 'Empower', place, at: at! }] } : {}),
+        }));
+    const registry = getNationalClubs();
+    const joined = { ...registry, clubs: registry.clubs.map((c) => (c.slug === 'alpha-empower' ? { ...c, joint: { ...c.joint!, together: true } } : c)) };
+    vi.resetModules();
+    vi.doMock(STORES[0], () => ({ getClubRankings: () => ({ ...file, clubs: kept(file.clubs), waiting: kept(file.waiting) }) }));
+    vi.doMock(STORES[1], () => ({ getNationalClubs: () => joined }));
+    const { RankingsPage } = await import('../../../../src/site/features/tournaments/rankings/RankingsPage');
+    const made = render(createElement(RankingsPage));
+    const [, i, row] = /<li id="c-alpha-empower" data-c="(\d+)"[^>]*>([^]*?)<\/details>/.exec(made)!;
+    expect(textOf(row!).replace(/\s+/g, ' ')).toContain('Alpha/Empower is the joint squad of Alpha and Empower .');
+    expect(row).not.toContain('do not count here');
+    expect([...made.matchAll(/<circle data-also="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1))).toEqual([[i, ...at!.map(String)]]);
+    expect(textOf(made)).toContain('A joint squad has one in its second town too.');
+    expect(textOf(made)).not.toContain('play as Alpha/Empower');
   });
 });
 

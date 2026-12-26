@@ -125,9 +125,11 @@ describe('tieTeam: one rule for the events and the rating', () => {
     // Winter Escape leaves "Ambush" an automatic club; the rating ties it to Charlotte Ambush.
     expect(tieTeam(raw, 'Ambush', 'winterescape')).toEqual({ club: null, via: 'team' });
     expect(tieTeam(raw, 'Ambush')).toEqual({ club: 'charlotte-ambush', via: 'prefix' });
-    // Shooting Star's research gives "Alpha - Empower" to Empower; the rating to the joint squad.
-    expect(tieTeam(raw, 'Alpha - Empower U12', 'shootingstar').club).toBe('empower-fha');
-    expect(tieTeam(raw, 'Alpha - Empower U12').club).toBe('alpha-empower');
+    // Shooting Star's research gives "Breakaway Recruit - Empower" to Empower; the rating to no club.
+    expect(tieTeam(raw, 'Breakaway Recruit - Empower', 'shootingstar').club).toBe('empower-fha');
+    expect(tieTeam(raw, 'Breakaway Recruit - Empower')).toEqual({ club: null, via: 'team' });
+    // Alpha and Empower's joint squad is a club of its own at both (DESIGN §52.2).
+    for (const event of ['shootingstar', undefined]) expect(tieTeam(raw, 'Alpha - Empower U12', event).club).toBe('alpha-empower');
     // A club an event does not list is no club there: Rocky Mountain FHC is the Winter Escape's, not the qualifier's.
     expect(tieTeam(raw, 'Rocky Mountain FHC U14', 'nitq')).toEqual({ club: null, via: 'none' });
     expect(tieTeam(raw, 'Rocky Mountain FHC U14', 'winterescape').club).toBe('rocky-mountain');

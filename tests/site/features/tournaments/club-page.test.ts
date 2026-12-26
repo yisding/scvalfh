@@ -36,6 +36,7 @@ import { NITQ_SEASON } from '../../../../src/domain/tournaments/nitq-season';
 import type { PastDivision } from '../../../../src/domain/tournaments/past-results-schema';
 import { FOLLOW_CONFIG, type FollowEventId } from '../../../../src/site/features/tournaments/event/event-follow-script';
 import { TOURNAMENT_KINDS } from '../../../../src/domain/clubs/club-events-schema';
+import { ClubTournaments } from '../../../../src/site/features/tournaments/clubs/ClubTournaments';
 import { calendarTournaments, type NextLive } from '../../../../src/site/features/tournaments/clubs/club-next';
 import { buildNationalClubView, type NationalClubView, type NationalViewDeps } from '../../../../src/site/features/tournaments/clubs/club-page-view';
 import type { ClubTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
@@ -561,23 +562,41 @@ describe('clubs by name', () => {
     expect(textOf(html.get('hayward-hawks')!)).toMatch(/Titles Cal Cup 2026: U12 Mixed , U14 Boys , Mixed Social/);
   });
 
-  it('a joint squad’s teams are on each member’s page, named as joint, unless the squad is a club of its own (§52.2)', () => {
-    const squad = views.get('alpha-empower')!;
-    for (const [member, other] of [
-      ['alpha-hockey', 'empower-fha'],
-      ['empower-fha', 'alpha-hockey'],
+  it('a joint squad’s teams are on its own page alone, and Alpha - Empower at Shooting Star is the squad’s (§52.2)', () => {
+    for (const [slug, ...members] of [
+      ['rush-devils', 'rush', 'vcrd'],
+      ['alpha-empower', 'alpha-hockey', 'empower-fha'],
     ] as const) {
-      const joint = rowsOf(views.get(member)!).filter((r) => r.jointWith.length > 0);
-      expect(joint.map((r) => r.href).sort(), member).toEqual(rowsOf(squad).map((r) => r.href).sort());
-      for (const r of joint) expect(r.jointWith.map((c) => c.href), r.key).toEqual([clubPagePath(other)]);
+      const squad = rowsOf(views.get(slug)!).map((r) => r.href);
+      expect(squad.length, slug).toBeGreaterThan(0);
+      for (const member of members) {
+        const rows = rowsOf(views.get(member)!);
+        expect(rows.length, member).toBeGreaterThan(0);
+        expect(rows.filter((r) => r.jointWith.length > 0 || squad.includes(r.href)), member).toEqual([]);
+      }
     }
-    expect(rowsOf(squad).every((r) => r.jointWith.length === 0)).toBe(true);
-    const devils = rowsOf(views.get('rush-devils')!).map((r) => r.href);
-    expect(devils.length).toBeGreaterThan(0);
-    for (const member of ['rush', 'vcrd']) {
-      const rows = rowsOf(views.get(member)!);
-      expect(rows.length, member).toBeGreaterThan(0);
-      expect(rows.filter((r) => r.jointWith.length > 0 || devils.includes(r.href)), member).toEqual([]);
+    const teamsAt = (slug: string) => views.get(slug)!.seasons.flatMap((s) => s.events.filter((e) => e.key === '/tournaments/shootingstar/2026').flatMap((e) => e.teams.map((t) => t.name))).sort();
+    expect(teamsAt('alpha-empower')).toEqual(['Alpha - Empower U12', 'Alpha - Empower U14']);
+    expect(teamsAt('empower-fha')).toEqual(['Breakaway Recruit - Empower']);
+  });
+
+  it('a joint squad’s teams are on each member’s page too, named as joint, where the registry has the three as one', () => {
+    const page = getNationalClubPage('alpha-empower')!;
+    const squad = { ...page.club, joint: { ...page.club.joint!, together: true } };
+    const made: NationalViewDeps = { ...deps, club: (s) => (s === squad.slug ? squad : deps.club(s)) };
+    const wordsOf = (view: NationalClubView) => textOf(renderToStaticMarkup(createElement(ClubTournaments, { view })));
+    const own = buildNationalClubView({ ...page, club: squad }, made);
+    expect(wordsOf(own)).toContain('A joint squad of Alpha and Empower . Its teams are listed on their pages too.');
+    expect(rowsOf(own).every((r) => r.jointWith.length === 0)).toBe(true);
+    for (const [member, other, name] of [
+      ['alpha-hockey', 'empower-fha', 'Empower'],
+      ['empower-fha', 'alpha-hockey', 'Alpha'],
+    ] as const) {
+      const view = buildNationalClubView({ ...getNationalClubPage(member)!, squads: [{ squad, teams: page.own }] }, made);
+      const joint = rowsOf(view).filter((r) => r.jointWith.length > 0);
+      expect(joint.map((r) => r.href).sort(), member).toEqual(rowsOf(own).map((r) => r.href).sort());
+      for (const r of joint) expect(r.jointWith.map((c) => c.href), r.key).toEqual([clubPagePath(other)]);
+      expect(wordsOf(view), member).toContain(`Its teams with ${name} play as Alpha/Empower and are listed here too.`);
     }
   });
 });

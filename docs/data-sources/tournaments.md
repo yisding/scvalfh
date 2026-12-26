@@ -229,9 +229,10 @@ the indexed title of Prince George County's girls' travel field hockey listing, 
 this club. Ascend is Ascend FHC of Charlottesville, Va. (owner; its site: "Ascend FHC | Charlottesville, VA"). Raiders FH is Raiders Field Hockey of Flanders, N.J. (owner; its locations page names its practice sites,
 "Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township). BSC Gryphons is Gryphons Field Hockey Club of Berwyn, Pa. (owner: the club says it is based in Berwyn; its
 Instagram, "Gryphons Field Hockey Club (@gryphons_fhc)", is its website; BSC is the Berwyn Sports Club, the turf
-facility in The Spoke's report). 97 clubs, 95 with a location. Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+facility in The Spoke's report). 97 clubs, 95 with a location (98 and 96 with Alpha/Empower). Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
-source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
+source: "Breakaway Recruit - Empower" as Empower ("Alpha - Empower" was too, until 2026-12-26: it is the two clubs' joint
+squad, a club of its own, DESIGN §52.2), apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
 and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
 and none is a club of `data/field-hockey/clubs.json`.
