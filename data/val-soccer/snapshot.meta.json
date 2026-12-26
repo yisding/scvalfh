@@ -1,7 +1,7 @@
 {
   "cifssCrossCheck": null,
   "commitSummary": "VAL +0 finals",
-  "contentHash": "106680e134b27ef6480f35b63c0a37ea4cd0ee2f249fcd1bc77f7803f2ea4d6c",
+  "contentHash": "7db28af273a10f84269bd04bc7ce5230dbe76e799c94c669f2beae2f0b4d2bd0",
   "counts": {
     "byLeague": {
       "val": {
@@ -20,7 +20,7 @@
     "teams": 11
   },
   "crossCheck": null,
-  "fetchedAt": "2026-12-25T15:33:20.891Z",
+  "fetchedAt": "2026-12-26T06:37:07.105Z",
   "leagues": [
     {
       "backfilled": 0,
