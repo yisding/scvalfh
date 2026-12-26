@@ -26,7 +26,7 @@ const CLUBS = [
   club('texas-pride', 'TX'),
   club('sf-hawks', 'CA'),
   club('roamers', null),
-  club('alpha-empower', 'MD', { members: ['alpha-hockey', 'empower-fha'], was: { u19: 22 } }),
+  club('golf-devils', 'MD', { members: ['golf', 'hotel'], was: { u19: 22 } }),
 ];
 const [TEXAS, HAWKS, NOWHERE, SQUAD] = [0, 1, 2, 3];
 
@@ -70,8 +70,8 @@ describe('reading the address', () => {
   });
 
   it('opens a joint squad by its own name and by each of its clubs', () => {
-    for (const address of ['?club=alpha-empower', '?club=alpha-hockey', '?club=empower-fha', '#c-alpha-empower', '?state=md&club=empower-fha']) expect(read(address).sel).toBe(SQUAD);
-    expect(read('?state=md&club=empower-fha').state).toBe('MD');
+    for (const address of ['?club=golf-devils', '?club=golf', '?club=hotel', '#c-golf-devils', '?state=md&club=hotel']) expect(read(address).sel).toBe(SQUAD);
+    expect(read('?state=md&club=hotel').state).toBe('MD');
   });
 });
 
@@ -87,7 +87,7 @@ describe('writing the address', () => {
   });
 
   it('writes a joint squad by its own name', () => {
-    expect(write({ sel: SQUAD }, '?club=empower-fha')).toBe('?club=alpha-empower');
+    expect(write({ sel: SQUAD }, '?club=hotel')).toBe('?club=golf-devils');
   });
 
   it('keeps every other parameter as it came, after its own', () => {
@@ -102,6 +102,6 @@ describe('writing the address', () => {
   });
 
   it('writes what it reads', () => {
-    for (const address of ['', '?age=u16', '?state=tx&club=texas-pride', '?age=hs&state=md&club=alpha-empower&q=1#top']) expect(write(read(address), address)).toBe(address);
+    for (const address of ['', '?age=u16', '?state=tx&club=texas-pride', '?age=hs&state=md&club=golf-devils&q=1#top']) expect(write(read(address), address)).toBe(address);
   });
 });

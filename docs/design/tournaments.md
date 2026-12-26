@@ -1192,7 +1192,8 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
 
 - **A joint squad** (`joint` in the registry: RUSH Devils, Alpha/Empower) has a page of its own, which says whose joint
   squad it is and links each member club's page. Each member's page lists the squad's teams too, each labelled "Joint
-  squad with" the other club, as the archive labels a joint team (§51.3, `TeamTieLinks`).
+  squad with" the other club, as the archive labels a joint team (§51.3, `TeamTieLinks`). *Since 2026-12-26 its teams are on its
+  own page alone: below.*
 - **A registry club's `siteClub`** links its page to `/clubs/<siteClub>` and back. `/clubs/htc` links both of its
   national pages (HTC CA and HTC FHC). Two were set on 2026-12-20, each with a quote the repository already held, copied
   into its evidence: NorCal Impact (`norcal-impact`, the club's own page on its U16 silver at the 2026 Cal Cup) and
@@ -1211,11 +1212,11 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
   do not). So `/clubs/rush` and `/clubs/vcrd` each link "RUSH Devils, joint squad with VCRD" (or RUSH), and the
   squad's page links both. On a live event's hub and Clubs page, the squad's California row reads "Joint squad of RUSH
   and VCRD", each linked to its `/clubs` page.
-- **RUSH Devils is a club of its own (2026-12-26, club-rating.md §52.2).** Where the registry has `joint.together` false, the squad's
+- **RUSH Devils and Alpha/Empower are clubs of their own (2026-12-26, club-rating.md §52.2).** Where the registry has `joint.together` false, the squad's
   teams, titles and next event are on its own page alone: a member's page says "Its teams with VCRD play as RUSH Devils, which has a
   page of its own", counts only its own tournaments on `/clubs`, and no longer has an anchor for an event only the squad played, so an
-  archived page's "Joint squad of RUSH and VCRD" there links the tops of their pages (`siteClubTournamentPage`). With `together` true
-  (Alpha/Empower) the squad's teams are on its clubs' pages as before.
+  archived page's "Joint squad of RUSH and VCRD" there links the tops of their pages (`siteClubTournamentPage`). With `together` true,
+  which no squad has now, the squad's teams are on its clubs' pages as before.
 - **Where an explicit archive tie and the registry disagree** (a team tied by hand to one `/clubs` club, while the
   registry ties it to a club whose `siteClub` is another), the test fails and the disagreement is reported. None did on
   2026-12-20. Many hand ties have no registry tie (Cal Cup boys', adult and mixed divisions, BAFHA, Gold Cup), since

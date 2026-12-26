@@ -122,22 +122,24 @@ describe('the club rankings', () => {
     expect(everyone.map((c) => c.slug)).not.toContain('red-lions');
   });
 
-  it('put a joint squad at a spot for each of its clubs, and find it by their names', () => {
-    const squads = everyone.filter((c) => registry.get(c.slug)!.joint?.together).sort((a, b) => (a.slug < b.slug ? -1 : 1));
-    expect(squads.map((c) => [c.slug, c.place, (c.also ?? []).map((m) => [m.slug, m.name, m.place])])).toEqual([
-      ['alpha-empower', 'Alpha and Empower, Ellicott City, Md., and Newark, Del.', [['empower-fha', 'Empower', 'Newark, Del.']]],
+  // What a squad ranked as one line with its clubs has is held by a made-up one: tests/ingest/club-rating/rankings.test.ts.
+  it('put a joint squad ranked apart from its clubs in one town, as any club (§52.2)', () => {
+    const squads = everyone.filter((c) => registry.get(c.slug)!.joint);
+    expect(squads.map((c) => [c.slug, registry.get(c.slug)!.joint!.together, c.place]).sort()).toEqual([
+      ['alpha-empower', false, 'Ellicott City, Md.'],
+      ['rush-devils', false, 'Encinitas, Calif.'],
     ]);
-    for (const c of everyone.filter((x) => x.also)) {
-      expect(squads).toContain(c);
-      // Every club of the squad is at the squad's own spot or at one of the others.
-      const towns = registry.get(c.slug)!.joint!.members.map((slug) => spots.get(slug)!);
-      const own = spots.get(c.slug)!;
-      expect(towns.filter((t) => milesBetween(t.lonlat, own.lonlat) > 1).map((t) => t.slug), c.slug).toEqual(c.also!.map((m) => m.slug));
-      expect(towns.length, c.slug).toBe(c.also!.length + 1);
-    }
-    const words = squads.find((c) => c.slug === 'alpha-empower')!;
-    const found = [words.name, ...words.find].join(' ').toLowerCase();
-    for (const asked of ['alpha', 'empower', 'alpha hockey', 'empower fha']) expect(found).toContain(asked);
+    expect(everyone.filter((c) => c.also)).toEqual([]);
+  });
+
+  it('list Alpha, Empower and their joint squad Alpha/Empower as three clubs, each on its own games (§52.2)', () => {
+    const [squad, alpha, empower] = ['alpha-empower', 'alpha-hockey', 'empower-fha'].map((slug) => everyone.find((c) => c.slug === slug)!);
+    expect([squad, alpha, empower].map((c) => [c!.name, c!.place, c!.state, c!.find])).toEqual([
+      ['Alpha/Empower', 'Ellicott City, Md.', 'MD', []],
+      ['Alpha', 'Ellicott City, Md.', 'MD', ['Alpha Hockey']],
+      ['Empower', 'Newark, Del.', 'DE', ['Empower FHA']],
+    ]);
+    if (rankings.lastSeason === '2025-26') for (const c of [squad, alpha, empower]) expect(Object.keys(c!.last).sort(), c!.slug).toEqual(['hs', 'overall', 'u14', 'u16', 'u19']);
   });
 
   it('list RUSH, VCRD and their joint squad RUSH Devils as three clubs, each in one town with its own places (§52.2)', () => {
@@ -157,19 +159,13 @@ describe('the club rankings', () => {
     }
   });
 
-  it('name each club’s nearest neighbour in the file, by every town of a joint squad', () => {
-    const townsOf = (slug: string) => {
-      const { joint } = registry.get(slug)!;
-      return [slug, ...(joint?.together ? joint.members : [])].filter((s) => spots.has(s)).map((s) => spots.get(s)!.lonlat);
-    };
-    const apart = (a: string, b: string) => Math.min(...townsOf(a).flatMap((x) => townsOf(b).map((y) => milesBetween(x, y))));
+  it('name each club’s nearest neighbour in the file', () => {
+    const apart = (a: string, b: string) => milesBetween(spots.get(a)!.lonlat, spots.get(b)!.lonlat);
     for (const c of everyone.filter((x) => spots.has(x.slug))) {
-      const miles = Math.min(...everyone.filter((o) => o !== c).map((o) => apart(c.slug, o.slug)));
+      const miles = Math.min(...everyone.filter((o) => o !== c && spots.has(o.slug)).map((o) => apart(c.slug, o.slug)));
       expect(apart(c.slug, c.near!.slug), c.slug).toBe(miles);
       expect(c.near!.miles, c.slug).toBe(Math.round(miles));
     }
-    // A squad's second town counts as its first does.
-    expect(everyone.some((c) => c.near && milesBetween(spots.get(c.slug)!.lonlat, spots.get(c.near.slug)!.lonlat) > c.near.miles + 1)).toBe(true);
   });
 
   it('keep every club ranked last season that is not yet ranked this one, with where it stood and no place now', () => {

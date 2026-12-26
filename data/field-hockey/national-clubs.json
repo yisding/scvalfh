@@ -322,9 +322,20 @@
           "alpha-hockey",
           "empower-fha"
         ],
-        "together": true,
-        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart: in 2026 one club per age group (Alpha at U-14 and U-19, Empower at U-16), in 2024 both at U-16 and U-19, where they met (Alpha 2-1 at each). They met twice more at Meadowbrook (Alpha 5-2 in 2025, 3-0 in 2026). About half their games are joint, so they are ranked as one line, and each club's own teams count as its sides (owner decision, 2026-12-19)."
-      }
+        "together": false,
+        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart: in 2026 one club per age group (Alpha at U-14 and U-19, Empower at U-16), in 2024 both at U-16 and U-19, where they met (Alpha 2-1 at each). They met twice more at Meadowbrook (Alpha 5-2 in 2025, 3-0 in 2026). At the rated events of 2025-26 and of 2026-27 so far the squad's teams played 36 games, and under their own names Alpha's played 112 and Empower's 40. Ranked apart from both, on its own games (owner decision, 2026-12-26; from 2026-12-19 until then the three were one line)."
+      },
+      "region": "Maryland and Delaware",
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Alpha Lime Alpha Hockey MD"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Empower Blue Empower Field Hockey Academy DE"
+        }
+      ]
     },
     {
       "slug": "alpha-hockey",
@@ -8501,6 +8512,7 @@
         "albion",
         "allegiance",
         "alley-cats",
+        "alpha-empower",
         "alpha-hockey",
         "ascend",
         "ava-magic",
@@ -8597,7 +8609,6 @@
       "overrides": {
         "empower-fha": {
           "match": [
-            "alpha - empower",
             "breakaway recruit - empower"
           ]
         },

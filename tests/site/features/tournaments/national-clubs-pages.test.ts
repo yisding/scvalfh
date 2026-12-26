@@ -222,36 +222,39 @@ describe('the pages', () => {
     expect(nationalClubPages(registry, [team]).map((p) => p.club.slug)).toEqual(['norcal-impact']);
   });
 
-  it('gives a joint squad its own page, and lists its teams on both members’ pages where the three are one', async () => {
-    const squad = await page('alpha-empower');
-    expect(textOf(squad)).toContain('A joint squad of Alpha and Empower . Its teams are listed on their pages too.');
-    const squadTeams = getNationalClubPage('alpha-empower')!.own.length;
-    for (const [member, other] of [
-      ['alpha-hockey', 'Empower'],
-      ['empower-fha', 'Alpha'],
+  it('keeps a joint squad apart from its clubs: each page has its own teams alone, and a way to the others’ (§52.2)', async () => {
+    for (const [slug, name, ...clubs] of [
+      ['rush-devils', 'RUSH Devils', ['rush', 'RUSH'], ['vcrd', 'VCRD']],
+      ['alpha-empower', 'Alpha/Empower', ['alpha-hockey', 'Alpha'], ['empower-fha', 'Empower']],
     ] as const) {
-      expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['alpha-empower', squadTeams]]);
-      const html = await page(member);
-      expect(textOf(html), member).toContain(`Its teams with ${other} play as Alpha/Empower and are listed here too.`);
-      expect(html).toContain('href="/national-clubs/alpha-empower"');
+      expect(tieTeam(registry, name).club).toBe(slug);
+      const squad = await page(slug);
+      expect(textOf(squad), slug).toContain(`A joint squad of ${clubs[0][1]} and ${clubs[1][1]} . Their own teams are on their own pages.`);
+      for (const [i, [member]] of clubs.entries()) {
+        expect(linksTo(squad, clubPagePath(member)), member).toEqual([clubPagePath(member)]);
+        expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([[slug, 0]]);
+        const html = await page(member);
+        expect(textOf(html), member).toContain(`Its teams with ${clubs[1 - i]![1]} play as ${name} , which has a page of its own.`);
+        expect(html.split(`href="${nationalClubPath(slug)}"`), member).toHaveLength(2);
+        expect(html, member).not.toContain(`#t-${slug}`);
+      }
     }
   });
 
-  it('keeps RUSH Devils apart from RUSH and VCRD: each page has its own teams alone, and a way to the others’ (§52.2)', async () => {
-    expect(tieTeam(registry, 'Rush Devils').club).toBe('rush-devils');
-    const squad = await page('rush-devils');
-    expect(textOf(squad)).toContain('A joint squad of RUSH and VCRD . Their own teams are on their own pages.');
-    expect(linksTo(squad, '/clubs/').sort()).toEqual(['/clubs/rush', '/clubs/vcrd']);
-    for (const [member, other] of [
-      ['rush', 'VCRD'],
-      ['vcrd', 'RUSH'],
-    ] as const) {
-      expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['rush-devils', 0]]);
-      const html = await page(member);
-      expect(textOf(html), member).toContain(`Its teams with ${other} play as RUSH Devils , which has a page of its own.`);
-      expect(html.match(/href="\/national-clubs\/rush-devils"/g), member).toHaveLength(1);
-      expect(html, member).not.toContain('#t-rush-devils');
-    }
+  it('lists a joint squad’s teams on its clubs’ pages too where the registry has the three as one', () => {
+    const joined = { ...registry, clubs: registry.clubs.map((c) => (c.slug === 'alpha-empower' ? { ...c, joint: { ...c.joint!, together: true } } : c)) };
+    const teams = ['alpha-empower', 'alpha-hockey', 'empower-fha'].map((club): NationalTeam => ({ club, team: { kind: 'live', edition: { path: '/x' } as LiveEdition, teamId: club } }));
+    const squadsOf = (file: typeof registry) => nationalClubPages(file, teams).map((p) => [p.club.slug, p.own.length, p.squads.map((q) => q.teams.map((t) => t.club))]);
+    expect(squadsOf(joined)).toEqual([
+      ['alpha-empower', 1, []],
+      ['alpha-hockey', 1, [['alpha-empower']]],
+      ['empower-fha', 1, [['alpha-empower']]],
+    ]);
+    expect(squadsOf(registry)).toEqual([
+      ['alpha-empower', 1, []],
+      ['alpha-hockey', 1, [[]]],
+      ['empower-fha', 1, [[]]],
+    ]);
   });
 
   it('keeps HTC of Connecticut and HTC CA two clubs, each with its own teams and towns', async () => {
