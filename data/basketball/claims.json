@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T06:19:23.589Z",
+  "fetchedAt": "2026-12-26T15:11:35.676Z",
   "fixtures": [
     {
       "claims": {
@@ -19769,7 +19769,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -26515,7 +26515,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-26T06:19:23.589Z",
+          "builtAt": "2026-12-26T15:11:35.676Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -29616,26 +29616,7 @@
             }
           },
           "ref": "a9a1a24b-e263-4161-952c-6336ca666bd5"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "a9a1a24b-e263-4161-952c-6336ca666bd5",
-              "published": {
-                "away": 37,
-                "home": 33
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 37-33 (Legacy–Oakwood); si.com reports 38-35. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 38,
-                  "home": 35
-                }
-              }
-            },
-            "ref": "contest:a9a1a24b-e263-4161-952c-6336ca666bd5"
-          }
-        ]
+        }
       },
       "id": "2026-12-11-name:legacy-at-oakwood",
       "published": [
@@ -37655,7 +37636,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-26T06:19:23.589Z",
+          "builtAt": "2026-12-26T15:11:35.676Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -39065,7 +39046,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T05:31:30",
+              "maxprepsModifiedOn": "2026-12-26T08:05:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -72556,7 +72537,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-26T06:19:23.589Z",
+          "builtAt": "2026-12-26T15:11:35.676Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -72587,7 +72568,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-26T06:19:23.589Z",
+          "builtAt": "2026-12-26T15:11:35.676Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -82649,7 +82630,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-21T19:24:27",
+              "maxprepsModifiedOn": "2026-12-26T10:28:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -83210,7 +83191,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T17:58:31",
+              "maxprepsModifiedOn": "2026-12-26T08:28:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -108286,7 +108267,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-26T06:19:23.589Z",
+          "builtAt": "2026-12-26T15:11:35.676Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
