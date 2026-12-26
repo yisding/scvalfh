@@ -535,7 +535,8 @@ hockey only (`src/catalog/sports/features.ts` `clubResults`, `HAS_CLUB_RESULTS`)
   site's earlier ties (festival-clubs.json, now national-clubs.json, §56). Each edition's `clubNote` says how. Ambiguous names stay untied: HTC
   teams that do not say which coast, "Lightning" outside California. *2026-12-20*: a joint squad of clubs on this site
   has `club` null and its clubs in `joint` (§51.3). Rush Devils' five teams (Region 11 and NCC at U-16 and U-19, the
-  Winter Escape's Open) are listed among the local teams as "Joint squad of RUSH and VCRD" and on both clubs' pages.
+  Winter Escape's Open) are listed among the local teams as "Joint squad of RUSH and VCRD" and on both clubs' pages
+  (*since 2026-12-26 on the squad's own page alone, §59.4*).
 - **Left out**: the NIT U-10/U-12 weekend and the fifteen NIT qualifiers (no calendar entry, no California team), and
   Roseville's fall 2026 league (this season, and its printed tables contradict its games).
 - **Kept elsewhere** (§50): the 2026 Regional Club Championships of Regions 3 to 10, captured as inputs to a national
@@ -1210,6 +1211,11 @@ sport's build, and `src/store/tournaments/ranking-results.ts` stays the one modu
   do not). So `/clubs/rush` and `/clubs/vcrd` each link "RUSH Devils, joint squad with VCRD" (or RUSH), and the
   squad's page links both. On a live event's hub and Clubs page, the squad's California row reads "Joint squad of RUSH
   and VCRD", each linked to its `/clubs` page.
+- **RUSH Devils is a club of its own (2026-12-26, club-rating.md §52.2).** Where the registry has `joint.together` false, the squad's
+  teams, titles and next event are on its own page alone: a member's page says "Its teams with VCRD play as RUSH Devils, which has a
+  page of its own", counts only its own tournaments on `/clubs`, and no longer has an anchor for an event only the squad played, so an
+  archived page's "Joint squad of RUSH and VCRD" there links the tops of their pages (`siteClubTournamentPage`). With `together` true
+  (Alpha/Empower) the squad's teams are on its clubs' pages as before.
 - **Where an explicit archive tie and the registry disagree** (a team tied by hand to one `/clubs` club, while the
   registry ties it to a club whose `siteClub` is another), the test fails and the disagreement is reported. None did on
   2026-12-20. Many hand ties have no registry tie (Cal Cup boys', adult and mixed divisions, BAFHA, Gold Cup), since

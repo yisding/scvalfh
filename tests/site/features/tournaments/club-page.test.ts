@@ -561,16 +561,23 @@ describe('clubs by name', () => {
     expect(textOf(html.get('hayward-hawks')!)).toMatch(/Titles Cal Cup 2026: U12 Mixed , U14 Boys , Mixed Social/);
   });
 
-  it('a joint squad’s teams are on each member’s page, named as joint', () => {
-    const squad = views.get('rush-devils')!;
+  it('a joint squad’s teams are on each member’s page, named as joint, unless the squad is a club of its own (§52.2)', () => {
+    const squad = views.get('alpha-empower')!;
     for (const [member, other] of [
-      ['rush', 'vcrd'],
-      ['vcrd', 'rush'],
+      ['alpha-hockey', 'empower-fha'],
+      ['empower-fha', 'alpha-hockey'],
     ] as const) {
       const joint = rowsOf(views.get(member)!).filter((r) => r.jointWith.length > 0);
       expect(joint.map((r) => r.href).sort(), member).toEqual(rowsOf(squad).map((r) => r.href).sort());
       for (const r of joint) expect(r.jointWith.map((c) => c.href), r.key).toEqual([clubPagePath(other)]);
     }
     expect(rowsOf(squad).every((r) => r.jointWith.length === 0)).toBe(true);
+    const devils = rowsOf(views.get('rush-devils')!).map((r) => r.href);
+    expect(devils.length).toBeGreaterThan(0);
+    for (const member of ['rush', 'vcrd']) {
+      const rows = rowsOf(views.get(member)!);
+      expect(rows.length, member).toBeGreaterThan(0);
+      expect(rows.filter((r) => r.jointWith.length > 0 || devils.includes(r.href)), member).toEqual([]);
+    }
   });
 });

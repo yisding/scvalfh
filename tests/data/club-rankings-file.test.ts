@@ -126,7 +126,6 @@ describe('the club rankings', () => {
     const squads = everyone.filter((c) => registry.get(c.slug)!.joint?.together).sort((a, b) => (a.slug < b.slug ? -1 : 1));
     expect(squads.map((c) => [c.slug, c.place, (c.also ?? []).map((m) => [m.slug, m.name, m.place])])).toEqual([
       ['alpha-empower', 'Alpha and Empower, Ellicott City, Md., and Newark, Del.', [['empower-fha', 'Empower', 'Newark, Del.']]],
-      ['rush-devils', 'RUSH and VCRD, Encinitas and Moorpark, Calif.', [['vcrd', 'VCRD', 'Moorpark, Calif.']]],
     ]);
     for (const c of everyone.filter((x) => x.also)) {
       expect(squads).toContain(c);
@@ -136,9 +135,26 @@ describe('the club rankings', () => {
       expect(towns.filter((t) => milesBetween(t.lonlat, own.lonlat) > 1).map((t) => t.slug), c.slug).toEqual(c.also!.map((m) => m.slug));
       expect(towns.length, c.slug).toBe(c.also!.length + 1);
     }
-    const words = squads.find((c) => c.slug === 'rush-devils')!;
+    const words = squads.find((c) => c.slug === 'alpha-empower')!;
     const found = [words.name, ...words.find].join(' ').toLowerCase();
-    for (const asked of ['rush', 'vcrd', 'ventura', 'red devils', 'rush devils']) expect(found).toContain(asked);
+    for (const asked of ['alpha', 'empower', 'alpha hockey', 'empower fha']) expect(found).toContain(asked);
+  });
+
+  it('list RUSH, VCRD and their joint squad RUSH Devils as three clubs, each in one town with its own places (§52.2)', () => {
+    const [devils, rush, vcrd] = ['rush-devils', 'rush', 'vcrd'].map((slug) => everyone.find((c) => c.slug === slug)!);
+    expect([devils, rush, vcrd].map((c) => [c!.name, c!.place, c!.also])).toEqual([
+      ['RUSH Devils', 'Encinitas, Calif.', undefined],
+      ['RUSH', 'Encinitas, Calif.', undefined],
+      ['VCRD', 'Moorpark, Calif.', undefined],
+    ]);
+    const words = (c: typeof devils) => [c!.name, ...c!.find].join(' ').toLowerCase();
+    expect(words(devils)).not.toMatch(/vcrd|ventura/);
+    expect(words(rush)).not.toContain('devils');
+    for (const asked of ['vcrd', 'ventura', 'red devils']) expect(words(vcrd)).toContain(asked);
+    if (rankings.lastSeason === '2025-26') {
+      expect(vcrd!.last.u16).toBeUndefined();
+      for (const age of ['u16', 'u19'] as const) expect(devils!.last[age], age).toBeLessThan(rush!.last[age]!);
+    }
   });
 
   it('name each club’s nearest neighbour in the file, by every town of a joint squad', () => {

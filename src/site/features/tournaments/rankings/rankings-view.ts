@@ -34,7 +34,7 @@ export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' |
   views: { readonly [V in RankingView]?: PageStanding };
   /** A joint squad's other spots: a member's name, and where. */
   also?: ReadonlyArray<{ name: string; at: readonly [number, number] }>;
-  /** A joint squad's members, by slug: each one's address opens the squad. */
+  /** The members of a joint squad ranked as one line with them, by slug: each one's address opens the squad. */
   members?: readonly string[];
   /** A waiting club's places last season. No other club has it, though the data file has every club's `last`. */
   was?: WaitingClub['last'];
@@ -112,7 +112,7 @@ export function unpack(data: RankingsData): PageRankings {
   };
 }
 
-/** The club an address names, by its own slug or a member's of a joint squad; -1 for none. */
+/** The club an address names, by its own slug or that of a member ranked with its joint squad; -1 for none. */
 export function clubAt(clubs: readonly PageClub[], slug: string | null): number {
   const own = clubs.findIndex((c) => c.slug === slug);
   return own < 0 && slug !== null ? clubs.findIndex((c) => c.members?.includes(slug)) : own;

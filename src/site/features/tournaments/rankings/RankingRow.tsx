@@ -74,13 +74,15 @@ export interface RankingRowProps {
   href: string | null;
   /** The club of the list nearest to it. */
   near: RankingsClub | WaitingClub | null;
-  /** The clubs a joint squad is made of, and their pages. */
-  jointOf: ReadonlyArray<{ name: string; href: string | null }> | null;
+  /** The clubs a joint squad is made of, and their pages; `apart` where they are ranked on their own games, and it on its own. */
+  jointOf: { clubs: ReadonlyArray<{ name: string; href: string | null }>; apart: boolean } | null;
+  /** The joint squad a club plays in with others, where the list has it apart from the club. */
+  squad: { slug: string; name: string; with: readonly string[] } | null;
   /** The next tournament of a waiting club, where one is known. */
   next: { name: string; href: string; start: string } | null;
 }
 
-export function RankingRow({ club, index, page, file, href, near, jointOf, next }: RankingRowProps) {
+export function RankingRow({ club, index, page, file, href, near, jointOf, squad, next }: RankingRowProps) {
   const card = page.clubs[index]!;
   const s = card.views[VIEW];
   const [low, high, place] = s ? track(s, page.counts[VIEW]) : [];
@@ -134,7 +136,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
           {jointOf ? (
             <p>
               {club.name} is the joint squad of{' '}
-              {jointOf.map((c, i) => (
+              {jointOf.clubs.map((c, i) => (
                 <span key={c.name}>
                   {i > 0 ? ' and ' : null}
                   {c.href ? (
@@ -146,7 +148,16 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, next 
                   )}
                 </span>
               ))}
-              .
+              {jointOf.apart ? ', whose own games do not count here.' : '.'}
+            </p>
+          ) : null}
+          {squad ? (
+            <p>
+              Its teams with {squad.with.join(' and ')} play as{' '}
+              <a href={`#c-${squad.slug}`} data-near={squad.slug}>
+                {squad.name}
+              </a>
+              , ranked apart.
             </p>
           ) : null}
           {href || near ? (

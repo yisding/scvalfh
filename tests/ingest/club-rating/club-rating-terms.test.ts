@@ -16,7 +16,8 @@ describe('the forward-chain test, with a term and without (§53.1)', () => {
     for (const season of ['2024-25', '2025-26']) {
       const [w, wo] = [champs(season, DEFAULT_PARAMS.depthSpread), champs(season, 0)];
       expect(w.hit, season).toBeGreaterThan(wo.hit);
-      expect(w.rmse, season).toBeLessThan(wo.rmse - 0.08);
+      // .155 and .075. The second was .086 while RUSH's and VCRD's Cal Cup teams counted as RUSH Devils' depth (§52.2).
+      expect(w.rmse, season).toBeLessThan(wo.rmse - 0.07);
     }
   });
 

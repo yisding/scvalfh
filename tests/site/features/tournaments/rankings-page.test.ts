@@ -102,22 +102,39 @@ describe('the list', () => {
       const links = [...r.html.replace(/<p>Next: [^]*?<\/p>/, '').matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]!);
       const { near } = clubs[r.index]!;
       expect(!near || r.html.includes('Nearest in the list: '), r.slug).toBe(true);
-      const members = getNationalClubs().clubs.find((c) => c.slug === r.slug)!.joint?.members ?? [];
-      const pages = [...members, r.slug].flatMap((slug) => (hasNationalClubPage(slug) ? [clubPagePath(slug)] : []));
-      expect(links, r.slug).toEqual([...pages, ...(near ? [`#c-${near.slug}`] : [])]);
+      const { clubs: registry } = getNationalClubs();
+      const members = registry.find((c) => c.slug === r.slug)!.joint?.members ?? [];
+      const linked = (slugs: readonly string[]) => slugs.flatMap((slug) => (hasNationalClubPage(slug) ? [clubPagePath(slug)] : []));
+      const apart = registry.filter((c) => c.joint?.together === false && c.joint.members.includes(r.slug) && clubs.some((x) => x.slug === c.slug)).map((c) => `#c-${c.slug}`);
+      expect(links, r.slug).toEqual([...linked(members), ...apart, ...linked([r.slug]), ...(near ? [`#c-${near.slug}`] : [])]);
     }
   });
 
-  it('has RUSH Devils once, at the towns of both its clubs, first of California’s waiting clubs', () => {
-    const at = clubs.findIndex((c) => c.slug === 'rush-devils');
-    // While it is waiting: its row says what it is, last season's best place and its next tournament.
-    expect(every.filter((r) => /\b(rush|vcrd)\b/.test(r.slug)).map((r) => r.slug)).toEqual(['rush-devils']);
+  it('has RUSH Devils, RUSH and VCRD once each, RUSH Devils first of California’s waiting clubs, and each leading to the others (§52.2)', () => {
+    const rowOf = (slug: string) => every.find((r) => r.slug === slug)!;
+    const textIn = (slug: string) => textOf(rowOf(slug).html).replace(/\s+/g, ' ');
+    expect(every.filter((r) => /\b(rush|vcrd)\b/.test(r.slug)).map((r) => r.slug).sort()).toEqual(['rush', 'rush-devils', 'vcrd']);
+    expect(textIn('rush-devils')).toContain('RUSH Devils is the joint squad of RUSH and VCRD , whose own games do not count here.');
+    for (const [slug, other] of [['rush', 'VCRD'], ['vcrd', 'RUSH']] as const) {
+      expect(textIn(slug)).toContain(`Its teams with ${other} play as RUSH Devils , ranked apart.`);
+      expect(rowOf(slug).html).toContain('href="#c-rush-devils" data-near="rush-devils"');
+    }
+    // A mark on the map for each, and none for a second town.
+    for (const slug of ['rush', 'rush-devils', 'vcrd']) {
+      const at = clubs.findIndex((c) => c.slug === slug);
+      expect(html, slug).toMatch(new RegExp(`<circle data-i="${at}" `));
+      expect(html, slug).not.toMatch(new RegExp(`<circle data-also="${at}" `));
+    }
+    if (clubs.findIndex((c) => c.slug === 'rush-devils') >= file.clubs.length) expect(file.waiting.find((c) => c.state === 'CA')!.slug).toBe('rush-devils');
+  });
+
+  it('has Alpha/Empower once, at the towns of both its clubs, with neither of them beside it', () => {
+    const at = clubs.findIndex((c) => c.slug === 'alpha-empower');
+    expect(every.filter((r) => /^(alpha|empower)/.test(r.slug)).map((r) => r.slug)).toEqual(['alpha-empower']);
     const text = textOf(every.find((r) => r.index === at)!.html).replace(/\s+/g, ' ');
-    expect(text).toContain('Encinitas and Moorpark, Calif.');
-    expect(text).toContain('RUSH Devils is the joint squad of RUSH and VCRD');
-    expect(html).toMatch(new RegExp(`<circle data-i="${at}" `));
+    expect(text).toContain('Ellicott City, Md., and Newark, Del.');
+    expect(text).toContain('Alpha/Empower is the joint squad of Alpha and Empower .');
     expect(html).toMatch(new RegExp(`<circle data-also="${at}" `));
-    if (at >= file.clubs.length) expect(file.waiting.find((c) => c.state === 'CA')!.slug).toBe('rush-devils');
   });
 
   it('says what the list holds where a search finds nothing', () => {

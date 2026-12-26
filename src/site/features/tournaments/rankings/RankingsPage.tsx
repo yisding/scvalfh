@@ -57,18 +57,26 @@ const clubHref = (slug: string): string | null => (hasNationalClubPage(slug) ? c
 
 /** The page's clubs: this season's, then those ranked last season alone, which have no place in any view but last season's. */
 function pageClubs({ clubs, waiting }: ClubRankings): PageClub[] {
-  const joint = new Map(getNationalClubs().clubs.flatMap((c) => (c.joint ? [[c.slug, c.joint.members]] : [])));
+  const joint = new Map(getNationalClubs().clubs.flatMap((c) => (c.joint?.together ? [[c.slug, c.joint.members]] : [])));
   return [
     ...clubs.map((c) => ({ ...c, members: joint.get(c.slug) })),
     ...waiting.map((c) => ({ ...c, members: joint.get(c.slug), was: c.last, kinds: [], absent: {}, views: {} })),
   ];
 }
 
-/** What a row says that no other view changes, and that is not in the data file: pages, a squad's clubs, a next event. */
-function linksOf(club: RankingsClub | WaitingClub, { members }: PageClub, names: ReadonlyMap<string, string>) {
+/**
+ * What a row says that no other view changes, and that is not in the data file: pages, a squad's clubs, a club's squad where
+ * the two are ranked apart (`joint.together` false, §52.2) and the page lists it, a next event.
+ */
+function linksOf(club: RankingsClub | WaitingClub, listed: ReadonlyMap<string, unknown>) {
+  const all = getNationalClubs().clubs;
+  const nameOf = (slug: string) => all.find((c) => c.slug === slug)!.name;
+  const joint = all.find((c) => c.slug === club.slug)!.joint;
+  const squad = all.find((c) => c.joint && !c.joint.together && c.joint.members.includes(club.slug) && listed.has(c.slug));
   return {
     href: clubHref(club.slug),
-    jointOf: members?.map((slug) => ({ name: names.get(slug)!, href: clubHref(slug) })) ?? null,
+    jointOf: joint ? { clubs: joint.members.map((slug) => ({ name: nameOf(slug), href: clubHref(slug) })), apart: !joint.together } : null,
+    squad: squad ? { slug: squad.slug, name: squad.name, with: squad.joint!.members.filter((m) => m !== club.slug).map(nameOf) } : null,
     next: ('games' in club && nationalClubView(club.slug)?.next.events[0]) || null,
   };
 }
@@ -154,10 +162,9 @@ export function RankingsPage() {
   const { ranked, rest, waiting } = order(page, VIEW);
   const listed = [...file.clubs, ...file.waiting];
   const bySlug = new Map(listed.map((c) => [c.slug, c]));
-  const names = new Map(getNationalClubs().clubs.map((c) => [c.slug, c.name]));
   const row = (i: number) => {
     const club = listed[i]!;
-    return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, clubs[i]!, names)} />;
+    return <RankingRow key={club.slug} club={club} index={i} page={page} file={file} near={club.near ? bySlug.get(club.near.slug)! : null} {...linksOf(club, bySlug)} />;
   };
   const [counted, until, provisional] = metaLine(file);
   const inPennsylvania = clubs.filter((c) => c.state === 'PA' && c.views[VIEW]).length;

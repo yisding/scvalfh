@@ -70,7 +70,9 @@ export interface NationalClubView extends ClubProfileModel {
   /** A joint squad's clubs. */
   jointOf: ClubLinkModel[] | null;
   /** Its joint squads, each with the squad's other clubs. */
-  squads: Array<{ name: string; href: string; with: string[] }>;
+  squads: Array<{ name: string; href: string; with: string[]; listed: boolean }>;
+  /** Whether a joint squad's teams are listed on its clubs' pages too (`joint.together`), as `squads[].listed` says of one of theirs. */
+  jointListed: boolean;
   /** The programs whose teams are listed here ('Omega Blue'). */
   programs: string[];
   next: ClubNext;
@@ -190,7 +192,9 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
       name: squad.name,
       href: clubPagePath(squad.slug),
       with: (squad.joint?.members ?? []).filter((m) => m !== c.slug).map(nameOf),
+      listed: squad.joint?.together ?? false,
     })),
+    jointListed: c.joint?.together ?? false,
     programs: [...new Set(page.own.filter((t) => t.club !== c.slug).map((t) => nameOf(t.club)))],
     next,
     titles: titlesOf(editions),

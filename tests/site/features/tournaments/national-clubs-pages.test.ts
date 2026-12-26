@@ -222,20 +222,35 @@ describe('the pages', () => {
     expect(nationalClubPages(registry, [team]).map((p) => p.club.slug)).toEqual(['norcal-impact']);
   });
 
-  it('gives a joint squad its own page, and lists its teams on both members’ pages', async () => {
+  it('gives a joint squad its own page, and lists its teams on both members’ pages where the three are one', async () => {
+    const squad = await page('alpha-empower');
+    expect(textOf(squad)).toContain('A joint squad of Alpha and Empower . Its teams are listed on their pages too.');
+    const squadTeams = getNationalClubPage('alpha-empower')!.own.length;
+    for (const [member, other] of [
+      ['alpha-hockey', 'Empower'],
+      ['empower-fha', 'Alpha'],
+    ] as const) {
+      expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['alpha-empower', squadTeams]]);
+      const html = await page(member);
+      expect(textOf(html), member).toContain(`Its teams with ${other} play as Alpha/Empower and are listed here too.`);
+      expect(html).toContain('href="/national-clubs/alpha-empower"');
+    }
+  });
+
+  it('keeps RUSH Devils apart from RUSH and VCRD: each page has its own teams alone, and a way to the others’ (§52.2)', async () => {
     expect(tieTeam(registry, 'Rush Devils').club).toBe('rush-devils');
     const squad = await page('rush-devils');
-    expect(textOf(squad)).toContain('A joint squad of RUSH and VCRD . Its teams are listed on their pages too.');
+    expect(textOf(squad)).toContain('A joint squad of RUSH and VCRD . Their own teams are on their own pages.');
     expect(linksTo(squad, '/clubs/').sort()).toEqual(['/clubs/rush', '/clubs/vcrd']);
-    const squadTeams = getNationalClubPage('rush-devils')!.own.length;
     for (const [member, other] of [
       ['rush', 'VCRD'],
       ['vcrd', 'RUSH'],
     ] as const) {
-      expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['rush-devils', squadTeams]]);
+      expect(getNationalClubPage(member)!.squads.map((q) => [q.squad.slug, q.teams.length])).toEqual([['rush-devils', 0]]);
       const html = await page(member);
-      expect(textOf(html), member).toContain(`Its teams with ${other} play as RUSH Devils and are listed here too.`);
-      expect(html).toContain('href="/national-clubs/rush-devils"');
+      expect(textOf(html), member).toContain(`Its teams with ${other} play as RUSH Devils , which has a page of its own.`);
+      expect(html.match(/href="\/national-clubs\/rush-devils"/g), member).toHaveLength(1);
+      expect(html, member).not.toContain('#t-rush-devils');
     }
   });
 
