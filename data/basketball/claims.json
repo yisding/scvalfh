@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T15:12:37.154Z",
+  "fetchedAt": "2026-12-26T06:19:23.589Z",
   "fixtures": [
     {
       "claims": {
@@ -7895,7 +7895,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T02:56:28",
+              "maxprepsModifiedOn": "2026-12-26T02:49:44",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -11329,7 +11329,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/7129181?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/harbor-santa-cruz-vs-north-valley-baptist-santa-clara/12-3-2026/?c=a35cd8ba-821b-49ef-a0cd-24b24d51b0ad",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gamf7b3f2503d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gam9d3936b5c9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -19769,7 +19769,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -26515,7 +26515,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-25T15:12:37.154Z",
+          "builtAt": "2026-12-26T06:19:23.589Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37535,12 +37535,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T19:04:22",
+              "maxprepsModifiedOn": "2026-12-25T20:30:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "neutral",
+            "site": "home",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -37655,7 +37655,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-25T15:12:37.154Z",
+          "builtAt": "2026-12-26T06:19:23.589Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -37832,7 +37832,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T04:28:25",
+              "maxprepsModifiedOn": "2026-12-25T20:30:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45387,7 +45387,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T01:10:21",
+              "maxprepsModifiedOn": "2026-12-25T20:28:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45410,72 +45410,6 @@
       "published": [
         {
           "contestId": "6b0b0d04-afd7-453b-8cdc-b409ecf2de2d"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "San Juan Bautista",
-              "name": "Anzar",
-              "result": null,
-              "score": null,
-              "slug": "anzar",
-              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
-            },
-            "contestId": "76d98768-c4d8-4e3d-9678-d0acdf9f90ee",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-22",
-            "dateLocal": "2026-12-22T18:30:00",
-            "dateUtc": "2026-12-23T02:30:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Gonzales",
-              "name": "Gonzales",
-              "result": null,
-              "score": null,
-              "slug": "gonzales",
-              "teamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T00:50:08",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/anzar-san-juan-bautista-vs-gonzales/12-22-2026/?c=76d98768-c4d8-4e3d-9678-d0acdf9f90ee",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": null
-            }
-          },
-          "ref": "76d98768-c4d8-4e3d-9678-d0acdf9f90ee"
-        }
-      },
-      "id": "2026-12-22-gonzales-at-anzar",
-      "published": [
-        {
-          "contestId": "76d98768-c4d8-4e3d-9678-d0acdf9f90ee"
         }
       ]
     },
@@ -45938,7 +45872,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T03:02:15",
+              "maxprepsModifiedOn": "2026-12-25T23:02:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46070,7 +46004,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T15:04:03",
+              "maxprepsModifiedOn": "2026-12-25T20:30:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46083,7 +46017,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Northgate HS"
             }
           },
           "ref": "6cdd45f0-8c22-45c5-a2a7-05f7a4a21cce"
@@ -46928,7 +46862,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T06:30:04",
+              "maxprepsModifiedOn": "2026-12-25T20:30:48",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47778,8 +47712,8 @@
             },
             "countsFor": null,
             "dateKey": "2026-12-26",
-            "dateLocal": "2026-12-26T12:30:00",
-            "dateUtc": "2026-12-26T20:30:00Z",
+            "dateLocal": "2026-12-26T17:00:00",
+            "dateUtc": "2026-12-27T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -47799,7 +47733,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T03:04:05",
+              "maxprepsModifiedOn": "2026-12-25T21:19:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48855,7 +48789,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T12:23:16",
+              "maxprepsModifiedOn": "2026-12-25T16:16:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48868,7 +48802,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": "St Francis La Canada Tournament"
+              "text": "St Francis (La Canada) Hoopfest"
             }
           },
           "ref": "d1658f82-4f52-484e-aa45-6cb153039f0f"
@@ -72622,7 +72556,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-25T15:12:37.154Z",
+          "builtAt": "2026-12-26T06:19:23.589Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -72653,7 +72587,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-25T15:12:37.154Z",
+          "builtAt": "2026-12-26T06:19:23.589Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -83276,7 +83210,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T08:29:10",
+              "maxprepsModifiedOn": "2026-12-25T17:58:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -85206,7 +85140,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T07:04:09",
+              "maxprepsModifiedOn": "2026-12-25T23:28:43",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -85361,6 +85295,72 @@
       "published": [
         {
           "contestId": "d64a7629-bf0e-4a3f-a7e3-bd88e587a06a"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Santa Cruz",
+              "name": "Pacific Collegiate",
+              "result": null,
+              "score": null,
+              "slug": "pacific-collegiate",
+              "teamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a"
+            },
+            "contestId": "e965de19-2e3f-4aa4-98da-0f1aab5a31de",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-22",
+            "dateLocal": "2027-01-22T19:00:00",
+            "dateUtc": "2027-01-23T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-25T15:59:25",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7092717?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/anzar-san-juan-bautista-vs-pacific-collegiate-santa-cruz/1-22-2027/?c=e965de19-2e3f-4aa4-98da-0f1aab5a31de",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Anzar High School"
+            }
+          },
+          "ref": "e965de19-2e3f-4aa4-98da-0f1aab5a31de"
+        }
+      },
+      "id": "2027-01-22-pacific-collegiate-at-anzar",
+      "published": [
+        {
+          "contestId": "e965de19-2e3f-4aa4-98da-0f1aab5a31de"
         }
       ]
     },
@@ -108286,7 +108286,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-25T15:12:37.154Z",
+          "builtAt": "2026-12-26T06:19:23.589Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -111492,7 +111492,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T08:29:54",
+              "maxprepsModifiedOn": "2026-12-25T20:29:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

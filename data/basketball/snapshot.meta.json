@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "54f8d4790e995c282461ae58b7434896b66d76807a624a76d6868ac0d90763e8",
+  "contentHash": "3a6813b432440b679a2cef7b70c4617f29baea9bc50f0a8802ed7c673c517cb9",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -42,7 +42,7 @@
         "backfilled": 0,
         "finals": 162,
         "games": 347,
-        "leagueGames": 163,
+        "leagueGames": 164,
         "teams": 31
       },
       "psal": {
@@ -83,19 +83,19 @@
     },
     "finals": 702,
     "games": 1732,
-    "leagueGames": 853,
-    "mismatches": 8,
-    "pending": 8,
+    "leagueGames": 854,
+    "mismatches": 7,
+    "pending": 7,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 52,
+    "agreements": 49,
     "backfilled": 0,
-    "compared": 81,
+    "compared": 73,
     "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-25T15:12:37.154Z",
+  "fetchedAt": "2026-12-26T06:19:23.589Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 46
+    "sblive": 45
   },
   "sources": [
     {
@@ -923,7 +923,7 @@
     },
     {
       "label": "anzar schedule",
-      "rowCount": 13,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -933,7 +933,7 @@
     },
     {
       "label": "pacific-collegiate schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -1464,11 +1464,6 @@
     {
       "label": "sblive scoreboard 2026-12-23",
       "rowCount": 24,
-      "status": "ok"
-    },
-    {
-      "label": "sblive anzar games",
-      "rowCount": 16,
       "status": "ok"
     },
     {
