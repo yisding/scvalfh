@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "8acd45ca19fd562eaed4eb934a6593c44322041ab936dff8c97ac0ad956d7171",
+  "contentHash": "b1b96c70cbe230a8cd38a007a386dca956aa05206c4b28a561c532c68c208946",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,8 +20,8 @@
       "bval": {
         "backfilled": 2,
         "finals": 101,
-        "games": 275,
-        "leagueGames": 193,
+        "games": 277,
+        "leagueGames": 194,
         "teams": 26
       },
       "independents": {
@@ -41,7 +41,7 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 245,
+        "games": 246,
         "leagueGames": 131,
         "teams": 27
       },
@@ -82,8 +82,8 @@
       }
     },
     "finals": 360,
-    "games": 1113,
-    "leagueGames": 754,
+    "games": 1115,
+    "leagueGames": 755,
     "mismatches": 10,
     "pending": 9,
     "teams": 138
@@ -95,7 +95,7 @@
     "conflicts": 2,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-26T14:36:17.551Z",
+  "fetchedAt": "2026-12-27T05:36:54.488Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -188,7 +188,7 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 36,
+  "officialFixturesUnmatched": 35,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
@@ -353,7 +353,7 @@
     },
     {
       "label": "gilroy schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -378,7 +378,7 @@
     },
     {
       "label": "westmont schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -393,7 +393,7 @@
     },
     {
       "label": "evergreen-valley schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -818,7 +818,7 @@
     },
     {
       "label": "hollister schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -1403,7 +1403,7 @@
     }
   ],
   "today": "2026-12-26",
-  "warnings": 63,
+  "warnings": 62,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",

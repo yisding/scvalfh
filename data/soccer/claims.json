@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T14:36:17.551Z",
+  "fetchedAt": "2026-12-27T05:36:54.488Z",
   "fixtures": [
     {
       "claims": {
@@ -18335,7 +18335,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T05:04:49",
+              "maxprepsModifiedOn": "2026-12-26T17:53:48",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -29102,8 +29102,8 @@
             },
             "contestId": "e2961d2a-4467-4410-be41-641992b29222",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-01-05",
@@ -29121,14 +29121,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "gabilan",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T01:47:12",
+              "maxprepsModifiedOn": "2026-12-26T18:29:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -29177,6 +29177,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-05; MaxPreps flags it non-league",
           "ref": "gabilan:2027-01-05:watsonville@pacific-collegiate"
         }
       },
@@ -30119,7 +30120,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-07T15:11:04",
+              "maxprepsModifiedOn": "2026-12-26T17:58:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -30132,7 +30133,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/north-monterey-county-high-school-castroville-ca/gam1f52a0821c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "North Monterey County High School"
             }
           },
           "ref": "3a8e51c8-5d33-400f-bb29-d3c1177f6380"
@@ -35657,7 +35658,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/6962960?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/everett-alvarez-salinas-vs-hollister/1-11-2027/?c=92ae06bd-36c3-4378-b346-64482edaf735",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/san-benito-high-school-hollister-ca/gam679737a3d9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": null
@@ -35703,6 +35704,72 @@
       "published": [
         {
           "contestId": "92ae06bd-36c3-4378-b346-64482edaf735"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Evergreen Valley",
+              "result": null,
+              "score": null,
+              "slug": "evergreen-valley",
+              "teamId": "554a6e7c-06b6-473a-9461-9f155294d249"
+            },
+            "contestId": "7d8a6623-f268-4eaf-8f5c-d9e4e1bc6cd1",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-11",
+            "dateLocal": "2027-01-11T17:45:00",
+            "dateUtc": "2027-01-12T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Hollister",
+              "name": "Hollister",
+              "result": null,
+              "score": null,
+              "slug": "hollister",
+              "teamId": "3f8f38fb-88f9-44ee-9af1-c1203fce437b"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-26T09:59:21",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/evergreen-valley-san-jose-vs-hollister/1-11-2027/?c=7d8a6623-f268-4eaf-8f5c-d9e4e1bc6cd1",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Hollister High School"
+            }
+          },
+          "ref": "7d8a6623-f268-4eaf-8f5c-d9e4e1bc6cd1"
+        }
+      },
+      "id": "2027-01-11-evergreen-valley-at-hollister",
+      "published": [
+        {
+          "contestId": "7d8a6623-f268-4eaf-8f5c-d9e4e1bc6cd1"
         }
       ]
     },
@@ -36431,7 +36498,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T23:28:14",
+              "maxprepsModifiedOn": "2026-12-26T19:28:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36654,7 +36721,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T22:58:32",
+              "maxprepsModifiedOn": "2026-12-26T19:29:02",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36720,7 +36787,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T08:30:18",
+              "maxprepsModifiedOn": "2026-12-26T19:28:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36852,7 +36919,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-26T08:28:30",
+              "maxprepsModifiedOn": "2026-12-26T19:28:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37768,7 +37835,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T05:00:25",
+              "maxprepsModifiedOn": "2026-12-26T19:28:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -39031,7 +39098,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T08:29:42",
+              "maxprepsModifiedOn": "2026-12-26T19:29:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -51185,17 +51252,17 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Gilroy",
-              "name": "Gilroy",
+              "city": "San Jose",
+              "name": "Piedmont Hills",
               "result": null,
               "score": null,
-              "slug": "gilroy",
-              "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
+              "slug": "piedmont-hills",
+              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
             },
             "contestId": "48f6fd22-a7af-4a40-a953-885e63c6d03e",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 0,
+              "home": 0
             },
             "countsFor": null,
             "dateKey": "2027-01-21",
@@ -51204,23 +51271,23 @@
             "decider": null,
             "forfeitBy": null,
             "home": {
-              "city": "San Jose",
-              "name": "Piedmont Hills",
+              "city": "Gilroy",
+              "name": "Gilroy",
               "result": null,
               "score": null,
-              "slug": "piedmont-hills",
-              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
+              "slug": "gilroy",
+              "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": false,
+            "isLeague": true,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "mt-hamilton",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T20:39:12",
+              "maxprepsModifiedOn": "2026-12-27T02:28:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -51233,7 +51300,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/piedmont-hills-high-school-san-jose-ca/gam583be2a17c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "Piedmont Hills HS"
+              "text": "Gilroy High School"
             }
           },
           "ref": "48f6fd22-a7af-4a40-a953-885e63c6d03e"
@@ -51255,7 +51322,6 @@
             "source": "bval-docx",
             "time": "19:00"
           },
-          "hostNote": "the official BVAL schedule has Gilroy hosting; MaxPreps has Piedmont Hills, and this site follows MaxPreps.",
           "lastMatch": {
             "contestId": "48f6fd22-a7af-4a40-a953-885e63c6d03e",
             "stamp": {
@@ -51265,12 +51331,11 @@
                 "dateKey": "2027-01-21",
                 "time": "17:00"
               },
-              "pass": "same-date-swapped",
+              "pass": "same-date",
               "scheduledDate": "2027-01-21",
               "source": "bval-docx"
             }
           },
-          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-21; MaxPreps flags it non-league",
           "ref": "mt-hamilton:2027-01-21:piedmont-hills@gilroy"
         }
       },
@@ -65737,6 +65802,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Campbell",
+              "name": "Westmont",
+              "result": null,
+              "score": null,
+              "slug": "westmont",
+              "teamId": "1959d651-408f-4764-94a5-144cea89c499"
+            },
+            "contestId": "b0c8b955-0109-4407-b26a-c9dbda78bab5",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-30",
+            "dateLocal": "2027-01-30T11:00:00",
+            "dateUtc": "2027-01-30T19:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Gilroy",
+              "name": "Gilroy",
+              "result": null,
+              "score": null,
+              "slug": "gilroy",
+              "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mt-hamilton",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-26T10:28:47",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/gilroy-vs-westmont-campbell/1-30-2027/?c=b0c8b955-0109-4407-b26a-c9dbda78bab5",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Gilroy High School"
+            }
+          },
+          "ref": "b0c8b955-0109-4407-b26a-c9dbda78bab5"
+        },
         "official": {
           "fixture": {
             "awayName": "Westmont",
@@ -65754,10 +65875,29 @@
             "source": "bval-docx",
             "time": "19:00"
           },
+          "lastMatch": {
+            "contestId": "b0c8b955-0109-4407-b26a-c9dbda78bab5",
+            "stamp": {
+              "division": "mt-hamilton",
+              "fixtureId": "mt-hamilton:2027-01-30:westmont@gilroy",
+              "jv": {
+                "dateKey": "2027-01-30",
+                "time": "17:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-30",
+              "source": "bval-docx"
+            }
+          },
           "ref": "mt-hamilton:2027-01-30:westmont@gilroy"
         }
       },
-      "id": "2027-01-30-westmont-at-gilroy"
+      "id": "2027-01-30-westmont-at-gilroy~2",
+      "published": [
+        {
+          "contestId": "b0c8b955-0109-4407-b26a-c9dbda78bab5"
+        }
+      ]
     },
     {
       "claims": {
@@ -71115,7 +71255,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-06T14:10:28",
+              "maxprepsModifiedOn": "2026-12-27T02:28:53",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -71128,7 +71268,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Gilroy High School"
             }
           },
           "ref": "ab723f46-eee1-4b54-8d57-684608927df3"
