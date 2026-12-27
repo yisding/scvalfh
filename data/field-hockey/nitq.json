@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-23T11:24:09.982Z",
+      "fetchedAt": "2026-12-27T11:23:52.893Z",
       "fields": [
         {
           "id": "field-1",
@@ -5745,7 +5745,7 @@
               "teamId": "h202612192005470650db258880d074c"
             },
             {
-              "label": "Delaware Sharks U!6",
+              "label": "Delaware Sharks U16",
               "source": null,
               "teamId": "h20261219200547065c473813bbaa542"
             }
@@ -5844,7 +5844,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA Fire",
+              "label": "PPA 2",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             },
@@ -5922,7 +5922,7 @@
           "score": null,
           "sides": [
             {
-              "label": "Delaware Sharks U!6",
+              "label": "Delaware Sharks U16",
               "source": null,
               "teamId": "h20261219200547065c473813bbaa542"
             },
@@ -6057,7 +6057,7 @@
               "teamId": "h20261219210649314ae678486d70746"
             },
             {
-              "label": "PPA Fire",
+              "label": "PPA 2",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             }
@@ -6104,7 +6104,7 @@
           "score": null,
           "sides": [
             {
-              "label": "Delaware Sharks U!6",
+              "label": "Delaware Sharks U16",
               "source": null,
               "teamId": "h20261219200547065c473813bbaa542"
             },
@@ -6208,7 +6208,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA Fire",
+              "label": "PPA 2",
               "source": null,
               "teamId": "h202612192106493149d5810fd777a44"
             },
@@ -7492,7 +7492,7 @@
               "teamId": "h202612192106493143870cfe6d5a440"
             },
             {
-              "label": "PPA Heat",
+              "label": "PPA 1",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             }
@@ -7695,7 +7695,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA Heat",
+              "label": "PPA 1",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             },
@@ -7903,7 +7903,7 @@
           "score": null,
           "sides": [
             {
-              "label": "PPA Heat",
+              "label": "PPA 1",
               "source": null,
               "teamId": "h20261219210649314dd51f51b749a47"
             },
@@ -8302,7 +8302,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/22/2026 4:33:02 PM",
+      "sourceVersion": "v6_12/26/2026 9:26:27 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8323,7 +8323,7 @@
         {
           "divisionKey": 1,
           "id": "h20261219200547065c473813bbaa542",
-          "name": "Delaware Sharks U!6",
+          "name": "Delaware Sharks U16",
           "poolId": "h202612191954499432e60ea98c80b43-a",
           "record": {
             "ga": 0,
@@ -8334,7 +8334,7 @@
             "t": 0,
             "w": 0
           },
-          "slug": "u16-delaware-sharks-u-6"
+          "slug": "u16-delaware-sharks"
         },
         {
           "divisionKey": 1,
@@ -8850,24 +8850,8 @@
         },
         {
           "divisionKey": 2,
-          "id": "h202612192106493149d5810fd777a44",
-          "name": "PPA Fire",
-          "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
-            "t": 0,
-            "w": 0
-          },
-          "slug": "u19-ppa-fire"
-        },
-        {
-          "divisionKey": 2,
           "id": "h20261219210649314dd51f51b749a47",
-          "name": "PPA Heat",
+          "name": "PPA 1",
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
           "record": {
             "ga": 0,
@@ -8878,7 +8862,23 @@
             "t": 0,
             "w": 0
           },
-          "slug": "u19-ppa-heat"
+          "slug": "u19-ppa-1"
+        },
+        {
+          "divisionKey": 2,
+          "id": "h202612192106493149d5810fd777a44",
+          "name": "PPA 2",
+          "poolId": "h202612191954499434ad2c4a4479f4c-f",
+          "record": {
+            "ga": 0,
+            "gd": 0,
+            "gf": 0,
+            "l": 0,
+            "pts": 0,
+            "t": 0,
+            "w": 0
+          },
+          "slug": "u19-ppa-2"
         },
         {
           "divisionKey": 2,
