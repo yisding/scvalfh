@@ -5639,8 +5639,8 @@
               "teamIds": [
                 "h20261219210649314f9e25c1ce7b74f",
                 "h202612192106493143870cfe6d5a440",
-                "h20261219210649314dd51f51b749a47",
-                "h202612192106493142afe5ff754364b"
+                "h202612192106493142afe5ff754364b",
+                "h20261219210649314dd51f51b749a47"
               ]
             },
             {
@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T22:35:46.720Z",
+      "fetchedAt": "2026-12-27T23:09:38.482Z",
       "fields": [
         {
           "id": "field-1",
@@ -7818,7 +7818,10 @@
           "layout": null,
           "number": "P29",
           "poolId": "h202612191954499432e60ea98c80b43-c",
-          "score": null,
+          "score": [
+            0,
+            4
+          ],
           "sides": [
             {
               "label": "Horizon Fierce",
@@ -7833,7 +7836,7 @@
           ],
           "start": "2026-12-27T17:00:00",
           "startUtc": "2026-12-27T22:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7844,7 +7847,10 @@
           "layout": null,
           "number": "P30",
           "poolId": "h202612191954499432e60ea98c80b43-c",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "Total Dutch Light Blue",
@@ -7859,7 +7865,7 @@
           ],
           "start": "2026-12-27T17:00:00",
           "startUtc": "2026-12-27T22:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7870,7 +7876,10 @@
           "layout": null,
           "number": "P30",
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "sides": [
             {
               "label": "PA United Silver",
@@ -7885,7 +7894,7 @@
           ],
           "start": "2026-12-27T17:00:00",
           "startUtc": "2026-12-27T22:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7896,7 +7905,10 @@
           "layout": null,
           "number": "P31",
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
-          "score": null,
+          "score": [
+            0,
+            18
+          ],
           "sides": [
             {
               "label": "PPA 1",
@@ -7911,7 +7923,7 @@
           ],
           "start": "2026-12-27T17:00:00",
           "startUtc": "2026-12-27T22:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8506,7 +8518,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 10:34:38 PM",
+      "sourceVersion": "v6_12/27/2026 11:01:00 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8562,10 +8574,10 @@
           "name": "Horizon Fierce",
           "poolId": "h202612191954499432e60ea98c80b43-c",
           "record": {
-            "ga": 8,
-            "gd": -8,
+            "ga": 12,
+            "gd": -12,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8706,10 +8718,10 @@
           "name": "Total Dutch Light Blue",
           "poolId": "h202612191954499432e60ea98c80b43-c",
           "record": {
-            "ga": 3,
-            "gd": -3,
+            "ga": 5,
+            "gd": -5,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8739,12 +8751,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-c",
           "record": {
             "ga": 0,
-            "gd": 8,
-            "gf": 8,
+            "gd": 10,
+            "gf": 10,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-uprise-gold"
         },
@@ -8787,12 +8799,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-c",
           "record": {
             "ga": 0,
-            "gd": 3,
-            "gf": 3,
+            "gd": 7,
+            "gf": 7,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-viper-red"
         },
@@ -9042,10 +9054,10 @@
           "name": "PA United Silver",
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
           "record": {
-            "ga": 11,
-            "gd": -11,
+            "ga": 14,
+            "gd": -14,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -9058,10 +9070,10 @@
           "name": "PPA 1",
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
           "record": {
-            "ga": 6,
-            "gd": -6,
+            "ga": 24,
+            "gd": -24,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -9155,12 +9167,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
           "record": {
             "ga": 0,
-            "gd": 6,
-            "gf": 6,
+            "gd": 9,
+            "gf": 9,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u19-uprise-purple"
         },
@@ -9219,12 +9231,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-c",
           "record": {
             "ga": 0,
-            "gd": 11,
-            "gf": 11,
+            "gd": 29,
+            "gf": 29,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u19-wc-eagles-g"
         },
