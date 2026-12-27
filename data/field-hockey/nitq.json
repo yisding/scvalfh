@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T20:12:02.938Z",
+      "fetchedAt": "2026-12-27T20:35:58.158Z",
       "fields": [
         {
           "id": "field-1",
@@ -7285,7 +7285,10 @@
           },
           "number": "B11",
           "poolId": null,
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Krossfire FHC16",
@@ -7306,7 +7309,7 @@
           ],
           "start": "2026-12-27T15:00:00",
           "startUtc": "2026-12-27T20:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7320,7 +7323,10 @@
           },
           "number": "B4",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            2
+          ],
           "sides": [
             {
               "label": "AlleyCats",
@@ -7341,7 +7347,7 @@
           ],
           "start": "2026-12-27T15:00:00",
           "startUtc": "2026-12-27T20:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7355,7 +7361,10 @@
           },
           "number": "B11",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            0
+          ],
           "sides": [
             {
               "label": "PA United Magenta",
@@ -7376,7 +7385,7 @@
           ],
           "start": "2026-12-27T15:00:00",
           "startUtc": "2026-12-27T20:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7390,7 +7399,10 @@
           },
           "number": "B4",
           "poolId": null,
-          "score": null,
+          "score": [
+            8,
+            2
+          ],
           "sides": [
             {
               "label": "UPRISE Gold",
@@ -7411,7 +7423,7 @@
           ],
           "start": "2026-12-27T15:00:00",
           "startUtc": "2026-12-27T20:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8458,7 +8470,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 8:01:23 PM",
+      "sourceVersion": "v6_12/27/2026 8:33:51 PM",
       "teams": [
         {
           "divisionKey": 1,
