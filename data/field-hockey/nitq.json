@@ -5579,9 +5579,9 @@
               "name": "Pool D",
               "teamIds": [
                 "h20261219200547065c2a017f8f4da46",
-                "h2026121920054706640dc546d468b4b",
                 "h20261219200547066747be9c8d42c42",
-                "h20261219200547066e91c7cde92bc48"
+                "h20261219200547066e91c7cde92bc48",
+                "h2026121920054706640dc546d468b4b"
               ]
             },
             {
@@ -5648,9 +5648,9 @@
               "name": "Pool D",
               "teamIds": [
                 "h202612192106493141c69aab6a93040",
+                "h20261219210649314b8b2410878ea4f",
                 "h20261219210649314418bb2c3214947",
-                "h202612192106493146fe7c8ca1f1b4f",
-                "h20261219210649314b8b2410878ea4f"
+                "h202612192106493146fe7c8ca1f1b4f"
               ]
             },
             {
@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T21:37:38.598Z",
+      "fetchedAt": "2026-12-27T22:35:46.720Z",
       "fields": [
         {
           "id": "field-1",
@@ -7702,7 +7702,10 @@
           "layout": null,
           "number": "P4",
           "poolId": "h202612191954499432e60ea98c80b43-d",
-          "score": null,
+          "score": [
+            9,
+            0
+          ],
           "sides": [
             {
               "label": "W C EAGLES U16 G",
@@ -7717,7 +7720,7 @@
           ],
           "start": "2026-12-27T16:30:00",
           "startUtc": "2026-12-27T21:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7728,7 +7731,10 @@
           "layout": null,
           "number": "P3",
           "poolId": "h202612191954499432e60ea98c80b43-d",
-          "score": null,
+          "score": [
+            2,
+            2
+          ],
           "sides": [
             {
               "label": "Pa Revs Coral",
@@ -7743,7 +7749,7 @@
           ],
           "start": "2026-12-27T16:30:00",
           "startUtc": "2026-12-27T21:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7754,7 +7760,10 @@
           "layout": null,
           "number": "P24",
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "South Jersey Edge 1",
@@ -7769,7 +7778,7 @@
           ],
           "start": "2026-12-27T16:30:00",
           "startUtc": "2026-12-27T21:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7780,7 +7789,10 @@
           "layout": null,
           "number": "P25",
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "Pa Revs Quartz",
@@ -7795,7 +7807,7 @@
           ],
           "start": "2026-12-27T16:30:00",
           "startUtc": "2026-12-27T21:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8494,7 +8506,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 9:32:08 PM",
+      "sourceVersion": "v6_12/27/2026 10:34:38 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8534,12 +8546,12 @@
           "name": "H2O U16",
           "poolId": "h202612191954499432e60ea98c80b43-d",
           "record": {
-            "ga": 0,
+            "ga": 2,
             "gd": 0,
-            "gf": 0,
+            "gf": 2,
             "l": 0,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-h2o"
@@ -8630,12 +8642,12 @@
           "name": "Pa Revs Coral",
           "poolId": "h202612191954499432e60ea98c80b43-d",
           "record": {
-            "ga": 0,
+            "ga": 2,
             "gd": 0,
-            "gf": 0,
+            "gf": 2,
             "l": 0,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-pa-revs-coral"
@@ -8807,12 +8819,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-d",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 9,
+            "gf": 9,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-w-c-eagles-g"
         },
@@ -8822,10 +8834,10 @@
           "name": "Warhawks U16 Gray",
           "poolId": "h202612191954499432e60ea98c80b43-d",
           "record": {
-            "ga": 0,
-            "gd": 0,
+            "ga": 9,
+            "gd": -9,
             "gf": 0,
-            "l": 0,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8950,10 +8962,10 @@
           "name": "Freedom HKY 2",
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
           "record": {
-            "ga": 0,
-            "gd": 0,
+            "ga": 3,
+            "gd": -3,
             "gf": 0,
-            "l": 0,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8983,12 +8995,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 3,
+            "gf": 3,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-pa-revs-quartz"
         },
@@ -9079,12 +9091,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 3,
+            "gf": 3,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-south-jersey-edge-1"
         },
@@ -9190,10 +9202,10 @@
           "name": "Warhawks U19 White",
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
           "record": {
-            "ga": 0,
-            "gd": 0,
+            "ga": 3,
+            "gd": -3,
             "gf": 0,
-            "l": 0,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
