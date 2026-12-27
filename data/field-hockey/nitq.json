@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T19:37:28.570Z",
+      "fetchedAt": "2026-12-27T19:47:21.914Z",
       "fields": [
         {
           "id": "field-1",
@@ -7276,12 +7276,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 4th Place",
+              "label": "Krossfire FHC16",
               "source": {
                 "place": 4,
                 "poolId": "h202612191954499432e60ea98c80b43-b"
               },
-              "teamId": null
+              "teamId": "h20261219200547065fd4fe85368a347"
             },
             {
               "label": "Pool E 4th Place",
@@ -7311,12 +7311,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 1st Place",
+              "label": "AlleyCats",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499432e60ea98c80b43-b"
               },
-              "teamId": null
+              "teamId": "h20261219200547065ff1e30c1163245"
             },
             {
               "label": "Pool E 1st Place",
@@ -7416,12 +7416,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 2nd Place",
+              "label": "viper navy",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499432e60ea98c80b43-b"
               },
-              "teamId": null
+              "teamId": "h2026121920054706513ac2fea41434c"
             },
             {
               "label": "Pool E 3rd Place",
@@ -7459,12 +7459,12 @@
               "teamId": null
             },
             {
-              "label": "Pool B 3rd Place",
+              "label": "Pa Revs Carbon",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499432e60ea98c80b43-b"
               },
-              "teamId": null
+              "teamId": "h2026121920054706544d6fb29774c43"
             }
           ],
           "start": "2026-12-27T15:30:00",
@@ -8446,7 +8446,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 7:33:51 PM",
+      "sourceVersion": "v6_12/27/2026 7:46:11 PM",
       "teams": [
         {
           "divisionKey": 1,
