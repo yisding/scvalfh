@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "d4405d54fc0ed0ce6fca450a89bbfe59c8f7674bb3c6b56e01fc4250021ee65b",
+  "contentHash": "3d47062ef440c09e4db3a90d6a344d1eb83d94241d2b0baf41d10096a3eb3c89",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,7 +20,7 @@
       "bval": {
         "backfilled": 0,
         "finals": 187,
-        "games": 372,
+        "games": 371,
         "leagueGames": 142,
         "teams": 26
       },
@@ -34,7 +34,7 @@
       "pal": {
         "backfilled": 0,
         "finals": 115,
-        "games": 248,
+        "games": 249,
         "leagueGames": 112,
         "teams": 16
       },
@@ -68,34 +68,34 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 71,
+        "finals": 72,
         "games": 141,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 53,
-        "games": 122,
+        "finals": 55,
+        "games": 123,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 702,
-    "games": 1732,
+    "finals": 705,
+    "games": 1733,
     "leagueGames": 854,
     "mismatches": 7,
-    "pending": 7,
+    "pending": 8,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 43,
+    "agreements": 50,
     "backfilled": 0,
-    "compared": 68,
-    "conflicts": 0,
+    "compared": 89,
+    "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-26T15:11:35.676Z",
+  "fetchedAt": "2026-12-27T06:19:35.291Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 45
+    "sblive": 46
   },
   "sources": [
     {
@@ -568,7 +568,7 @@
     },
     {
       "label": "st-ignatius schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -683,7 +683,7 @@
     },
     {
       "label": "woodside schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -698,7 +698,7 @@
     },
     {
       "label": "jefferson schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -1338,7 +1338,7 @@
     },
     {
       "label": "sblive 2282-scval-de-anza scoreboard 2026-12-23",
-      "rowCount": 3,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1363,12 +1363,12 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-23",
-      "rowCount": 2,
+      "rowCount": 1,
       "status": "ok"
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-26",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1477,6 +1477,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive jefferson games",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
       "label": "sblive june-jordan games",
       "rowCount": 10,
       "status": "ok"
@@ -1508,7 +1513,7 @@
     }
   ],
   "today": "2026-12-26",
-  "warnings": 18,
+  "warnings": 19,
   "window": {
     "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",
