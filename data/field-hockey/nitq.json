@@ -5549,19 +5549,19 @@
               "name": "Pool A",
               "teamIds": [
                 "h202612192005470649afcebe333d147",
+                "h20261219200547065c473813bbaa542",
                 "h2026121920054706502aa298f4e3741",
-                "h202612192005470650db258880d074c",
-                "h20261219200547065c473813bbaa542"
+                "h202612192005470650db258880d074c"
               ]
             },
             {
               "id": "h202612191954499432e60ea98c80b43-b",
               "name": "Pool B",
               "teamIds": [
-                "h2026121920054706513ac2fea41434c",
+                "h20261219200547065ff1e30c1163245",
                 "h2026121920054706544d6fb29774c43",
-                "h20261219200547065fd4fe85368a347",
-                "h20261219200547065ff1e30c1163245"
+                "h2026121920054706513ac2fea41434c",
+                "h20261219200547065fd4fe85368a347"
               ]
             },
             {
@@ -5590,18 +5590,18 @@
               "teamIds": [
                 "h20261219200547066493557eff0674b",
                 "h20261219200547066716fbee6f3094e",
-                "h20261219200547066af780d591b3342",
-                "h20261219200547066ea4281469b944b"
+                "h20261219200547066ea4281469b944b",
+                "h20261219200547066af780d591b3342"
               ]
             },
             {
               "id": "h202612191954499432e60ea98c80b43-f",
               "name": "Pool F",
               "teamIds": [
-                "h2026121920054706656317cd3952947",
                 "h2026121920054706680bd34cd2cb049",
-                "h20261219200547066cc67e54cf31d42",
-                "h20261219200547066ee19eba5095848"
+                "h2026121920054706656317cd3952947",
+                "h20261219200547066ee19eba5095848",
+                "h20261219200547066cc67e54cf31d42"
               ]
             }
           ],
@@ -5618,8 +5618,8 @@
               "id": "h202612191954499434ad2c4a4479f4c-a",
               "name": "Pool A",
               "teamIds": [
-                "h202612192106493136be1465787d74c",
                 "h2026121921064931388b3e2d87cda41",
+                "h202612192106493136be1465787d74c",
                 "h20261219210649313d7b8f667b3fd48"
               ]
             },
@@ -5627,10 +5627,10 @@
               "id": "h202612191954499434ad2c4a4479f4c-b",
               "name": "Pool B",
               "teamIds": [
-                "h2026121921064931401f81a966ce042",
+                "h20261219210649314629c27c8c6d340",
                 "h202612192106493143748c5f14f884a",
                 "h2026121921064931455b241c49a8147",
-                "h20261219210649314629c27c8c6d340"
+                "h2026121921064931401f81a966ce042"
               ]
             },
             {
@@ -5657,20 +5657,20 @@
               "id": "h202612191954499434ad2c4a4479f4c-e",
               "name": "Pool E",
               "teamIds": [
-                "h202612192106493141e1344fa8c3849",
                 "h202612192106493142acfb7e96ed04b",
                 "h20261219210649314914dd3e3d71541",
-                "h20261219210649314be8b79c6ae524e"
+                "h20261219210649314be8b79c6ae524e",
+                "h202612192106493141e1344fa8c3849"
               ]
             },
             {
               "id": "h202612191954499434ad2c4a4479f4c-f",
               "name": "Pool F",
               "teamIds": [
-                "h2026121921064931468956636d62848",
-                "h202612192106493149d5810fd777a44",
                 "h20261219210649314ae678486d70746",
-                "h20261219210649314c92976c019b74c"
+                "h20261219210649314c92976c019b74c",
+                "h2026121921064931468956636d62848",
+                "h202612192106493149d5810fd777a44"
               ]
             }
           ],
@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T11:23:52.893Z",
+      "fetchedAt": "2026-12-27T18:51:26.242Z",
       "fields": [
         {
           "id": "field-1",
@@ -5711,7 +5711,10 @@
           "layout": null,
           "number": "P1",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            10,
+            0
+          ],
           "sides": [
             {
               "label": "Warhawks U16 Red",
@@ -5726,7 +5729,7 @@
           ],
           "start": "2026-12-27T08:00:00",
           "startUtc": "2026-12-27T13:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5737,7 +5740,10 @@
           "layout": null,
           "number": "P2",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            0,
+            4
+          ],
           "sides": [
             {
               "label": "WC Eagles U16 I",
@@ -5752,7 +5758,7 @@
           ],
           "start": "2026-12-27T08:00:00",
           "startUtc": "2026-12-27T13:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -5763,7 +5769,10 @@
           "layout": null,
           "number": "P1",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "Warhawks U19 Black",
@@ -5778,7 +5787,7 @@
           ],
           "start": "2026-12-27T08:00:00",
           "startUtc": "2026-12-27T13:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5789,7 +5798,10 @@
           "layout": null,
           "number": "P34",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            14,
+            0
+          ],
           "sides": [
             {
               "label": "Pa Revs Slate",
@@ -5804,7 +5816,7 @@
           ],
           "start": "2026-12-27T08:30:00",
           "startUtc": "2026-12-27T13:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5815,7 +5827,10 @@
           "layout": null,
           "number": "P33",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            14,
+            0
+          ],
           "sides": [
             {
               "label": "South Jersey Edge 1",
@@ -5830,7 +5845,7 @@
           ],
           "start": "2026-12-27T08:30:00",
           "startUtc": "2026-12-27T13:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -5841,7 +5856,10 @@
           "layout": null,
           "number": "P21",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            0,
+            1
+          ],
           "sides": [
             {
               "label": "PPA 2",
@@ -5856,7 +5874,7 @@
           ],
           "start": "2026-12-27T08:30:00",
           "startUtc": "2026-12-27T13:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -5867,7 +5885,10 @@
           "layout": null,
           "number": "P22",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            0,
+            4
+          ],
           "sides": [
             {
               "label": "South Jersey Edge 2",
@@ -5882,7 +5903,7 @@
           ],
           "start": "2026-12-27T08:30:00",
           "startUtc": "2026-12-27T13:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5893,7 +5914,10 @@
           "layout": null,
           "number": "P14",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "UPRISE U14",
@@ -5908,7 +5932,7 @@
           ],
           "start": "2026-12-27T09:00:00",
           "startUtc": "2026-12-27T14:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5919,7 +5943,10 @@
           "layout": null,
           "number": "P13",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            0,
+            5
+          ],
           "sides": [
             {
               "label": "Delaware Sharks U16",
@@ -5934,7 +5961,7 @@
           ],
           "start": "2026-12-27T09:00:00",
           "startUtc": "2026-12-27T14:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -5945,7 +5972,10 @@
           "layout": null,
           "number": "P12",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "WC EAGLES U19 H",
@@ -5960,7 +5990,7 @@
           ],
           "start": "2026-12-27T09:00:00",
           "startUtc": "2026-12-27T14:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5971,7 +6001,10 @@
           "layout": null,
           "number": "P10",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            0,
+            18
+          ],
           "sides": [
             {
               "label": "viper white",
@@ -5986,7 +6019,7 @@
           ],
           "start": "2026-12-27T09:30:00",
           "startUtc": "2026-12-27T14:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -5997,7 +6030,10 @@
           "layout": null,
           "number": "P9",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            0,
+            10
+          ],
           "sides": [
             {
               "label": "Horizon Fury",
@@ -6012,7 +6048,7 @@
           ],
           "start": "2026-12-27T09:30:00",
           "startUtc": "2026-12-27T14:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6023,7 +6059,10 @@
           "layout": null,
           "number": "P10",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            1,
+            4
+          ],
           "sides": [
             {
               "label": "Freedom HKY 1",
@@ -6038,7 +6077,7 @@
           ],
           "start": "2026-12-27T09:30:00",
           "startUtc": "2026-12-27T14:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6049,7 +6088,10 @@
           "layout": null,
           "number": "P11",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "sides": [
             {
               "label": "H2O Pink",
@@ -6064,7 +6106,7 @@
           ],
           "start": "2026-12-27T09:30:00",
           "startUtc": "2026-12-27T14:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6075,7 +6117,10 @@
           "layout": null,
           "number": "P25",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Warhawks U16 Red",
@@ -6090,7 +6135,7 @@
           ],
           "start": "2026-12-27T10:00:00",
           "startUtc": "2026-12-27T15:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6101,7 +6146,10 @@
           "layout": null,
           "number": "P26",
           "poolId": "h202612191954499432e60ea98c80b43-a",
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "Delaware Sharks U16",
@@ -6116,7 +6164,7 @@
           ],
           "start": "2026-12-27T10:00:00",
           "startUtc": "2026-12-27T15:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6127,7 +6175,10 @@
           "layout": null,
           "number": "P23",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
-          "score": null,
+          "score": [
+            4,
+            1
+          ],
           "sides": [
             {
               "label": "Pa Revs Steel",
@@ -6142,7 +6193,7 @@
           ],
           "start": "2026-12-27T10:00:00",
           "startUtc": "2026-12-27T15:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6153,7 +6204,10 @@
           "layout": null,
           "number": "P22",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            4,
+            3
+          ],
           "sides": [
             {
               "label": "Pa Revs Slate",
@@ -6168,7 +6222,7 @@
           ],
           "start": "2026-12-27T10:30:00",
           "startUtc": "2026-12-27T15:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6179,7 +6233,10 @@
           "layout": null,
           "number": "P21",
           "poolId": "h202612191954499432e60ea98c80b43-f",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Horizon Fury",
@@ -6194,7 +6251,7 @@
           ],
           "start": "2026-12-27T10:30:00",
           "startUtc": "2026-12-27T15:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6205,7 +6262,10 @@
           "layout": null,
           "number": "P33",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "PPA 2",
@@ -6220,7 +6280,7 @@
           ],
           "start": "2026-12-27T10:30:00",
           "startUtc": "2026-12-27T15:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6231,7 +6291,10 @@
           "layout": null,
           "number": "P32",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
-          "score": null,
+          "score": [
+            12,
+            0
+          ],
           "sides": [
             {
               "label": "H2O Pink",
@@ -6246,7 +6309,7 @@
           ],
           "start": "2026-12-27T10:30:00",
           "startUtc": "2026-12-27T15:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6260,28 +6323,31 @@
           },
           "number": "B10",
           "poolId": null,
-          "score": null,
+          "score": [
+            7,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool A 4th Place",
+              "label": "WC Eagles U16 I",
               "source": {
                 "place": 4,
                 "poolId": "h202612191954499432e60ea98c80b43-a"
               },
-              "teamId": null
+              "teamId": "h202612192005470650db258880d074c"
             },
             {
-              "label": "Pool F 4th Place",
+              "label": "viper white",
               "source": {
                 "place": 4,
                 "poolId": "h202612191954499432e60ea98c80b43-f"
               },
-              "teamId": null
+              "teamId": "h20261219200547066cc67e54cf31d42"
             }
           ],
           "start": "2026-12-27T11:00:00",
           "startUtc": "2026-12-27T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6295,28 +6361,31 @@
           },
           "number": "B1",
           "poolId": null,
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool A 1st Place",
+              "label": "Warhawks U16 Red",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499432e60ea98c80b43-a"
               },
-              "teamId": null
+              "teamId": "h202612192005470649afcebe333d147"
             },
             {
-              "label": "Pool F 1st Place",
+              "label": "Pa Revs Slate",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499432e60ea98c80b43-f"
               },
-              "teamId": null
+              "teamId": "h2026121920054706680bd34cd2cb049"
             }
           ],
           "start": "2026-12-27T11:00:00",
           "startUtc": "2026-12-27T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6330,28 +6399,31 @@
           },
           "number": "B1",
           "poolId": null,
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool A 1st Place",
+              "label": "Pa Revs Steel",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499434ad2c4a4479f4c-a"
               },
-              "teamId": null
+              "teamId": "h2026121921064931388b3e2d87cda41"
             },
             {
-              "label": "Pool F 1st Place",
+              "label": "H2O Pink",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499434ad2c4a4479f4c-f"
               },
-              "teamId": null
+              "teamId": "h20261219210649314ae678486d70746"
             }
           ],
           "start": "2026-12-27T11:00:00",
           "startUtc": "2026-12-27T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6365,28 +6437,31 @@
           },
           "number": "B2",
           "poolId": null,
-          "score": null,
+          "score": [
+            9,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool A 2nd Place",
+              "label": "Delaware Sharks U16",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499432e60ea98c80b43-a"
               },
-              "teamId": null
+              "teamId": "h20261219200547065c473813bbaa542"
             },
             {
-              "label": "Pool F 3rd Place",
+              "label": "Horizon Fury",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499432e60ea98c80b43-f"
               },
-              "teamId": null
+              "teamId": "h20261219200547066ee19eba5095848"
             }
           ],
           "start": "2026-12-27T11:30:00",
           "startUtc": "2026-12-27T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6400,28 +6475,31 @@
           },
           "number": "B3",
           "poolId": null,
-          "score": null,
+          "score": [
+            7,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool F 2nd Place",
+              "label": "South Jersey Edge 1",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499432e60ea98c80b43-f"
               },
-              "teamId": null
+              "teamId": "h2026121920054706656317cd3952947"
             },
             {
-              "label": "Pool A 3rd Place",
+              "label": "UPRISE U14",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499432e60ea98c80b43-a"
               },
-              "teamId": null
+              "teamId": "h2026121920054706502aa298f4e3741"
             }
           ],
           "start": "2026-12-27T11:30:00",
           "startUtc": "2026-12-27T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6435,28 +6513,31 @@
           },
           "number": "B2",
           "poolId": null,
-          "score": null,
+          "score": [
+            12,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool A 2nd Place",
+              "label": "WC EAGLES U19 H",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499434ad2c4a4479f4c-a"
               },
-              "teamId": null
+              "teamId": "h202612192106493136be1465787d74c"
             },
             {
-              "label": "Pool F 3rd Place",
+              "label": "Freedom HKY 1",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499434ad2c4a4479f4c-f"
               },
-              "teamId": null
+              "teamId": "h2026121921064931468956636d62848"
             }
           ],
           "start": "2026-12-27T11:30:00",
           "startUtc": "2026-12-27T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6470,28 +6551,31 @@
           },
           "number": "B3",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool F 2nd Place",
+              "label": "South Jersey Edge 2",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499434ad2c4a4479f4c-f"
               },
-              "teamId": null
+              "teamId": "h20261219210649314c92976c019b74c"
             },
             {
-              "label": "Pool A 3rd Place",
+              "label": "Warhawks U19 Black",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499434ad2c4a4479f4c-a"
               },
-              "teamId": null
+              "teamId": "h20261219210649313d7b8f667b3fd48"
             }
           ],
           "start": "2026-12-27T11:30:00",
           "startUtc": "2026-12-27T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6502,7 +6586,10 @@
           "layout": null,
           "number": "P19",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            4,
+            1
+          ],
           "sides": [
             {
               "label": "AlleyCats",
@@ -6517,7 +6604,7 @@
           ],
           "start": "2026-12-27T12:00:00",
           "startUtc": "2026-12-27T17:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6528,7 +6615,10 @@
           "layout": null,
           "number": "P20",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "Pa Revs Carbon",
@@ -6543,7 +6633,7 @@
           ],
           "start": "2026-12-27T12:00:00",
           "startUtc": "2026-12-27T17:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6554,7 +6644,10 @@
           "layout": null,
           "number": "P7",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            1,
+            0
+          ],
           "sides": [
             {
               "label": "Warhawks U19 Gray",
@@ -6569,7 +6662,7 @@
           ],
           "start": "2026-12-27T12:00:00",
           "startUtc": "2026-12-27T17:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6580,7 +6673,10 @@
           "layout": null,
           "number": "P6",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            4,
+            2
+          ],
           "sides": [
             {
               "label": "WC EAGLES U19 I",
@@ -6595,7 +6691,7 @@
           ],
           "start": "2026-12-27T12:00:00",
           "startUtc": "2026-12-27T17:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6606,7 +6702,10 @@
           "layout": null,
           "number": "P24",
           "poolId": "h202612191954499432e60ea98c80b43-e",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "Horizon Fire",
@@ -6621,7 +6720,7 @@
           ],
           "start": "2026-12-27T12:30:00",
           "startUtc": "2026-12-27T17:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6632,7 +6731,10 @@
           "layout": null,
           "number": "P23",
           "poolId": "h202612191954499432e60ea98c80b43-e",
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "WC Eagles U16 H",
@@ -6647,7 +6749,7 @@
           ],
           "start": "2026-12-27T12:30:00",
           "startUtc": "2026-12-27T17:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6658,7 +6760,10 @@
           "layout": null,
           "number": "P26",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
-          "score": null,
+          "score": [
+            8,
+            0
+          ],
           "sides": [
             {
               "label": "UPRISE Gold",
@@ -6673,7 +6778,7 @@
           ],
           "start": "2026-12-27T12:30:00",
           "startUtc": "2026-12-27T17:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6684,7 +6789,10 @@
           "layout": null,
           "number": "P27",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
-          "score": null,
+          "score": [
+            7,
+            1
+          ],
           "sides": [
             {
               "label": "AlleyCats U19",
@@ -6699,7 +6807,7 @@
           ],
           "start": "2026-12-27T12:30:00",
           "startUtc": "2026-12-27T17:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6710,7 +6818,10 @@
           "layout": null,
           "number": "P8",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "viper navy",
@@ -6725,7 +6836,7 @@
           ],
           "start": "2026-12-27T13:00:00",
           "startUtc": "2026-12-27T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6736,7 +6847,10 @@
           "layout": null,
           "number": "P7",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
               "label": "Krossfire FHC16",
@@ -6751,7 +6865,7 @@
           ],
           "start": "2026-12-27T13:00:00",
           "startUtc": "2026-12-27T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6762,7 +6876,10 @@
           "layout": null,
           "number": "P17",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
               "label": "DE Sharks White",
@@ -6777,7 +6894,7 @@
           ],
           "start": "2026-12-27T13:00:00",
           "startUtc": "2026-12-27T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6788,7 +6905,10 @@
           "layout": null,
           "number": "P18",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            0,
+            0
+          ],
           "sides": [
             {
               "label": "Total Dutch Orange",
@@ -6803,7 +6923,7 @@
           ],
           "start": "2026-12-27T13:00:00",
           "startUtc": "2026-12-27T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8302,7 +8422,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/26/2026 9:26:27 PM",
+      "sourceVersion": "v6_12/27/2026 6:35:45 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8310,13 +8430,13 @@
           "name": "AlleyCats",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 3,
+            "gd": 4,
+            "gf": 7,
             "l": 0,
-            "pts": 0,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u16-alleycats"
         },
@@ -8326,13 +8446,13 @@
           "name": "Delaware Sharks U16",
           "poolId": "h202612191954499432e60ea98c80b43-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 5,
+            "gd": 2,
+            "gf": 7,
+            "l": 1,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u16-delaware-sharks"
         },
@@ -8374,12 +8494,12 @@
           "name": "Horizon Fire",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 0,
+            "ga": 1,
             "gd": 0,
-            "gf": 0,
+            "gf": 1,
             "l": 0,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-horizon-fire"
@@ -8390,13 +8510,13 @@
           "name": "Horizon Fury",
           "poolId": "h202612191954499432e60ea98c80b43-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 24,
+            "gd": -20,
+            "gf": 4,
+            "l": 2,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-horizon-fury"
         },
@@ -8406,10 +8526,10 @@
           "name": "Krossfire FHC16",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 6,
+            "gd": -3,
+            "gf": 3,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8422,13 +8542,13 @@
           "name": "Pa Revs Carbon",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 0,
+            "ga": 4,
             "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "gf": 4,
+            "l": 1,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-pa-revs-carbon"
         },
@@ -8454,13 +8574,13 @@
           "name": "Pa Revs Slate",
           "poolId": "h202612191954499432e60ea98c80b43-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 3,
+            "gd": 25,
+            "gf": 28,
             "l": 0,
-            "pts": 0,
+            "pts": 9,
             "t": 0,
-            "w": 0
+            "w": 3
           },
           "slug": "u16-pa-revs-slate"
         },
@@ -8470,13 +8590,13 @@
           "name": "South Jersey Edge 1",
           "poolId": "h202612191954499432e60ea98c80b43-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 4,
+            "gd": 31,
+            "gf": 35,
+            "l": 1,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u16-south-jersey-edge-1"
         },
@@ -8486,12 +8606,12 @@
           "name": "SYR U16",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 0,
+            "ga": 1,
             "gd": 0,
-            "gf": 0,
+            "gf": 1,
             "l": 0,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-syr"
@@ -8518,13 +8638,13 @@
           "name": "UPRISE U14",
           "poolId": "h202612191954499432e60ea98c80b43-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 15,
+            "gd": -12,
+            "gf": 3,
+            "l": 2,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-uprise"
         },
@@ -8550,10 +8670,10 @@
           "name": "UPRISE U16 Purple",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 3,
+            "gd": -2,
+            "gf": 1,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8566,13 +8686,13 @@
           "name": "viper navy",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 5,
+            "gd": -1,
+            "gf": 4,
+            "l": 1,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-viper-navy"
         },
@@ -8598,10 +8718,10 @@
           "name": "viper white",
           "poolId": "h202612191954499432e60ea98c80b43-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
+            "ga": 36,
+            "gd": -36,
             "gf": 0,
-            "l": 0,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8647,12 +8767,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-a",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 19,
+            "gf": 19,
             "l": 0,
-            "pts": 0,
+            "pts": 9,
             "t": 0,
-            "w": 0
+            "w": 3
           },
           "slug": "u16-warhawks-red"
         },
@@ -8662,13 +8782,13 @@
           "name": "WC Eagles U16 H",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 1,
+            "gd": 2,
+            "gf": 3,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-wc-eagles-h"
         },
@@ -8678,10 +8798,10 @@
           "name": "WC Eagles U16 I",
           "poolId": "h202612191954499432e60ea98c80b43-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 11,
+            "gd": -9,
+            "gf": 2,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8694,13 +8814,13 @@
           "name": "AlleyCats U19",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 1,
+            "gd": 6,
+            "gf": 7,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-alleycats"
         },
@@ -8710,10 +8830,10 @@
           "name": "DE Sharks White",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 4,
+            "gd": -3,
+            "gf": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8726,10 +8846,10 @@
           "name": "Freedom HKY",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 7,
+            "gd": -6,
+            "gf": 1,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8742,13 +8862,13 @@
           "name": "Freedom HKY 1",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 16,
+            "gd": -14,
+            "gf": 2,
+            "l": 2,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-freedom-hky-1"
         },
@@ -8774,13 +8894,13 @@
           "name": "H2O Pink",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 1,
+            "gd": 17,
+            "gf": 18,
             "l": 0,
-            "pts": 0,
+            "pts": 9,
             "t": 0,
-            "w": 0
+            "w": 3
           },
           "slug": "u19-h2o-pink"
         },
@@ -8806,13 +8926,13 @@
           "name": "Pa Revs Steel",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 1,
+            "gd": 5,
+            "gf": 6,
             "l": 0,
-            "pts": 0,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u19-pa-revs-steel"
         },
@@ -8822,10 +8942,10 @@
           "name": "PA United Magenta",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 0,
-            "gd": 0,
+            "ga": 8,
+            "gd": -8,
             "gf": 0,
-            "l": 0,
+            "l": 1,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8870,10 +8990,10 @@
           "name": "PPA 2",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 5,
+            "gd": -4,
+            "gf": 1,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8902,13 +9022,13 @@
           "name": "South Jersey Edge 2",
           "poolId": "h202612191954499434ad2c4a4479f4c-f",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 5,
+            "gd": 1,
+            "gf": 6,
+            "l": 1,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u19-south-jersey-edge-2"
         },
@@ -8918,12 +9038,12 @@
           "name": "Total Dutch Orange",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
-            "t": 0,
+            "ga": 4,
+            "gd": -2,
+            "gf": 2,
+            "l": 1,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u19-total-dutch-orange"
@@ -8935,12 +9055,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 8,
+            "gf": 8,
             "l": 0,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-uprise-gold"
         },
@@ -8966,10 +9086,10 @@
           "name": "Warhawks U19 Black",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
+            "ga": 5,
+            "gd": -3,
+            "gf": 2,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -8983,12 +9103,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
             "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "gd": 1,
+            "gf": 1,
             "l": 0,
-            "pts": 0,
-            "t": 0,
-            "w": 0
+            "pts": 4,
+            "t": 1,
+            "w": 1
           },
           "slug": "u19-warhawks-gray"
         },
@@ -9030,13 +9150,13 @@
           "name": "WC EAGLES U19 H",
           "poolId": "h202612191954499434ad2c4a4479f4c-a",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
+            "ga": 6,
+            "gd": -2,
+            "gf": 4,
+            "l": 1,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-wc-eagles-h"
         },
@@ -9046,13 +9166,13 @@
           "name": "WC EAGLES U19 I",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
+            "ga": 3,
+            "gd": 4,
+            "gf": 7,
             "l": 0,
-            "pts": 0,
+            "pts": 6,
             "t": 0,
-            "w": 0
+            "w": 2
           },
           "slug": "u19-wc-eagles-i"
         }
