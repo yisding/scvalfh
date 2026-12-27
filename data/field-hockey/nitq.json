@@ -5559,8 +5559,8 @@
               "name": "Pool B",
               "teamIds": [
                 "h20261219200547065ff1e30c1163245",
-                "h2026121920054706544d6fb29774c43",
                 "h2026121920054706513ac2fea41434c",
+                "h2026121920054706544d6fb29774c43",
                 "h20261219200547065fd4fe85368a347"
               ]
             },
@@ -5658,8 +5658,8 @@
               "name": "Pool E",
               "teamIds": [
                 "h202612192106493142acfb7e96ed04b",
-                "h20261219210649314914dd3e3d71541",
                 "h20261219210649314be8b79c6ae524e",
+                "h20261219210649314914dd3e3d71541",
                 "h202612192106493141e1344fa8c3849"
               ]
             },
@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T19:09:10.174Z",
+      "fetchedAt": "2026-12-27T19:37:28.570Z",
       "fields": [
         {
           "id": "field-1",
@@ -7050,7 +7050,10 @@
           "layout": null,
           "number": "P31",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
               "label": "AlleyCats",
@@ -7065,7 +7068,7 @@
           ],
           "start": "2026-12-27T14:00:00",
           "startUtc": "2026-12-27T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7076,7 +7079,10 @@
           "layout": null,
           "number": "P32",
           "poolId": "h202612191954499432e60ea98c80b43-b",
-          "score": null,
+          "score": [
+            1,
+            0
+          ],
           "sides": [
             {
               "label": "Krossfire FHC16",
@@ -7091,7 +7097,7 @@
           ],
           "start": "2026-12-27T14:00:00",
           "startUtc": "2026-12-27T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7102,7 +7108,10 @@
           "layout": null,
           "number": "P28",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            3,
+            4
+          ],
           "sides": [
             {
               "label": "Warhawks U19 Gray",
@@ -7117,7 +7126,7 @@
           ],
           "start": "2026-12-27T14:00:00",
           "startUtc": "2026-12-27T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7128,7 +7137,10 @@
           "layout": null,
           "number": "P29",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
-          "score": null,
+          "score": [
+            5,
+            0
+          ],
           "sides": [
             {
               "label": "Total Dutch Orange",
@@ -7143,7 +7155,7 @@
           ],
           "start": "2026-12-27T14:00:00",
           "startUtc": "2026-12-27T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7342,12 +7354,12 @@
               "teamId": null
             },
             {
-              "label": "Pool E 4th Place",
+              "label": "DE Sharks White",
               "source": {
                 "place": 4,
                 "poolId": "h202612191954499434ad2c4a4479f4c-e"
               },
-              "teamId": null
+              "teamId": "h202612192106493141e1344fa8c3849"
             }
           ],
           "start": "2026-12-27T15:00:00",
@@ -7377,12 +7389,12 @@
               "teamId": null
             },
             {
-              "label": "Pool E 1st Place",
+              "label": "WC EAGLES U19 I",
               "source": {
                 "place": 1,
                 "poolId": "h202612191954499434ad2c4a4479f4c-e"
               },
-              "teamId": null
+              "teamId": "h202612192106493142acfb7e96ed04b"
             }
           ],
           "start": "2026-12-27T15:00:00",
@@ -7482,12 +7494,12 @@
               "teamId": null
             },
             {
-              "label": "Pool E 3rd Place",
+              "label": "Warhawks U19 Gray",
               "source": {
                 "place": 3,
                 "poolId": "h202612191954499434ad2c4a4479f4c-e"
               },
-              "teamId": null
+              "teamId": "h20261219210649314914dd3e3d71541"
             }
           ],
           "start": "2026-12-27T15:30:00",
@@ -7509,12 +7521,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool E 2nd Place",
+              "label": "Total Dutch Orange",
               "source": {
                 "place": 2,
                 "poolId": "h202612191954499434ad2c4a4479f4c-e"
               },
-              "teamId": null
+              "teamId": "h20261219210649314be8b79c6ae524e"
             },
             {
               "label": "Pool B 3rd Place",
@@ -8434,7 +8446,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 7:06:29 PM",
+      "sourceVersion": "v6_12/27/2026 7:33:51 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8443,12 +8455,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
             "ga": 3,
-            "gd": 4,
-            "gf": 7,
+            "gd": 6,
+            "gf": 9,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u16-alleycats"
         },
@@ -8539,12 +8551,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
             "ga": 6,
-            "gd": -3,
-            "gf": 3,
+            "gd": -2,
+            "gf": 4,
             "l": 2,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-krossfire-fhc16"
         },
@@ -8554,10 +8566,10 @@
           "name": "Pa Revs Carbon",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 4,
-            "gd": 0,
+            "ga": 6,
+            "gd": -2,
             "gf": 4,
-            "l": 1,
+            "l": 2,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -8698,10 +8710,10 @@
           "name": "viper navy",
           "poolId": "h202612191954499432e60ea98c80b43-b",
           "record": {
-            "ga": 5,
-            "gd": -1,
+            "ga": 6,
+            "gd": -2,
             "gf": 4,
-            "l": 1,
+            "l": 2,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -8842,10 +8854,10 @@
           "name": "DE Sharks White",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 4,
-            "gd": -3,
+            "ga": 9,
+            "gd": -8,
             "gf": 1,
-            "l": 2,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -9051,12 +9063,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
             "ga": 4,
-            "gd": -2,
-            "gf": 2,
+            "gd": 3,
+            "gf": 7,
             "l": 1,
-            "pts": 1,
+            "pts": 4,
             "t": 1,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-total-dutch-orange"
         },
@@ -9114,10 +9126,10 @@
           "name": "Warhawks U19 Gray",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 0,
-            "gd": 1,
-            "gf": 1,
-            "l": 0,
+            "ga": 4,
+            "gd": 0,
+            "gf": 4,
+            "l": 1,
             "pts": 4,
             "t": 1,
             "w": 1
@@ -9178,13 +9190,13 @@
           "name": "WC EAGLES U19 I",
           "poolId": "h202612191954499434ad2c4a4479f4c-e",
           "record": {
-            "ga": 3,
-            "gd": 4,
-            "gf": 7,
+            "ga": 6,
+            "gd": 5,
+            "gf": 11,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u19-wc-eagles-i"
         }
@@ -9468,7 +9480,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-24T11:23:50.344Z",
+      "fetchedAt": "2026-12-27T19:37:28.570Z",
       "fields": [
         {
           "id": "field-1",
@@ -11468,7 +11480,7 @@
           "score": null,
           "sides": [
             {
-              "label": "Cape Ann FHC White U16",
+              "label": "Cape Ann FHC White U14",
               "source": null,
               "teamId": "h202612231918384506768484b305547"
             },
@@ -11707,7 +11719,7 @@
               "teamId": "h20261223191838450ba38a209740d40"
             },
             {
-              "label": "Cape Ann FHC White U16",
+              "label": "Cape Ann FHC White U14",
               "source": null,
               "teamId": "h202612231918384506768484b305547"
             }
@@ -11884,7 +11896,7 @@
           "score": null,
           "sides": [
             {
-              "label": "Cape Ann FHC White U16",
+              "label": "Cape Ann FHC White U14",
               "source": null,
               "teamId": "h202612231918384506768484b305547"
             },
@@ -14917,7 +14929,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/23/2026 9:41:54 PM",
+      "sourceVersion": "v6_12/27/2026 7:11:54 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -15130,7 +15142,7 @@
         {
           "divisionKey": 1,
           "id": "h202612231918384506768484b305547",
-          "name": "Cape Ann FHC White U16",
+          "name": "Cape Ann FHC White U14",
           "poolId": "h20261222220110927a4f3d6806bf348-dd",
           "record": {
             "ga": 0,
