@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T05:36:54.488Z",
+  "fetchedAt": "2026-12-27T14:36:17.294Z",
   "fixtures": [
     {
       "claims": {
@@ -20124,14 +20124,6 @@
     },
     {
       "claims": {
-        "box": {
-          "ref": "be6461ff-fda6-48e3-ad23-b105cba38017",
-          "sides": {
-            "valley-christian": {
-              "goals": 3
-            }
-          }
-        },
         "maxpreps": {
           "game": {
             "away": {
@@ -20187,26 +20179,7 @@
             }
           },
           "ref": "be6461ff-fda6-48e3-ad23-b105cba38017"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "be6461ff-fda6-48e3-ad23-b105cba38017",
-              "published": {
-                "away": 0,
-                "home": 3
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 0-3 (Wilcox–Valley Christian); si.com reports 0-2. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 0,
-                  "home": 2
-                }
-              }
-            },
-            "ref": "contest:be6461ff-fda6-48e3-ad23-b105cba38017"
-          }
-        ]
+        }
       },
       "id": "2026-12-12-wilcox-at-valley-christian",
       "published": [
@@ -29128,7 +29101,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-26T18:29:18",
+              "maxprepsModifiedOn": "2026-12-27T08:29:24",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -82780,7 +82753,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T16:28:54",
+              "maxprepsModifiedOn": "2026-12-27T08:29:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -84546,7 +84519,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T04:59:07",
+              "maxprepsModifiedOn": "2026-12-27T08:29:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
