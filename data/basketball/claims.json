@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T06:19:35.291Z",
+  "fetchedAt": "2026-12-27T15:11:54.341Z",
   "fixtures": [
     {
       "claims": {
@@ -11329,7 +11329,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/7129181?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/harbor-santa-cruz-vs-north-valley-baptist-santa-clara/12-3-2026/?c=a35cd8ba-821b-49ef-a0cd-24b24d51b0ad",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gamf7b3f2503d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/harbor-high-school-santa-cruz-ca/gam9d3936b5c9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -23609,7 +23609,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T03:57:31",
+              "maxprepsModifiedOn": "2026-12-27T14:53:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26515,7 +26515,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-27T06:19:35.291Z",
+          "builtAt": "2026-12-27T15:11:54.341Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -36134,7 +36134,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T20:38:17",
+              "maxprepsModifiedOn": "2026-12-27T07:44:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37655,7 +37655,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-27T06:19:35.291Z",
+          "builtAt": "2026-12-27T15:11:54.341Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -41763,7 +41763,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T07:39:29",
+              "maxprepsModifiedOn": "2026-12-27T07:39:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41895,7 +41895,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T16:13:45",
+              "maxprepsModifiedOn": "2026-12-27T15:02:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43920,7 +43920,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-26T20:29:15",
+              "maxprepsModifiedOn": "2026-12-27T15:02:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47667,7 +47667,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-24T08:29:52",
+              "maxprepsModifiedOn": "2026-12-27T15:02:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47937,7 +47937,7 @@
             },
             "shootout": null,
             "site": "neutral",
-            "status": "live",
+            "status": "score-pending",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/priory-portola-valley-vs-stone-ridge-christian-merced/12-26-2026/?c=b82557b3-bedc-47a4-a434-d1c038a51a7f",
@@ -72622,7 +72622,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-27T06:19:35.291Z",
+          "builtAt": "2026-12-27T15:11:54.341Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -72653,7 +72653,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-27T06:19:35.291Z",
+          "builtAt": "2026-12-27T15:11:54.341Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -79763,7 +79763,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T22:00:55",
+              "maxprepsModifiedOn": "2026-12-27T08:31:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -98218,7 +98218,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T20:17:00",
+              "maxprepsModifiedOn": "2026-12-27T08:30:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -98231,7 +98231,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/north-monterey-county-high-school-castroville-ca/gamffea72e54f?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "North Monterey County High School"
             }
           },
           "ref": "35f8ceb2-8960-4754-8b0e-6f2e3a1464d2"
@@ -107569,7 +107569,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:23:57",
+              "maxprepsModifiedOn": "2026-12-27T08:31:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -107582,7 +107582,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/ann-sobrato-high-school-morgan-hill-ca/gam3501bb8d53?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Ann Sobrato HS"
             }
           },
           "ref": "ba5e4228-e4b6-42e5-a9bd-757bcca10559"
@@ -108352,7 +108352,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-27T06:19:35.291Z",
+          "builtAt": "2026-12-27T15:11:54.341Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -118839,7 +118839,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },

@@ -40,7 +40,7 @@
     "multiSeason": 1882,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37555,
+    "observations": 37556,
     "players": 18215,
     "review": 108,
     "stintConflicts": 257,
@@ -762848,6 +762848,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://shcathletics.com/sports/mens-basketball/roster"
+            },
+            {
+              "jersey": "24",
+              "name": "A. Salazar",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,

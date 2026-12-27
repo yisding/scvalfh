@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "3d47062ef440c09e4db3a90d6a344d1eb83d94241d2b0baf41d10096a3eb3c89",
+  "contentHash": "93946505aa53212a1e94f4c56a7aac8f7655a44e38605315c65cb71b6b887d83",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -85,17 +85,17 @@
     "games": 1733,
     "leagueGames": 854,
     "mismatches": 7,
-    "pending": 8,
+    "pending": 9,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 50,
+    "agreements": 48,
     "backfilled": 0,
-    "compared": 89,
+    "compared": 87,
     "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-27T06:19:35.291Z",
+  "fetchedAt": "2026-12-27T15:11:54.341Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 46
+    "sblive": 45
   },
   "sources": [
     {
@@ -1412,11 +1412,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-12",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-14",
       "rowCount": 24,
       "status": "ok"
@@ -1488,7 +1483,7 @@
     },
     {
       "label": "sblive los-altos games",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -1498,7 +1493,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section basketball",
-      "rowCount": 539,
+      "rowCount": 540,
       "status": "ok"
     },
     {
@@ -1512,8 +1507,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-26",
-  "warnings": 19,
+  "today": "2026-12-27",
+  "warnings": 18,
   "window": {
     "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",
