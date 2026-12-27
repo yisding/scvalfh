@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T20:35:58.158Z",
+      "fetchedAt": "2026-12-27T21:08:06.385Z",
       "fields": [
         {
           "id": "field-1",
@@ -7437,7 +7437,10 @@
           },
           "number": "B5",
           "poolId": null,
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "sides": [
             {
               "label": "viper navy",
@@ -7458,7 +7461,7 @@
           ],
           "start": "2026-12-27T15:30:00",
           "startUtc": "2026-12-27T20:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -7472,7 +7475,10 @@
           },
           "number": "B6",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            0
+          ],
           "sides": [
             {
               "label": "UPRISE U16 Purple",
@@ -7493,7 +7499,7 @@
           ],
           "start": "2026-12-27T15:30:00",
           "startUtc": "2026-12-27T20:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7507,7 +7513,10 @@
           },
           "number": "B5",
           "poolId": null,
-          "score": null,
+          "score": [
+            5,
+            0
+          ],
           "sides": [
             {
               "label": "AlleyCats U19",
@@ -7528,7 +7537,7 @@
           ],
           "start": "2026-12-27T15:30:00",
           "startUtc": "2026-12-27T20:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7542,7 +7551,10 @@
           },
           "number": "B6",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "Total Dutch Orange",
@@ -7563,7 +7575,7 @@
           ],
           "start": "2026-12-27T15:30:00",
           "startUtc": "2026-12-27T20:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8470,7 +8482,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 8:33:51 PM",
+      "sourceVersion": "v6_12/27/2026 9:01:26 PM",
       "teams": [
         {
           "divisionKey": 1,
