@@ -5590,8 +5590,8 @@
               "teamIds": [
                 "h20261219200547066493557eff0674b",
                 "h20261219200547066716fbee6f3094e",
-                "h20261219200547066ea4281469b944b",
-                "h20261219200547066af780d591b3342"
+                "h20261219200547066af780d591b3342",
+                "h20261219200547066ea4281469b944b"
               ]
             },
             {
@@ -5627,8 +5627,8 @@
               "id": "h202612191954499434ad2c4a4479f4c-b",
               "name": "Pool B",
               "teamIds": [
-                "h20261219210649314629c27c8c6d340",
                 "h202612192106493143748c5f14f884a",
+                "h20261219210649314629c27c8c6d340",
                 "h2026121921064931455b241c49a8147",
                 "h2026121921064931401f81a966ce042"
               ]
@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-27T18:51:26.242Z",
+      "fetchedAt": "2026-12-27T19:09:10.174Z",
       "fields": [
         {
           "id": "field-1",
@@ -6934,7 +6934,10 @@
           "layout": null,
           "number": "P11",
           "poolId": "h202612191954499432e60ea98c80b43-e",
-          "score": null,
+          "score": [
+            0,
+            4
+          ],
           "sides": [
             {
               "label": "SYR U16",
@@ -6949,7 +6952,7 @@
           ],
           "start": "2026-12-27T13:30:00",
           "startUtc": "2026-12-27T18:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -6960,7 +6963,10 @@
           "layout": null,
           "number": "P12",
           "poolId": "h202612191954499432e60ea98c80b43-e",
-          "score": null,
+          "score": [
+            3,
+            3
+          ],
           "sides": [
             {
               "label": "UPRISE U16 Purple",
@@ -6975,7 +6981,7 @@
           ],
           "start": "2026-12-27T13:30:00",
           "startUtc": "2026-12-27T18:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -6986,7 +6992,10 @@
           "layout": null,
           "number": "P15",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
-          "score": null,
+          "score": [
+            0,
+            9
+          ],
           "sides": [
             {
               "label": "PA United Magenta",
@@ -7001,7 +7010,7 @@
           ],
           "start": "2026-12-27T13:30:00",
           "startUtc": "2026-12-27T18:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -7012,7 +7021,10 @@
           "layout": null,
           "number": "P16",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
-          "score": null,
+          "score": [
+            3,
+            3
+          ],
           "sides": [
             {
               "label": "Freedom HKY",
@@ -7027,7 +7039,7 @@
           ],
           "start": "2026-12-27T13:30:00",
           "startUtc": "2026-12-27T18:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8422,7 +8434,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/27/2026 6:35:45 PM",
+      "sourceVersion": "v6_12/27/2026 7:06:29 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8494,12 +8506,12 @@
           "name": "Horizon Fire",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 1,
+            "ga": 4,
             "gd": 0,
-            "gf": 1,
+            "gf": 4,
             "l": 0,
-            "pts": 1,
-            "t": 1,
+            "pts": 2,
+            "t": 2,
             "w": 0
           },
           "slug": "u16-horizon-fire"
@@ -8606,10 +8618,10 @@
           "name": "SYR U16",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 1,
-            "gd": 0,
+            "ga": 5,
+            "gd": -4,
             "gf": 1,
-            "l": 0,
+            "l": 1,
             "pts": 1,
             "t": 1,
             "w": 0
@@ -8670,12 +8682,12 @@
           "name": "UPRISE U16 Purple",
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
-            "ga": 3,
+            "ga": 6,
             "gd": -2,
-            "gf": 1,
+            "gf": 4,
             "l": 1,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-uprise-purple"
@@ -8783,12 +8795,12 @@
           "poolId": "h202612191954499432e60ea98c80b43-e",
           "record": {
             "ga": 1,
-            "gd": 2,
-            "gf": 3,
+            "gd": 6,
+            "gf": 7,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-wc-eagles-h"
         },
@@ -8815,12 +8827,12 @@
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
             "ga": 1,
-            "gd": 6,
-            "gf": 7,
+            "gd": 15,
+            "gf": 16,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u19-alleycats"
         },
@@ -8846,12 +8858,12 @@
           "name": "Freedom HKY",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 7,
+            "ga": 10,
             "gd": -6,
-            "gf": 1,
+            "gf": 4,
             "l": 1,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u19-freedom-hky"
@@ -8942,10 +8954,10 @@
           "name": "PA United Magenta",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 8,
-            "gd": -8,
+            "ga": 17,
+            "gd": -17,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -9054,12 +9066,12 @@
           "name": "UPRISE Gold",
           "poolId": "h202612191954499434ad2c4a4479f4c-b",
           "record": {
-            "ga": 0,
+            "ga": 3,
             "gd": 8,
-            "gf": 8,
+            "gf": 11,
             "l": 0,
-            "pts": 3,
-            "t": 0,
+            "pts": 4,
+            "t": 1,
             "w": 1
           },
           "slug": "u19-uprise-gold"
