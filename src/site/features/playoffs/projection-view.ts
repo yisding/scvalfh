@@ -169,11 +169,15 @@ export function buildDivisionProjection(
 
   const n = ladder.aqPlaces;
   if (n > 0 && autoRows.length > n) {
-    // Name only the level teams contesting the last automatic place, not the clear leaders above.
-    const level = autoRows.filter((r) => r.shared);
+    // Name only the level teams contesting the last automatic place, not the teams above it, level or alone: a group that
+    // runs past that place holds the next rung's status too.
+    const level = autoRows.filter((r) => r.statuses.length > 1);
+    // One berth is first place's, never "the league's only one": the SCCAL tournament decides a second.
     notes.push(
-      `${listWords((level.length > 1 ? level : autoRows).map((r) => r.team.name))} share the last of the ` +
-        `top ${numberWord(n)} places, and ${divisionLabel} has only ${numberWord(n)} automatic berths — ` +
+      `${listWords((level.length > 1 ? level : autoRows).map((r) => r.team.name))} share ` +
+        (n === 1
+          ? 'first place, and only one automatic berth goes with it — '
+          : `the last of the top ${numberWord(n)} places, and ${divisionLabel} has only ${numberWord(n)} automatic berths — `) +
         `${ladder.unresolved}, so this row order is not a ruling.`,
     );
   }

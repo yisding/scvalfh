@@ -1,8 +1,8 @@
 /**
  * The notes under a projection table (src/site/features/playoffs/projection-view.ts) on the ladders only the other
- * sports have: a play-in rung that covers several places (a league tournament).
- * The rows are the registry's teams at places the test sets, with the statuses the league's own ladder gives them
- * (src/domain/standings/ladder.ts playoffOutcomes).
+ * sports have: a play-in rung that covers several places (a league tournament) and a division whose champion alone
+ * qualifies. The rows are the registry's teams at places the test sets, with the statuses the league's own ladder gives
+ * them (src/domain/standings/ladder.ts playoffOutcomes).
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -70,5 +70,31 @@ describe('a play-in rung that covers several places: every team on it plays, so 
     it('leaves a tie inside the rung to the tied teams’ own note', () => {
       expect(project(division, division === 'psal-coastal' ? [2] : [1, 1, 2]).notes).toEqual([]);
     });
+  });
+});
+
+describe('a level last automatic place', () => {
+  it('names the teams level on it, not teams level above it (soccer Mt. Hamilton: two at 1st, two at 3rd)', async () => {
+    m = await loadSport('soccer');
+    const p = project('mt-hamilton', [2, 2]);
+    const [, , third, alsoThird] = p.rows.map((r) => r.team.name);
+    expect(p.autoRows).toHaveLength(4);
+    expect(p.notes).toEqual([
+      `${third} and ${alsoThird} share the last of the top three places, and Mt. Hamilton has only three automatic berths — ` +
+        'BVAL By-Laws §4.1d-h settle it with a playoff game or goal figures, then a coin flip, so this row order is not a ruling.',
+    ]);
+  });
+
+  // The berth is first place's, not the league's: the SCCAL has a second, which its tournament decides.
+  it.each([
+    ['soccer', 'ocean', 'PAL Soccer Bylaws §9.1.4-9.1.5 settle it on CCS power points, then a coin flip'],
+    ['basketball', 'sccal', 'the SCCAL’s Automatic Qualifiers policy settles it by a coin toss or a drawing'],
+  ] as const)('is first place where only the champion qualifies (%s %s)', async (sport, division, unresolved) => {
+    m = await loadSport(sport);
+    const p = project(division, [2]);
+    const [first, alsoFirst] = p.rows.map((r) => r.team.name);
+    expect(p.notes).toEqual([
+      `${first} and ${alsoFirst} share first place, and only one automatic berth goes with it — ${unresolved}, so this row order is not a ruling.`,
+    ]);
   });
 });
