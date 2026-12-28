@@ -320,7 +320,8 @@ export function resolveGroup(
  * A tied group as far as the stages BEFORE 'record-vs-placed' settle it (SCVAL basketball: head-to-head), in
  * order, a part still level as one cluster. It is what a higher tie's walk may read of a lower tie before
  * that lower tie is resolved itself: those stages read nothing outside the group, so the order they give is
- * the order the table will show, and whatever they leave level is treated as level (never guessed).
+ * the order the table will show, and whatever they leave level is treated as level (never guessed). That holds under
+ * partition-restart, where a part never leaves its place; `settledBeforeSeeding` (seed-one.ts) is the other leagues'.
  * Resolved on a scratch context, so nothing here reaches a note or a place.
  */
 export function settledBeforeWalk(group: readonly TeamId[], chain: readonly TiebreakStage[], ctx: DivisionCtx): TeamId[][] {

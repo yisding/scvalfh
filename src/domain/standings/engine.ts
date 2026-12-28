@@ -35,7 +35,7 @@ import { compareToReported } from './cross-check';
 import { playoffStatusFor } from './ladder';
 import { accumulate, divisionGames, emptyTally, toComputed } from './records';
 import type { Tally } from './records';
-import { seedOne } from './seed-one';
+import { seedOne, settledBeforeSeeding } from './seed-one';
 import { HALT, nameOf, resolveGroup, settledBeforeWalk } from './tiebreak';
 import type { DivisionCtx, Stop } from './tiebreak';
 
@@ -153,10 +153,11 @@ function computeDivision(
       return;
     }
     const above = resolved.slice(0, i).flatMap((r) => (r ?? []).flat());
-    // 'record-vs-placed' reads every lower bucket, a bucket not settled yet as one level cluster; the other
+    // 'record-vs-placed' reads every lower bucket, one not resolved yet only as far as its order is certain; the other
     // place-relative stages read only the lower places already settled.
+    const settled = rules.multiTeam === 'partition-restart' ? settledBeforeWalk : settledBeforeSeeding;
     const below = chain.includes('record-vs-placed')
-      ? buckets.slice(i + 1).flatMap((b, k) => resolved[i + 1 + k] ?? settledBeforeWalk(b.group, b.chain, ctx))
+      ? buckets.slice(i + 1).flatMap((b, k) => resolved[i + 1 + k] ?? settled(b.group, b.chain, ctx))
       : ctx.placedBelowOf(i);
     if (rules.multiTeam === 'partition-restart') {
       resolved[i] = resolveGroup(group, chain, above, below, ctx);

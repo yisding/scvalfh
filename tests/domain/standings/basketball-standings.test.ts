@@ -341,6 +341,57 @@ describe('basketball: BVAL seeds one team at a time (By-Laws §10.3)', () => {
     expect(row(rows, 'leigh').tiebreak.shared).toBe(true);
     expect(row(rows, 'leigh').tiebreak.note).toMatch(/not separable yet, because the tied teams have not all played the opponents/);
   });
+
+  it('when a step narrows a tie to two teams, their walk reads the tie-mates left behind first', () => {
+    // The De Anza case above, seeded one team at a time: head-to-head leaves Andrew Hill and Del Mar ahead of Gunderson
+    // and James Lick. They split and are level against Mt. Pleasant, so the next opponent down is Gunderson (Andrew
+    // Hill 2-0, Del Mar 1-1), not sixth-place Yerba Buena, which beat Andrew Hill and lost to Del Mar. The other three
+    // then start again, and head-to-head brings Gunderson out before Del Mar.
+    const [ah, dm, gu, jl, mp, sj, yb] = ['andrew-hill', 'del-mar', 'gunderson', 'james-lick', 'mt-pleasant', 'san-jose', 'yerba-buena'];
+    const rows = table([
+      win(ah, dm), win(dm, ah),
+      win(ah, gu), win(ah, gu), win(jl, ah),
+      win(dm, gu), win(gu, dm), win(dm, jl),
+      win(gu, jl), win(gu, jl),
+      win(mp, ah), win(mp, dm), win(jl, sj), win(jl, sj),
+      win(ah, sj), win(sj, dm), win(yb, ah), win(dm, yb), win(mp, yb),
+    ], 'west-valley');
+    expect([ah, gu, dm, jl].map((slug) => row(rows, slug).computed.place)).toEqual([2, 3, 4, 5]);
+    expect(row(rows, ah).tiebreak.resolvedBy).toBe('record-vs-placed');
+  });
+
+  // Christopher and Leigh split and are level for 1st over a three-team tie of Pioneer, Westmont and Willow Glen.
+  const [CH, LE, PI, WE, WG, ST] = ['christopher', 'leigh', 'pioneer', 'westmont', 'willow-glen', 'santa-teresa'];
+
+  it('a lower tie is read only as far as its own seeding is certain', () => {
+    // Pioneer leads the lower tie on head-to-head. Westmont won one of three in it and Willow Glen one of four, but the
+    // two split, so once Pioneer is out nothing before their own walk orders them. Christopher beat Westmont and lost to
+    // Willow Glen, Leigh the reverse: neither result may decide 1st.
+    const rows = table([
+      win(CH, LE), win(LE, CH),
+      win(CH, PI), win(CH, PI), win(LE, PI), win(LE, PI),
+      win(CH, WE), win(WG, CH), win(WE, LE), win(LE, WG),
+      win(PI, WG), win(PI, WG), win(PI, WE), win(WG, WE), win(WE, WG),
+      win(WG, ST), win(WE, ST), win(ST, WE),
+    ], 'mt-hamilton');
+    for (const slug of [PI, WE, WG]) expect(row(rows, slug).computed.winPct, slug).toBeCloseTo(3 / 7);
+    expect([CH, LE, PI, WE, WG].map((slug) => row(rows, slug).computed.place)).toEqual([1, 1, 3, 4, 4]);
+    expect(row(rows, CH).tiebreak.note).toMatch(/fared differently against teams that are themselves tied/);
+  });
+
+  it('a team beaten by both of an unsettled pair is certain to be below them, so the walk reads it', () => {
+    // Pioneer and Westmont split and each beat Willow Glen. Christopher and Leigh are level against the pair, and only
+    // Christopher beat Willow Glen.
+    const rows = table([
+      win(CH, LE), win(LE, CH),
+      win(CH, PI), win(LE, PI), win(CH, WE), win(LE, WE), win(CH, WG), win(WG, LE),
+      win(PI, WE), win(WE, PI), win(PI, WG), win(WE, WG),
+      win(ST, CH), win(LE, ST), win(WG, ST),
+    ], 'mt-hamilton');
+    for (const slug of [PI, WE, WG]) expect(row(rows, slug).computed.winPct, slug).toBe(0.4);
+    expect([CH, LE, PI, WE, WG].map((slug) => row(rows, slug).computed.place)).toEqual([1, 2, 3, 3, 5]);
+    expect(row(rows, CH).tiebreak.resolvedBy).toBe('record-vs-placed');
+  });
 });
 
 /** The CCS basketball calendar's ten events (cifccs.org/calendar/Basketball?print=ical, read 2026-11-10). */
