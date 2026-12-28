@@ -372,7 +372,7 @@
         {
           "rank": 3,
           "club": "mayhem",
-          "name": "Main Line (Mayhem)",
+          "name": "Mayhem (Main Line Field Hockey Club)",
           "state": "PA",
           "rating": 6.42,
           "effect": 2.66,
@@ -498,7 +498,7 @@
         {
           "rank": 4,
           "club": "gateway",
-          "name": "Gateway FH",
+          "name": "Gateway Field Hockey",
           "state": "MO",
           "rating": 6.19,
           "effect": 1.56,
@@ -616,7 +616,7 @@
         {
           "rank": 5,
           "club": "agh",
-          "name": "AGH Field Hockey Club",
+          "name": "AGH Field Hockey",
           "state": "CT",
           "rating": 5.73,
           "effect": 0.71,
@@ -758,7 +758,7 @@
         {
           "rank": 6,
           "club": "warhawks",
-          "name": "Warhawks",
+          "name": "Warhawks Field Hockey Club",
           "state": "MD",
           "rating": 5.45,
           "effect": 2.04,
@@ -1126,7 +1126,7 @@
         {
           "rank": 9,
           "club": "focus",
-          "name": "Focus FH",
+          "name": "Focus Field Hockey",
           "state": "VA",
           "rating": 4.65,
           "effect": 1.7,
@@ -1347,7 +1347,7 @@
         {
           "rank": 11,
           "club": "uprise",
-          "name": "UPRISE",
+          "name": "UPRISE FHC",
           "state": "NJ",
           "rating": 4.42,
           "effect": 2.07,
@@ -1449,7 +1449,7 @@
         {
           "rank": 12,
           "club": "nj-grit",
-          "name": "NJ Grit FHC",
+          "name": "NJ GRIT Field Hockey Club",
           "state": "NJ",
           "rating": 4.39,
           "effect": 0.72,
@@ -1535,7 +1535,7 @@
         {
           "rank": 13,
           "club": "bull-city",
-          "name": "Bull City",
+          "name": "Bull City Field Hockey",
           "state": "NC",
           "rating": 4.33,
           "effect": 2.82,
@@ -1624,7 +1624,7 @@
         {
           "rank": 14,
           "club": "north-east-elite",
-          "name": "North East Elite",
+          "name": "NorthEast Elite Field Hockey Club",
           "state": "NH",
           "rating": 4.32,
           "effect": 0.78,
@@ -1799,7 +1799,7 @@
         {
           "rank": 15,
           "club": "fer-de-lance",
-          "name": "Fer De Lance FHC",
+          "name": "Fer De Lance Field Hockey",
           "state": "MI",
           "rating": 4.27,
           "effect": 0.29,
@@ -2041,7 +2041,7 @@
         {
           "rank": 17,
           "club": "horizon",
-          "name": "Horizon",
+          "name": "Horizon Field Hockey Club",
           "state": "PA",
           "rating": 4.04,
           "effect": 1.3,
@@ -2427,7 +2427,7 @@
         {
           "rank": 20,
           "club": "windy-city",
-          "name": "Windy City",
+          "name": "Windy City Field Hockey",
           "state": "IL",
           "rating": 3.63,
           "effect": 1.5,
@@ -2529,7 +2529,7 @@
         {
           "rank": 21,
           "club": "xcalibur",
-          "name": "Xcalibur FHC",
+          "name": "X-Calibur FHC",
           "state": "PA",
           "rating": 3.62,
           "effect": 1.1,
@@ -2631,7 +2631,7 @@
         {
           "rank": 22,
           "club": "blue-star",
-          "name": "Blue Star",
+          "name": "Blue Star Field Hockey",
           "state": "NJ",
           "rating": 3.62,
           "effect": 0.24,
@@ -2744,7 +2744,7 @@
         {
           "rank": 23,
           "club": "alley-cats",
-          "name": "Alley Cats",
+          "name": "AlleyCats Field Hockey Club",
           "state": "PA",
           "rating": 3.55,
           "effect": 1.69,
@@ -2800,7 +2800,7 @@
         {
           "rank": 24,
           "club": "h2o",
-          "name": "H2O",
+          "name": "H2O Field Hockey",
           "state": "MD",
           "rating": 3.32,
           "effect": 2.05,
@@ -3151,7 +3151,7 @@
         {
           "rank": 28,
           "club": "viper",
-          "name": "Viper",
+          "name": "Viper Field Hockey",
           "state": "PA",
           "rating": 2.93,
           "effect": 1.81,
@@ -3207,7 +3207,7 @@
         {
           "rank": 29,
           "club": "aim-fh",
-          "name": "Aim FH",
+          "name": "Aim Field Hockey",
           "state": "MO",
           "rating": 2.93,
           "effect": 0.61,
@@ -3406,7 +3406,7 @@
         {
           "rank": 31,
           "club": "ct-elite",
-          "name": "CT Elite",
+          "name": "CT Elite Field Hockey",
           "state": "CT",
           "rating": 2.56,
           "effect": 0.7,
@@ -3943,7 +3943,7 @@
         {
           "rank": 37,
           "club": "fh-life",
-          "name": "FH Life",
+          "name": "Field Hockey Life",
           "state": "OH",
           "rating": 2.33,
           "effect": -1.28,
@@ -4151,7 +4151,7 @@
         {
           "rank": 39,
           "club": "wizards",
-          "name": "Wizards FHC",
+          "name": "Wizards Field Hockey",
           "state": "MA",
           "rating": 2.18,
           "effect": 0.6,
@@ -4274,7 +4274,7 @@
         {
           "rank": 40,
           "club": "pinnacle",
-          "name": "Pinnacle FH",
+          "name": "Pinnacle Field Hockey",
           "state": "MI",
           "rating": 2.1,
           "effect": 0.47,
@@ -4379,7 +4379,7 @@
         {
           "rank": 41,
           "club": "krossfire",
-          "name": "Krossfire",
+          "name": "Krossfire FHC",
           "state": "NJ",
           "rating": 2.1,
           "effect": 0.74,
@@ -4463,7 +4463,7 @@
         {
           "rank": 42,
           "club": "new-heights",
-          "name": "New Heights",
+          "name": "New Heights Field Hockey",
           "state": "NJ",
           "rating": 2.06,
           "effect": 0.29,
@@ -4557,7 +4557,7 @@
         {
           "rank": 43,
           "club": "hudson-valley",
-          "name": "Hudson Valley",
+          "name": "Hudson Valley Field Hockey Club",
           "state": "NY",
           "rating": 2.04,
           "effect": 1.21,
@@ -4605,7 +4605,7 @@
         {
           "rank": 44,
           "club": "ppa",
-          "name": "PPA",
+          "name": "Phoenix Performance Academy",
           "state": "PA",
           "rating": 2,
           "effect": 0.41,
@@ -4708,7 +4708,7 @@
         {
           "rank": 46,
           "club": "htc-fhc",
-          "name": "HTC FHC",
+          "name": "HTC Field Hockey",
           "state": "CT",
           "rating": 1.86,
           "effect": 1.19,
@@ -4979,7 +4979,7 @@
         {
           "rank": 49,
           "club": "centercourt",
-          "name": "Centercourt FHC",
+          "name": "Centercourt Field Hockey",
           "state": "NJ",
           "rating": 1.64,
           "effect": -0.51,
@@ -5254,7 +5254,7 @@
         {
           "rank": 53,
           "club": "high-styx",
-          "name": "High Styx",
+          "name": "High Styx Field Hockey",
           "state": "PA",
           "rating": 1.56,
           "effect": 0.68,
@@ -5419,7 +5419,7 @@
         {
           "rank": 55,
           "club": "lone-star",
-          "name": "Lone Star FHC",
+          "name": "Lonestar FHC",
           "state": "TX",
           "rating": 1.44,
           "effect": 0.19,
@@ -5488,7 +5488,7 @@
         {
           "rank": 56,
           "club": "fhcc",
-          "name": "Field Hockey Club of Connecticut (FHCC)",
+          "name": "Field Hockey Club of Connecticut",
           "state": "CT",
           "rating": 1.42,
           "effect": 0.25,
@@ -5622,7 +5622,7 @@
         {
           "rank": 58,
           "club": "wcufha",
-          "name": "Worcester County United (WCUFHA)",
+          "name": "Worcester County United",
           "state": "MA",
           "rating": 1.24,
           "effect": -0.33,
@@ -5814,7 +5814,7 @@
         {
           "rank": 60,
           "club": "majestx",
-          "name": "Majestx",
+          "name": "Majestx Field Hockey",
           "state": "MD",
           "rating": 1.17,
           "effect": 0.85,
@@ -5862,7 +5862,7 @@
         {
           "rank": 61,
           "club": "jersey-intensity",
-          "name": "Jersey Intensity",
+          "name": "Jersey Intensity Field Hockey",
           "state": "NJ",
           "rating": 1.09,
           "effect": 1.3,
@@ -6022,7 +6022,7 @@
         {
           "rank": 64,
           "club": "central-penn",
-          "name": "Central Penn Field Hockey (CPFH)",
+          "name": "Central Penn Field Hockey Club",
           "state": "PA",
           "rating": 0.96,
           "effect": 0.36,
@@ -6342,7 +6342,7 @@
         {
           "rank": 68,
           "club": "cny",
-          "name": "CNY",
+          "name": "CNY Field Hockey",
           "state": "NY",
           "rating": 0.91,
           "effect": 0.66,
@@ -6547,7 +6547,7 @@
         {
           "rank": 71,
           "club": "ava-magic",
-          "name": "AVA Magic",
+          "name": "AVA Magic Field Hockey Club",
           "state": "VA",
           "rating": 0.83,
           "effect": 0.27,
@@ -6608,7 +6608,7 @@
         {
           "rank": 72,
           "club": "raiders",
-          "name": "Raiders FH",
+          "name": "Raiders Field Hockey",
           "state": "NJ",
           "rating": 0.82,
           "effect": 0.06,
@@ -6667,7 +6667,7 @@
         {
           "rank": 73,
           "club": "stateline",
-          "name": "Stateline",
+          "name": "Stateline Field Hockey",
           "state": "PA",
           "rating": 0.79,
           "effect": 0.53,
@@ -6864,7 +6864,7 @@
         {
           "rank": 76,
           "club": "blue-lions",
-          "name": "Blue Lions",
+          "name": "Blue Lions Field Hockey Club",
           "state": "PA",
           "rating": 0.67,
           "effect": 0.34,
@@ -6970,7 +6970,7 @@
         {
           "rank": 78,
           "club": "elite-h",
-          "name": "Elite H",
+          "name": "Elite H Field Hockey",
           "state": "NY",
           "rating": 0.65,
           "effect": 0.47,
@@ -7173,7 +7173,7 @@
         {
           "rank": 81,
           "club": "adk",
-          "name": "ADK",
+          "name": "ADK Field Hockey",
           "state": "NY",
           "rating": 0.39,
           "effect": 0.35,
@@ -7444,7 +7444,7 @@
         {
           "rank": 85,
           "club": "sistas-with-stix",
-          "name": "Sistas with Stix",
+          "name": "Sistas With Stix",
           "state": "NJ",
           "rating": 0.27,
           "effect": -0.48,
@@ -7548,7 +7548,7 @@
         {
           "rank": 87,
           "club": "colorado-bears",
-          "name": "Colorado Bears",
+          "name": "Colorado Bears Field Hockey Club",
           "state": "CO",
           "rating": 0.19,
           "effect": 0.29,
@@ -7647,7 +7647,7 @@
         {
           "rank": 89,
           "club": "mid-jersey-knights",
-          "name": "Mid-Jersey Knights",
+          "name": "Mid-Jersey Knights FHC",
           "state": "NJ",
           "rating": 0.09,
           "effect": 0.09,
@@ -7853,7 +7853,7 @@
         {
           "rank": 92,
           "club": "brave",
-          "name": "BRAVE FHC",
+          "name": "BRAVE Field Hockey Club",
           "state": "PA",
           "rating": 0,
           "effect": 0.13,
@@ -7893,7 +7893,7 @@
         {
           "rank": 93,
           "club": "st-james",
-          "name": "St James FHC",
+          "name": "The St. James Field Hockey",
           "state": "VA",
           "rating": -0.02,
           "effect": -0.4,
@@ -7951,7 +7951,7 @@
         {
           "rank": 94,
           "club": "empower-fha",
-          "name": "Empower FHA",
+          "name": "Empower Field Hockey",
           "state": "DE",
           "rating": -0.03,
           "effect": 0.29,
@@ -8002,7 +8002,7 @@
         {
           "rank": 95,
           "club": "maryland-legacy",
-          "name": "Maryland Legacy",
+          "name": "Maryland Legacy Field Hockey",
           "state": "MD",
           "rating": -0.04,
           "effect": -0.78,
@@ -8077,7 +8077,7 @@
         {
           "rank": 96,
           "club": "dmv-prime",
-          "name": "DMV Prime",
+          "name": "DMV Prime Field Hockey",
           "state": "MD",
           "rating": -0.04,
           "effect": -1.34,
@@ -8193,7 +8193,7 @@
         {
           "rank": 98,
           "club": "htc-ca",
-          "name": "HTC-CA",
+          "name": "HTC CA",
           "state": "CA",
           "rating": -0.07,
           "effect": -0.32,
@@ -8231,7 +8231,7 @@
         {
           "rank": 99,
           "club": "beastie",
-          "name": "Beastie Elite",
+          "name": "Beastie Hockey Club",
           "state": "MD",
           "rating": -0.08,
           "effect": -0.08,
@@ -8502,7 +8502,7 @@
         {
           "rank": 104,
           "club": "stealth",
-          "name": "Stealth FH",
+          "name": "Stealth Field Hockey",
           "state": "KY",
           "rating": -0.15,
           "effect": -0.07,
@@ -8542,7 +8542,7 @@
         {
           "rank": 105,
           "club": "marojoka",
-          "name": "Marojoka HC",
+          "name": "Marojoka Field Hockey",
           "state": "PA",
           "rating": -0.18,
           "effect": -0.56,
@@ -8590,7 +8590,7 @@
         {
           "rank": 106,
           "club": "atlanta-fhc",
-          "name": "Atlanta Field Hockey Club",
+          "name": "Atlanta FHC",
           "state": "GA",
           "rating": -0.19,
           "effect": 0.01,
@@ -8667,7 +8667,7 @@
         {
           "rank": 108,
           "club": "powerhouse",
-          "name": "PowerHouse",
+          "name": "PowerHouse Field Hockey",
           "state": "PA",
           "rating": -0.24,
           "effect": -0.33,
@@ -8812,7 +8812,7 @@
         {
           "rank": 109,
           "club": "syr",
-          "name": "SYRindoorFH",
+          "name": "SYR Field Hockey",
           "state": "NY",
           "rating": -0.25,
           "effect": 0.07,
@@ -8899,7 +8899,7 @@
         {
           "rank": 111,
           "club": "florida-united",
-          "name": "Florida United Field Hockey",
+          "name": "Florida United",
           "state": "FL",
           "rating": -0.29,
           "effect": 0.7,
@@ -8984,7 +8984,7 @@
         {
           "rank": 112,
           "club": "infinity-sports",
-          "name": "Infinity Sports",
+          "name": "Infinity",
           "state": "CA",
           "rating": -0.33,
           "effect": -0.33,
@@ -9101,7 +9101,7 @@
         {
           "rank": 114,
           "club": "omega",
-          "name": "Omega",
+          "name": "Omega Field Hockey Club",
           "state": "NJ",
           "rating": -0.41,
           "effect": -0.24,
@@ -9321,7 +9321,7 @@
         {
           "rank": 119,
           "club": "total-dutch",
-          "name": "Total Dutch",
+          "name": "Total Dutch Field Hockey",
           "state": "NJ",
           "rating": -0.56,
           "effect": -0.12,
@@ -9372,7 +9372,7 @@
         {
           "rank": 120,
           "club": "st-storm",
-          "name": "ST Storm",
+          "name": "Southern Tier Storm",
           "state": "NY",
           "rating": -0.61,
           "effect": -0.61,
@@ -9487,7 +9487,7 @@
         {
           "rank": 123,
           "club": "san-jose-fly",
-          "name": "San Jose Fly",
+          "name": "Fly FHC",
           "state": "CA",
           "rating": -0.67,
           "effect": -0.67,
@@ -9534,7 +9534,7 @@
         {
           "rank": 124,
           "club": "albion",
-          "name": "Albion Field Hockey Club",
+          "name": "Albion FHC",
           "state": "TX",
           "rating": -0.7,
           "effect": -0.7,
@@ -9619,7 +9619,7 @@
         {
           "rank": 126,
           "club": "meerkats",
-          "name": "Meerkats",
+          "name": "Meerkats Field Hockey",
           "state": "FL",
           "rating": -0.81,
           "effect": -0.81,
@@ -9827,7 +9827,7 @@
         {
           "rank": 131,
           "club": "sf-hawks",
-          "name": "San Francisco Hawks",
+          "name": "SF Hawks",
           "state": "CA",
           "rating": -0.96,
           "effect": -0.78,
@@ -9887,7 +9887,7 @@
         {
           "rank": 132,
           "club": "red-knots",
-          "name": "South Jersey Red Knots FHC",
+          "name": "South Jersey Red Knots",
           "state": "NJ",
           "rating": -1.01,
           "effect": -1.01,
@@ -9964,7 +9964,7 @@
         {
           "rank": 134,
           "club": "surf-and-sand",
-          "name": "Surf & Sand FHC",
+          "name": "Surf & Sand Field Hockey",
           "state": "NJ",
           "rating": -1.07,
           "effect": -1.07,
@@ -10020,7 +10020,7 @@
         {
           "rank": 135,
           "club": "hymax",
-          "name": "Hymax Field Hockey Club",
+          "name": "Hymax Field Hockey",
           "state": "MD",
           "rating": -1.17,
           "effect": -0.79,
@@ -10085,7 +10085,7 @@
         {
           "rank": 136,
           "club": "oranje",
-          "name": "Oranje",
+          "name": "Oranje Field Hockey",
           "state": "DE",
           "rating": -1.26,
           "effect": -0.89,
@@ -10133,7 +10133,7 @@
         {
           "rank": 137,
           "club": "recon",
-          "name": "Recon",
+          "name": "RECON Field Hockey",
           "state": "MD",
           "rating": -1.31,
           "effect": -0.89,
@@ -10173,7 +10173,7 @@
         {
           "rank": 138,
           "club": "tgt",
-          "name": "TGT",
+          "name": "Team Golden Triangle",
           "state": "PA",
           "rating": -1.37,
           "effect": -1.26,
@@ -10250,7 +10250,7 @@
         {
           "rank": 140,
           "club": "new-england-stars",
-          "name": "New England Stars Field Hockey",
+          "name": "New England Stars Field Hockey Club",
           "state": "MA",
           "rating": -1.44,
           "effect": -1.26,
@@ -10399,7 +10399,7 @@
         {
           "rank": 143,
           "club": "koa-sports",
-          "name": "KOA Sports",
+          "name": "Koa Sports",
           "state": "MD",
           "rating": -1.45,
           "effect": -2.11,
@@ -10468,7 +10468,7 @@
         {
           "rank": 144,
           "club": "delta",
-          "name": "DELTA",
+          "name": "DELTA Field Hockey",
           "state": "CT",
           "rating": -1.5,
           "effect": -1.11,
@@ -10540,7 +10540,7 @@
         {
           "rank": 146,
           "club": "evolution",
-          "name": "Evolution",
+          "name": "Evolution FHC",
           "state": "MA",
           "rating": -1.75,
           "effect": -0.68,
@@ -10580,7 +10580,7 @@
         {
           "rank": 147,
           "club": "typhoon-elite",
-          "name": "Typhoon Elite",
+          "name": "Typhoon Elite FHC",
           "state": "VA",
           "rating": -1.82,
           "effect": -0.84,
@@ -10735,7 +10735,7 @@
         {
           "rank": 150,
           "club": "cowtown",
-          "name": "Cowtown FHC",
+          "name": "Cowtown Field Hockey",
           "state": "TX",
           "rating": -2.33,
           "effect": -2.33,
@@ -10846,7 +10846,7 @@
         {
           "rank": 152,
           "club": "seacoast-united",
-          "name": "Seacoast United",
+          "name": "Seacoast Field Hockey",
           "state": "NH",
           "rating": -3.33,
           "effect": -2.3,
@@ -10907,7 +10907,7 @@
       "unranked": [
         {
           "club": "cfhc",
-          "name": "CFHC",
+          "name": "Cleveland Field Hockey Club - Storm",
           "state": "OH",
           "why": "few-games",
           "games": 0,
@@ -10927,7 +10927,7 @@
         },
         {
           "club": "dynasty",
-          "name": "Dynasty FHC",
+          "name": "Dynasty Field Hockey",
           "state": "NY",
           "why": "few-games",
           "games": 0,
@@ -10937,7 +10937,7 @@
         },
         {
           "club": "firestyx",
-          "name": "Firestyx",
+          "name": "FireStyx",
           "state": "PA",
           "why": "few-games",
           "games": 0,
@@ -10947,7 +10947,7 @@
         },
         {
           "club": "high-voltage",
-          "name": "High Voltage",
+          "name": "High Voltage Field Hockey Club",
           "state": "VA",
           "why": "few-games",
           "games": 0,
@@ -11363,7 +11363,7 @@
         {
           "rank": 3,
           "club": "agh",
-          "name": "AGH Field Hockey Club",
+          "name": "AGH Field Hockey",
           "state": "CT",
           "rating": 7.1,
           "effect": 1.8,
@@ -11882,7 +11882,7 @@
         {
           "rank": 6,
           "club": "mayhem",
-          "name": "Main Line (Mayhem)",
+          "name": "Mayhem (Main Line Field Hockey Club)",
           "state": "PA",
           "rating": 6.09,
           "effect": 2.29,
@@ -12281,7 +12281,7 @@
         {
           "rank": 8,
           "club": "new-heights",
-          "name": "New Heights",
+          "name": "New Heights Field Hockey",
           "state": "NJ",
           "rating": 5.28,
           "effect": 1.07,
@@ -12418,7 +12418,7 @@
         {
           "rank": 9,
           "club": "central-penn",
-          "name": "Central Penn Field Hockey (CPFH)",
+          "name": "Central Penn Field Hockey Club",
           "state": "PA",
           "rating": 5.24,
           "effect": 1.25,
@@ -12901,7 +12901,7 @@
         {
           "rank": 12,
           "club": "windy-city",
-          "name": "Windy City",
+          "name": "Windy City Field Hockey",
           "state": "IL",
           "rating": 4.92,
           "effect": 1.52,
@@ -13037,7 +13037,7 @@
         {
           "rank": 13,
           "club": "xcalibur",
-          "name": "Xcalibur FHC",
+          "name": "X-Calibur FHC",
           "state": "PA",
           "rating": 4.88,
           "effect": 1.94,
@@ -13175,7 +13175,7 @@
         {
           "rank": 14,
           "club": "warhawks",
-          "name": "Warhawks",
+          "name": "Warhawks Field Hockey Club",
           "state": "MD",
           "rating": 4.75,
           "effect": 2.41,
@@ -13657,7 +13657,7 @@
         {
           "rank": 17,
           "club": "focus",
-          "name": "Focus FH",
+          "name": "Focus Field Hockey",
           "state": "VA",
           "rating": 4.64,
           "effect": 1.46,
@@ -13980,7 +13980,7 @@
         {
           "rank": 19,
           "club": "ct-elite",
-          "name": "CT Elite",
+          "name": "CT Elite Field Hockey",
           "state": "CT",
           "rating": 4.42,
           "effect": 1.74,
@@ -14392,7 +14392,7 @@
         {
           "rank": 22,
           "club": "powerhouse",
-          "name": "PowerHouse",
+          "name": "PowerHouse Field Hockey",
           "state": "PA",
           "rating": 4.03,
           "effect": 0.76,
@@ -14605,7 +14605,7 @@
         {
           "rank": 23,
           "club": "uprise",
-          "name": "UPRISE",
+          "name": "UPRISE FHC",
           "state": "NJ",
           "rating": 3.98,
           "effect": 2.13,
@@ -14853,7 +14853,7 @@
         {
           "rank": 25,
           "club": "aim-fh",
-          "name": "Aim FH",
+          "name": "Aim Field Hockey",
           "state": "MO",
           "rating": 3.89,
           "effect": 1.33,
@@ -14973,7 +14973,7 @@
         {
           "rank": 26,
           "club": "florida-united",
-          "name": "Florida United Field Hockey",
+          "name": "Florida United",
           "state": "FL",
           "rating": 3.86,
           "effect": 1.47,
@@ -15068,7 +15068,7 @@
         {
           "rank": 27,
           "club": "bull-city",
-          "name": "Bull City",
+          "name": "Bull City Field Hockey",
           "state": "NC",
           "rating": 3.85,
           "effect": 1.75,
@@ -15181,7 +15181,7 @@
         {
           "rank": 28,
           "club": "pinnacle",
-          "name": "Pinnacle FH",
+          "name": "Pinnacle Field Hockey",
           "state": "MI",
           "rating": 3.68,
           "effect": 1,
@@ -15318,7 +15318,7 @@
         {
           "rank": 29,
           "club": "north-east-elite",
-          "name": "North East Elite",
+          "name": "NorthEast Elite Field Hockey Club",
           "state": "NH",
           "rating": 3.67,
           "effect": 0.84,
@@ -15762,7 +15762,7 @@
         {
           "rank": 32,
           "club": "alley-cats",
-          "name": "Alley Cats",
+          "name": "AlleyCats Field Hockey Club",
           "state": "PA",
           "rating": 3.5,
           "effect": 2.08,
@@ -16029,7 +16029,7 @@
         {
           "rank": 34,
           "club": "h2o",
-          "name": "H2O",
+          "name": "H2O Field Hockey",
           "state": "MD",
           "rating": 3.24,
           "effect": 1.79,
@@ -16652,7 +16652,7 @@
         {
           "rank": 39,
           "club": "viper",
-          "name": "Viper",
+          "name": "Viper Field Hockey",
           "state": "PA",
           "rating": 2.88,
           "effect": 1.51,
@@ -16738,7 +16738,7 @@
         {
           "rank": 40,
           "club": "rush-devils",
-          "name": "Rush Devils",
+          "name": "RUSH Devils",
           "state": "CA",
           "rating": 2.83,
           "effect": 1.53,
@@ -16783,7 +16783,7 @@
         {
           "rank": 41,
           "club": "wizards",
-          "name": "Wizards FHC",
+          "name": "Wizards Field Hockey",
           "state": "MA",
           "rating": 2.82,
           "effect": 0.4,
@@ -16897,7 +16897,7 @@
         {
           "rank": 42,
           "club": "gateway",
-          "name": "Gateway FH",
+          "name": "Gateway Field Hockey",
           "state": "MO",
           "rating": 2.76,
           "effect": 0.84,
@@ -17014,7 +17014,7 @@
         {
           "rank": 43,
           "club": "nj-grit",
-          "name": "NJ Grit FHC",
+          "name": "NJ GRIT Field Hockey Club",
           "state": "NJ",
           "rating": 2.74,
           "effect": 1.12,
@@ -17118,7 +17118,7 @@
         {
           "rank": 44,
           "club": "fer-de-lance",
-          "name": "Fer De Lance FHC",
+          "name": "Fer De Lance Field Hockey",
           "state": "MI",
           "rating": 2.69,
           "effect": 0.51,
@@ -17229,7 +17229,7 @@
         {
           "rank": 45,
           "club": "horizon",
-          "name": "Horizon",
+          "name": "Horizon Field Hockey Club",
           "state": "PA",
           "rating": 2.69,
           "effect": 0.92,
@@ -17375,7 +17375,7 @@
         {
           "rank": 46,
           "club": "centercourt",
-          "name": "Centercourt FHC",
+          "name": "Centercourt Field Hockey",
           "state": "NJ",
           "rating": 2.56,
           "effect": 0.51,
@@ -17571,7 +17571,7 @@
         {
           "rank": 48,
           "club": "fhcc",
-          "name": "Field Hockey Club of Connecticut (FHCC)",
+          "name": "Field Hockey Club of Connecticut",
           "state": "CT",
           "rating": 2.45,
           "effect": 0.64,
@@ -17649,7 +17649,7 @@
         {
           "rank": 49,
           "club": "lone-star",
-          "name": "Lone Star FHC",
+          "name": "Lonestar FHC",
           "state": "TX",
           "rating": 2.33,
           "effect": 0.57,
@@ -17795,7 +17795,7 @@
         {
           "rank": 51,
           "club": "adk",
-          "name": "ADK",
+          "name": "ADK Field Hockey",
           "state": "NY",
           "rating": 2.21,
           "effect": 1.73,
@@ -17939,7 +17939,7 @@
         {
           "rank": 53,
           "club": "ppa",
-          "name": "PPA",
+          "name": "Phoenix Performance Academy",
           "state": "PA",
           "rating": 2.08,
           "effect": 0.77,
@@ -18060,7 +18060,7 @@
         {
           "rank": 54,
           "club": "fh-life",
-          "name": "FH Life",
+          "name": "Field Hockey Life",
           "state": "OH",
           "rating": 2.02,
           "effect": -0.52,
@@ -18187,7 +18187,7 @@
         {
           "rank": 55,
           "club": "high-styx",
-          "name": "High Styx",
+          "name": "High Styx Field Hockey",
           "state": "PA",
           "rating": 1.93,
           "effect": -0.16,
@@ -18298,7 +18298,7 @@
         {
           "rank": 56,
           "club": "maryland-legacy",
-          "name": "Maryland Legacy",
+          "name": "Maryland Legacy Field Hockey",
           "state": "MD",
           "rating": 1.87,
           "effect": -0.1,
@@ -18400,7 +18400,7 @@
         {
           "rank": 57,
           "club": "brave",
-          "name": "BRAVE FHC",
+          "name": "BRAVE Field Hockey Club",
           "state": "PA",
           "rating": 1.83,
           "effect": 0.63,
@@ -18468,7 +18468,7 @@
         {
           "rank": 58,
           "club": "elite-h",
-          "name": "Elite H",
+          "name": "Elite H Field Hockey",
           "state": "NY",
           "rating": 1.82,
           "effect": 1.33,
@@ -18519,7 +18519,7 @@
         {
           "rank": 59,
           "club": "firestyx",
-          "name": "Firestyx",
+          "name": "FireStyx",
           "state": "PA",
           "rating": 1.77,
           "effect": 1.88,
@@ -18559,7 +18559,7 @@
         {
           "rank": 60,
           "club": "sf-hawks",
-          "name": "San Francisco Hawks",
+          "name": "SF Hawks",
           "state": "CA",
           "rating": 1.64,
           "effect": 0.1,
@@ -18622,7 +18622,7 @@
         {
           "rank": 61,
           "club": "wvfhc",
-          "name": "WVFHC",
+          "name": "West Vancouver Field Hockey Club",
           "state": "Canada",
           "rating": 1.64,
           "effect": 0.98,
@@ -18673,7 +18673,7 @@
         {
           "rank": 62,
           "club": "jersey-intensity",
-          "name": "Jersey Intensity",
+          "name": "Jersey Intensity Field Hockey",
           "state": "NJ",
           "rating": 1.57,
           "effect": 0.93,
@@ -18992,7 +18992,7 @@
         {
           "rank": 66,
           "club": "hudson-valley",
-          "name": "Hudson Valley",
+          "name": "Hudson Valley Field Hockey Club",
           "state": "NY",
           "rating": 1.48,
           "effect": 0.84,
@@ -19177,7 +19177,7 @@
         {
           "rank": 69,
           "club": "htc-fhc",
-          "name": "HTC FHC",
+          "name": "HTC Field Hockey",
           "state": "CT",
           "rating": 1.34,
           "effect": 0.11,
@@ -19290,7 +19290,7 @@
         {
           "rank": 70,
           "club": "omega",
-          "name": "Omega",
+          "name": "Omega Field Hockey Club",
           "state": "NJ",
           "rating": 1.27,
           "effect": 0.85,
@@ -19681,7 +19681,7 @@
         {
           "rank": 74,
           "club": "mid-jersey-knights",
-          "name": "Mid-Jersey Knights",
+          "name": "Mid-Jersey Knights FHC",
           "state": "NJ",
           "rating": 1.15,
           "effect": 0.44,
@@ -19784,7 +19784,7 @@
         {
           "rank": 75,
           "club": "empower-fha",
-          "name": "Empower FHA",
+          "name": "Empower Field Hockey",
           "state": "DE",
           "rating": 1.14,
           "effect": 0.44,
@@ -19862,7 +19862,7 @@
         {
           "rank": 76,
           "club": "blue-star",
-          "name": "Blue Star",
+          "name": "Blue Star Field Hockey",
           "state": "NJ",
           "rating": 1.11,
           "effect": 0.46,
@@ -19967,7 +19967,7 @@
         {
           "rank": 77,
           "club": "total-dutch",
-          "name": "Total Dutch",
+          "name": "Total Dutch Field Hockey",
           "state": "NJ",
           "rating": 0.99,
           "effect": 0.35,
@@ -20053,7 +20053,7 @@
         {
           "rank": 78,
           "club": "colorado-bears",
-          "name": "Colorado Bears",
+          "name": "Colorado Bears Field Hockey Club",
           "state": "CO",
           "rating": 0.95,
           "effect": 0.68,
@@ -20441,7 +20441,7 @@
         {
           "rank": 82,
           "club": "htc-ca",
-          "name": "HTC-CA",
+          "name": "HTC CA",
           "state": "CA",
           "rating": 0.7,
           "effect": 1.24,
@@ -20936,7 +20936,7 @@
         {
           "rank": 88,
           "club": "new-jersey-starz",
-          "name": "New Jersey Starz",
+          "name": "NJ Starz Field Hockey Academy",
           "state": "NJ",
           "rating": 0.54,
           "effect": -0.13,
@@ -21140,7 +21140,7 @@
         {
           "rank": 91,
           "club": "hymax",
-          "name": "Hymax Field Hockey Club",
+          "name": "Hymax Field Hockey",
           "state": "MD",
           "rating": 0.36,
           "effect": -0.08,
@@ -21226,7 +21226,7 @@
         {
           "rank": 92,
           "club": "frontier",
-          "name": "Frontier",
+          "name": "Frontier Field Hockey",
           "state": "OH",
           "rating": 0.35,
           "effect": -1.09,
@@ -21293,7 +21293,7 @@
         {
           "rank": 93,
           "club": "sistas-with-stix",
-          "name": "Sistas with Stix",
+          "name": "Sistas With Stix",
           "state": "NJ",
           "rating": 0.34,
           "effect": -0.32,
@@ -21595,7 +21595,7 @@
         {
           "rank": 97,
           "club": "high-voltage",
-          "name": "High Voltage",
+          "name": "High Voltage Field Hockey Club",
           "state": "VA",
           "rating": 0.21,
           "effect": 0.27,
@@ -21655,7 +21655,7 @@
         {
           "rank": 98,
           "club": "st-storm",
-          "name": "ST Storm",
+          "name": "Southern Tier Storm",
           "state": "NY",
           "rating": 0.2,
           "effect": -0.13,
@@ -21911,7 +21911,7 @@
         {
           "rank": 103,
           "club": "krossfire",
-          "name": "Krossfire",
+          "name": "Krossfire FHC",
           "state": "NJ",
           "rating": 0.07,
           "effect": 0.49,
@@ -22083,7 +22083,7 @@
         {
           "rank": 105,
           "club": "stateline",
-          "name": "Stateline",
+          "name": "Stateline Field Hockey",
           "state": "PA",
           "rating": -0.01,
           "effect": 0.16,
@@ -22170,7 +22170,7 @@
         {
           "rank": 107,
           "club": "marojoka",
-          "name": "Marojoka HC",
+          "name": "Marojoka Field Hockey",
           "state": "PA",
           "rating": -0.06,
           "effect": -0.89,
@@ -22602,7 +22602,7 @@
         {
           "rank": 112,
           "club": "syr",
-          "name": "SYRindoorFH",
+          "name": "SYR Field Hockey",
           "state": "NY",
           "rating": -0.17,
           "effect": 0.19,
@@ -22680,7 +22680,7 @@
         {
           "rank": 113,
           "club": "new-york-hc",
-          "name": "New York H.C.",
+          "name": "New York Hockey Club",
           "state": "NY",
           "rating": -0.18,
           "effect": -0.59,
@@ -22749,7 +22749,7 @@
         {
           "rank": 114,
           "club": "cny",
-          "name": "CNY",
+          "name": "CNY Field Hockey",
           "state": "NY",
           "rating": -0.2,
           "effect": 0.13,
@@ -22840,7 +22840,7 @@
         {
           "rank": 116,
           "club": "oranje",
-          "name": "Oranje",
+          "name": "Oranje Field Hockey",
           "state": "DE",
           "rating": -0.22,
           "effect": -0.32,
@@ -23081,7 +23081,7 @@
         {
           "rank": 121,
           "club": "blue-lions",
-          "name": "Blue Lions",
+          "name": "Blue Lions Field Hockey Club",
           "state": "PA",
           "rating": -0.34,
           "effect": -0.46,
@@ -23410,7 +23410,7 @@
         {
           "rank": 125,
           "club": "long-island",
-          "name": "Long Island",
+          "name": "Long Island Field Hockey",
           "state": "NY",
           "rating": -0.49,
           "effect": -0.57,
@@ -23487,7 +23487,7 @@
         {
           "rank": 126,
           "club": "stealth",
-          "name": "Stealth FH",
+          "name": "Stealth Field Hockey",
           "state": "KY",
           "rating": -0.5,
           "effect": -0.72,
@@ -23715,7 +23715,7 @@
         {
           "rank": 131,
           "club": "st-james",
-          "name": "St James FHC",
+          "name": "The St. James Field Hockey",
           "state": "VA",
           "rating": -0.69,
           "effect": -1.52,
@@ -23783,7 +23783,7 @@
         {
           "rank": 132,
           "club": "san-jose-fly",
-          "name": "San Jose Fly",
+          "name": "Fly FHC",
           "state": "CA",
           "rating": -0.72,
           "effect": -0.5,
@@ -23905,7 +23905,7 @@
         {
           "rank": 135,
           "club": "tgt",
-          "name": "TGT",
+          "name": "Team Golden Triangle",
           "state": "PA",
           "rating": -0.88,
           "effect": -1.4,
@@ -24083,7 +24083,7 @@
         {
           "rank": 138,
           "club": "recon",
-          "name": "Recon",
+          "name": "RECON Field Hockey",
           "state": "MD",
           "rating": -0.97,
           "effect": -0.74,
@@ -24164,7 +24164,7 @@
         {
           "rank": 140,
           "club": "new-england-stars",
-          "name": "New England Stars Field Hockey",
+          "name": "New England Stars Field Hockey Club",
           "state": "MA",
           "rating": -1.11,
           "effect": -1.07,
@@ -24224,7 +24224,7 @@
         {
           "rank": 141,
           "club": "seacoast-united",
-          "name": "Seacoast United",
+          "name": "Seacoast Field Hockey",
           "state": "NH",
           "rating": -1.12,
           "effect": -2.62,
@@ -24449,7 +24449,7 @@
         {
           "rank": 143,
           "club": "wcufha",
-          "name": "Worcester County United (WCUFHA)",
+          "name": "Worcester County United",
           "state": "MA",
           "rating": -1.24,
           "effect": -1.39,
@@ -24572,7 +24572,7 @@
         {
           "rank": 144,
           "club": "ram",
-          "name": "RAM",
+          "name": "RAM Field Hockey",
           "state": "PA",
           "rating": -1.25,
           "effect": -1.46,
@@ -24620,7 +24620,7 @@
         {
           "rank": 145,
           "club": "red-knots",
-          "name": "South Jersey Red Knots FHC",
+          "name": "South Jersey Red Knots",
           "state": "NJ",
           "rating": -1.27,
           "effect": -1.01,
@@ -24700,7 +24700,7 @@
         {
           "rank": 147,
           "club": "md-rebels",
-          "name": "MD Rebels",
+          "name": "Rebels Field Hockey Club",
           "state": "MD",
           "rating": -1.29,
           "effect": -0.62,
@@ -24740,7 +24740,7 @@
         {
           "rank": 148,
           "club": "ava-magic",
-          "name": "AVA Magic",
+          "name": "AVA Magic Field Hockey Club",
           "state": "VA",
           "rating": -1.4,
           "effect": -0.78,
@@ -24780,7 +24780,7 @@
         {
           "rank": 149,
           "club": "typhoon-elite",
-          "name": "Typhoon Elite",
+          "name": "Typhoon Elite FHC",
           "state": "VA",
           "rating": -1.45,
           "effect": -0.81,
@@ -24849,7 +24849,7 @@
         {
           "rank": 150,
           "club": "dmv-prime",
-          "name": "DMV Prime",
+          "name": "DMV Prime Field Hockey",
           "state": "MD",
           "rating": -1.47,
           "effect": -2.04,
@@ -24951,7 +24951,7 @@
         {
           "rank": 151,
           "club": "tidewater",
-          "name": "Tidewater FHC (Undertow)",
+          "name": "Tidewater Undertow",
           "state": "VA",
           "rating": -1.53,
           "effect": -1.51,
@@ -24991,7 +24991,7 @@
         {
           "rank": 152,
           "club": "surf-and-sand",
-          "name": "Surf & Sand FHC",
+          "name": "Surf & Sand Field Hockey",
           "state": "NJ",
           "rating": -1.54,
           "effect": -1.49,
@@ -25042,7 +25042,7 @@
         {
           "rank": 153,
           "club": "dynasty",
-          "name": "Dynasty FHC",
+          "name": "Dynasty Field Hockey",
           "state": "NY",
           "rating": -1.54,
           "effect": -1.06,
@@ -25151,7 +25151,7 @@
         {
           "rank": 155,
           "club": "albion",
-          "name": "Albion Field Hockey Club",
+          "name": "Albion FHC",
           "state": "TX",
           "rating": -1.68,
           "effect": -1.11,
@@ -25282,7 +25282,7 @@
         {
           "rank": 158,
           "club": "delta",
-          "name": "DELTA",
+          "name": "DELTA Field Hockey",
           "state": "CT",
           "rating": -1.97,
           "effect": -1.49,
@@ -25329,7 +25329,7 @@
         {
           "rank": 159,
           "club": "cfhc",
-          "name": "CFHC",
+          "name": "Cleveland Field Hockey Club - Storm",
           "state": "OH",
           "rating": -2.03,
           "effect": -1.6,
@@ -25416,7 +25416,7 @@
         {
           "rank": 161,
           "club": "jhs",
-          "name": "JHS FHC",
+          "name": "JHS Field Hockey Club",
           "state": "VA",
           "rating": -2.58,
           "effect": -2.19,
@@ -25463,7 +25463,7 @@
         {
           "rank": 162,
           "club": "koa-sports",
-          "name": "KOA Sports",
+          "name": "Koa Sports",
           "state": "MD",
           "rating": -3,
           "effect": -2.68,
@@ -25504,7 +25504,7 @@
       "unranked": [
         {
           "club": "atlanta-fhc",
-          "name": "Atlanta Field Hockey Club",
+          "name": "Atlanta FHC",
           "state": "GA",
           "why": "few-games",
           "games": 0,
@@ -25514,7 +25514,7 @@
         },
         {
           "club": "cowtown",
-          "name": "Cowtown FHC",
+          "name": "Cowtown Field Hockey",
           "state": "TX",
           "why": "few-games",
           "games": 0,
@@ -25524,7 +25524,7 @@
         },
         {
           "club": "coyotes",
-          "name": "Coyotes",
+          "name": "Coyotes Field Hockey",
           "state": "OH",
           "why": "few-games",
           "games": 0,
@@ -25604,7 +25604,7 @@
         },
         {
           "club": "phoenix-elite",
-          "name": "Phoenix Elite",
+          "name": "Phoenix Elite Field Hockey Club",
           "state": "NJ",
           "why": "few-games",
           "games": 0,
@@ -25918,7 +25918,7 @@
         {
           "rank": 2,
           "club": "agh",
-          "name": "AGH Field Hockey Club",
+          "name": "AGH Field Hockey",
           "state": "CT",
           "rating": 6.17,
           "effect": 1.45,
@@ -26201,7 +26201,7 @@
         {
           "rank": 4,
           "club": "windy-city",
-          "name": "Windy City",
+          "name": "Windy City Field Hockey",
           "state": "IL",
           "rating": 5.9,
           "effect": 1.98,
@@ -26345,7 +26345,7 @@
         {
           "rank": 5,
           "club": "north-east-elite",
-          "name": "North East Elite",
+          "name": "NorthEast Elite Field Hockey Club",
           "state": "NH",
           "rating": 5.58,
           "effect": 1.46,
@@ -26585,7 +26585,7 @@
         {
           "rank": 6,
           "club": "mayhem",
-          "name": "Main Line (Mayhem)",
+          "name": "Mayhem (Main Line Field Hockey Club)",
           "state": "PA",
           "rating": 5.54,
           "effect": 2.06,
@@ -26779,7 +26779,7 @@
         {
           "rank": 7,
           "club": "central-penn",
-          "name": "Central Penn Field Hockey (CPFH)",
+          "name": "Central Penn Field Hockey Club",
           "state": "PA",
           "rating": 5.49,
           "effect": 1.83,
@@ -26908,7 +26908,7 @@
         {
           "rank": 8,
           "club": "bull-city",
-          "name": "Bull City",
+          "name": "Bull City Field Hockey",
           "state": "NC",
           "rating": 5.45,
           "effect": 2.81,
@@ -27013,7 +27013,7 @@
         {
           "rank": 9,
           "club": "focus",
-          "name": "Focus FH",
+          "name": "Focus Field Hockey",
           "state": "VA",
           "rating": 5.01,
           "effect": 1.66,
@@ -27135,7 +27135,7 @@
         {
           "rank": 10,
           "club": "xcalibur",
-          "name": "Xcalibur FHC",
+          "name": "X-Calibur FHC",
           "state": "PA",
           "rating": 4.79,
           "effect": 2.48,
@@ -27404,7 +27404,7 @@
         {
           "rank": 12,
           "club": "centercourt",
-          "name": "Centercourt FHC",
+          "name": "Centercourt Field Hockey",
           "state": "NJ",
           "rating": 4.53,
           "effect": 1.18,
@@ -27674,7 +27674,7 @@
         {
           "rank": 14,
           "club": "nj-grit",
-          "name": "NJ Grit FHC",
+          "name": "NJ GRIT Field Hockey Club",
           "state": "NJ",
           "rating": 4.39,
           "effect": 1.66,
@@ -28066,7 +28066,7 @@
         {
           "rank": 17,
           "club": "gateway",
-          "name": "Gateway FH",
+          "name": "Gateway Field Hockey",
           "state": "MO",
           "rating": 4.16,
           "effect": 1.13,
@@ -28247,7 +28247,7 @@
         {
           "rank": 19,
           "club": "wizards",
-          "name": "Wizards FHC",
+          "name": "Wizards Field Hockey",
           "state": "MA",
           "rating": 4,
           "effect": 1.44,
@@ -28370,7 +28370,7 @@
         {
           "rank": 20,
           "club": "new-heights",
-          "name": "New Heights",
+          "name": "New Heights Field Hockey",
           "state": "NJ",
           "rating": 3.94,
           "effect": 0.86,
@@ -28507,7 +28507,7 @@
         {
           "rank": 21,
           "club": "jersey-intensity",
-          "name": "Jersey Intensity",
+          "name": "Jersey Intensity Field Hockey",
           "state": "NJ",
           "rating": 3.86,
           "effect": 1.94,
@@ -28604,7 +28604,7 @@
         {
           "rank": 22,
           "club": "aim-fh",
-          "name": "Aim FH",
+          "name": "Aim Field Hockey",
           "state": "MO",
           "rating": 3.7,
           "effect": 1.95,
@@ -29236,7 +29236,7 @@
         {
           "rank": 27,
           "club": "rush-devils",
-          "name": "Rush Devils",
+          "name": "RUSH Devils",
           "state": "CA",
           "rating": 3.5,
           "effect": 1.7,
@@ -29420,7 +29420,7 @@
         {
           "rank": 29,
           "club": "pinnacle",
-          "name": "Pinnacle FH",
+          "name": "Pinnacle Field Hockey",
           "state": "MI",
           "rating": 3.45,
           "effect": 0.83,
@@ -29573,7 +29573,7 @@
         {
           "rank": 30,
           "club": "warhawks",
-          "name": "Warhawks",
+          "name": "Warhawks Field Hockey Club",
           "state": "MD",
           "rating": 3.43,
           "effect": 1.85,
@@ -29747,7 +29747,7 @@
         {
           "rank": 31,
           "club": "uprise",
-          "name": "UPRISE",
+          "name": "UPRISE FHC",
           "state": "NJ",
           "rating": 3.4,
           "effect": 1.72,
@@ -30012,7 +30012,7 @@
         {
           "rank": 33,
           "club": "alley-cats",
-          "name": "Alley Cats",
+          "name": "AlleyCats Field Hockey Club",
           "state": "PA",
           "rating": 3.19,
           "effect": 2.29,
@@ -30184,7 +30184,7 @@
         {
           "rank": 35,
           "club": "powerhouse",
-          "name": "PowerHouse",
+          "name": "PowerHouse Field Hockey",
           "state": "PA",
           "rating": 2.92,
           "effect": 0.19,
@@ -30345,7 +30345,7 @@
         {
           "rank": 36,
           "club": "htc-ca",
-          "name": "HTC-CA",
+          "name": "HTC CA",
           "state": "CA",
           "rating": 2.92,
           "effect": 0.94,
@@ -30433,7 +30433,7 @@
         {
           "rank": 37,
           "club": "fer-de-lance",
-          "name": "Fer De Lance FHC",
+          "name": "Fer De Lance Field Hockey",
           "state": "MI",
           "rating": 2.91,
           "effect": 0.6,
@@ -30552,7 +30552,7 @@
         {
           "rank": 38,
           "club": "adk",
-          "name": "ADK",
+          "name": "ADK Field Hockey",
           "state": "NY",
           "rating": 2.72,
           "effect": 1.37,
@@ -30611,7 +30611,7 @@
         {
           "rank": 39,
           "club": "omega",
-          "name": "Omega",
+          "name": "Omega Field Hockey Club",
           "state": "NJ",
           "rating": 2.68,
           "effect": 1.54,
@@ -30827,7 +30827,7 @@
         {
           "rank": 41,
           "club": "seacoast-united",
-          "name": "Seacoast United",
+          "name": "Seacoast Field Hockey",
           "state": "NH",
           "rating": 2.63,
           "effect": -0.73,
@@ -30980,7 +30980,7 @@
         {
           "rank": 42,
           "club": "mid-jersey-knights",
-          "name": "Mid-Jersey Knights",
+          "name": "Mid-Jersey Knights FHC",
           "state": "NJ",
           "rating": 2.63,
           "effect": 1.03,
@@ -31075,7 +31075,7 @@
         {
           "rank": 43,
           "club": "lone-star",
-          "name": "Lone Star FHC",
+          "name": "Lonestar FHC",
           "state": "TX",
           "rating": 2.61,
           "effect": 0.65,
@@ -31256,7 +31256,7 @@
         {
           "rank": 45,
           "club": "fh-life",
-          "name": "FH Life",
+          "name": "Field Hockey Life",
           "state": "OH",
           "rating": 2.52,
           "effect": 0.25,
@@ -31488,7 +31488,7 @@
         {
           "rank": 47,
           "club": "ct-elite",
-          "name": "CT Elite",
+          "name": "CT Elite Field Hockey",
           "state": "CT",
           "rating": 2.34,
           "effect": 1.23,
@@ -31574,7 +31574,7 @@
         {
           "rank": 48,
           "club": "firestyx",
-          "name": "Firestyx",
+          "name": "FireStyx",
           "state": "PA",
           "rating": 2.32,
           "effect": 2.11,
@@ -31625,7 +31625,7 @@
         {
           "rank": 49,
           "club": "htc-fhc",
-          "name": "HTC FHC",
+          "name": "HTC Field Hockey",
           "state": "CT",
           "rating": 2.3,
           "effect": 0.14,
@@ -31914,7 +31914,7 @@
         {
           "rank": 51,
           "club": "hymax",
-          "name": "Hymax Field Hockey Club",
+          "name": "Hymax Field Hockey",
           "state": "MD",
           "rating": 2.25,
           "effect": 0.36,
@@ -32242,7 +32242,7 @@
         {
           "rank": 54,
           "club": "florida-united",
-          "name": "Florida United Field Hockey",
+          "name": "Florida United",
           "state": "FL",
           "rating": 2.16,
           "effect": 2.02,
@@ -32329,7 +32329,7 @@
         {
           "rank": 55,
           "club": "viper",
-          "name": "Viper",
+          "name": "Viper Field Hockey",
           "state": "PA",
           "rating": 2.14,
           "effect": 1.12,
@@ -32406,7 +32406,7 @@
         {
           "rank": 56,
           "club": "h2o",
-          "name": "H2O",
+          "name": "H2O Field Hockey",
           "state": "MD",
           "rating": 1.93,
           "effect": 0.79,
@@ -32906,7 +32906,7 @@
         {
           "rank": 61,
           "club": "hudson-valley",
-          "name": "Hudson Valley",
+          "name": "Hudson Valley Field Hockey Club",
           "state": "NY",
           "rating": 1.79,
           "effect": 0.84,
@@ -33842,7 +33842,7 @@
         {
           "rank": 72,
           "club": "horizon",
-          "name": "Horizon",
+          "name": "Horizon Field Hockey Club",
           "state": "PA",
           "rating": 1.19,
           "effect": 0.43,
@@ -34058,7 +34058,7 @@
         {
           "rank": 74,
           "club": "cny",
-          "name": "CNY",
+          "name": "CNY Field Hockey",
           "state": "NY",
           "rating": 1.07,
           "effect": 0.19,
@@ -34117,7 +34117,7 @@
         {
           "rank": 75,
           "club": "high-styx",
-          "name": "High Styx",
+          "name": "High Styx Field Hockey",
           "state": "PA",
           "rating": 1.06,
           "effect": 0.04,
@@ -34238,7 +34238,7 @@
         {
           "rank": 76,
           "club": "colorado-bears",
-          "name": "Colorado Bears",
+          "name": "Colorado Bears Field Hockey Club",
           "state": "CO",
           "rating": 0.99,
           "effect": 0.54,
@@ -34380,7 +34380,7 @@
         {
           "rank": 78,
           "club": "maryland-legacy",
-          "name": "Maryland Legacy",
+          "name": "Maryland Legacy Field Hockey",
           "state": "MD",
           "rating": 0.99,
           "effect": -0.44,
@@ -34499,7 +34499,7 @@
         {
           "rank": 79,
           "club": "brave",
-          "name": "BRAVE FHC",
+          "name": "BRAVE Field Hockey Club",
           "state": "PA",
           "rating": 0.99,
           "effect": 0.08,
@@ -34576,7 +34576,7 @@
         {
           "rank": 80,
           "club": "marojoka",
-          "name": "Marojoka HC",
+          "name": "Marojoka Field Hockey",
           "state": "PA",
           "rating": 0.97,
           "effect": -0.6,
@@ -34643,7 +34643,7 @@
         {
           "rank": 81,
           "club": "sf-hawks",
-          "name": "San Francisco Hawks",
+          "name": "SF Hawks",
           "state": "CA",
           "rating": 0.89,
           "effect": 0.6,
@@ -34705,7 +34705,7 @@
         {
           "rank": 82,
           "club": "ppa",
-          "name": "PPA",
+          "name": "Phoenix Performance Academy",
           "state": "PA",
           "rating": 0.79,
           "effect": 0.09,
@@ -34868,7 +34868,7 @@
         {
           "rank": 84,
           "club": "syr",
-          "name": "SYRindoorFH",
+          "name": "SYR Field Hockey",
           "state": "NY",
           "rating": 0.75,
           "effect": -0.1,
@@ -35046,7 +35046,7 @@
         {
           "rank": 87,
           "club": "krossfire",
-          "name": "Krossfire",
+          "name": "Krossfire FHC",
           "state": "NJ",
           "rating": 0.63,
           "effect": 0.17,
@@ -35327,7 +35327,7 @@
         {
           "rank": 91,
           "club": "new-jersey-starz",
-          "name": "New Jersey Starz",
+          "name": "NJ Starz Field Hockey Academy",
           "state": "NJ",
           "rating": 0.49,
           "effect": 0.44,
@@ -35578,7 +35578,7 @@
         {
           "rank": 94,
           "club": "blue-lions",
-          "name": "Blue Lions",
+          "name": "Blue Lions Field Hockey Club",
           "state": "PA",
           "rating": 0.39,
           "effect": -0.11,
@@ -35783,7 +35783,7 @@
         {
           "rank": 97,
           "club": "fhcc",
-          "name": "Field Hockey Club of Connecticut (FHCC)",
+          "name": "Field Hockey Club of Connecticut",
           "state": "CT",
           "rating": 0.28,
           "effect": -0.24,
@@ -36072,7 +36072,7 @@
         {
           "rank": 101,
           "club": "vcrd",
-          "name": "Ventura County Red Devils (VCRD)",
+          "name": "VCRD",
           "state": "CA",
           "rating": 0.19,
           "effect": 0.31,
@@ -36182,7 +36182,7 @@
         {
           "rank": 103,
           "club": "san-jose-fly",
-          "name": "San Jose Fly",
+          "name": "Fly FHC",
           "state": "CA",
           "rating": 0.18,
           "effect": -0.05,
@@ -36232,7 +36232,7 @@
         {
           "rank": 104,
           "club": "d-city",
-          "name": "D-City FHC",
+          "name": "D-City",
           "state": "CA",
           "rating": 0.15,
           "effect": 0.09,
@@ -36373,7 +36373,7 @@
         {
           "rank": 107,
           "club": "blue-star",
-          "name": "Blue Star",
+          "name": "Blue Star Field Hockey",
           "state": "NJ",
           "rating": 0.08,
           "effect": -0.2,
@@ -36451,7 +36451,7 @@
         {
           "rank": 108,
           "club": "high-voltage",
-          "name": "High Voltage",
+          "name": "High Voltage Field Hockey Club",
           "state": "VA",
           "rating": 0.08,
           "effect": 0.2,
@@ -36529,7 +36529,7 @@
         {
           "rank": 109,
           "club": "atlanta-fhc",
-          "name": "Atlanta Field Hockey Club",
+          "name": "Atlanta FHC",
           "state": "GA",
           "rating": 0.05,
           "effect": -0.74,
@@ -36607,7 +36607,7 @@
         {
           "rank": 110,
           "club": "empower-fha",
-          "name": "Empower FHA",
+          "name": "Empower Field Hockey",
           "state": "DE",
           "rating": 0.05,
           "effect": 0.33,
@@ -36755,7 +36755,7 @@
         {
           "rank": 113,
           "club": "total-dutch",
-          "name": "Total Dutch",
+          "name": "Total Dutch Field Hockey",
           "state": "NJ",
           "rating": 0.02,
           "effect": 0.14,
@@ -36933,7 +36933,7 @@
         {
           "rank": 116,
           "club": "infinity-sports",
-          "name": "Infinity Sports",
+          "name": "Infinity",
           "state": "CA",
           "rating": -0.02,
           "effect": 0.19,
@@ -37147,7 +37147,7 @@
         {
           "rank": 119,
           "club": "wcufha",
-          "name": "Worcester County United (WCUFHA)",
+          "name": "Worcester County United",
           "state": "MA",
           "rating": -0.25,
           "effect": -0.67,
@@ -37352,7 +37352,7 @@
         {
           "rank": 122,
           "club": "st-storm",
-          "name": "ST Storm",
+          "name": "Southern Tier Storm",
           "state": "NY",
           "rating": -0.29,
           "effect": -0.36,
@@ -37487,7 +37487,7 @@
         {
           "rank": 125,
           "club": "new-york-hc",
-          "name": "New York H.C.",
+          "name": "New York Hockey Club",
           "state": "NY",
           "rating": -0.38,
           "effect": -1.18,
@@ -37556,7 +37556,7 @@
         {
           "rank": 126,
           "club": "typhoon-elite",
-          "name": "Typhoon Elite",
+          "name": "Typhoon Elite FHC",
           "state": "VA",
           "rating": -0.39,
           "effect": 0.09,
@@ -37685,7 +37685,7 @@
         {
           "rank": 128,
           "club": "oranje",
-          "name": "Oranje",
+          "name": "Oranje Field Hockey",
           "state": "DE",
           "rating": -0.44,
           "effect": -0.48,
@@ -37754,7 +37754,7 @@
         {
           "rank": 129,
           "club": "sistas-with-stix",
-          "name": "Sistas with Stix",
+          "name": "Sistas With Stix",
           "state": "NJ",
           "rating": -0.45,
           "effect": -0.51,
@@ -37905,7 +37905,7 @@
         {
           "rank": 132,
           "club": "majestx",
-          "name": "Majestx",
+          "name": "Majestx Field Hockey",
           "state": "MD",
           "rating": -0.51,
           "effect": -0.61,
@@ -38113,7 +38113,7 @@
         {
           "rank": 136,
           "club": "phoenix-elite",
-          "name": "Phoenix Elite",
+          "name": "Phoenix Elite Field Hockey Club",
           "state": "NJ",
           "rating": -0.61,
           "effect": -0.75,
@@ -38201,7 +38201,7 @@
         {
           "rank": 138,
           "club": "stateline",
-          "name": "Stateline",
+          "name": "Stateline Field Hockey",
           "state": "PA",
           "rating": -0.63,
           "effect": -0.58,
@@ -38399,7 +38399,7 @@
         {
           "rank": 142,
           "club": "ballyhoo",
-          "name": "Ballyhoo",
+          "name": "Ballyhoo Field Hockey",
           "state": "PA",
           "rating": -0.8,
           "effect": -0.5,
@@ -38439,7 +38439,7 @@
         {
           "rank": 143,
           "club": "long-island",
-          "name": "Long Island",
+          "name": "Long Island Field Hockey",
           "state": "NY",
           "rating": -0.82,
           "effect": -0.68,
@@ -38507,7 +38507,7 @@
         {
           "rank": 144,
           "club": "ram",
-          "name": "RAM",
+          "name": "RAM Field Hockey",
           "state": "PA",
           "rating": -0.84,
           "effect": -0.95,
@@ -38596,7 +38596,7 @@
         {
           "rank": 146,
           "club": "dmv-prime",
-          "name": "DMV Prime",
+          "name": "DMV Prime Field Hockey",
           "state": "MD",
           "rating": -1.05,
           "effect": -1.95,
@@ -38794,7 +38794,7 @@
         {
           "rank": 149,
           "club": "delta",
-          "name": "DELTA",
+          "name": "DELTA Field Hockey",
           "state": "CT",
           "rating": -1.12,
           "effect": -1.13,
@@ -38881,7 +38881,7 @@
         {
           "rank": 151,
           "club": "albion",
-          "name": "Albion Field Hockey Club",
+          "name": "Albion FHC",
           "state": "TX",
           "rating": -1.16,
           "effect": -0.73,
@@ -39008,7 +39008,7 @@
         {
           "rank": 154,
           "club": "new-england-stars",
-          "name": "New England Stars Field Hockey",
+          "name": "New England Stars Field Hockey Club",
           "state": "MA",
           "rating": -1.39,
           "effect": -1.51,
@@ -39077,7 +39077,7 @@
         {
           "rank": 155,
           "club": "st-james",
-          "name": "St James FHC",
+          "name": "The St. James Field Hockey",
           "state": "VA",
           "rating": -1.43,
           "effect": -1.58,
@@ -39125,7 +39125,7 @@
         {
           "rank": 156,
           "club": "surf-and-sand",
-          "name": "Surf & Sand FHC",
+          "name": "Surf & Sand Field Hockey",
           "state": "NJ",
           "rating": -1.45,
           "effect": -1.36,
@@ -39185,7 +39185,7 @@
         {
           "rank": 157,
           "club": "tidewater",
-          "name": "Tidewater FHC (Undertow)",
+          "name": "Tidewater Undertow",
           "state": "VA",
           "rating": -1.52,
           "effect": -1.63,
@@ -39245,7 +39245,7 @@
         {
           "rank": 158,
           "club": "frontier",
-          "name": "Frontier",
+          "name": "Frontier Field Hockey",
           "state": "OH",
           "rating": -1.54,
           "effect": -1.31,
@@ -39392,7 +39392,7 @@
         {
           "rank": 161,
           "club": "tgt",
-          "name": "TGT",
+          "name": "Team Golden Triangle",
           "state": "PA",
           "rating": -1.63,
           "effect": -1.44,
@@ -39472,7 +39472,7 @@
         {
           "rank": 163,
           "club": "pg-invasion",
-          "name": "PG Invasion",
+          "name": "Prince George Invasion",
           "state": "VA",
           "rating": -1.65,
           "effect": -1.3,
@@ -39512,7 +39512,7 @@
         {
           "rank": 164,
           "club": "strong-island",
-          "name": "Strong Island",
+          "name": "Strong Island Field Hockey",
           "state": "NY",
           "rating": -1.66,
           "effect": -1.21,
@@ -39637,7 +39637,7 @@
         {
           "rank": 166,
           "club": "peak-fh",
-          "name": "Peak FH",
+          "name": "Peak Field Hockey",
           "state": "VT",
           "rating": -1.75,
           "effect": -1.17,
@@ -39677,7 +39677,7 @@
         {
           "rank": 167,
           "club": "cfhc",
-          "name": "CFHC",
+          "name": "Cleveland Field Hockey Club - Storm",
           "state": "OH",
           "rating": -1.77,
           "effect": -1.58,
@@ -39717,7 +39717,7 @@
         {
           "rank": 168,
           "club": "red-knots",
-          "name": "South Jersey Red Knots FHC",
+          "name": "South Jersey Red Knots",
           "state": "NJ",
           "rating": -1.83,
           "effect": -1.69,
@@ -39869,7 +39869,7 @@
         {
           "rank": 171,
           "club": "cowtown",
-          "name": "Cowtown FHC",
+          "name": "Cowtown Field Hockey",
           "state": "TX",
           "rating": -2.41,
           "effect": -2.18,
@@ -39938,7 +39938,7 @@
         {
           "rank": 172,
           "club": "jhs",
-          "name": "JHS FHC",
+          "name": "JHS Field Hockey Club",
           "state": "VA",
           "rating": -2.59,
           "effect": -2.5,
@@ -40042,7 +40042,7 @@
         {
           "rank": 174,
           "club": "koa-sports",
-          "name": "KOA Sports",
+          "name": "Koa Sports",
           "state": "MD",
           "rating": -3.32,
           "effect": -2.89,
@@ -40140,7 +40140,7 @@
         },
         {
           "club": "coyotes",
-          "name": "Coyotes",
+          "name": "Coyotes Field Hockey",
           "state": "OH",
           "why": "few-games",
           "games": 0,

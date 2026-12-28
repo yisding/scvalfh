@@ -41,7 +41,7 @@ const identity: RatingIdentity = {
     club('rush-devils', ['rush devils'], { joint: { members: ['rush', 'vcrd'], together: true, note: 'joint' } }),
     club('next-md', ['next level']),
     club('next-pa', ['next level pa', 'next level-pa']),
-    club('impact', ['impact'], { name: 'Impact', ratingName: 'Impact FHC' }),
+    club('impact', ['impact'], { name: 'Impact FHC' }),
     club('wolves', ['impact wolves'], { programOf: 'impact' }),
   ],
   teams: [

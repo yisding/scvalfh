@@ -215,7 +215,7 @@ describe('the pages', () => {
     const omega = getNationalClubPage('omega')!;
     expect(omega.own.some((t) => t.club === 'omega-blue')).toBe(true);
     const text = textOf(await page('omega'));
-    expect(text).toContain('Teams that play as Omega Blue, a program of Omega, are listed with its own.');
+    expect(text).toContain('Teams that play as Omega Blue, a program of Omega Field Hockey Club, are listed with its own.');
     expect(textOf(await page('norcal-impact'))).toContain('Teams that play as NorCal Wolves, a program of NorCal Impact, are listed with its own.');
     // The same rule, on a made-up list: a program's team is the parent's.
     const team: NationalTeam = { club: 'norcal-wolves', team: { kind: 'live', edition: { path: '/x' } as LiveEdition, teamId: 't' } };
@@ -225,7 +225,7 @@ describe('the pages', () => {
   it('keeps a joint squad apart from its clubs: each page has its own teams alone, and a way to the others’ (§52.2)', async () => {
     for (const [slug, name, ...clubs] of [
       ['rush-devils', 'RUSH Devils', ['rush', 'RUSH'], ['vcrd', 'VCRD']],
-      ['alpha-empower', 'Alpha/Empower', ['alpha-hockey', 'Alpha'], ['empower-fha', 'Empower']],
+      ['alpha-empower', 'Alpha/Empower', ['alpha-hockey', 'Alpha Hockey'], ['empower-fha', 'Empower Field Hockey']],
     ] as const) {
       expect(tieTeam(registry, name).club).toBe(slug);
       const squad = await page(slug);

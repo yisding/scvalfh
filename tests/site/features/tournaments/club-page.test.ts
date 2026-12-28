@@ -586,11 +586,11 @@ describe('clubs by name', () => {
     const made: NationalViewDeps = { ...deps, club: (s) => (s === squad.slug ? squad : deps.club(s)) };
     const wordsOf = (view: NationalClubView) => textOf(renderToStaticMarkup(createElement(ClubTournaments, { view })));
     const own = buildNationalClubView({ ...page, club: squad }, made);
-    expect(wordsOf(own)).toContain('A joint squad of Alpha and Empower . Its teams are listed on their pages too.');
+    expect(wordsOf(own)).toContain('A joint squad of Alpha Hockey and Empower Field Hockey . Its teams are listed on their pages too.');
     expect(rowsOf(own).every((r) => r.jointWith.length === 0)).toBe(true);
     for (const [member, other, name] of [
-      ['alpha-hockey', 'empower-fha', 'Empower'],
-      ['empower-fha', 'alpha-hockey', 'Alpha'],
+      ['alpha-hockey', 'empower-fha', 'Empower Field Hockey'],
+      ['empower-fha', 'alpha-hockey', 'Alpha Hockey'],
     ] as const) {
       const view = buildNationalClubView({ ...getNationalClubPage(member)!, squads: [{ squad, teams: page.own }] }, made);
       const joint = rowsOf(view).filter((r) => r.jointWith.length > 0);

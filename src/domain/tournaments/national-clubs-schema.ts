@@ -9,8 +9,8 @@
  * boundary, after a leading age token (src/domain/tournaments/national-club-match.ts). `teams` settles a name no prefix
  * can for the rating: a team tied by a page to a club, or left out (`club: null`) because none ties it.
  *
- * **A club.** `name` is the display name the tournament pages print. `state` and `usafh` are as USA Field Hockey's
- * December 2026 rankings list the club, and `ratingName` is the name the rating prints where it is not `name`.
+ * **A club.** `name` is the one name every page prints, chosen by the rule of DESIGN §76.13. `state` and `usafh` are as
+ * USA Field Hockey's December 2026 rankings list the club, and `alsoNamed` holds what else it goes by, for the search.
  * `aliases` are the slugs the club had before (its tournament pages' old URLs). A club with `programOf` is a team or
  * program of another club ('NorCal Wolves', a NorCal Impact team): it has pages of its own, and the rating counts its
  * games as the parent's. A **joint squad** (§51.3) is a club with `joint.members`. With `together` the squad and its
@@ -60,13 +60,12 @@ const prefix = text;
 
 export const NationalClubSchema = z.object({
   slug: slugId,
-  /**
-   * The display name, as the tournament pages print it (USA Field Hockey's participating-clubs pages, where they list
-   * the club).
-   */
+  /** The name every page prints: the one its own site and teams use most, with initials written out unless it goes by them (DESIGN §76.13). */
   name: text,
-  /** The name the national club rating prints, where it is not `name` (the rating's own research, §52.1). */
-  ratingName: text.optional(),
+  /** What the rankings' map writes, where cutting "Field Hockey Club" off `name` leaves something long or that nobody says ('PPA'). */
+  short: text.optional(),
+  /** Other names it goes by, which finding a club by name also reads: its initials, or what an event's list calls it. */
+  alsoNamed: z.array(text).min(1).optional(),
   /** The slugs this club had before, on the tournament pages (so an old URL can be sent on). */
   aliases: z.array(slugId).optional(),
   /**

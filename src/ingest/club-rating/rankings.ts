@@ -62,18 +62,18 @@ const words = (name: string) => name.toLowerCase().split(/[^a-z0-9]+/).filter(Bo
 
 const LONG_TAIL = / (?:Field Hockey(?: (?:Club|Academy))?|FHC|FHA|FH)$/;
 
-/** Slug → what the map writes: the name without a bracket and its "Field Hockey Club", or whole where two would share one. */
+/** Slug → what the map writes: the club's `short`, or its name without a bracket and its "Field Hockey Club", whole where two would share one. */
 function shortNames(clubs: readonly NationalClub[]): Map<string, string> {
-  const shorts = clubs.map((c) => c.name.replace(/ *\([^)]*\)/g, '').replace(LONG_TAIL, '').trim());
+  const shorts = clubs.map((c) => c.short ?? c.name.replace(/ *\([^)]*\)/g, '').replace(LONG_TAIL, '').trim());
   return new Map(clubs.map((c, i) => [c.slug, shorts.filter((s) => s === shorts[i]).length > 1 ? c.name : shorts[i]!]));
 }
 
 /** The names a club is also found by, a joint squad by its `members`' too: those with a word that its `name`, and the ones before, have not. */
 function otherNames(club: NationalClub, members: readonly NationalClub[]): string[] {
   const known = new Set(words(club.name));
-  const named = [club.ratingName, ...(club.usafh ?? []), ...members.flatMap((m) => [m.name, m.ratingName, ...(m.usafh ?? [])])];
+  const named = [...(club.alsoNamed ?? []), ...(club.usafh ?? []), ...members.flatMap((m) => [m.name, ...(m.alsoNamed ?? []), ...(m.usafh ?? [])])];
   return named.flatMap((name) => {
-    if (name === undefined || words(name).every((w) => known.has(w))) return [];
+    if (words(name).every((w) => known.has(w))) return [];
     words(name).forEach((w) => known.add(w));
     return [name.trim()];
   });

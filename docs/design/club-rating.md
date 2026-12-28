@@ -627,9 +627,9 @@ California clubs with players and club ties, `/clubs`) is not part of it; a regi
 
 ### 56.1 The file
 
-- **`clubs`**: each club once. `slug`; `name`, the display name the tournament pages print; `state` and `usafh` as USA
-  Field Hockey's December 2026 rankings list it, with the identity file's `note` and `joint`; `ratingName` where the
-  rating printed another name (73 clubs, so the rating files print what they printed); `match`, its prefixes; the
+- **`clubs`**: each club once. `slug`; `name`, the name every page prints (§76.13); `short`, the map's label where cutting
+  the name does not give one; `alsoNamed`, what else it goes by, for the search; `state` and `usafh` as USA
+  Field Hockey's December 2026 rankings list it, with the identity file's `note` and `joint`; `match`, its prefixes; the
   profile the tournament files carried (`region`, `california`, `norCal`, `siteClub`, `website`, `description`, each
   only with `evidence`); `aliases`, the slugs its tournament pages had before (44); and `programOf`, the club it is a
   team or program of.
@@ -2123,6 +2123,24 @@ Many clubs name a team Storm, so the name was tied to none. The owner knows most
 - **The least sure** are the 2024 and 2025 Winter Escapes: Cleveland's site lists the Winter Escape among the events its teams attend.
 - **What it moved.** MetroWest Storm has places last season: 118th overall, 102nd at U-14, 124th at U-19; its 2026-27 place is §76.11's. CFHC is 159th at U-16 and 167th at
   U-19 last season, on indoor games alone, and has not played in 2026-27. This season's top ten is the same in every view.
+
+### 76.13 What each club is called (2026-12-28)
+
+The first names came from events' entry lists, which cut a club to what fits: "WCUFHA", "ST Storm", "Summit". The rating had a second name for 73 clubs
+(`ratingName`), so one club could have two. Each now has one `name`, the most recognizable one, and 70 changed. The rule, in this order:
+
+1. **A California club is called what `/clubs` calls it** (tournaments.md §75.2): "VCRD" and "SF Hawks", with the full name on its page there.
+2. **The owner's word**: "Cleveland Field Hockey Club - Storm" for CFHC, whose teams play as Storm; "WC Eagles" stays, as that club calls itself so.
+3. **Initials are written out** where the club writes them out on its own site: "Phoenix Performance Academy", "Worcester County United", "Southern Tier Storm". Initials that
+   the club leads with there stay, with "Field Hockey" after them where it says so: "AGH Field Hockey", "WMASS HKY", "TCOYO Hockey".
+4. **A name cut to a common word, a place or a mascot has the rest of it**, as the club's site has it, else USA Field Hockey: "Summit Field Hockey", "Long Island Field Hockey",
+   "Omega Field Hockey Club". A name that is a team's alone stays short: "Electric Surge", "Charlotte Ambush".
+
+- **The map writes the short one**: the name without "Field Hockey Club", or the club's `short`, which for a club written out is what its teams play as ("PPA", "WCUFHA").
+- **An old name still finds the club**, on `/rankings` and `/national-clubs`: `alsoNamed` has it where `name`, `match` and `usafh` do not say it.
+- **Teams keep the names their events print**, and no club's address, ties, rating or rank changed.
+- **The least sure**: IFHCK keeps its initials, which its teams and its site's title use, over "International Field Hockey Club of Kentucky"; nobody was found to say what FSC and JHS
+  stand for; and no fuller name was found for Bearcats or Owego.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

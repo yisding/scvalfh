@@ -104,7 +104,7 @@ describe('archivedTeamClubPage', () => {
     // "Storm" is a name many clubs give a team: MetroWest's at the Winter Escapes, and Cleveland's at a qualifier in Michigan.
     expect(teamAt('winter-escape-2026', 'OPEN DIVISION', 'Storm')!.name).toBe('MetroWest Storm');
     expect(teamAt('winter-escape-2025', 'OPEN DIVISION', 'Storm')!.name).toBe('MetroWest Storm');
-    expect(teamAt('nitq-brighton-2025', 'U-16 Girls', 'Storm')!.name).toBe('CFHC');
+    expect(teamAt('nitq-brighton-2025', 'U-16 Girls', 'Storm')!.name).toBe('Cleveland Field Hockey Club - Storm');
   });
 
   it('leads every team of the National Club Championships to a club', () => {

@@ -64,7 +64,7 @@ export function buildNationalIndex(
   site: { clubs: readonly SiteClubPlace[]; of: ReadonlyMap<string, string> },
 ): NationalIndexView {
   const nameOf = (slug: string) => clubs.find((c) => c.slug === slug)?.name ?? slug;
-  const namesOf = (c: NationalClub) => [...c.match, ...(c.usafh ?? []), ...(c.ratingName ? [c.ratingName] : [])];
+  const namesOf = (c: NationalClub) => [...c.match, ...(c.usafh ?? []), ...(c.alsoNamed ?? [])];
   const byName = (a: NationalClubRow, b: NationalClubRow) => compareNames(a.name, b.name) || a.slug.localeCompare(b.slug);
   /** Every name its teams play under, its programs' among them. */
   const played = (c: NationalClub) => [...namesOf(c), ...clubs.filter((x) => x.programOf === c.slug).flatMap((x) => [x.name, ...namesOf(x)])];
