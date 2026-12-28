@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { inlineActions, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepNames, uncommented } from '../../support/workflow';
+import { inlineActions, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const WORKFLOWS = otherWorkflows();
 /** A workflow's jobs, each its own text. */
@@ -51,6 +51,13 @@ describe('every workflow', () => {
       for (const [, name] of text.matchAll(/uses: \.\/\.github\/actions\/(\S+)/g)) expect(actions, `${file}: ${name}`).toContain(name);
       for (const [, name] of text.matchAll(/uses: \.\/\.github\/workflows\/(\S+)/g)) expect(WORKFLOWS, `${file}: ${name}`).toContain(name);
     }
+  });
+
+  it('a job that pushes checks out the branch’s tip, not the commit its run was queued at', () => {
+    // A run that waited behind another would commit over that one's files, and conflict with it on the rebase.
+    const pushing = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
+    expect(pushing.length).toBeGreaterThanOrEqual(7);
+    for (const { file, job } of pushing) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
   });
 
   it('names no shell, so tests/support/shell.ts runs a step as the runner does', () => {

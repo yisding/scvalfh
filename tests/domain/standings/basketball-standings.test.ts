@@ -6,7 +6,8 @@
  * importing anything that reads it, as tests/catalog/leagues/soccer.test.ts does.
  *
  * The games are synthetic De Anza finals (Gunn, Homestead, Los Gatos, Lynbrook, Milpitas, Mountain View,
- * Palo Alto), built with tests/support/game-builder.ts so each carries the official stamp that makes it count.
+ * Palo Alto), and BVAL's where its own procedure is tested, built with tests/support/game-builder.ts so each carries
+ * the official stamp that makes it count.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -47,9 +48,9 @@ function win(winner: string, loser: string, score: [number, number] = [60, 50]):
   return m.builder.game({ home: winner, away: loser, hs: score[0], as: score[1], date: `2027-01-${String((day % 28) + 2).padStart(2, '0')}` });
 }
 
-/** The De Anza rows over `games`, in table order, as [slug, place, resolvedBy, shared]. */
-function table(games: Game[]): Standing[] {
-  return m.engine.sortStandings(m.engine.computeStandings(games).filter((s) => s.division === 'de-anza'));
+/** A division's rows over `games` (De Anza's unless another is named), in table order. */
+function table(games: Game[], division = 'de-anza'): Standing[] {
+  return m.engine.sortStandings(m.engine.computeStandings(games).filter((s) => s.division === division));
 }
 const row = (rows: Standing[], slug: string): Standing => {
   const found = rows.find((r) => r.slug === slug);
@@ -276,10 +277,120 @@ describe('basketball: teams level on their record (Article VI §1.1)', () => {
     const mountainView = row(rows, 'mountain-view');
     expect([gunn.computed.place, homestead.computed.place]).toEqual([2, 2]);
     expect(gunn.tiebreak.resolvedBy).toBe('coaches-vote');
+    // Every meeting has been played, so the note does not say that one is still to come.
+    expect(gunn.tiebreak.note).toBe(
+      'Level at 4-3 (.571) with Homestead; not separable, because they fared differently against teams level with each other on league record — Article VI §1.1 (a blind coaches’ vote of the division, then a coin flip — we cannot compute either, so the teams stay level). We show them level.',
+    );
     // The lower pair is level too: it split against the level pair above it, which has no order to walk.
     expect([milpitas.computed.place, mountainView.computed.place]).toEqual([4, 4]);
     expect(milpitas.tiebreak.shared).toBe(true);
     expect(row(rows, 'palo-alto').computed.place).toBe(6);
+  });
+
+  it('a level group is asked for a meeting not yet played before it is called a split', () => {
+    // Gunn and Homestead (2-3) split and are level against Lynbrook. Milpitas and Mountain View (1-3) are level beneath
+    // them: Gunn beat Milpitas, which beat Homestead, and Homestead has not played Mountain View.
+    const rows = table([
+      win('gunn', 'homestead'),
+      win('homestead', 'gunn'),
+      win('lynbrook', 'gunn'),
+      win('lynbrook', 'homestead'),
+      win('gunn', 'milpitas'),
+      win('milpitas', 'homestead'),
+      win('mountain-view', 'gunn'),
+      win('homestead', 'palo-alto'),
+      win('lynbrook', 'milpitas'),
+      win('lynbrook', 'milpitas'),
+      win('lynbrook', 'mountain-view'),
+      win('lynbrook', 'mountain-view'),
+      win('lynbrook', 'mountain-view'),
+    ]);
+    expect(row(rows, 'milpitas').tiebreak.tiedWith).toEqual([row(rows, 'mountain-view').teamId]);
+    expect(row(rows, 'homestead').tiebreak.note).toMatch(
+      /^Level at 2-3 \(\.400\) with Gunn; not separable yet, because the tied teams have not all played the opponents/,
+    );
+  });
+});
+
+describe('basketball: BVAL seeds one team at a time (By-Laws §10.3)', () => {
+  /** `a` and `b` share first; `x` and `y`, level beneath them, each beat one of the two and lost to the other. */
+  const splitAgainstTheLeaders = (a: string, b: string, x: string, y: string, last: string): Game[] => [
+    win(a, b), win(b, a), win(x, y), win(y, x),
+    win(x, a), win(b, x), win(a, y), win(y, b),
+    win(a, last), win(a, last), win(b, last), win(b, last),
+  ];
+
+  it('teams that split against the level leaders are level too, whichever leader’s name sorts first', () => {
+    for (const [a, b] of [['christopher', 'willow-glen'], ['willow-glen', 'christopher']]) {
+      const rows = table(splitAgainstTheLeaders(a, b, 'leigh', 'westmont', 'pioneer'), 'mt-hamilton');
+      expect([a, b, 'leigh', 'westmont', 'pioneer'].map((slug) => row(rows, slug).computed.place), a).toEqual([1, 1, 3, 3, 5]);
+      expect(row(rows, 'leigh').tiebreak, a).toMatchObject({ resolvedBy: 'coin-flip', shared: true });
+      expect(row(rows, 'leigh').tiebreak.note, a).toMatch(
+        /^Level at 2-2 \(\.500\) with Westmont; not separable, because they fared differently against teams level with each other on league record — BVAL Basketball By-Laws/,
+      );
+    }
+  });
+
+  it('a tie that waits on a meeting not yet played says so, not that every criterion was tried', () => {
+    // Leigh and Westmont (1-1) have not met, and only Leigh has played first-place Christopher.
+    const rows = table([
+      win('christopher', 'leigh'), win('christopher', 'pioneer'), win('christopher', 'pioneer'),
+      win('leigh', 'pioneer'), win('westmont', 'pioneer'), win('santa-teresa', 'westmont'), win('christopher', 'santa-teresa'),
+    ], 'mt-hamilton');
+    expect(row(rows, 'christopher').computed.place).toBe(1);
+    expect(row(rows, 'leigh').tiebreak.shared).toBe(true);
+    expect(row(rows, 'leigh').tiebreak.note).toMatch(/not separable yet, because the tied teams have not all played the opponents/);
+  });
+
+  it('when a step narrows a tie to two teams, their walk reads the tie-mates left behind first', () => {
+    // The De Anza case above, seeded one team at a time: head-to-head leaves Andrew Hill and Del Mar ahead of Gunderson
+    // and James Lick. They split and are level against Mt. Pleasant, so the next opponent down is Gunderson (Andrew
+    // Hill 2-0, Del Mar 1-1), not sixth-place Yerba Buena, which beat Andrew Hill and lost to Del Mar. The other three
+    // then start again, and head-to-head brings Gunderson out before Del Mar.
+    const [ah, dm, gu, jl, mp, sj, yb] = ['andrew-hill', 'del-mar', 'gunderson', 'james-lick', 'mt-pleasant', 'san-jose', 'yerba-buena'];
+    const rows = table([
+      win(ah, dm), win(dm, ah),
+      win(ah, gu), win(ah, gu), win(jl, ah),
+      win(dm, gu), win(gu, dm), win(dm, jl),
+      win(gu, jl), win(gu, jl),
+      win(mp, ah), win(mp, dm), win(jl, sj), win(jl, sj),
+      win(ah, sj), win(sj, dm), win(yb, ah), win(dm, yb), win(mp, yb),
+    ], 'west-valley');
+    expect([ah, gu, dm, jl].map((slug) => row(rows, slug).computed.place)).toEqual([2, 3, 4, 5]);
+    expect(row(rows, ah).tiebreak.resolvedBy).toBe('record-vs-placed');
+  });
+
+  // Christopher and Leigh split and are level for 1st over a three-team tie of Pioneer, Westmont and Willow Glen.
+  const [CH, LE, PI, WE, WG, ST] = ['christopher', 'leigh', 'pioneer', 'westmont', 'willow-glen', 'santa-teresa'];
+
+  it('a lower tie is read only as far as its own seeding is certain', () => {
+    // Pioneer leads the lower tie on head-to-head. Westmont won one of three in it and Willow Glen one of four, but the
+    // two split, so once Pioneer is out nothing before their own walk orders them. Christopher beat Westmont and lost to
+    // Willow Glen, Leigh the reverse: neither result may decide 1st.
+    const rows = table([
+      win(CH, LE), win(LE, CH),
+      win(CH, PI), win(CH, PI), win(LE, PI), win(LE, PI),
+      win(CH, WE), win(WG, CH), win(WE, LE), win(LE, WG),
+      win(PI, WG), win(PI, WG), win(PI, WE), win(WG, WE), win(WE, WG),
+      win(WG, ST), win(WE, ST), win(ST, WE),
+    ], 'mt-hamilton');
+    for (const slug of [PI, WE, WG]) expect(row(rows, slug).computed.winPct, slug).toBeCloseTo(3 / 7);
+    expect([CH, LE, PI, WE, WG].map((slug) => row(rows, slug).computed.place)).toEqual([1, 1, 3, 4, 4]);
+    expect(row(rows, CH).tiebreak.note).toMatch(/fared differently against teams level with each other on league record/);
+  });
+
+  it('a team beaten by both of an unsettled pair is certain to be below them, so the walk reads it', () => {
+    // Pioneer and Westmont split and each beat Willow Glen. Christopher and Leigh are level against the pair, and only
+    // Christopher beat Willow Glen.
+    const rows = table([
+      win(CH, LE), win(LE, CH),
+      win(CH, PI), win(LE, PI), win(CH, WE), win(LE, WE), win(CH, WG), win(WG, LE),
+      win(PI, WE), win(WE, PI), win(PI, WG), win(WE, WG),
+      win(ST, CH), win(LE, ST), win(WG, ST),
+    ], 'mt-hamilton');
+    for (const slug of [PI, WE, WG]) expect(row(rows, slug).computed.winPct, slug).toBe(0.4);
+    expect([CH, LE, PI, WE, WG].map((slug) => row(rows, slug).computed.place)).toEqual([1, 2, 3, 3, 5]);
+    expect(row(rows, CH).tiebreak.resolvedBy).toBe('record-vs-placed');
   });
 });
 

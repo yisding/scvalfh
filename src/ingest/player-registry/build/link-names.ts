@@ -13,16 +13,13 @@
  */
 
 import type { ReviewItem } from '../registry-schema';
-import { classGap, classYearsOfRows } from './class-years';
+import { MAX_CLASS_GAP, classGap, classYearsOfRows } from './class-years';
 import type { Clusters } from './clusters';
 import type { AreDistinct } from './decisions';
 import { byText, teamKey } from './keys';
 import { spellingOf } from './name-rules';
 import type { Row } from './rows';
 import type { PendingReview } from './split-careers';
-
-/** Class years further apart than this are two people's. */
-const MAX_CLASS_GAP = 1;
 
 export function linkNames(rows: readonly Row[], clusters: Clusters, areDistinct: AreDistinct): PendingReview[] {
   const reviews: PendingReview[] = [];

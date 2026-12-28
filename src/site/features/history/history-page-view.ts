@@ -76,9 +76,11 @@ export const leagueShortName = (id: LeagueId) => getLeague(id).shortName;
  * grouping and nobody published a table of it (GROUPS_SENTENCE says so).
  */
 const UNAVAILABLE_LEAGUES = UNAVAILABLE.filter((l) => !isIndependentLeague(l.id));
+/** "PCAL, MCAL and EAL"; '' when every league has its tables. */
+export const UNAVAILABLE_NAMES = listWords(UNAVAILABLE_LEAGUES.map((l) => leagueShortName(l.id)));
 /** "PCAL, MCAL and EAL are", "MCAL is", or null when every league has its tables. */
 export const UNAVAILABLE_SUBJECT = UNAVAILABLE_LEAGUES.length
-  ? `${listWords(UNAVAILABLE_LEAGUES.map((l) => leagueShortName(l.id)))} ${UNAVAILABLE_LEAGUES.length === 1 ? 'is' : 'are'}`
+  ? `${UNAVAILABLE_NAMES} ${UNAVAILABLE_LEAGUES.length === 1 ? 'is' : 'are'}`
   : null;
 /** "The LA independents are this site’s grouping, so no table of them was published.", or null with no such group. */
 export const GROUPS_SENTENCE = historyGroupsSentence();

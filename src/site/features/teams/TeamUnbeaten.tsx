@@ -20,8 +20,8 @@ import type { UnbeatenOpponent } from './unbeaten';
  *
  * An opponent whose remaining games exist ONLY in the league's official schedule is never counted
  * as a scheduled game we have a time and a page for. A fixture dated today or later reads "next
- * <date>", as the official-only fixture list marks it Upcoming; only one whose day has passed with
- * no result is labelled "unreported" (and explained under the list). The copy's noun is
+ * <date>", as the official-only fixture list marks it Upcoming; only a meeting whose day has passed with
+ * no result, listed by a feed or not, is labelled "unreported" (and explained under the list). The copy's noun is
  * the league's `gamesWord`: `division opponent` in a two-division league and `league opponent` in a
  * single-division one.
  */
@@ -31,13 +31,13 @@ function nothingLeft(fixed: boolean): string {
   return fixed ? 'no games left' : 'no league game listed';
 }
 
-/** The row's status reads "N unreported": nothing ahead of it, and a past fixture with no result. */
+/** The row's status reads "N unreported": nothing ahead of it, and a past meeting with no result. */
 function readsUnreported(opponent: UnbeatenOpponent): boolean {
   return (
     opponent.nextDate === null &&
     opponent.remaining === 0 &&
     opponent.nextFixtureDate === null &&
-    opponent.unreportedFixtures > 0
+    opponent.unreported > 0
   );
 }
 
@@ -45,7 +45,7 @@ function statusOf(opponent: UnbeatenOpponent, fixed: boolean): string {
   if (opponent.nextDate !== null) return `next ${monthDay(opponent.nextDate)}`;
   if (opponent.remaining > 0) return `${opponent.remaining} to play`;
   if (opponent.nextFixtureDate !== null) return `next ${monthDay(opponent.nextFixtureDate)}`;
-  if (readsUnreported(opponent)) return `${opponent.unreportedFixtures} unreported`;
+  if (readsUnreported(opponent)) return `${opponent.unreported} unreported`;
   return nothingLeft(fixed);
 }
 
@@ -62,14 +62,16 @@ function recordOf(opponent: UnbeatenOpponent): string {
  */
 function sentenceFor(opponent: UnbeatenOpponent, leagueShort: string, fixed: boolean): string {
   const shown = [opponent.shortName, recordOf(opponent), statusOf(opponent, fixed)].filter((part) => part !== '').join(' ');
-  const played = opponent.played === 0 ? 'not played yet' : `${plural(opponent.played, 'game')} played`;
+  // A meeting whose day has passed unreported may have been played, so it is never called "not played yet".
+  const unmet = opponent.unreported > 0 ? null : 'not played yet';
+  const played = opponent.played === 0 ? unmet : `${plural(opponent.played, 'game')} played`;
   const scheduleOnly =
     opponent.nextDate !== null || opponent.remaining > 0
       ? null
       : opponent.nextFixtureDate !== null
         ? `next meeting ${monthDay(opponent.nextFixtureDate)} on ${leagueShort}’s schedule`
-        : opponent.unreportedFixtures > 0
-          ? `${opponent.unreportedFixtures} scheduled per ${leagueShort} with no result reported`
+        : opponent.unreported > 0
+          ? `${opponent.unreported} past ${opponent.unreported === 1 ? 'meeting' : 'meetings'} with no result reported`
           : null;
   return [shown, played, scheduleOnly].filter((part) => part !== null).join(', ');
 }
@@ -123,7 +125,7 @@ export function TeamUnbeaten({ view }: TeamUnbeatenProps) {
       </ul>
       {/* Only when a row actually says "unreported". */}
       {view.unbeaten.some(readsUnreported) ? (
-        <p className="sx-note">{`An “unreported” meeting is scheduled per ${short} with no result reported.`}</p>
+        <p className="sx-note">An “unreported” meeting’s day has passed with no result reported.</p>
       ) : null}
     </section>
   );

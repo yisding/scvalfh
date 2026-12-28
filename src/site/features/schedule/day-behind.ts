@@ -98,7 +98,7 @@ export function dayAheadScript(
     `document.addEventListener('click',function(e){var a=e.target,t=g(),r;` +
     `if(!t||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;` +
     `a=a&&a.closest?a.closest('a[href]'):0;if(!a||a.closest('[data-keep-day]'))return;` +
-    // The path part only: the phone's Scores tab is `/schedule#<landing date>` (BottomTabBar.tsx).
+    // The path part only: an old `/schedule#<date>` link goes to the reader's day too.
     `r=a.getAttribute('target');if(r&&r!='_self')return;r=(a.getAttribute('href')||'').split(/[?#]/)[0];` +
     `if(${toHome}r=='/schedule'||r=='/schedule/'){e.preventDefault();e.stopPropagation();location.assign('/scores/'+t)}},true)}catch(e){}})();`
   );

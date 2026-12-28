@@ -88,7 +88,8 @@ function jvNotes(game: Game, crossLevel: string | null): string[] {
   const differs = jvDiffersNote(game);
   return [
     ...(slot ? [`${slot.source} ${slot.name} plays ${getTeamBySlug(slot.jvFor)?.name ?? slot.jvFor}’s ${SECOND_LEVEL.short} slot.`] : []),
-    ...(isOfficialJvContestId(game.contestId)
+    // Once its day has passed, the status note says it (src/site/shared/games/describe-game.ts).
+    ...(isOfficialJvContestId(game.contestId) && game.status === 'scheduled'
       ? [`Listed from the league’s own ${SECOND_LEVEL.short} schedule; no source lists this game yet.`]
       : []),
     ...(differs ? [differs] : []),

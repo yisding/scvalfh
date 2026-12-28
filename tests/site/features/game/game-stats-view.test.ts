@@ -151,6 +151,8 @@ describe('buildGameStatsView', () => {
     expect(notes(score)).toEqual([]);
     expect(notes(score - 1)).toEqual([`Scorers are entered for ${score - 1} of the ${score} goals.`]);
     expect(notes(score + 1)).toEqual([`The entries credit ${score + 1} goals, more than the ${score} on the scoreboard.`]);
+    const shutOut = { ...model(), game: { ...GAME, home: { ...GAME.home, score: 0 } } };
+    expect(homeSide(shutOut, only(HOME, scorer(1))).notes).toEqual(['The entries credit 1 goal, more than the 0 on the scoreboard.']);
     // A forfeit's score is not a game's goals.
     const forfeit = { ...model(), game: { ...GAME, forfeitBy: 'away' as const } };
     expect(homeSide(forfeit, only(HOME, scorer(1))).notes).toEqual([]);

@@ -7,7 +7,7 @@
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import AwardsBlock from '../../../../src/site/features/history/AwardsBlock';
 import {
@@ -260,5 +260,21 @@ describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN §24
     // No drawn line carries a seed.
     expect(toc).toContain('class="sx-tie-line"');
     expect(toc).not.toContain('sx-seed');
+  });
+});
+
+describe('the page’s description in a build no league of which published its standings (val-soccer)', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('names the league, the sport and the season, and claims no standings and no awards', async () => {
+    vi.stubEnv('SCVAL_SPORT', 'val-soccer');
+    vi.resetModules();
+    const { AVAILABLE, SEASON } = await import('../../../../src/site/features/history/history-page-view');
+    const { historyMetadata } = await import('../../../../src/site/features/history/pages/HistoryPage');
+    expect(AVAILABLE).toEqual([]);
+    expect(historyMetadata().description).toBe(`VAL girls soccer, ${SEASON} season: we found no official final standings.`);
   });
 });

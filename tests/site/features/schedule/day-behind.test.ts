@@ -214,7 +214,7 @@ describe('the head script', () => {
     const page = load(noonAfter(1), '/scores/2026-12-02');
     expect(page.click({ href: '/' })).toEqual({ prevented: true, stopped: true });
     expect(page.click({ href: '/schedule' })).toEqual({ prevented: true, stopped: true });
-    // The phone's Scores tab carries its landing date as a fragment (BottomTabBar.tsx).
+    // A date on the link is not a day of its own here: the calendar's days link to /scores/<date>.
     expect(page.click({ href: '/schedule#2026-12-01' })).toEqual({ prevented: true, stopped: true });
     expect(page.click({ href: '/schedule/' })).toEqual({ prevented: true, stopped: true });
     expect(page.assigned).toEqual(Array(4).fill('/scores/2026-12-02'));

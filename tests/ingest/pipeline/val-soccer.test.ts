@@ -20,6 +20,14 @@ let support: typeof import('../../pipeline/support/run-corpus');
 let snapshot: Snapshot;
 let run: Awaited<ReturnType<typeof support.snapshotOf>>['run'];
 
+/** The site's modules, imported after this, read `published` as their snapshot. */
+function loadedFrom(published: Snapshot): void {
+  const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-val-')), 'snapshot.json');
+  writeFileSync(file, JSON.stringify(published));
+  vi.stubEnv('SCVAL_SNAPSHOT', file);
+  vi.resetModules();
+}
+
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'val-soccer');
   vi.resetModules();
@@ -45,11 +53,49 @@ describe('the VAL pipeline, offline from the corpus', () => {
     expect(snapshot.sources.map((s) => [s.id, s.kind, s.status, s.rowCount])).toEqual([['teamsideline', 'league-schedule', 'ok', 60]]);
   });
 
+  it('reads a game whose day has passed with no score as not reported, and one the league calls off as postponed', async () => {
+    const { teamsidelineGames } = await import('../../../src/ingest/sources/teamsideline/games');
+    const { parseTeamsidelinePage } = await import('../../../src/ingest/sources/teamsideline/page');
+    const page = parseTeamsidelinePage(readFileSync(path.join(REPO, 'tests/fixtures/corpus', CORPUS, 'teamsideline/schedule/main.html'), 'utf8'));
+    // The page as captured, with one of the four games of Dec 15 called off in the league's own comment.
+    page.games.find((g) => g.home.name === 'Columbia Bulldogs')!.comments.push('Postponed: field closed');
+    const statusesAt = (fetchedAt: string) =>
+      teamsidelineGames({ page, scheduleId: '731407', fallYear: 2026, fetchedAt })
+        .games.filter((g) => g.dateKey <= '2026-12-16')
+        .map((g) => `${g.dateKey.slice(5)} ${g.home.slug} ${g.status}`);
+    // 11 PM Pacific on the 15th: that day is not over.
+    expect(statusesAt('2026-12-16T07:00:00.000Z')).toEqual([
+      '12-14 lawson score-pending', '12-15 columbia postponed', '12-15 graham scheduled', '12-15 kennedy scheduled', '12-15 miller scheduled', '12-16 graham scheduled',
+    ]);
+    expect(statusesAt('2026-12-16T20:00:00.000Z')).toEqual([
+      '12-14 lawson score-pending', '12-15 columbia postponed', '12-15 graham score-pending', '12-15 kennedy score-pending', '12-15 miller score-pending', '12-16 graham scheduled',
+    ]);
+  });
+
+  it('tells a reader the same of a game past its day with no score on every page that counts it', async () => {
+    const later = await support.snapshotOf({ corpus: CORPUS, fetchedAt: '2026-12-16T20:00:00.000Z' });
+    expect(later.snapshot.counts).toMatchObject({ games: 55, finals: 0, pending: 5 });
+    loadedFrom(later.snapshot);
+    const { buildGameView } = await import('../../../src/site/features/game/game-view');
+    const { gameDescription } = await import('../../../src/site/features/game/game-sentences');
+    const { buildStandingsPageView } = await import('../../../src/site/features/standings/standings-page-view');
+    const { countGames, unfilteredCountLine } = await import('../../../src/site/shared/game-list/filter-data');
+    const { getGames } = await import('../../../src/store/season/games');
+    expect(unfilteredCountLine(countGames(getGames()))).toBe('55 games · 0 final scores · 50 to come · 5 not reported');
+    const model = buildGameView('2026-12-15-hyde-at-graham')!;
+    expect(model.display).toMatchObject({ statusLabel: 'SCORE NOT REPORTED', note: 'We will update when the league posts it.' });
+    // The league's page says only that there is no score: whether the game was played is not known.
+    expect(gameDescription(model)).toMatch(/\. No score reported yet\.$/);
+    expect(buildStandingsPageView('val').views[0].footnotes[0]).toBe('5 past league games have no score yet, so they aren’t counted anywhere above.');
+    // On a team's page the meeting is unreported, not one still to play.
+    const { buildTeamPageView } = await import('../../../src/site/features/teams/team-view');
+    const meetings = buildTeamPageView('graham')!.unbeaten;
+    expect(meetings.find((o) => o.slug === 'hyde')).toMatchObject({ played: 0, remaining: 0, unreported: 1, nextDate: null });
+    expect(meetings.find((o) => o.slug === 'cupertino-ms')).toMatchObject({ played: 0, remaining: 1, unreported: 0, nextDate: '2026-12-16' });
+  }, 120_000);
+
   it('draws the semifinals from the quarterfinals they follow, not by reseeding', async () => {
-    const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-val-')), 'snapshot.json');
-    writeFileSync(file, JSON.stringify(snapshot));
-    vi.stubEnv('SCVAL_SNAPSHOT', file);
-    vi.resetModules();
+    loadedFrom(snapshot);
     const data = await importSeason();
     const projection = data.getLeagueTournament('val');
     const sf = projection.games.filter((g) => g.round === 'semifinal');

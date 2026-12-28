@@ -11,7 +11,7 @@ import { withLocationRound } from '../../../domain/postseason/round-from-venue';
 import type { Game } from '../../../model/game';
 import type { TournamentGame } from '../../../model/postseason';
 import { getLeagueTournament } from '../../../store/season/postseason';
-import { postseasonTagOf } from '../../shared/games/game-kind';
+import { postseasonTagOf, unbracketedEventName } from '../../shared/games/game-kind';
 import type { CountsAs } from './counts-as';
 
 /**
@@ -61,7 +61,7 @@ export function postseasonView(game: Game, league: LeagueConfig | null): Postsea
     // src/domain/postseason/round-from-venue.ts), joins the label, 'EAL Super Regional semifinal', as an MCAL slot's
     // does; with none, the event's name alone.
     const sentence = `${league.postseason.name} game — it does not count in the league table.`;
-    const label = withLocationRound(`${league.shortName} ${league.postseason.name}`, game.venue.text);
+    const label = withLocationRound(unbracketedEventName(league.shortName, league.postseason.name), game.venue.text);
     return {
       contextLabel: label,
       countsAs: { label, detail: sentence, classificationNote: null },

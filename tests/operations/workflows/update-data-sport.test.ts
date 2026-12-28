@@ -54,10 +54,10 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     const temp = scratchDir();
     const write = (file: string, value: unknown) => put(dir, file, `${JSON.stringify(value)}\n`);
     // Each call is one line, its arguments apart (a tab between them): two flags are never mistaken for one argument
-    // holding both. FAIL_ON names a call that fails.
+    // holding both. FAIL_ON names a call that fails, with FAIL_CODE.
     const log = (name: string) => `{ printf '%s' ${name}; [ "$#" -eq 0 ] || printf '\\t%s' "$@"; echo; } >> "$CALLS"`;
     const bin = fakeCommands(path.join(temp, 'bin'), {
-      pnpm: `${log('pnpm')}\nif [ "$*" = "\${FAIL_ON:-}" ]; then exit 1; fi`,
+      pnpm: `${log('pnpm')}\nif [ "$*" = "\${FAIL_ON:-}" ]; then exit "\${FAIL_CODE:-1}"; fi`,
       // `date +%u` is the roster gate's day of the week; anything else is the real date.
       date: 'if [ "$*" = "+%u" ]; then echo "$FAKE_DOW"; else /bin/date "$@"; fi',
     });
@@ -124,8 +124,10 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     const s = scratch('soccer');
     const morning = '30 14 * 1-3,11-12 *';
     const both = argv('pnpm fetch-rosters', 'pnpm fetch-rosters --level jv');
+    // The scheduled run reads them inside the season window only.
+    const inSeason = argv('pnpm fetch-rosters --in-season', 'pnpm fetch-rosters --level jv --in-season');
     const monday = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '1' });
-    expect(monday.calls).toEqual(both);
+    expect(monday.calls).toEqual(inSeason);
     expect(monday.output.fetched).toBe('true');
     // The morning cron on another day, and the evening cron on a Monday: skipped, and green.
     const tuesday = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '2' });
@@ -134,7 +136,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     expect([evening.code, evening.calls]).toEqual([0, []]);
     // A manual run, and every run of a refresh that names no cron (volleyball's, weekly itself).
     expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3' }).calls).toEqual(both);
-    expect(s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: '20 14 * 8-11 6', ROSTERS_CRON: '', FAKE_DOW: '6' }).calls).toEqual(both);
+    expect(s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: '20 14 * 8-11 6', ROSTERS_CRON: '', FAKE_DOW: '6' }).calls).toEqual(inSeason);
     // A varsity read that fails does not cost the JV read: both are tried, the step fails, and nothing says "fetched".
     const failed = s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FAIL_ON: 'fetch-rosters' });
     expect([failed.code, failed.calls, failed.output.fetched]).toEqual([1, both, undefined]);
@@ -142,6 +144,19 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     const all = argv('pnpm fetch-rosters', 'pnpm fetch-rosters --level jv', 'pnpm fetch-rosters --level freshman');
     expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FRESHMAN_LEVEL: 'true' }).calls).toEqual(all);
     expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FRESHMAN_LEVEL: 'false' }).calls).toEqual(both);
+  });
+
+  it('Fetch rosters: a scheduled run keeps the season window at every level, and one that finds it closed did not read every page', () => {
+    // "fetched" lets the Held-back issues step close the rosters' issue: a run that read nothing must not.
+    const s = scratch('soccer');
+    const morning = '30 14 * 1-3,11-12 *';
+    const every = argv('pnpm fetch-rosters --in-season', 'pnpm fetch-rosters --level jv --in-season', 'pnpm fetch-rosters --level freshman --in-season');
+    const scheduled = { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '1', FRESHMAN_LEVEL: 'true' };
+    const open = s.run('Fetch rosters', scheduled);
+    expect([open.code, open.calls, open.output.fetched]).toEqual([0, every, 'true']);
+    // What scripts/refresh/fetch-rosters.ts exits with outside the window: green, and no level is read.
+    const closed = s.run('Fetch rosters', { ...scheduled, FAIL_ON: 'fetch-rosters --in-season', FAIL_CODE: '3' });
+    expect([closed.code, closed.calls, closed.output.fetched]).toEqual([0, every.slice(0, 1), undefined]);
   });
 
   it('Test and Held-back issues: the sport, then the refresh gate and the groups the sport has', () => {

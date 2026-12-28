@@ -17,15 +17,15 @@ export interface UnbeatenOpponent {
   record: Record3;
   /** Games already played against them. */
   played: number;
-  /** Remaining league meetings that are in the feed. */
+  /** League meetings in the feed that are still to be played: no result, and not one whose day passed unscored. */
   remaining: number;
   /** The next meeting's date key, when one is scheduled. */
   nextDate: string | null;
   /**
-   * Official fixtures against them with no published contest, dated BEFORE today: the meeting's day
-   * has passed and no source has its result. Never a result itself.
+   * Meetings whose day has passed with no result from any source: league games in the feed whose score is not reported,
+   * and official fixtures with no published contest dated BEFORE today. Never a result itself.
    */
-  unreportedFixtures: number;
+  unreported: number;
   /**
    * The earliest official fixture against them with no published contest dated today or later
    * (YYYY-MM-DD), or null. Not "unreported": its day has not come, and the fixture list marks it
@@ -46,6 +46,7 @@ export function buildUnbeaten(team: Team, leagueLog: Game[], today: string): Unb
       const record: Record3 = { w: 0, l: 0, t: 0 };
       let played = 0;
       let remaining = 0;
+      let unreported = 0;
       let nextDate: string | null = null;
       for (const game of meetings) {
         const outcome = outcomeOf(game, team.id);
@@ -54,6 +55,8 @@ export function buildUnbeaten(team: Team, leagueLog: Game[], today: string): Unb
           if (outcome === 'W') record.w += 1;
           else if (outcome === 'L') record.l += 1;
           else record.t += 1;
+        } else if (game.status === 'score-pending') {
+          unreported += 1;
         } else {
           remaining += 1;
           if (game.dateKey >= today && (nextDate === null || game.dateKey < nextDate)) {
@@ -74,7 +77,7 @@ export function buildUnbeaten(team: Team, leagueLog: Game[], today: string): Unb
         played,
         remaining,
         nextDate,
-        unreportedFixtures: officialOnly.filter((f) => f.dateKey < today).length,
+        unreported: unreported + officialOnly.filter((f) => f.dateKey < today).length,
         nextFixtureDate: nextFixture ? nextFixture.dateKey : null,
       };
     })

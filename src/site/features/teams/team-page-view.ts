@@ -20,6 +20,7 @@ import { buildPlayerStatsView } from './player-stats-view';
 import type { PlayerStatsView } from './player-stats-view';
 import { buildRosterView } from './roster-view';
 import type { RosterView } from './roster-view';
+import { missingResults } from './team-headlines';
 import { buildTeamPageView } from './team-view';
 import type { TeamPageView } from './team-view';
 import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
@@ -179,10 +180,10 @@ export function buildTeamPageParts(view: TeamPageView): TeamPageParts {
   };
 }
 
-/** '4-1-0 in De Anza (13 pts)', by what the league's table is ordered on, or that no result is reported. */
+/** '4-1-0 in De Anza (13 pts)', by what the league's table is ordered on, or that it has no league result yet. */
 function recordInTable(view: TeamPageView): string {
   const { team, standing, hasResults, scopeLabel } = view;
-  if (!hasResults || !standing) return `${scopeLabel} — no results reported`;
+  if (!hasResults || !standing) return `${scopeLabel} — ${missingResults(view).toLowerCase()}`;
   const { rules } = leagueOfDivision(team.division);
   const ordered = ordersByRecord(rules) ? orderValueShort(rules, standing.computed) : plural(standing.computed.pts, 'pt', 'pts');
   return `${recordString(standing.computed)} in ${scopeLabel} (${ordered})`;

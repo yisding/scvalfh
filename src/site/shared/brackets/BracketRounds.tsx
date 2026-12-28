@@ -7,11 +7,12 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
  * each round's content here as a node).
  *
  * From 1024px the rounds are columns and every one shows (app/globals.css `.sx-bracket`). Below that
- * a round shows only while it carries `data-current`, and this component decides which: the server
- * marks EVERY round, so without JavaScript they all read, stacked; once hydrated, one round shows and
- * the tab row above picks another. The first choice is the round the caller calls current (the first
- * with a game still to finish), unless the address names a cell of another round (a game's "Bracket"
- * link lands on its cell: src/site/shared/brackets/bracket-link.ts), which then wins.
+ * only the round with `data-current` does, and the tab row above picks another. The first choice is the
+ * round the caller calls current (the first with a game still to finish), which the server's HTML marks,
+ * so the page keeps its height as it hydrates and a link to a section under a bracket lands on it. An
+ * address that names a cell of another round (a game's "Bracket" link lands on its cell:
+ * src/site/shared/brackets/bracket-link.ts) then wins. Without JavaScript, and on paper, every round
+ * reads, stacked: the stylesheet hides one only on a screen with `data-js`.
  */
 export interface BracketRoundsProps {
   /** One entry per round, in order. */
@@ -30,19 +31,12 @@ export interface BracketRoundsProps {
   label: string;
 }
 
-const noop = () => () => {};
-
 function subscribeHash(onChange: () => void): () => void {
   window.addEventListener('hashchange', onChange);
   return () => window.removeEventListener('hashchange', onChange);
 }
 
 export function BracketRounds({ rounds, current, label }: BracketRoundsProps) {
-  const hydrated = useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
   const hash = useSyncExternalStore(
     subscribeHash,
     () => window.location.hash.slice(1),
@@ -53,11 +47,10 @@ export function BracketRounds({ rounds, current, label }: BracketRoundsProps) {
   const named = hash ? rounds.findIndex((round) => round.ids.includes(hash)) : -1;
   const shown = picked && picked.hash === hash ? picked.index : named >= 0 ? named : current;
 
-  // The browser scrolled to the named cell while every round was still stacked; narrowing to one
-  // round moved it, so bring it back into view.
+  // The browser cannot scroll to a cell of a hidden round, so once its round shows, bring it into view.
   useEffect(() => {
-    if (hydrated && named >= 0) document.getElementById(hash)?.scrollIntoView({ block: 'center' });
-  }, [hydrated, named, hash]);
+    if (named >= 0) document.getElementById(hash)?.scrollIntoView({ block: 'center' });
+  }, [named, hash]);
 
   return (
     <>
@@ -69,7 +62,7 @@ export function BracketRounds({ rounds, current, label }: BracketRoundsProps) {
                 <button
                   type="button"
                   className="sx-tab"
-                  aria-pressed={hydrated && index === shown}
+                  aria-pressed={index === shown}
                   onClick={() => setPicked({ index, hash })}
                 >
                   {round.tab}
@@ -81,7 +74,7 @@ export function BracketRounds({ rounds, current, label }: BracketRoundsProps) {
       ) : null}
       <div className="sx-bracket mt-3">
         {rounds.map((round, index) => (
-          <div key={round.key} className="sx-round" data-current={!hydrated || index === shown ? '' : undefined}>
+          <div key={round.key} className="sx-round" data-current={index === shown ? '' : undefined}>
             {round.content}
           </div>
         ))}

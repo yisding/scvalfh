@@ -59,6 +59,9 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
         with:
+          # The branch's tip, not the commit the run was queued at: a run queued behind another refresh must start from
+          # that run's commit, or its own would conflict with it on the rebase (every caller writes data/players.json).
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Install dependencies
@@ -148,13 +151,19 @@ jobs:
               exit 0
             fi
           fi
+          # A scheduled run reads them in the season window only, as every fetch above does by itself (the crons run to the
+          # end of the window's last month); a manual run reads them on any day.
+          window=()
+          if [ "$EVENT" = schedule ]; then window=(--in-season); fi
           # Each script exits 1 when any team's page failed (it still writes its file, keeping that team's
           # previous rows), so the JV pages are read whatever the varsity run said, and the freshman pages (where the
           # sport has the level: data/<sport>/freshman-rosters.json) whatever either said.
           rc=0
-          pnpm fetch-rosters || rc=1
-          pnpm fetch-rosters --level jv || rc=1
-          if [ "${FRESHMAN_LEVEL:-}" = "true" ]; then pnpm fetch-rosters --level freshman || rc=1; fi
+          pnpm fetch-rosters "${window[@]}" || rc=$?
+          # 3: the window is closed, for every level alike. Nothing was read, so "fetched" is not said.
+          if [ "$rc" = 3 ]; then exit 0; fi
+          pnpm fetch-rosters --level jv "${window[@]}" || rc=1
+          if [ "${FRESHMAN_LEVEL:-}" = "true" ]; then pnpm fetch-rosters --level freshman "${window[@]}" || rc=1; fi
           # Read by the Held-back issues step: only a fetch that read every page may clear the rosters' issue.
           if [ "$rc" = 0 ]; then echo "fetched=true" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"

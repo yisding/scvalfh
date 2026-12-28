@@ -1,13 +1,33 @@
-/** The one-line game headlines the per-team OG card prints (team-og-card.tsx). */
+/** The one-line headlines of a team's shared link: the place and the games its OG card prints (team-og-card.tsx). */
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { gameWhen } from '../../words/game-when';
 import { shortDate } from '../../../core/dates';
+import { ordinal } from '../../../core/words';
 import { getLeague } from '../../../catalog/leagues/leagues';
 import type { Game, OfficialFixture } from '../../../model/game';
 import type { Team } from '../../../model/team';
 import { describeGame } from '../../shared/games/describe-game';
 
 import { fixtureOpponent } from './team-schedule';
+import { placeSub, type TeamPageView } from './team-view';
+
+/**
+ * What a shared link says of a team with no league results: it plays for weeks before its league does, and the card
+ * prints the last of those games, so "no results" is true only of a team with none of any kind.
+ */
+export function missingResults({ standing }: Pick<TeamPageView, 'standing'>): string {
+  return standing && standing.overall.gp > 0 ? 'No league results yet' : 'No results reported yet';
+}
+
+/**
+ * `<place> of <N> in <division heading or league short>`; a shared place is a real tiebreak outcome, so it says so. A
+ * team with no league results is never placed.
+ */
+export function placeHeadline(view: TeamPageView): string {
+  const { standing, hasResults } = view;
+  if (!standing || !hasResults) return missingResults(view);
+  return `${ordinal(standing.computed.place)} ${placeSub(view)}${standing.tiebreak.shared ? ' (tied)' : ''}`;
+}
 
 /**
  * One line describing a game from this team's side: `L 0–7 vs Saint Francis`, or

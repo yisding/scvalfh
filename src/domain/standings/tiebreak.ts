@@ -58,13 +58,13 @@ export interface DivisionCtx {
   /** The lower points buckets, final order, as clusters (filled bucket by bucket). */
   placedBelowOf: (bucketIndex: number) => TeamId[][];
   /**
-   * The teams each team was left level with (a shared place), filled as a group ends unresolved under
-   * partition-restart. 'record-vs-placed' reads it: a level group above the tie has no order among its
-   * members, so it is walked as one cluster, never member by member in the order the names happen to sort.
+   * The teams each team was left level with (a shared place), filled as a group ends unresolved (`leaveLevel`). The
+   * record-vs-placed stages read it: a level group above the tie has no order among its members, so it is walked as
+   * one cluster, never member by member in the order the names happen to sort.
    */
   levelWith?: Map<TeamId, readonly TeamId[]>;
-  /** Teams whose tie stopped on a meeting not yet played (HALT), not on the chain's last step: their note says so. */
-  halted?: Set<TeamId>;
+  /** Why a tie stopped before its chain's last step (HALT or SPLIT), by team: the note gives that reason. */
+  stopped?: Map<TeamId, Stop>;
 }
 
 /** Points team `id` earned in its meetings with `other` (win·w + tie·t over their counted games). */
@@ -99,14 +99,45 @@ function pointsVsEach(ctx: DivisionCtx, group: readonly TeamId[], target: TeamId
 }
 
 /**
- * A stage that cannot be applied YET: the tied teams have not all met the placed team it must compare
- * them on. Skipping to the next stage would decide the tie on the steps the by-laws put after it, so
- * the chain stops and the teams stay level on its terminal uncomputable stage.
+ * Two ways a stage can be reached and not applied. Skipping to the next stage would decide the tie on the steps the
+ * by-laws put after it, so the chain stops and the teams stay level on its terminal uncomputable stage.
+ * HALT: the tied teams have not all met the placed team it must compare them on (or not as often), so not YET.
+ * SPLIT: they have, but they did differently against teams that are level themselves, which have no order to walk.
  */
 export const HALT = 'halt' as const;
+export const SPLIT = 'split' as const;
+export type Stop = typeof HALT | typeof SPLIT;
+
+export const isStop = (keys: Map<TeamId, number> | null | Stop): keys is Stop => keys === HALT || keys === SPLIT;
 
 /**
- * Stage keys, higher is better; `null` = the stage is skipped for this group; `HALT` = the chain stops here,
+ * Compare `group` on each placed team of `clusters` in turn, best place first: the first one the tied teams did not all
+ * do equally well against gives their keys. A cluster of several teams shares a place, so it is passed over only when
+ * the tied teams did equally well against every member of it. Whether they have all met every member is asked first, so
+ * that the reason given for stopping does not hang on the order of the members' names.
+ */
+function walkPlaced(ctx: DivisionCtx, group: readonly TeamId[], clusters: readonly (readonly TeamId[])[]): Map<TeamId, number> | null | Stop {
+  for (const cluster of clusters) {
+    const points = cluster.map((member) => pointsVsEach(ctx, group, member));
+    if (points.some((p) => p === null)) return HALT;
+    if (points.every((p) => allEqual(p!))) continue;
+    if (cluster.length > 1) return SPLIT;
+    return new Map(group.map((id, i) => [id, points[0]![i]]));
+  }
+  return null;
+}
+
+/** The teams placed above a tie, best first, those left level with each other as one cluster. */
+function placedAbove(ctx: DivisionCtx, above: readonly TeamId[]): TeamId[][] {
+  const clusters: TeamId[][] = [];
+  for (const id of above) {
+    if (!clusters.some((c) => c.includes(id))) clusters.push([...(ctx.levelWith?.get(id) ?? [id])]);
+  }
+  return clusters;
+}
+
+/**
+ * Stage keys, higher is better; `null` = the stage is skipped for this group; a `Stop` = the chain stops here,
  * unresolved. `head-to-head`, `division-wins`, `h2h-goals-against` and `h2h-goal-diff` are SCVAL's original stages
  * (golden-gated).
  */
@@ -116,7 +147,7 @@ export function stageKeys(
   above: readonly TeamId[],
   below: readonly TeamId[][],
   ctx: DivisionCtx,
-): Map<TeamId, number> | null | typeof HALT {
+): Map<TeamId, number> | null | Stop {
   const { rules } = ctx;
   const out = new Map<TeamId, number>();
   switch (stage) {
@@ -130,7 +161,9 @@ export function stageKeys(
       const gps = group.map((id) => h2h.get(id)?.gp ?? 0);
       const allEqualGp = gps.every((g) => g === gps[0]);
       if (stage === 'h2h-win-pct' && gps.some((g) => g === 0)) return null;
-      if (stage === 'head-to-head' && rules.h2hUnmet === 'skip' && gps.some((g) => g === 0)) return null;
+      // Every stage here reads the same games, so a team that has played none of the others has no value for any of
+      // them: a 0 would place it on games it has not played.
+      if (rules.h2hUnmet === 'skip' && gps.some((g) => g === 0)) return null;
       for (const id of group) {
         const row = h2h.get(id) ?? emptyH2H();
         let key: number;
@@ -183,76 +216,17 @@ export function stageKeys(
       }
       return out;
     }
-    case 'record-vs-higher-placed': {
-      for (const target of above) {
-        const k = pointsVsEach(ctx, group, target);
-        // A meeting not yet played (or not played as often) stops the walk: no invented 0.
-        if (k === null) return HALT;
-        if (allEqual(k)) continue;
-        group.forEach((id, i) => out.set(id, k[i]));
-        return out;
-      }
-      return null;
-    }
-    case 'record-vs-placed': {
+    case 'record-vs-higher-placed':
+      return walkPlaced(ctx, group, placedAbove(ctx, above));
+    case 'record-vs-placed':
       // SCVAL basketball Art. VI §1.1: "record vs. highest placed opponent in league (descending order)". Walk
       // every other team from first place down: the teams above the tie in their placed order, then the teams
-      // below it, a group still level there as one cluster. The first opponent the tied teams did not all do
-      // equally well against separates them; a meeting not yet played, or a level cluster they split
-      // differently against, stops the walk (no invented result, no order the table does not have).
-      const walked = new Set<TeamId>();
-      for (const target of above) {
-        if (walked.has(target)) continue;
-        // A group left level above the tie shares one place: the tied teams must have done equally well
-        // against every member of it, or the walk stops (as for a level cluster below).
-        const cluster = ctx.levelWith?.get(target) ?? [target];
-        for (const member of cluster) walked.add(member);
-        if (cluster.length > 1) {
-          for (const member of cluster) {
-            const k = pointsVsEach(ctx, group, member);
-            if (k === null || !allEqual(k)) return HALT;
-          }
-          continue;
-        }
-        const k = pointsVsEach(ctx, group, target);
-        if (k === null) return HALT;
-        if (allEqual(k)) continue;
-        group.forEach((id, i) => out.set(id, k[i]));
-        return out;
-      }
-      for (const cluster of below) {
-        if (cluster.length === 1) {
-          const k = pointsVsEach(ctx, group, cluster[0]);
-          if (k === null) return HALT;
-          if (allEqual(k)) continue;
-          group.forEach((id, i) => out.set(id, k[i]));
-          return out;
-        }
-        for (const member of cluster) {
-          const k = pointsVsEach(ctx, group, member);
-          if (k === null || !allEqual(k)) return HALT;
-        }
-      }
-      return null;
-    }
+      // below it, a group still level there as one cluster.
+      return walkPlaced(ctx, group, [...placedAbove(ctx, above), ...below]);
     case 'record-vs-lower-placed': {
-      for (const cluster of below) {
-        if (cluster.length === 1) {
-          const k = pointsVsEach(ctx, group, cluster[0]);
-          if (k === null) return HALT;
-          if (allEqual(k)) continue;
-          group.forEach((id, i) => out.set(id, k[i]));
-          return out;
-        }
-        // A shared lower cluster: its internal order is undefined, so it can only be passed over
-        // when every member of it gives the tied teams equal points.
-        for (const member of cluster) {
-          const k = pointsVsEach(ctx, group, member);
-          if (k === null) return HALT;
-          if (!allEqual(k)) return null;
-        }
-      }
-      return null;
+      const keys = walkPlaced(ctx, group, below);
+      // A split goes on to PCAL §23.3's next step, the CCS points, which the note then cites.
+      return keys === SPLIT ? null : keys;
     }
     case 'draw-number': {
       if (!rules.drawNumbers) return null;
@@ -278,6 +252,19 @@ function splitChain(chain: readonly TiebreakStage[]): {
   return { stages: [...chain], terminal: null };
 }
 
+/** By name: the order in which teams that share a place are listed. */
+export const byName = (ids: readonly TeamId[]): TeamId[] => [...ids].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+
+/** Leave `group` level on its chain's uncomputable last stage; `stop` is why the chain ended before it, if it did. */
+export function leaveLevel(group: readonly TeamId[], terminal: TiebreakStage, stop: Stop | null, ctx: DivisionCtx): TeamId[] {
+  for (const id of group) {
+    ctx.resolvedBy.set(id, terminal);
+    ctx.levelWith?.set(id, group);
+    if (stop !== null) ctx.stopped?.set(id, stop);
+  }
+  return byName(group);
+}
+
 /**
  * partition-restart: a stage that separates anyone splits the group, best first, and each part starts the chain again
  * among its own members. `chain` is the chain of the ORIGINAL points bucket. A group no stage separates is left level
@@ -293,11 +280,11 @@ export function resolveGroup(
   if (group.length <= 1) return [[...group]];
   const { stages, terminal } = splitChain(chain);
 
-  let halted = false;
+  let stop: Stop | null = null;
   for (const stage of stages) {
     const keys = stageKeys(stage, group, above, below, ctx);
-    if (keys === HALT) {
-      halted = true;
+    if (isStop(keys)) {
+      stop = keys;
       break;
     }
     if (keys === null) continue;
@@ -326,24 +313,22 @@ export function resolveGroup(
   }
 
   // Unresolved ⇒ an uncomputable last step (SCVAL Article VI §7's coin flip). The teams stay tied.
-  for (const id of group) ctx.resolvedBy.set(id, terminal ?? 'coin-flip');
-  for (const id of group) ctx.levelWith?.set(id, group);
-  if (halted) for (const id of group) ctx.halted?.add(id);
-  return [[...group].sort((a, b) => nameOf(a).localeCompare(nameOf(b)))];
+  return [leaveLevel(group, terminal ?? 'coin-flip', stop, ctx)];
 }
 
 /**
  * A tied group as far as the stages BEFORE 'record-vs-placed' settle it (SCVAL basketball: head-to-head), in
  * order, a part still level as one cluster. It is what a higher tie's walk may read of a lower tie before
  * that lower tie is resolved itself: those stages read nothing outside the group, so the order they give is
- * the order the table will show, and whatever they leave level is treated as level (never guessed).
+ * the order the table will show, and whatever they leave level is treated as level (never guessed). That holds under
+ * partition-restart, where a part never leaves its place; `settledBeforeSeeding` (seed-one.ts) is the other leagues'.
  * Resolved on a scratch context, so nothing here reaches a note or a place.
  */
 export function settledBeforeWalk(group: readonly TeamId[], chain: readonly TiebreakStage[], ctx: DivisionCtx): TeamId[][] {
   if (group.length <= 1) return [[...group]];
   const before = chain.slice(0, chain.indexOf('record-vs-placed'));
   if (before.length === 0) return [[...group]];
-  const scratch: DivisionCtx = { ...ctx, resolvedBy: new Map(), levelWith: new Map(), halted: new Set() };
+  const scratch: DivisionCtx = { ...ctx, resolvedBy: new Map(), levelWith: new Map(), stopped: new Map() };
   return resolveGroup(group, [...before, 'coin-flip'], [], [], scratch);
 }
 

@@ -1,7 +1,8 @@
 import type { TeamSlug } from '../../../../model/ids';
 
 import ExternalLink from '../../../ui/ExternalLink';
-import { articleFor, membershipSource } from '../../../words/membership-words';
+import { articleFor } from '../../../words/article';
+import { membershipSource } from '../../../words/membership-words';
 
 import { tableName } from './cells';
 import type { StandingsRowData } from './types';

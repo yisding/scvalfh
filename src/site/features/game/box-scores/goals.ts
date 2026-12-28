@@ -3,6 +3,7 @@
  * goal, 1 per assist) and game-winning goals are left out: in one game they repeat the goals beside them.
  */
 
+import { plural } from '../../../../core/words';
 import type { BoxScoreLine, FieldStatKey, GoalieStatKey } from '../../../../domain/players/player-stats-schema';
 import type { StatColumn, StatRow, StatTable } from '../../../shared/players/stat-table';
 import type { Entries } from './entries';
@@ -73,5 +74,5 @@ export function goalsNote(box: Entries, score: number | null): string | null {
   const goals = score === 1 ? 'the goal' : `the ${score} goals`;
   if (credited === 0) return `No scorer is entered for ${goals}.`;
   if (credited < score) return `Scorers are entered for ${credited} of ${goals}.`;
-  return `The entries credit ${credited} goals, more than the ${score} on the scoreboard.`;
+  return `The entries credit ${plural(credited, 'goal')}, more than the ${score} on the scoreboard.`;
 }

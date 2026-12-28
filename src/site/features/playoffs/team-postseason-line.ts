@@ -26,6 +26,7 @@ import { PICTURE_NOT_YET_LABEL, pictureNotYetRule } from '../../../domain/standi
 import { getTeamById, getTeamBySlug } from '../../../catalog/teams/teams';
 import { eventFinish, eventFinishCopy } from '../../shared/brackets/outside-tournament-bracket-view';
 import { ccsField } from './ccs-field';
+import { playInRuleSentence } from './play-in-rule';
 import { shootoutWords } from './shootout-words';
 import { unbracketedFinish } from './unbracketed-view';
 
@@ -275,9 +276,13 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         sentence = `${playInClause(league, ps, playIn)}.`;
       } else if (statuses[0] === 'no-aq-route' || statuses[0] === 'out') {
         sentence = 'No automatic berth; at-large berths are the CCS committee’s call.';
+      } else if (statuses.includes('play-in')) {
+        // A play-in or league tournament that is no pairing (the SCCAL's, the WBAL's): the rung's own rule.
+        sentence = `${playInRuleSentence(row.division)} CCS seeds the field on ${shortDate(seededOn)}.`;
       } else {
-        // An automatic-berth place (BVAL Mt. Hamilton 1-3, PCAL 1-2): no league states a sentence of its own for it.
-        sentence = `${league.shortName}’s automatic CCS berths go by final place; CCS seeds the field on ${shortDate(requireCcs().keyDates.seedingMeeting)}.`;
+        // An automatic-berth place (BVAL Mt. Hamilton 1-3, PCAL 1-2): no league states a sentence of its own for it. The
+        // place's berth, never the league's: a league with a play-in or a tournament decides one or more that way.
+        sentence = `This automatic CCS berth goes by final place; CCS seeds the field on ${shortDate(seededOn)}.`;
       }
       return {
         label,

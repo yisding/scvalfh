@@ -10,13 +10,9 @@ import { dateWithYear, timeOfDayPT } from '../../../core/dates';
 import { matchupJoiner } from '../../../domain/games/score';
 import { gameContextNoun } from '../../shared/games/game-kind';
 import { resultSentence } from '../../shared/games/result-sentence';
+import { articleFor } from '../../words/article';
 import { capitalized } from '../../words/capitalized';
 import type { GameModel } from './game-view';
-
-/** 'a' or 'an', so "an MCAL tournament game" reads like English (acronyms by their letter name). */
-function article(noun: string): string {
-  return /^([aeiou]|MCAL|SCVAL)/i.test(noun) ? 'an' : 'a';
-}
 
 /**
  * The page title, the OG title and the `<h1>` — one composer, so they cannot drift.
@@ -81,11 +77,11 @@ export function gameDescription(model: GameModel): string {
     }`;
   }
   const joiner = matchupJoiner(game);
-  return `${away.name} ${joiner} ${home.name}, ${model.whenLabel} — ${article(
+  return `${away.name} ${joiner} ${home.name}, ${model.whenLabel} — ${articleFor(
     context,
   )} ${context} in ${where}. ${
     display.kind === 'unreported'
-      ? 'Played; no score reported yet.'
+      ? 'No score reported yet.'
       : model.source
         ? 'Score via High School on SI (si.com); standings rebuilt twice daily. Unofficial.'
         : 'Scores and standings rebuilt twice daily from MaxPreps. Unofficial.'

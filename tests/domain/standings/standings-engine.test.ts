@@ -281,6 +281,29 @@ describe('PCAL: partition-restart by the bucket-start chain', () => {
       expect(row(rows, s).tiebreak.shared, s).toBe(true);
     }
   });
+
+  it('a tie for 2nd: two teams level above the pair are walked as one, not in the order of their names', () => {
+    // Four level on 9 behind Stevenson. Head-to-head puts Carmel and Greenfield above Hollister and Monterey, and the
+    // upper two have not played Stevenson, so they stay level. Hollister took its one win among the four from Carmel,
+    // Monterey its own from Greenfield.
+    const rows = table(
+      finals([
+        ['hollister', 'carmel', 1, 0], ['carmel', 'hollister', 1, 0],
+        ['carmel', 'monterey', 1, 0], ['monterey', 'carmel', 0, 1],
+        ['greenfield', 'hollister', 1, 0], ['hollister', 'greenfield', 0, 1],
+        ['monterey', 'greenfield', 1, 0], ['greenfield', 'monterey', 1, 0],
+        ['hollister', 'salinas', 1, 0], ['hollister', 'santa-catalina', 1, 0],
+        ['monterey', 'salinas', 1, 0], ['monterey', 'santa-catalina', 1, 0],
+        ['stevenson', 'hollister', 1, 0], ['stevenson', 'monterey', 1, 0],
+        ['stevenson', 'salinas', 1, 0], ['stevenson', 'santa-catalina', 1, 0],
+      ]),
+      'pcal',
+    );
+    for (const s of ['carmel', 'greenfield', 'hollister', 'monterey']) expect(row(rows, s).computed.pts, s).toBe(9);
+    expect(places(rows, ['stevenson', 'carmel', 'greenfield', 'hollister', 'monterey'])).toEqual([1, 2, 2, 4, 4]);
+    expect(row(rows, 'hollister').tiebreak).toMatchObject({ resolvedBy: 'ccs-points', shared: true });
+    expect(row(rows, 'hollister').tiebreak.note).toMatch(/fared differently against teams level with each other on team points/);
+  });
 });
 
 // ---------------------------------------------------------------- BVAL (seed-one-restart)
@@ -341,6 +364,19 @@ describe('BVAL: seed-one-restart', () => {
     }
     // A shared 1st in Santa Teresa straddles the play-in host rung.
     expect(outcomesFor(row(rows, 'del-mar'))).toEqual(['play-in', 'no-aq-route']);
+  });
+});
+
+describe('the notes count points in words', () => {
+  it('one point is a point, level or alone', () => {
+    const rows = table(
+      finals([['del-mar', 'live-oak', 0, 0], ['prospect', 'sobrato', 2, 0], ['prospect', 'westmont', 0, 0]]),
+      'santa-teresa',
+    );
+    expect(row(rows, 'del-mar').tiebreak.note).toMatch(/^Tied on 1 point with Live Oak, Westmont and unresolved/);
+    const alone = table(finals([['del-mar', 'live-oak', 2, 0], ['del-mar', 'prospect', 1, 1]]), 'santa-teresa');
+    expect(row(alone, 'prospect').tiebreak.note).toMatch(/^1 point \(3 per win, 1 per tie\) — placed on points alone/);
+    expect(row(alone, 'del-mar').tiebreak.note).toMatch(/^4 points \(3 per win/);
   });
 });
 
@@ -963,6 +999,21 @@ describe('missingOfficialResults', () => {
     expect(rows[1].homeSlug).toBe('live-oak');
     // 'today' itself is not in the past.
     expect(missingOfficialResults([pending], [], 'santa-teresa', '2026-09-25')).toEqual([]);
+  });
+
+  it('reads a moved game on the date it is now set for, not the official one', () => {
+    // Put off from Sep 24 to Oct 7: nothing is missing until it has been played.
+    const later = game({
+      home: 'del-mar', away: 'prospect', date: '2026-10-07', official: { scheduledDate: '2026-09-24' },
+    });
+    // Brought forward from Oct 9 to Sep 29, and nobody has reported it.
+    const earlier = game({
+      home: 'live-oak', away: 'westmont', date: '2026-09-29', status: 'score-pending', official: { scheduledDate: '2026-10-09' },
+    });
+    const on = (today: string) =>
+      missingOfficialResults([later, earlier], [], 'santa-teresa', today).map((r) => [r.homeSlug, r.dateKey]);
+    expect(on('2026-10-02')).toEqual([['live-oak', '2026-09-29']]);
+    expect(on('2026-10-08')).toEqual([['live-oak', '2026-09-29'], ['del-mar', '2026-10-07']]);
   });
 
   it('is the same function for every league’s config (SCVAL included)', () => {

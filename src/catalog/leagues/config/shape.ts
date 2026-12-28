@@ -359,8 +359,8 @@ export interface LeagueRules {
   };
   multiTeam: 'partition-restart' | 'seed-one-restart';
   /**
-   * 'zero' = the original SCVAL head-to-head (a team with no H2H game scores 0); 'skip' = the stage is skipped when any
-   * tied team has not met the others.
+   * 'zero' = the original SCVAL head-to-head (a team with no H2H game scores 0); 'skip' = every stage read from the games
+   * among the tied teams (their record, goals or sets) is skipped when one of the teams has played none of the others.
    */
   h2hUnmet: 'zero' | 'skip';
   drawNumbers: Readonly<Record<TeamSlug, number>> | null;

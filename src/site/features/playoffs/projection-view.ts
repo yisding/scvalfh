@@ -50,7 +50,11 @@ export interface ProjectionRow {
 export interface LadderFacts {
   /** Number of automatic-qualifier places in this division (SCVAL 3, Mt. Hamilton 3, Santa Teresa 0, PCAL 2). */
   aqPlaces: number;
-  /** The place that plays in, or null (PCAL). SCVAL and Mt. Hamilton 4, Santa Teresa 1. */
+  /**
+   * The one place that plays in: SCVAL and Mt. Hamilton 4, Santa Teresa 1. Null with no play-in (PCAL), and where the
+   * rung covers several places (the SCCAL tournament): every team on it plays, so only a tie across its last place is
+   * contested, and the tied rows' own statuses show that.
+   */
   playInPlace: number | null;
   /** The play-in's date as 'Oct 30', or null. */
   playInDate: string | null;
@@ -75,7 +79,7 @@ export function ladderFactsFor(division: DivisionId): LadderFacts {
   const playIn = rung('play-in');
   const atLarge = rung('at-large');
   const pairings = league.postseason.kind === 'ccs-ladder' ? league.postseason.pairings : [];
-  const playInPlace = playIn ? playIn.places[0] : null;
+  const playInPlace = playIn && playIn.places[0] === playIn.places[1] ? playIn.places[0] : null;
   const pairing =
     playInPlace === null
       ? undefined
@@ -103,6 +107,7 @@ export interface DivisionProjection {
   rows: ProjectionRow[];
   /** Rows currently holding one of the division's automatic berths. */
   autoRows: ProjectionRow[];
+  /** Rows that could hold the one place that plays in; empty when `LadderFacts.playInPlace` is null. */
   playInRows: ProjectionRow[];
   atLargeRows: ProjectionRow[];
   /** 1-based row index after which the labelled ladder line is drawn. 0 ⇒ no line. */
@@ -164,11 +169,15 @@ export function buildDivisionProjection(
 
   const n = ladder.aqPlaces;
   if (n > 0 && autoRows.length > n) {
-    // Name only the level teams contesting the last automatic place, not the clear leaders above.
-    const level = autoRows.filter((r) => r.shared);
+    // Name only the level teams contesting the last automatic place, not the teams above it, level or alone: a group that
+    // runs past that place holds the next rung's status too.
+    const level = autoRows.filter((r) => r.statuses.length > 1);
+    // One berth is first place's, never "the league's only one": the SCCAL tournament decides a second.
     notes.push(
-      `${listWords((level.length > 1 ? level : autoRows).map((r) => r.team.name))} share the last of the ` +
-        `top ${numberWord(n)} places, and ${divisionLabel} has only ${numberWord(n)} automatic berths — ` +
+      `${listWords((level.length > 1 ? level : autoRows).map((r) => r.team.name))} share ` +
+        (n === 1
+          ? 'first place, and only one automatic berth goes with it — '
+          : `the last of the top ${numberWord(n)} places, and ${divisionLabel} has only ${numberWord(n)} automatic berths — `) +
         `${ladder.unresolved}, so this row order is not a ruling.`,
     );
   }
@@ -189,6 +198,17 @@ export function buildDivisionProjection(
         `${listWords(playInRows.map((r) => r.team.name))} ${
           allAtPlace ? `are level at ${place}` : `are level across ${place}`
         }, so which of them plays in${when ? ` on${when}` : ''} is not settled — ${ladder.unresolved}.`,
+      );
+    }
+  }
+  if (ladder.playInPlace === null) {
+    // Level across the last of several play-in places: each row holds the play-in and what is below it (statuses run
+    // best first).
+    const across = rows.filter((r) => holds(r, 'play-in') && r.statuses.at(-1) !== 'play-in');
+    if (across.length > 1) {
+      notes.push(
+        `${listWords(across.map((r) => r.team.name))} are level across the last place that plays in, so which of them plays in ` +
+          `is not settled — ${ladder.unresolved}.`,
       );
     }
   }

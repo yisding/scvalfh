@@ -27,6 +27,12 @@ const said = (o: Observation) => JSON.stringify(o, Object.keys(o).filter((k) => 
 export const statementKey = (s: Stint, o: Observation) => `${stintKey(s)} ${said(o)}`;
 
 /**
+ * Whether a statement is a source's own row. The overlay's is about a row: it can be word for word what the overlay says of
+ * a teammate, and it follows its person to another row (../overlay-join.ts), so it never says that a row is still there.
+ */
+export const isRow = (o: Observation) => o.src !== 'enrichment';
+
+/**
  * The player id a key founds: `p` and ten hex digits of the key's SHA-256. `n` above 0 gives the next id to try, for a
  * key whose own is taken.
  */

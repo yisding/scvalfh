@@ -14,7 +14,7 @@
  * of MaxPreps' by its per-season athlete id, a school's list by a name → the person), before the rosters themselves
  * were built from the registry.
  *
- * It also names the people something is filed under whose every row of this season no source lists any more
+ * It also names the people something is filed under who were on a team this season and are on no roster list of it now
  * (`gone`), so their club ties and commitment are reported as roster drift and not silently dropped.
  */
 
@@ -64,8 +64,8 @@ export const PlayerIndexFileSchema = z
      */
     accounts: z.record(playerId, z.array(IndexAccountSchema).min(1)),
     /**
-     * [playerId, team]: a person something is filed under whose every row of this season in this sport no source
-     * lists any more (a stint the registry marks `gone`: a coach dropped her row), on the team of that row. Her club
+     * [playerId, team]: a person something is filed under whom no roster list of this season in this sport names any
+     * more (a coach dropped her row, whether or not the stat sheet still has her line), on the team she was on. Her club
      * ties and commitment are roster drift here (src/store/clubs/clubs.ts, commits.ts): reported, not silently dropped.
      */
     gone: z.array(z.tuple([playerId, text])),

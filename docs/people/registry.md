@@ -75,8 +75,9 @@ with the registry. Run it after adding a record for someone new, as the tests sa
 person is ever re-keyed by hand: a roster refresh or a new season rewrites the index, and when a build retires an
 id (two records found to be one person) it rewrites the person-filed files to the id that stayed. A person on no
 row of a build this season (graduated, moved away, plays another sport) keeps her records, shown nowhere there:
-that is not roster drift. One whose row this season a coach has since dropped (a stint the registry marks `gone`)
-is: her club ties and commitment are reported by `pnpm roster-drift`, for a person to re-check. When a roster
+that is not roster drift. One whose row this season a coach has since dropped (a stint the registry marks `gone`,
+or that only the stat sheet still names) is: her club ties and commitment are reported by `pnpm roster-drift`, for a
+person to re-check. When a roster
 refresh's rebuild re-keys a file filed by person (an id retired, or a name now spelled as the roster spells it), the
 refresh commits it with the rosters and warns which moved (since 2026-12-01; it used to hold every roster of the
 sport back instead). Previous schools are not shown on any page (owner's decision, 2026-11-26); previous
@@ -134,6 +135,20 @@ Deleting a `sameAs` entry undoes the join on the next build that still reads tha
 rollover it does not (a carried-forward season is kept as it was): `docs/DATA-SOURCES.md` §1.1 (m) gives
 the way back, from the registry file as it was before the join. Deleting a `notSame` entry puts the pair
 back on the review list.
+
+A row can come under another career id: MaxPreps moves it, or a coach enters the player again. She keeps her registry id
+when the row is otherwise as it was, or when the overlay's record about her followed her to the new row under her name
+(`src/ingest/player-registry/build/assign-ids.ts`). Otherwise, with no earlier season to join the two by name, the row is
+a new player and she is kept, marked `gone`.
+
+A player whose roster row is dropped while a list still has her name (last season's all-league list) keeps the career
+ids she had, those nobody else holds, so the next school that lists her finds her by one
+(`src/ingest/player-registry/build/remember-gone.ts`).
+
+A player the roster page has dropped can still have a line on the stat sheet, which gives only an initial and a last
+name. She keeps the name the registry had for her career, and the rows that have only her name stay hers, when the line
+could be short for that name and no teammate has it too (`withNamesBefore` in
+`src/ingest/player-registry/build/previous-registry.ts`).
 
 Last season's players come from MaxPreps' stat sheets, which are not rosters (a sheet lists only the
 players a coach entered a line for):
