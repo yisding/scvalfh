@@ -19,6 +19,7 @@ import {
   PUBLISHED_READ_ON,
   SEASON,
   TOURNAMENTS,
+  UNAVAILABLE_NAMES,
   UNAVAILABLE_SUBJECT,
   historyLeagueRow,
   leagueShortName,
@@ -31,18 +32,33 @@ import UnavailableLeague from '../UnavailableLeague';
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = `${SEASON} final standings`;
 
-export function historyMetadata(): Metadata {
+/**
+ * What the page has. A season no league published standings for (the VAL's) says so of the sport and season, and claims
+ * no standings and no awards.
+ */
+function historyDescription(): string {
+  const groups = GROUPS_SENTENCE ? ` ${GROUPS_SENTENCE}` : '';
+  if (AVAILABLE.length === 0) {
+    return (
+      `${UNAVAILABLE_NAMES} ${SPORT_SEASON.gender} ${SPORT.noun}, ${SEASON} season: we found no official final standings.` +
+      (BRACKET_WORDS ? ` The page has ${BRACKET_WORDS}.` : '') +
+      groups
+    );
+  }
   const ownDocuments = HISTORY_LEAGUES.length === 1 ? 'the league’s own documents' : 'each league’s own documents';
+  return (
+    `Final ${listWords(AVAILABLE.map((l) => leagueShortName(l.id)))} ${SPORT_SEASON.gender} ${SPORT.noun} standings` +
+    ` and all-league awards from the ${SEASON} season, from ${ownDocuments}` +
+    (BRACKET_WORDS ? `, and ${BRACKET_WORDS}.` : '.') +
+    (UNAVAILABLE_SUBJECT ? ` ${UNAVAILABLE_SUBJECT} marked unavailable: we found no official ${SEASON} final standings.` : '') +
+    groups
+  );
+}
+
+export function historyMetadata(): Metadata {
   return {
     title: PAGE_TITLE,
-    description:
-      `Final ${listWords(AVAILABLE.map((l) => leagueShortName(l.id)))} ${SPORT_SEASON.gender} ${SPORT.noun} standings` +
-      ` and all-league awards from the ${SEASON} season, from ${ownDocuments}` +
-      (BRACKET_WORDS ? `, and ${BRACKET_WORDS}.` : '.') +
-      (UNAVAILABLE_SUBJECT
-        ? ` ${UNAVAILABLE_SUBJECT} marked unavailable: we found no official ${SEASON} final standings.`
-        : '') +
-      (GROUPS_SENTENCE ? ` ${GROUPS_SENTENCE}` : ''),
+    description: historyDescription(),
     alternates: { canonical: ARCHIVE_PATH },
     openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: ARCHIVE_PATH },
   };
