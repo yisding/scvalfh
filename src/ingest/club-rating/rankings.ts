@@ -120,7 +120,7 @@ function agesPlayed(games: readonly RatedGame[], seasons: readonly string[], res
   for (const g of games) {
     if (!seasons.includes(g.season)) continue;
     for (const team of g.teams) {
-      const { club } = resolver.resolve(team);
+      const { club } = resolver.resolve(team, g.event);
       if (club === null) continue;
       const ages = played.get(club) ?? played.set(club, new Set()).get(club)!;
       for (const age of g.age === 'open' ? OPEN_AGES : [g.age]) ages.add(age);

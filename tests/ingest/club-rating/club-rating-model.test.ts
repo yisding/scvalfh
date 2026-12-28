@@ -88,6 +88,14 @@ describe('which club a team is', () => {
     expect(resolver.resolve('Mystery')).toEqual({ club: null, via: 'team', matched: null });
   });
 
+  it('ties a name at one event alone where the registry says so, and rates its games there as that club’s', () => {
+    const at = makeResolver({ ...identity, teams: [...identity.teams, { name: 'Gale', club: null, events: ['jam', 'cup'], clubAt: { jam: 'alpha' } }] });
+    expect([at.resolve('Gale', 'jam').club, at.resolve('Gale', 'cup').club, at.resolve('Gale').club]).toEqual(['alpha', null, null]);
+    const fit = fitSeason([game('jam', 'Gale', 'Bravo', 2, 0), game('cup', 'Gale', 'Bravo', 0, 2)], at);
+    const alpha = fit.u16.clubs.get('alpha')!;
+    expect([alpha.games, alpha.sides.map((s) => [s.event, s.teams])]).toEqual([1, [['jam', ['Gale']]]]);
+  });
+
   it('gives a member of a joint squad ranked together to the squad', () => {
     expect(resolver.resolve('RUSH')).toEqual({ club: 'rush-devils', via: 'prefix', matched: 'rush' });
     expect(resolver.resolve('VCRD').club).toBe('rush-devils');

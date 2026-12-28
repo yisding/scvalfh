@@ -700,7 +700,7 @@ it:
 | NITQ, Collegeville | 34 | 1 | Stampede U16 Lime |
 | NITQ, Ithaca | 38 | 1 | Stampede U19 Black |
 | NITQ, Downingtown | 37 | 1 | U19 Purple |
-| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14, Storm/LIFT, Ambush |
+| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14 and Storm/LIFT (tied since, §76.12), Ambush |
 
 - **No rule changed.** The `nitq` list grew from 9 clubs to 50 and the `winterescape` list from 75 to 86; four clubs
   are new (RNY Field Hockey, Rocky Mountain FHC, Cross River Combo, Live Oak Field Hockey). A team left with no club
@@ -2084,10 +2084,7 @@ The two whose forecasts were frozen (§72.3) are captured, and the Santa Jam, wh
 - **The Santa Jam**, Hampton, N.H.: 32 games, 10 teams at U-14 and 6 in an open U-16/U-19 division. Its organizer's page says both are 7v7, so they are
   `small` (§70.2), and the open one is the first that is both. STYX, Pine Tree Premier and Premier were in the registry; Billerica Youth
   Field Hockey is new to it, since the owner said (2026-12-28) that Billerica Blaze are its tournament teams, and its site says the same. "Storm U14" is
-  MetroWest Storm, there, at the 2026 Northeast Regional Cup and at the 2027 Winter Escape (the owner, 2026-12-28, from the club's posts). So is the Regional Cup's "Storm U19",
-  and by its name the New England College Classic's, which no page says. That gives the club places last season: 115th overall, 100th at U-14, 119th at U-19. Still untied: the
-  "Storm" with no age of three Winter Escapes and the 2025 Brighton qualifier (one tie would claim all four), the National Indoor Festival's three "STORM", and the 2027
-  Winter Escape's "Storm/LIFT". The other six are named for a town
+  MetroWest Storm (§76.12). The other six are named for a town
   or a school, or are names no page we read ties to a club ("Eagles"): rated as teams of their own, and never ranked.
 
 **The first games forecast before they were played.** All 104 frozen forecasts of the two were played, and 97 had a winner:
@@ -2105,7 +2102,25 @@ by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§7
 **What moved.** WC Eagles go from 9th to 1st at U-19, where they had played one showcase, and stay 1st at U-14, U-16 and overall. Relentless go from 11th to
 4th at U-16, on two teams that met in the Rumble's final, and from 27th to 12th overall; Warhawks from 19th to 9th overall; UPRISE from 14th to 8th.
 Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, lifts STYX from 50th
-to 42nd there, and brings in MetroWest Storm, 65th, and Billerica, 73rd; it changes no top ten.
+to 42nd there, and brings in MetroWest Storm, 66th, and Billerica, 73rd; it changes no top ten.
+
+### 76.12 MetroWest Storm, and a name one club's at one event alone (2026-12-28)
+
+Many clubs name a team Storm, so the name was tied to none. The owner knows this one's events from the club's own posts, and one page says another:
+
+| Team | Event | MetroWest Storm's by |
+|---|---|---|
+| Storm U14 | 2026 Northeast Regional Cup, 2026 Santa Jam, 2027 Winter Escape | the owner |
+| Storm U19 | 2026 Northeast Regional Cup | the owner |
+| Storm U19 | 2026 New England College Classic | its name alone, at the same organizer's event two months before |
+| Storm | 2026 Winter Escape | the owner |
+| Storm/LIFT | 2027 Winter Escape | LIFT Field Hockey (Milwaukee): "We will combine with Metrowest Storm … to form a full field team" |
+
+- **A tie at one event.** A `teams` entry ties a name at every event, and "Storm" is also a team at the 2025 qualifier in Brighton, Mich., that nobody knows. `clubAt` in
+  `national-clubs.json` gives a name's club at one rated event; the rating and the club pages read a team with its event. Its key must be one of the entry's `events`.
+- **Still untied**: "Storm" at Brighton and at the 2024 and 2025 Winter Escapes, and the National Indoor Festival's three "STORM".
+- **What it moved.** The club has places last season: 118th overall, 105th at U-14, 124th at U-19. Its 2026-27 place is §76.11's. No other club's place this season moves by
+  more than one.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

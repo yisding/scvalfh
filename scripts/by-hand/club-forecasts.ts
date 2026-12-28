@@ -107,7 +107,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     const scheduled = upcoming.tournamentId ? await tmSchedule(upcoming, async (url) => (await http.text(url)).body) : readScheduledGames(upcoming.event);
     const priors = scheduled.length === 0 ? null : seasonPriors(held, resolver, scheduled[0]!.season);
     const { log, added } = freeze({ event: id, log: logs.get(id) ?? null, scheduled, held, priors: priors ?? undefined, resolver, today, days });
-    const untied = [...new Set(scheduled.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t).club === null);
+    const untied = [...new Set(scheduled.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t, id).club === null);
     console.log(`${id}: ${scheduled.length} games to play with both teams named, ${added} frozen now${untied.length > 0 ? `; no club for ${untied.join(', ')}` : ''}`);
     if (added === 0 || args['dry-run']) continue;
     mkdirSync(path.join(REPO_ROOT, FORECAST_DIR), { recursive: true });

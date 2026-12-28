@@ -114,7 +114,7 @@ export function freeze({ event, log, scheduled, held, priors, resolver, today, d
       age: game.age,
       role: game.role,
       teams: game.teams,
-      clubs: [resolver.resolve(game.teams[0]).club!, resolver.resolve(game.teams[1]).club!],
+      clubs: [resolver.resolve(game.teams[0], game.event).club!, resolver.resolve(game.teams[1], game.event).club!],
       margin: round(margin),
       odds: [round(odds.win), round(odds.draw), round(odds.loss)],
     }),

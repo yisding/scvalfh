@@ -34,7 +34,7 @@
  *   3. a USA Field Hockey name belongs to one club;
  *   4. a joint squad's members are clubs, not joint squads, and in at most one joint squad each;
  *   5. a `programOf` names a club that is no program itself and no joint squad;
- *   6. a `teams` name is listed once, and its club is a club;
+ *   6. a `teams` name is listed once, its clubs are clubs, and `clubAt` names only events of its `events`;
  *   7. a Northern California club is a California club; a region, California flag, siteClub, website or description
  *      cites at least one piece of evidence; a description is at most 25 words;
  *   8. an event lists a club once, overrides only a club it lists, and ties a team only to a club it lists;
@@ -129,6 +129,11 @@ export const NationalClubTeamSchema = z.object({
    * too.
    */
   events: z.array(slugId).min(1).optional(),
+  /**
+   * Rated event → the club the name is there, where that is known of some of `events` and not of all: "Storm" is one
+   * club's at a Winter Escape and nobody knows whose at a qualifier in Michigan (DESIGN §76.12). `club` is its tie elsewhere.
+   */
+  clubAt: z.record(slugId, slugId).optional(),
   note: text.optional(),
 });
 
@@ -146,7 +151,7 @@ export const ClubEventSchema = z.object({
   clubs: z.array(slugId),
   overrides: z.record(slugId, ClubEventOverrideSchema).optional(),
   /** A team name at the event tied to one of its clubs, or to none (it takes an automatic club of its own name). */
-  teams: z.array(NationalClubTeamSchema.omit({ note: true, events: true })).optional(),
+  teams: z.array(NationalClubTeamSchema.omit({ note: true, events: true, clubAt: true })).optional(),
 });
 
 const NationalClubsObject = z.object({
@@ -225,6 +230,10 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
     if (teamNames.has(t.name)) issue(ctx, ['teams', i, 'name'], `${t.name} is listed twice`);
     teamNames.add(t.name);
     if (t.club !== null && !clubs.has(t.club)) issue(ctx, ['teams', i, 'club'], `${t.club} is not a club`);
+    for (const [event, club] of Object.entries(t.clubAt ?? {})) {
+      if (!clubs.has(club)) issue(ctx, ['teams', i, 'clubAt', event], `${club} is not a club`);
+      if (!t.events?.includes(event)) issue(ctx, ['teams', i, 'clubAt', event], `${event} is not one of ${t.name}'s events`);
+    }
   });
   for (const [key, e] of Object.entries(f.events)) {
     const listed = new Set<string>();

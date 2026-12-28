@@ -106,12 +106,29 @@ export function eventMatcher(view: Pick<EventClubs, 'clubs' | 'teams'>): ClubMat
   );
 }
 
-/** The matcher of every club and the registry's `teams`: the rating's, and any reader's with no event. */
-export function globalMatcher(file: NationalClubsFile): ClubMatcher {
-  return makeClubMatcher(
+/**
+ * The matcher of every club and the registry's `teams`: the rating's, and any reader's with no event. Given the rated
+ * event a team played (its edition's id), a name tied there alone (`clubAt`) is that club's.
+ */
+export function globalMatcher(file: NationalClubsFile): (team: string, edition?: string) => ClubTie {
+  const tie = makeClubMatcher(
     file.clubs.flatMap((c) => c.match.map((prefix) => ({ prefix, slug: c.slug }))),
     new Map(file.teams.map((t) => [t.name, t.club])),
   );
+  const at = new Map(file.teams.flatMap((t) => (t.clubAt ? [[t.name, new Map(Object.entries(t.clubAt))] as const] : [])));
+  return (team, edition) => {
+    const club = edition === undefined ? undefined : at.get(team.trim())?.get(edition);
+    return club === undefined ? tie(team) : { club, via: 'team' };
+  };
+}
+
+const globals = new WeakMap<NationalClubsFile, ReturnType<typeof globalMatcher>>();
+
+/** The club an archived edition's team is tied to by name: the registry's rule, and what it says of the name at that edition. */
+export function tieArchivedTeam(file: NationalClubsFile, team: string, edition: string): ClubTie {
+  let m = globals.get(file);
+  if (!m) globals.set(file, (m = globalMatcher(file)));
+  return m(team, edition);
 }
 
 const matchers = new WeakMap<NationalClubsFile, Map<string, ClubMatcher>>();

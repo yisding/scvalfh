@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { isRatedArchiveDivision } from '../../../src/domain/club-rating/rated-events';
 import { archiveAddress } from '../../../src/domain/tournaments/editions';
-import { rootClub, tieTeam } from '../../../src/domain/tournaments/national-club-registry';
+import { rootClub, tieArchivedTeam, tieTeam } from '../../../src/domain/tournaments/national-club-registry';
 import type { PastDivision, PastEdition, PastTeam } from '../../../src/domain/tournaments/past-results-schema';
 import { archivedTeamClubPage, siteClubTournamentPage } from '../../../src/store/tournaments/club-pages';
 import { nationalArchive } from '../../../src/store/tournaments/national-club-archive';
@@ -95,14 +95,15 @@ describe('archivedTeamClubPage', () => {
     for (const r of rows) {
       if (r.t.club !== null || r.t.joint) continue;
       const rated = isRatedArchiveDivision(r.e.id, r.d.name);
-      const club = rated || /\bU-?(8|9|10|11|12)\b/i.test(r.d.name) ? tieTeam(registry, r.t.name).club : null;
+      const club = rated || /\bU-?(8|9|10|11|12)\b/i.test(r.d.name) ? tieArchivedTeam(registry, r.t.name, r.e.id).club : null;
       if (!rated && club !== null) young += 1;
       const to = link(r);
       expect(to && slugOf(to.href), r.at).toBe(club === null ? null : rootClub(registry, club));
     }
     expect(young).toBeGreaterThan(100);
-    // "Storm" is a name many clubs give a team, and no page says whose this one is.
-    expect(teamAt('winter-escape-2026', 'OPEN DIVISION', 'Storm')).toBeNull();
+    // "Storm" is a name many clubs give a team: MetroWest's at one Winter Escape, and no page says whose at the one before.
+    expect(teamAt('winter-escape-2026', 'OPEN DIVISION', 'Storm')!.name).toBe('MetroWest Storm');
+    expect(teamAt('winter-escape-2025', 'OPEN DIVISION', 'Storm')).toBeNull();
   });
 
   it('leads every team of the National Club Championships to a club', () => {
