@@ -26,9 +26,6 @@ const TEAM_DIVISIONS = { 'U14 Team Division': 'u14', 'U16 Team Division': 'u16',
 const PLAIN_DIVISIONS = { U14: 'u14', U16: 'u16', U19: 'u19' } as const;
 
 export const UPCOMING_EVENTS: readonly UpcomingEvent[] = [
-  // December 27: the qualifier at United Sports, Downingtown, Pa., and Howard County's second tournament.
-  indoor('nitq-downingtown-2027', 'h202612191954499434c2b27ecd9c841', { 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' }),
-  indoor('hcrp-resolution-rumble-2026', 'h20261215130524581ae7123c9584b4d', PLAIN_DIVISIONS),
   // December 28-29, Manheim, Pa.
   indoor('shootingstar-noreaster-2026', 'h20261208202602877c5486f0e852a46', TEAM_DIVISIONS),
   // January 2-3, Hampton, N.H.: New England's clubs, which meet few others (§68.4).

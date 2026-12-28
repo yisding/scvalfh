@@ -1,0 +1,1442 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": 1,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Alpha",
+              "seed": 2,
+              "team": "alpha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 19,
+              "gf": 22,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "alpha",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "dmv-prime",
+              "w": 1
+            },
+            {
+              "ga": 20,
+              "gd": -16,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            },
+            {
+              "label": "Alpha 1",
+              "seed": null,
+              "team": "alpha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha 2",
+              "seed": null,
+              "team": "alpha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            },
+            {
+              "label": "Alpha 1",
+              "seed": null,
+              "team": "alpha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            },
+            {
+              "label": "Alpha 2",
+              "seed": null,
+              "team": "alpha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha 1",
+              "seed": null,
+              "team": "alpha-1"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            },
+            {
+              "label": "Alpha 2",
+              "seed": null,
+              "team": "alpha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            },
+            {
+              "label": "Alpha 1",
+              "seed": null,
+              "team": "alpha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha 2",
+              "seed": null,
+              "team": "alpha-2"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": 1,
+              "team": "relentless-1"
+            },
+            {
+              "label": "Relentless 2",
+              "seed": 2,
+              "team": "relentless-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 29,
+              "gf": 33,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "relentless-1",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 20,
+              "gf": 22,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "relentless-2",
+              "w": 4
+            },
+            {
+              "ga": 0,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 4,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "relentless-3",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-1",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -21,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-2",
+              "w": 0
+            },
+            {
+              "ga": 28,
+              "gd": -25,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-1",
+          "name": "Alpha 1"
+        },
+        {
+          "club": null,
+          "key": "alpha-2",
+          "name": "Alpha 2"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "relentless-1",
+          "name": "Relentless 1"
+        },
+        {
+          "club": null,
+          "key": "relentless-2",
+          "name": "Relentless 2"
+        },
+        {
+          "club": null,
+          "key": "relentless-3",
+          "name": "Relentless 3"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            },
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            },
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Relentless 2",
+              "seed": null,
+              "team": "relentless-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless 1",
+              "seed": null,
+              "team": "relentless-1"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless 3",
+              "seed": null,
+              "team": "relentless-3"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Relentless 1",
+              "seed": 2,
+              "team": "relentless-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:30",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 12,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "relentless-1",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 3
+            },
+            {
+              "ga": 15,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "alpha",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "relentless-3",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -10,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "relentless-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "relentless-1",
+          "name": "Relentless 1"
+        },
+        {
+          "club": null,
+          "key": "relentless-2",
+          "name": "Relentless 2"
+        },
+        {
+          "club": null,
+          "key": "relentless-3",
+          "name": "Relentless 3"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-27",
+  "id": "hcrp-resolution-rumble-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 HCRP Resolution Rumble",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its U-12 and adult divisions are not kept."
+  ],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Ellicott City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261215130524581ae7123c9584b4d",
+  "series": "hcrp-resolution-rumble",
+  "sources": [
+    {
+      "quote": "HCRP Resolution Rumble Field Hockey Tournament Dec 27, 2026 Ellicott City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261215130524581ae7123c9584b4d",
+      "what": "TourneyMachine’s results for the HCRP Resolution Rumble Field Hockey Tournament"
+    },
+    {
+      "quote": "Resolution Rumble Indoor Club Field Hockey Tournament U14 Resolution Rumble Indoor Club Field Hockey Tournament U16 Resolution Rumble Indoor Club Field Hockey Tournament U19",
+      "url": "https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026",
+      "what": "Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is indoor, for clubs, and its age groups)"
+    }
+  ],
+  "start": "2026-12-27",
+  "venue": "Meadowbrook Athletic Complex"
+}

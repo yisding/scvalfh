@@ -38,7 +38,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([20846, 872, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([20979, 872, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -267,14 +267,15 @@ describe('the model', () => {
   });
 
   it('keeps a weak showcase side apart from the club’s best: WC Eagles at Shooting Star 2026 (§51.4)', () => {
-    const wc = fitOf('2026-27').u19.clubs.get('wc-eagles')!;
+    // As the season stood on December 26, before the club's teams played the Downingtown qualifier.
+    const { fits, priors } = seasonFits(games.filter((g) => g.date < '2026-12-27'), resolver, '2026-27');
+    const wc = fits.u19.clubs.get('wc-eagles')!;
     expect(wc.sides.map((s) => s.teams)).toEqual([['WC Eagles U19 2'], ['WC Eagles U19 1']]);
     expect(wc.sides[0]!.strength - wc.sides[1]!.strength).toBeGreaterThan(2);
     // Before its championship side has played, the club rates what is expected of it: what two teams' depth says (§60), its best
     // named team (§76.3) and last season's championships (§76.4), never whichever side happened to do best.
     expect(wc.showings).toEqual([{ event: 'shootingstar-2026', surface: 'outdoor', teams: 2 }]);
     expect(wc.depth).toBe(1.5);
-    const { fits, priors } = seasonFits(games, resolver, '2026-27');
     const level = (team: string) => predictStrength(fits, priors!, games.find((g) => g.event === 'shootingstar-2026' && g.teams.includes(team))!, team, resolver)! - wc.effect;
     const best = Math.max(level('WC Eagles U19 1'), level('WC Eagles U19 2'));
     // Both played below the club that November, so the better of them lowers what is expected.
@@ -328,9 +329,9 @@ describe('the rating files', () => {
           expect(c.smallGames > 0, c.club).toBe(kindGames('small') > 0);
           expect(c.coedGames > 0, c.club).toBe(kindGames('coed') > 0);
         }
-        // A range is as unsure as last season's start and the games so far leave the club (§64.3): this December most of
-        // the top could still be anywhere in the first thirty.
-        if (!f.championships) expect(a.clubs.slice(0, 10).filter((c) => c.range[1] > 10).length, age).toBeGreaterThanOrEqual(5);
+        // A range is as unsure as last season's start and the games so far leave the club (§64.3): before a championship, some
+        // of the top ten could still be well below it. Fewer as games come in: 5 to 8 an age group on December 20, 4 to 7 a week later.
+        if (!f.championships) expect(a.clubs.slice(0, 10).filter((c) => c.range[1] > 10).length, age).toBeGreaterThanOrEqual(3);
         const ratings = a.clubs.map((c) => c.rating);
         expect([...ratings].sort((x, y) => y - x)).toEqual(ratings);
       }
@@ -374,11 +375,13 @@ describe('the rating files', () => {
       'ccfhl-fall-youth-2026',
       'h2o-holiday-hockey-2026',
       'hcrp-holiday-hockey-2026',
+      'hcrp-resolution-rumble-2026',
       'jpil-2027',
       'national-hockey-festival-2026',
       'nif-ocean-city-2026',
       'nitq-brighton-2027',
       'nitq-collegeville-2027',
+      'nitq-downingtown-2027',
       'nitq-ithaca-2027',
       'pre-festival-2026',
       'premier-sticks-winter-series-2026-12-19',

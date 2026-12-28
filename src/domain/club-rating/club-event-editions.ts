@@ -133,6 +133,27 @@ const EVENTS: readonly ClubEvent[] = [
     notes: ['TourneyMachine had posted no score for any of its three finals when it was read.'],
   },
   {
+    id: 'hcrp-resolution-rumble-2026',
+    series: 'hcrp-resolution-rumble',
+    tournamentId: 'h20261215130524581ae7123c9584b4d',
+    name: '2026 HCRP Resolution Rumble',
+    organizer: 'Howard County Recreation and Parks',
+    kind: 'indoor-tournament',
+    role: 'indoor',
+    start: '2026-12-27',
+    end: '2026-12-27',
+    venue: 'Meadowbrook Athletic Complex',
+    place: 'Ellicott City, Md.',
+    source: {
+      url: 'https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026',
+      what: 'Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is indoor, for clubs, and its age groups)',
+      quote: 'Resolution Rumble Indoor Club Field Hockey Tournament U14 Resolution Rumble Indoor Club Field Hockey Tournament U16 Resolution Rumble Indoor Club Field Hockey Tournament U19',
+    },
+    divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
+    skipDivisions: ['U12', 'Adult'],
+    notes: ['Its U-12 and adult divisions are not kept.'],
+  },
+  {
     // One day of a series that runs to February 27, 2027: each day is a TourneyMachine tournament of its own.
     id: 'premier-sticks-winter-series-2026-12-19',
     series: 'premier-sticks-winter-series',

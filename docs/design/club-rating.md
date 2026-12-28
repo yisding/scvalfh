@@ -1449,8 +1449,7 @@ finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only
 
 | Event | When | How |
 |---|---|---|
-| National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
-| Santa Jam, Hampton, N.H. | Dec 27, 2026 | `h20261202183243513f47c8431098145`: see below |
+| National Indoor Tournament Qualifiers, 10 sites left | Jan 2 to 18, 2027 | §53.7 |
 | Arctic Bash, Hampton, N.H. | Jan 2-3, 2027 | `h20261222153341402e646898c429545`: see below |
 | JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
 | Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
@@ -1466,8 +1465,8 @@ does Shooting Star's Nor'easter and the Winter Escape) are in New England, one o
 
 - **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
   Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
-- **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
-  a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
+- **Santa Jam** (`h20261202183243513f47c8431098145`) was played on Dec 27, 2026 and is not rated: five U-14 teams and three in an "Open U16/U19",
+  most of them towns', schools' or no club's. Four names have no club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team.
 
 After each: read its divisions' format, then add it to `src/domain/club-rating/club-event-editions.ts`.
 
@@ -1854,7 +1853,7 @@ The routine, for an event in `src/ingest/club-rating/forecast-events.ts`:
 2. **After**: capture the event under the same id, move its entry to the rated events, tie its new names.
 3. `pnpm club-forecasts --score`.
 
-Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble, the Nor'easter and the Arctic Bash. **Still
+Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble (both scored in §76.11), the Nor'easter and the Arctic Bash. **Still
 to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
 Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
 games first. Santa Jam (Hampton, N.H., Dec 27) is not forecast: most of its teams are towns', schools' or no club's.
@@ -2074,6 +2073,28 @@ The same later games, forecast without the three and with them (squared error an
 - **Its games are short**, 28 minutes, and end closer: 1.9 goals apart on average against 3.0 at the other U-14 showcases, a quarter of them level
   against 11%. Read half as far apart again, they forecast no better (54 games: +.25); read at a festival's weight, about the same as left out
   (+.03). Neither is evidence enough for a rule of its own. **Look again** once these clubs have played January's and February's events.
+
+### 76.11 Downingtown and the Resolution Rumble (2026-12-28)
+
+The two events of December 27 whose forecasts were frozen (§72.3) are captured. The rating reads 20,979 games of 168 events, 133 more:
+
+- **The Downingtown qualifier**: 92 games, U-16 and U-19, 47 teams.
+- **Howard County's Resolution Rumble**: 41 games, U-14, U-16 and U-19, 19 teams. Its U-12 and adult divisions are left out.
+
+**The first games forecast before they were played.** Of 95 frozen forecasts whose game was played, 88 had a winner:
+
+| Event | Games | Winners picked | Margin error | Log loss (a coin flip) |
+|---|---|---|---|---|
+| Downingtown | 60 | 61.1% of 54 | 3.073 | .836 (.949) |
+| Resolution Rumble | 35 | 73.5% of 34 | 3.097 | .725 (.803) |
+| *Both* | 95 | 65.9% of 88 | 3.082 | .795 (.905) |
+
+Too few to judge the model by; the Nor'easter and the Arctic Bash are the next. **Nine more Downingtown games were played and are not scored**: a frozen
+game is found by its teams' names, and TourneyMachine renamed three teams after the freeze (Delaware Sharks U!6 to U16, PPA Fire to PPA 2, PPA Heat to PPA 1).
+
+**What moved.** WC Eagles go from 9th to 1st at U-19, where they had played one showcase, and stay 1st at U-14, U-16 and overall. Relentless go from 11th to
+4th at U-16, on two teams that met in the Rumble's final, and from 27th to 12th overall; Warhawks from 19th to 9th overall; UPRISE from 14th to 8th.
+Viper is new, 32nd overall.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

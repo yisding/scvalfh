@@ -544,7 +544,7 @@ dozen-odd sites a season; 12 per age group from each site go to the NIT) are kep
   (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
   `src/domain/club-rating/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
-  --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20).
+  --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20), Downingtown (December 27).
   Brighton's is also the live /nitq page (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. (Collegeville's capture fed the /nitq
   hub's "Last weekend" until DESIGN §49.8 made every site its own pages; USA Field Hockey's "2027 NIT Qualified Teams"
   is now read by itself, §1.16j.)
