@@ -485,7 +485,8 @@ display face anywhere.
   dark-theme reader never prints pale ink on white. The chrome (`.sx-chrome-top`,
   `.sx-chrome-bottom`), every `.sx-js-only` control, the league chip rows, the report line and the
   jump pills (`.sx-print-hide`, `.sx-jump`) are hidden; nothing is sticky; rows, small cards and
-  insets avoid a page break inside.
+  insets avoid a page break inside. A bracket prints every round, stacked where the sheet is too
+  narrow for its columns: no tab can be pressed on paper.
 
 ---
 

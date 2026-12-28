@@ -77,8 +77,11 @@ describe('PlayoffBracket on the 2025 championship', () => {
       `Final, ${shortDate(requireCcs().keyDates.finals)}`,
     ]);
     expect(html, COMPONENT).not.toContain('<h4');
-    // Without JavaScript every round shows, stacked: the server marks them all, and the tab row is hidden.
-    expect(html.match(/class="sx-round" data-current=""/g)?.length, COMPONENT).toBe(3);
+    // Played out, it opens on the final, the one round marked current; the tab row is hidden without JavaScript.
+    expect(html.match(/class="sx-round"/g)?.length, COMPONENT).toBe(3);
+    expect(html.match(/class="sx-round" data-current=""><h3>[^<]*/g), COMPONENT).toEqual([
+      `class="sx-round" data-current=""><h3>Final, ${shortDate(requireCcs().keyDates.finals)}`,
+    ]);
     expect(html, COMPONENT).toMatch(/<nav class="sx-round-tabs sx-js-only[^"]*"/);
     expect([...html.matchAll(/<button type="button" class="sx-tab"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]), COMPONENT).toEqual([
       'Quarterfinals',
