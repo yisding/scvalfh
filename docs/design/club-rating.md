@@ -1459,6 +1459,7 @@ finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only
 | Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
+| United Club League 2027, spring | late March to May | as 2026's (§81.7): its TourneyMachine tournament may be made the summer before |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
 | Windy City Pumpkin Classic 2027 | Oct 24, Northfield, Ill. | as 2026's (§76.10); on TourneyMachine about two weeks before |
 
@@ -1478,7 +1479,6 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 |---|---|---|
 | Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
 | Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
-| United Club League, spring | Mar 28 to May 17, 2026 | 11v11 at United Sports. No results found (its 2026 Pre-Festival is rated since §76.1) |
 | Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
 | UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
@@ -1670,7 +1670,7 @@ in `RATED_EVENTS` with their `kinds`.
 A club that brings an eleven to an event keeps its stronger players for it. Against a club that brought only a 7v7 side,
 its 7v7 side did 1.31 goals worse than the two clubs' levels say (± 0.29, over 89 games), much the same in girls' and in
 co-ed divisions. So where a club has an eleven at the same event and age group, its 7v7 side is expected `reserve` = 1
-goal below the club's level, in the forecast and in the fit. A narrow loss by a reserve side no longer reads as a poor
+goal below the club's level, in the forecast and in the fit (*and since 2026-12-28 a team in a lower flight beside its club's in the top one: §81.8*). A narrow loss by a reserve side no longer reads as a poor
 result.
 
 | `reserve` | 7v7 games forecast (margin error) | U-14, squared error against no new games |
@@ -2610,3 +2610,57 @@ December 19.
   double: no change beyond 1.6 standard errors): nothing to gain.
 - **The fair test is the 2027 championships.** Before each, freeze the forecasts (§72.3), and from the same commit work them out once more without
   `noDepth`; compare the two when the games are in. If depth from club-run days does as well there, §81.2 goes. Until then no other constant is changed.
+
+### 81.7 The spring United Club League (2026-12-28)
+
+Owner ask: "What about the spring league for Premier Sticks?" §68.4 had looked for its scores and found none. The league's page had dropped the season, and the owner found the
+link to its TourneyMachine tournament in the Internet Archive. It was made in August 2025, seven months before the first game, and
+TourneyMachine lists a finished tournament for about 90 days only.
+
+216 games, all scored, from March 21 to May 10, 2026, eleven a side: an Elite and a Competitive flight at U-14, U-16 and U-19, nine teams each, every team once against every other
+in its flight. All 54 teams are ones the registry ties, so §81.1's rule takes it in. The rating now reads 22,438 games of 190 events.
+
+With §81.8, which it led to:
+
+- **It is last season's**, so it moves 2025-26: by eight places at the most (Brave 79th to 71st at U-19, Phoenix Performance Academy 44th to 37th at U-14), but for Souderton Strikers, 109th to 120th at U-16.
+  This season moves only through where clubs started from, by six at the most. No club enters or leaves a top ten but at this season's U-16, where UPRISE and Relentless trade 10th and 11th.
+- **The forecasts are about the same**: −0.011 ± 0.012 a game at the 2025-26 championships, winners 544 → 541 of 672; −0.006 ± 0.004 over all of that season, 3,894 → 3,904 of 5,573.
+- **One test of depth (§60) is held differently.** It asked that depth pick more championship winners in each season, and 2025-26 hung on one game: 544 with depth against 543 without,
+  and now 541 against 542. The gain in margins is what it was (1.946 against 2.021, t −2.7), and is still held in each season; the winners are held over both seasons together,
+  1,039 against 1,035 of 1,308.
+- **"Alpha / Empower"** is the joint squad's, as "Alpha/Empower" is (§52.2). Read by its first word it would have gone to Alpha.
+
+### 81.8 A club's team in the lower flight is its lesser one (2026-12-28)
+
+Owner ask, of the league above: "one flight is clearly the top flight and stronger than the other?" It is, and the rating did not know. The league's favourites had won 104 of its 186 games with a
+winner, against 122 expected (2.8 standard errors), because a club with a team in each flight was expected to be as good in both.
+
+**What a flight can say.** The flights never meet, so that one is the stronger changes no forecast by itself: move all nine teams of a flight by one amount and every margin in it stays. What it does say is
+which of a club's own two teams is the better. A club with only a team in the lower flight has sent its best, and its other games say how good that is.
+
+**How far apart.** Two leagues make a top flight and let a club enter both: this one, and Junior Premier Hockey's outdoor league ("Elite" beside its regions'). Each club's teams against what its games elsewhere that
+season say of it, over 17 clubs' pairs and 249 games:
+
+| | Team in the top flight | Team in the lower flight |
+|---|---|---|
+| JPOL 2024 (5 pairs) | +0.43 ± 0.65 | −1.87 ± 0.63 |
+| JPOL 2025 (6) | +0.24 ± 0.40 | −1.65 ± 0.46 |
+| United Club League 2026 (6) | +0.76 ± 0.37 | −1.84 ± 0.42 |
+| All | +0.50 ± 0.28 | **−1.78 ± 0.29** |
+
+So `RatedEvent.topFlights` names an event's top flights, and **a club's team in a lower one is expected `lowerFlight` = 1.5 goals below the club's level where the club has a team in the top flight at the same
+event and age group**, in the forecast and in the fit, as a 7v7 side beside an eleven is (§70.3).
+
+| `lowerFlight` | Those teams' games, squared error (123) | Winners picked | Every other event |
+|---|---|---|---|
+| 0 | | 49 of 105 | |
+| 1 | −2.397 ± 0.657 | 71 | −0.001 ± 0.000 |
+| **1.5** | **−2.851 ± 0.986** | **78** | **−0.001 ± 0.001** |
+| 2 | −2.809 ± 1.314 | 73 | −0.002 ± 0.001 |
+
+- **Each league gains by itself** (−3.2, −2.3 and −3.1 at 1.5), and JPOL's two seasons alone ask for the same size. The United Club League's favourites now win 115 against 120 expected.
+- **It moves few places**: none by more than five in 2025-26, nor by more than two this season. Championships are forecast as before (−0.001 ± 0.001).
+- **The team in the top flight is not raised.** It does play a little above its club's level, by less than two standard errors.
+- **A division is no part of a team's name.** Where two squads share a name, the rating writes the division after it, and what a club calls its team (§76.2) was then read with "ucl competitive" or, at Nook's indoor
+  days, a "B" or an "F" in it. The division now comes off exactly as it was put on. It moves Pa Power four places at this season's U-19 (68th to 72nd), and nobody else by more than one.
+- **Only flights the organizer names.** Pools called by a letter, a colour or a drink are not known to be ranked, and a tier that teams played their way into is a result, not an entry.

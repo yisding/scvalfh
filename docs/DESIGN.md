@@ -88,7 +88,7 @@ says where that matters most. §33 is the look of the site today.
 | 78 | [The club rankings on a page and a map: /rankings (2026-12-25)](design/club-rating.md#78-the-club-rankings-on-a-page-and-a-map-rankings-2026-12-25) | design/club-rating.md | wins over §51.8 and §52.6 on showing the rating, §33 on the band, motion and touch sizes there, and §75.3 on the More sheet and the footer |
 | 79 | [Canada's clubs in the club rankings (2026-12-25)](design/club-rating.md#79-canadas-clubs-in-the-club-rankings-2026-12-25) | design/club-rating.md | wins over §52.4 and §73 on ranking Canada's clubs, and §78.7 on what the map draws |
 | 80 | [The clubs' logos (2026-12-28)](design/tournaments.md#80-the-clubs-logos-2026-12-28) | design/tournaments.md | wins over §33 on the squares, for clubs |
-| 81 | [The national club rating: events taken in by a rule, and indoor days show no depth (2026-12-28)](design/club-rating.md#81-the-national-club-rating-events-taken-in-by-a-rule-and-indoor-days-show-no-depth-2026-12-28) | design/club-rating.md | wins over §60.2, §64.2 and §66.2 on which events show depth, and over §68.4 on which are taken in |
+| 81 | [The national club rating: events taken in by a rule, and indoor days show no depth (2026-12-28)](design/club-rating.md#81-the-national-club-rating-events-taken-in-by-a-rule-and-indoor-days-show-no-depth-2026-12-28) | design/club-rating.md | wins over §60.2, §64.2 and §66.2 on which events show depth, and over §68.4 on which are taken in; §81.8 adds a lower flight's team to what §70.3 holds back |
 
 `§n.m` is a heading inside section n. Where section 10 or 11 has no such heading, `§10.9`, `§10.11` and `§11.6` are
 items of its numbered list.

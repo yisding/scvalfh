@@ -79,6 +79,14 @@ describe('tournaments run by clubs and the coaches’ association', () => {
     expect(new Set(Object.values(format('nook-winter-series-2026-12-05')))).toEqual(new Set(['indoor']));
   });
 
+  it('hold the spring United Club League: two flights an age group, each a round robin of nine (§81.7)', () => {
+    const e = files.find((f) => f.id === 'united-club-league-2026')!;
+    expect(e.divisions.map((d) => [d.name, d.format, d.teams.length, d.games.length]).sort()).toEqual(
+      ['U14', 'U16', 'U19'].flatMap((age) => ['Competitive', 'Elite'].map((flight) => [`UCL - ${flight} ${age}`, '11v11', 9, 36])).sort(),
+    );
+    for (const d of e.divisions) expect(new Set(d.games.map((g) => g.sides.map((s) => s.team).sort().join(' v '))).size, d.name).toBe(36);
+  });
+
   it('hold the Pumpkin Classic’s U-14 alone, of the three ages TourneyMachine lists as one division (§76.10)', () => {
     const [d, ...more] = files.find((f) => f.id === 'pumpkin-classic-2026')!.divisions;
     expect(more).toEqual([]);

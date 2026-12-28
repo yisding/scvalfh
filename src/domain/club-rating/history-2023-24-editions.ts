@@ -25,7 +25,7 @@
  * `seededPools` is left unset: whether these events' pools were drawn by strength has not been checked (DESIGN §72.2).
  */
 
-import type { JphEditionConfig } from './jph-editions';
+import { jphRatedEvent, type JphEditionConfig } from './jph-editions';
 import type { TmEditionConfig } from './capture-config';
 import { RATING_AGES, type DivisionKind, type GameAge, type RatedEvent, type RatingAge } from './rated-event';
 import type { PastEdition, PastSource } from '../tournaments/past-results-schema';
@@ -842,15 +842,7 @@ export const HISTORY_2023_24_RATED_EVENTS: readonly RatedEvent[] = [
   ...HISTORY_2023_24_RCC_EDITIONS.map(
     (e): RatedEvent => ({ id: e.id, source: 'ranking', role: 'championship', divisions: Object.fromEntries(e.divisions.map((d) => [d.name, d.age])) }),
   ),
-  // As jph-editions.ts reads the later seasons: the indoor league as `indoor`, the outdoor one as a `showcase`, a club's
+  // Read as the later seasons are (jph-editions.ts): the indoor league as `indoor`, the outdoor one as a `showcase`, a club's
   // squad in Elite and its squad in its region's league as two.
-  ...HISTORY_2023_24_JPH_EDITIONS.map(
-    (e): RatedEvent => ({
-      id: e.id,
-      source: 'ranking',
-      role: e.series === 'jpil' ? 'indoor' : 'showcase',
-      divisions: Object.fromEntries(e.competitions.map((c) => [c.division, c.age])),
-      separateDivisions: true,
-    }),
-  ),
+  ...HISTORY_2023_24_JPH_EDITIONS.map(jphRatedEvent),
 ];

@@ -857,6 +857,9 @@ Read 2026-12-22 for DESIGN §68.
 
   How each is played is on its organizer's page: unitedsports.net for Premier Sticks, wsfsbanksportsplex.com for Union, and active.com, where Howard County and Spooky Nook
   register teams. TourneyMachine never scored seven of their games: Howard County's finals and placing games (five) and two of Nook's on December 12.
+- **The spring United Club League of 2026**, read 2026-12-28 for DESIGN §81.7 (`h20250819195558956a31baf3fffd147`, Downingtown and West Chester, Pa., and six other fields, Mar 21-May 10, 2026):
+  Premier Sticks' page for the league had moved on to the next season, and the owner found the link in the Internet Archive.
+- **TourneyMachine's robots.txt** (read 2026-12-28) turns AI companies' crawlers away by name, Anthropic's among them, and allows others.
 - **A short link leads to a tournament**: `tourneymachine.com/R<number>`, numbered in the order tournaments are made. It is how an event no page
   links any more is found, by reading the numbers of the weeks it was probably made in, one a second.
 - **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
@@ -874,8 +877,8 @@ Read 2026-12-22 for DESIGN §68.
   between competitions of one league and do not say who plays: the Boys' Participation Policy does
   (juniorpremierhockey.com, `RULES-JPH-Boys-Policy-20250401.pdf`: "A maximum of one boy per team will be permitted on the field
   of play" indoors, two outdoors, "no boys are permitted to participate in any age division of a JPOL Elite competition").
-- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Midwest's Regional Cup, the
-  spring United Club League and last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
+- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Midwest's Regional Cup and
+  last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
 
 ### 1.16n FIELD HOCKEY'S 2023-24 SEASON — for the club rating
 

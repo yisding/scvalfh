@@ -38,6 +38,8 @@ export interface RatingParams {
   surplusCarry: number;
   /** How far below its club's level a 7v7 side is expected to play where the club also has an eleven, in goals (§70.3). */
   reserve: number;
+  /** How far below its club's level a team in a lower flight is expected to play where the club has one in the top flight, in goals (§81.8). */
+  lowerFlight: number;
   /** What a forecast margin and its variance are multiplied by where pools were drawn by strength (§72.2); it moves odds, never a rating. */
   seededMargin: number;
   /** The variance of a strength per unit of the normal equations' inverse, in goals squared (§64.3). */
@@ -71,6 +73,7 @@ export const DEFAULT_PARAMS: RatingParams = {
   bestTeam: 0.4,
   surplusCarry: 0.4,
   reserve: 1,
+  lowerFlight: 1.5,
   seededMargin: 0.8,
   strengthVar: 1,
   gameVar: { outdoor: 3.1, indoor: 4.7, festival: 27, small: 10 },

@@ -498,6 +498,22 @@ describe('7v7 and co-ed teams (§70)', () => {
     expect(played([])).toBeCloseTo(zero([]), 10);
   });
 
+  it('expect a team in a lower flight `lowerFlight` goals below its club’s level where the club has one in the top flight, and there alone (§81.8)', () => {
+    const soFar = [game('e', 'Alpha', 'Bravo', 2, 0), game('e', 'Bravo', 'Charlie', 1, 0)];
+    const lower = { ...game('f', 'Alpha (Second)', 'Charlie', 0, 0), flight: 'lower' as const };
+    const top = { ...game('f', 'Alpha (First)', 'Bravo', 0, 0), flight: 'top' as const };
+    const margin = (of: RatedGame, upcoming: RatedGame[], lowerFlight: number) =>
+      forecastGames(soFar, upcoming, resolver, noPriors, { ...DEFAULT_PARAMS, lowerFlight }).find((x) => x.game === of)!.margin;
+    expect(margin(lower, [lower, top], 1.5)).toBeCloseTo(margin(lower, [lower, top], 0) - 1.5, 10);
+    expect(margin(top, [lower, top], 1.5)).toBeCloseTo(margin(top, [lower, top], 0), 10);
+    // A club with no team in the top flight, or one at another age group's, sent the lower flight its best: nothing is held back.
+    expect(margin(lower, [lower], 1.5)).toBeCloseTo(margin(lower, [lower], 0), 10);
+    expect(margin(lower, [lower, { ...top, age: 'u19' }], 1.5)).toBeCloseTo(margin(lower, [lower], 0), 10);
+    const effect = (g: RatedGame[], lowerFlight: number) => fitRatings([...soFar, ...g], noPriors, { ...DEFAULT_PARAMS, lowerFlight }).clubs.get('alpha')!.effect;
+    expect(effect([lower, top], 1.5)).toBeGreaterThan(effect([lower, top], 0));
+    expect(effect([lower], 1.5)).toBeCloseTo(effect([lower], 0), 10);
+  });
+
   it('are less sure of a 7v7 winner than of an 11v11 one, and as unsure of a co-ed indoor one as of a festival’s', () => {
     expect(gameOdds(2, 1, 'small').win).toBeLessThan(gameOdds(2, 1, 'showcase').win);
     expect(gameOdds(2, 1, 'coed')).toEqual(gameOdds(2, 1, 'festival'));

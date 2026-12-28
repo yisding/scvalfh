@@ -16,8 +16,9 @@ import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-s
 import { buildRating, DEFAULT_BUILD, rateSeason, seasonFits } from '../../src/ingest/club-rating/build';
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { GAME_AGES, RATING_AGES } from '../../src/domain/club-rating/rated-event';
-import { readRatedGames } from '../../src/ingest/club-rating/games';
+import { printedName, readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
+import { sideOf } from '../../src/ingest/club-rating/sides';
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
 import { predictStrength } from '../../src/ingest/club-rating/forecast';
@@ -38,7 +39,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([22222, 1077, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([22438, 1077, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -110,6 +111,29 @@ describe('the rated games', () => {
         if (/7v7|6v6|co-?ed/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeDefined();
         if (/11v11/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeUndefined();
       }
+  });
+
+  it('name the top flight of a league that has them, and of no other event (§81.8)', () => {
+    expect(RATED_EVENTS.filter((e) => e.topFlights?.length).map((e) => [e.id, e.topFlights]).sort()).toEqual([
+      ...['jpol-2024', 'jpol-2025', 'jpol-2026'].map((id) => [id, ['U-16 Elite', 'U-19 Elite']]),
+      ['united-club-league-2026', ['UCL - Elite U14', 'UCL - Elite U16', 'UCL - Elite U19']],
+    ]);
+    for (const e of RATED_EVENTS) for (const d of Object.keys(e.divisions)) if (/elite/i.test(d)) expect(e.topFlights, `${e.id} ${d}`).toContain(d);
+    // JPOL's U-14 has no Elite, so no flights.
+    const flights = (event: string, age: string) => new Set(games.filter((g) => g.event === event && g.age === age).map((g) => g.flight));
+    expect(flights('jpol-2026', 'u14')).toEqual(new Set([undefined]));
+    expect(flights('united-club-league-2026', 'u14')).toEqual(new Set(['top', 'lower']));
+  });
+
+  it('read no division as part of what a club calls its team (§81.8)', () => {
+    const label = (event: string, team: string) => {
+      const g = games.find((x) => x.event === event && x.teams.includes(team))!;
+      return [sideOf(g, team, resolver).label, sideOf(g, team, resolver).mark];
+    };
+    for (const flight of ['Elite', 'Competitive']) expect(label('united-club-league-2026', `Freedom HKY 14 (UCL - ${flight} U14)`), flight).toEqual([null, null]);
+    expect(label('nook-winter-series-2023-12-17', 'Blue Lions FHC (U16 - B)')).toEqual([null, null]);
+    const added = games.flatMap((g) => g.teams.filter((t) => printedName(g, t) !== t));
+    expect(new Set(added).size).toBeGreaterThan(20);
   });
 
   it('show no depth at an indoor event a club or a company runs, and only there (§81.2)', () => {
@@ -257,7 +281,7 @@ describe('the national club registry, as the rating reads it', () => {
     for (const t of ['Rush Devils', 'RUSH Devils', 'Rush Devils (Liberty)']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
     for (const t of ['RUSH', 'Rush', 'Rush Field Hockey']) expect(resolver.resolve(t).club, t).toBe('rush');
     expect(resolver.resolve('VCRD').club).toBe('vcrd');
-    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
+    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Alpha / Empower 16']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     for (const t of ['Alpha', 'Alpha U16 1', 'Alpha Hockey Lime']) expect(resolver.resolve(t).club, t).toBe('alpha-hockey');
     for (const t of ['Empower', 'Empower U14', 'Empower Red U19']) expect(resolver.resolve(t).club, t).toBe('empower-fha');
     expect(resolver.resolve('Breakaway Recruit - Empower').club).toBeNull();
@@ -295,7 +319,7 @@ describe('the model', () => {
 
   it('rates Alpha, Empower and Alpha/Empower each on its own teams, and a game between the first two as one between two clubs (§52.2)', () => {
     const teamsOf = (club: string) => new Set(RATING_AGES.flatMap((age) => fitOf('2025-26')[age].clubs.get(club)!.sides.flatMap((s) => s.teams)));
-    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha[/-]Empower /);
+    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha(?:[/-]| \/ )Empower /);
     for (const t of teamsOf('alpha-hockey')) expect(t).toMatch(/^Alpha(?!.*Empower)/);
     for (const t of teamsOf('empower-fha')) expect(t).toMatch(/^Empower/);
     const met = games.filter((g) => g.event === 'rcc-region-7-u16-2024' && g.teams.includes('Alpha') && g.teams.includes('Empower'));

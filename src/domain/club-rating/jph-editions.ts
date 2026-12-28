@@ -129,11 +129,16 @@ export const JPH_EDITIONS: readonly JphEditionConfig[] = [
   },
 ];
 
-/** The leagues as the rating reads them (src/domain/club-rating/rated-events.ts). */
-export const JPH_RATED_EVENTS: readonly RatedEvent[] = JPH_EDITIONS.map((e) => ({
+/** A league's season as the rating reads it. */
+export const jphRatedEvent = (e: JphEditionConfig): RatedEvent => ({
   id: e.id,
   source: 'ranking',
   role: e.series === 'jpil' ? 'indoor' : 'showcase',
   divisions: Object.fromEntries(e.competitions.map((c) => [c.division, c.age])),
   separateDivisions: true,
-}));
+  // JPIL is Elite alone, so it has no flights.
+  ...(e.series === 'jpol' ? { topFlights: e.competitions.map((c) => c.division).filter((d) => d.endsWith(' Elite')) } : {}),
+});
+
+/** The leagues as the rating reads them (src/domain/club-rating/rated-events.ts). */
+export const JPH_RATED_EVENTS: readonly RatedEvent[] = JPH_EDITIONS.map(jphRatedEvent);
