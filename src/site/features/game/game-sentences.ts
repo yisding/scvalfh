@@ -85,7 +85,7 @@ export function gameDescription(model: GameModel): string {
     context,
   )} ${context} in ${where}. ${
     display.kind === 'unreported'
-      ? 'Played; no score reported yet.'
+      ? 'No score reported yet.'
       : model.source
         ? 'Score via High School on SI (si.com); standings rebuilt twice daily. Unofficial.'
         : 'Scores and standings rebuilt twice daily from MaxPreps. Unofficial.'

@@ -132,17 +132,23 @@ export interface GameDisplay {
   sentence: string;
 }
 
+/** The feeds that list a game before they score it, so a score still to come is theirs to post. */
+const PROMISES: Partial<Record<Game['provenance']['scores'], string>> = {
+  'maxpreps-api': 'We will update when MaxPreps posts it.',
+  teamsideline: 'We will update when the league posts it.',
+};
+
 /**
- * The note on a game whose day has passed with no score, true of the source that lists the game: a promise names only a
- * source that has the game. One only the league's schedule has (src/domain/results/fixture-games.ts,
- * src/domain/levels/jv-official.ts) is listed nowhere else; one recorded from another official source with no score (the
- * fixture ledger’s listings, src/domain/corrections/) says what is known in its own note.
+ * The note on a game whose day has passed with no score, true of the source its score would come from: only a feed that
+ * lists the game is promised to score it. One only the league's schedule has (src/domain/results/fixture-games.ts,
+ * src/domain/levels/jv-official.ts) is listed nowhere else, and of any other game no feed lists (the fixture ledger's,
+ * a school page's, the San Diego Section sheet's) there is only that no score is published.
  */
 function unreportedNote(game: Game): string {
   if (isOfficialJvContestId(game.contestId) || (isOfficialContestId(game.contestId) && game.official)) {
     return 'On the league’s schedule for this day; no source has listed the game or a score.';
   }
-  return isOfficialContestId(game.contestId) ? 'No source has published the score.' : 'We will update when MaxPreps posts it.';
+  return PROMISES[game.provenance.scores] ?? 'No source has published the score.';
 }
 
 /** 'Bishop’s won (the owner’s report, Nov 15, 2026); no source has published the score yet.' */

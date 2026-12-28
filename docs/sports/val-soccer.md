@@ -16,7 +16,9 @@ How it differs from the high school builds:
 - **The pipeline's primary stage reads the league's page** (`src/ingest/pipeline/primary.ts`, `src/ingest/pipeline/steps/teamsideline-step.ts`):
   the page is parsed whole (`src/ingest/sources/teamsideline/page.ts`), checked to be the configured program and level, and read
   as games (`src/ingest/sources/teamsideline/games.ts`) whose contest ids are `teamsideline:<schedule id>-<away>-at-<home>`
-  (one meeting a pair, so a moved game keeps its id) and `teamsideline:<schedule id>-g<n>` for a playoff game. A page
+  (one meeting a pair, so a moved game keeps its id) and `teamsideline:<schedule id>-g<n>` for a playoff game. A game
+  with no score is scheduled until its day has passed and "score not reported" after it (postponed when the league's
+  comment says so), and its page says we will update when the league posts the score, never MaxPreps. A page
   that cannot be read, or is another program's or level's, freezes the league, which with one league aborts the run:
   the previous snapshot stays. si.com, cifsshome.org, the VNN calendars and the CCS are never read.
 - **The league** (`src/catalog/leagues/config/val-soccer/val.ts`): one table of eleven, a single round robin (ten games each,

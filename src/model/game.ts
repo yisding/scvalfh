@@ -16,7 +16,7 @@ export type GameStatus =
   | 'live'
   /** contestState 4 */
   | 'final'
-  /** contestState 5 ScoreNotReported */
+  /** MaxPreps' contestState 5 ScoreNotReported, or a game of any other source whose day has passed with no score. */
   | 'score-pending'
   /** inferred from a /reschedul/i location note — [U], no source says so outright */
   | 'postponed';

@@ -175,8 +175,8 @@ function footnotesOf(pendingLeagueGames: number, leagueFinals: number): string[]
   if (pendingLeagueGames > 0) {
     notes.push(
       pendingLeagueGames === 1
-        ? '1 league game was played but has no score yet, so it isn’t counted anywhere above.'
-        : `${pendingLeagueGames} league games were played but have no score yet, so they aren’t counted anywhere above.`,
+        ? '1 past league game has no score yet, so it isn’t counted anywhere above.'
+        : `${pendingLeagueGames} past league games have no score yet, so they aren’t counted anywhere above.`,
     );
   }
   if (leagueFinals === 0) {

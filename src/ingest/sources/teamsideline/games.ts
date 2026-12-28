@@ -6,7 +6,7 @@
  */
 
 import { resolveTeam } from '../../../catalog/teams/resolve-team';
-import { datesAtLocal } from '../../../core/dates';
+import { datesAtLocal, localDateKey } from '../../../core/dates';
 import { teamsidelineContestId, teamsidelinePlayoffContestId } from '../../../domain/games/game-id';
 import type { Game, GameSide, StreetAddress } from '../../../model/game';
 import type { Team } from '../../../model/team';
@@ -23,8 +23,9 @@ import type { TeamsidelineGame as Row, TeamsidelinePage, TeamsidelineSide } from
  *  - The page prints a day and month; the year is the season's (seasonDate). The time is the page's.
  *  - A row with both scores is final, the higher score the winner. Level scores are a tie, unless the page bolds one
  *    side, which it does only for a winner: then that side won the game's tiebreak (a playoff game's penalty kicks,
- *    VAL Soccer Rules 19), recorded as decider 'SO' with no tally, since the page prints none. A row with no score
- *    whose comment says it was postponed or cancelled is postponed; any other is scheduled.
+ *    VAL Soccer Rules 19), recorded as decider 'SO' with no tally, since the page prints none.
+ *  - A row with no score whose comment says it was postponed or cancelled is postponed. Any other is scheduled until its
+ *    day has passed and score-pending after it: the page has no word for a game played and not reported.
  *  - A regular-season row between two registry teams is a league game of their division (`leagueDivision`); a
  *    playoff row is not (src/domain/games/classify.ts tags it from the league's postseason window). The page carries no contest
  *    type, so `contestTypes` is null on both sides.
@@ -112,7 +113,8 @@ function gameOf(
     a.result = h.result === 'W' ? 'L' : h.result === 'L' ? 'W' : 'T';
     decider = byTiebreak ? 'SO' : 'REG';
   }
-  const status: Game['status'] = scored ? 'final' : row.comments.some((c) => POSTPONED.test(c)) ? 'postponed' : 'scheduled';
+  const unscored = dateKey < localDateKey(input.fetchedAt) ? 'score-pending' : 'scheduled';
+  const status: Game['status'] = scored ? 'final' : row.comments.some((c) => POSTPONED.test(c)) ? 'postponed' : unscored;
   const unset = row.location === null || /^TBD\b/i.test(row.location);
   const address = unset ? null : addressOfMapLink(row.locationUrl);
   const division = !playoff && home && away && home.division === away.division ? home.division : null;
