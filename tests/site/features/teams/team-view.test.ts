@@ -682,28 +682,45 @@ describe('the NEXT card and the identity place line (UI pass, league-aware)', ()
   });
 });
 
-describe('a team with no results (corpus copy, one MCAL team zeroed)', () => {
-  let zeroed: { d: Data; pl: Line; v: View; renderTeam: (slug: string) => Promise<string> };
+describe('a team with no results (corpus copy, one MCAL team zeroed, and one SCVAL team’s league games)', () => {
+  let zeroed: { d: Data; pl: Line; v: View; th: Headlines; renderTeam: (slug: string) => Promise<string>; describeTeam: (slug: string) => Promise<string | undefined> };
   const slug = 'marin-academy';
+  /** Plays outside its league from August, as every team does before league play opens. */
+  const beforeLeaguePlay = 'santa-clara';
 
   beforeAll(async () => {
     const snap = JSON.parse(readFileSync(corpusPath, 'utf8')) as Snapshot;
-    const team = snap.teams.find((t) => t.slug === slug)!;
-    // Drop its games and zero its row: a registry member with nothing reported (DESIGN §8).
-    snap.games = snap.games.filter((g) => g.home.teamId !== team.id && g.away.teamId !== team.id);
-    snap.counts.games = snap.games.length;
-    const row = snap.standings.find((r) => r.slug === slug)!;
     const zero = { w: 0, l: 0, t: 0 };
-    row.computed = {
-      ...row.computed,
+    const none = {
       gp: 0, w: 0, l: 0, t: 0, winPct: 0, pts: 0, gf: 0, ga: 0, gd: 0,
       streak: null, last5: [], homeRecord: zero, awayRecord: zero, neutralRecord: zero,
     };
-    row.hasReportedResults = false;
+    // Drop the games and zero the row: a registry member with nothing reported (DESIGN §8), and one with no league game.
+    for (const s of [slug, beforeLeaguePlay]) {
+      const team = snap.teams.find((t) => t.slug === s)!;
+      const plays = (g: Snapshot['games'][number]) => g.home.teamId === team.id || g.away.teamId === team.id;
+      snap.games = snap.games.filter((g) => !plays(g) || (s === beforeLeaguePlay && g.countsFor === null));
+      const row = snap.standings.find((r) => r.slug === s)!;
+      row.computed = { ...row.computed, ...none };
+      if (s === slug) row.overall = { ...row.overall, ...none };
+      row.hasReportedResults = false;
+    }
+    snap.counts.games = snap.games.length;
     process.env.SCVAL_SNAPSHOT = writeTempSnapshot(snap, 'team-view');
     const m = await loadModules();
-    zeroed = { d: m.d, pl: m.pl, v: m.v, renderTeam: m.renderTeam };
+    zeroed = { d: m.d, pl: m.pl, v: m.v, th: m.th, renderTeam: m.renderTeam, describeTeam: m.describeTeam };
   }, 600_000);
+
+  it('a shared link says which results are missing, on its image and in its words: a team plays before its league does', async () => {
+    const early = zeroed.v.buildTeamPageView(beforeLeaguePlay)!;
+    expect(early.hasResults, 'src/site/features/teams/team-view.ts hasResults').toBe(false);
+    expect(early.last?.status, 'the image prints this game under the place').toBe('final');
+    expect(zeroed.th.placeHeadline(early), 'src/site/features/teams/team-headlines.ts').toBe('No league results yet');
+    expect(await zeroed.describeTeam(beforeLeaguePlay), 'src/site/features/teams/team-page-view.ts').toContain(': El Camino — no league results yet.');
+
+    expect(zeroed.th.placeHeadline(zeroed.v.buildTeamPageView(slug)!), 'src/site/features/teams/team-headlines.ts gp 0').toBe('No results reported yet');
+    expect(await zeroed.describeTeam(slug), 'src/site/features/teams/team-page-view.ts gp 0').toContain(': MCAL — no results reported yet.');
+  });
 
   it('getTeamPostseasonLine is null and the block says "No results reported yet."', async () => {
     expect(zeroed.pl.getTeamPostseasonLine(slug), 'src/site/features/playoffs/team-postseason-line.ts getTeamPostseasonLine gp 0').toBeNull();
@@ -907,6 +924,22 @@ describe('buildNextCard (src/site/features/teams/next-card.ts)', () => {
       expect(sameDay.kind === 'game' ? sameDay.officialBefore : 'not a game card', `src/site/features/teams/team-view.ts ${team.slug}`).toBeNull();
     }
     expect(checked, 'the corpus has upcoming games').toBeGreaterThan(0);
+  });
+});
+
+describe('placeHeadline, the place on the team’s preview image (src/site/features/teams/team-headlines.ts)', () => {
+  it('places a team that has league results, and says when it shares the place', () => {
+    let shared = 0;
+    for (const team of data.getTeams()) {
+      const v = view.buildTeamPageView(team.slug)!;
+      if (!v.hasResults) continue;
+      const tied = v.standing!.tiebreak.shared;
+      if (tied) shared += 1;
+      expect(headlines.placeHeadline(v), team.slug).toBe(
+        `${ordinal(v.standing!.computed.place)} of ${v.divisionSize} in ${v.scopeLabel}${tied ? ' (tied)' : ''}`,
+      );
+    }
+    expect(shared, 'the corpus has a shared place').toBeGreaterThan(0);
   });
 });
 

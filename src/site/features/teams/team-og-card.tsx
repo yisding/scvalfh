@@ -5,14 +5,14 @@ import { SCORE_UNITS_TITLE } from '../../words/score-words';
 import { capitalized } from '../../words/capitalized';
 import { ImageResponse } from 'next/og';
 
-import { gameHeadline, officialFixtureHeadline } from './team-headlines';
+import { gameHeadline, officialFixtureHeadline, placeHeadline } from './team-headlines';
 import { nextOfficialFixture } from './team-schedule';
-import { buildTeamPageView, placeScope } from './team-view';
+import { buildTeamPageView } from './team-view';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_NAME } from '../../metadata/site';
 import { getFetchedAt } from '../../../store/season/snapshot';
 import { getTeamSlugs } from '../../../store/season/teams';
-import { EM_DASH, ordinal, signedGd } from '../../../core/words';
+import { EM_DASH, signedGd } from '../../../core/words';
 import { formatStamp } from '../../../core/dates';
 import { recordString } from '../../../domain/games/record-words';
 import { streakString } from '../../words/form-words';
@@ -26,7 +26,7 @@ import { streakString } from '../../words/form-words';
  *
  * The card carries the facts a link preview can usefully hold: the identity line (mascot · division
  * heading · league · city), the place in the team's table, league record, points, games counted,
- * goals, streak, the last result and the next game. A team with no reported results says so instead of
+ * goals, streak, the last result and the next game. A team with no league results says so instead of
  * showing `0-0-0` — a shared link is the most damaging place to get the never-0-0 rule wrong
  * (DESIGN §5.3). Both game lines come from `gameHeadline`, which is built on `describeGame`, so
  * this image cannot disagree with the page it belongs to.
@@ -73,13 +73,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { team, standing, hasResults, last, next } = view;
   const known = hasResults && standing ? standing : null;
   const record = known ? recordString(known.computed) : EM_DASH;
-  // `<place> of <N> in <division heading or league short>`; a team with no results is never
-  // placed. A shared place is a real tiebreak outcome, so it says so.
-  const placeLine = known
-    ? `${ordinal(known.computed.place)} ${placeScope(view.divisionSize, view.scopeLabel)}${
-        known.tiebreak.shared ? ' (tied)' : ''
-      }`
-    : 'No results reported yet';
   // `6/12`, or the bare count where the league has no fixed schedule (the Sunset: no "of N").
   const gp = view.context
     ? view.context.scheduled === null
@@ -137,7 +130,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div style={{ display: 'flex', marginTop: 8, fontSize: 28, color: OG.TEXT_2 }}>
               {view.identityLine}
             </div>
-            <div style={{ display: 'flex', marginTop: 8, fontSize: 30, color: OG.TEXT }}>{placeLine}</div>
+            <div style={{ display: 'flex', marginTop: 8, fontSize: 30, color: OG.TEXT }}>{placeHeadline(view)}</div>
           </div>
         </div>
 
