@@ -50,7 +50,11 @@ export interface ProjectionRow {
 export interface LadderFacts {
   /** Number of automatic-qualifier places in this division (SCVAL 3, Mt. Hamilton 3, Santa Teresa 0, PCAL 2). */
   aqPlaces: number;
-  /** The place that plays in, or null (PCAL). SCVAL and Mt. Hamilton 4, Santa Teresa 1. */
+  /**
+   * The one place that plays in: SCVAL and Mt. Hamilton 4, Santa Teresa 1. Null with no play-in (PCAL), and where the
+   * rung covers several places (the SCCAL tournament, 2nd and lower): every team on it plays, so no place in it is
+   * contested.
+   */
   playInPlace: number | null;
   /** The play-in's date as 'Oct 30', or null. */
   playInDate: string | null;
@@ -75,7 +79,7 @@ export function ladderFactsFor(division: DivisionId): LadderFacts {
   const playIn = rung('play-in');
   const atLarge = rung('at-large');
   const pairings = league.postseason.kind === 'ccs-ladder' ? league.postseason.pairings : [];
-  const playInPlace = playIn ? playIn.places[0] : null;
+  const playInPlace = playIn && playIn.places[0] === playIn.places[1] ? playIn.places[0] : null;
   const pairing =
     playInPlace === null
       ? undefined
@@ -103,6 +107,7 @@ export interface DivisionProjection {
   rows: ProjectionRow[];
   /** Rows currently holding one of the division's automatic berths. */
   autoRows: ProjectionRow[];
+  /** Rows that could hold the one place that plays in; empty when `LadderFacts.playInPlace` is null. */
   playInRows: ProjectionRow[];
   atLargeRows: ProjectionRow[];
   /** 1-based row index after which the labelled ladder line is drawn. 0 ⇒ no line. */
