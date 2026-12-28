@@ -1026,7 +1026,7 @@ which was assigned to North Lake alone. It is Norlanco Stix's second team there,
 > §69.3 (2026-12-22) ties the Strikers, STYX, Rise and Bulldogs names below, from USA Field Hockey's older rankings.
 
 **Left out**, for want of a page: Storm, STORM U16 and U19 (Cleveland is the club one short at Brighton 2025, but
-nothing says it names a team Storm), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
+nothing says it names a team Storm; its site does, §76.12), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
 Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hockey Rocks Gold and College Connection.
 
 ### 64.2 An indoor team is less of a team
@@ -2104,23 +2104,25 @@ by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§7
 Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, lifts STYX from 50th
 to 42nd there, and brings in MetroWest Storm, 66th, and Billerica, 73rd; it changes no top ten.
 
-### 76.12 MetroWest Storm, and a name one club's at some events alone (2026-12-28)
+### 76.12 Two clubs called Storm, and a name one club's at some events alone (2026-12-28)
 
-Many clubs name a team Storm, so the name was tied to none. The owner knows this one's events from the club's own posts, and one page says another:
+Many clubs name a team Storm, so the name was tied to none. The owner knows most of them from the clubs' own posts:
 
-| Team | Event | MetroWest Storm's by |
-|---|---|---|
-| Storm U14 | 2026 Northeast Regional Cup, 2026 Santa Jam, 2027 Winter Escape | the owner |
-| Storm U19 | 2026 Northeast Regional Cup | the owner |
-| Storm U19 | 2026 New England College Classic | its name alone, at the same organizer's event two months before |
-| Storm | 2024, 2025 and 2026 Winter Escapes | the owner |
-| Storm/LIFT | 2027 Winter Escape | LIFT Field Hockey (Milwaukee): "We will combine with Metrowest Storm … to form a full field team" |
+| Team | Event | Club | By |
+|---|---|---|---|
+| Storm U14 | 2026 Northeast Regional Cup, 2026 Santa Jam, 2027 Winter Escape | MetroWest Storm | the owner |
+| Storm U19 | 2026 Northeast Regional Cup | MetroWest Storm | the owner |
+| Storm U19 | 2026 New England College Classic | MetroWest Storm | its name alone, at the same organizer's event two months before |
+| Storm | 2024, 2025 and 2026 Winter Escapes | MetroWest Storm | the owner |
+| Storm/LIFT | 2027 Winter Escape | MetroWest Storm | LIFT Field Hockey (Milwaukee): "We will combine with Metrowest Storm … to form a full field team" |
+| STORM U14, U16, U19 | 2026 National Indoor Festival | CFHC, Cleveland Field Hockey Club | the owner; its site calls it "Cleveland Field Hockey Club STORM" |
+| Storm (U-16, U-19) | 2024-25 qualifier, Brighton, Mich. | CFHC | USA Field Hockey assigned "Cleveland Field Hockey" a U-19 team there, and only Storm is without a club |
 
-- **A tie at some events.** A `teams` entry ties a name at every event, and "Storm" is also a team at the 2025 qualifier in Brighton, Mich., that nobody knows. `clubAt` in
-  `national-clubs.json` gives a name's club at one rated event; the rating and the club pages read a team with its event. Its key must be one of the entry's `events`.
-- **Still untied**: "Storm" at Brighton, and the National Indoor Festival's three "STORM".
-- **What it moved.** The club has places last season: 118th overall, 105th at U-14, 124th at U-19. Its 2026-27 place is §76.11's. No other club's place this season moves by
-  more than one.
+- **A tie at some events.** A `teams` entry ties a name at every event, and "Storm" is one club's at the Winter Escapes and another's in Michigan. `clubAt` in
+  `national-clubs.json` gives a name's club at a rated event; the rating and the club pages read a team with its event. Its key must be one of the entry's `events`.
+- **The least sure** are the 2024 and 2025 Winter Escapes: Cleveland's site lists the Winter Escape among the events its teams attend.
+- **What it moved.** MetroWest Storm has places last season: 118th overall, 102nd at U-14, 124th at U-19; its 2026-27 place is §76.11's. CFHC is 159th at U-16 and 167th at
+  U-19 last season, on indoor games alone, and has not played in 2026-27. This season's top ten is the same in every view.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

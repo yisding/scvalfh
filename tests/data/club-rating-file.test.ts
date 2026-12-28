@@ -197,11 +197,12 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Tsunami')).toBe('norlanco-stix');
     expect(of('Typhoon')).toBe('norlanco-stix');
     expect(of('Stampede U19 Black')).toBe('williamsville-stampede');
-    // New England's Storm is MetroWest's (the owner, 2026-12-28); a bare name, or the National Indoor Festival's, is not known to be.
+    // New England's Storm is MetroWest's, and the National Indoor Festival's STORM is Cleveland's (the owner, 2026-12-28); a bare name is by its event (§76.12).
     for (const storm of ['Storm U14', 'Storm U19']) expect(of(storm), storm).toBe('metrowest-storm');
-    for (const storm of ['Storm', 'STORM U14', 'STORM U16', 'STORM U19']) expect(of(storm), storm).toBeNull();
+    for (const storm of ['STORM U14', 'STORM U16', 'STORM U19']) expect(of(storm), storm).toBe('cfhc');
+    expect(of('Storm')).toBeNull();
     expect(resolver.resolve('Storm', 'winter-escape-2026').club).toBe('metrowest-storm');
-    expect(resolver.resolve('Storm', 'nitq-brighton-2025').club).toBeNull();
+    expect(resolver.resolve('Storm', 'nitq-brighton-2025').club).toBe('cfhc');
     // Names USA Field Hockey's older rankings settle, and a club under its old name (§69.3).
     for (const styx of ['STYX', 'STYX 16', 'STYX u19', 'STYX Green']) expect(of(styx), styx).toBe('maine-styx');
     expect(of('High Styx U16')).toBe('high-styx');

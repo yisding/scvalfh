@@ -1094,7 +1094,7 @@
       "match": [
         "cfhc"
       ],
-      "note": "Seen only at the 2025 National Indoor Festival (\"CFHC U14\", \"CFHC U16\", \"CFHC U19\"). Read as Cleveland Field Hockey Club, which calls itself CFHC, entered USA Field Hockey's 2021 qualifiers as \"CFHC U16 Kilimanjaro\" and reports a U-19 gold at the National Indoor Festival; Centercourt (N.J.) enters under its own name.",
+      "note": "Cleveland Field Hockey Club, which calls itself CFHC and its teams Storm: \"CFHC\" and an age at the 2024 and 2025 National Indoor Festivals, \"STORM\" and an age at the 2026 one (the owner, 2026-12-28), \"Storm\" at Brighton's 2024-25 qualifier. It entered USA Field Hockey's 2021 qualifiers as \"CFHC U16 Kilimanjaro\". Centercourt (N.J.) enters under its own name.",
       "region": "Cleveland, Ohio",
       "website": "https://www.clevelandfieldhockey.org/",
       "evidence": [
@@ -1109,6 +1109,14 @@
         {
           "url": "https://www.clevelandfieldhockey.org/",
           "quote": "Storm wins U19 Gold Medal at National Indoor Festival!"
+        },
+        {
+          "url": "https://www.clevelandfieldhockey.org/Default.aspx?tabid=598655",
+          "quote": "Cleveland Field Hockey Club STORM is a club dedicated to connecting high school players with colleges"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/news/2024/october/15/2024-25-u-19-girls-nitq-site-assignments",
+          "quote": "Cleveland Field Hockey"
         }
       ]
     },
@@ -7397,11 +7405,12 @@
         "winter-escape-2024"
       ],
       "clubAt": {
+        "nitq-brighton-2025": "cfhc",
         "winter-escape-2024": "metrowest-storm",
         "winter-escape-2025": "metrowest-storm",
         "winter-escape-2026": "metrowest-storm"
       },
-      "note": "Winter Escape 2024, 2025 and 2026: MetroWest Storm's, the owner's word (2026-12-28; 2026's from the club's own Instagram post). No page says whose at Brighton’s 2025 qualifier: Cleveland is the club one team short at U-16, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out."
+      "note": "Winter Escape 2024, 2025 and 2026: MetroWest Storm's, the owner's word (2026-12-28; 2026's from the club's own Instagram post). Brighton's 2024-25 qualifier: Cleveland Field Hockey Club's, which calls its teams Storm; USA Field Hockey assigned it one team there, and no other team there is without a club."
     },
     {
       "name": "Surge Orange",
@@ -7519,19 +7528,19 @@
     },
     {
       "name": "STORM U16",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-16: as \"Storm\"; no page says whose."
+      "note": "NIF 2026 U-16: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "STORM U19",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-19: as \"STORM U16\"."
+      "note": "NIF 2026 U-19: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "Rebels U16",
@@ -7746,11 +7755,11 @@
     },
     {
       "name": "STORM U14",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-14: as \"STORM U16\"."
+      "note": "NIF 2026 U-14: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "SC Elite",
