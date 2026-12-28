@@ -280,5 +280,12 @@ describe('a bad registry is refused', () => {
       delete at('kings')(f).siteClub;
     };
     expect(bad(unreachable)).toThrow(/kings has no prefix/);
+    // A tie at one event reaches it as well.
+    expect(
+      bad((f) => {
+        unreachable(f);
+        f.teams.find((t) => t.name === 'Storm')!.clubAt = { 'winter-escape-2026': 'kings' };
+      }),
+    ).not.toThrow();
   });
 });

@@ -177,7 +177,7 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
   const prefixOwner = new Map<string, string>();
   const usafhOwner = new Map<string, string>();
   const memberOf = new Map<string, string>();
-  const teamTied = new Set(f.teams.flatMap((t) => (t.club === null ? [] : [t.club])));
+  const teamTied = new Set(f.teams.flatMap((t) => [...(t.club === null ? [] : [t.club]), ...Object.values(t.clubAt ?? {})]));
   const eventPrefixed = new Set(Object.values(f.events).flatMap((e) => Object.entries(e.overrides ?? {}).flatMap(([s, o]) => (o.match ? [s] : []))));
   const memberSlugs = new Set(f.clubs.flatMap((c) => c.joint?.members ?? []));
   f.clubs.forEach((c, i) => {

@@ -92,6 +92,29 @@ describe('scoring', () => {
     expect(scoreLog(log, results, DEFAULT_PARAMS, { before: { Mayhem: 'Mayhem 1' } })).toMatchObject({ played: 1 });
   });
 
+  it('names a missing team as the log does, though its rename is listed', () => {
+    const results = [made('2026-12-12', ['Windy City', 'WC Eagles'], [1, 0])];
+    expect(scoreLog(log, results, DEFAULT_PARAMS, { next: { Mayhem: 'Mayhem 1' } }).missing).toEqual(['Mayhem']);
+  });
+
+  it('scores a game frozen again under a team’s new name once, by its first forecast, and the next meeting by its own', () => {
+    const [old, now]: [string, string][] = [['WC Eagles', 'Mayhem'], ['WC Eagles', 'Mayhem 1']];
+    const first = freeze(input({ scheduled: [made('2026-12-12', old)] })).log!;
+    // Renamed since, and a second meeting that day is known: the new name's two games are both new to the log.
+    const moreHeld = [...held, made('2026-12-11', ['Mayhem 1', 'WC Eagles'], [5, 0], 'after')];
+    const { log: both, added } = freeze(input({ log: first, held: moreHeld, today: '2026-12-11', scheduled: [made('2026-12-12', now), made('2026-12-12', now)] }));
+    expect(added).toBe(2);
+    const [opener, again, next] = both!.freezes.flatMap((f) => f.games);
+    expect(again!.margin).not.toBe(opener!.margin);
+    const renamed = { next: { Mayhem: 'Mayhem 1' } };
+    const results = [made('2026-12-12', now, [3, 0]), made('2026-12-12', now, [0, 4])];
+    const scored = scoreLog(both!, results, DEFAULT_PARAMS, renamed);
+    expect(scored).toMatchObject({ frozen: 2, played: 2, missing: [] });
+    // The log it would be had the name never changed: the first forecast, then the second meeting's.
+    const kept = { ...both!, freezes: [first.freezes[0]!, { ...both!.freezes[1]!, games: [{ ...next!, teams: old }] }] };
+    expect(scored.results).toEqual(scoreLog(kept, results, DEFAULT_PARAMS, renamed).results);
+  });
+
   it('expects no result yet of a game after the event’s last', () => {
     expect(scoreLog(log, [made('2026-12-11', ['WC Eagles', 'Mayhem'], [3, 0])])).toMatchObject({ played: 0, missing: [] });
   });
