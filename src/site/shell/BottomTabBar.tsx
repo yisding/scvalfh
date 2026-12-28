@@ -10,27 +10,22 @@ import { navLeagueHrefs } from './nav-league-hrefs';
 import { MORE_LEAD, MORE_LINKS, TABS } from './nav-links';
 
 /**
- * The Scores tab's landing date, across every league or within one (`getScoresLandingDate`, which
- * ScheduleList also reads). Each day on /schedule's calendar
- * (src/site/features/schedule/SeasonCalendar.tsx) and each date group on /schedule/<id>
- * (src/site/features/schedule/ScheduleList.tsx) carries its date key as its `id`.
+ * The Scores tab's per-league targets, `/schedule/<id>#<date>`: the league's whole season, opened at the date of its
+ * latest results (`getScoresLandingDate`, whose date groups src/site/features/schedule/ScheduleList.tsx lays out).
+ * The tab's own `/schedule` is one day's page and carries no date: a date there names that day's link in the closed
+ * Calendar (src/site/features/schedule/SeasonCalendar.tsx), and a router that is given a target it cannot scroll to
+ * leaves the reader at the last page's scroll position.
+ *
+ * Computed at build time like every other page fact, so it costs no client JavaScript. NavLink compares only the path
+ * part, so the tab is still current on /schedule/<id>.
  */
-function scoresDate(league?: LeagueId): string | null {
-  return getScoresLandingDate(league ? { league } : {});
-}
-
-const withDate = (path: string, date: string | null) => (date ? `${path}#${date}` : path);
-
-/**
- * `/schedule#<date>` for the Scores tab, plus its per-league targets `/schedule/<id>#<date>`.
- * Computed at build time like every other page fact, so it costs no client JavaScript. NavLink
- * compares only the path part, so the tab is still current on /schedule and /schedule/<id>.
- */
-function scoresHrefs(): { href: string; leagueHrefs: Readonly<Record<LeagueId, string>> } {
-  return {
-    href: withDate('/schedule', scoresDate()),
-    leagueHrefs: Object.fromEntries(LEAGUE_IDS.map((id) => [id, withDate(`/schedule/${id}`, scoresDate(id))])),
-  };
+function scoresLeagueHrefs(): Readonly<Record<LeagueId, string>> {
+  return Object.fromEntries(
+    LEAGUE_IDS.map((id) => {
+      const date = getScoresLandingDate({ league: id });
+      return [id, date ? `/schedule/${id}#${date}` : `/schedule/${id}`];
+    }),
+  );
 }
 
 export interface BottomTabBarProps {
@@ -53,24 +48,24 @@ export interface BottomTabBarProps {
  *
  * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#<date>`,
  * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; DESIGN §15.3); the static HTML keeps the
- * index hrefs. Scores opens on the latest results, not on the top of a season-long list: its href carries the date as a
- * fragment (scoresHrefs). The header's Scores link stays plain `/schedule`.
+ * index hrefs. A league's Scores opens on its latest results, not on the top of a season-long list: that target carries
+ * the date as a fragment (scoresLeagueHrefs). The header's Scores link goes to plain `/schedule/<id>`.
  */
 export function BottomTabBar({ slugLeague, teamNames }: BottomTabBarProps) {
   const hrefs = navLeagueHrefs();
-  const scores = scoresHrefs();
+  const scoresHrefs = scoresLeagueHrefs();
   return (
     <nav aria-label="Sections" className="sx-chrome-bottom sx-tabbar">
       <ul>
         {TABS.map((tab) => (
           <li key={tab.href}>
             <NavLink
-              href={tab.href === '/schedule' ? scores.href : tab.href}
+              href={tab.href}
               variant="tab"
               label={tab.label}
-              leagueHrefs={tab.href === '/schedule' ? scores.leagueHrefs : hrefs[tab.href]}
+              leagueHrefs={tab.href === '/schedule' ? scoresHrefs : hrefs[tab.href]}
               slugLeague={hrefs[tab.href] ? slugLeague : undefined}
-              // TABS' own href, not the dated one: `/` is the Scores tab's page only where home is Scores.
+              // `/` is the Scores tab's page only where home is Scores.
               exact={homeExact(tab.href)}
             />
           </li>

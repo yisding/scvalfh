@@ -18,7 +18,7 @@ export interface SiteLink {
   label: string;
 }
 
-/** The phone bar's tabs. BottomTabBar puts the latest results' date on the Scores tab's href. */
+/** The phone bar's tabs. BottomTabBar puts the date of a league's latest results on the Scores tab's league targets. */
 export const TABS: readonly SiteLink[] = [
   { href: '/schedule', label: NAV_LABELS.scores },
   { href: '/standings', label: NAV_LABELS.standings },
