@@ -75,8 +75,9 @@ with the registry. Run it after adding a record for someone new, as the tests sa
 person is ever re-keyed by hand: a roster refresh or a new season rewrites the index, and when a build retires an
 id (two records found to be one person) it rewrites the person-filed files to the id that stayed. A person on no
 row of a build this season (graduated, moved away, plays another sport) keeps her records, shown nowhere there:
-that is not roster drift. One whose row this season a coach has since dropped (a stint the registry marks `gone`)
-is: her club ties and commitment are reported by `pnpm roster-drift`, for a person to re-check. When a roster
+that is not roster drift. One whose row this season a coach has since dropped (a stint the registry marks `gone`,
+or that only the stat sheet still names) is: her club ties and commitment are reported by `pnpm roster-drift`, for a
+person to re-check. When a roster
 refresh's rebuild re-keys a file filed by person (an id retired, or a name now spelled as the roster spells it), the
 refresh commits it with the rosters and warns which moved (since 2026-12-01; it used to hold every roster of the
 sport back instead). Previous schools are not shown on any page (owner's decision, 2026-11-26); previous
