@@ -55,8 +55,6 @@ const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/freshman', '/history',
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
-const hasOwn = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
-
 /**
  * Whether the More cell is the lit one: a route the sheet leads to, or the lead row's other own page (`/` for the club
  * season's).
@@ -66,7 +64,7 @@ export function moreIsCurrent(pathname: string, lead?: MoreMenuLink): boolean {
 }
 
 /** A sheet row's aria-current: 'page' on its href or one of its `exact` paths, 'true' under its href. */
-export function moreRowCurrent(pathname: string, link: MoreMenuLink): 'page' | 'true' | undefined {
+export function moreRowCurrent(pathname: string, link: Pick<MoreMenuLink, 'href' | 'exact'>): 'page' | 'true' | undefined {
   if (pathname === link.href || link.exact?.includes(pathname)) return 'page';
   return under(pathname, link.href) ? 'true' : undefined;
 }
@@ -78,7 +76,7 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
   const hydrated = useIsHydrated();
   const stored = useStoredValue(PINNED_TEAM_KEY);
   // Only a slug the build knows: a stale pin names no team.
-  const pinned = hydrated && stored && teamNames && hasOwn(teamNames, stored) ? stored : null;
+  const pinned = hydrated && stored && teamNames && Object.hasOwn(teamNames, stored) ? stored : null;
 
   const close = (refocus = false) => {
     const el = details.current;
@@ -125,7 +123,9 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
             Close
           </button>
         </div>
-        <ul>
+        {/* A press that opens no page closes the sheet itself: on the row of the page the reader is on, and on a
+            preference, whose change is to the page behind the sheet. */}
+        <ul onClick={(event) => (event.target as Element).closest('[aria-current=page],button') && close()}>
           {/* The club season's row, above the reader's team, while it is the build's home (DESIGN §40). The sheet's CSS
               keeps its rule under this row when the pinned row after it is hidden (globals.css,
               `li[hidden]:first-child`). */}
@@ -139,7 +139,7 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
           {/* The reader's team. Ships hidden; shown once the pin has been read from storage. */}
           <li hidden={!pinned}>
             {pinned ? (
-              <Link href={`/teams/${pinned}`} prefetch={false} aria-current={pathname === `/teams/${pinned}` ? 'page' : undefined}>
+              <Link href={`/teams/${pinned}`} prefetch={false} aria-current={moreRowCurrent(pathname, { href: `/teams/${pinned}` })}>
                 {/* A static, pre-sized square from public/. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -178,23 +178,16 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <Link
-                  href={link.href}
-                  prefetch={false}
-                  aria-current={moreRowCurrent(pathname, link)}
-                  // The page the reader is on: the route does not change, so nothing else would close the sheet.
-                  onClick={pathname === link.href ? () => close() : undefined}
-                >
+                <Link href={link.href} prefetch={false} aria-current={moreRowCurrent(pathname, link)}>
                   {link.label}
                 </Link>
               )}
             </li>
           ))}
-          {/* A preference changes the page behind the sheet: the sheet closes so the change is seen. */}
-          <li data-prefs="" onClick={() => close()}>
+          <li data-prefs="">
             <ThemeToggle face="row" />
           </li>
-          <li data-region-row="" onClick={() => close()}>
+          <li data-region-row="">
             <RegionSwitcher face="text" />
           </li>
         </ul>
