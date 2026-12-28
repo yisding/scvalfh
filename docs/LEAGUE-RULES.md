@@ -24,8 +24,9 @@ are also quoted in `docs/BYLAWS-2026-27.md`.
 
 1. Teams are ordered by points; teams level on points form a *bucket*.
 2. A bucket is resolved by walking the league's *chain* of stages in order. A stage that cannot
-   separate the teams (all keys equal) is skipped; a stage that is *not applicable* (for example,
-   head-to-head when two teams never met) is skipped too.
+   separate the teams (all keys equal) is skipped; a stage that is *not applicable* is skipped too: when one of
+   the tied teams has played none of the others, that is every stage read from the games among them (head-to-head,
+   and their goal difference). SCVAL field hockey and soccer alone count such a team as 0.
 3. **Multi-team procedure.** The leagues differ here, and the difference changes results:
    - `partition-restart` (SCVAL, PCAL, EAL, Sunset, San Diego): a stage splits the bucket into a better and a worse group;
      each group restarts the chain from its first stage, using only its own members.

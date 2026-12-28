@@ -130,7 +130,9 @@ export function stageKeys(
       const gps = group.map((id) => h2h.get(id)?.gp ?? 0);
       const allEqualGp = gps.every((g) => g === gps[0]);
       if (stage === 'h2h-win-pct' && gps.some((g) => g === 0)) return null;
-      if (stage === 'head-to-head' && rules.h2hUnmet === 'skip' && gps.some((g) => g === 0)) return null;
+      // Every stage here reads the same games, so a team that has played none of the others has no value for any of
+      // them: a 0 would place it on games it has not played.
+      if (rules.h2hUnmet === 'skip' && gps.some((g) => g === 0)) return null;
       for (const id of group) {
         const row = h2h.get(id) ?? emptyH2H();
         let key: number;
