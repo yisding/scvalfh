@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation';
 
 import { plural } from '../../../../core/words';
 import { NATIONAL_CLUBS_PATH, nationalClubPath } from '../../../../domain/club-rating/national-club-teams';
+import { nationalClubLogo } from '../../../../store/tournaments/club-logos';
 import { getNationalClubPage, getNationalOnlyPages, siteClubsOfNational } from '../../../../store/tournaments/national-club-directory';
 import { isCaliforniaClub } from '../../../../domain/tournaments/national-club-registry';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
+import ClubLogo from '../../../ui/ClubLogo';
 import ExternalLink from '../../../ui/ExternalLink';
 import { NAV_LABELS } from '../../../words/nav-labels';
 import TournamentCrumbs from '../crumbs/TournamentCrumbs';
@@ -43,10 +45,15 @@ export function NationalClubPage({ slug }: { slug: string }) {
   const list = isCaliforniaClub(getNationalClubPage(slug)!.club)
     ? { label: NAV_LABELS.californiaClubs, href: '/clubs' }
     : { label: NAV_LABELS.nationalClubs, href: NATIONAL_CLUBS_PATH };
+  const logo = nationalClubLogo(slug);
   return (
     <div className="pb-section-lg">
       <TournamentCrumbs crumbs={[{ label: NAV_LABELS.tournaments, href: '/tournaments' }, list]} />
-      <PageHeader title={view.name} meta={view.region ? <span>{view.region}</span> : undefined} />
+      <PageHeader
+        title={view.name}
+        lead={logo ? <ClubLogo logo={logo} name={view.name} size={64} /> : undefined}
+        meta={view.region ? <span>{view.region}</span> : undefined}
+      />
       {view.description ? <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{view.description}</p> : null}
       {view.website || view.instagram ? (
         <ul className="sx-linkrow">

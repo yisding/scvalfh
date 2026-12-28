@@ -11,6 +11,7 @@ import { NOTHING_AHEAD, aheadWords } from '../ahead-words';
 import { withAge } from '../team-row';
 import { buildTeamView } from '../event-team-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
+import ClubLogo from '../../../../ui/ClubLogo';
 import ExternalLink from '../../../../ui/ExternalLink';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
@@ -77,6 +78,7 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
       <EventChrome
         event={event}
         title={card.team.name}
+        lead={view.logo ? <ClubLogo logo={view.logo} name={card.team.clubName} size={64} /> : undefined}
         current={card.team.divisionSlug}
         exact={false}
         meta={

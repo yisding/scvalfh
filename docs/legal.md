@@ -26,6 +26,8 @@ SI or any other source named here.
 - **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
   player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle
   school site names no player (DESIGN §17.2, §21.2).
+- **Logos.** A school's or a club's logo is its own, and may be a trademark. Each is shown small beside the name, to say who is
+  meant, from a copy on this site: a club's from its own website, where `robots.txt` lets it be read (DATA-SOURCES §1.21).
 - **Corrections and removals.** The About page says where to write. A request to take something down is honored at once.
 
 ## 6. Legal / robots posture and attribution

@@ -1,4 +1,4 @@
-# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74, §75)
+# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74, §75, §80)
 
 ## 34. Club calendar amendment (2026-11)
 
@@ -1485,3 +1485,51 @@ an event print the same description, one sentence of at most 40 words (the regis
 - **Redirects**: `tests/domain/tournaments/tournaments-redirects.test.ts` and `scripts/checks/smoke-server.sh`.
 - **Budgets**: `/clubs` 19.6 KB (0.2 × `schedule`) and its largest club page, SF Hawks, 34.9 KB (0.4 ×), in field hockey's build;
   first-load JS at `standings` + 24 KB on both.
+
+## 80. The clubs' logos (2026-12-28)
+
+The owner asked for the field hockey clubs' logos, shown the best way. A club's page, the lists of clubs and an open row of
+`/rankings` now have them: 135 of the 259 clubs the site's two lists name. Where they are from, and
+why the others have none, is DATA-SOURCES §1.21; how to add one is
+[Club logos](../links-and-mascots.md#club-logos).
+
+### 80.1 A square, as a school's
+
+- **A logo is drawn as a school's mascot is** (§12.4): a file of this site's own, square, a corner a quarter of its side, with no
+  frame and no filter in either theme. It is made ahead at the sizes it is shown at, by the same code
+  (`scripts/season/lib/logo-tiles.ts`), so a page asks no other site for an image and the browser scales none.
+- **On white, or on its own ground.** A logo drawn in white is laid on its website's color, since on white it would vanish, and
+  one on a solid ground keeps it to the square's edge. The square is the same in both themes: most logos have dark lettering,
+  which a dark page would swallow.
+- **Two sizes**: 64px in a page's header (48 on a phone) and 32 in a list. At 24, a school's in a game row, a crest with a
+  club's name around it is a smudge.
+- **Its mark alone, where the whole is a line of words.** Out of a banner three or more times as wide as it is high only the
+  badge is taken, where it has one that stands alone (Golden Gate Rippers, Mayhem, Polar Bears). A banner that is only words is
+  left out: in a 64px square its letters would be under 21px high, and in a list under 11.
+
+### 80.2 Where one is shown
+
+| Place | What |
+|---|---|
+| a club's page, at `/clubs` or `/national-clubs` | in the header, beside the name |
+| a team's page at a live event | the same, its club's |
+| `/clubs`, `/national-clubs` and an event's Clubs tab | at the head of each entry |
+| `/rankings` | in the open part of a row, in the column under its rank (under 375px, beside its first line) |
+
+- **A club without one has a letter in a list, and nothing in a header.** In a list the square keeps the names in line, and it
+  says at a glance that the logo is missing, not loading. It is one capital, where a school's has two letters (§8): two can spell
+  a word ("No" for NorCal Impact) and initials worse. A lone "W" or "L" reads as a result beside a result, so it is only for lists
+  that show none.
+- **Not in a closed row of `/rankings`.** The name there has 180px on a phone and at the desk alike, and a square would take a
+  fifth of it: the list grew by 7% at 390px and 20% at 360px, where 20 names ran to a third line and not 2, and four squares in ten would
+  have been letters. Under the rank of an open row there is a column with nothing in it. A closed row's logo is not fetched.
+- **Not beside a team in a schedule, a pool table or a result.** A club sends as many as 13 teams to an event, all with one
+  logo, so it does not tell them apart there, and half the opponents have none.
+- **Not on `/commits`, a player's row or the calendar**: the club is a word of the line there, not what the line is about.
+- **Field hockey's alone.** Another sport's build has no such file, and its list of clubs has no square.
+
+### 80.3 Gates
+
+- **Tests**: `tests/data/club-logos-file.test.ts` (every club listed has a page, and every tile is there, at its size, and no
+  other), `tests/site/features/tournaments/club-logos.test.ts` (each place above, and those that have none).
+- **Builds**: `scripts/checks/assert-vinext-prerender.ts` holds what a Worker serves to the tiles in `public/`.

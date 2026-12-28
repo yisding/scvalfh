@@ -9,6 +9,7 @@ import { capitalized } from '../../../words/capitalized';
 import { listWords, numberWord, plural } from '../../../../core/words';
 import { READS_SBLIVE, getLeague, getSection, isIndependentLeague } from '../../../../catalog/leagues/leagues';
 import { SDS_BRACKET_SHEET_URL } from '../../../../catalog/leagues/config/sections';
+import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { ARCHIVE_PATH, SOURCE_LINKS } from '../../../../catalog/sports/current-season';
 import { SPORT } from '../../../../catalog/sports/current';
 import { isQuotedLeague, leagueRef, rulesDocument } from '../views/about-leagues';
@@ -22,8 +23,8 @@ import { officialSourceLabel } from '../LeagueHealthCard';
  * where the build reads it, cifsshome.org), one row per league (a group of independents, a league with no
  * schedule document and a league with its own documents each say so their own way), the CCS row, a row per section
  * whose league runs an unbracketed tournament and per Southern California section, then the
- * paragraphs on official fixtures and last season's archive (`#history-coverage`). The club and
- * commitment pages are under /about#recruiting.
+ * paragraphs on official fixtures, the clubs' logos (field hockey's, DESIGN §80) and last season's archive
+ * (`#history-coverage`). The club and commitment pages are under /about#recruiting.
  */
 
 /** One source: a hairline row; from 768 the name and what we take beside the text and its links. */
@@ -345,6 +346,13 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
         A game on a league&rsquo;s official schedule that MaxPreps has no result for is still listed,
         as scheduled per the league ({plural(officialFixtures.length, 'game', 'games')} today).
       </p>
+      {HAS_NATIONAL_CLUBS ? (
+        <p>
+          A club&rsquo;s logo is copied from the club&rsquo;s own website. It belongs to the club and is here to show which
+          club is meant. A club that wants its logo added, changed or taken down can say so under{' '}
+          <a href="#contact">Corrections &amp; contact</a>.
+        </p>
+      ) : null}
       <p id="history-coverage">
         Last season ({archive.season}): the{' '}
         <Link href={ARCHIVE_PATH} prefetch={false}>

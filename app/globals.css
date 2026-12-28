@@ -512,7 +512,7 @@
   .sx-teamhead { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.875rem; row-gap: 0; }
   .sx-pagehead.sx-teamhead > img { grid-column: 1; grid-row: 1 / span 2; width: 3rem; height: 3rem; }
   .sx-teamhead > h1 { grid-column: 2; grid-row: 1; align-self: end; }
-  .sx-teamhead > .sx-pagehead-meta { grid-column: 2; grid-row: 2; align-self: start; }
+  .sx-pagehead.sx-teamhead > .sx-pagehead-meta { grid-column: 2; grid-row: 2; align-self: start; }   /* over the header's own full-width meta line */
   .sx-pagehead.sx-teamhead > .sx-figures { grid-column: 1 / -1; grid-row: 3; margin-top: 0.875rem; }
   .sx-teamhead > .sx-pagehead-end { grid-column: 1 / -1; grid-row: 4; margin-top: 0.5rem; }
   .sx-figures { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
@@ -805,6 +805,10 @@
      (25%: 6px on a 24px row tile, 16px on the 64px hero), the rounded square the site drew before §33. */
   img.sx-monogram { display: block; flex: none; border-radius: 25%; }
   .sx-monogram:not(img) { display: inline-grid; place-items: center; flex: none; border-radius: 25%; background: var(--sx-surface-3); color: var(--sx-text-2); font-style: normal; font-weight: 600; line-height: 1; }
+  .sx-monogram[data-letter]::before { content: attr(data-letter); }   /* a club without a logo */
+  /* A list entry of a club: its logo (src/site/ui/ClubLogo.tsx), level with the first line, and beside it what the entry says. */
+  .sx-logorow { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; min-width: 0; }
+  .sx-logorow > .sx-monogram { margin-top: 0.125rem; }
 
   /* ── Game row ─────────────────────────────────────────────────────────────── */
   /* One component, one DOM, one row shape, one size. Three columns:
@@ -1464,7 +1468,8 @@
   .sx-rk-list [data-band]::before { content: ""; position: absolute; z-index: 1; left: 0; top: -1px; bottom: 0; width: 3px; background: var(--sx-accent); }
   .sx-rk-list [data-lit] .sx-rk-nm { color: var(--sx-accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-  .sx-rk-more { padding: 0.25rem 0.375rem 1rem var(--sx-rk-no); font-size: 0.9375rem; line-height: 1.375rem; }
+  .sx-rk-more { position: relative; padding: 0.25rem 0.375rem 1rem var(--sx-rk-no); font-size: 0.9375rem; line-height: 1.375rem; }
+  .sx-rk-more > .sx-monogram { position: absolute; left: 0.375rem; top: 0.375rem; }   /* the club's logo, under its rank */
   .sx-rk-more > p { margin: 0.5rem 0 0; }
   .sx-rk-more > .sx-rk-st { margin: 0; }
   .sx-rk-st > b { font-weight: 600; }
@@ -1478,8 +1483,11 @@
   .sx-rk-list [data-wait] tr > :last-child { padding-left: 1.5rem; }
   .sx-rk-more tr[data-on] > * { font-weight: 700; }
   .sx-rk-more > .sx-rk-go { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  /* Under 375px the table needs the width of the rank's column too. */
-  @media (max-width: 23.43rem) { .sx-rk-more { padding-left: 0.375rem; } }
+  /* Under 375px the table needs the width of the rank's column too. The line above it leaves the logo its place and its height. */
+  @media (max-width: 23.43rem) {
+    .sx-rk-more { padding-left: 0.375rem; }
+    .sx-rk-more > .sx-monogram + .sx-rk-st { min-height: 2.25rem; padding-left: calc(var(--sx-rk-no) - 0.375rem); }
+  }
   .sx-rk-go > a { display: inline-flex; align-items: center; min-height: 1.75rem; }
   .sx-rk-resthead { margin: 2rem 0 0; padding-bottom: 0.375rem; border-bottom: 1px solid var(--sx-text); font-size: 1.25rem; line-height: 1.5rem; }
   .sx-rk-note { margin: 1rem 0 0; }

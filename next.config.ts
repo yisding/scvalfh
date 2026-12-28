@@ -10,8 +10,8 @@ import { SPORT_HOME } from './src/catalog/sports/home-switch';
  * segment, DESIGN §15.2; scripts/checks/assert-prerender.ts holds it), so there is nothing here to configure for data.
  * Absent on purpose:
  *  - `cacheComponents` is off: no page is cached at request time, so it would change the rendering model for nothing;
- *  - no `images` config: the only images are small pre-sized WebP squares served from public/mascots/ (DESIGN §12.4),
- *    so next/image never appears.
+ *  - no `images` config: the only images are small pre-sized WebP squares served from public/mascots/ (DESIGN §12.4)
+ *    and public/club-logos/ (§80), so next/image never appears.
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,

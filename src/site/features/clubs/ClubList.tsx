@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 
 import { listWords } from '../../../core/words';
+import ClubLogo from '../../ui/ClubLogo';
 import { spaced } from '../../ui/spaced';
 import type { ClubIndexRow } from './clubs-index-view';
 
@@ -28,6 +29,43 @@ export interface ClubListProps {
 
 const NAME_LINK = 'sx-teamlink inline-flex min-h-7 items-center text-body font-semibold text-ink pointer-coarse:min-h-11';
 
+/** What a club's entry says, beside its logo where the build's clubs have them. */
+const entry = (club: ClubIndexRow) => (
+  <>
+    <Link href={club.href} prefetch={false} className={NAME_LINK}>
+      {club.name}
+    </Link>
+    {/* The spaces between the lines and parts are for the page's plain text (a search snippet); none
+        is drawn (src/site/ui/spaced.ts). */}
+    {' '}
+    {club.subline ? (
+      <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
+        {spaced(club.subline.split(' · ').map((part) => <span key={part}>{part}</span>))}
+      </span>
+    ) : null}
+    {' '}
+    <span className="block text-cell text-ink">{club.countLine}</span>{' '}
+    {/* Volleyball's: the club's teams in the NCVA league, one line per event, in a fragment of its own, so an
+        entry with none carries nothing of it. */}
+    {club.league ? (
+      <>
+        {/* No "Schools:" line here (DESIGN §46.5): in a build with the league's teams (`league` is set,
+            though it may be empty) an entry is found by its name and area, and the schools' names (up to
+            fifteen a club) made the list thirteen phone screens long. The club's page lists every player with
+            her school. */}
+        {club.league.map((line) => (
+          <Fragment key={line}>
+            {' '}
+            <span className="block text-cell text-ink-2">{line}</span>
+          </Fragment>
+        ))}
+      </>
+    ) : club.schools.length > 0 ? (
+      <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
+    ) : null}
+  </>
+);
+
 export function ClubList({ clubs }: ClubListProps) {
   const listed = clubs.filter((club) => club.current + club.other + club.tournaments > 0);
   const rest = clubs.filter((club) => club.current + club.other + club.tournaments === 0);
@@ -35,41 +73,17 @@ export function ClubList({ clubs }: ClubListProps) {
     <>
       {listed.length > 0 ? (
         <ul className="sx-auto m-0 list-none p-0">
-          {listed.map((club) => (
-            <li key={club.slug} className="min-w-0 border-b border-hairline py-1.5">
-              <Link href={club.href} prefetch={false} className={NAME_LINK}>
-                {club.name}
-              </Link>
-              {/* The spaces between the lines and parts are for the page's plain text (a search snippet); none
-                  is drawn (src/site/ui/spaced.ts). */}
-              {' '}
-              {club.subline ? (
-                <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  {spaced(club.subline.split(' · ').map((part) => <span key={part}>{part}</span>))}
-                </span>
-              ) : null}
-              {' '}
-              <span className="block text-cell text-ink">{club.countLine}</span>{' '}
-              {/* Volleyball's: the club's teams in the NCVA league, one line per event, in a fragment of its own, so an
-                  entry with none carries nothing of it. */}
-              {club.league ? (
-                <>
-                  {/* No "Schools:" line here (DESIGN §46.5): in a build with the league's teams (`league` is set,
-                      though it may be empty) an entry is found by its name and area, and the schools' names (up to
-                      fifteen a club) made the list thirteen phone screens long. The club's page lists every player with
-                      her school. */}
-                  {club.league.map((line) => (
-                    <Fragment key={line}>
-                      {' '}
-                      <span className="block text-cell text-ink-2">{line}</span>
-                    </Fragment>
-                  ))}
-                </>
-              ) : club.schools.length > 0 ? (
-                <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
-              ) : null}
-            </li>
-          ))}
+          {listed.map((club) =>
+            club.logo === undefined ? (
+              <li key={club.slug} className="min-w-0 border-b border-hairline py-1.5">
+                {entry(club)}
+              </li>
+            ) : (
+              <li key={club.slug} className="sx-logorow border-b border-hairline py-1.5">
+                <ClubLogo logo={club.logo} name={club.name} /> <div>{entry(club)}</div>
+              </li>
+            ),
+          )}
         </ul>
       ) : null}
       {rest.length > 0 ? (
