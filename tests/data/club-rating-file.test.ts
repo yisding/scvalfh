@@ -38,7 +38,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([20979, 872, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([21011, 904, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -73,20 +73,21 @@ describe('the rated games', () => {
     expect(new Set(waves).size).toBe(4);
   });
 
-  it('are 7v7 at the U-14s that play so and at four small-sided events, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
+  it('are 7v7 at the U-14s that play so and at five small-sided events, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
     const divisions = (kind: string) => RATED_EVENTS.flatMap((e) => Object.entries(e.kinds ?? {}).filter(([, k]) => k === kind).map(([d]) => `${e.id} ${d}`)).sort();
     const small = divisions('small');
-    // The older age groups are small-sided at one Infinity event and at three whole events of twelve-player rosters or 7v7 rules.
+    // The older age groups are small-sided at one Infinity event and at four whole events of twelve-player rosters or 7v7 rules.
     expect(small.filter((d) => /U-?1[69]/.test(d))).toEqual([
       'infinity-spring-fling-2026 U19 Girls',
       'limelight-showcase-2026 U16',
       'limelight-showcase-2026 U19',
+      'santa-jam-2026 Open U16/U19',
       'summer-fling-2026 U16',
       'summer-fling-2026 U19',
     ]);
     // A U-14 whose name does not say so has it from its organizer's page.
-    expect(small.filter((d) => /U-?14/.test(d) && !/7v7|co-?ed/i.test(d))).toEqual(['cal-cup-2026 U14 Girls', 'ccfhl-fall-youth-2026 U14', 'limelight-showcase-2026 U14', 'summer-fling-2026 U14']);
-    expect(small).toHaveLength(31);
+    expect(small.filter((d) => /U-?14/.test(d) && !/7v7|co-?ed/i.test(d))).toEqual(['cal-cup-2026 U14 Girls', 'ccfhl-fall-youth-2026 U14', 'limelight-showcase-2026 U14', 'santa-jam-2026 U14 Division', 'summer-fling-2026 U14']);
+    expect(small).toHaveLength(33);
     expect(divisions('coed')).toEqual(['nif-2025 Co-Ed U-14', 'nif-2026 U14', 'nif-ocean-city-2025 U14']);
     // Every rated division that says it is 7v7 or co-ed is read as one, and none that says it is eleven a side.
     for (const e of RATED_EVENTS)
@@ -96,10 +97,10 @@ describe('the rated games', () => {
       }
   });
 
-  it('are an open division’s at the three Winter Escapes alone, one division for every high school age (§68.2)', () => {
+  it('are an open division’s at the three Winter Escapes and the Santa Jam alone, one division for every high school age (§68.2)', () => {
     const open = games.filter((g) => g.age === 'open');
-    expect(new Set(open.map((g) => g.event))).toEqual(new Set(['winter-escape-2024', 'winter-escape-2025', 'winter-escape-2026']));
-    expect(open).toHaveLength(259 + 215 + 254);
+    expect(new Set(open.map((g) => g.event))).toEqual(new Set(['santa-jam-2026', 'winter-escape-2024', 'winter-escape-2025', 'winter-escape-2026']));
+    expect(open).toHaveLength(12 + 259 + 215 + 254);
     // The 2027 edition's entry reads its file, whose games count once it is over and listed.
     const next = UPCOMING_EVENTS.find((u) => u.event.id === 'winter-escape-2027')!.event;
     const file = JSON.parse(readFileSync(path.join(REPO, 'data/field-hockey/winterescape.json'), 'utf8')) as {
@@ -323,7 +324,10 @@ describe('the rating files', () => {
         for (const c of a.clubs) {
           expect(c.games + c.smallGames, c.club).toBeGreaterThanOrEqual(DEFAULT_PARAMS.minGames);
           expect(c.flags.includes('7v7'), c.club).toBe(c.games < DEFAULT_PARAMS.minGames);
-          const kindGames = (kind: string) => c.sides.filter((s) => s.kind === kind).reduce((n, s) => n + s.games, 0);
+          // An open 7v7 team's games are its open games, whatever its kind.
+          const isOpen = (event: string | null) => age !== 'u14' && RATED_EVENTS.some((e) => e.id === event && Object.values(e.divisions).includes('open'));
+          expect(c.openGames > 0, c.club).toBe(c.sides.some((s) => isOpen(s.event)));
+          const kindGames = (kind: string) => c.sides.filter((s) => s.kind === kind && !isOpen(s.event)).reduce((n, s) => n + s.games, 0);
           // Two of a club's teams meeting is one game of the club's.
           expect(c.smallGames, c.club).toBeLessThanOrEqual(kindGames('small'));
           expect(c.smallGames > 0, c.club).toBe(kindGames('small') > 0);
@@ -386,6 +390,7 @@ describe('the rating files', () => {
       'pre-festival-2026',
       'premier-sticks-winter-series-2026-12-19',
       'pumpkin-classic-2026',
+      'santa-jam-2026',
       'shootingstar-2026',
       'winter-bash-2026',
     ]);

@@ -154,6 +154,29 @@ const EVENTS: readonly ClubEvent[] = [
     notes: ['Its U-12 and adult divisions are not kept.'],
   },
   {
+    id: 'santa-jam-2026',
+    series: 'santa-jam',
+    tournamentId: 'h20261202183243513f47c8431098145',
+    name: '2026 Santa Jam',
+    organizer: 'Performance Sport Events',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-12-27',
+    end: '2026-12-27',
+    venue: 'Seacoast United Sports Complex',
+    place: 'Hampton, N.H.',
+    source: {
+      url: 'https://performancesportevents.com/tournament/santa-jam-2026-2/',
+      what: 'Performance Sport Events’ page for the tournament (its date, venue and ages, and that both divisions kept are seven a side)',
+      quote: 'U14 7v7 (6 + GK) – A/B Field OPEN U16/U19 7v7 (6 + GK) – A/B Field Guaranteed 4, 25 min games',
+    },
+    divisions: { 'U14 Division': 'u14', 'Open U16/U19': 'open' },
+    // Seven a side in an indoor arena: neither indoor hockey, which is six a side, nor an eleven's game.
+    kinds: { 'U14 Division': 'small', 'Open U16/U19': 'small' },
+    skipDivisions: ['U10 Division', 'U12 Division'],
+    notes: ['Played seven a side in an indoor arena.', 'Its divisions younger than U-14 are not kept.'],
+  },
+  {
     // One day of a series that runs to February 27, 2027: each day is a TourneyMachine tournament of its own.
     id: 'premier-sticks-winter-series-2026-12-19',
     series: 'premier-sticks-winter-series',

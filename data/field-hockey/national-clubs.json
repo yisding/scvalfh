@@ -7581,9 +7581,10 @@
       "name": "STYX Green",
       "club": "maine-styx",
       "events": [
-        "winter-escape-2025"
+        "winter-escape-2025",
+        "santa-jam-2026"
       ],
-      "note": "Winter Escape 2025: as \"STYX 16\"."
+      "note": "Winter Escape 2025: as \"STYX 16\". Santa Jam 2026 U-14 (7v7, New England), beside \"STYX White\": the same."
     },
     {
       "name": "STYX White",
@@ -7592,9 +7593,10 @@
         "winter-escape-2025",
         "winter-escape-2024",
         "shooting-star-jamboree-2024",
-        "new-england-college-classic-2026"
+        "new-england-college-classic-2026",
+        "santa-jam-2026"
       ],
-      "note": "Winter Escape 2025: as \"STYX 16\". The Winter Escape and Shooting Star Jamboree of 2024 and the New England College Classic of 2026: the same."
+      "note": "Winter Escape 2025: as \"STYX 16\". The Winter Escape and Shooting Star Jamboree of 2024 and the New England College Classic of 2026: the same. Santa Jam 2026 U-14 (7v7): the same."
     },
     {
       "name": "NFHCA House Team 1",
@@ -8303,9 +8305,10 @@
       "name": "Storm U14",
       "club": null,
       "events": [
-        "regional-cup-northeast-2026"
+        "regional-cup-northeast-2026",
+        "santa-jam-2026"
       ],
-      "note": "Northeast Regional Cup 2026 U-14: as \"Storm\"; no page says whose."
+      "note": "Northeast Regional Cup 2026 U-14: as \"Storm\"; no page says whose. Santa Jam 2026 U-14 (7v7): the same."
     },
     {
       "name": "Storm U19",
@@ -8421,6 +8424,70 @@
         "winter-escape-2024"
       ],
       "note": "Winter Escape 2024: as \"NFHCA House Team 1*\"."
+    },
+    {
+      "name": "STYX - HS",
+      "club": "maine-styx",
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): as \"STYX White\" and \"STYX Green\", which played U-14 there; HS is its high school team."
+    },
+    {
+      "name": "Eagles U14",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): no page we read says whose."
+    },
+    {
+      "name": "Eagles House Team",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): as \"Eagles U14\"."
+    },
+    {
+      "name": "Billerica Blaze U14",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): seen at no other event here, and no page we read says whose."
+    },
+    {
+      "name": "Londonderry",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): seen at no other event here, and no page we read says whose."
+    },
+    {
+      "name": "Londonderry Blue",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): as \"Londonderry\"."
+    },
+    {
+      "name": "Exeter High School",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): a school’s team, not a club’s."
+    },
+    {
+      "name": "Elves w/ Sticks",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): no page we read says whose."
     }
   ],
   "events": {

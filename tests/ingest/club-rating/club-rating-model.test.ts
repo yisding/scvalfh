@@ -388,6 +388,12 @@ describe('an open division’s team (§68.2): half its club’s U-16, half its U
     expect(club(fit, 'u19', 'alpha').showings).toEqual([]);
   });
 
+  it('counts its 7v7 games as open ones, and as no 7v7 games of either age group', () => {
+    const fit = fitSeason([game('jam', 'Alpha HS', 'Bravo', 2, 0, 'small', 'open'), open('Alpha', 'Charlie', 1, 0), game('jam', 'Alpha', 'Bravo', 1, 0, 'small', 'u14')], resolver);
+    for (const age of ['u16', 'u19'] as const) expect(club(fit, age, 'alpha'), age).toMatchObject({ games: 0, openGames: 2, smallGames: 0 });
+    expect(fit.u14.clubs.get('alpha')).toMatchObject({ games: 0, openGames: 0, smallGames: 1 });
+  });
+
   it('is in no age group’s fit when no club claims it, though its opponents are rated from the game', () => {
     const fit = fitSeason([open('Mystery', 'Bravo', 0, 3)], resolver);
     expect([...fit.u16.clubs.keys()]).toEqual(['bravo']);

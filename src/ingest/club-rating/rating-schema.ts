@@ -80,7 +80,7 @@ export const RatedClubSchema = z.object({
   pTop: z.number().min(0).max(1),
   /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
   games: z.number().int().min(0),
-  /** Its open teams' games (the Winter Escape's, §68.2), which count half toward its U-16 and half toward its U-19; 0 at U-14. */
+  /** Its open teams' games (the Winter Escape's, §68.2, and 7v7 ones), which count half toward its U-16 and half toward its U-19; 0 at U-14. */
   openGames: z.number().int().min(0),
   /** Its 7v7 teams' games, which count as an 11v11 team's do, and its co-ed indoor teams', which count as a festival's (§70). */
   smallGames: z.number().int().min(0),

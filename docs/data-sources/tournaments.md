@@ -832,6 +832,9 @@ Read 2026-12-22 for DESIGN §68.
   | 2026 Winter Bash | `h2026112811100309764bc96d847d649` | Hampton, N.H., Dec 12-13, 2026; indoor |
 
   Limelight lists a team once for each day it entered: RAM and Stateline are two rows each, one team on the club's page.
+- **Two of December 27, 2026**, read 2026-12-28 for DESIGN §76.11: Howard County's Resolution Rumble (`h20261215130524581ae7123c9584b4d`, Ellicott City,
+  Md.; indoor) and Performance Sport Events' Santa Jam (`h20261202183243513f47c8431098145`, Hampton, N.H.). The Santa Jam's page at
+  performancesportevents.com says what TourneyMachine does not: its U-14 and "Open U16/U19" are 7v7 (6 and a goalkeeper), in an indoor arena.
 - **The 2026 Pumpkin Classic**, read 2026-12-25 for DESIGN §76.10 (`h2026100813410259581a7cd7bcffd4a`, Northfield, Ill., Oct 25, 2026): one
   TourneyMachine division holds its U-14, U-12 and U-10, told apart by the first word of a pool's name, and "Texas Pride Red" is a team of
   each. The capture splits it (`splitByPool`) and keeps U-14. The host's page, windycityfieldhockey.com/page/tournaments, has the format.

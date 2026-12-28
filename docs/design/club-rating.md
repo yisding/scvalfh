@@ -1465,9 +1465,7 @@ does Shooting Star's Nor'easter and the Winter Escape) are in New England, one o
 
 - **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
   Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
-- **Santa Jam** (`h20261202183243513f47c8431098145`) was played on Dec 27, 2026 and **is not rated yet**. It grew after its page was first read: 10 teams and 20 games
-  at U-14, 6 teams and 12 games in an "Open U16/U19" (§68.2), every game scored. Half the U-14 teams are of clubs in the registry (STYX, Pine Tree Premier and
-  Premier); Eagles, Storm, Billerica Blaze and Londonderry's two have none. In the open division only Pine Tree Premier's two do. Its U-10 and U-12 are too young.
+- **Santa Jam** was played on Dec 27, 2026 and is rated (§76.11).
 
 After each: read its divisions' format, then add it to `src/domain/club-rating/club-event-editions.ts`.
 
@@ -1645,7 +1643,7 @@ A division of an event can now be of another kind than the event (`kinds` in `sr
 
 | Kind | What | Weight | Divisions |
 |---|---|---|---|
-| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling |
+| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling. Since then whole events too: the 2026 Limelight Showcase, Summer Fling and Santa Jam, the last with an open division (its games are `openGames`) |
 | `coed` | an indoor division co-ed teams play in | a National Indoor Festival game's (0.25) | the 2025 NIF's "Co-Ed U-14", and the "U14" of the 2026 NIF and the 2025 Ocean City festival, where co-ed and girls' teams share pools (§55.1) |
 
 - **A side of its own.** "Warhawks U14" played both the 11v11 and the 7v7 of the 2026 Sunshine Showcase: two teams, two
@@ -2076,12 +2074,16 @@ The same later games, forecast without the three and with them (squared error an
   against 11%. Read half as far apart again, they forecast no better (54 games: +.25); read at a festival's weight, about the same as left out
   (+.03). Neither is evidence enough for a rule of its own. **Look again** once these clubs have played January's and February's events.
 
-### 76.11 Downingtown and the Resolution Rumble (2026-12-28)
+### 76.11 Three events of December 27 (2026-12-28)
 
-The two events of December 27 whose forecasts were frozen (§72.3) are captured. The rating reads 20,979 games of 168 events, 133 more:
+The two whose forecasts were frozen (§72.3) are captured, and the Santa Jam, which had none (owner, 2026-12-28: "add Santa Jam"). The rating reads
+21,011 games of 169 events, 165 more:
 
 - **The Downingtown qualifier**: 92 games, U-16 and U-19, 47 teams.
 - **Howard County's Resolution Rumble**: 41 games, U-14, U-16 and U-19, 19 teams. Its U-12 and adult divisions are left out.
+- **The Santa Jam**, Hampton, N.H.: 32 games, 10 teams at U-14 and 6 in an open U-16/U-19 division. Its organizer's page says both are 7v7, so they are
+  `small` (§70.2), and the open one is the first that is both. STYX, Pine Tree Premier and Premier are in the registry. The others are named for towns or a
+  school, or are names no page we read ties to a club ("Storm", "Eagles"): rated as teams of their own, and never ranked.
 
 **The first games forecast before they were played.** All 104 frozen forecasts of the two were played, and 97 had a winner:
 
@@ -2097,7 +2099,8 @@ by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§7
 
 **What moved.** WC Eagles go from 9th to 1st at U-19, where they had played one showcase, and stay 1st at U-14, U-16 and overall. Relentless go from 11th to
 4th at U-16, on two teams that met in the Rumble's final, and from 27th to 12th overall; Warhawks from 19th to 9th overall; UPRISE from 14th to 8th.
-Viper is new, 32nd overall.
+Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, and lifts STYX from 50th
+to 42nd there; it changes no top ten.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 
