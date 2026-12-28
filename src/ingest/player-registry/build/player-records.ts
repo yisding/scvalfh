@@ -111,7 +111,7 @@ function spellingsInOrder(stints: readonly Stint[]): string[] {
 /** The names a person has decided (data/player-identity.json `names`), and which players each one was used for. */
 class DecidedNames {
   private readonly byName = new Map<string, NamesEntry[]>();
-  private readonly usedBy = new Map<NamesEntry, string[]>();
+  private readonly usedBy = new Map<NamesEntry, Array<{ name: string; listed: boolean }>>();
 
   constructor(private readonly entries: readonly NamesEntry[]) {
     for (const e of entries) {
@@ -128,19 +128,30 @@ class DecidedNames {
       throw new Error(`registry: data/player-identity.json names gives ${found.length} entries for one player (${found.map((e) => e.name).join(', ')}): give one`);
     }
     const [entry] = found;
-    if (entry) this.usedBy.set(entry, [...(this.usedBy.get(entry) ?? []), spelled[0]]);
+    if (entry) {
+      const underThis = (n: string | undefined) => n !== undefined && nameKey(n) === nameKey(entry.name);
+      const listed = stints.some((s) => !s.gone && teamKey(s) === teamKey(entry) && [s.name, ...s.observations.map((o) => o.name)].some(underThis));
+      this.usedBy.set(entry, [...(this.usedBy.get(entry) ?? []), { name: spelled[0], listed }]);
+    }
     return entry;
   }
 
-  /** An entry that fits two players stops the build. One that fits none (the name left every source) is drift. */
+  /**
+   * An entry that fits two players the team lists under its name stops the build. A record whose row of that name is gone
+   * is not a second one: a coach who enters a player again leaves one behind. One that fits none (the name left every
+   * source) is drift.
+   */
   assertEachFitsOne(drift: ReportDrift): void {
     for (const e of this.entries) {
       const by = this.usedBy.get(e) ?? [];
       if (by.length === 0) {
         drift('names', e, e.name, 'names gives the official name of a player no source lists under this name');
-      } else if (by.length > 1) {
+        continue;
+      }
+      const listed = by.filter((p) => p.listed).map((p) => p.name);
+      if (listed.length > 1) {
         throw new Error(
-          `registry: data/player-identity.json names "${e.name}" (${e.sport} ${e.team}) fits ${by.length} players (${by.join(', ')}): name one player by a spelling her lists use`,
+          `registry: data/player-identity.json names "${e.name}" (${e.sport} ${e.team}) fits ${listed.length} players (${listed.join(', ')}): name one player by a spelling her lists use`,
         );
       }
     }

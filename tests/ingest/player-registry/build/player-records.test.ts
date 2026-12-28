@@ -102,6 +102,24 @@ describe('official names', () => {
     ).toThrow(/2 entries for one player/);
   });
 
+  it('a decided name follows a player entered again under a new career, and still names one listed player only', () => {
+    const identity: PlayerIdentity = { ...NO_IDENTITY, names: [{ sport: 'field-hockey', team: 'alpha', name: 'Ada Stone', official: 'Adaline Stone', basis: 'b' }] };
+    const entered = (careerId: string, grade: number) => row({ name: 'Ada Stone', careerIds: [careerId], obs: { grade, athleteId: `a-${careerId}` } });
+    const before = build([entered('c1', 11)], { identity });
+    const after = build([entered('c9', 11)], { identity, previous: before });
+    expect(after.players.map((p) => [p.name, p.stints.map((s) => s.gone ?? false)]).sort()).toEqual([['Adaline Stone', [false]], ['Adaline Stone', [true]]]);
+    expect(build([entered('c9', 11)], { identity, previous: after })).toEqual(after);
+    expect(() => build([entered('c1', 12), entered('c9', 9)], { identity })).toThrow(/fits 2 players/);
+    // The record left behind may still have last season's list, under a name the entry does not give.
+    const lastSeason = row({ name: 'Adaline (Ada) Stone', careerIds: ['c1'], season: '25-26', obs: { grade: 10 } });
+    const both = build([lastSeason, entered('c9', 11)], { identity, previous: build([lastSeason, entered('c1', 11)], { identity }) });
+    expect(both.players.flatMap((p) => p.stints.map((s) => [s.season, s.name, s.gone ?? false])).sort()).toEqual([
+      ['25-26', 'Adaline (Ada) Stone', false],
+      ['26-27', 'Ada Stone', false],
+      ['26-27', 'Ada Stone', true],
+    ]);
+  });
+
   it('the name shown is the latest season\'s, and a stat sheet\'s only when no other source spells it', () => {
     const file = build([
       row({ name: "Nia D'Souza", careerIds: ['c1'] }),
