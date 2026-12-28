@@ -46,3 +46,21 @@ describe.each([
     expect(Object.fromEntries(unbracketed.map((l) => [l.id, postseason.postseasonView(played(l), l)?.contextLabel]))).toEqual(expected);
   });
 });
+
+describe('gameContextNoun', () => {
+  it('ends in one "game", also after a round that is itself a game', async () => {
+    vi.stubEnv('SCVAL_SPORT', 'field-hockey');
+    vi.resetModules();
+    const { gameContextNoun } = await import('../../../../src/site/shared/games/game-kind');
+    const { withLocationRound } = await import('../../../../src/domain/postseason/round-from-venue');
+    const { game } = await import('../../../support/game-builder');
+    const played = game({
+      home: 'davis', away: 'bella-vista', hs: 3, as: 1, league: false, official: null,
+      postseason: { kind: 'league-postseason', leagueId: 'eal', via: 'league-postseason-window' },
+    });
+    const noun = (location: string | null) => gameContextNoun(played, withLocationRound('EAL Super Regional', location));
+    expect(noun('Consolation')).toBe('EAL Super Regional third-place game');
+    expect(noun('Semi Final')).toBe('EAL Super Regional semifinal game');
+    expect(noun(null)).toBe('EAL Super Regional game');
+  });
+});

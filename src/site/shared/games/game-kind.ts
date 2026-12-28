@@ -151,12 +151,14 @@ export function gameKindLabel(game: Pick<Game, 'countsFor' | 'postseason'>): 'Le
  * What the game was, as the noun of the result sentence: `De Anza Division league game`, `MCAL
  * league game`, `CCS playoff game`, `MCAL tournament game`, `non-league game`. `postseasonLabel` is
  * the postseason's own name (`postseasonTagOf` by default; the game page passes its round label,
- * `MCAL semifinal`). A postseason game is named as one even when it also counts for a table.
+ * `MCAL semifinal`). A postseason game is named as one even when it also counts for a table. A label that ends in
+ * "game" already (`EAL Super Regional third-place game`) is the noun.
  */
 export function gameContextNoun(game: Game, postseasonLabel: string | null = postseasonTagOf(game)): string {
   if (game.postseason) {
     const label = postseasonLabel ?? 'postseason';
-    return label === 'CCS' ? 'CCS playoff game' : `${label} game`;
+    if (label === 'CCS') return 'CCS playoff game';
+    return label.endsWith(' game') ? label : `${label} game`;
   }
   if (game.countsFor !== null) {
     const heading = divisionHeading(game.countsFor);
