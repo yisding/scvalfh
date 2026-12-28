@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "7125f67973b3034e78c8313ade7b85fb49eac3895ac62bf8d1189a04c52d35dc",
+  "contentHash": "8b2d92058669f7bc5a3e08a88856a6d87e2ceb8c39fcecd8ba63477539f7472d",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -95,7 +95,7 @@
     "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-27T14:36:17.294Z",
+  "fetchedAt": "2026-12-28T05:37:13.656Z",
   "leagues": [
     {
       "backfilled": 0,
