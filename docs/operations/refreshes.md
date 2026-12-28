@@ -29,8 +29,9 @@ A scheduled workflow runs only from the default branch, so a cron line does noth
   finds nothing new writes the committed bytes back and commits nothing.
 - **It works on the branch's tip.** The checkout names the branch, not the commit the run was queued at, so a run that
   waited behind another sees what that one pushed.
-- **It rebases before it pushes.** Only one workflow writes each file, so a rebase does not conflict unless a person
-  commits the same file by hand.
+- **It rebases before it pushes.** One workflow writes each file, but for the player registry (data/players.json), which
+  the soccer, basketball and volleyball refreshes all write, one run at a time and each from the tip. So a rebase does not
+  conflict unless a person commits the same file by hand.
 - **The push has no `[skip ci]`.** The commit is what starts the host's rebuild.
 - **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
   that stands between the file and the site.
