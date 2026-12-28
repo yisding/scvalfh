@@ -7,11 +7,11 @@
 
 import { isPlaceholderName } from '../../../domain/names/placeholder-name';
 import { nameKey } from '../../../domain/names/name-compare';
-import { identifierKey, type Player, type PlayerIdentifier, type Stint } from '../registry-schema';
+import { identifierKey, type Observation, type Player, type PlayerIdentifier, type Stint } from '../registry-schema';
 import type { Identities } from './assign-ids';
 import type { Draft } from './draft-players';
 import { byIdentifier, byLevel, byText, isRow, statementKey, stintKey } from './keys';
-import { isShortName } from './name-rules';
+import { isShortFor, isShortName } from './name-rules';
 import type { BuildScope } from './scope';
 
 /** Adds the lost stints to `drafts`: each to its player's heir, or to a draft of her own with the id she had. */
@@ -19,7 +19,7 @@ export function rememberGone(drafts: Draft[], ids: Identities, previous: readonl
   // A stint whose rows are still in the sources, on whichever record, is not lost: when a join is undone the stint goes
   // back to the other player, it does not vanish.
   const rowsOf = (s: Stint) => s.observations.filter(isRow).map((o) => statementKey(s, o));
-  const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap(rowsOf)));
+  const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap((s) => rowsOf({ ...s, observations: s.observations.filter((o) => !isAnothers(o, d)) }))));
   for (const p of previous) {
     if (neverAPerson(p)) continue;
     const lost = p.stints
@@ -29,10 +29,19 @@ export function rememberGone(drafts: Draft[], ids: Identities, previous: readonl
       .filter((s) => s.observations.some((o) => o.name !== undefined));
     if (lost.length === 0) continue;
     const heir = ids.heirOf.get(p.id);
-    if (heir) addLost(heir, lost);
-    else keepWhole(p, lost, drafts, ids);
+    if (heir) {
+      addLost(heir, lost);
+      keepCareers(p, heir, ids);
+    } else keepWhole(p, lost, drafts, ids);
   }
 }
+
+/**
+ * Whether a stat line is on a record it is not about: MaxPreps files two players of a team under one career id, and the
+ * line's initial and last name are the other one's. It says nothing about who is still listed.
+ */
+const isAnothers = (o: Observation, d: Draft): boolean =>
+  o.name !== undefined && isShortName(o.name) && d.spellings.length > 0 && !d.spellings.some((full) => isShortFor(o.name as string, full));
 
 /** MaxPreps' "Player #4", which an older roster read spelled "null Player #4": there is nobody to remember. */
 const neverAPerson = (p: Player) => p.names.every((n) => isPlaceholderName(n.replace(/^null\s+/, '')));
@@ -41,6 +50,19 @@ function addLost(heir: Draft, lost: readonly Stint[]): void {
   const has = new Set(heir.stints.map(stintKey));
   heir.stints.push(...lost.filter((s) => !has.has(stintKey(s))));
   heir.stints.sort((a, b) => byText(a.season, b.season) || byText(a.sport, b.sport) || byText(a.team, b.team) || byLevel(a.level, b.level));
+}
+
+/**
+ * A player whom only names still list keeps the career ids she had, those nobody else holds now: the next school that
+ * lists her does so under one, and by it that row is hers.
+ */
+function keepCareers(p: Player, heir: Draft, { knownBy }: Identities): void {
+  if (heir.identifiers.some((i) => i.kind === 'maxpreps-career')) return;
+  const free = p.identifiers.filter((i) => i.kind === 'maxpreps-career' && !knownBy.has(identifierKey(i)));
+  if (free.length === 0) return;
+  heir.identifiers = free;
+  heir.primary = free.map(identifierKey);
+  for (const k of heir.primary) knownBy.set(k, heir);
 }
 
 /**

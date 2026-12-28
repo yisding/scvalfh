@@ -191,6 +191,33 @@ describe('players and stints no source lists now', () => {
     });
   });
 
+  it('a dropped player whom only a name still lists keeps her career, and is found by it at her next school', () => {
+    const allLeague = row({ name: 'Ada Stone', season: '25-26', observations: [{ src: 'all-league', name: 'Ada Stone', award: 'firstTeam' }] });
+    const at = (team: string) => row({ name: 'Ada Stone', careerIds: ['c1'], team, obs: { grade: 11, athleteId: `a-${team}` } });
+    const before = build([at('alpha'), allLeague]);
+    const { id, identifiers } = before.players[0];
+    // Another row keeps the season being read; nobody lists her on it.
+    const teammate = row({ name: 'Uma Hale', careerIds: ['c2'] });
+    const dropped = build([teammate, allLeague], { previous: before });
+    expect(named(dropped, 'Ada Stone').map((p) => [p.id, p.identifiers])).toEqual([[id, identifiers]]);
+    expect(build([teammate, allLeague], { previous: dropped })).toEqual(dropped);
+    const moved = build([teammate, allLeague, at('beta')], { previous: dropped });
+    const her = named(moved, 'Ada Stone').find((p) => p.id === id);
+    expect(her?.stints.map((s) => `${s.season} ${s.team} ${s.gone ?? false}`)).toEqual(['26-27 alpha true', '26-27 beta false']);
+  });
+
+  it('a dropped player is not still listed because a teammate under the same career has her stat line', () => {
+    // MaxPreps files two players of one team under one career id, and the stat sheet's line gives an initial alone.
+    const ada = row({ name: 'Ada Stone', careerIds: ['c1'], obs: { grade: 12, athleteId: 'a1' } });
+    const rows = [row({ name: 'Bea Reed', careerIds: ['c1'], obs: { grade: 10, athleteId: 'a2' } }), stat('A. Stone', 'c1')];
+    const before = build([ada, ...rows]);
+    const [{ id }] = named(before, 'Ada Stone');
+    const after = build(rows, { previous: before });
+    expect(named(after, 'Ada Stone').map((p) => [p.id, p.stints.map((s) => s.gone ?? false)])).toEqual([[id, [true]]]);
+    expect(named(after, 'Bea Reed')[0].id).toBe(named(before, 'Bea Reed')[0].id);
+    expect(build(rows, { previous: after })).toEqual(after);
+  });
+
   it('a gone stint is still gone once its season is only carried forward', () => {
     const september = build([row({ name: 'Ada Stone', careerIds: ['c1'] }), row({ name: 'Quit Early', careerIds: ['c2'] })]);
     const november = build([row({ name: 'Ada Stone', careerIds: ['c1'] })], { previous: september });
