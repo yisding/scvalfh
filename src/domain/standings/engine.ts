@@ -24,7 +24,7 @@ import { tiebreakChainFor } from '../../catalog/leagues/league-rules';
 import { LEAGUES } from '../../catalog/leagues/leagues';
 import { PLACE_VS_STAGES, UNCOMPUTABLE_STAGES } from '../../catalog/leagues/stages';
 import { TEAMS, getTeamById, teamsInDivision } from '../../catalog/teams/teams';
-import { winPct as pctString } from '../../core/words';
+import { plural, winPct as pctString } from '../../core/words';
 import type { Game } from '../../model/game';
 import type { DivisionId, TeamId } from '../../model/ids';
 import type { ComputedRecord, ReportedRecord, Standing, TiebreakInfo, TiebreakStage } from '../../model/standings';
@@ -240,7 +240,7 @@ function tiebreakNote(
   const orderWords = byRecord ? 'league record' : 'team points';
   const level = byRecord
     ? `Level at ${recordString(record)} (${pctString(record.winPct)})`
-    : `Tied on ${record.pts} points`;
+    : `Tied on ${plural(record.pts, 'point')}`;
   if (record.gp === 0) {
     // A 'site' league's team with no counted game may simply have none yet (a Sunset team plays only the
     // games MaxPreps marks as league games; Metro South Bay's first is Oct 7), so its note says the games
@@ -258,7 +258,7 @@ function tiebreakNote(
     if (byRecord) {
       return `${recordString(record)} in ${rules.gamesWord} games (${pctString(record.winPct)}) — placed on its league record alone, ${citations.order}.`;
     }
-    return `${record.pts} points (${points.win} per win, ${points.tie} per tie) — placed on points alone, ${citations.order}.`;
+    return `${plural(record.pts, 'point')} (${points.win} per win, ${points.tie} per tie) — placed on points alone, ${citations.order}.`;
   }
   const others = cluster.filter((id) => id !== team.id).map(nameOf);
   const tiedWith = others.length ? ` with ${others.join(', ')}` : '';
