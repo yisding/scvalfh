@@ -348,8 +348,9 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
       </p>
       {HAS_NATIONAL_CLUBS ? (
         <p>
-          A club&rsquo;s logo is copied from the club&rsquo;s own website. It belongs to the club and is here to show which
-          club is meant. A club that wants its logo added, changed or taken down can say so under{' '}
+          A club&rsquo;s logo is copied from the club&rsquo;s own website, from its Instagram profile, or from its entry in
+          USA Field Hockey&rsquo;s club finder or on SportsRecruits. It belongs to the club and is here to show which club is
+          meant. A club that wants its logo added, changed or taken down can say so under{' '}
           <a href="#contact">Corrections &amp; contact</a>.
         </p>
       ) : null}

@@ -79,10 +79,10 @@ describe('a club’s logo', () => {
   it('is on an event’s list of clubs, and leads the page of each of its teams', async () => {
     const list = render(await Clubs(params({})));
     expect(logosIn(list)).toContain('sf-hawks');
-    // NorCal Impact's website refuses a script, so it has none (club-logos.json).
-    expect(lettersIn(list)).toContain('N');
+    // Cowtown has none (club-logos.json).
+    expect(lettersIn(list)).toContain('C');
     expect(logosIn(headerOf(render(await Team(params({ team: 'u16-san-francisco-hawks' })))))).toEqual(['sf-hawks']);
-    expect(headerOf(render(await Team(params({ team: 'u16-norcal-wolves' }))))).not.toContain('sx-monogram');
+    expect(headerOf(render(await Team(params({ team: 'u19-cowtown-field-hockey-club' }))))).not.toContain('sx-monogram');
   });
 
   it('is not on an event’s schedule, where the teams of one club would all have the same', async () => {

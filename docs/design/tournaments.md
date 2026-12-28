@@ -1489,7 +1489,7 @@ an event print the same description, one sentence of at most 40 words (the regis
 ## 80. The clubs' logos (2026-12-28)
 
 The owner asked for the field hockey clubs' logos, shown the best way. A club's page, the lists of clubs and an open row of
-`/rankings` now have them: 135 of the 259 clubs the site's two lists name. Where they are from, and
+`/rankings` now have them: 135 of the clubs at first, and 184 of the 262 the site's two lists name since the second round of the same day. Where they are from, and
 why the others have none, is DATA-SOURCES §1.21; how to add one is
 [Club logos](../links-and-mascots.md#club-logos).
 

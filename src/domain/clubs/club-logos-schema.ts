@@ -1,6 +1,6 @@
 /**
  * The Zod contract of data/field-hockey/club-logos.json (DESIGN §80, DATA-SOURCES §1.21): where each club's logo was read,
- * and which clubs with a website have none here, and why. scripts/season/fetch-club-logos.ts draws the tiles from it, and
+ * and which clubs with a website have none, and why. scripts/season/fetch-club-logos.ts draws the tiles from it, and
  * src/store/tournaments/club-logos.ts reads from it which clubs have one.
  *
  * A club is named by its page's slug: its /clubs slug where it has one, else its /national-clubs one. So a club known by
@@ -17,7 +17,7 @@ const pixel = z.number().int().min(0);
 const ClubLogoSchema = z
   .strictObject({
     club: slugId,
-    /** The club's page the logo was read on. */
+    /** Where the logo was found: a page of the club's website, its entry in a directory of clubs, or its Instagram profile. */
     page: httpUrl,
     /** The logo's address. */
     image: z.string().refine(isHttpsUrl, 'expected an https URL').optional(),

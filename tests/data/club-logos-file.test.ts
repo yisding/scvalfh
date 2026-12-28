@@ -78,13 +78,13 @@ describe('which clubs have one', () => {
   it(`is what ${CLUB_LOGOS_FILE} lists`, () => {
     expect([...clubsWithLogo()]).toEqual(slugs);
     expect(siteClubLogo('sf-hawks')).toBe('sf-hawks');
-    expect(siteClubLogo('lightning')).toBeNull();
+    expect(siteClubLogo('stryker')).toBeNull();
   });
 
   it('finds a registry club’s under the slug of its page', () => {
     // The registry's 'infinity-sports' is the site's 'infinity' (national-clubs.json siteClub).
     expect(nationalClubLogo('infinity-sports')).toBe('infinity');
     expect(nationalClubLogo('omega')).toBe('omega');
-    expect(nationalClubLogo('wc-eagles')).toBeNull();
+    expect(nationalClubLogo('focus')).toBeNull();
   });
 });

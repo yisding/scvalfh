@@ -1,6 +1,6 @@
 {
-  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`). On 2026-12-25 the owner gave Dragon Runners’, and 18 national clubs’ were added from the links on their own websites or their entries in USA Field Hockey’s club finder; Instagram showed no profile to a signed-out browser that day, so none of the 18 was opened. On 2026-12-25 every team and club, the national clubs included, then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 21 national clubs’, NJ GRIT’s given by the owner, and none for the teams or the clubs with a page here.",
-  "capturedAt": "2026-12-25",
+  "builtBy": "Research by hand on 2026-11-13: the clubs’ own websites (read by script, in Chromium where the links are rendered by script); for the teams, the schools’, districts’ and athletics departments’ sites and the programs’ own sites, student papers, search results and the owner’s own reports and confirmations. Each record’s note says where its handle was found. A second round on 2026-11-14 went back over the 64 teams and 9 clubs then without a record (their schools’ athletics and team pages, program sites and student papers read by script, and searches limited to Instagram), opening each profile it kept in a browser: it added one team (Tamalpais) and two clubs; the owner then gave four SCVAL teams’ accounts, and trying likely handles found seven BVAL teams’. On 2026-11-15 the owner gave four San Diego teams’ accounts (San Marcos, Poway, Bishop’s, Canyon Hills) and Archbishop Mitty’s current one. On 2026-11-16 the owner gave Davis’s account, replacing the one found by search; on 2026-11-27 Saratoga’s, and on 2026-12-05 Del Mar’s. On 2026-12-23 the clubs then without a record were researched: each club’s own website read in Chromium for the account it links, then a web search limited to instagram.com for the rest; each handle was opened as a public profile page where Instagram allowed it, and its note says so where it did not. 22 of the 29 clubs have one, and 129 of the 229 national clubs (16 more are clubs with a page here, whose record is in `clubs`). On 2026-12-25 the owner gave Dragon Runners’, and 18 national clubs’ were added from the links on their own websites or their entries in USA Field Hockey’s club finder; Instagram showed no profile to a signed-out browser that day, so none of the 18 was opened. On 2026-12-25 every team and club, the national clubs included, then without a record was searched for again: the clubs’ and schools’ own websites where their robots.txt allows it, then a web search limited to instagram.com. No profile was opened, since Instagram’s robots.txt disallows it, so each new record rests on the page or search result its note names. It added 21 national clubs’, NJ GRIT’s given by the owner, and none for the teams or the clubs with a page here. On 2026-12-28 the owner gave Focus Field Hockey’s and had Instagram’s profiles opened again, and USA Field Hockey’s club finder was read whole, all 313 clubs: its entries, which the clubs fill in, gave nine more national clubs’ accounts and the right ones for Falcon and RNY. Billerica’s is linked from its own website. Instagram showed most profiles as its login page that day, and each note says so where it did.",
+  "capturedAt": "2026-12-28",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its field hockey program’s own (level varsity), or its JV team’s own (level jv); never the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
@@ -752,6 +752,13 @@
       "checkedOn": "2026-12-25"
     },
     {
+      "slug": "billerica",
+      "handle": "billericafieldhockey",
+      "foundAt": "https://www.billericafieldhockey.com/",
+      "note": "Linked from the club’s own website. Profile opened: \"Billerica Field Hockey\"",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "bison",
       "handle": "bison_fhc",
       "foundAt": null,
@@ -998,10 +1005,10 @@
     },
     {
       "slug": "falcon",
-      "handle": "falconathleticsnj",
-      "foundAt": "https://falconathleticsfieldhockey.sportngin.com/",
-      "note": "Linked from the club’s own website. Profile not opened: Instagram asked for a login",
-      "checkedOn": "2026-12-23"
+      "handle": "falconfhc",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Falcon%20Field%20Hockey%20Club&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile opened: \"Falcon Field Hockey Club\"",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "fh-life",
@@ -1016,6 +1023,13 @@
       "foundAt": null,
       "note": "Search result naming the club; its bio says FHCC and links the club’s own website. Profile opened: \"Field Hockey Club of CT\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "focus",
+      "handle": "focusfieldhockey",
+      "foundAt": null,
+      "note": "Given by the owner on 2026-12-28. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "freedom-hky",
@@ -1133,8 +1147,8 @@
       "slug": "irondequoit-fury",
       "handle": "irondequoitfury",
       "foundAt": "https://irondequoitfury.com/",
-      "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
-      "checkedOn": "2026-12-25"
+      "note": "Linked from the club’s own website. Profile opened: \"Irondequoit Fury\"",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "james-vick-dragons",
@@ -1319,6 +1333,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "new-jersey-starz",
+      "handle": "njstarzfieldhockey",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=New%20Jersey%20Starz&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "new-york-elite",
       "handle": "newyorkelitefh",
       "foundAt": "https://www.newyorkelitefieldhockey.com/",
@@ -1357,8 +1378,8 @@
       "slug": "nook-hockey",
       "handle": "nookhockey",
       "foundAt": null,
-      "note": "Found by search: \"Nook Hockey (@nookhockey) · Manheim, PA\", bio \"home of our Spooky Nook Field Hockey Club\". Profile not opened: Instagram’s robots.txt disallows it.",
-      "checkedOn": "2026-12-25"
+      "note": "Found by search: \"Nook Hockey (@nookhockey) · Manheim, PA\", bio \"home of our Spooky Nook Field Hockey Club\". Profile opened: \"Nook Hockey\"",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "north-east-elite",
@@ -1415,6 +1436,13 @@
       "foundAt": "https://www.peakfieldhockey.com/",
       "note": "Linked from the club’s own website. Profile opened: \"Peak Field Hockey\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "philly-hockey-club",
+      "handle": "phillyhockeyclub2012",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Philly%20Hockey%20Club%20LLC&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "phoenix-elite",
@@ -1494,6 +1522,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "ram",
+      "handle": "ramfhclub",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=RAM%20Field%20Hockey&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "rapid-fire-elite",
       "handle": "rapidfireelite",
       "foundAt": "https://www.rapidfireelite.com/",
@@ -1529,11 +1564,18 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "rise-field-hockey",
+      "handle": "risefieldhockey",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Rise%20Field%20Hockey&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile opened: \"RISE Field Hockey\"",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "rny",
-      "handle": "rnyfcyouth",
-      "foundAt": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
-      "note": "Linked from the club’s own website. Profile opened: \"Rochester New York FC Youth\"",
-      "checkedOn": "2026-12-23"
+      "handle": "rnyfhc",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=RNY%20Field%20Hockey&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "rob-short-academy",
@@ -1592,6 +1634,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "shore-sticks",
+      "handle": "shoresticks",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Shore%20Sticks&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "sistas-with-stix",
       "handle": "sistas_with_stixfh",
       "foundAt": "https://www.sistaswithstixfieldhockeyllc.com/",
@@ -1620,6 +1669,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "speedy-beast-dragons",
+      "handle": "speedybeastfhc",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Speedy%20Beast%20Field%20Hockey%20Club&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "spirit-of-usa",
       "handle": "spirit_of_usa",
       "foundAt": null,
@@ -1639,6 +1695,13 @@
       "foundAt": "https://www.statelinefieldhockey.com/contact-us",
       "note": "Linked from the club’s own website. Profile opened: \"Stateline Field Hockey Club\"",
       "checkedOn": "2026-12-23"
+    },
+    {
+      "slug": "stealth",
+      "handle": "stealthfieldhockey",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Stealth%20Field%20Hockey&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "steel-fhc",
@@ -1704,6 +1767,13 @@
       "checkedOn": "2026-12-23"
     },
     {
+      "slug": "tgt",
+      "handle": "teamgoldentriangle",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Team%20Golden%20Triangle&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
+    },
+    {
       "slug": "tidewater",
       "handle": "undertowfhclub",
       "foundAt": "https://www.tidewaterundertow.com",
@@ -1765,6 +1835,13 @@
       "foundAt": "https://www.wolvesfieldhockey.com/",
       "note": "Linked from the club’s own website. Profile not opened: Instagram’s robots.txt disallows it.",
       "checkedOn": "2026-12-25"
+    },
+    {
+      "slug": "waypoint",
+      "handle": "waypointfh",
+      "foundAt": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Waypoint%20Field%20Hockey&l=&d=",
+      "note": "Given in the club’s entry in USA Field Hockey’s club finder. Profile not opened: Instagram asked for a login",
+      "checkedOn": "2026-12-28"
     },
     {
       "slug": "wcufha",
@@ -1979,6 +2056,24 @@
       "slug": "del-norte",
       "why": "a San Diego youth club (\"USA Field Hockey FUNdamental Field Hockey Site\"), not the school’s team",
       "checkedOn": "2026-12-25"
+    },
+    {
+      "handle": "falconathleticsnj",
+      "slug": "falcon",
+      "why": "linked from the club’s website, but the account is gone",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "handle": "rnyfcyouth",
+      "slug": "rny",
+      "why": "the parent soccer club’s account; field hockey has its own",
+      "checkedOn": "2026-12-28"
+    },
+    {
+      "handle": "us_hockey_scholarships",
+      "slug": "red-lions",
+      "why": "the organiser’s (U.S. Sports Scholarships), not the touring squad’s",
+      "checkedOn": "2026-12-28"
     }
   ]
 }
