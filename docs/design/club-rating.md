@@ -2505,7 +2505,8 @@ The candidates look like draws from the same range:
 | **All 17 of autumn 2026** | **−0.100 ± 0.118**, winners 722 → 731 of 1,056 |
 
 Picking the ones with a minus sign would be picking noise. Their games do carry something: the same games with their winners shuffled
-did worse than the real ones in 30 of 30 runs.
+did worse than the real ones in 30 of 30 runs. (This was measured before §81.2, and with Howard County's two outdoor days read as 11v11. Its page
+says 7v7, and they are rated so.)
 
 **The rule.** An event is taken in when it is girls' club hockey at U-14 to U-19, its scores are published, and at least half its teams are
 ones the registry ties to a club. It is asked before the event is tried, and the forecasts have no say. Two listed events fail it, both
@@ -2563,7 +2564,7 @@ Championships of 2023-24, forecast from the games before each (§53.1), all twen
 - **The January 2024 three make 2023-24's championships harder to forecast** (+0.157 a game, t 2.3), and were held back at first for that. That is the
   choice the rule forbids. With §81.2 the harm is about a third of it (+0.058 ± 0.026), and they are in.
 - **Names that would have gone to the wrong club.** "CFHC Grit", "Power", "Force", "United", "Pride" and "Bold" at Surf & Sand are Centercourt's, of New
-  Jersey, not Cleveland's; "Aim" and "AIM" in Connecticut are AIM Athletes', not St. Louis's Aim FH. Each is tied at that event alone (`clubAt`, §76.12).
+  Jersey, not Cleveland's; "Aim" and "AIM" in Connecticut are AIM Athletes', not St. Louis's Aim FH, and are tied so at those events alone (`clubAt`, §76.12).
 - **Three clubs are new to the registry**: Waypoint (Long Island, N.Y.), West Chester Shock (Pa.) and Lasting Legacy (N.Y., only in January 2024).
 
 ### 81.4 What it did to the forecasts
@@ -2578,7 +2579,7 @@ The same games forecast by both versions, each from the games before it. An erro
 | 2026-27 so far, none a championship (1,749) | −0.091 ± 0.090 | 1,060 → 1,066 of 1,528 |
 | Every game (18,228) | −0.007 ± 0.013 | 11,198 → 11,219 of 16,315 |
 
-**The forecasts are no worse, and no surer than that.** What is gained is coverage: 119 clubs have an overall place, from 107, and 108 one at high school
+**The forecasts are about as good as they were**: the 2025-26 championships are a hair worse, and no other gain is beyond doubt. What is gained is coverage: 119 clubs have an overall place, from 107, and 108 one at high school
 ages, from 93. At the 17 new events of 2026 the favourite won less often than the forecasts said (456 of 725 decided games, against 482, 2.1 standard
 errors), most of it at Nook's two days of December 12 and 13 (55 of 113, against 72). No reason was found: look again when its January days are in.
 
