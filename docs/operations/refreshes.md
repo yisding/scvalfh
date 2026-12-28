@@ -21,7 +21,8 @@ Times are UTC, as cron fields are. "Held" means the committed file stays and an 
 | update-data-ncva | 7:20 and 13:20, Dec to May, up to the league's last day | `fetch-ncva` through scripts/refresh/ncva-refresh.sh | ncva-\<event\>-\<season\>.json | the whole suite and a Worker build with its checks | Held, with the issue "NCVA league refresh" |
 | update-club-rosters-volleyball | Tuesdays 10:23, mid Dec to Feb | `fetch-club-rosters:volleyball`, then two reports | club-rosters.json | the whole suite | Held, with the issue "Club roster check: volleyball" |
 
-A scheduled workflow runs only from the default branch, so a cron line does nothing until it is merged.
+A scheduled workflow runs only from the default branch, so a cron line does nothing until it is merged. The tournament
+refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) have a second starter, [the timer](#the-timer).
 
 ## What every refresh does
 
@@ -50,6 +51,28 @@ UTC hours 7 and 13 are the NCVA refresh's, and no other workflow may have a cron
 (tests/operations/workflows/update-data-ncva.test.ts). An event whose runs would fall there leaves the hour out
 (src/domain/tournaments/live-events.ts `cronClearHoursUtc`; the NITQ's do). A new cron keeps off :00, GitHub's busiest
 minute, and GitHub starts a scheduled run 5 to 15 minutes late as it is.
+
+### The timer
+
+GitHub drops scheduled runs, and says so nowhere: of the 72 the NITQ was due on each of its game days in December 2026,
+it started 3 on the 19th, 2 on the 20th and 29 on the 27th, with none from 14:09 to 18:50 UTC. Every run that did start
+succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot.
+
+So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well. Every ten
+minutes it looks for the cron lines due since its last tick (`schedule.ts`, a copy of the workflows' own that
+tests/operations/refresh-timer.test.ts holds to them). It asks GitHub whether a run has been created since, and starts one
+if not, as the **Run workflow** button would. GitHub's own schedule stays on: it goes first when it works, and is what is
+left if the timer stops.
+
+- **It decides nothing else.** The workflow's `window` job, its change check, its tests and its concurrency group are
+  the same whoever starts it, so a run too many costs a few small requests. In a later year it starts runs that stop at
+  the window.
+- **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
+  run has it on, and reads every site and USA Field Hockey's lists.
+- **It ticks at :04, :14 … :54**, five to seven minutes after the lines it answers for.
+- **It has no address** and holds one secret, a GitHub token for this repository alone. Setting it up, renewing the token
+  and reading its failures: [the runbook](runbook.md#the-refresh-timer).
+- **A cron line that changes** changes in the workflow and in `schedule.ts`, and the Worker is deployed again.
 
 ## The sport refreshes
 

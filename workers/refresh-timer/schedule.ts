@@ -1,0 +1,77 @@
+/**
+ * What the refresh timer starts, and when: the cron lines of each tournament refresh, copied from its workflow.
+ * tests/operations/refresh-timer.test.ts holds every list here to the workflow's own, so a new season's lines go in both.
+ *
+ * The lines carry no year, as GitHub's do not. The workflow's `window` job is what stops a run in a later year.
+ */
+
+/** One workflow, and the lines of its own that the timer keeps. */
+export interface TimedRefresh {
+  /** Its file in .github/workflows/. */
+  workflow: string;
+  crons: readonly string[];
+  /** The inputs of the run it starts. A run given none takes the workflow's defaults. */
+  inputs?: Readonly<Record<string, string>>;
+}
+
+export const TIMED_REFRESHES: readonly TimedRefresh[] = [
+  {
+    workflow: 'update-data-festival.yml',
+    crons: ['7,17,27,37,47,57 14-22 26 11 *', '7,17,27,37,47,57 14-23 27 11 *', '7,17,27,37,47,57 0,14-20 28 11 *', '10 0 27 11 *', '10 2,22 28 11 *'],
+  },
+  {
+    workflow: 'update-data-shootingstar.yml',
+    crons: ['7,17,27,37,47,57 14-23 27 11 *', '7,17,27,37,47,57 0,1,14-23 28 11 *', '7,17,27,37,47,57 0,1,14-19 29 11 *', '10 3 28 11 *', '10 3,21 29 11 *'],
+  },
+  {
+    // The game days. A manual run reads every site whatever its version: `daily` off has it check for a change first.
+    workflow: 'update-data-nitq.yml',
+    crons: [
+      '9,19,29,39,49,59 14-23 19,20,27 12 *',
+      '9,19,29,39,49,59 0,1 20,21,28 12 *',
+      '9,19,29,39,49,59 14-23 2,3,9,10,16,17,18 1 *',
+      '9,19,29,39,49,59 0,1 3,4,10,11,17,18,19 1 *',
+    ],
+    inputs: { daily: 'false' },
+  },
+  {
+    // The daily run, which finds a site posted overnight: without it the day's other runs do not know the site.
+    workflow: 'update-data-nitq.yml',
+    crons: ['17 11 * 12,1 *'],
+    inputs: { daily: 'true' },
+  },
+  {
+    workflow: 'update-data-winterescape.yml',
+    crons: ['7,17,27,37,47,57 16-23 15 1 *', '7,17,27,37,47,57 0-3,14-23 16 1 *', '7,17,27,37,47,57 0-3,14-19 17 1 *', '10 5 16 1 *', '10 5,21 17 1 *'],
+  },
+];
+
+/** Minutes between two ticks (wrangler.jsonc `triggers`): each answers for the lines due since the one before it. */
+export const TICK_MINUTES = 10;
+
+const MINUTE = 60_000;
+
+/** Whether one cron field (`*`, or a list of numbers and ranges) holds `value`. */
+function holds(field: string, value: number): boolean {
+  if (field === '*') return true;
+  return field.split(',').some((part) => {
+    const [from, to = from] = part.split('-').map(Number);
+    return value >= from! && value <= to!;
+  });
+}
+
+/** Whether a line fires at a minute, UTC. Day of week is not read: no line restricts it (the test holds that). */
+function fires(cron: string, at: Date): boolean {
+  const [minute, hour, day, month] = cron.split(' ') as [string, string, string, string];
+  return holds(minute, at.getUTCMinutes()) && holds(hour, at.getUTCHours()) && holds(day, at.getUTCDate()) && holds(month, at.getUTCMonth() + 1);
+}
+
+/** The first minute since the last tick at which one of the lines was due, or null. */
+export function dueSince(crons: readonly string[], tick: number): Date | null {
+  const last = Math.floor(tick / MINUTE) * MINUTE;
+  for (let ago = TICK_MINUTES - 1; ago >= 0; ago--) {
+    const at = new Date(last - ago * MINUTE);
+    if (crons.some((cron) => fires(cron, at))) return at;
+  }
+  return null;
+}

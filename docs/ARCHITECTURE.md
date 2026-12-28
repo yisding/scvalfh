@@ -179,7 +179,7 @@ take out what only the prerender or another sport needs. [deployment.md](deploym
 | the header, the footer or the navigation | `src/site/shell/` |
 | colors, type and spacing | `app/globals.css`; [design/visual-system.md](design/visual-system.md) |
 | who is one person across rosters | `data/player-identity.json`; [people/registry.md](people/registry.md) |
-| when a refresh runs | its workflow in `.github/workflows/` |
+| when a refresh runs | its workflow in `.github/workflows/`; a tournament's cron lines are in `workers/refresh-timer/schedule.ts` too |
 | what a Worker carries | `scripts/bundler/`, `vite.config.ts` |
 | the season | [season-rollover.md](season-rollover.md) |
 | the sports | [sports/one-build-per-sport.md](sports/one-build-per-sport.md) |
