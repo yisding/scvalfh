@@ -1514,7 +1514,7 @@ why the others have none, is DATA-SOURCES §1.21; how to add one is
 | a club's page, at `/clubs` or `/national-clubs` | in the header, beside the name |
 | a team's page at a live event | the same, its club's |
 | `/clubs`, `/national-clubs` and an event's Clubs tab | at the head of each entry |
-| `/rankings` | in the open part of a row, in the column under its rank |
+| `/rankings` | in the open part of a row, in the column under its rank (under 375px, beside its first line) |
 
 - **A club without one has a letter in a list, and nothing in a header.** In a list the square keeps the names in line, and it
   says at a glance that the logo is missing, not loading. It is one capital, where a school's has two letters (§8): two can spell
