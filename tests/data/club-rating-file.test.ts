@@ -38,7 +38,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([22222, 1077, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([22438, 1077, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -257,7 +257,7 @@ describe('the national club registry, as the rating reads it', () => {
     for (const t of ['Rush Devils', 'RUSH Devils', 'Rush Devils (Liberty)']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
     for (const t of ['RUSH', 'Rush', 'Rush Field Hockey']) expect(resolver.resolve(t).club, t).toBe('rush');
     expect(resolver.resolve('VCRD').club).toBe('vcrd');
-    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
+    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Alpha / Empower 16']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     for (const t of ['Alpha', 'Alpha U16 1', 'Alpha Hockey Lime']) expect(resolver.resolve(t).club, t).toBe('alpha-hockey');
     for (const t of ['Empower', 'Empower U14', 'Empower Red U19']) expect(resolver.resolve(t).club, t).toBe('empower-fha');
     expect(resolver.resolve('Breakaway Recruit - Empower').club).toBeNull();
@@ -295,7 +295,7 @@ describe('the model', () => {
 
   it('rates Alpha, Empower and Alpha/Empower each on its own teams, and a game between the first two as one between two clubs (§52.2)', () => {
     const teamsOf = (club: string) => new Set(RATING_AGES.flatMap((age) => fitOf('2025-26')[age].clubs.get(club)!.sides.flatMap((s) => s.teams)));
-    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha[/-]Empower /);
+    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha(?:[/-]| \/ )Empower /);
     for (const t of teamsOf('alpha-hockey')) expect(t).toMatch(/^Alpha(?!.*Empower)/);
     for (const t of teamsOf('empower-fha')) expect(t).toMatch(/^Empower/);
     const met = games.filter((g) => g.event === 'rcc-region-7-u16-2024' && g.teams.includes('Alpha') && g.teams.includes('Empower'));

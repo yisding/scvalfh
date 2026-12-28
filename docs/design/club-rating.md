@@ -1459,6 +1459,7 @@ finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only
 | Sunshine Showcase 2027 | Jan 22-24, Kissimmee, Fla. | §52.6's steps, its U-14 7v7 and co-ed divisions as `small` (§70.2) |
 | National Indoor Tournament and Festival 2027 | February | as 2026's (§53.8, §55) |
 | JPOL 2027 | April to June | new competition ids, listed at jph.altiusrt.com/competitions |
+| United Club League 2027, spring | late March to May | as 2026's (§81.7): its TourneyMachine tournament may be made the summer before |
 | Regional and National Club Championships 2027 | April to July | as 2026's (§50, §44) |
 | Windy City Pumpkin Classic 2027 | Oct 24, Northfield, Ill. | as 2026's (§76.10); on TourneyMachine about two weeks before |
 
@@ -1478,7 +1479,6 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 |---|---|---|
 | Battle of the Giants (Texas Pride's) | Jun 12-14, 2026, Duke; 2024 and 2025 at Lafayette College, Easton, Pa. | Windy City, Focus, Bull City, Centercourt, Warhawks and Texas Pride, just before the NCC: the strongest field of any. No scores published; ask Texas Pride (txpridefh.com/battle-of-the-giants.html) |
 | Spring Flick (Premier Sticks) | Apr 18-19, 2026, United Sports, Downingtown, Pa. | U-14, U-16, U-19 in spring, when there is little else. No results found; unitedsports.net/premiersticksfh |
-| United Club League, spring | Mar 28 to May 17, 2026 | 11v11 at United Sports. No results found (its 2026 Pre-Festival is rated since §76.1) |
 | Southern Showdown | Apr 18-19, 2026, Charlotte, N.C. | the South, thin in the rating |
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
 | UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
@@ -2610,3 +2610,22 @@ December 19.
   double: no change beyond 1.6 standard errors): nothing to gain.
 - **The fair test is the 2027 championships.** Before each, freeze the forecasts (§72.3), and from the same commit work them out once more without
   `noDepth`; compare the two when the games are in. If depth from club-run days does as well there, §81.2 goes. Until then no other constant is changed.
+
+### 81.7 The spring United Club League (2026-12-28)
+
+Owner ask: "What about the spring league for Premier Sticks?" §68.4 had looked for its scores and found none. The league's page had dropped the season, and the owner found the
+link to its TourneyMachine tournament in the Internet Archive. It was made in August 2025, seven months before the first game, and
+TourneyMachine lists a finished tournament for about 90 days only.
+
+216 games, all scored, from March 21 to May 10, 2026, eleven a side: an Elite and a Competitive flight at U-14, U-16 and U-19, nine teams each, every team once against every other
+in its flight. All 54 teams are ones the registry ties, so §81.1's rule takes it in. The rating now reads 22,438 games of 190 events.
+
+- **It is last season's**, so it moves 2025-26, by eight places at the most (Phoenix Performance Academy 44th to 36th at U-14, Brave 79th to 71st at U-19), and this season
+  only through where clubs started from, by six at the most. No club enters or leaves a top ten but at this season's U-16, where UPRISE and Relentless trade 10th and 11th.
+- **The forecasts are about the same**: −0.010 ± 0.012 a game at the 2025-26 championships, winners 544 → 541 of 672; −0.005 ± 0.003 over all of that season, 3,894 → 3,895 of 5,573.
+- **One test of depth (§60) is held differently.** It asked that depth pick more championship winners in each season, and 2025-26 hung on one game: 544 with depth against 543 without,
+  and now 541 either way. The gain in margins is what it was (1.946 against 2.022, t −2.7), and is still held in each season; the winners are held over both seasons together,
+  1,039 against 1,034 of 1,308.
+- **Its own games were closer than forecast**: the favourite won 104 of the 186 with a winner, against 122 expected (2.8 standard errors). A likely reason is that clubs with a team
+  in both flights enter both by the bare name ("Freedom HKY 14"), and the rating does not know that the Competitive one is the lesser. Not changed: one league is too few games (§81.1).
+- **"Alpha / Empower"** is the joint squad's, as "Alpha/Empower" is (§52.2). Read by its first word it would have gone to Alpha.

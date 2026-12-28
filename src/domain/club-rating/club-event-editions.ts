@@ -542,6 +542,37 @@ const EVENTS: readonly ClubEvent[] = [
     skipDivisions: ['U10', 'U12'],
     notes: ['Its divisions younger than U-14 are not kept.'],
   },
+  {
+    // The spring season; the league's indoor winter is a TourneyMachine tournament of its own (DESIGN §68.4).
+    id: 'united-club-league-2026',
+    series: 'united-club-league',
+    tournamentId: 'h20250819195558956a31baf3fffd147',
+    name: '2026 United Club League',
+    organizer: 'Premier Sticks',
+    kind: 'league',
+    role: 'showcase',
+    start: '2026-03-21',
+    end: '2026-05-10',
+    venue: 'United Sports',
+    place: 'Downingtown, Pa.',
+    source: {
+      url: 'https://unitedsports.net/premiersticksfh/leagues/united-club-league/',
+      what: 'Premier Sticks’ page for the league (its format and its two flights; read for the 2027 season)',
+      quote: '11v11 Full Field Games 50 minute games | 2 x 25 minute halves 8 Guaranteed Competitions Dates: Saturdays/Sundays from late March through May',
+    },
+    divisions: {
+      'UCL - Elite U14': 'u14',
+      'UCL - Competitive U14': 'u14',
+      'UCL - Elite U16': 'u16',
+      'UCL - Competitive U16': 'u16',
+      'UCL - Elite U19': 'u19',
+      'UCL - Competitive U19': 'u19',
+    },
+    // A club may have a team in each of an age group's two flights, both by its bare name ("Freedom HKY 14").
+    separateDivisions: true,
+    skipDivisions: [],
+    notes: [],
+  },
   // Seventeen of autumn 2026, taken in by the rule above, whatever each did to the forecasts (DESIGN §81.3).
   {
     id: 'runway-rampage-2026',
