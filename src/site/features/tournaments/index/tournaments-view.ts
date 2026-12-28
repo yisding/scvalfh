@@ -13,7 +13,7 @@ import type { PastEdition, PastMissingEvent } from '../../../../domain/tournamen
 import { getClubEvents, getClubEventsFile } from '../../../../store/clubs/club-events';
 import { archivedTeamClubPage } from '../../../../store/tournaments/club-pages';
 import { tournamentDataDay } from '../../../../store/tournaments/data-day';
-import { nitqSites } from '../../../../store/tournaments/live-event-files';
+import { nitqSites, type NitqSiteData } from '../../../../store/tournaments/live-event-files';
 import { getPastMissing } from '../../../../store/tournaments/past-results';
 import { builtEditions, builtSeries, builtSeriesOf, registryEditions, seriesName } from '../../../../store/tournaments/tournaments';
 import { datesWithYear } from '../../../words/date-spans';
@@ -140,12 +140,15 @@ function liveSummary(e: TournamentEdition, key: FestivalKey): EditionSummary {
   };
 }
 
-function seasonSummary(e: TournamentEdition): EditionSummary {
+/**
+ * The NITQ season's line. Its next sites are the earliest that no game has begun at and whose first day is not before
+ * `day`: a site whose schedule is never posted has no game to begin, and is not next once its dates pass.
+ */
+export function seasonSummary(e: TournamentEdition, sites: readonly NitqSiteData[] = nitqSites(), day: string = tournamentDataDay()): EditionSummary {
   const span = nitqSeasonSpan();
-  const sites = nitqSites();
   const played = sites.filter((s) => s.file.games.length > 0 && s.file.games.every((g) => g.status === 'final')).length;
   const begun = new Set(sites.filter((s) => s.file.games.some((g) => g.status !== 'scheduled')).map((s) => s.site.slug as string));
-  const ahead = NITQ_SEASON.sites.filter((s) => !begun.has(s.slug)).sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const ahead = NITQ_SEASON.sites.filter((s) => !begun.has(s.slug) && s.startDate >= day).sort((a, b) => a.startDate.localeCompare(b.startDate));
   const next = ahead.filter((s) => s.startDate === ahead[0]!.startDate);
   const statuses = sites.flatMap((s) => s.file.games.map((g) => g.status));
   // The season is played only when every site of the host table is.
