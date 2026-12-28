@@ -116,7 +116,7 @@ a JV game: MaxPreps' own row where one exists for the two schools within three d
 with the same host, on any other day: the game moved), and otherwise a game with the schedule's date, time and
 host and no score, contest id `official-jv:<fixture id>`, tagged **SCHED** in every list and classified a league
 game without a varsity counterpart. Before its day it is scheduled; after it, "score not reported", as a varsity
-fixture no source lists is. It is gone the day MaxPreps lists the game. A
+fixture no source lists is, unless its varsity game is now set for a day still to come. It is gone the day MaxPreps lists the game. A
 MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time. A JV game on the day the
 fixture's varsity game is played (`JvSlot.playedOn`) is as near as one on the slot's own date, whatever that day is:
 Lynbrook at Saratoga, volleyball, was played at both levels on Aug 31, before El Camino's first JV slot, so it is the

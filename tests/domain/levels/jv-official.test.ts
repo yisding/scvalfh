@@ -80,6 +80,15 @@ describe('mergeJvOfficial', () => {
     expect(officialJvFixtureId(game.contestId)).toBe(s.fixtureId);
   });
 
+  it('waits for the day its varsity game is now on before it says a score is missing', () => {
+    const s = { ...slot('2027-01-06'), playedOn: '2027-01-29' };
+    const statusOn = (today: string) => mergeJvOfficial({ games: [], slots: [s], today, fetchedAt: FETCHED_AT }).games[0].status;
+    expect(['2027-01-07', '2027-01-29', '2027-01-30'].map(statusOn)).toEqual(['scheduled', 'scheduled', 'score-pending']);
+    // Brought forward: the slot's own day still has to pass.
+    const early = mergeJvOfficial({ games: [], slots: [{ ...slot('2027-01-06'), playedOn: '2027-01-02' }], today: '2027-01-04', fetchedAt: FETCHED_AT });
+    expect(early.games[0].status).toBe('scheduled');
+  });
+
   it('reads a slot whose day has passed with no game listed as not reported, never as still to play', () => {
     const s = slot('2027-01-06');
     const added = (today: string) => mergeJvOfficial({ games: [], slots: [s], today, fetchedAt: FETCHED_AT }).games[0];

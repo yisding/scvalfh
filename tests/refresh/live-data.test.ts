@@ -204,10 +204,11 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     for (const slot of merge.claims.values()) expect(withoutJv.has(slot.fixtureId), slot.fixtureId).toBe(false);
     // A game listed from the schedule is a league game with no score: still to be played, or its day passed unreported.
     const today = localDateKey(m.jv.getJvFetchedAt());
+    const slotOf = new Map(m.jvOfficial.jvSlotsOf(m.data.getSnapshot().games, m.data.getOfficialFixtures()).map((s) => [s.fixtureId, s]));
     const added = m.jv.getJvGames().filter((g) => m.jvOfficial.isOfficialJvContestId(g.contestId));
     expect(added).toHaveLength(merge.added.length);
     for (const g of added) {
-      expect(g.status, g.contestId).toBe(g.dateKey < today ? 'score-pending' : 'scheduled');
+      expect(g.status, g.contestId).toBe(m.jvOfficial.jvSlotIsPast(slotOf.get(m.jvOfficial.officialJvFixtureId(g.contestId)!)!, today) ? 'score-pending' : 'scheduled');
       expect([g.home.score, g.away.score], g.contestId).toEqual([null, null]);
       expect(g.countsFor, g.contestId).toBe(g.leagueDivision);
       expect(m.jv.getJvClassification(g.contestId), g.contestId).toMatchObject({ kind: 'league', via: 'official-fixture' });
