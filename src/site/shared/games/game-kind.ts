@@ -76,6 +76,14 @@ function sectionPlayoffsName(
 }
 
 /**
+ * An unbracketed league's postseason with the league in front, 'EAL Super Regional', unless the event's own name opens
+ * with it: 'AAA/CIF San Francisco City Section playoffs'. The chip and the game page both call it.
+ */
+export function unbracketedEventName(leagueShort: string, event: string): string {
+  return event.startsWith(leagueShort) ? event : `${leagueShort} ${event}`;
+}
+
+/**
  * `SCVAL crossover` (`SCVAL play-in` for the game the pairings call the play-in), `BVAL play-in`, `MCAL tournament`,
  * `EAL Super Regional`, `San Diego Section playoffs`, `CCS`; null for no or an unnamed postseason. Pass the sides too
  * (a whole Game does): a San Diego playoff game between two conferences carries no league on its tag, and its sides
@@ -104,9 +112,9 @@ export function postseasonTagOf(
   if (tag.leagueId === null) return null;
   const league = findLeague(tag.leagueId);
   if (!league) return null;
-  // An unbracketed league's postseason has a name of its own ('EAL Super Regional').
+  // An unbracketed league's postseason has a name of its own.
   if (tag.kind === 'league-postseason' && league.postseason.kind === 'unbracketed-tournament') {
-    return `${league.shortName} ${league.postseason.name}`;
+    return unbracketedEventName(league.shortName, league.postseason.name);
   }
   return `${league.shortName} ${word}`;
 }
