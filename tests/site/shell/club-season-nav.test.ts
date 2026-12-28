@@ -259,6 +259,15 @@ describe('the phone bar’s Scores tab', () => {
   });
 });
 
+describe('the More cell', () => {
+  it('is lit on the freshman pages, as on JV’s beside them', () => {
+    for (const root of ['/jv', '/freshman']) {
+      expect(defaultMoreIsCurrent(root), root).toBe(true);
+      expect(defaultMoreIsCurrent(`${root}/scval`), root).toBe(true);
+    }
+  });
+});
+
 describe('the More sheet’s rule under its first row (app/globals.css)', () => {
   const css = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
 
