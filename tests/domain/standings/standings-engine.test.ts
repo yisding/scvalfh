@@ -302,7 +302,7 @@ describe('PCAL: partition-restart by the bucket-start chain', () => {
     for (const s of ['carmel', 'greenfield', 'hollister', 'monterey']) expect(row(rows, s).computed.pts, s).toBe(9);
     expect(places(rows, ['stevenson', 'carmel', 'greenfield', 'hollister', 'monterey'])).toEqual([1, 2, 2, 4, 4]);
     expect(row(rows, 'hollister').tiebreak).toMatchObject({ resolvedBy: 'ccs-points', shared: true });
-    expect(row(rows, 'hollister').tiebreak.note).toMatch(/fared differently against teams that are themselves tied/);
+    expect(row(rows, 'hollister').tiebreak.note).toMatch(/fared differently against teams level with each other on team points/);
   });
 });
 

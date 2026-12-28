@@ -271,7 +271,7 @@ function tiebreakNote(
     return `${level}${tiedWith}; not separable yet, because the tied teams have not all played the opponents the next step compares them on. We show them level.`;
   }
   if (UNCOMPUTABLE_STAGES.has(stage) && stop !== null) {
-    return `${level}${tiedWith}; not separable, because they fared differently against teams that are themselves tied — ${citations.stages[stage] ?? ''}. We show them level.`;
+    return `${level}${tiedWith}; not separable, because they fared differently against teams level with each other on ${orderWords} — ${citations.stages[stage] ?? ''}. We show them level.`;
   }
   if (UNCOMPUTABLE_STAGES.has(stage)) {
     return `${level}${tiedWith} and unresolved by every criterion — ${citations.stages[stage] ?? ''}. We show them level.`;

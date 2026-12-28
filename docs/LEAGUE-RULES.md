@@ -35,9 +35,9 @@ are also quoted in `docs/BYLAWS-2026-27.md`.
 4. A stage the site cannot compute (`coin-flip`, `ccs-points`, or a rule that does not exist,
    `no-rule`) ends the walk: the remaining teams share a place, listed by name, with the league's
    citation as the footnote. A stage that compares the tied teams on the teams placed above or below them ends it
-   too when one of those games has not been played, or when the tied teams fared differently against teams that are
-   themselves tied and so have no order to read them in; the footnote says which. A tie further down, not settled
-   yet, is read only as far as its own order is certain.
+   too when one of those games has not been played, or when the tied teams fared differently against teams level with
+   each other, which it has no order to read in; the footnote says which. A tie further down, not settled yet, is read
+   only as far as its own order is certain.
 5. Only games that count toward the division table are used: two teams of the same division, a
    league game by the league's own evidence (SCVAL and EAL: MaxPreps' league flag; BVAL, PCAL
    and MCAL: it is on the official schedule; the Sunset, the LA independents and the San Diego divisions:

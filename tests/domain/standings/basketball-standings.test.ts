@@ -279,7 +279,7 @@ describe('basketball: teams level on their record (Article VI §1.1)', () => {
     expect(gunn.tiebreak.resolvedBy).toBe('coaches-vote');
     // Every meeting has been played, so the note does not say that one is still to come.
     expect(gunn.tiebreak.note).toBe(
-      'Level at 4-3 (.571) with Homestead; not separable, because they fared differently against teams that are themselves tied — Article VI §1.1 (a blind coaches’ vote of the division, then a coin flip — we cannot compute either, so the teams stay level). We show them level.',
+      'Level at 4-3 (.571) with Homestead; not separable, because they fared differently against teams level with each other on league record — Article VI §1.1 (a blind coaches’ vote of the division, then a coin flip — we cannot compute either, so the teams stay level). We show them level.',
     );
     // The lower pair is level too: it split against the level pair above it, which has no order to walk.
     expect([milpitas.computed.place, mountainView.computed.place]).toEqual([4, 4]);
@@ -326,7 +326,7 @@ describe('basketball: BVAL seeds one team at a time (By-Laws §10.3)', () => {
       expect([a, b, 'leigh', 'westmont', 'pioneer'].map((slug) => row(rows, slug).computed.place), a).toEqual([1, 1, 3, 3, 5]);
       expect(row(rows, 'leigh').tiebreak, a).toMatchObject({ resolvedBy: 'coin-flip', shared: true });
       expect(row(rows, 'leigh').tiebreak.note, a).toMatch(
-        /^Level at 2-2 \(\.500\) with Westmont; not separable, because they fared differently against teams that are themselves tied — BVAL Basketball By-Laws/,
+        /^Level at 2-2 \(\.500\) with Westmont; not separable, because they fared differently against teams level with each other on league record — BVAL Basketball By-Laws/,
       );
     }
   });
@@ -376,7 +376,7 @@ describe('basketball: BVAL seeds one team at a time (By-Laws §10.3)', () => {
     ], 'mt-hamilton');
     for (const slug of [PI, WE, WG]) expect(row(rows, slug).computed.winPct, slug).toBeCloseTo(3 / 7);
     expect([CH, LE, PI, WE, WG].map((slug) => row(rows, slug).computed.place)).toEqual([1, 1, 3, 4, 4]);
-    expect(row(rows, CH).tiebreak.note).toMatch(/fared differently against teams that are themselves tied/);
+    expect(row(rows, CH).tiebreak.note).toMatch(/fared differently against teams level with each other on league record/);
   });
 
   it('a team beaten by both of an unsettled pair is certain to be below them, so the walk reads it', () => {
