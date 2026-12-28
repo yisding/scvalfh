@@ -347,9 +347,9 @@ to `localStorage['scvalfh.theme']`, both in `try/catch`. A ~300-byte blocking in
 without JS it could not do anything, and the OS scheme still applies.
 
 The browser chrome follows an explicit choice too. The layout's two `theme-color` metas follow
-the OS (`media`), so for Light or Dark the script, and `applyTheme` on a tap, prepend one
-media-less `<meta id="sx-theme-color">` with that theme's `--sx-bg` (the first matching meta wins);
-System removes it. The two hex values are one exported constant (`THEME_COLOR` in
+the OS (`media`), so for Light or Dark the script, and `stampTheme` on a tap or on a choice made in
+another tab, prepend one media-less `<meta id="sx-theme-color">` with that theme's `--sx-bg` (the
+first matching meta wins); System removes it. The two hex values are one exported constant (`THEME_COLOR` in
 src/site/prefs/theme-script.ts) that the layout and both scripts read; the added meta writes
 them in upper case, because React 19 adopts an existing meta with the same name and content (it
 ignores `media`) and then drops it on the next client-side navigation. Rewriting the layout's own
