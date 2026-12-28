@@ -158,7 +158,7 @@
               "teams": [
                 "Texas Pride White"
               ],
-              "rating": 4.49,
+              "rating": 4.48,
               "games": 5
             },
             {
@@ -357,7 +357,7 @@
               "teams": [
                 "U14 Gateway White Stripes"
               ],
-              "rating": 0.34,
+              "rating": 0.33,
               "games": 5
             },
             {
@@ -388,7 +388,7 @@
             5,
             15
           ],
-          "pTop": 0.73,
+          "pTop": 0.71,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -513,7 +513,7 @@
           ],
           "range": [
             5,
-            12
+            13
           ],
           "pTop": 0.8,
           "games": 30,
@@ -613,10 +613,10 @@
             }
           ],
           "range": [
-            6,
-            14
+            5,
+            15
           ],
-          "pTop": 0.7,
+          "pTop": 0.68,
           "games": 25,
           "openGames": 0,
           "smallGames": 0,
@@ -689,9 +689,9 @@
           ],
           "range": [
             6,
-            19
+            20
           ],
-          "pTop": 0.43,
+          "pTop": 0.45,
           "games": 13,
           "openGames": 0,
           "smallGames": 0,
@@ -748,9 +748,9 @@
           ],
           "range": [
             7,
-            21
+            20
           ],
-          "pTop": 0.35,
+          "pTop": 0.37,
           "games": 30,
           "openGames": 0,
           "smallGames": 0,
@@ -840,10 +840,10 @@
             }
           ],
           "range": [
-            7,
-            21
+            8,
+            22
           ],
-          "pTop": 0.31,
+          "pTop": 0.27,
           "games": 25,
           "openGames": 0,
           "smallGames": 0,
@@ -912,9 +912,9 @@
           ],
           "range": [
             7,
-            27
+            26
           ],
-          "pTop": 0.25,
+          "pTop": 0.27,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -949,7 +949,7 @@
             7,
             28
           ],
-          "pTop": 0.24,
+          "pTop": 0.26,
           "games": 0,
           "openGames": 0,
           "smallGames": 5,
@@ -993,9 +993,9 @@
           ],
           "range": [
             8,
-            25
+            24
           ],
-          "pTop": 0.22,
+          "pTop": 0.24,
           "games": 9,
           "openGames": 0,
           "smallGames": 0,
@@ -1040,9 +1040,9 @@
           ],
           "range": [
             8,
-            30
+            31
           ],
-          "pTop": 0.2,
+          "pTop": 0.19,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -1086,7 +1086,7 @@
             9,
             27
           ],
-          "pTop": 0.17,
+          "pTop": 0.18,
           "games": 15,
           "openGames": 0,
           "smallGames": 0,
@@ -1143,9 +1143,9 @@
           ],
           "range": [
             9,
-            24
+            23
           ],
-          "pTop": 0.19,
+          "pTop": 0.17,
           "games": 20,
           "openGames": 0,
           "smallGames": 5,
@@ -1228,9 +1228,9 @@
           ],
           "range": [
             9,
-            27
+            26
           ],
-          "pTop": 0.19,
+          "pTop": 0.17,
           "games": 13,
           "openGames": 0,
           "smallGames": 0,
@@ -1332,9 +1332,9 @@
           ],
           "range": [
             12,
-            36
+            38
           ],
-          "pTop": 0.08,
+          "pTop": 0.07,
           "games": 4,
           "openGames": 0,
           "smallGames": 0,
@@ -1378,7 +1378,7 @@
             15,
             39
           ],
-          "pTop": 0.03,
+          "pTop": 0.02,
           "games": 15,
           "openGames": 0,
           "smallGames": 5,
@@ -1444,9 +1444,9 @@
           ],
           "range": [
             14,
-            36
+            37
           ],
-          "pTop": 0.02,
+          "pTop": 0.03,
           "games": 16,
           "openGames": 0,
           "smallGames": 0,
@@ -1511,7 +1511,7 @@
             }
           ],
           "range": [
-            15,
+            16,
             39
           ],
           "pTop": 0.02,
@@ -1565,7 +1565,7 @@
           "club": "blue-star",
           "name": "Blue Star",
           "state": "NJ",
-          "rating": 1.96,
+          "rating": 1.95,
           "effect": 1.14,
           "depth": 1,
           "deepest": [
@@ -1575,8 +1575,8 @@
             }
           ],
           "range": [
-            16,
-            45
+            17,
+            44
           ],
           "pTop": 0.01,
           "games": 3,
@@ -1598,7 +1598,7 @@
               "teams": [
                 "Blue Star U14"
               ],
-              "rating": 3.87,
+              "rating": 3.86,
               "games": 5
             },
             {
@@ -1636,9 +1636,9 @@
           ],
           "range": [
             17,
-            45
+            47
           ],
-          "pTop": 0.02,
+          "pTop": 0.01,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -1687,8 +1687,8 @@
             }
           ],
           "range": [
-            16,
-            47
+            18,
+            48
           ],
           "pTop": 0.02,
           "games": 9,
@@ -1739,7 +1739,7 @@
           ],
           "range": [
             19,
-            43
+            42
           ],
           "pTop": 0,
           "games": 13,
@@ -1850,7 +1850,7 @@
             }
           ],
           "range": [
-            18,
+            19,
             47
           ],
           "pTop": 0.01,
@@ -1891,7 +1891,7 @@
           ],
           "range": [
             20,
-            50
+            51
           ],
           "pTop": 0.01,
           "games": 5,
@@ -1929,12 +1929,12 @@
           "name": "Pine Tree Premier",
           "state": "ME",
           "rating": 1.66,
-          "effect": 1.64,
+          "effect": 1.63,
           "depth": 1,
           "deepest": [],
           "range": [
             20,
-            52
+            53
           ],
           "pTop": 0.01,
           "games": 0,
@@ -1955,7 +1955,7 @@
               "teams": [
                 "Pine Tree Premier U14"
               ],
-              "rating": 2.67,
+              "rating": 2.64,
               "games": 4
             },
             {
@@ -1984,8 +1984,8 @@
             }
           ],
           "range": [
-            20,
-            51
+            21,
+            52
           ],
           "pTop": 0,
           "games": 5,
@@ -2031,7 +2031,7 @@
             19,
             45
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -2159,10 +2159,10 @@
             }
           ],
           "range": [
-            22,
+            20,
             48
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 10,
           "openGames": 0,
           "smallGames": 6,
@@ -2219,8 +2219,8 @@
             }
           ],
           "range": [
-            24,
-            50
+            23,
+            51
           ],
           "pTop": 0,
           "games": 16,
@@ -2302,8 +2302,8 @@
             }
           ],
           "range": [
-            22,
-            57
+            23,
+            55
           ],
           "pTop": 0,
           "games": 4,
@@ -2342,8 +2342,8 @@
             }
           ],
           "range": [
-            23,
-            55
+            22,
+            57
           ],
           "pTop": 0,
           "games": 5,
@@ -2513,8 +2513,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            28,
-            61
+            27,
+            62
           ],
           "pTop": 0,
           "games": 0,
@@ -2535,7 +2535,7 @@
               "teams": [
                 "STYX Green"
               ],
-              "rating": 3,
+              "rating": 2.99,
               "games": 4
             },
             {
@@ -2553,7 +2553,7 @@
               "teams": [
                 "STYX White"
               ],
-              "rating": 1.49,
+              "rating": 1.45,
               "games": 4
             }
           ]
@@ -2574,7 +2574,7 @@
           ],
           "range": [
             27,
-            62
+            61
           ],
           "pTop": 0,
           "games": 8,
@@ -2621,8 +2621,8 @@
             }
           ],
           "range": [
-            29,
-            61
+            30,
+            65
           ],
           "pTop": 0,
           "games": 5,
@@ -2705,8 +2705,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            30,
-            68
+            29,
+            69
           ],
           "pTop": 0,
           "games": 0,
@@ -2747,7 +2747,7 @@
             }
           ],
           "range": [
-            33,
+            32,
             65
           ],
           "pTop": 0,
@@ -2803,7 +2803,7 @@
             }
           ],
           "range": [
-            32,
+            31,
             64
           ],
           "pTop": 0,
@@ -2860,7 +2860,7 @@
           ],
           "range": [
             31,
-            70
+            71
           ],
           "pTop": 0,
           "games": 5,
@@ -2899,8 +2899,8 @@
             }
           ],
           "range": [
-            33,
-            69
+            34,
+            70
           ],
           "pTop": 0,
           "games": 10,
@@ -2942,8 +2942,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            34,
-            72
+            33,
+            73
           ],
           "pTop": 0,
           "games": 0,
@@ -2964,7 +2964,7 @@
               "teams": [
                 "Souderton Strikers U14"
               ],
-              "rating": 3.27,
+              "rating": 3.26,
               "games": 5
             }
           ]
@@ -2984,7 +2984,7 @@
             }
           ],
           "range": [
-            38,
+            37,
             74
           ],
           "pTop": 0,
@@ -3029,7 +3029,7 @@
           ],
           "range": [
             38,
-            71
+            72
           ],
           "pTop": 0,
           "games": 12,
@@ -3087,7 +3087,7 @@
             }
           ],
           "range": [
-            40,
+            41,
             72
           ],
           "pTop": 0,
@@ -3152,8 +3152,8 @@
             }
           ],
           "range": [
-            38,
-            74
+            39,
+            76
           ],
           "pTop": 0,
           "games": 5,
@@ -3205,8 +3205,8 @@
             }
           ],
           "range": [
-            40,
-            71
+            39,
+            72
           ],
           "pTop": 0,
           "games": 12,
@@ -3326,7 +3326,7 @@
           "deepest": [],
           "range": [
             39,
-            78
+            79
           ],
           "pTop": 0,
           "games": 0,
@@ -3372,7 +3372,7 @@
           ],
           "range": [
             42,
-            76
+            77
           ],
           "pTop": 0,
           "games": 13,
@@ -3431,7 +3431,7 @@
           ],
           "range": [
             41,
-            74
+            76
           ],
           "pTop": 0,
           "games": 14,
@@ -3481,7 +3481,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            40,
+            39,
             79
           ],
           "pTop": 0,
@@ -3523,8 +3523,8 @@
             }
           ],
           "range": [
-            44,
-            79
+            43,
+            80
           ],
           "pTop": 0,
           "games": 4,
@@ -3581,7 +3581,7 @@
           ],
           "range": [
             44,
-            80
+            81
           ],
           "pTop": 0,
           "games": 5,
@@ -3615,8 +3615,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            43,
-            84
+            42,
+            85
           ],
           "pTop": 0,
           "games": 0,
@@ -3658,7 +3658,7 @@
           ],
           "range": [
             43,
-            85
+            84
           ],
           "pTop": 0,
           "games": 5,
@@ -3697,7 +3697,7 @@
             }
           ],
           "range": [
-            50,
+            47,
             83
           ],
           "pTop": 0,
@@ -3740,8 +3740,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            45,
-            87
+            47,
+            86
           ],
           "pTop": 0,
           "games": 0,
@@ -3823,8 +3823,8 @@
             }
           ],
           "range": [
-            52,
-            82
+            50,
+            85
           ],
           "pTop": 0,
           "games": 8,
@@ -3870,8 +3870,8 @@
             }
           ],
           "range": [
-            50,
-            85
+            51,
+            88
           ],
           "pTop": 0,
           "games": 5,
@@ -3918,8 +3918,8 @@
             }
           ],
           "range": [
-            51,
-            88
+            52,
+            89
           ],
           "pTop": 0,
           "games": 4,
@@ -3945,6 +3945,43 @@
         },
         {
           "rank": 72,
+          "club": "billerica",
+          "name": "Billerica Youth Field Hockey",
+          "state": "MA",
+          "rating": -0.05,
+          "effect": -0.05,
+          "depth": 1,
+          "deepest": [],
+          "range": [
+            52,
+            91
+          ],
+          "pTop": 0,
+          "games": 0,
+          "openGames": 0,
+          "smallGames": 4,
+          "coedGames": 0,
+          "events": [
+            "santa-jam-2026"
+          ],
+          "flags": [
+            "one-event",
+            "7v7"
+          ],
+          "sides": [
+            {
+              "event": "santa-jam-2026",
+              "kind": "small",
+              "teams": [
+                "Billerica Blaze U14"
+              ],
+              "rating": -0.24,
+              "games": 4
+            }
+          ]
+        },
+        {
+          "rank": 73,
           "club": "sf-hawks",
           "name": "San Francisco Hawks",
           "state": "CA",
@@ -3958,8 +3995,8 @@
             }
           ],
           "range": [
-            54,
-            90
+            56,
+            91
           ],
           "pTop": 0,
           "games": 5,
@@ -3985,7 +4022,7 @@
           ]
         },
         {
-          "rank": 73,
+          "rank": 74,
           "club": "charlotte-ambush",
           "name": "Charlotte Ambush",
           "state": "NC",
@@ -3999,8 +4036,8 @@
             }
           ],
           "range": [
-            56,
-            89
+            55,
+            91
           ],
           "pTop": 0,
           "games": 5,
@@ -4025,7 +4062,7 @@
           ]
         },
         {
-          "rank": 74,
+          "rank": 75,
           "club": "krossfire",
           "name": "Krossfire",
           "state": "NJ",
@@ -4039,7 +4076,7 @@
             }
           ],
           "range": [
-            56,
+            55,
             91
           ],
           "pTop": 0,
@@ -4065,7 +4102,7 @@
           ]
         },
         {
-          "rank": 75,
+          "rank": 76,
           "club": "centercourt",
           "name": "Centercourt FHC",
           "state": "NJ",
@@ -4079,8 +4116,8 @@
             }
           ],
           "range": [
-            58,
-            91
+            57,
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -4105,7 +4142,7 @@
           ]
         },
         {
-          "rank": 76,
+          "rank": 77,
           "club": "alpha-hockey",
           "name": "Alpha Hockey",
           "state": "MD",
@@ -4123,8 +4160,8 @@
             }
           ],
           "range": [
-            58,
-            88
+            59,
+            89
           ],
           "pTop": 0,
           "games": 13,
@@ -4165,7 +4202,7 @@
           ]
         },
         {
-          "rank": 77,
+          "rank": 78,
           "club": "steel-fhc",
           "name": "Steel FHC",
           "state": "PA",
@@ -4180,7 +4217,7 @@
           ],
           "range": [
             57,
-            93
+            94
           ],
           "pTop": 0,
           "games": 5,
@@ -4205,7 +4242,7 @@
           ]
         },
         {
-          "rank": 78,
+          "rank": 79,
           "club": "hammers",
           "name": "Hammers Field Hockey",
           "state": "VA",
@@ -4265,7 +4302,7 @@
           ]
         },
         {
-          "rank": 79,
+          "rank": 80,
           "club": "st-storm",
           "name": "ST Storm",
           "state": "NY",
@@ -4274,8 +4311,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            59,
-            93
+            61,
+            94
           ],
           "pTop": 0,
           "games": 0,
@@ -4302,7 +4339,7 @@
           ]
         },
         {
-          "rank": 80,
+          "rank": 81,
           "club": "hymax",
           "name": "Hymax Field Hockey Club",
           "state": "MD",
@@ -4311,7 +4348,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            61,
+            62,
             94
           ],
           "pTop": 0,
@@ -4339,7 +4376,7 @@
           ]
         },
         {
-          "rank": 81,
+          "rank": 82,
           "club": "alpha-empower",
           "name": "Alpha/Empower",
           "state": "MD",
@@ -4354,7 +4391,7 @@
           ],
           "range": [
             61,
-            94
+            95
           ],
           "pTop": 0,
           "games": 5,
@@ -4379,7 +4416,7 @@
           ]
         },
         {
-          "rank": 82,
+          "rank": 83,
           "club": "phoenix-elite",
           "name": "Phoenix Elite",
           "state": "NJ",
@@ -4398,7 +4435,7 @@
           ],
           "range": [
             63,
-            92
+            95
           ],
           "pTop": 0,
           "games": 8,
@@ -4430,7 +4467,7 @@
           ]
         },
         {
-          "rank": 83,
+          "rank": 84,
           "club": "sharks-select",
           "name": "Sharks Select",
           "state": "MD",
@@ -4439,7 +4476,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            60,
+            62,
             95
           ],
           "pTop": 0,
@@ -4467,7 +4504,7 @@
           ]
         },
         {
-          "rank": 84,
+          "rank": 85,
           "club": "central-penn",
           "name": "Central Penn Field Hockey (CPFH)",
           "state": "PA",
@@ -4482,7 +4519,7 @@
           ],
           "range": [
             64,
-            95
+            96
           ],
           "pTop": 0,
           "games": 5,
@@ -4507,7 +4544,7 @@
           ]
         },
         {
-          "rank": 85,
+          "rank": 86,
           "club": "louisville-magic",
           "name": "Louisville Magic",
           "state": "KY",
@@ -4521,8 +4558,8 @@
             }
           ],
           "range": [
-            63,
-            95
+            62,
+            96
           ],
           "pTop": 0,
           "games": 5,
@@ -4547,7 +4584,7 @@
           ]
         },
         {
-          "rank": 86,
+          "rank": 87,
           "club": "sistas-with-stix",
           "name": "Sistas with Stix",
           "state": "NJ",
@@ -4561,8 +4598,8 @@
             }
           ],
           "range": [
-            67,
-            94
+            66,
+            95
           ],
           "pTop": 0,
           "games": 5,
@@ -4604,7 +4641,7 @@
           ]
         },
         {
-          "rank": 87,
+          "rank": 88,
           "club": "ascend",
           "name": "Ascend FHC",
           "state": "VA",
@@ -4614,7 +4651,7 @@
           "deepest": [],
           "range": [
             65,
-            95
+            97
           ],
           "pTop": 0,
           "games": 0,
@@ -4641,7 +4678,7 @@
           ]
         },
         {
-          "rank": 88,
+          "rank": 89,
           "club": "fh-life",
           "name": "FH Life",
           "state": "OH",
@@ -4651,7 +4688,7 @@
           "deepest": [],
           "range": [
             68,
-            96
+            97
           ],
           "pTop": 0,
           "games": 0,
@@ -4678,7 +4715,7 @@
           ]
         },
         {
-          "rank": 89,
+          "rank": 90,
           "club": "long-island",
           "name": "Long Island",
           "state": "NY",
@@ -4692,7 +4729,7 @@
             }
           ],
           "range": [
-            67,
+            68,
             97
           ],
           "pTop": 0,
@@ -4718,7 +4755,7 @@
           ]
         },
         {
-          "rank": 90,
+          "rank": 91,
           "club": "maryland-legacy",
           "name": "Maryland Legacy",
           "state": "MD",
@@ -4727,8 +4764,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            71,
-            97
+            72,
+            98
           ],
           "pTop": 0,
           "games": 0,
@@ -4755,7 +4792,7 @@
           ]
         },
         {
-          "rank": 91,
+          "rank": 92,
           "club": "meerkats",
           "name": "Meerkats",
           "state": "FL",
@@ -4764,7 +4801,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            71,
+            70,
             98
           ],
           "pTop": 0,
@@ -4792,7 +4829,7 @@
           ]
         },
         {
-          "rank": 92,
+          "rank": 93,
           "club": "marojoka",
           "name": "Marojoka HC",
           "state": "PA",
@@ -4806,7 +4843,7 @@
             }
           ],
           "range": [
-            74,
+            73,
             98
           ],
           "pTop": 0,
@@ -4832,7 +4869,7 @@
           ]
         },
         {
-          "rank": 93,
+          "rank": 94,
           "club": "ram",
           "name": "RAM",
           "state": "PA",
@@ -4846,8 +4883,8 @@
             }
           ],
           "range": [
-            74,
-            97
+            73,
+            98
           ],
           "pTop": 0,
           "games": 4,
@@ -4872,7 +4909,7 @@
           ]
         },
         {
-          "rank": 94,
+          "rank": 95,
           "club": "rise-up",
           "name": "Rise Up FHC",
           "state": "SC",
@@ -4886,8 +4923,8 @@
             }
           ],
           "range": [
-            77,
-            98
+            76,
+            99
           ],
           "pTop": 0,
           "games": 5,
@@ -4912,7 +4949,7 @@
           ]
         },
         {
-          "rank": 95,
+          "rank": 96,
           "club": "dmv-prime",
           "name": "DMV Prime",
           "state": "MD",
@@ -4931,7 +4968,7 @@
           ],
           "range": [
             77,
-            98
+            99
           ],
           "pTop": 0,
           "games": 9,
@@ -4963,7 +5000,7 @@
           ]
         },
         {
-          "rank": 96,
+          "rank": 97,
           "club": "peninsula",
           "name": "Peninsula Field Hockey",
           "state": "VA",
@@ -4973,7 +5010,7 @@
           "deepest": [],
           "range": [
             77,
-            98
+            99
           ],
           "pTop": 0,
           "games": 0,
@@ -5000,7 +5037,7 @@
           ]
         },
         {
-          "rank": 97,
+          "rank": 98,
           "club": "st-james",
           "name": "St James FHC",
           "state": "VA",
@@ -5014,7 +5051,7 @@
             }
           ],
           "range": [
-            79,
+            78,
             99
           ],
           "pTop": 0,
@@ -5040,7 +5077,7 @@
           ]
         },
         {
-          "rank": 98,
+          "rank": 99,
           "club": "philly-hockey-club",
           "name": "Philly Hockey Club",
           "state": "PA",
@@ -5049,7 +5086,7 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            80,
+            81,
             99
           ],
           "pTop": 0,
@@ -5086,7 +5123,7 @@
           ]
         },
         {
-          "rank": 99,
+          "rank": 100,
           "club": "seacoast-united",
           "name": "Seacoast United",
           "state": "NH",
@@ -5100,8 +5137,8 @@
             }
           ],
           "range": [
-            89,
-            100
+            90,
+            101
           ],
           "pTop": 0,
           "games": 7,
@@ -5134,7 +5171,7 @@
           ]
         },
         {
-          "rank": 100,
+          "rank": 101,
           "club": "cowtown",
           "name": "Cowtown FHC",
           "state": "TX",
@@ -5143,8 +5180,8 @@
           "depth": 1,
           "deepest": [],
           "range": [
-            96,
-            100
+            97,
+            101
           ],
           "pTop": 0,
           "games": 0,
@@ -5451,7 +5488,7 @@
             2,
             9
           ],
-          "pTop": 0.96,
+          "pTop": 0.95,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -5526,7 +5563,7 @@
             3,
             9
           ],
-          "pTop": 0.96,
+          "pTop": 0.95,
           "games": 31,
           "openGames": 0,
           "smallGames": 0,
@@ -5626,7 +5663,7 @@
             3,
             9
           ],
-          "pTop": 0.95,
+          "pTop": 0.94,
           "games": 31,
           "openGames": 0,
           "smallGames": 0,
@@ -5721,7 +5758,7 @@
           ],
           "range": [
             5,
-            16
+            15
           ],
           "pTop": 0.64,
           "games": 15,
@@ -5859,7 +5896,7 @@
             5,
             13
           ],
-          "pTop": 0.74,
+          "pTop": 0.75,
           "games": 40,
           "openGames": 0,
           "smallGames": 0,
@@ -5965,9 +6002,9 @@
           ],
           "range": [
             6,
-            17
+            18
           ],
-          "pTop": 0.48,
+          "pTop": 0.47,
           "games": 17,
           "openGames": 0,
           "smallGames": 0,
@@ -6034,7 +6071,7 @@
             6,
             16
           ],
-          "pTop": 0.54,
+          "pTop": 0.52,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -6076,7 +6113,7 @@
               "teams": [
                 "Uprise Gold U16"
               ],
-              "rating": 2.12,
+              "rating": 2.11,
               "games": 4
             },
             {
@@ -6117,7 +6154,7 @@
           ],
           "range": [
             8,
-            22
+            21
           ],
           "pTop": 0.25,
           "games": 25,
@@ -6202,7 +6239,7 @@
             8,
             20
           ],
-          "pTop": 0.28,
+          "pTop": 0.31,
           "games": 27,
           "openGames": 0,
           "smallGames": 0,
@@ -6296,7 +6333,7 @@
             10,
             24
           ],
-          "pTop": 0.14,
+          "pTop": 0.16,
           "games": 21,
           "openGames": 0,
           "smallGames": 0,
@@ -6369,9 +6406,9 @@
           ],
           "range": [
             11,
-            29
+            28
           ],
-          "pTop": 0.07,
+          "pTop": 0.09,
           "games": 14,
           "openGames": 0,
           "smallGames": 0,
@@ -6431,10 +6468,10 @@
             }
           ],
           "range": [
-            11,
-            30
+            10,
+            29
           ],
-          "pTop": 0.09,
+          "pTop": 0.11,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -6484,7 +6521,7 @@
           ],
           "range": [
             11,
-            28
+            29
           ],
           "pTop": 0.07,
           "games": 23,
@@ -6604,7 +6641,7 @@
               "teams": [
                 "Electric Surge Blizzard"
               ],
-              "rating": 2.65,
+              "rating": 2.64,
               "games": 4
             },
             {
@@ -6655,7 +6692,7 @@
             14,
             31
           ],
-          "pTop": 0.03,
+          "pTop": 0.02,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -6737,10 +6774,10 @@
             }
           ],
           "range": [
-            13,
-            32
+            14,
+            33
           ],
-          "pTop": 0.03,
+          "pTop": 0.02,
           "games": 23,
           "openGames": 0,
           "smallGames": 0,
@@ -6872,7 +6909,7 @@
           ],
           "range": [
             15,
-            38
+            37
           ],
           "pTop": 0.01,
           "games": 13,
@@ -6931,7 +6968,7 @@
           ],
           "range": [
             16,
-            34
+            35
           ],
           "pTop": 0.01,
           "games": 27,
@@ -7022,7 +7059,7 @@
             }
           ],
           "range": [
-            15,
+            16,
             39
           ],
           "pTop": 0.01,
@@ -7091,7 +7128,7 @@
           ],
           "range": [
             15,
-            32
+            33
           ],
           "pTop": 0.01,
           "games": 36,
@@ -7200,7 +7237,7 @@
           ],
           "range": [
             16,
-            38
+            37
           ],
           "pTop": 0.01,
           "games": 26,
@@ -7283,8 +7320,8 @@
             }
           ],
           "range": [
-            16,
-            36
+            17,
+            37
           ],
           "pTop": 0.01,
           "games": 21,
@@ -7358,8 +7395,8 @@
             }
           ],
           "range": [
-            18,
-            41
+            17,
+            40
           ],
           "pTop": 0.01,
           "games": 8,
@@ -7410,9 +7447,9 @@
           ],
           "range": [
             17,
-            42
+            43
           ],
-          "pTop": 0.01,
+          "pTop": 0,
           "games": 9,
           "openGames": 0,
           "smallGames": 0,
@@ -7456,10 +7493,10 @@
             }
           ],
           "range": [
-            17,
-            42
+            19,
+            43
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 15,
           "openGames": 0,
           "smallGames": 0,
@@ -7512,8 +7549,8 @@
             }
           ],
           "range": [
-            17,
-            45
+            18,
+            46
           ],
           "pTop": 0.01,
           "games": 5,
@@ -7556,8 +7593,8 @@
             }
           ],
           "range": [
-            20,
-            44
+            21,
+            43
           ],
           "pTop": 0,
           "games": 16,
@@ -7626,7 +7663,7 @@
             21,
             44
           ],
-          "pTop": 0.01,
+          "pTop": 0,
           "games": 15,
           "openGames": 0,
           "smallGames": 0,
@@ -7691,8 +7728,8 @@
             }
           ],
           "range": [
-            24,
-            47
+            23,
+            46
           ],
           "pTop": 0,
           "games": 18,
@@ -7764,8 +7801,8 @@
             }
           ],
           "range": [
-            25,
-            51
+            23,
+            52
           ],
           "pTop": 0,
           "games": 10,
@@ -7817,7 +7854,7 @@
           ],
           "range": [
             26,
-            52
+            51
           ],
           "pTop": 0,
           "games": 15,
@@ -7876,7 +7913,7 @@
           ],
           "range": [
             25,
-            51
+            50
           ],
           "pTop": 0,
           "games": 11,
@@ -8011,8 +8048,8 @@
             }
           ],
           "range": [
-            30,
-            54
+            29,
+            53
           ],
           "pTop": 0,
           "games": 16,
@@ -8078,8 +8115,8 @@
             }
           ],
           "range": [
-            29,
-            54
+            28,
+            56
           ],
           "pTop": 0,
           "games": 12,
@@ -8222,7 +8259,7 @@
           ],
           "range": [
             28,
-            55
+            54
           ],
           "pTop": 0,
           "games": 10,
@@ -8281,8 +8318,8 @@
             }
           ],
           "range": [
-            30,
-            55
+            29,
+            56
           ],
           "pTop": 0,
           "games": 16,
@@ -8346,7 +8383,7 @@
           ],
           "range": [
             31,
-            64
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -8385,8 +8422,8 @@
             }
           ],
           "range": [
-            30,
-            57
+            31,
+            58
           ],
           "pTop": 0,
           "games": 10,
@@ -8433,7 +8470,7 @@
             }
           ],
           "range": [
-            32,
+            33,
             64
           ],
           "pTop": 0,
@@ -8478,7 +8515,7 @@
           ],
           "range": [
             32,
-            60
+            59
           ],
           "pTop": 0,
           "games": 15,
@@ -8596,7 +8633,7 @@
           ],
           "range": [
             37,
-            68
+            69
           ],
           "pTop": 0,
           "games": 15,
@@ -8654,8 +8691,8 @@
             }
           ],
           "range": [
-            41,
-            72
+            39,
+            71
           ],
           "pTop": 0,
           "games": 9,
@@ -8706,7 +8743,7 @@
           ],
           "range": [
             41,
-            73
+            74
           ],
           "pTop": 0,
           "games": 8,
@@ -8756,8 +8793,8 @@
             }
           ],
           "range": [
-            41,
-            71
+            42,
+            72
           ],
           "pTop": 0,
           "games": 16,
@@ -8825,7 +8862,7 @@
           ],
           "range": [
             41,
-            71
+            72
           ],
           "pTop": 0,
           "games": 14,
@@ -8881,7 +8918,7 @@
           ],
           "range": [
             43,
-            79
+            78
           ],
           "pTop": 0,
           "games": 4,
@@ -8921,7 +8958,7 @@
           ],
           "range": [
             44,
-            80
+            78
           ],
           "pTop": 0,
           "games": 4,
@@ -8960,8 +8997,8 @@
             }
           ],
           "range": [
-            44,
-            79
+            45,
+            80
           ],
           "pTop": 0,
           "games": 5,
@@ -9004,8 +9041,8 @@
             }
           ],
           "range": [
-            46,
-            77
+            45,
+            78
           ],
           "pTop": 0,
           "games": 9,
@@ -9051,8 +9088,8 @@
             }
           ],
           "range": [
-            44,
-            82
+            45,
+            81
           ],
           "pTop": 0,
           "games": 5,
@@ -9091,8 +9128,8 @@
             }
           ],
           "range": [
-            44,
-            82
+            42,
+            80
           ],
           "pTop": 0,
           "games": 5,
@@ -9131,7 +9168,7 @@
             }
           ],
           "range": [
-            44,
+            45,
             82
           ],
           "pTop": 0,
@@ -9176,7 +9213,7 @@
           ],
           "range": [
             45,
-            77
+            78
           ],
           "pTop": 0,
           "games": 12,
@@ -9230,8 +9267,8 @@
             }
           ],
           "range": [
-            47,
-            84
+            45,
+            83
           ],
           "pTop": 0,
           "games": 4,
@@ -9270,8 +9307,8 @@
             }
           ],
           "range": [
-            46,
-            81
+            47,
+            79
           ],
           "pTop": 0,
           "games": 10,
@@ -9323,7 +9360,7 @@
           ],
           "range": [
             49,
-            79
+            80
           ],
           "pTop": 0,
           "games": 17,
@@ -9390,8 +9427,8 @@
             }
           ],
           "range": [
-            49,
-            84
+            50,
+            86
           ],
           "pTop": 0,
           "games": 9,
@@ -9467,7 +9504,7 @@
           "club": "maine-styx",
           "name": "Maine Styx",
           "state": "ME",
-          "rating": 0.53,
+          "rating": 0.52,
           "effect": 0.31,
           "depth": 1,
           "deepest": [
@@ -9477,7 +9514,7 @@
             }
           ],
           "range": [
-            53,
+            54,
             90
           ],
           "pTop": 0,
@@ -9525,8 +9562,8 @@
             }
           ],
           "range": [
-            53,
-            91
+            52,
+            90
           ],
           "pTop": 0,
           "games": 5,
@@ -9565,7 +9602,7 @@
             }
           ],
           "range": [
-            55,
+            54,
             91
           ],
           "pTop": 0,
@@ -9609,8 +9646,8 @@
             }
           ],
           "range": [
-            52,
-            83
+            53,
+            85
           ],
           "pTop": 0,
           "games": 13,
@@ -9665,8 +9702,8 @@
             }
           ],
           "range": [
-            54,
-            92
+            52,
+            90
           ],
           "pTop": 0,
           "games": 4,
@@ -9705,8 +9742,8 @@
             }
           ],
           "range": [
-            54,
-            91
+            55,
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -9745,8 +9782,8 @@
             }
           ],
           "range": [
-            54,
-            92
+            53,
+            93
           ],
           "pTop": 0,
           "games": 4,
@@ -9786,7 +9823,7 @@
           ],
           "range": [
             54,
-            94
+            93
           ],
           "pTop": 0,
           "games": 5,
@@ -9827,7 +9864,7 @@
           ],
           "range": [
             55,
-            93
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -9870,8 +9907,8 @@
             }
           ],
           "range": [
-            57,
-            91
+            59,
+            92
           ],
           "pTop": 0,
           "games": 15,
@@ -10016,7 +10053,7 @@
           ],
           "range": [
             58,
-            91
+            92
           ],
           "pTop": 0,
           "games": 12,
@@ -10071,8 +10108,8 @@
             }
           ],
           "range": [
-            58,
-            94
+            59,
+            96
           ],
           "pTop": 0,
           "games": 5,
@@ -10111,8 +10148,8 @@
             }
           ],
           "range": [
-            63,
-            99
+            61,
+            98
           ],
           "pTop": 0,
           "games": 5,
@@ -10156,7 +10193,7 @@
           ],
           "range": [
             61,
-            94
+            93
           ],
           "pTop": 0,
           "games": 12,
@@ -10210,8 +10247,8 @@
             }
           ],
           "range": [
-            61,
-            100
+            62,
+            99
           ],
           "pTop": 0,
           "games": 5,
@@ -10254,8 +10291,8 @@
             }
           ],
           "range": [
-            65,
-            94
+            64,
+            95
           ],
           "pTop": 0,
           "games": 22,
@@ -10327,8 +10364,8 @@
             }
           ],
           "range": [
-            62,
-            100
+            64,
+            99
           ],
           "pTop": 0,
           "games": 5,
@@ -10371,8 +10408,8 @@
             }
           ],
           "range": [
-            63,
-            97
+            65,
+            98
           ],
           "pTop": 0,
           "games": 9,
@@ -10425,7 +10462,7 @@
           ],
           "range": [
             66,
-            99
+            101
           ],
           "pTop": 0,
           "games": 10,
@@ -10475,8 +10512,8 @@
             }
           ],
           "range": [
-            66,
-            97
+            65,
+            96
           ],
           "pTop": 0,
           "games": 12,
@@ -10531,8 +10568,8 @@
             }
           ],
           "range": [
-            65,
-            99
+            66,
+            101
           ],
           "pTop": 0,
           "games": 5,
@@ -10571,8 +10608,8 @@
             }
           ],
           "range": [
-            67,
-            102
+            66,
+            101
           ],
           "pTop": 0,
           "games": 5,
@@ -10611,7 +10648,7 @@
             }
           ],
           "range": [
-            64,
+            66,
             99
           ],
           "pTop": 0,
@@ -10659,8 +10696,8 @@
             }
           ],
           "range": [
-            69,
-            102
+            70,
+            103
           ],
           "pTop": 0,
           "games": 5,
@@ -10700,7 +10737,7 @@
           ],
           "range": [
             69,
-            102
+            103
           ],
           "pTop": 0,
           "games": 5,
@@ -10739,8 +10776,8 @@
             }
           ],
           "range": [
-            68,
-            103
+            70,
+            102
           ],
           "pTop": 0,
           "games": 4,
@@ -10783,8 +10820,8 @@
             }
           ],
           "range": [
-            70,
-            101
+            71,
+            102
           ],
           "pTop": 0,
           "games": 8,
@@ -10830,7 +10867,7 @@
             }
           ],
           "range": [
-            74,
+            73,
             104
           ],
           "pTop": 0,
@@ -10934,7 +10971,7 @@
             }
           ],
           "range": [
-            79,
+            80,
             103
           ],
           "pTop": 0,
@@ -10990,7 +11027,7 @@
             }
           ],
           "range": [
-            81,
+            79,
             106
           ],
           "pTop": 0,
@@ -11034,8 +11071,8 @@
             }
           ],
           "range": [
-            79,
-            104
+            80,
+            105
           ],
           "pTop": 0,
           "games": 8,
@@ -11085,7 +11122,7 @@
             }
           ],
           "range": [
-            85,
+            83,
             105
           ],
           "pTop": 0,
@@ -11149,7 +11186,7 @@
           ],
           "range": [
             85,
-            106
+            107
           ],
           "pTop": 0,
           "games": 5,
@@ -11228,7 +11265,7 @@
             }
           ],
           "range": [
-            85,
+            83,
             107
           ],
           "pTop": 0,
@@ -11268,7 +11305,7 @@
             }
           ],
           "range": [
-            90,
+            92,
             108
           ],
           "pTop": 0,
@@ -11308,7 +11345,7 @@
             }
           ],
           "range": [
-            93,
+            92,
             108
           ],
           "pTop": 0,
@@ -11352,7 +11389,7 @@
             }
           ],
           "range": [
-            90,
+            89,
             107
           ],
           "pTop": 0,
@@ -11439,7 +11476,7 @@
             }
           ],
           "range": [
-            98,
+            99,
             109
           ],
           "pTop": 0,
@@ -11564,7 +11601,7 @@
           ],
           "range": [
             1,
-            1
+            2
           ],
           "pTop": 1,
           "games": 21,
@@ -11716,7 +11753,7 @@
             2,
             9
           ],
-          "pTop": 0.94,
+          "pTop": 0.95,
           "games": 27,
           "openGames": 0,
           "smallGames": 0,
@@ -11806,10 +11843,10 @@
             }
           ],
           "range": [
-            3,
-            14
+            2,
+            13
           ],
-          "pTop": 0.79,
+          "pTop": 0.77,
           "games": 14,
           "openGames": 0,
           "smallGames": 0,
@@ -11936,7 +11973,7 @@
             3,
             12
           ],
-          "pTop": 0.85,
+          "pTop": 0.86,
           "games": 25,
           "openGames": 0,
           "smallGames": 0,
@@ -12029,7 +12066,7 @@
             4,
             14
           ],
-          "pTop": 0.7,
+          "pTop": 0.74,
           "games": 37,
           "openGames": 0,
           "smallGames": 0,
@@ -12139,7 +12176,7 @@
             3,
             16
           ],
-          "pTop": 0.67,
+          "pTop": 0.65,
           "games": 17,
           "openGames": 0,
           "smallGames": 0,
@@ -12204,9 +12241,9 @@
           ],
           "range": [
             4,
-            17
+            18
           ],
-          "pTop": 0.56,
+          "pTop": 0.58,
           "games": 16,
           "openGames": 0,
           "smallGames": 0,
@@ -12272,9 +12309,9 @@
           ],
           "range": [
             4,
-            17
+            16
           ],
-          "pTop": 0.58,
+          "pTop": 0.62,
           "games": 18,
           "openGames": 0,
           "smallGames": 0,
@@ -12344,9 +12381,9 @@
           ],
           "range": [
             5,
-            23
+            24
           ],
-          "pTop": 0.38,
+          "pTop": 0.39,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -12396,9 +12433,9 @@
           ],
           "range": [
             5,
-            18
+            19
           ],
-          "pTop": 0.44,
+          "pTop": 0.43,
           "games": 30,
           "openGames": 0,
           "smallGames": 0,
@@ -12488,9 +12525,9 @@
           ],
           "range": [
             7,
-            25
+            24
           ],
-          "pTop": 0.29,
+          "pTop": 0.26,
           "games": 13,
           "openGames": 0,
           "smallGames": 0,
@@ -12542,10 +12579,10 @@
             }
           ],
           "range": [
-            8,
-            32
+            9,
+            33
           ],
-          "pTop": 0.19,
+          "pTop": 0.16,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -12587,9 +12624,9 @@
           ],
           "range": [
             8,
-            27
+            28
           ],
-          "pTop": 0.2,
+          "pTop": 0.19,
           "games": 13,
           "openGames": 0,
           "smallGames": 0,
@@ -12646,9 +12683,9 @@
           ],
           "range": [
             10,
-            28
+            27
           ],
-          "pTop": 0.12,
+          "pTop": 0.13,
           "games": 22,
           "openGames": 0,
           "smallGames": 0,
@@ -12721,10 +12758,10 @@
             }
           ],
           "range": [
-            9,
+            10,
             31
           ],
-          "pTop": 0.14,
+          "pTop": 0.13,
           "games": 16,
           "openGames": 0,
           "smallGames": 0,
@@ -12789,7 +12826,7 @@
           ],
           "range": [
             12,
-            29
+            30
           ],
           "pTop": 0.06,
           "games": 31,
@@ -13032,8 +13069,8 @@
             }
           ],
           "range": [
-            14,
-            37
+            13,
+            38
           ],
           "pTop": 0.04,
           "games": 16,
@@ -13101,7 +13138,7 @@
           ],
           "range": [
             14,
-            36
+            38
           ],
           "pTop": 0.04,
           "games": 15,
@@ -13163,7 +13200,7 @@
             }
           ],
           "range": [
-            13,
+            14,
             40
           ],
           "pTop": 0.04,
@@ -13215,10 +13252,10 @@
             }
           ],
           "range": [
-            14,
-            38
+            15,
+            37
           ],
-          "pTop": 0.04,
+          "pTop": 0.03,
           "games": 12,
           "openGames": 0,
           "smallGames": 0,
@@ -13327,7 +13364,7 @@
           ],
           "range": [
             15,
-            38
+            39
           ],
           "pTop": 0.02,
           "games": 19,
@@ -13401,10 +13438,10 @@
             }
           ],
           "range": [
-            16,
+            15,
             40
           ],
-          "pTop": 0.02,
+          "pTop": 0.03,
           "games": 12,
           "openGames": 0,
           "smallGames": 0,
@@ -13461,7 +13498,7 @@
           ],
           "range": [
             17,
-            39
+            40
           ],
           "pTop": 0.01,
           "games": 23,
@@ -13548,7 +13585,7 @@
             20,
             48
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 11,
           "openGames": 0,
           "smallGames": 0,
@@ -13601,7 +13638,7 @@
             }
           ],
           "range": [
-            20,
+            19,
             52
           ],
           "pTop": 0.01,
@@ -13646,9 +13683,9 @@
           ],
           "range": [
             19,
-            45
+            44
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 10,
           "openGames": 0,
           "smallGames": 0,
@@ -13701,8 +13738,8 @@
             }
           ],
           "range": [
-            20,
-            49
+            19,
+            48
           ],
           "pTop": 0,
           "games": 10,
@@ -13755,7 +13792,7 @@
           ],
           "range": [
             21,
-            44
+            46
           ],
           "pTop": 0,
           "games": 31,
@@ -13855,10 +13892,10 @@
             }
           ],
           "range": [
-            19,
-            47
+            21,
+            48
           ],
-          "pTop": 0.01,
+          "pTop": 0,
           "games": 11,
           "openGames": 0,
           "smallGames": 0,
@@ -13911,9 +13948,9 @@
           ],
           "range": [
             22,
-            55
+            53
           ],
-          "pTop": 0,
+          "pTop": 0.01,
           "games": 5,
           "openGames": 0,
           "smallGames": 0,
@@ -14034,7 +14071,7 @@
             22,
             52
           ],
-          "pTop": 0.01,
+          "pTop": 0,
           "games": 8,
           "openGames": 0,
           "smallGames": 0,
@@ -14123,7 +14160,7 @@
           ],
           "range": [
             28,
-            54
+            52
           ],
           "pTop": 0,
           "games": 21,
@@ -14195,8 +14232,8 @@
             }
           ],
           "range": [
-            26,
-            62
+            27,
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -14239,7 +14276,7 @@
             }
           ],
           "range": [
-            27,
+            26,
             57
           ],
           "pTop": 0,
@@ -14294,8 +14331,8 @@
             }
           ],
           "range": [
-            27,
-            64
+            26,
+            63
           ],
           "pTop": 0,
           "games": 5,
@@ -14334,8 +14371,8 @@
             }
           ],
           "range": [
-            29,
-            65
+            28,
+            66
           ],
           "pTop": 0,
           "games": 5,
@@ -14375,7 +14412,7 @@
           ],
           "range": [
             29,
-            66
+            65
           ],
           "pTop": 0,
           "games": 5,
@@ -14419,7 +14456,7 @@
           ],
           "range": [
             31,
-            65
+            67
           ],
           "pTop": 0,
           "games": 7,
@@ -14470,7 +14507,7 @@
           ],
           "range": [
             30,
-            62
+            61
           ],
           "pTop": 0,
           "games": 13,
@@ -14524,7 +14561,7 @@
             }
           ],
           "range": [
-            31,
+            32,
             69
           ],
           "pTop": 0,
@@ -14564,8 +14601,8 @@
             }
           ],
           "range": [
-            33,
-            71
+            32,
+            70
           ],
           "pTop": 0,
           "games": 4,
@@ -14604,8 +14641,8 @@
             }
           ],
           "range": [
-            35,
-            73
+            36,
+            72
           ],
           "pTop": 0,
           "games": 5,
@@ -14644,8 +14681,8 @@
             }
           ],
           "range": [
-            34,
-            73
+            36,
+            72
           ],
           "pTop": 0,
           "games": 5,
@@ -14688,7 +14725,7 @@
             }
           ],
           "range": [
-            38,
+            37,
             65
           ],
           "pTop": 0,
@@ -14762,8 +14799,8 @@
             }
           ],
           "range": [
-            37,
-            75
+            35,
+            73
           ],
           "pTop": 0,
           "games": 7,
@@ -14814,7 +14851,7 @@
             }
           ],
           "range": [
-            38,
+            37,
             72
           ],
           "pTop": 0,
@@ -14906,7 +14943,7 @@
           ],
           "range": [
             36,
-            66
+            67
           ],
           "pTop": 0,
           "games": 14,
@@ -15022,8 +15059,8 @@
             }
           ],
           "range": [
-            39,
-            73
+            40,
+            75
           ],
           "pTop": 0,
           "games": 8,
@@ -15075,7 +15112,7 @@
             }
           ],
           "range": [
-            40,
+            39,
             75
           ],
           "pTop": 0,
@@ -15126,8 +15163,8 @@
             }
           ],
           "range": [
-            43,
-            73
+            42,
+            74
           ],
           "pTop": 0,
           "games": 21,
@@ -15198,7 +15235,7 @@
             }
           ],
           "range": [
-            44,
+            42,
             82
           ],
           "pTop": 0,
@@ -15239,7 +15276,7 @@
           ],
           "range": [
             44,
-            82
+            83
           ],
           "pTop": 0,
           "games": 10,
@@ -15290,8 +15327,8 @@
             }
           ],
           "range": [
-            43,
-            75
+            44,
+            76
           ],
           "pTop": 0,
           "games": 13,
@@ -15345,8 +15382,8 @@
             }
           ],
           "range": [
-            45,
-            85
+            44,
+            84
           ],
           "pTop": 0,
           "games": 5,
@@ -15389,8 +15426,8 @@
             }
           ],
           "range": [
-            45,
-            77
+            44,
+            76
           ],
           "pTop": 0,
           "games": 14,
@@ -15456,8 +15493,8 @@
             }
           ],
           "range": [
-            47,
-            77
+            46,
+            79
           ],
           "pTop": 0,
           "games": 16,
@@ -15560,8 +15597,8 @@
             }
           ],
           "range": [
-            51,
-            91
+            49,
+            90
           ],
           "pTop": 0,
           "games": 5,
@@ -15605,8 +15642,8 @@
             }
           ],
           "range": [
-            54,
-            87
+            52,
+            88
           ],
           "pTop": 0,
           "games": 14,
@@ -15661,8 +15698,8 @@
             }
           ],
           "range": [
-            51,
-            89
+            50,
+            91
           ],
           "pTop": 0,
           "games": 5,
@@ -15702,7 +15739,7 @@
           ],
           "range": [
             51,
-            92
+            91
           ],
           "pTop": 0,
           "games": 5,
@@ -15741,8 +15778,8 @@
             }
           ],
           "range": [
-            52,
-            91
+            54,
+            92
           ],
           "pTop": 0,
           "games": 5,
@@ -15785,8 +15822,8 @@
             }
           ],
           "range": [
-            51,
-            85
+            52,
+            86
           ],
           "pTop": 0,
           "games": 13,
@@ -15845,8 +15882,8 @@
             }
           ],
           "range": [
-            57,
-            93
+            58,
+            92
           ],
           "pTop": 0,
           "games": 19,
@@ -15913,7 +15950,7 @@
             }
           ],
           "range": [
-            55,
+            56,
             90
           ],
           "pTop": 0,
@@ -15972,7 +16009,7 @@
             }
           ],
           "range": [
-            58,
+            57,
             94
           ],
           "pTop": 0,
@@ -16023,8 +16060,8 @@
             }
           ],
           "range": [
-            59,
-            92
+            58,
+            94
           ],
           "pTop": 0,
           "games": 15,
@@ -16078,7 +16115,7 @@
             }
           ],
           "range": [
-            61,
+            59,
             100
           ],
           "pTop": 0,
@@ -16122,7 +16159,7 @@
             }
           ],
           "range": [
-            60,
+            59,
             97
           ],
           "pTop": 0,
@@ -16159,7 +16196,7 @@
           "club": "maine-styx",
           "name": "Maine Styx",
           "state": "ME",
-          "rating": 0.08,
+          "rating": 0.07,
           "effect": 0.02,
           "depth": 1,
           "deepest": [
@@ -16169,7 +16206,7 @@
             }
           ],
           "range": [
-            62,
+            65,
             101
           ],
           "pTop": 0,
@@ -16217,8 +16254,8 @@
             }
           ],
           "range": [
-            65,
-            104
+            64,
+            102
           ],
           "pTop": 0,
           "games": 5,
@@ -16257,8 +16294,8 @@
             }
           ],
           "range": [
-            64,
-            104
+            65,
+            103
           ],
           "pTop": 0,
           "games": 5,
@@ -16342,7 +16379,7 @@
           ],
           "range": [
             65,
-            102
+            103
           ],
           "pTop": 0,
           "games": 8,
@@ -16429,7 +16466,7 @@
           ],
           "range": [
             65,
-            104
+            103
           ],
           "pTop": 0,
           "games": 10,
@@ -16517,7 +16554,7 @@
           ],
           "range": [
             68,
-            106
+            107
           ],
           "pTop": 0,
           "games": 4,
@@ -16560,8 +16597,8 @@
             }
           ],
           "range": [
-            70,
-            103
+            69,
+            104
           ],
           "pTop": 0,
           "games": 12,
@@ -16616,7 +16653,7 @@
           ],
           "range": [
             70,
-            106
+            108
           ],
           "pTop": 0,
           "games": 5,
@@ -16655,8 +16692,8 @@
             }
           ],
           "range": [
-            71,
-            108
+            69,
+            107
           ],
           "pTop": 0,
           "games": 5,
@@ -16695,7 +16732,7 @@
             }
           ],
           "range": [
-            69,
+            68,
             110
           ],
           "pTop": 0,
@@ -16779,8 +16816,8 @@
             }
           ],
           "range": [
-            70,
-            106
+            71,
+            105
           ],
           "pTop": 0,
           "games": 10,
@@ -16827,7 +16864,7 @@
           ],
           "range": [
             72,
-            109
+            110
           ],
           "pTop": 0,
           "games": 5,
@@ -16946,7 +16983,7 @@
             }
           ],
           "range": [
-            76,
+            75,
             113
           ],
           "pTop": 0,
@@ -16986,8 +17023,8 @@
             }
           ],
           "range": [
-            78,
-            113
+            76,
+            112
           ],
           "pTop": 0,
           "games": 5,
@@ -17026,8 +17063,8 @@
             }
           ],
           "range": [
-            80,
-            114
+            81,
+            115
           ],
           "pTop": 0,
           "games": 5,
@@ -17066,8 +17103,8 @@
             }
           ],
           "range": [
-            78,
-            114
+            81,
+            115
           ],
           "pTop": 0,
           "games": 5,
@@ -17106,8 +17143,8 @@
             }
           ],
           "range": [
-            80,
-            114
+            81,
+            115
           ],
           "pTop": 0,
           "games": 5,
@@ -17186,8 +17223,8 @@
             }
           ],
           "range": [
-            84,
-            115
+            83,
+            116
           ],
           "pTop": 0,
           "games": 4,
@@ -17230,7 +17267,7 @@
             }
           ],
           "range": [
-            86,
+            87,
             114
           ],
           "pTop": 0,
@@ -17286,8 +17323,8 @@
             }
           ],
           "range": [
-            84,
-            116
+            83,
+            117
           ],
           "pTop": 0,
           "games": 5,
@@ -17330,7 +17367,7 @@
             }
           ],
           "range": [
-            85,
+            84,
             114
           ],
           "pTop": 0,
@@ -17386,7 +17423,7 @@
             }
           ],
           "range": [
-            86,
+            85,
             117
           ],
           "pTop": 0,
@@ -17430,8 +17467,8 @@
             }
           ],
           "range": [
-            88,
-            117
+            89,
+            116
           ],
           "pTop": 0,
           "games": 9,
@@ -17481,7 +17518,7 @@
             }
           ],
           "range": [
-            91,
+            90,
             117
           ],
           "pTop": 0,
@@ -17579,7 +17616,7 @@
             }
           ],
           "range": [
-            89,
+            88,
             118
           ],
           "pTop": 0,
@@ -17619,8 +17656,8 @@
             }
           ],
           "range": [
-            92,
-            119
+            93,
+            118
           ],
           "pTop": 0,
           "games": 4,
@@ -17660,7 +17697,7 @@
           ],
           "range": [
             92,
-            119
+            118
           ],
           "pTop": 0,
           "games": 7,
@@ -17707,8 +17744,8 @@
             }
           ],
           "range": [
-            94,
-            120
+            92,
+            119
           ],
           "pTop": 0,
           "games": 5,
@@ -17747,7 +17784,7 @@
             }
           ],
           "range": [
-            96,
+            93,
             120
           ],
           "pTop": 0,
@@ -17827,7 +17864,7 @@
             }
           ],
           "range": [
-            97,
+            99,
             120
           ],
           "pTop": 0,
@@ -17907,7 +17944,7 @@
             }
           ],
           "range": [
-            102,
+            98,
             121
           ],
           "pTop": 0,

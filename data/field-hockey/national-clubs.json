@@ -543,6 +543,36 @@
       ]
     },
     {
+      "slug": "billerica",
+      "name": "Billerica Youth Field Hockey",
+      "state": "MA",
+      "match": [
+        "billerica"
+      ],
+      "note": "Its tournament teams are Billerica Blaze (the owner, 2026-12-28, and its own site).",
+      "region": "Billerica, Mass.",
+      "website": "https://www.billericafieldhockey.com/",
+      "description": "Youth club with Classic and Elite teams in a league, and Blaze teams that play tournaments in Massachusetts and New Hampshire.",
+      "evidence": [
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "we proudly expand to eight Classic teams, two Elite teams, and three Blaze Tournament Teams for 2026–2027!"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "we’re proud to continue competing in the Baystate Field Hockey League"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "advocate for the development of a Billerica High School field hockey program"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/new-page",
+          "quote": "Blaze teams will practice twice a month on Sunday evenings at Tyngsborough Sports Center and compete in approximately 3–5 tournaments throughout Massachusetts and New Hampshire during the season."
+        }
+      ]
+    },
+    {
       "slug": "bison",
       "name": "Bison Field Hockey Club",
       "state": "PA",
@@ -8448,14 +8478,6 @@
         "santa-jam-2026"
       ],
       "note": "Santa Jam 2026 Open U16/U19 (7v7): as \"Eagles U14\"."
-    },
-    {
-      "name": "Billerica Blaze U14",
-      "club": null,
-      "events": [
-        "santa-jam-2026"
-      ],
-      "note": "Santa Jam 2026 U-14 (7v7): seen at no other event here, and no page we read says whose."
     },
     {
       "name": "Londonderry",
