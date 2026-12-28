@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { eligibleItems } from '../../../../src/ingest/crosscheck/backfill/eligible';
 import { type BackfillInput } from '../../../../src/ingest/crosscheck/backfill/types';
 import { unknownFixtureMoves } from '../../../../src/ingest/crosscheck/backfill/fixture-moves';
+import { jvSlotsOf } from '../../../../src/domain/levels/jv-official';
 import { game } from '../../../support/game-builder';
 import { applyBackfill } from '../../../support/checked-decisions';
 import { AT, GRE_AT_CAT, HOL_AT_GRE, TODAY, fixture, input, previousWith, sb } from './rows';
@@ -58,6 +59,17 @@ describe('backfill rule 2: an official fixture MaxPreps has no contest for', () 
         note: g.provenance.backfill?.note,
       },
     ]);
+  });
+
+  it('keeps the fixture’s JV slot on the new game, so the league’s JV schedule still holds it', () => {
+    const f = { ...GRE_AT_CAT, jv: { dateKey: '2026-09-03', time: '14:30' } };
+    const res = applyBackfill(input({ unmatched: [f], sblive: [sb('2026-09-04', ['greenfield', 0], ['santa-catalina', 1])] }));
+    expect(res.unmatched).toEqual([]);
+    expect(res.games[0].official?.jv).toEqual(f.jv);
+    expect(jvSlotsOf(res.games, res.unmatched)).toEqual([{ ...jvSlotsOf([], [f])[0], playedOn: '2026-09-04' }]);
+    // A fixture with no JV slot gives none.
+    const plain = applyBackfill(input({ unmatched: [GRE_AT_CAT], sblive: [sb('2026-09-04', ['greenfield', 0], ['santa-catalina', 1])] }));
+    expect(plain.games[0].official).not.toHaveProperty('jv');
   });
 
   it('accepts ±1 day (pass "rescheduled", si.com’s date) and refuses ±2', () => {
