@@ -3715,7 +3715,7 @@
       "match": [
         "metrowest storm"
       ],
-      "note": "Seen only at the 2024 Arctic Bash (\"Metrowest Storm U16\"). No page says whether a bare \"Storm\" is its.",
+      "note": "\"Metrowest Storm U16\" at the 2024 Arctic Bash; \"Storm\" and an age at the 2026 Northeast Regional Cup and Santa Jam and the 2027 Winter Escape (the owner, 2026-12-28). A \"Storm\" with no age is not known to be its.",
       "region": "Medway, Mass.",
       "website": "https://www.sluggers-academy.com/page/show/6500464-metrowest-storm-field-hockey-club",
       "description": "Massachusetts club of Sluggers Academy, founded in 2018, with several teams in each age group from 10U to 19U.",
@@ -8333,21 +8333,21 @@
     },
     {
       "name": "Storm U14",
-      "club": null,
+      "club": "metrowest-storm",
       "events": [
         "regional-cup-northeast-2026",
         "santa-jam-2026"
       ],
-      "note": "Northeast Regional Cup 2026 U-14: as \"Storm\"; no page says whose. Santa Jam 2026 U-14 (7v7): the same."
+      "note": "Northeast Regional Cup and Santa Jam 2026 U-14 (both 7v7): MetroWest Storm's, the owner's word (2026-12-28), from the club's own Instagram posts of both."
     },
     {
       "name": "Storm U19",
-      "club": null,
+      "club": "metrowest-storm",
       "events": [
         "new-england-college-classic-2026",
         "regional-cup-northeast-2026"
       ],
-      "note": "New England College Classic and Northeast Regional Cup 2026 U-19: as \"Storm\"; MetroWest Storm (Mass.) and ST Storm (N.Y.) are both near, and no page says whose."
+      "note": "Northeast Regional Cup 2026 U-19: MetroWest Storm was there, the owner's word (2026-12-28), from the club's own Instagram post. New England College Classic 2026 U-19: taken to be the same, no page saying so: the same name at the same organizer's event two months before, in Epping, N.H."
     },
     {
       "name": "Stampede U16",
@@ -9023,6 +9023,7 @@
         "long-island",
         "louisville-magic",
         "maine-styx",
+        "metrowest-storm",
         "mid-jersey-knights",
         "myto",
         "new-england-stars",
@@ -9086,7 +9087,7 @@
         },
         {
           "name": "Storm U14",
-          "club": null
+          "club": "metrowest-storm"
         },
         {
           "name": "Storm/LIFT",

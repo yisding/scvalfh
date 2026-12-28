@@ -141,9 +141,10 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(tieTeam(raw, 'SI Huskies', 'nitq')).toEqual({ club: 'strong-island', via: 'team' });
     expect(tieTeam(raw, 'Surge Orange', 'nitq')).toEqual({ club: 'electric-surge', via: 'team' });
     // Two New York clubs are Stampedes; USA Field Hockey's assignments send only Williamsville's to these qualifiers
-    // (§64.1). Many clubs name a team Storm, and nothing says whose this one is.
+    // (§64.1). Many clubs name a team Storm: the U-14 one is MetroWest's, the owner's word (§76.11), and whose half of Storm/LIFT is no page says.
     expect(tieTeam(raw, 'Stampede U19 Black', 'nitq')).toEqual({ club: 'williamsville-stampede', via: 'team' });
-    expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: null, via: 'team' });
+    expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: 'metrowest-storm', via: 'team' });
+    expect(tieTeam(raw, 'Storm/LIFT', 'winterescape')).toEqual({ club: null, via: 'team' });
     expect(tieTeam(raw, 'Williamsville Stampede U16 Black', 'nitq').club).toBe('williamsville-stampede');
     // Elite H is USA Field Hockey's New York member club, not CT Elite, whose region and website it once had. Its own site
     // was found on 2026-12-25 (DATA-SOURCES §1.16o).

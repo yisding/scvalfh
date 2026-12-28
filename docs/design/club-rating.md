@@ -2083,8 +2083,12 @@ The two whose forecasts were frozen (§72.3) are captured, and the Santa Jam, wh
 - **Howard County's Resolution Rumble**: 41 games, U-14, U-16 and U-19, 19 teams. Its U-12 and adult divisions are left out.
 - **The Santa Jam**, Hampton, N.H.: 32 games, 10 teams at U-14 and 6 in an open U-16/U-19 division. Its organizer's page says both are 7v7, so they are
   `small` (§70.2), and the open one is the first that is both. STYX, Pine Tree Premier and Premier were in the registry; Billerica Youth
-  Field Hockey is new to it, since the owner said (2026-12-28) that Billerica Blaze are its tournament teams, and its site says the same. The other seven are named for a town
-  or a school, or are names no page we read ties to a club ("Storm", "Eagles"): rated as teams of their own, and never ranked.
+  Field Hockey is new to it, since the owner said (2026-12-28) that Billerica Blaze are its tournament teams, and its site says the same. "Storm U14" is
+  MetroWest Storm, there, at the 2026 Northeast Regional Cup and at the 2027 Winter Escape (the owner, 2026-12-28, from the club's posts). So is the Regional Cup's "Storm U19",
+  and by its name the New England College Classic's, which no page says. That gives the club places last season: 115th overall, 100th at U-14, 119th at U-19. Still untied: the
+  "Storm" with no age of three Winter Escapes and the 2025 Brighton qualifier (one tie would claim all four), the National Indoor Festival's three "STORM", and the 2027
+  Winter Escape's "Storm/LIFT". The other six are named for a town
+  or a school, or are names no page we read ties to a club ("Eagles"): rated as teams of their own, and never ranked.
 
 **The first games forecast before they were played.** All 104 frozen forecasts of the two were played, and 97 had a winner:
 
@@ -2101,7 +2105,7 @@ by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§7
 **What moved.** WC Eagles go from 9th to 1st at U-19, where they had played one showcase, and stay 1st at U-14, U-16 and overall. Relentless go from 11th to
 4th at U-16, on two teams that met in the Rumble's final, and from 27th to 12th overall; Warhawks from 19th to 9th overall; UPRISE from 14th to 8th.
 Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, lifts STYX from 50th
-to 42nd there, and brings in Billerica, 72nd; it changes no top ten.
+to 42nd there, and brings in MetroWest Storm, 65th, and Billerica, 73rd; it changes no top ten.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

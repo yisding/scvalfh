@@ -705,7 +705,7 @@ names. Eleven are now clubs of the registry, 86 in the event's list, and 18 of t
   **Live Oak Field Hockey** (Livingston and Oakland counties, Mich.; its own domain answers 404, so its website is
   its Facebook page and its description is from a local listing). Live Oak is the least sure: no page names the
   showcase, and it rests on there being one club of the name. "High Voltage/Live Oak U16" stays High Voltage's.
-- **Left with no club (five teams, `teams` entries tied to none):** "YOLO TEAM 1" and "YOLO TEAM 2", the organizer's
+- **Left with no club (five teams, `teams` entries tied to none; four since 2026-12-28, when the owner said MetroWest Storm would be there and its U-14 was tied):** "YOLO TEAM 1" and "YOLO TEAM 2", the organizer's
   house teams for players with no club (Performance Sport Events: "YOLO Sportswear Sponsor of the 2027 Winter Escape
   House Teams!"); "Storm U14" and "Storm/LIFT" (ST Storm, Horizon Storm, Storm Chasers and MetroWest Storm all use the
   word; LIFT is probably LIFT Field Hockey of Wisconsin, and the Storm half is unknown); and "Ambush", as before

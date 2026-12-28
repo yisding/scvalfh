@@ -197,7 +197,9 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Tsunami')).toBe('norlanco-stix');
     expect(of('Typhoon')).toBe('norlanco-stix');
     expect(of('Stampede U19 Black')).toBe('williamsville-stampede');
-    expect(of('Storm')).toBeNull();
+    // New England's Storm is MetroWest's (the owner, 2026-12-28); a bare name, or the National Indoor Festival's, is not known to be.
+    for (const storm of ['Storm U14', 'Storm U19']) expect(of(storm), storm).toBe('metrowest-storm');
+    for (const storm of ['Storm', 'STORM U14', 'STORM U16', 'STORM U19']) expect(of(storm), storm).toBeNull();
     // Names USA Field Hockey's older rankings settle, and a club under its old name (§69.3).
     for (const styx of ['STYX', 'STYX 16', 'STYX u19', 'STYX Green']) expect(of(styx), styx).toBe('maine-styx');
     expect(of('High Styx U16')).toBe('high-styx');
