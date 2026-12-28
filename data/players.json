@@ -42,7 +42,7 @@
     "nameOnly": 1834,
     "observations": 37559,
     "players": 18215,
-    "review": 108,
+    "review": 107,
     "stintConflicts": 257,
     "stints": 21438,
     "withCareer": 11087
@@ -54816,6 +54816,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 10,
           "height": null,
           "jersey": "4",
@@ -514701,7 +514702,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p75555e8ca0",
@@ -514726,7 +514727,7 @@
         {
           "captain": true,
           "conflicts": [],
-          "grade": 11,
+          "grade": 12,
           "height": null,
           "jersey": "13",
           "level": "jv",
@@ -514735,7 +514736,7 @@
             {
               "athleteId": "e7f0bfec-7780-4a8e-8d6a-3d48c7cc05dd",
               "captain": true,
-              "grade": 11,
+              "grade": 12,
               "jersey": "13",
               "lastName": "Duenas",
               "name": "Dayanara Duenas",
@@ -854098,6 +854099,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 10,
           "height": null,
           "jersey": "0",
@@ -854365,14 +854367,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "14",
+          "jersey": "4",
           "level": "varsity",
           "name": "Joselyn Lopez",
           "observations": [
             {
               "athleteId": "10f3ffc7-933b-4d5c-93e5-f236f6f8862f",
               "grade": 10,
-              "jersey": "14",
+              "jersey": "4",
               "lastName": "Lopez",
               "name": "Joselyn Lopez",
               "positions": [
@@ -1097173,22 +1097175,6 @@
       ],
       "sport": "soccer",
       "team": "lincoln-sf"
-    },
-    {
-      "kind": "same-name-two-careers",
-      "names": [
-        "Darsy Morales"
-      ],
-      "note": "MaxPreps careers 0q7jd2o2eq933 and q2gd4e5qetfdd are listed under one name on this team, but their class years are 2 apart: kept as two players.",
-      "players": [
-        "p0cb777e666",
-        "p123ef3267b"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "seaside"
     },
     {
       "kind": "same-name-two-careers",
