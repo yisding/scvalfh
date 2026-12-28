@@ -994,7 +994,7 @@ describe('earlierMeeting (src/site/features/teams/next-card.ts)', () => {
 });
 
 describe('"Who we haven’t beaten" official-only fixtures (src/site/features/teams/team-view.ts buildUnbeaten)', () => {
-  it('counts only past-dated fixtures as unreported, and carries the next future one as a date', () => {
+  it('counts only past meetings with no result as unreported, and carries the next future one as a date', () => {
     for (const team of data.getTeams()) {
       const v = view.buildTeamPageView(team.slug);
       if (!v) continue;
@@ -1003,7 +1003,8 @@ describe('"Who we haven’t beaten" official-only fixtures (src/site/features/te
         const theirs = fixtures.filter((f) => f.awaySlug === o.slug || f.homeSlug === o.slug);
         const past = theirs.filter((f) => f.dateKey < v.today);
         const ahead = theirs.filter((f) => f.dateKey >= v.today).map((f) => f.dateKey).sort();
-        expect(o.unreportedFixtures, `src/site/features/teams/team-view.ts ${team.slug} v ${o.slug}`).toBe(past.length);
+        const unscored = v.leagueLog.filter((g) => g.status === 'score-pending' && (g.home.slug === o.slug || g.away.slug === o.slug));
+        expect(o.unreported, `src/site/features/teams/team-view.ts ${team.slug} v ${o.slug}`).toBe(past.length + unscored.length);
         expect(o.nextFixtureDate, `src/site/features/teams/team-view.ts ${team.slug} v ${o.slug}`).toBe(ahead[0] ?? null);
       }
     }
@@ -1033,7 +1034,7 @@ describe('"Who we haven’t beaten" official-only fixtures (src/site/features/te
         played: 1,
         remaining: 0,
         nextDate: null,
-        unreportedFixtures: 0,
+        unreported: 0,
         nextFixtureDate: null,
         ...extra,
       };
@@ -1053,15 +1054,19 @@ describe('"Who we haven’t beaten" official-only fixtures (src/site/features/te
 
     // One past and one future: the future date leads, and since no row then reads "unreported",
     // there is no footnote explaining the word.
-    const mixed = render([opponent(others[0].slug, { nextFixtureDate: '2026-10-14', unreportedFixtures: 1 })]);
+    const mixed = render([opponent(others[0].slug, { nextFixtureDate: '2026-10-14', unreported: 1 })]);
     expect(textOf(mixed), 'src/site/features/teams/TeamUnbeaten.tsx mixed').toContain('next Oct 14');
     expect(mixed, 'src/site/features/teams/TeamUnbeaten.tsx mixed footnote').not.toContain('An “unreported” meeting');
 
     // Past only: "N unreported" and the footnote.
-    const past = render([opponent(others[0].slug, { unreportedFixtures: 2 })]);
+    const past = render([opponent(others[0].slug, { unreported: 2 })]);
     expect(textOf(past), 'src/site/features/teams/TeamUnbeaten.tsx past').toContain('2 unreported');
     expect(past, 'src/site/features/teams/TeamUnbeaten.tsx past sentence').toContain(
-      `2 scheduled per ${short} with no result reported`,
+      '2 past meetings with no result reported',
     );
+    // With no result between them, a past meeting is never also called "not played yet".
+    const unmet = { record: { w: 0, l: 0, t: 0 }, played: 0 };
+    expect(render([opponent(others[0].slug, { ...unmet, unreported: 1 })])).toContain(' 1 unreported, 1 past meeting with no result reported"');
+    expect(render([opponent(others[0].slug, { ...unmet, nextFixtureDate: '2026-10-14' })])).toContain('not played yet');
   });
 });

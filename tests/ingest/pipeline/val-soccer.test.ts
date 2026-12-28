@@ -87,6 +87,11 @@ describe('the VAL pipeline, offline from the corpus', () => {
     // The league's page says only that there is no score: whether the game was played is not known.
     expect(gameDescription(model)).toMatch(/\. No score reported yet\.$/);
     expect(buildStandingsPageView('val').views[0].footnotes[0]).toBe('5 past league games have no score yet, so they aren’t counted anywhere above.');
+    // On a team's page the meeting is unreported, not one still to play.
+    const { buildTeamPageView } = await import('../../../src/site/features/teams/team-view');
+    const meetings = buildTeamPageView('graham')!.unbeaten;
+    expect(meetings.find((o) => o.slug === 'hyde')).toMatchObject({ played: 0, remaining: 0, unreported: 1, nextDate: null });
+    expect(meetings.find((o) => o.slug === 'cupertino-ms')).toMatchObject({ played: 0, remaining: 1, unreported: 0, nextDate: '2026-12-16' });
   }, 120_000);
 
   it('draws the semifinals from the quarterfinals they follow, not by reseeding', async () => {
