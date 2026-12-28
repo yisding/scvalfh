@@ -6,7 +6,7 @@
  * (tests/fixtures/maxpreps/rosters-from-captures.json), never to what the committed file holds today.
  */
 
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -248,6 +248,26 @@ describe('scripts/refresh/fetch-rosters.ts --leagues, and failures scoped to a t
     expect(built.teams).toHaveLength(ROSTER_TEAM_COUNT);
     for (const team of TEAMS.filter((t) => t.league !== 'scval')) {
       expect(built.teams.find((t) => t.slug === team.slug)!.status, team.slug).toBe('pending');
+    }
+  });
+
+  it('--in-season reads nothing outside the season window, and exits 3; a read by hand has no window', () => {
+    const out = tmpOut();
+    // The window's last day is Nov 28, Pacific: 05:00 UTC on the 29th is on it, on the 30th past it.
+    for (const level of ['varsity', 'jv']) {
+      const closed = fetchRosters(out, '--leagues', 'scval', '--level', level, '--in-season', '--fetched-at', '2026-11-30T05:00:00.000Z');
+      expect(closed.status, closed.output).toBe(3);
+      expect(closed.stdout, level).toContain('out of season: 2026-11-29 is outside');
+      expect(existsSync(out), level).toBe(false);
+    }
+    for (const read of [
+      ['--in-season', '--fetched-at', '2026-11-29T05:00:00.000Z'],
+      ['--fetched-at', '2026-11-30T05:00:00.000Z'],
+    ]) {
+      const { status, output } = fetchRosters(out, '--leagues', 'scval', ...read);
+      expect(status, output).toBe(0);
+      expect(existsSync(out), read.join(' ')).toBe(true);
+      rmSync(out);
     }
   });
 

@@ -72,7 +72,8 @@ each run then reads up to 300 stored ones of an older version again, varsity and
 own time limits, and nothing once they are all read.
 
 **The window.** Each script reads its season's window (src/ingest/pipeline/steps/window-step.ts, from the league configs)
-and writes nothing outside it. Field hockey's workflow also has a `window` job that decides before anything is checked
+and writes nothing outside it; `fetch-rosters` does so for a scheduled run (`--in-season`), since a person may read
+rosters on any day. Field hockey's workflow also has a `window` job that decides before anything is checked
 out; its dates repeat the config's, and tests/operations/workflows/update-data.test.ts holds them to it. The window is
 Pacific and the cron UTC, which is 7 or 8 hours ahead: an evening run falls on the next UTC day, so a window that ends on
 the last day of a month needs the next month in an evening run's cron.

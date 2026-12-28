@@ -13,6 +13,8 @@
  *                                            a freshman page answered 404 as <slug>.404, its URL inside)
  *   pnpm fetch-rosters --out <path>          write somewhere else
  *   pnpm fetch-rosters --dry-run             parse and report, write nothing (captures included)
+ *   pnpm fetch-rosters --in-season           outside the season window, read nothing and exit 3 (the scheduled runs; a person
+ *                                            may read rosters on any day)
  *   pnpm fetch-rosters --fetched-at <iso>    pin the stamp (reproducible fixture builds)
  *
  * A failure is one team's (scripts/lib/team-sweep.ts): it keeps its previous rows, or is an `error` when there are none, and
@@ -49,6 +51,9 @@ import {
   type Rosters,
   type TeamRoster,
 } from '../../src/domain/players/roster-capture-schema';
+import { localDateKey, monthDay } from '../../src/core/dates';
+import { inSeasonWindow } from '../../src/ingest/pipeline/steps/window-step';
+import { seasonWindowBounds } from '../../src/catalog/leagues/league-rules';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { FRESHMAN_SPORT_SEASON_ID, JV_SPORT_SEASON_ID, SEASON_YEAR, SPORT_SEASON_ID } from '../../src/catalog/sports/current-season';
 import { TEAMS } from '../../src/catalog/teams/teams';
@@ -61,6 +66,9 @@ import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 import { DATA_DIR } from '../../src/catalog/sports/current';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
 
+/** The exit code of a run the window stopped: 0 says that every page was read (update-data-sport.yml "Fetch rosters"). */
+const OUT_OF_SEASON = 3;
+
 type Level = 'varsity' | 'jv' | 'freshman';
 
 interface Args {
@@ -70,6 +78,7 @@ interface Args {
   leagues: LeagueId[] | null;
   out: string;
   dryRun: boolean;
+  inSeason: boolean;
   fetchedAt: string | null;
 }
 
@@ -80,6 +89,7 @@ const FLAGS: FlagTable<Args> = {
   '--leagues': { to: 'leagues', read: parseLeaguesFlag },
   '--out': { to: 'out', read: asPath },
   '--dry-run': { to: 'dryRun', is: true },
+  '--in-season': { to: 'inSeason', is: true },
   '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
 };
 
@@ -89,7 +99,7 @@ function asLevel(level: string): Level {
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const defaults: Args = { level: 'varsity', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, fetchedAt: null };
+  const defaults: Args = { level: 'varsity', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, inSeason: false, fetchedAt: null };
   const args = readFlags(argv, defaults, FLAGS);
   if (args.fixtures && args.capture) throw new Error('--capture records live pages; it cannot be combined with --fixtures');
   if (!args.out) args.out = path.join(process.cwd(), DATA_DIR, LEVELS[args.level].file);
@@ -252,6 +262,15 @@ export async function main(argv: readonly string[]): Promise<number> {
     return 0;
   }
   const fetchedAt = args.fetchedAt ?? new Date().toISOString();
+  const today = localDateKey(fetchedAt);
+  if (args.inSeason && !inSeasonWindow(today)) {
+    const { start, end } = seasonWindowBounds();
+    console.log(
+      `out of season: ${today} is outside ${monthDay(start)} – ${monthDay(end)} Pacific. ` +
+        'Nothing fetched, nothing written. Re-run without --in-season to override.',
+    );
+    return OUT_OF_SEASON;
+  }
   const loaded = loadPreviousOrFail(args.out, readPrevious, 'Nothing written: fix or remove it, then re-run.');
   if (!loaded.ok) return 1;
   const previous = loaded.previous;
