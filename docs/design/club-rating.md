@@ -2104,7 +2104,7 @@ by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§7
 Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, lifts STYX from 50th
 to 42nd there, and brings in MetroWest Storm, 66th, and Billerica, 73rd; it changes no top ten.
 
-### 76.12 MetroWest Storm, and a name one club's at one event alone (2026-12-28)
+### 76.12 MetroWest Storm, and a name one club's at some events alone (2026-12-28)
 
 Many clubs name a team Storm, so the name was tied to none. The owner knows this one's events from the club's own posts, and one page says another:
 
@@ -2113,12 +2113,12 @@ Many clubs name a team Storm, so the name was tied to none. The owner knows this
 | Storm U14 | 2026 Northeast Regional Cup, 2026 Santa Jam, 2027 Winter Escape | the owner |
 | Storm U19 | 2026 Northeast Regional Cup | the owner |
 | Storm U19 | 2026 New England College Classic | its name alone, at the same organizer's event two months before |
-| Storm | 2026 Winter Escape | the owner |
+| Storm | 2024, 2025 and 2026 Winter Escapes | the owner |
 | Storm/LIFT | 2027 Winter Escape | LIFT Field Hockey (Milwaukee): "We will combine with Metrowest Storm … to form a full field team" |
 
-- **A tie at one event.** A `teams` entry ties a name at every event, and "Storm" is also a team at the 2025 qualifier in Brighton, Mich., that nobody knows. `clubAt` in
+- **A tie at some events.** A `teams` entry ties a name at every event, and "Storm" is also a team at the 2025 qualifier in Brighton, Mich., that nobody knows. `clubAt` in
   `national-clubs.json` gives a name's club at one rated event; the rating and the club pages read a team with its event. Its key must be one of the entry's `events`.
-- **Still untied**: "Storm" at Brighton and at the 2024 and 2025 Winter Escapes, and the National Indoor Festival's three "STORM".
+- **Still untied**: "Storm" at Brighton, and the National Indoor Festival's three "STORM".
 - **What it moved.** The club has places last season: 118th overall, 105th at U-14, 124th at U-19. Its 2026-27 place is §76.11's. No other club's place this season moves by
   more than one.
 

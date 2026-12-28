@@ -154,9 +154,9 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(eliteH.website).toBe('https://elitehfieldhockey.com/');
   });
 
-  it('ties a name at one rated event alone where the registry says so, and nowhere else (DESIGN §76.12)', () => {
-    expect(tieArchivedTeam(raw, 'Storm', 'winter-escape-2026')).toEqual({ club: 'metrowest-storm', via: 'team' });
-    for (const edition of ['winter-escape-2024', 'winter-escape-2025', 'nitq-brighton-2025']) expect(tieArchivedTeam(raw, 'Storm', edition), edition).toEqual({ club: null, via: 'team' });
+  it('ties a name at some rated events alone where the registry says so, and nowhere else (DESIGN §76.12)', () => {
+    for (const edition of ['winter-escape-2024', 'winter-escape-2025', 'winter-escape-2026']) expect(tieArchivedTeam(raw, 'Storm', edition), edition).toEqual({ club: 'metrowest-storm', via: 'team' });
+    expect(tieArchivedTeam(raw, 'Storm', 'nitq-brighton-2025')).toEqual({ club: null, via: 'team' });
     expect(tieTeam(raw, 'Storm').club).toBeNull();
     // A name with nothing of its own at the event is tied as everywhere.
     expect(tieArchivedTeam(raw, 'Rocky Mountain FHC U14', 'winter-escape-2026')).toEqual(tieTeam(raw, 'Rocky Mountain FHC U14'));

@@ -3716,7 +3716,7 @@
         "metrowest storm",
         "storm/lift"
       ],
-      "note": "\"Metrowest Storm U16\" at the 2024 Arctic Bash; \"Storm\" and an age at the 2026 Northeast Regional Cup and Santa Jam and the 2027 Winter Escape, and \"Storm\" at the 2026 one (the owner, 2026-12-28). \"Storm/LIFT\" at the 2027 one is its team with LIFT Field Hockey of Milwaukee, as LIFT's page says.",
+      "note": "\"Metrowest Storm U16\" at the 2024 Arctic Bash; \"Storm\" and an age at the 2026 Northeast Regional Cup and Santa Jam and the 2027 Winter Escape, and \"Storm\" at the 2024, 2025 and 2026 ones (the owner, 2026-12-28). \"Storm/LIFT\" at the 2027 one is its team with LIFT Field Hockey of Milwaukee, as LIFT's page says.",
       "region": "Medway, Mass.",
       "website": "https://www.sluggers-academy.com/page/show/6500464-metrowest-storm-field-hockey-club",
       "description": "Massachusetts club of Sluggers Academy, founded in 2018, with several teams in each age group from 10U to 19U.",
@@ -7397,9 +7397,11 @@
         "winter-escape-2024"
       ],
       "clubAt": {
+        "winter-escape-2024": "metrowest-storm",
+        "winter-escape-2025": "metrowest-storm",
         "winter-escape-2026": "metrowest-storm"
       },
-      "note": "Winter Escape 2026: MetroWest Storm's, the owner's word (2026-12-28), from the club's own Instagram post. No page says whose elsewhere: Cleveland is the club one team short at Brighton’s 2025 U-16 qualifier, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out. Winter Escape 2024 and 2025: likely MetroWest's too, not known."
+      "note": "Winter Escape 2024, 2025 and 2026: MetroWest Storm's, the owner's word (2026-12-28; 2026's from the club's own Instagram post). No page says whose at Brighton’s 2025 qualifier: Cleveland is the club one team short at U-16, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out."
     },
     {
       "name": "Surge Orange",
