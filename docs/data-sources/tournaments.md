@@ -953,8 +953,8 @@ For `/rankings` (DESIGN §78.6, §78.7, §79), read and drawn 2026-12-25. No scr
   and Rye FHA are the middle of the city on land, and each entry's note says so.
 - **Coordinates of Canadian towns**: Natural Resources Canada's Canadian Geographical Names, asked by name (https://geogratis.gc.ca/services/geoname/en/geonames,
   2026-12-25): the point it gives the city or municipality. Open Government Licence – Canada, whose words and link are on the About page (docs/legal.md).
-- **Where a club is** (`data/field-hockey/club-places.json`, 202 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
-  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 8 on the owner's word (GoA Reds' Halton and Peel, Ontario, the latest), and most of the others on the club's own site.
+- **Where a club is** (`data/field-hockey/club-places.json`, 210 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
+  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 10 on the owner's word (PA Accelerated's Newville, Pa., and Rapid Fire Elite's Clifton, N.J., the latest), and most of the others on the club's own site.
 - **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
 - **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer, or for Canada from the Geographical Names; add the row with the page's words. `tests/data/club-places-file.test.ts`
   says what is missing, and that the spot is in the club's state.

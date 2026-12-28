@@ -133,6 +133,7 @@
     {"slug":"omega","place":"Flemington, N.J.","lonlat":[-74.8599,40.5086],"precision":"town","source":{"url":"https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/","quote":"All practices are held at Nex Level Sports, Flemington"}},
     {"slug":"oranje","place":"Millsboro, Del.","lonlat":[-75.3096,38.5887],"precision":"town","source":{"url":"https://www.gottaloveitoranje.com/","quote":"Address Millsboro, de, 19966"},"note":"The registry has the state alone."},
     {"slug":"owego","place":"Owego, N.Y.","lonlat":[-76.2622,42.1046],"precision":"town","source":{"owner":"2026-12-25"},"note":"The owner’s word that it is in the town of its name: no page read says so."},
+    {"slug":"pa-accelerated","place":"Newville, Pa.","lonlat":[-77.4018,40.1699],"precision":"town","source":{"owner":"2026-12-28","link":"https://www.paacceleratedathletics.com/indoor-season-2026-27.html"},"note":"The owner’s word that it trains there, with the club’s own page, which was not read: its site refuses programs."},
     {"slug":"pa-power","place":"Selinsgrove, Pa.","lonlat":[-76.8654,40.8001],"precision":"town","source":{"url":"https://maxfh.longstreth.com/clubdirectory/","quote":"PA Power | Selinsgrove"}},
     {"slug":"pa-revolution","place":"Elizabethtown, Pa.","lonlat":[-76.5987,40.1533],"precision":"town","source":{"url":"https://www.carlisleschools.org/athletics/team_websites/field_hockey/field_hockey_resources","quote":"PA Revolution Club out of Elizabethtown, PA"}},
     {"slug":"pa-united","place":"Annville, Pa.","lonlat":[-76.5077,40.3325],"precision":"town","source":{"url":"https://www.paunitedfh.com/winter","quote":"Annville, PA 17003)."}},
@@ -154,6 +155,7 @@
     {"slug":"princeton-fhc","place":"Princeton, N.J.","lonlat":[-74.6667,40.3582],"precision":"town","source":{"url":"https://www.princetonfhc.com/contact","quote":"Princeton, NJ 08540"}},
     {"slug":"raiders","place":"Flanders, N.J.","lonlat":[-74.7107,40.8432],"precision":"town","source":{"url":"https://raidersfieldhockey.com/practice-locations/","quote":"Mount Olive High School: 18 Corey Road Flanders, NJ 07836"}},
     {"slug":"ram","place":"South central Pennsylvania","lonlat":[-77.0857,39.7455],"precision":"area","source":{"url":"https://www.ramfieldhockey.com/contact-us.html","quote":"Littlestown, PA 17340"},"note":"The spot is Littlestown, the address on the quoted page."},
+    {"slug":"rapid-fire-elite","place":"Clifton and other towns, N.J.","lonlat":[-74.1604,40.8621],"precision":"area","source":{"owner":"2026-12-28","link":"https://www.rapidfireelite.com/page/show/4783843-training-locations"},"note":"The owner’s word that it trains there, with the club’s own page, which was not read: its robots.txt turns AI agents away. The spot is Clifton, the one town the owner named."},
     {"slug":"recon","place":"Harford County, Md.","lonlat":[-76.3463,39.5349],"precision":"area","source":{"url":"https://www.facebook.com/reconfieldhockey/","quote":"RECON Field Hockey is located in Harford County"},"note":"The spot is Bel Air, the county seat."},
     {"slug":"red-knots","place":"South Jersey","lonlat":[-74.493,39.4236],"precision":"area","source":{"url":"https://www.localgymsandfitness.com/US/Absecon/397838513408970/Red-Knots-Field-Hockey-Club","quote":"We particularly focus on athletes in Cape May and Atlantic Counties"},"note":"The spot is Absecon, in Atlantic County, which the same listing prints: a copied listing, not the club’s own page."},
     {"slug":"relentless","place":"Richmond, Va.","lonlat":[-77.476,37.5314],"precision":"town","source":{"url":"https://www.relentlessfieldhockey.com","quote":"Based in Richmond, Virginia, Relentless Field Hockey Club is dedicated to sparking a love for the game in every athlete."}},
@@ -216,8 +218,6 @@
   ],
   "unplaced": [
     {"slug":"banana-devils","why":"Seen only at the 2026 California Cup; no page says where it is from. It stays in the list with no spot, as the owner settled (2026-12-25)."},
-    {"slug":"bearcats","why":"Seen only at the 2026 California Cup; no page says where it is from. It stays in the list with no spot, as the owner settled (2026-12-25)."},
-    {"slug":"pa-accelerated","why":"Its site refuses programs, and USA Field Hockey’s lists print its state alone."},
-    {"slug":"rapid-fire-elite","why":"Its site’s robots.txt turns AI agents away, and USA Field Hockey’s lists print its state alone."}
+    {"slug":"bearcats","why":"Seen only at the 2026 California Cup; no page says where it is from. It stays in the list with no spot, as the owner settled (2026-12-25)."}
   ]
 }

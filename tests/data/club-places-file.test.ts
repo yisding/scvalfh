@@ -127,10 +127,10 @@ describe('the clubs’ places', () => {
     }
   });
 
-  it('rest on the owner’s word for the seven towns and one area no page read names, each with a note that says so', () => {
+  it('rest on the owner’s word for the eight towns and two areas no page read names, each with a note that says so', () => {
     const given = clubs.filter((c) => 'owner' in c.source);
     // A page that names the town replaces the owner's word: then the club leaves this list.
-    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'goa-reds', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'rise-up']);
+    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'goa-reds', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'pa-accelerated', 'rapid-fire-elite', 'rise-up']);
     for (const c of given) expect(c.note, c.slug).toMatch(/^The owner’s word\b/);
     // Instagram refuses programs, so an address there is what the owner gave, never a page read.
     for (const c of clubs) if ('url' in c.source) expect(c.source.url, c.slug).not.toContain('instagram.com');
@@ -141,9 +141,9 @@ describe('the clubs’ places', () => {
     expect(ClubPlacesFileSchema.safeParse({ ...file, clubs: [given[0]] }).success).toBe(true);
   });
 
-  it('put five clubs in Moorpark, and leave four of no known town without a spot', () => {
+  it('put five clubs in Moorpark, and leave two of no known town without a spot', () => {
     expect(clubs.filter((c) => c.place === 'Moorpark, Calif.').map((c) => c.slug)).toEqual(['bulldogs', 'dragonrunners', 'kings', 'la-tigers', 'vcrd']);
-    expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats', 'pa-accelerated', 'rapid-fire-elite']);
+    expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats']);
   });
 
   it('have each spot in the state or province the club is counted in, or by a hair off its simplified coast', () => {
