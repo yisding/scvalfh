@@ -78,7 +78,6 @@
     {
       "slug": "a-c-fha",
       "name": "A&C Field Hockey Academy",
-      "ratingName": "A&C FHA",
       "state": "Canada",
       "match": [
         "a&c"
@@ -104,7 +103,7 @@
     },
     {
       "slug": "adk",
-      "name": "ADK",
+      "name": "ADK Field Hockey",
       "state": "NY",
       "match": [
         "adk"
@@ -129,8 +128,7 @@
     },
     {
       "slug": "agh",
-      "name": "AGH",
-      "ratingName": "AGH Field Hockey Club",
+      "name": "AGH Field Hockey",
       "state": "CT",
       "usafh": [
         "AGH Field Hockey Club"
@@ -187,8 +185,7 @@
     },
     {
       "slug": "aim-fh",
-      "name": "Aim",
-      "ratingName": "Aim FH",
+      "name": "Aim Field Hockey",
       "aliases": [
         "aim"
       ],
@@ -224,7 +221,6 @@
     {
       "slug": "albion",
       "name": "Albion FHC",
-      "ratingName": "Albion Field Hockey Club",
       "aliases": [
         "albion-fhc"
       ],
@@ -260,8 +256,7 @@
     },
     {
       "slug": "allegiance",
-      "name": "Allegiance",
-      "ratingName": "Allegiance Field Hockey",
+      "name": "Allegiance Field Hockey",
       "state": "RI",
       "usafh": [
         "Allegiance Field Hockey"
@@ -286,7 +281,6 @@
     {
       "slug": "alley-cats",
       "name": "AlleyCats Field Hockey Club",
-      "ratingName": "Alley Cats",
       "aliases": [
         "alleycats-field-hockey-club"
       ],
@@ -339,8 +333,7 @@
     },
     {
       "slug": "alpha-hockey",
-      "name": "Alpha",
-      "ratingName": "Alpha Hockey",
+      "name": "Alpha Hockey",
       "aliases": [
         "alpha"
       ],
@@ -399,7 +392,6 @@
     {
       "slug": "atlanta-fhc",
       "name": "Atlanta FHC",
-      "ratingName": "Atlanta Field Hockey Club",
       "state": "GA",
       "usafh": [
         "Atlanta Field Hockey Club"
@@ -430,7 +422,6 @@
     {
       "slug": "ava-magic",
       "name": "AVA Magic Field Hockey Club",
-      "ratingName": "AVA Magic",
       "state": "VA",
       "match": [
         "ava magic"
@@ -447,7 +438,7 @@
     },
     {
       "slug": "ballyhoo",
-      "name": "Ballyhoo",
+      "name": "Ballyhoo Field Hockey",
       "state": "PA",
       "match": [
         "ballyhoo"
@@ -526,8 +517,11 @@
     },
     {
       "slug": "beastie",
-      "name": "Beastie",
-      "ratingName": "Beastie Elite",
+      "name": "Beastie Hockey Club",
+      "short": "Beastie",
+      "alsoNamed": [
+        "Beastie Elite"
+      ],
       "state": "MD",
       "match": [
         "beastie",
@@ -641,7 +635,6 @@
     {
       "slug": "blue-lions",
       "name": "Blue Lions Field Hockey Club",
-      "ratingName": "Blue Lions",
       "aliases": [
         "blue-lions-fhc"
       ],
@@ -677,7 +670,6 @@
     {
       "slug": "blue-star",
       "name": "Blue Star Field Hockey",
-      "ratingName": "Blue Star",
       "aliases": [
         "blue-star-field-hockey"
       ],
@@ -777,7 +769,6 @@
     {
       "slug": "brave",
       "name": "BRAVE Field Hockey Club",
-      "ratingName": "BRAVE FHC",
       "aliases": [
         "brave-fhc"
       ],
@@ -814,7 +805,10 @@
     },
     {
       "slug": "bsc-gryphons",
-      "name": "BSC Gryphons",
+      "name": "Gryphons Field Hockey Club",
+      "alsoNamed": [
+        "BSC Gryphons"
+      ],
       "state": "PA",
       "match": [
         "bsc gryphons"
@@ -856,7 +850,6 @@
     {
       "slug": "bull-city",
       "name": "Bull City Field Hockey",
-      "ratingName": "Bull City",
       "aliases": [
         "bull-city-field-hockey"
       ],
@@ -1020,7 +1013,6 @@
     {
       "slug": "centercourt",
       "name": "Centercourt Field Hockey",
-      "ratingName": "Centercourt FHC",
       "aliases": [
         "centercourt-field-hockey"
       ],
@@ -1057,7 +1049,6 @@
     {
       "slug": "central-penn",
       "name": "Central Penn Field Hockey Club",
-      "ratingName": "Central Penn Field Hockey (CPFH)",
       "aliases": [
         "central-penn-field-hockey"
       ],
@@ -1089,7 +1080,11 @@
     },
     {
       "slug": "cfhc",
-      "name": "CFHC",
+      "name": "Cleveland Field Hockey Club - Storm",
+      "short": "Cleveland Storm",
+      "alsoNamed": [
+        "CFHC"
+      ],
       "state": "OH",
       "match": [
         "cfhc"
@@ -1166,7 +1161,10 @@
     },
     {
       "slug": "cny",
-      "name": "CNY",
+      "name": "CNY Field Hockey",
+      "alsoNamed": [
+        "Central New York"
+      ],
       "state": "NY",
       "match": [
         "cny"
@@ -1236,7 +1234,6 @@
     {
       "slug": "colorado-bears",
       "name": "Colorado Bears Field Hockey Club",
-      "ratingName": "Colorado Bears",
       "state": "CO",
       "usafh": [
         "Colorado Bears"
@@ -1270,7 +1267,6 @@
     {
       "slug": "competitive-edge",
       "name": "Competitive Edge Field Hockey",
-      "ratingName": "Competitive Edge",
       "state": "CT",
       "match": [
         "competitive edge",
@@ -1325,7 +1321,6 @@
     {
       "slug": "cowtown",
       "name": "Cowtown Field Hockey",
-      "ratingName": "Cowtown FHC",
       "aliases": [
         "cowtown-field-hockey"
       ],
@@ -1357,7 +1352,7 @@
     },
     {
       "slug": "coyotes",
-      "name": "Coyotes",
+      "name": "Coyotes Field Hockey",
       "state": "OH",
       "match": [
         "coyotes"
@@ -1412,7 +1407,6 @@
     {
       "slug": "ct-elite",
       "name": "CT Elite Field Hockey",
-      "ratingName": "CT Elite",
       "state": "CT",
       "usafh": [
         "CT Elite",
@@ -1446,7 +1440,6 @@
     {
       "slug": "d-city",
       "name": "D-City",
-      "ratingName": "D-City FHC",
       "state": "CA",
       "match": [
         "d-city"
@@ -1522,7 +1515,6 @@
     {
       "slug": "delaware-shore",
       "name": "Delaware Shore Field Hockey",
-      "ratingName": "Delaware Shore",
       "state": "DE",
       "match": [
         "delaware shore"
@@ -1573,7 +1565,7 @@
     },
     {
       "slug": "delta",
-      "name": "DELTA",
+      "name": "DELTA Field Hockey",
       "state": "CT",
       "usafh": [
         "DELTA"
@@ -1613,8 +1605,7 @@
     },
     {
       "slug": "dime",
-      "name": "DIME",
-      "ratingName": "DIME Field Hockey Club",
+      "name": "DIME Field Hockey Club",
       "state": "NY",
       "usafh": [
         "DIME Field Hockey Club"
@@ -1663,7 +1654,6 @@
     {
       "slug": "dmv-prime",
       "name": "DMV Prime Field Hockey",
-      "ratingName": "DMV Prime",
       "state": "MD",
       "usafh": [
         "DMV Prime"
@@ -1708,7 +1698,7 @@
     },
     {
       "slug": "doral",
-      "name": "Doral",
+      "name": "Doral Field Hockey",
       "state": "FL",
       "match": [
         "doral"
@@ -1756,8 +1746,7 @@
     },
     {
       "slug": "dynasty",
-      "name": "Dynasty",
-      "ratingName": "Dynasty FHC",
+      "name": "Dynasty Field Hockey",
       "state": "NY",
       "usafh": [
         "Dynasty",
@@ -1923,7 +1912,7 @@
     },
     {
       "slug": "elite-h",
-      "name": "Elite H",
+      "name": "Elite H Field Hockey",
       "state": "NY",
       "match": [
         "elite h",
@@ -1954,8 +1943,7 @@
     },
     {
       "slug": "empower-fha",
-      "name": "Empower",
-      "ratingName": "Empower FHA",
+      "name": "Empower Field Hockey",
       "aliases": [
         "empower-field-hockey"
       ],
@@ -1994,7 +1982,7 @@
     },
     {
       "slug": "evolution",
-      "name": "Evolution",
+      "name": "Evolution FHC",
       "state": "MA",
       "usafh": [
         "Evolution Massachusetts FHC"
@@ -2061,8 +2049,10 @@
     },
     {
       "slug": "fer-de-lance",
-      "name": "FDL FHC",
-      "ratingName": "Fer De Lance FHC",
+      "name": "Fer De Lance Field Hockey",
+      "alsoNamed": [
+        "FDL FHC"
+      ],
       "aliases": [
         "fdl-fhc"
       ],
@@ -2096,8 +2086,11 @@
     },
     {
       "slug": "fh-life",
-      "name": "FHL",
-      "ratingName": "FH Life",
+      "name": "Field Hockey Life",
+      "short": "FHL",
+      "alsoNamed": [
+        "FHL"
+      ],
       "aliases": [
         "fhl"
       ],
@@ -2130,8 +2123,11 @@
     },
     {
       "slug": "fhcc",
-      "name": "FHCC",
-      "ratingName": "Field Hockey Club of Connecticut (FHCC)",
+      "name": "Field Hockey Club of Connecticut",
+      "short": "FHCC",
+      "alsoNamed": [
+        "FHCC"
+      ],
       "state": "CT",
       "usafh": [
         "Field Hockey Club of Connecticut (FHCC)"
@@ -2168,7 +2164,6 @@
     {
       "slug": "firestyx",
       "name": "FireStyx",
-      "ratingName": "Firestyx",
       "state": "PA",
       "usafh": [
         "Firestyx"
@@ -2187,7 +2182,6 @@
     {
       "slug": "florida-united",
       "name": "Florida United",
-      "ratingName": "Florida United Field Hockey",
       "state": "FL",
       "usafh": [
         "Florida United FH",
@@ -2216,7 +2210,6 @@
     {
       "slug": "focus",
       "name": "Focus Field Hockey",
-      "ratingName": "Focus FH",
       "aliases": [
         "focus-field-hockey"
       ],
@@ -2267,7 +2260,7 @@
     },
     {
       "slug": "frontier",
-      "name": "Frontier",
+      "name": "Frontier Field Hockey",
       "state": "OH",
       "match": [
         "frontier"
@@ -2310,8 +2303,7 @@
     },
     {
       "slug": "gateway",
-      "name": "Gateway",
-      "ratingName": "Gateway FH",
+      "name": "Gateway Field Hockey",
       "state": "MO",
       "usafh": [
         "Gateway FH"
@@ -2381,7 +2373,6 @@
     {
       "slug": "h2o",
       "name": "H2O Field Hockey",
-      "ratingName": "H2O",
       "aliases": [
         "h2o-field-hockey"
       ],
@@ -2586,7 +2577,6 @@
     {
       "slug": "high-styx",
       "name": "High Styx Field Hockey",
-      "ratingName": "High Styx",
       "state": "PA",
       "usafh": [
         "High Styx"
@@ -2619,7 +2609,6 @@
     {
       "slug": "high-voltage",
       "name": "High Voltage Field Hockey Club",
-      "ratingName": "High Voltage",
       "state": "VA",
       "usafh": [
         "High Voltage"
@@ -2678,7 +2667,6 @@
     {
       "slug": "horizon",
       "name": "Horizon Field Hockey Club",
-      "ratingName": "Horizon",
       "aliases": [
         "horizon-fhc"
       ],
@@ -2718,7 +2706,6 @@
     {
       "slug": "htc-ca",
       "name": "HTC CA",
-      "ratingName": "HTC-CA",
       "state": "CA",
       "usafh": [
         "HTC - CA",
@@ -2763,8 +2750,7 @@
     },
     {
       "slug": "htc-fhc",
-      "name": "HTC",
-      "ratingName": "HTC FHC",
+      "name": "HTC Field Hockey",
       "aliases": [
         "htc"
       ],
@@ -2804,7 +2790,7 @@
     },
     {
       "slug": "hudson-valley",
-      "name": "Hudson Valley",
+      "name": "Hudson Valley Field Hockey Club",
       "state": "NY",
       "match": [
         "hudson valley"
@@ -2861,7 +2847,6 @@
     {
       "slug": "hymax",
       "name": "Hymax Field Hockey",
-      "ratingName": "Hymax Field Hockey Club",
       "aliases": [
         "hymax-field-hockey"
       ],
@@ -2899,6 +2884,9 @@
     {
       "slug": "ifhck",
       "name": "IFHCK",
+      "alsoNamed": [
+        "International Field Hockey Club of Kentucky"
+      ],
       "state": "KY",
       "usafh": [
         "IFHCK"
@@ -2926,8 +2914,7 @@
     },
     {
       "slug": "ignite",
-      "name": "Ignite",
-      "ratingName": "Ignite Field Hockey",
+      "name": "Ignite Field Hockey",
       "state": "VA",
       "match": [
         "ignite"
@@ -2943,7 +2930,6 @@
     {
       "slug": "infinity-sports",
       "name": "Infinity",
-      "ratingName": "Infinity Sports",
       "state": "CA",
       "usafh": [
         "Infinity Sports"
@@ -3007,7 +2993,6 @@
     {
       "slug": "jersey-intensity",
       "name": "Jersey Intensity Field Hockey",
-      "ratingName": "Jersey Intensity",
       "state": "NJ",
       "usafh": [
         "Jersey Intensity",
@@ -3046,7 +3031,7 @@
     },
     {
       "slug": "jhs",
-      "name": "JHS FHC",
+      "name": "JHS Field Hockey Club",
       "state": "VA",
       "match": [
         "jhs"
@@ -3144,7 +3129,7 @@
     },
     {
       "slug": "koa-sports",
-      "name": "KOA Sports",
+      "name": "Koa Sports",
       "state": "MD",
       "usafh": [
         "KOA Sports"
@@ -3172,7 +3157,7 @@
     },
     {
       "slug": "krossfire",
-      "name": "Krossfire",
+      "name": "Krossfire FHC",
       "state": "NJ",
       "usafh": [
         "Krossfire"
@@ -3296,7 +3281,7 @@
     },
     {
       "slug": "lions-cub-club",
-      "name": "Lions Cub Club",
+      "name": "Lions Cub Field Hockey",
       "state": "NJ",
       "match": [
         "lions cub club",
@@ -3361,8 +3346,7 @@
     },
     {
       "slug": "lone-star",
-      "name": "Lonestar",
-      "ratingName": "Lone Star FHC",
+      "name": "Lonestar FHC",
       "aliases": [
         "lonestar"
       ],
@@ -3395,7 +3379,7 @@
     },
     {
       "slug": "long-island",
-      "name": "Long Island",
+      "name": "Long Island Field Hockey",
       "state": "NY",
       "match": [
         "long island"
@@ -3464,8 +3448,7 @@
     },
     {
       "slug": "maine-styx",
-      "name": "STYX",
-      "ratingName": "Maine Styx",
+      "name": "Maine Styx",
       "aliases": [
         "styx"
       ],
@@ -3508,7 +3491,7 @@
     },
     {
       "slug": "majestx",
-      "name": "Majestx",
+      "name": "Majestx Field Hockey",
       "state": "MD",
       "usafh": [
         "Majestx"
@@ -3561,8 +3544,7 @@
     },
     {
       "slug": "marojoka",
-      "name": "Marojoka",
-      "ratingName": "Marojoka HC",
+      "name": "Marojoka Field Hockey",
       "state": "PA",
       "usafh": [
         "Marojoka",
@@ -3591,7 +3573,6 @@
     {
       "slug": "maryland-legacy",
       "name": "Maryland Legacy Field Hockey",
-      "ratingName": "Maryland Legacy",
       "state": "MD",
       "usafh": [
         "Maryland Legacy"
@@ -3621,7 +3602,6 @@
     {
       "slug": "mayhem",
       "name": "Mayhem (Main Line Field Hockey Club)",
-      "ratingName": "Main Line (Mayhem)",
       "aliases": [
         "main-line-mayhem"
       ],
@@ -3657,7 +3637,11 @@
     },
     {
       "slug": "md-rebels",
-      "name": "MD Rebels",
+      "name": "Rebels Field Hockey Club",
+      "short": "MD Rebels",
+      "alsoNamed": [
+        "MD Rebels"
+      ],
       "state": "MD",
       "match": [
         "md rebels"
@@ -3678,7 +3662,7 @@
     },
     {
       "slug": "meerkats",
-      "name": "Meerkats",
+      "name": "Meerkats Field Hockey",
       "state": "FL",
       "usafh": [
         "Meerkats"
@@ -3754,7 +3738,6 @@
     {
       "slug": "mid-jersey-knights",
       "name": "Mid-Jersey Knights FHC",
-      "ratingName": "Mid-Jersey Knights",
       "state": "NJ",
       "usafh": [
         "Mid-Jersey Knights"
@@ -3892,7 +3875,6 @@
     {
       "slug": "new-england-stars",
       "name": "New England Stars Field Hockey Club",
-      "ratingName": "New England Stars Field Hockey",
       "aliases": [
         "ne-stars"
       ],
@@ -3924,7 +3906,7 @@
     },
     {
       "slug": "new-heights",
-      "name": "New Heights",
+      "name": "New Heights Field Hockey",
       "state": "NJ",
       "usafh": [
         "New Heights"
@@ -3974,7 +3956,6 @@
     {
       "slug": "new-jersey-starz",
       "name": "NJ Starz Field Hockey Academy",
-      "ratingName": "New Jersey Starz",
       "aliases": [
         "nj-starz"
       ],
@@ -4010,8 +3991,7 @@
     },
     {
       "slug": "new-york-elite",
-      "name": "New York Elite",
-      "ratingName": "New York Elite Field Hockey",
+      "name": "New York Elite Field Hockey",
       "state": "NY",
       "usafh": [
         "New York Elite",
@@ -4048,7 +4028,8 @@
     },
     {
       "slug": "new-york-hc",
-      "name": "New York H.C.",
+      "name": "New York Hockey Club",
+      "short": "New York H.C.",
       "state": "NY",
       "usafh": [
         "New York H.C."
@@ -4072,8 +4053,7 @@
     },
     {
       "slug": "next-level-md",
-      "name": "Next Level",
-      "ratingName": "Next Level (MD)",
+      "name": "Next Level (MD)",
       "aliases": [
         "next-level"
       ],
@@ -4147,7 +4127,6 @@
     {
       "slug": "nj-grit",
       "name": "NJ GRIT Field Hockey Club",
-      "ratingName": "NJ Grit FHC",
       "state": "NJ",
       "usafh": [
         "NJ Grit",
@@ -4272,7 +4251,6 @@
     {
       "slug": "north-east-elite",
       "name": "NorthEast Elite Field Hockey Club",
-      "ratingName": "North East Elite",
       "aliases": [
         "northeast-elite"
       ],
@@ -4332,7 +4310,7 @@
     },
     {
       "slug": "omega",
-      "name": "Omega",
+      "name": "Omega Field Hockey Club",
       "state": "NJ",
       "usafh": [
         "Omega"
@@ -4401,7 +4379,7 @@
     },
     {
       "slug": "oranje",
-      "name": "Oranje",
+      "name": "Oranje Field Hockey",
       "state": "DE",
       "match": [
         "oranje",
@@ -4599,7 +4577,7 @@
     },
     {
       "slug": "peak-fh",
-      "name": "Peak FH",
+      "name": "Peak Field Hockey",
       "state": "VT",
       "usafh": [
         "Peak FH"
@@ -4641,8 +4619,7 @@
     },
     {
       "slug": "peninsula",
-      "name": "Peninsula",
-      "ratingName": "Peninsula Field Hockey",
+      "name": "Peninsula Field Hockey",
       "state": "VA",
       "usafh": [
         "Peninsula Field Hockey"
@@ -4689,7 +4666,10 @@
     },
     {
       "slug": "pg-invasion",
-      "name": "PG Invasion",
+      "name": "Prince George Invasion",
+      "alsoNamed": [
+        "PG Invasion"
+      ],
       "state": "VA",
       "match": [
         "pg invasion"
@@ -4735,7 +4715,6 @@
     {
       "slug": "phoenix-elite",
       "name": "Phoenix Elite Field Hockey Club",
-      "ratingName": "Phoenix Elite",
       "state": "NJ",
       "match": [
         "phoenix elite"
@@ -4785,7 +4764,6 @@
     {
       "slug": "pinnacle",
       "name": "Pinnacle Field Hockey",
-      "ratingName": "Pinnacle FH",
       "aliases": [
         "pinnacle-field-hockey"
       ],
@@ -4866,7 +4844,7 @@
     },
     {
       "slug": "polar-bears",
-      "name": "Polar Bears",
+      "name": "Polar Bears Field Hockey",
       "state": "Canada",
       "match": [
         "polar bears"
@@ -4892,7 +4870,6 @@
     {
       "slug": "powerhouse",
       "name": "PowerHouse Field Hockey",
-      "ratingName": "PowerHouse",
       "state": "PA",
       "usafh": [
         "PowerHouse"
@@ -4930,7 +4907,11 @@
     },
     {
       "slug": "ppa",
-      "name": "PPA",
+      "name": "Phoenix Performance Academy",
+      "short": "PPA",
+      "alsoNamed": [
+        "PPA"
+      ],
       "state": "PA",
       "match": [
         "ppa"
@@ -5009,7 +4990,7 @@
     },
     {
       "slug": "prestige",
-      "name": "Prestige",
+      "name": "Prestige Field Hockey",
       "state": "VA",
       "match": [
         "prestige"
@@ -5084,7 +5065,6 @@
     {
       "slug": "raiders",
       "name": "Raiders Field Hockey",
-      "ratingName": "Raiders FH",
       "aliases": [
         "raiders-fh"
       ],
@@ -5108,7 +5088,7 @@
     },
     {
       "slug": "ram",
-      "name": "RAM",
+      "name": "RAM Field Hockey",
       "state": "PA",
       "match": [
         "ram"
@@ -5151,7 +5131,7 @@
     },
     {
       "slug": "recon",
-      "name": "Recon",
+      "name": "RECON Field Hockey",
       "state": "MD",
       "match": [
         "recon"
@@ -5172,8 +5152,8 @@
     },
     {
       "slug": "red-knots",
-      "name": "Red Knots",
-      "ratingName": "South Jersey Red Knots FHC",
+      "name": "South Jersey Red Knots",
+      "short": "Red Knots",
       "state": "NJ",
       "usafh": [
         "South Jersey Red Knots FHC"
@@ -5454,7 +5434,6 @@
     {
       "slug": "rush-devils",
       "name": "RUSH Devils",
-      "ratingName": "Rush Devils",
       "state": "CA",
       "usafh": [
         "Rush Devils"
@@ -5552,7 +5531,9 @@
     {
       "slug": "san-jose-fly",
       "name": "Fly FHC",
-      "ratingName": "San Jose Fly",
+      "alsoNamed": [
+        "San Jose Fly"
+      ],
       "state": "CA",
       "match": [
         "san jose fly"
@@ -5582,8 +5563,7 @@
     },
     {
       "slug": "seacoast-united",
-      "name": "Seacoast",
-      "ratingName": "Seacoast United",
+      "name": "Seacoast Field Hockey",
       "aliases": [
         "seacoast"
       ],
@@ -5649,7 +5629,6 @@
     {
       "slug": "sf-hawks",
       "name": "SF Hawks",
-      "ratingName": "San Francisco Hawks",
       "aliases": [
         "san-francisco-hawks"
       ],
@@ -5780,7 +5759,6 @@
     {
       "slug": "sistas-with-stix",
       "name": "Sistas With Stix",
-      "ratingName": "Sistas with Stix",
       "aliases": [
         "sws"
       ],
@@ -5847,8 +5825,11 @@
     },
     {
       "slug": "somd-eliminators",
-      "name": "SOMD Eliminators",
-      "ratingName": "Southern Maryland Eliminators",
+      "name": "Southern Maryland Eliminators",
+      "short": "SOMD Eliminators",
+      "alsoNamed": [
+        "SOMD Eliminators"
+      ],
       "state": "MD",
       "usafh": [
         "Southern Maryland Eliminators"
@@ -5993,7 +5974,8 @@
     },
     {
       "slug": "st-james",
-      "name": "St James FHC",
+      "name": "The St. James Field Hockey",
+      "short": "St. James",
       "aliases": [
         "jackals"
       ],
@@ -6031,7 +6013,10 @@
     },
     {
       "slug": "st-storm",
-      "name": "ST Storm",
+      "name": "Southern Tier Storm",
+      "alsoNamed": [
+        "ST Storm"
+      ],
       "state": "NY",
       "match": [
         "st storm"
@@ -6055,7 +6040,7 @@
     },
     {
       "slug": "stateline",
-      "name": "Stateline",
+      "name": "Stateline Field Hockey",
       "state": "PA",
       "match": [
         "stateline"
@@ -6071,7 +6056,7 @@
     },
     {
       "slug": "stealth",
-      "name": "Stealth FH",
+      "name": "Stealth Field Hockey",
       "state": "KY",
       "usafh": [
         "Stealth",
@@ -6122,8 +6107,7 @@
     },
     {
       "slug": "strikers-fh",
-      "name": "Strikers",
-      "ratingName": "Strikers Field Hockey",
+      "name": "Strikers Field Hockey",
       "aliases": [
         "strikers"
       ],
@@ -6167,7 +6151,7 @@
     },
     {
       "slug": "strong-island",
-      "name": "Strong Island",
+      "name": "Strong Island Field Hockey",
       "state": "NY",
       "match": [
         "strong island"
@@ -6208,8 +6192,7 @@
     },
     {
       "slug": "summit",
-      "name": "Summit",
-      "ratingName": "Summit Field Hockey",
+      "name": "Summit Field Hockey",
       "state": "NH",
       "usafh": [
         "Summit",
@@ -6280,7 +6263,6 @@
     {
       "slug": "surf-and-sand",
       "name": "Surf & Sand Field Hockey",
-      "ratingName": "Surf & Sand FHC",
       "state": "NJ",
       "usafh": [
         "Surf & Sand FHC"
@@ -6316,7 +6298,7 @@
     },
     {
       "slug": "syr",
-      "name": "SYRindoorFH",
+      "name": "SYR Field Hockey",
       "state": "NY",
       "usafh": [
         "SYRindoorFH"
@@ -6432,7 +6414,11 @@
     },
     {
       "slug": "tgt",
-      "name": "TGT",
+      "name": "Team Golden Triangle",
+      "short": "TGT",
+      "alsoNamed": [
+        "TGT"
+      ],
       "state": "PA",
       "match": [
         "tgt"
@@ -6453,7 +6439,6 @@
     {
       "slug": "tidewater",
       "name": "Tidewater Undertow",
-      "ratingName": "Tidewater FHC (Undertow)",
       "aliases": [
         "tidewater-undertow"
       ],
@@ -6487,7 +6472,6 @@
     {
       "slug": "total-dutch",
       "name": "Total Dutch Field Hockey",
-      "ratingName": "Total Dutch",
       "state": "NJ",
       "usafh": [
         "Total Dutch"
@@ -6519,8 +6503,7 @@
     },
     {
       "slug": "true-grit",
-      "name": "True Grit",
-      "ratingName": "True Grit Field Hockey",
+      "name": "True Grit Field Hockey",
       "state": "MA",
       "usafh": [
         "True Grit",
@@ -6565,7 +6548,6 @@
     {
       "slug": "typhoon-elite",
       "name": "Typhoon Elite FHC",
-      "ratingName": "Typhoon Elite",
       "state": "VA",
       "usafh": [
         "Typhoon Elite"
@@ -6617,7 +6599,6 @@
     {
       "slug": "uprise",
       "name": "UPRISE FHC",
-      "ratingName": "UPRISE",
       "aliases": [
         "uprise-fhc"
       ],
@@ -6656,7 +6637,6 @@
     {
       "slug": "vcrd",
       "name": "VCRD",
-      "ratingName": "Ventura County Red Devils (VCRD)",
       "state": "CA",
       "usafh": [
         "Ventura County Red Devils (VCRD)"
@@ -6668,7 +6648,7 @@
     },
     {
       "slug": "viper",
-      "name": "Viper",
+      "name": "Viper Field Hockey",
       "state": "PA",
       "match": [
         "viper"
@@ -6701,7 +6681,6 @@
     {
       "slug": "warhawks",
       "name": "Warhawks Field Hockey Club",
-      "ratingName": "Warhawks",
       "state": "MD",
       "usafh": [
         "Warhawks"
@@ -6826,8 +6805,11 @@
     },
     {
       "slug": "wcufha",
-      "name": "WCUFHA",
-      "ratingName": "Worcester County United (WCUFHA)",
+      "name": "Worcester County United",
+      "short": "WCUFHA",
+      "alsoNamed": [
+        "WCUFHA"
+      ],
       "state": "MA",
       "usafh": [
         "Worcester County United FHA (WCUFHA)",
@@ -6904,7 +6886,7 @@
     },
     {
       "slug": "windy-city",
-      "name": "Windy City",
+      "name": "Windy City Field Hockey",
       "state": "IL",
       "usafh": [
         "Windy City"
@@ -6932,8 +6914,7 @@
     },
     {
       "slug": "wizards",
-      "name": "Wizards",
-      "ratingName": "Wizards FHC",
+      "name": "Wizards Field Hockey",
       "state": "MA",
       "usafh": [
         "Wizards",
@@ -6990,7 +6971,10 @@
     },
     {
       "slug": "wvfhc",
-      "name": "WVFHC",
+      "name": "West Vancouver Field Hockey Club",
+      "alsoNamed": [
+        "WVFHC"
+      ],
       "state": "Canada",
       "usafh": [
         "West Vancouver Field Hockey Club"
@@ -7014,7 +6998,6 @@
     {
       "slug": "xcalibur",
       "name": "X-Calibur FHC",
-      "ratingName": "Xcalibur FHC",
       "aliases": [
         "x-calibur-fhc"
       ],
@@ -7051,8 +7034,8 @@
     },
     {
       "slug": "xtreme",
-      "name": "Xtreme",
-      "ratingName": "NoVa Field Hockey Xtreme",
+      "name": "NoVa Field Hockey Xtreme",
+      "short": "NoVa Xtreme",
       "state": "VA",
       "usafh": [
         "NoVa Field Hockey Xtreme"

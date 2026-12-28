@@ -120,7 +120,7 @@ describe('every page', () => {
 
   it('never "eliminat…" but in a team’s or club’s own name, never "undefined" or "NaN"', () => {
     for (const [name, html] of Object.entries(PAGES)) {
-      const text = stripTags(html).replace(/SOMD Eliminators|somd-eliminators/g, '');
+      const text = stripTags(html).replace(/(SOMD|Southern Maryland) Eliminators|somd-eliminators/g, '');
       expect(text, name).not.toMatch(/eliminat/i);
       expect(text, name).not.toMatch(/\bundefined\b|\bNaN\b/);
     }

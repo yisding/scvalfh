@@ -132,8 +132,8 @@ describe('the list', () => {
     const rowOf = (slug: string) => every.find((r) => r.slug === slug)!;
     const textIn = (slug: string) => textOf(rowOf(slug).html).replace(/\s+/g, ' ');
     expect(every.filter((r) => /^(alpha|empower)/.test(r.slug)).map((r) => r.slug).sort()).toEqual(['alpha-empower', 'alpha-hockey', 'empower-fha']);
-    expect(textIn('alpha-empower')).toContain('Alpha/Empower is the joint squad of Alpha and Empower , whose own games do not count here.');
-    for (const [slug, other] of [['alpha-hockey', 'Empower'], ['empower-fha', 'Alpha']] as const) {
+    expect(textIn('alpha-empower')).toContain('Alpha/Empower is the joint squad of Alpha Hockey and Empower Field Hockey , whose own games do not count here.');
+    for (const [slug, other] of [['alpha-hockey', 'Empower Field Hockey'], ['empower-fha', 'Alpha Hockey']] as const) {
       expect(textIn(slug)).toContain(`Its teams with ${other} play as Alpha/Empower , ranked apart.`);
       expect(rowOf(slug).html).toContain('href="#c-alpha-empower" data-near="alpha-empower"');
     }
@@ -292,7 +292,7 @@ describe('a joint squad that is one with its clubs (`joint.together`, §52.2), w
     const { RankingsPage } = await import('../../../../src/site/features/tournaments/rankings/RankingsPage');
     const made = render(createElement(RankingsPage));
     const [, i, row] = /<li id="c-alpha-empower" data-c="(\d+)"[^>]*>([^]*?)<\/details>/.exec(made)!;
-    expect(textOf(row!).replace(/\s+/g, ' ')).toContain('Alpha/Empower is the joint squad of Alpha and Empower .');
+    expect(textOf(row!).replace(/\s+/g, ' ')).toContain('Alpha/Empower is the joint squad of Alpha Hockey and Empower Field Hockey .');
     expect(row).not.toContain('do not count here');
     expect([...made.matchAll(/<circle data-also="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1))).toEqual([[i, ...at!.map(String)]]);
     expect(textOf(made)).toContain('A joint squad has one in its second town too.');

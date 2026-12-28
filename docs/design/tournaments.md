@@ -1452,7 +1452,7 @@ wins over §17.6, §59.1, §59.4, §74.1, §74.3 and §74.6 where they differ.
 
 `clubs.json` holds a club's website and description, and a registry club with a `siteClub` may hold neither
 (`src/domain/tournaments/national-clubs-schema.ts`, rule 9): two files had let two descriptions of one club differ. The
-registry's name is the `/clubs` display name. So HTC's California program is "HTC CA" on a school's roster too, with its
+registry's name is the `/clubs` display name (the other clubs' rule is club-rating.md §76.13). So HTC's California program is "HTC CA" on a school's roster too, with its
 own town and description (it had all of HTC's), and "HTC" is the club of Madison, Conn. everywhere. A club's team pages at
 an event print the same description, one sentence of at most 40 words (the registry's own are at most 25).
 

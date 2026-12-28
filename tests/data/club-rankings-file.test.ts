@@ -136,8 +136,8 @@ describe('the club rankings', () => {
     const [squad, alpha, empower] = ['alpha-empower', 'alpha-hockey', 'empower-fha'].map((slug) => everyone.find((c) => c.slug === slug)!);
     expect([squad, alpha, empower].map((c) => [c!.name, c!.place, c!.state, c!.find])).toEqual([
       ['Alpha/Empower', 'Ellicott City, Md.', 'MD', []],
-      ['Alpha', 'Ellicott City, Md.', 'MD', ['Alpha Hockey']],
-      ['Empower', 'Newark, Del.', 'DE', ['Empower FHA']],
+      ['Alpha Hockey', 'Ellicott City, Md.', 'MD', []],
+      ['Empower Field Hockey', 'Newark, Del.', 'DE', ['Empower FHA']],
     ]);
     if (rankings.lastSeason === '2025-26') for (const c of [squad, alpha, empower]) expect(Object.keys(c!.last).sort(), c!.slug).toEqual(['hs', 'overall', 'u14', 'u16', 'u19']);
   });
@@ -187,13 +187,15 @@ describe('the club rankings', () => {
 
   it('write the map’s name short, and find a club by the names that are not its own', () => {
     const by = new Map(clubs.map((c) => [c.slug, c]));
-    expect(['mayhem', 'next-level-pa', 'next-level-md', 'rye-fha', 'atlanta-fhc', 'philly-hockey-club'].map((slug) => by.get(slug)!.short)).toEqual([
+    expect(['mayhem', 'next-level-pa', 'next-level-md', 'rye-fha', 'atlanta-fhc', 'philly-hockey-club', 'wcufha'].map((slug) => by.get(slug)!.short)).toEqual([
       'Mayhem',
       'Next Level (PA)',
-      'Next Level',
+      'Next Level (MD)',
       'Rye',
       'Atlanta',
       'Philly Hockey Club',
+      // The registry's `short`.
+      'WCUFHA',
     ]);
     expect(by.get('sf-hawks')!.find).toContain('San Francisco Hawks');
     for (const c of clubs) expect(c.find, c.slug).not.toContain(c.name);

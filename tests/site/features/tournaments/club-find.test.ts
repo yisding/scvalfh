@@ -92,7 +92,7 @@ describe('the clubs on /national-clubs', () => {
   it('finds every club by its name, its town and each name the registry has for its teams', () => {
     const missed: string[] = [];
     for (const c of clubs) {
-      for (const q of [c.name, c.region, c.ratingName, ...c.match, ...(c.usafh ?? [])]) {
+      for (const q of [c.name, c.region, ...(c.alsoNamed ?? []), ...c.match, ...(c.usafh ?? [])]) {
         if (q !== undefined && !found(q).includes(c.slug)) missed.push(`${c.slug}: ${q}`);
       }
     }

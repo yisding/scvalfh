@@ -30,7 +30,6 @@ export function readIdentity(root: string = REPO_ROOT): NationalClubsFile {
 /** A club as the rating prints it. */
 export interface RatingClub {
   slug: string;
-  /** `ratingName` where the registry has one, else `name`. */
   name: string;
   state: string | null;
 }
@@ -73,7 +72,7 @@ export function makeResolver(identity: NationalClubsFile): Resolver {
     club(slug) {
       const c = clubs.get(slug);
       if (!c) throw new Error(`club rating: no club ${slug}`);
-      return { slug: c.slug, name: c.ratingName ?? c.name, state: c.state ?? null };
+      return { slug: c.slug, name: c.name, state: c.state ?? null };
     },
   };
 }

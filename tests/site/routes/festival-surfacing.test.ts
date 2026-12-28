@@ -104,7 +104,7 @@ describe('the one page of a club of this site (DESIGN §75.1)', () => {
   it('HTC’s is California’s HTC alone: Connecticut’s HTC has its page with the other states’ clubs', async () => {
     expect(await clubPage('htc')).toMatch(/<h1[^>]*>HTC CA<\/h1>/);
     const connecticut = await render(NationalClubPage, { club: 'htc-fhc' });
-    expect(connecticut).toMatch(/<h1[^>]*>HTC<\/h1>/);
+    expect(connecticut).toMatch(/<h1[^>]*>HTC Field Hockey<\/h1>/);
     expect(connecticut).not.toContain('href="/clubs/');
   });
 });
