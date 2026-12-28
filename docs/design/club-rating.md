@@ -2289,6 +2289,8 @@ to a championship.
 - **Seven towns rest on the owner's word**, given on 2026-12-25, as no page that could be read names one: Beastie (Owings Mills, Md.), Dragon Runners,
   Kings and LA Tigers (Moorpark, Calif.), Oklahoma Field Hockey Club (Oklahoma City), Owego (Owego, N.Y.) and Rise Up (Waxhaw, N.C.). Each says so
   (`source.owner`), and whether the post it came with was read. A page that names a town replaces it.
+- **Two more came on 2026-12-28**, each with a page of the club's own that was not read, as its site keeps programs out: PA Accelerated (Newville, Pa.), and
+  Rapid Fire Elite, which trains in Clifton, N.J., and other towns, so it is an area with its spot at Clifton.
 - **Banana Devils and Bearcats** are in the list and not on the map: no page says where they are from, and the owner settled that they stay so.
 
 ### 78.7 The map
