@@ -1,0 +1,3965 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool L",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool L",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "PA Revs Platinum",
+              "seed": null,
+              "team": "pa-revs-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool L",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "PA Revs Platinum",
+              "seed": null,
+              "team": "pa-revs-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool L",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool L",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Platinum",
+              "seed": null,
+              "team": "pa-revs-platinum"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool L",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool L",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool L",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool L",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stinger Sharks",
+              "seed": null,
+              "team": "stinger-sharks"
+            },
+            {
+              "label": "PA Revs Platinum",
+              "seed": null,
+              "team": "pa-revs-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool L",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - L",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool L",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": -1,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-platinum",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -3,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-lightning",
+              "w": 2
+            },
+            {
+              "ga": 21,
+              "gd": -16,
+              "gf": 5,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-gold",
+              "w": 0
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "stinger-sharks",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u14-l",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-gold",
+          "name": "High Voltage Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-platinum",
+          "name": "PA Revs Platinum"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "stinger-sharks",
+          "name": "Stinger Sharks"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool N",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool N",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U14 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u14-blue"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool N",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Slate",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "Krossfire U14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool N",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "Team Chesapeake U14 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool N",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "PA Revs Slate",
+              "seed": null,
+              "team": "pa-revs-slate"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool N",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Krossfire U14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool N",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Slate",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool N",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U14",
+              "seed": null,
+              "team": "krossfire-u14"
+            },
+            {
+              "label": "Team Chesapeake U14 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:16",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool N",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool N",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "Krossfire U14",
+              "seed": null,
+              "team": "krossfire-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool N",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Slate",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool N",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U14 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u14-blue"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        }
+      ],
+      "name": "U14 - N",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool N",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": 3,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-thunder",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": 19,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-slate",
+              "w": 4
+            },
+            {
+              "ga": 15,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "high-styx-hail",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": 0,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -11,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "team-chesapeake-u14-blue",
+              "w": 0
+            },
+            {
+              "ga": 8,
+              "gd": 4,
+              "gf": 12,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-u14",
+              "w": 2
+            }
+          ]
+        }
+      ],
+      "slug": "u14-n",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-hail",
+          "name": "High Styx Hail"
+        },
+        {
+          "club": null,
+          "key": "high-styx-thunder",
+          "name": "High Styx Thunder"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u14",
+          "name": "Krossfire U14"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-slate",
+          "name": "PA Revs Slate"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-u14-blue",
+          "name": "Team Chesapeake U14 Blue"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool T",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool T",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "PA Revs Silver",
+              "seed": null,
+              "team": "pa-revs-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool T",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            },
+            {
+              "label": "Venom U14",
+              "seed": null,
+              "team": "venom-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool T",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool T",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool T",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Silver",
+              "seed": null,
+              "team": "pa-revs-silver"
+            },
+            {
+              "label": "Venom U14",
+              "seed": null,
+              "team": "venom-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool T",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            },
+            {
+              "label": "Venom U14",
+              "seed": null,
+              "team": "venom-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool T",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            },
+            {
+              "label": "PA Revs Silver",
+              "seed": null,
+              "team": "pa-revs-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool T",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool T",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hammers White",
+              "seed": null,
+              "team": "hammers-white"
+            },
+            {
+              "label": "Leopard Sharks",
+              "seed": null,
+              "team": "leopard-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool T",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Venom U14",
+              "seed": null,
+              "team": "venom-u14"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool T",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Silver",
+              "seed": null,
+              "team": "pa-revs-silver"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - T",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool T",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "leopard-sharks",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "pa-united-gold",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "hammers-white",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-silver",
+              "w": 4
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-fire",
+              "w": 0
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "venom-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-t",
+      "teams": [
+        {
+          "club": null,
+          "key": "hammers-white",
+          "name": "Hammers White"
+        },
+        {
+          "club": null,
+          "key": "high-styx-fire",
+          "name": "High Styx Fire"
+        },
+        {
+          "club": null,
+          "key": "leopard-sharks",
+          "name": "Leopard Sharks"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-silver",
+          "name": "PA Revs Silver"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "venom-u14",
+          "name": "Venom U14"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool Z",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "PAAC Pride",
+              "seed": null,
+              "team": "paac-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool Z",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H20 U14 Gold",
+              "seed": null,
+              "team": "h20-u14-gold"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PAAC Pride",
+              "seed": null,
+              "team": "paac-pride"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool Z",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "H20 U14 Gold",
+              "seed": null,
+              "team": "h20-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool Z",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H20 U14 Gold",
+              "seed": null,
+              "team": "h20-u14-gold"
+            },
+            {
+              "label": "PAAC Pride",
+              "seed": null,
+              "team": "paac-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool Z",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool Z",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PAAC Pride",
+              "seed": null,
+              "team": "paac-pride"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool Z",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H20 U14 Gold",
+              "seed": null,
+              "team": "h20-u14-gold"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool Z",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - Z",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool Z",
+          "rows": [
+            {
+              "ga": 17,
+              "gd": -14,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "h20-u14-gold",
+              "w": 0
+            },
+            {
+              "ga": 9,
+              "gd": -1,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-storm",
+              "w": 2
+            },
+            {
+              "ga": 0,
+              "gd": 23,
+              "gf": 23,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-black",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "tigers",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "paac-pride",
+              "w": 2
+            }
+          ]
+        }
+      ],
+      "slug": "u14-z",
+      "teams": [
+        {
+          "club": null,
+          "key": "h20-u14-gold",
+          "name": "H20 U14 Gold"
+        },
+        {
+          "club": null,
+          "key": "high-styx-storm",
+          "name": "High Styx Storm"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-black",
+          "name": "High Voltage Black"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "paac-pride",
+          "name": "PAAC Pride"
+        },
+        {
+          "club": null,
+          "key": "tigers",
+          "name": "Tigers"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool K",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool K",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            },
+            {
+              "label": "Mako Sharks",
+              "seed": null,
+              "team": "mako-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool K",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mako Sharks",
+              "seed": null,
+              "team": "mako-sharks"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool K",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool K",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Mako Sharks",
+              "seed": null,
+              "team": "mako-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool K 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool K 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:24",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool K 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool K 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:24",
+          "winner": null
+        }
+      ],
+      "name": "U16 - K",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool K",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "mako-sharks",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "maryland-legacy-platinum",
+              "w": 0
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-gold",
+              "w": 2
+            }
+          ]
+        }
+      ],
+      "slug": "u16-k",
+      "teams": [
+        {
+          "club": null,
+          "key": "mako-sharks",
+          "name": "Mako Sharks"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-platinum",
+          "name": "Maryland Legacy Platinum"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold",
+          "name": "PowerHouse Gold"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool R",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Team Chesapeake U16 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool R",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Crimson",
+              "seed": null,
+              "team": "marojoka-crimson"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool R",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool R",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U16 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u16-blue"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool R",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Crimson",
+              "seed": null,
+              "team": "marojoka-crimson"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool R",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool R",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool R",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Crimson",
+              "seed": null,
+              "team": "marojoka-crimson"
+            },
+            {
+              "label": "Team Chesapeake U16 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool R",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U16 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u16-blue"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool R",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Marojoka Crimson",
+              "seed": null,
+              "team": "marojoka-crimson"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        }
+      ],
+      "name": "U16 - R",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool R",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 16,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "marojoka-crimson",
+              "w": 4
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-gold",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 13,
+              "gf": 18,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -11,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "blue-stripe-fhc",
+              "w": 0
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "team-chesapeake-u16-blue",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16-r",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-stripe-fhc",
+          "name": "Blue Stripe FHC"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-gold",
+          "name": "High Voltage Gold"
+        },
+        {
+          "club": null,
+          "key": "marojoka-crimson",
+          "name": "Marojoka Crimson"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-u16-blue",
+          "name": "Team Chesapeake U16 Blue"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool W",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 4",
+              "seed": null,
+              "team": "pittsburgh-venom-4"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool W",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "PAAC Rise",
+              "seed": null,
+              "team": "paac-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool W",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            },
+            {
+              "label": "Pittsburgh Venom 4",
+              "seed": null,
+              "team": "pittsburgh-venom-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool W",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool W",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "PAAC Rise",
+              "seed": null,
+              "team": "paac-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool W",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool W",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            },
+            {
+              "label": "PAAC Rise",
+              "seed": null,
+              "team": "paac-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool W",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom 4",
+              "seed": null,
+              "team": "pittsburgh-venom-4"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool W",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PAAC Rise",
+              "seed": null,
+              "team": "paac-rise"
+            },
+            {
+              "label": "Pittsburgh Venom 4",
+              "seed": null,
+              "team": "pittsburgh-venom-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool W",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        }
+      ],
+      "name": "U16 - W",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool W",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "recon",
+              "w": 0
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "pittsburgh-venom-4",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-silver",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "paac-rise",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-magenta",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16-w",
+      "teams": [
+        {
+          "club": null,
+          "key": "pa-united-magenta",
+          "name": "PA United Magenta"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "paac-rise",
+          "name": "PAAC Rise"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-4",
+          "name": "Pittsburgh Venom 4"
+        },
+        {
+          "club": null,
+          "key": "recon",
+          "name": "Recon"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool U",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Pittsburgh Venom 3",
+              "seed": null,
+              "team": "pittsburgh-venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool U",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool U",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H20 U16 Gold",
+              "seed": null,
+              "team": "h20-u16-gold"
+            },
+            {
+              "label": "Pittsburgh Venom 3",
+              "seed": null,
+              "team": "pittsburgh-venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool U",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool U",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool U",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H20 U16 Gold",
+              "seed": null,
+              "team": "h20-u16-gold"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool U",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool U",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Pittsburgh Venom 3",
+              "seed": null,
+              "team": "pittsburgh-venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool U",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool U",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "H20 U16 Gold",
+              "seed": null,
+              "team": "h20-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool U",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Pittsburgh Venom 3",
+              "seed": null,
+              "team": "pittsburgh-venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool U",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "H20 U16 Gold",
+              "seed": null,
+              "team": "h20-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": null
+        }
+      ],
+      "name": "U16- U",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool U",
+          "rows": [
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "maryland-legacy-aqua",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": 6,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "pa-united-gold",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-black",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "h20-u16-gold",
+              "w": 0
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "pittsburgh-venom-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-u",
+      "teams": [
+        {
+          "club": null,
+          "key": "h20-u16-gold",
+          "name": "H20 U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-black",
+          "name": "High Voltage Black"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-aqua",
+          "name": "Maryland Legacy Aqua"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom-3",
+          "name": "Pittsburgh Venom 3"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Venom 3",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Team Chesapeake U19 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u19-blue"
+            },
+            {
+              "label": "PAAC Strong",
+              "seed": null,
+              "team": "paac-strong"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Venom 3",
+              "seed": null,
+              "team": "venom-3"
+            },
+            {
+              "label": "Team Chesapeake U19 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "PAAC Strong",
+              "seed": null,
+              "team": "paac-strong"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PAAC Strong",
+              "seed": null,
+              "team": "paac-strong"
+            },
+            {
+              "label": "Venom 3",
+              "seed": null,
+              "team": "venom-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Team Chesapeake U19 Blue",
+              "seed": null,
+              "team": "team-chesapeake-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool A 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:36",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool A 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:36",
+          "winner": null
+        }
+      ],
+      "name": "U19 - A",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 9,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "venom-3",
+              "w": 0
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-gold",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "paac-strong",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "team-chesapeake-u19-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-a",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-voltage-gold",
+          "name": "High Voltage Gold"
+        },
+        {
+          "club": null,
+          "key": "paac-strong",
+          "name": "PAAC Strong"
+        },
+        {
+          "club": null,
+          "key": "team-chesapeake-u19-blue",
+          "name": "Team Chesapeake U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "venom-3",
+          "name": "Venom 3"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool P",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Turquiose",
+              "seed": null,
+              "team": "maryland-legacy-turquiose"
+            },
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool P",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Marojoka Yellow",
+              "seed": null,
+              "team": "marojoka-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool P",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool P",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Yellow",
+              "seed": null,
+              "team": "marojoka-yellow"
+            },
+            {
+              "label": "Maryland Legacy Turquiose",
+              "seed": null,
+              "team": "maryland-legacy-turquiose"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool P",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Thresher Sharks",
+              "seed": null,
+              "team": "thresher-sharks"
+            },
+            {
+              "label": "Marojoka Yellow",
+              "seed": null,
+              "team": "marojoka-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool P",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC",
+              "seed": null,
+              "team": "blue-stripe-fhc"
+            },
+            {
+              "label": "Maryland Legacy Turquiose",
+              "seed": null,
+              "team": "maryland-legacy-turquiose"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 5",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool P 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool P 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:36",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 4",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool P 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool P 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:36",
+          "winner": null
+        }
+      ],
+      "name": "U19 - P",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool P",
+          "rows": [
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "marojoka-yellow",
+              "w": 0
+            },
+            {
+              "ga": 4,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "maryland-legacy-turquiose",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "thresher-sharks",
+              "w": 0
+            },
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "blue-stripe-fhc",
+              "w": 3
+            }
+          ]
+        }
+      ],
+      "slug": "u19-p",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-stripe-fhc",
+          "name": "Blue Stripe FHC"
+        },
+        {
+          "club": null,
+          "key": "marojoka-yellow",
+          "name": "Marojoka Yellow"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-turquiose",
+          "name": "Maryland Legacy Turquiose"
+        },
+        {
+          "club": null,
+          "key": "thresher-sharks",
+          "name": "Thresher Sharks"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool X",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PAAC Power",
+              "seed": null,
+              "team": "paac-power"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool X",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Alleycats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool X",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Turquoise",
+              "seed": null,
+              "team": "marojoka-turquoise"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool X",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PAAC Power",
+              "seed": null,
+              "team": "paac-power"
+            },
+            {
+              "label": "Alleycats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool X",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Turquoise",
+              "seed": null,
+              "team": "marojoka-turquoise"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool X",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            },
+            {
+              "label": "Alleycats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool X",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PAAC Power",
+              "seed": null,
+              "team": "paac-power"
+            },
+            {
+              "label": "Marojoka Turquoise",
+              "seed": null,
+              "team": "marojoka-turquoise"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool X",
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Tigers",
+              "seed": null,
+              "team": "tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool X",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Turquoise",
+              "seed": null,
+              "team": "marojoka-turquoise"
+            },
+            {
+              "label": "Alleycats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "Spooky Nook Field Hockey - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool X",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PAAC Power",
+              "seed": null,
+              "team": "paac-power"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - X",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool X",
+          "rows": [
+            {
+              "ga": 10,
+              "gd": 1,
+              "gf": 11,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "paac-power",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "tigers",
+              "w": 4
+            },
+            {
+              "ga": 29,
+              "gd": -28,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "marojoka-turquoise",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": 7,
+              "gf": 13,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "alleycats-pumas",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": 7,
+              "gf": 16,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-voltage-black",
+              "w": 3
+            }
+          ]
+        }
+      ],
+      "slug": "u19-x",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-pumas",
+          "name": "Alleycats Pumas"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-black",
+          "name": "High Voltage Black"
+        },
+        {
+          "club": null,
+          "key": "marojoka-turquoise",
+          "name": "Marojoka Turquoise"
+        },
+        {
+          "club": null,
+          "key": "paac-power",
+          "name": "PAAC Power"
+        },
+        {
+          "club": null,
+          "key": "tigers",
+          "name": "Tigers"
+        }
+      ]
+    }
+  ],
+  "end": "2024-01-06",
+  "id": "nook-winter-series-2024-01-06",
+  "kind": "indoor-tournament",
+  "name": "Nook Sports Winter Field Hockey Series, January 6, 2024",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Each pool is a division of its own here, as TourneyMachine lists it; a pool’s placing games, where it has any, have no score there.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231229170628676a97bc036856d41",
+  "series": "nook-winter-series",
+  "sources": [
+    {
+      "quote": "2023-2024 Winter Field Hockey Tournament Series 1/6 Jan 6, 2024 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231229170628676a97bc036856d41",
+      "what": "TourneyMachine’s results for the 2023-2024 Winter Field Hockey Tournament Series 1/6"
+    }
+  ],
+  "start": "2024-01-06",
+  "venue": "Spooky Nook Sports"
+}

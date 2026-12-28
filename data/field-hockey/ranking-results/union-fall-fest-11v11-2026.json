@@ -1,0 +1,1452 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Apple Cider",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U14 Home",
+              "seed": null,
+              "team": "mayhem-u14-home"
+            },
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Apple Cider",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "KROSSFIRE 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Apple Cider",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            },
+            {
+              "label": "MAYHEM U14 Home",
+              "seed": null,
+              "team": "mayhem-u14-home"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Apple Cider",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange",
+              "seed": null,
+              "team": "horizon-orange"
+            },
+            {
+              "label": "KROSSFIRE 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Apple Cider",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": 2,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "Hammers Blue",
+              "seed": 3,
+              "team": "hammers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE 14",
+              "seed": 4,
+              "team": "krossfire-14"
+            },
+            {
+              "label": "MAYHEM U14 Home",
+              "seed": 5,
+              "team": "mayhem-u14-home"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Orange",
+              "seed": 1,
+              "team": "horizon-orange"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Apple Cider",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Apple Cider",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 7,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-orange",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "powerhouse-lightning",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "hammers-blue",
+              "w": 0
+            },
+            {
+              "ga": 3,
+              "gd": -3,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "krossfire-14",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "mayhem-u14-home",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-apple-cider",
+      "teams": [
+        {
+          "club": null,
+          "key": "hammers-blue",
+          "name": "Hammers Blue"
+        },
+        {
+          "club": null,
+          "key": "horizon-orange",
+          "name": "Horizon Orange"
+        },
+        {
+          "club": null,
+          "key": "krossfire-14",
+          "name": "KROSSFIRE 14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u14-home",
+          "name": "MAYHEM U14 Home"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning",
+          "name": "PowerHouse Lightning"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Apple Crisp A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Apple Crisp B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Hammers Gray",
+              "seed": null,
+              "team": "hammers-gray"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Apple Crisp A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Field Hockey U14",
+              "seed": null,
+              "team": "tc-shore-field-hockey-u14"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Apple Crisp B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "Hammers Gray",
+              "seed": null,
+              "team": "hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Apple Crisp A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "TC Shore Field Hockey U14",
+              "seed": null,
+              "team": "tc-shore-field-hockey-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Apple Crisp B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": 2,
+              "team": "cpfh"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": 2,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": 3,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "Hammers Gray",
+              "seed": 3,
+              "team": "hammers-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Field Hockey U14",
+              "seed": 1,
+              "team": "tc-shore-field-hockey-u14"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": 1,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Apple Crisp",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Apple Crisp A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "tc-shore-field-hockey-u14",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "cpfh",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-storm",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 Apple Crisp B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "shore-byrds",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "powerhouse-thunder",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -14,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-apple-crisp",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "hammers-gray",
+          "name": "Hammers Gray"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-storm",
+          "name": "PowerHouse Storm"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder",
+          "name": "PowerHouse Thunder"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds",
+          "name": "Shore Byrds"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-field-hockey-u14",
+          "name": "TC Shore Field Hockey U14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            },
+            {
+              "label": "TC Shore Field Hockey U16",
+              "seed": null,
+              "team": "tc-shore-field-hockey-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "TC Shore Field Hockey U16",
+              "seed": null,
+              "team": "tc-shore-field-hockey-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "TC Shore Field Hockey U16",
+              "seed": null,
+              "team": "tc-shore-field-hockey-u16"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Pumpkin Pie",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 White",
+              "seed": null,
+              "team": "mayhem-u16-white"
+            },
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Pumpkin Pie",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Pumpkin Pie",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-lightning",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-flash",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "mayhem-u16-white",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "tc-shore-field-hockey-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-pumpkin-pie",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-flash",
+          "name": "Horizon Flash"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u16-white",
+          "name": "MAYHEM U16 White"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning",
+          "name": "PowerHouse Lightning"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-field-hockey-u16",
+          "name": "TC Shore Field Hockey U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Pumpkin Spice",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Pumpkin Spice",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Pumpkin Spice",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Pumpkin Spice",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Pumpkin Spice",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE 16",
+              "seed": 2,
+              "team": "krossfire-16"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": 3,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": 4,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": 5,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink",
+              "seed": 1,
+              "team": "blue-star-pink"
+            },
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Pumpkin Spice",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Pumpkin Spice",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "blue-star-pink",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "krossfire-16",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "powerhouse-strikers",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": -5,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "horizon-fire",
+              "w": 0
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-storm",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-pumpkin-spice",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-pink",
+          "name": "Blue Star Pink"
+        },
+        {
+          "club": null,
+          "key": "horizon-fire",
+          "name": "Horizon Fire"
+        },
+        {
+          "club": null,
+          "key": "krossfire-16",
+          "name": "KROSSFIRE 16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-storm",
+          "name": "PowerHouse Storm"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers",
+          "name": "PowerHouse Strikers"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - IBX Indoor Field",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            },
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-08",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Caramel Apple",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Caramel Apple",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Caramel Apple",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "horizon-storm",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-lightning",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 0,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "blue-star-pink",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-strikers",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-caramel-apple",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-pink",
+          "name": "Blue Star Pink"
+        },
+        {
+          "club": null,
+          "key": "horizon-storm",
+          "name": "Horizon Storm"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning",
+          "name": "PowerHouse Lightning"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers",
+          "name": "PowerHouse Strikers"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-08",
+  "id": "union-fall-fest-11v11-2026",
+  "kind": "tournament",
+  "name": "2026 Union Sports Fall Fest, 11v11",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "Union Sports",
+  "place": "Chester, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202609171418287705ae5e02d359341",
+  "series": "union-fall-fest-11v11",
+  "sources": [
+    {
+      "quote": "Union Sports Fall Fest - 11v11 Nov 8, 2026 Chester, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202609171418287705ae5e02d359341",
+      "what": "TourneyMachine’s results for the Union Sports Fall Fest - 11v11"
+    },
+    {
+      "quote": "The third annual Fall Fest Field Hockey Tournament presented by Union Sports returns to the WSFS Bank Sportsplex this November 7th and 8th! … open to 7v7 (U10-U19) and 11v11 (U14, U16, U19) teams.",
+      "url": "https://www.wsfsbanksportsplex.com/fall-fest-field-hockey-tournament/",
+      "what": "The WSFS Bank Sportsplex’s page for the tournament (its dates, and the ages that play seven and eleven a side)"
+    }
+  ],
+  "start": "2026-11-08",
+  "venue": "WSFS Bank Sportsplex"
+}

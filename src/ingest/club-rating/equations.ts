@@ -39,7 +39,7 @@ interface Row {
 
 export interface Design {
   programs: string[];
-  /** `${club}|${age}` → how many teams the club fielded at each event (championship sides apart). */
+  /** `${club}|${age}` → how many teams the club fielded at each event that shows depth (SideKey.showsDepth). */
   showings: Map<string, Showing[]>;
   /** SideKey.team values, when lambdaTeam is set. */
   teams: string[];
@@ -127,7 +127,7 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
   });
   const showings = new Map<string, Showing[]>();
   for (const s of sides) {
-    if (s.surface === null) continue;
+    if (s.surface === null || !s.showsDepth) continue;
     const ca = clubAgeKey(s.club, s.age);
     if (!showings.has(ca)) showings.set(ca, []);
     const shown = showings.get(ca)!.find((x) => x.event === s.event);

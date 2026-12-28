@@ -1,0 +1,3598 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "Souderton Strikers Red U14",
+              "seed": null,
+              "team": "souderton-strikers-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Navy Blue U14",
+              "seed": null,
+              "team": "steel-fhc-navy-blue-u14"
+            },
+            {
+              "label": "SWS Green u14",
+              "seed": null,
+              "team": "sws-green-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U12 Chilly",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "Souderton Strikers Red U14",
+              "seed": null,
+              "team": "souderton-strikers-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U12 Chilly",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "Krossfire Black U14",
+              "seed": null,
+              "team": "krossfire-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U12 Chilly",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "SWS Green u14",
+              "seed": null,
+              "team": "sws-green-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "U12 Chilly",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            },
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "Steel FHC Navy Blue U14",
+              "seed": null,
+              "team": "steel-fhc-navy-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U12 Chilly",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire Black U14",
+              "seed": null,
+              "team": "krossfire-black-u14"
+            },
+            {
+              "label": "SWS Green u14",
+              "seed": null,
+              "team": "sws-green-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U12 Chilly",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U12 Chilly",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "SWS Green u14",
+              "seed": null,
+              "team": "sws-green-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Steel FHC Navy Blue U14",
+              "seed": null,
+              "team": "steel-fhc-navy-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "U12 Chilly",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            },
+            {
+              "label": "Souderton Strikers Red U14",
+              "seed": null,
+              "team": "souderton-strikers-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "U12 Chilly",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire Black U14",
+              "seed": null,
+              "team": "krossfire-black-u14"
+            },
+            {
+              "label": "Steel FHC Navy Blue U14",
+              "seed": null,
+              "team": "steel-fhc-navy-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire Black U14",
+              "seed": null,
+              "team": "krossfire-black-u14"
+            },
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P18",
+          "pool": "U12 Chilly",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            },
+            {
+              "label": "Souderton Strikers Red U14",
+              "seed": null,
+              "team": "souderton-strikers-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U12 Chilly",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Chilly",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U12 Chilly",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-black-u14",
+              "w": 4
+            },
+            {
+              "ga": 8,
+              "gd": 7,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-red-u14",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u14",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "south-jersey-edge-u14",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 4,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-blue-u14",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "sws-green-u14",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "steel-fhc-navy-blue-u14",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-gold-u14",
+              "w": 0
+            },
+            {
+              "ga": 21,
+              "gd": -19,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-strikers-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-chilly",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-blue-u14",
+          "name": "Horizon Blue U14"
+        },
+        {
+          "club": null,
+          "key": "krossfire-black-u14",
+          "name": "Krossfire Black U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u14",
+          "name": "PowerHouse Gold U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u14",
+          "name": "PowerHouse Lightning U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u14",
+          "name": "PowerHouse Strikers U14"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-red-u14",
+          "name": "Souderton Strikers Red U14"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u14",
+          "name": "South Jersey Edge U14"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-navy-blue-u14",
+          "name": "Steel FHC Navy Blue U14"
+        },
+        {
+          "club": null,
+          "key": "sws-green-u14",
+          "name": "SWS Green u14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Wind",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Souderton Strikers Black U14",
+              "seed": null,
+              "team": "souderton-strikers-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Wind",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver U14",
+              "seed": null,
+              "team": "souderton-strikers-silver-u14"
+            },
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Wind",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Souderton Strikers Silver U14",
+              "seed": null,
+              "team": "souderton-strikers-silver-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Wind",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            },
+            {
+              "label": "Souderton Strikers Black U14",
+              "seed": null,
+              "team": "souderton-strikers-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Wind",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Souderton Strikers Black U14",
+              "seed": null,
+              "team": "souderton-strikers-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Wind",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            },
+            {
+              "label": "Souderton Strikers Silver U14",
+              "seed": null,
+              "team": "souderton-strikers-silver-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Wind",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Wind",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Souderton Strikers Silver U14",
+              "seed": null,
+              "team": "souderton-strikers-silver-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Wind",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black U14",
+              "seed": null,
+              "team": "souderton-strikers-black-u14"
+            },
+            {
+              "label": "Krossfire Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Wind",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Krossfire Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Wind",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Wind",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Krossfire Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Wind",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Wind",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 20,
+              "gf": 21,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-red-u14",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "steel-fhc-u14",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-silver-u14",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-thunder-u14",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -12,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-black-u14",
+              "w": 0
+            },
+            {
+              "ga": 18,
+              "gd": -17,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-silver-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-wind",
+      "teams": [
+        {
+          "club": null,
+          "key": "krossfire-red-u14",
+          "name": "Krossfire Red U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u14",
+          "name": "PowerHouse Silver U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u14",
+          "name": "PowerHouse Thunder U14"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-black-u14",
+          "name": "Souderton Strikers Black U14"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-silver-u14",
+          "name": "Souderton Strikers Silver U14"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-u14",
+          "name": "Steel FHC U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Frostbite",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Fire U16",
+              "seed": null,
+              "team": "warhawks-fire-u16"
+            },
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Frostbite",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "Marojoka Lavender U16",
+              "seed": null,
+              "team": "marojoka-lavender-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Frostbite",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Ice Blue U16",
+              "seed": null,
+              "team": "steel-fhc-ice-blue-u16"
+            },
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Frostbite",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Fire U16",
+              "seed": null,
+              "team": "warhawks-fire-u16"
+            },
+            {
+              "label": "Marojoka Lavender U16",
+              "seed": null,
+              "team": "marojoka-lavender-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Frostbite",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Ice Blue U16",
+              "seed": null,
+              "team": "steel-fhc-ice-blue-u16"
+            },
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Frostbite",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Frostbite",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Ice Blue U16",
+              "seed": null,
+              "team": "steel-fhc-ice-blue-u16"
+            },
+            {
+              "label": "Warhawks Fire U16",
+              "seed": null,
+              "team": "warhawks-fire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Frostbite",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Marojoka Lavender U16",
+              "seed": null,
+              "team": "marojoka-lavender-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Frostbite",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Frostbite",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Fire U16",
+              "seed": null,
+              "team": "warhawks-fire-u16"
+            },
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Frostbite",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Ice Blue U16",
+              "seed": null,
+              "team": "steel-fhc-ice-blue-u16"
+            },
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Frostbite",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Lavender U16",
+              "seed": null,
+              "team": "marojoka-lavender-u16"
+            },
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Frostbite",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Frostbite",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 23,
+              "gf": 25,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u16",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-gold-u16",
+              "w": 4
+            },
+            {
+              "ga": 12,
+              "gd": -3,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "steel-fhc-ice-blue-u16",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -5,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "south-jersey-edge-u16",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -7,
+              "gf": 6,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-fire-u16",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "marojoka-lavender-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-frostbite",
+      "teams": [
+        {
+          "club": null,
+          "key": "marojoka-lavender-u16",
+          "name": "Marojoka Lavender U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u16",
+          "name": "PowerHouse Gold U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u16",
+          "name": "PowerHouse Lightning U16"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u16",
+          "name": "South Jersey Edge U16"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-ice-blue-u16",
+          "name": "Steel FHC Ice Blue U16"
+        },
+        {
+          "club": null,
+          "key": "warhawks-fire-u16",
+          "name": "Warhawks Fire U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Icicle",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "Souderton Strikers Red u16",
+              "seed": null,
+              "team": "souderton-strikers-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Icicle",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Icicle",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue U16",
+              "seed": null,
+              "team": "steel-fhc-cool-blue-u16"
+            },
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Icicle",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Icicle",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue U16",
+              "seed": null,
+              "team": "steel-fhc-cool-blue-u16"
+            },
+            {
+              "label": "Souderton Strikers Red u16",
+              "seed": null,
+              "team": "souderton-strikers-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Icicle",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Icicle",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue U16",
+              "seed": null,
+              "team": "steel-fhc-cool-blue-u16"
+            },
+            {
+              "label": "PowerHouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Icicle",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Icicle",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "Souderton Strikers Red u16",
+              "seed": null,
+              "team": "souderton-strikers-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Icicle",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "SWS U16",
+              "seed": null,
+              "team": "sws-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Icicle",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue U16",
+              "seed": null,
+              "team": "steel-fhc-cool-blue-u16"
+            },
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Icicle",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            },
+            {
+              "label": "Souderton Strikers Red u16",
+              "seed": null,
+              "team": "souderton-strikers-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Icicle",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Icicle",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-pink-u16",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 6,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "sws-u16",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-red-u16",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "steel-fhc-cool-blue-u16",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-silver-u16",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-strikers-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-icicle",
+      "teams": [
+        {
+          "club": null,
+          "key": "mayhem-pink-u16",
+          "name": "Mayhem Pink U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u16",
+          "name": "PowerHouse Silver U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u16",
+          "name": "PowerHouse Strikers U16"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-red-u16",
+          "name": "Souderton Strikers Red u16"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-cool-blue-u16",
+          "name": "Steel FHC Cool Blue U16"
+        },
+        {
+          "club": null,
+          "key": "sws-u16",
+          "name": "SWS U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Shiver",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            },
+            {
+              "label": "SWS Purple U16",
+              "seed": null,
+              "team": "sws-purple-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Shiver",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver U16",
+              "seed": null,
+              "team": "souderton-strikers-silver-u16"
+            },
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Shiver",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver U16",
+              "seed": null,
+              "team": "souderton-strikers-silver-u16"
+            },
+            {
+              "label": "SWS Purple U16",
+              "seed": null,
+              "team": "sws-purple-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Shiver",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            },
+            {
+              "label": "Souderton Strikers Gold U16",
+              "seed": null,
+              "team": "souderton-strikers-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Shiver",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            },
+            {
+              "label": "SWS Purple U16",
+              "seed": null,
+              "team": "sws-purple-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Shiver",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Silver U16",
+              "seed": null,
+              "team": "souderton-strikers-silver-u16"
+            },
+            {
+              "label": "H2O Silver U16",
+              "seed": null,
+              "team": "h2o-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Shiver",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            },
+            {
+              "label": "H2O Silver U16",
+              "seed": null,
+              "team": "h2o-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Shiver",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            },
+            {
+              "label": "Souderton Strikers Silver U16",
+              "seed": null,
+              "team": "souderton-strikers-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Shiver",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold U16",
+              "seed": null,
+              "team": "souderton-strikers-gold-u16"
+            },
+            {
+              "label": "SWS Purple U16",
+              "seed": null,
+              "team": "sws-purple-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Shiver",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            },
+            {
+              "label": "H2O Silver U16",
+              "seed": null,
+              "team": "h2o-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Shiver",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            },
+            {
+              "label": "Souderton Strikers Gold U16",
+              "seed": null,
+              "team": "souderton-strikers-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Shiver",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O Silver U16",
+              "seed": null,
+              "team": "h2o-silver-u16"
+            },
+            {
+              "label": "Souderton Strikers Gold U16",
+              "seed": null,
+              "team": "souderton-strikers-gold-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Shiver",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Shiver",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-thunder-u16",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "h2o-silver-u16",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "sws-purple-u16",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "souderton-strikers-gold-u16",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-bronze-u16",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -10,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-silver-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-shiver",
+      "teams": [
+        {
+          "club": null,
+          "key": "h2o-silver-u16",
+          "name": "H2O Silver U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bronze-u16",
+          "name": "PowerHouse Bronze U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u16",
+          "name": "PowerHouse Thunder U16"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-gold-u16",
+          "name": "Souderton Strikers Gold U16"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-silver-u16",
+          "name": "Souderton Strikers Silver U16"
+        },
+        {
+          "club": null,
+          "key": "sws-purple-u16",
+          "name": "SWS Purple U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Cold",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Freedom HKY Nationals",
+              "seed": null,
+              "team": "freedom-hky-nationals"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U19 Cold",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "South Jersey Edge U19",
+              "seed": null,
+              "team": "south-jersey-edge-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U19 Cold",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Green U19",
+              "seed": null,
+              "team": "marojoka-green-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Cold",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Cold",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Nationals",
+              "seed": null,
+              "team": "freedom-hky-nationals"
+            },
+            {
+              "label": "Marojoka Green U19",
+              "seed": null,
+              "team": "marojoka-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Cold",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U19",
+              "seed": null,
+              "team": "south-jersey-edge-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Cold",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Marojoka Green U19",
+              "seed": null,
+              "team": "marojoka-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Cold",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Cold",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U19",
+              "seed": null,
+              "team": "south-jersey-edge-u19"
+            },
+            {
+              "label": "Freedom HKY Nationals",
+              "seed": null,
+              "team": "freedom-hky-nationals"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Cold",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "22:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Cold",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U19",
+              "seed": null,
+              "team": "south-jersey-edge-u19"
+            },
+            {
+              "label": "Marojoka Green U19",
+              "seed": null,
+              "team": "marojoka-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "22:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Cold",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "Freedom HKY Nationals",
+              "seed": null,
+              "team": "freedom-hky-nationals"
+            }
+          ],
+          "stage": "pool",
+          "time": "22:24",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Cold",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Cold",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-lightning-u19",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 5,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "elite-fhc-black-u19",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": -1,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "marojoka-green-u19",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 1,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "mayhem-pink-u19",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": 1,
+              "gf": 9,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-nationals",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -17,
+              "gf": 5,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "south-jersey-edge-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-cold",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-black-u19",
+          "name": "Elite FHC Black U19"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-nationals",
+          "name": "Freedom HKY Nationals"
+        },
+        {
+          "club": null,
+          "key": "marojoka-green-u19",
+          "name": "Marojoka Green U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-pink-u19",
+          "name": "Mayhem Pink U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u19",
+          "name": "PowerHouse Lightning U19"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u19",
+          "name": "South Jersey Edge U19"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Frost",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "DE Mako Sharks U19",
+              "seed": null,
+              "team": "de-mako-sharks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Frost",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            },
+            {
+              "label": "ELITE FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Frost",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit U19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Frost",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            },
+            {
+              "label": "DE Mako Sharks U19",
+              "seed": null,
+              "team": "de-mako-sharks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Frost",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Frost",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit U19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Frost",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "DE Mako Sharks U19",
+              "seed": null,
+              "team": "de-mako-sharks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Frost",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Spirit U19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            },
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Frost",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "ELITE FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Frost",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DE Mako Sharks U19",
+              "seed": null,
+              "team": "de-mako-sharks-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit U19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U19 Frost",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "ELITE FHC Blue U19",
+              "seed": null,
+              "team": "elite-fhc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "U19 Frost",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Frost",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Frost",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-gold-u19",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 14,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-strikers-u19",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 5,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "sws-u19",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-blue-u19",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-spirit-u19",
+              "w": 1
+            },
+            {
+              "ga": 26,
+              "gd": -25,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "de-mako-sharks-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-frost",
+      "teams": [
+        {
+          "club": null,
+          "key": "de-mako-sharks-u19",
+          "name": "DE Mako Sharks U19"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-blue-u19",
+          "name": "ELITE FHC Blue U19"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-spirit-u19",
+          "name": "Freedom HKY Spirit U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u19",
+          "name": "PowerHouse Gold U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u19",
+          "name": "PowerHouse Strikers u19"
+        },
+        {
+          "club": null,
+          "key": "sws-u19",
+          "name": "SWS U19"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Snow",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "Souderton Strikers Black U19",
+              "seed": null,
+              "team": "souderton-strikers-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U19 Snow",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White U19",
+              "seed": null,
+              "team": "souderton-strikers-white-u19"
+            },
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Snow",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Snow",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder u19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Souderton Strikers Black U19",
+              "seed": null,
+              "team": "souderton-strikers-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Snow",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Snow",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder u19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Souderton Strikers White U19",
+              "seed": null,
+              "team": "souderton-strikers-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Snow",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black U19",
+              "seed": null,
+              "team": "souderton-strikers-black-u19"
+            },
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Snow",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White U19",
+              "seed": null,
+              "team": "souderton-strikers-white-u19"
+            },
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Snow",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Black U19",
+              "seed": null,
+              "team": "souderton-strikers-black-u19"
+            },
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Snow",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder u19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U19 Snow",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White U19",
+              "seed": null,
+              "team": "souderton-strikers-white-u19"
+            },
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Snow",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder u19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Snow",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Snow",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-silver-u19",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 14,
+              "gf": 18,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-green-u19",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 0,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "powerhouse-thunder-u19",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "souderton-strikers-white-u19",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -1,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "h2o-white-u19",
+              "w": 1
+            },
+            {
+              "ga": 25,
+              "gd": -25,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-black-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-snow",
+      "teams": [
+        {
+          "club": null,
+          "key": "h2o-white-u19",
+          "name": "H2O White U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-green-u19",
+          "name": "Mayhem Green U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u19",
+          "name": "PowerHouse Silver U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u19",
+          "name": "PowerHouse Thunder u19"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-black-u19",
+          "name": "Souderton Strikers Black U19"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white-u19",
+          "name": "Souderton Strikers White U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-05",
+  "id": "premier-sticks-winter-series-2026-12-05",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 5, 2026",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611042120310895d183a25032e49",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "Premier Sticks Winter Series Dec 5th Dec 5, 2026 Downingtwon, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611042120310895d183a25032e49",
+      "what": "TourneyMachine’s results for the Premier Sticks Winter Series Dec 5th"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (its days, that it is indoor, and who may play)"
+    }
+  ],
+  "start": "2026-12-05",
+  "venue": "United Sports"
+}

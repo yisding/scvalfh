@@ -34,6 +34,8 @@ export interface RatedGame {
   score: [number, number];
   /** Its event's pools were drawn by strength (RatedEvent.seededPools, §72.2). */
   seeded?: true;
+  /** Its event shows no depth (RatedEvent.noDepth, §81.2). */
+  noDepth?: true;
 }
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -44,6 +46,9 @@ function readArchived(root: string, folder: string, ev: RatedEvent): PastEdition
   if (edition.id !== ev.id) throw new Error(`club rating: ${file} holds ${edition.id}`);
   return edition;
 }
+
+/** What an event says of its every game. */
+const flags = (ev: RatedEvent) => ({ ...(ev.seededPools ? { seeded: true as const } : {}), ...(ev.noDepth ? { noDepth: true as const } : {}) });
 
 /** An edition's rated games: the scored ones, or, when `scheduled`, those with two teams and no score yet (each read as 0-0). */
 function archivedGames(edition: PastEdition, ev: RatedEvent, scheduled = false): RatedGame[] {
@@ -76,7 +81,7 @@ function archivedGames(edition: PastEdition, ev: RatedEvent, scheduled = false):
         date,
         teams: [names.get(a.team)!, names.get(b.team)!],
         score: [score[0], score[1]],
-        ...(ev.seededPools ? { seeded: true } : {}),
+        ...flags(ev),
       });
     }
   }
@@ -117,7 +122,7 @@ function liveGames(root: string, ev: RatedEvent, scheduled = false): RatedGame[]
       date,
       teams: [names.get(a.teamId)!, names.get(b.teamId)!],
       score: [score[0]!, score[1]!],
-      ...(ev.seededPools ? { seeded: true } : {}),
+      ...flags(ev),
     });
   }
   return out;

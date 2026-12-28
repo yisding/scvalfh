@@ -1,0 +1,3213 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U14A Group A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "Next Level FH Club, U14 Blue",
+              "seed": null,
+              "team": "next-level-fh-club-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U14A Group A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Silver",
+              "seed": null,
+              "team": "uprise-silver"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14A Group B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            },
+            {
+              "label": "UNITED FHC U14 Stars",
+              "seed": null,
+              "team": "united-fhc-u14-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14A Group B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Heat",
+              "seed": null,
+              "team": "ppa-heat"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U14A Group A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Blue",
+              "seed": null,
+              "team": "next-level-fh-club-u14-blue"
+            },
+            {
+              "label": "UPRISE Silver",
+              "seed": null,
+              "team": "uprise-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U14A Group A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U14A Group B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Heat",
+              "seed": null,
+              "team": "ppa-heat"
+            },
+            {
+              "label": "UNITED FHC U14 Stars",
+              "seed": null,
+              "team": "united-fhc-u14-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U14A Group B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U14A Group A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "Next Level FH Club, U14 Blue",
+              "seed": null,
+              "team": "next-level-fh-club-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U14A Group A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": null,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "UPRISE Silver",
+              "seed": null,
+              "team": "uprise-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U14A Group B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "UNITED FHC U14 Stars",
+              "seed": null,
+              "team": "united-fhc-u14-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14A Group B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            },
+            {
+              "label": "PPA Heat",
+              "seed": null,
+              "team": "ppa-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Silver",
+              "seed": 3,
+              "team": "uprise-silver"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": 3,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14",
+              "seed": 4,
+              "team": "warhawks-u14"
+            },
+            {
+              "label": "SJ Edge 1",
+              "seed": 4,
+              "team": "sj-edge-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": 2,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "PPA Heat",
+              "seed": 2,
+              "team": "ppa-heat"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Blue",
+              "seed": 1,
+              "team": "next-level-fh-club-u14-blue"
+            },
+            {
+              "label": "UNITED FHC U14 Stars",
+              "seed": 1,
+              "team": "united-fhc-u14-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14A",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "next-level-fh-club-u14-blue"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U14A Group A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "next-level-fh-club-u14-blue",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "elite-fhc-black",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "uprise-silver",
+              "w": 0
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks-u14",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14A Group B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "united-fhc-u14-stars",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ppa-heat",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "elite-fhc-blue",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "sj-edge-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14a",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-black",
+          "name": "Elite FHC Black"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-blue",
+          "name": "Elite FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-fh-club-u14-blue",
+          "name": "Next Level FH Club, U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "ppa-heat",
+          "name": "PPA Heat"
+        },
+        {
+          "club": null,
+          "key": "sj-edge-1",
+          "name": "SJ Edge 1"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u14-stars",
+          "name": "UNITED FHC U14 Stars"
+        },
+        {
+          "club": null,
+          "key": "uprise-silver",
+          "name": "UPRISE Silver"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14",
+          "name": "Warhawks U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U14B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            },
+            {
+              "label": "UNITED FHC U14 Stripes",
+              "seed": null,
+              "team": "united-fhc-u14-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "U14B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TGT Gold",
+              "seed": null,
+              "team": "tgt-gold"
+            },
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC White",
+              "seed": null,
+              "team": "elite-fhc-white"
+            },
+            {
+              "label": "Shock U14",
+              "seed": null,
+              "team": "shock-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U14B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "UNITED FHC U14 Stripes",
+              "seed": null,
+              "team": "united-fhc-u14-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC White",
+              "seed": null,
+              "team": "elite-fhc-white"
+            },
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            },
+            {
+              "label": "Shock U14",
+              "seed": null,
+              "team": "shock-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TGT Gold",
+              "seed": null,
+              "team": "tgt-gold"
+            },
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:52",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U14B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC White",
+              "seed": null,
+              "team": "elite-fhc-white"
+            },
+            {
+              "label": "UNITED FHC U14 Stripes",
+              "seed": null,
+              "team": "united-fhc-u14-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U14B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            },
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TGT Gold",
+              "seed": null,
+              "team": "tgt-gold"
+            },
+            {
+              "label": "Shock U14",
+              "seed": null,
+              "team": "shock-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U14B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "Elite FHC White",
+              "seed": null,
+              "team": "elite-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U14 Stripes",
+              "seed": null,
+              "team": "united-fhc-u14-stripes"
+            },
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "Shock U14",
+              "seed": null,
+              "team": "shock-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FSC White",
+              "seed": null,
+              "team": "fsc-white"
+            },
+            {
+              "label": "TGT Gold",
+              "seed": null,
+              "team": "tgt-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:44",
+          "winner": null
+        }
+      ],
+      "name": "U14B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "sj-edge-2",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "fsc-white",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "shock-u14",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "elite-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "tgt-gold",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "elite-fhc-gray",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "united-fhc-u14-stripes",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14b",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-gray",
+          "name": "Elite FHC Gray"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-white",
+          "name": "Elite FHC White"
+        },
+        {
+          "club": null,
+          "key": "fsc-white",
+          "name": "FSC White"
+        },
+        {
+          "club": null,
+          "key": "shock-u14",
+          "name": "Shock U14"
+        },
+        {
+          "club": null,
+          "key": "sj-edge-2",
+          "name": "SJ Edge 2"
+        },
+        {
+          "club": null,
+          "key": "tgt-gold",
+          "name": "TGT Gold"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u14-stripes",
+          "name": "UNITED FHC U14 Stripes"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U16A Group A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Maize",
+              "seed": null,
+              "team": "next-level-fh-club-u14-maize"
+            },
+            {
+              "label": "PPA Fire",
+              "seed": null,
+              "team": "ppa-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U16A Group A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16A Group B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16A Group B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16A Group A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Fire",
+              "seed": null,
+              "team": "ppa-fire"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U16A Group A",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Maize",
+              "seed": null,
+              "team": "next-level-fh-club-u14-maize"
+            },
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16A Group B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            },
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16A Group B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16A Group A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": null,
+              "team": "souderton-strikers-blue"
+            },
+            {
+              "label": "PPA Fire",
+              "seed": null,
+              "team": "ppa-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U16A Group A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Maize",
+              "seed": null,
+              "team": "next-level-fh-club-u14-maize"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16A Group B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks U16",
+              "seed": null,
+              "team": "delaware-sharks-u16"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U16A Group B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "East End Black U16",
+              "seed": null,
+              "team": "east-end-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": 3,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": 3,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Fire",
+              "seed": 2,
+              "team": "ppa-fire"
+            },
+            {
+              "label": "East End Black U16",
+              "seed": 2,
+              "team": "east-end-black-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level FH Club, U14 Maize",
+              "seed": 1,
+              "team": "next-level-fh-club-u14-maize"
+            },
+            {
+              "label": "Delaware Sharks U16",
+              "seed": 1,
+              "team": "delaware-sharks-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Blue",
+              "seed": 4,
+              "team": "souderton-strikers-blue"
+            },
+            {
+              "label": "Blue Fusion",
+              "seed": 4,
+              "team": "blue-fusion"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:28",
+          "winner": 1
+        }
+      ],
+      "name": "U16A",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "next-level-fh-club-u14-maize"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U16A Group A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "next-level-fh-club-u14-maize",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ppa-fire",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "east-end-blue",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -22,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16A Group B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 2,
+              "gf": 3,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "delaware-sharks-u16",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "east-end-black-u16",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "jersey-intensity",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-fusion",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16a",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-fusion",
+          "name": "Blue Fusion"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks-u16",
+          "name": "Delaware Sharks U16"
+        },
+        {
+          "club": null,
+          "key": "east-end-black-u16",
+          "name": "East End Black U16"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "next-level-fh-club-u14-maize",
+          "name": "Next Level FH Club, U14 Maize"
+        },
+        {
+          "club": null,
+          "key": "ppa-fire",
+          "name": "PPA Fire"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-blue",
+          "name": "Souderton Strikers Blue"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "UNITED FHC U16 Honor",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U16 Honor",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U16B",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U16B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U16 Honor",
+              "seed": null,
+              "team": "united-fhc-u16-honor"
+            },
+            {
+              "label": "SJ Edge 1",
+              "seed": null,
+              "team": "sj-edge-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U16B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U16 Honor",
+              "seed": 3,
+              "team": "united-fhc-u16-honor"
+            },
+            {
+              "label": "SJ Edge 1",
+              "seed": 4,
+              "team": "sj-edge-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": 1,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": 2,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:04",
+          "winner": 0
+        }
+      ],
+      "name": "U16B",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "elite-fhc-black"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U16B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "elite-fhc-black",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "tgt-emerald",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "united-fhc-u16-honor",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "sj-edge-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16b",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-black",
+          "name": "Elite FHC Black"
+        },
+        {
+          "club": null,
+          "key": "sj-edge-1",
+          "name": "SJ Edge 1"
+        },
+        {
+          "club": null,
+          "key": "tgt-emerald",
+          "name": "TGT Emerald"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u16-honor",
+          "name": "UNITED FHC U16 Honor"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16C",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shock U16",
+              "seed": null,
+              "team": "shock-u16"
+            },
+            {
+              "label": "Marple Newtown U16",
+              "seed": null,
+              "team": "marple-newtown-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            },
+            {
+              "label": "Shock U16",
+              "seed": null,
+              "team": "shock-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Marple Newtown U16",
+              "seed": null,
+              "team": "marple-newtown-u16"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            },
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U16C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shock U16",
+              "seed": null,
+              "team": "shock-u16"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16C",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "Marple Newtown U16",
+              "seed": null,
+              "team": "marple-newtown-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:36",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "U16C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U16 Fierce",
+              "seed": null,
+              "team": "horizon-u16-fierce"
+            },
+            {
+              "label": "Marple Newtown U16",
+              "seed": null,
+              "team": "marple-newtown-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:04",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U16C",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SJ Edge 2",
+              "seed": null,
+              "team": "sj-edge-2"
+            },
+            {
+              "label": "Shock U16",
+              "seed": null,
+              "team": "shock-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:04",
+          "winner": 0
+        }
+      ],
+      "name": "U16C",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16C",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "elite-fhc-blue",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "horizon-u16-fierce",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": 3,
+              "gf": 11,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "marple-newtown-u16",
+              "w": 1
+            },
+            {
+              "ga": 20,
+              "gd": -15,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "sj-edge-2",
+              "w": 1
+            },
+            {
+              "ga": 19,
+              "gd": -15,
+              "gf": 4,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "shock-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16c",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-blue",
+          "name": "Elite FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "horizon-u16-fierce",
+          "name": "Horizon U16 Fierce"
+        },
+        {
+          "club": null,
+          "key": "marple-newtown-u16",
+          "name": "Marple Newtown U16"
+        },
+        {
+          "club": null,
+          "key": "shock-u16",
+          "name": "Shock U16"
+        },
+        {
+          "club": null,
+          "key": "sj-edge-2",
+          "name": "SJ Edge 2"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19A Group A",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA REVS COPPER",
+              "seed": null,
+              "team": "pa-revs-copper"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19A Group A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            },
+            {
+              "label": "UNITED FHC U19 Triumph",
+              "seed": null,
+              "team": "united-fhc-u19-triumph"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19A Group B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "United FHC U19 Liberty",
+              "seed": null,
+              "team": "united-fhc-u19-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U19A Group B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19A Group A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19A Group A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS COPPER",
+              "seed": null,
+              "team": "pa-revs-copper"
+            },
+            {
+              "label": "UNITED FHC U19 Triumph",
+              "seed": null,
+              "team": "united-fhc-u19-triumph"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19A Group B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "United FHC U19 Liberty",
+              "seed": null,
+              "team": "united-fhc-u19-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19A Group B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19A Group A",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U19 Triumph",
+              "seed": null,
+              "team": "united-fhc-u19-triumph"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U19A Group A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS COPPER",
+              "seed": null,
+              "team": "pa-revs-copper"
+            },
+            {
+              "label": "East End Black U19",
+              "seed": null,
+              "team": "east-end-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U19A Group B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": null,
+              "team": "uprise-u19-gray"
+            },
+            {
+              "label": "United FHC U19 Liberty",
+              "seed": null,
+              "team": "united-fhc-u19-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U19A Group B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Fusion",
+              "seed": null,
+              "team": "blue-fusion"
+            },
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": 3,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "UPRISE U19 Gray",
+              "seed": 3,
+              "team": "uprise-u19-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS COPPER",
+              "seed": 2,
+              "team": "pa-revs-copper"
+            },
+            {
+              "label": "PPA Scorch",
+              "seed": 2,
+              "team": "ppa-scorch"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "UNITED FHC U19 Triumph",
+              "seed": 1,
+              "team": "united-fhc-u19-triumph"
+            },
+            {
+              "label": "Blue Fusion",
+              "seed": 1,
+              "team": "blue-fusion"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black U19",
+              "seed": 4,
+              "team": "east-end-black-u19"
+            },
+            {
+              "label": "United FHC U19 Liberty",
+              "seed": 4,
+              "team": "united-fhc-u19-liberty"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:16",
+          "winner": 0
+        }
+      ],
+      "name": "U19A",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "blue-fusion"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U19A Group A",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "united-fhc-u19-triumph",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revs-copper",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": 0,
+              "gf": 10,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "elite-fhc-black",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "east-end-black-u19",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "U19A Group B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "blue-fusion",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 6,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "ppa-scorch",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "uprise-u19-gray",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "united-fhc-u19-liberty",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19a",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-fusion",
+          "name": "Blue Fusion"
+        },
+        {
+          "club": null,
+          "key": "east-end-black-u19",
+          "name": "East End Black U19"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black",
+          "name": "Elite FHC Black"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-copper",
+          "name": "PA REVS COPPER"
+        },
+        {
+          "club": null,
+          "key": "ppa-scorch",
+          "name": "PPA Scorch"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u19-liberty",
+          "name": "United FHC U19 Liberty"
+        },
+        {
+          "club": null,
+          "key": "united-fhc-u19-triumph",
+          "name": "UNITED FHC U19 Triumph"
+        },
+        {
+          "club": null,
+          "key": "uprise-u19-gray",
+          "name": "UPRISE U19 Gray"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Marple Newtown U19",
+              "seed": null,
+              "team": "marple-newtown-u19"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Octorara Braves",
+              "seed": null,
+              "team": "octorara-braves"
+            },
+            {
+              "label": "Shock U19",
+              "seed": null,
+              "team": "shock-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U19B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Marple Newtown U19",
+              "seed": null,
+              "team": "marple-newtown-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "Shock U19",
+              "seed": null,
+              "team": "shock-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19B",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Octorara Braves",
+              "seed": null,
+              "team": "octorara-braves"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19B",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shock U19",
+              "seed": null,
+              "team": "shock-u19"
+            },
+            {
+              "label": "Marple Newtown U19",
+              "seed": null,
+              "team": "marple-newtown-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U19B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Shock U19",
+              "seed": null,
+              "team": "shock-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U19B",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Octorara Braves",
+              "seed": null,
+              "team": "octorara-braves"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": null
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U19B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC Green",
+              "seed": null,
+              "team": "fsc-green"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-06",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U19B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Marple Newtown U19",
+              "seed": null,
+              "team": "marple-newtown-u19"
+            },
+            {
+              "label": "Octorara Braves",
+              "seed": null,
+              "team": "octorara-braves"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        }
+      ],
+      "name": "U19B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19B",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "fsc-green",
+              "w": 3
+            },
+            {
+              "ga": 10,
+              "gd": 3,
+              "gf": 13,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "octorara-braves",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "elite-fhc-blue",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": 1,
+              "gf": 9,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "shock-u19",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -12,
+              "gf": 4,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "marple-newtown-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19b",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc-blue",
+          "name": "Elite FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "fsc-green",
+          "name": "FSC Green"
+        },
+        {
+          "club": null,
+          "key": "marple-newtown-u19",
+          "name": "Marple Newtown U19"
+        },
+        {
+          "club": null,
+          "key": "octorara-braves",
+          "name": "Octorara Braves"
+        },
+        {
+          "club": null,
+          "key": "shock-u19",
+          "name": "Shock U19"
+        }
+      ]
+    }
+  ],
+  "end": "2024-01-06",
+  "id": "premier-sticks-winter-series-2024-01-06",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, January 6, 2024",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its adult divisions and those younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231227195746798f849d569fc1e4a",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "1/6 Premier Sticks Field Hockey Winter Indoor Jan 6, 2024 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231227195746798f849d569fc1e4a",
+      "what": "TourneyMachine’s results for the 1/6 Premier Sticks Field Hockey Winter Indoor"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (that it is indoor, and who may play; read for the 2026-27 series)"
+    }
+  ],
+  "start": "2024-01-06",
+  "venue": "United Sports"
+}

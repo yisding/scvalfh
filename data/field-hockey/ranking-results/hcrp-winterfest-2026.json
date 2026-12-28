@@ -1,0 +1,1446 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P1",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P2",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P3",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P5",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 2",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P7",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P8",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": "Pool 1 v Pool 2",
+          "number": "P9",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P10",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 2",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": 1,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": 1,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 35,
+              "gf": 35,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-black",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 25,
+              "gf": 27,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-green",
+              "w": 4
+            },
+            {
+              "ga": 11,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "alpha-hockey",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Pool 2",
+          "rows": [
+            {
+              "ga": 18,
+              "gd": -14,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "freedom-hky-1",
+              "w": 0
+            },
+            {
+              "ga": 17,
+              "gd": -15,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "sharks-select-blue",
+              "w": 0
+            },
+            {
+              "ga": 25,
+              "gd": -24,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "sharks-select-blue",
+          "name": "Sharks Select Blue"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 2 v Pool 1",
+          "number": "P1",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P2",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey Purple",
+              "seed": null,
+              "team": "alpha-hockey-purple"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Hockey Purple",
+              "seed": null,
+              "team": "alpha-hockey-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey Lime",
+              "seed": null,
+              "team": "alpha-hockey-lime"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 2",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "TC Shore White",
+              "seed": null,
+              "team": "tc-shore-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P6",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P7",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey Lime",
+              "seed": null,
+              "team": "alpha-hockey-lime"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 2 v Pool 1",
+          "number": "P8",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha Hockey Purple",
+              "seed": null,
+              "team": "alpha-hockey-purple"
+            }
+          ],
+          "stage": "crossover",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": "Pool 2 v Pool 1",
+          "number": "P9",
+          "pool": null,
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "TC Shore White",
+              "seed": null,
+              "team": "tc-shore-white"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "crossover",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": "Pool 1 v Pool 2",
+          "number": "P10",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "TC Shore White",
+              "seed": null,
+              "team": "tc-shore-white"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P11",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey Lime",
+              "seed": null,
+              "team": "alpha-hockey-lime"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 1",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Alpha Hockey Purple",
+              "seed": null,
+              "team": "alpha-hockey-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Hockey Lime",
+              "seed": null,
+              "team": "alpha-hockey-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "TC Shore White",
+              "seed": null,
+              "team": "tc-shore-white"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": 1,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": 2,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 27,
+              "gf": 30,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-green",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 15,
+              "gf": 18,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves-black",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -5,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "alpha-hockey-purple",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -24,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-hockey-lime",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool 2",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 12,
+              "gf": 17,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-1",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 7,
+              "gf": 14,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 34,
+              "gd": -32,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey-lime",
+          "name": "Alpha Hockey Lime"
+        },
+        {
+          "club": null,
+          "key": "alpha-hockey-purple",
+          "name": "Alpha Hockey Purple"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "tc-shore-white",
+          "name": "TC Shore White"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 2",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P5",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": "Pool 1 v Pool 2",
+          "number": "P6",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "crossover",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P7",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "crossover",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": "Pool 1 v Pool 2",
+          "number": "P8",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "crossover",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": "Pool 1 v Pool 2",
+          "number": "P9",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": "Pool 1 v Pool 2",
+          "number": "P10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "crossover",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 2",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": 1,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": 1,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": null
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 0,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "alpha-hockey",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -3,
+              "gf": 6,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves-black",
+              "w": 0
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool 2",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-1",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 4,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "somd-eliminators",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "freedom-hky-2",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SOMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-13",
+  "id": "hcrp-winterfest-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 HCRP Winterfest",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Ellicott City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612021928270412d462b06456c4f",
+  "series": "hcrp-winterfest",
+  "sources": [
+    {
+      "quote": "Winterfest Field Hockey Tournament Dec 13, 2026 Ellicott City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612021928270412d462b06456c4f",
+      "what": "TourneyMachine’s results for the Winterfest Field Hockey Tournament"
+    },
+    {
+      "quote": "Winterfest Indoor Club Field Hockey Tournament U14 Winterfest Indoor Club Field Hockey Tournament U16 Winterfest Indoor Club Field Hockey Tournament U19",
+      "url": "https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026",
+      "what": "Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is indoor, for clubs, and its age groups)"
+    }
+  ],
+  "start": "2026-12-13",
+  "venue": "Meadowbrook Athletic Complex"
+}

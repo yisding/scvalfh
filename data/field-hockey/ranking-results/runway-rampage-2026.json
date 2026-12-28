@@ -1,0 +1,650 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 3B",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Candy",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black U14",
+              "seed": null,
+              "team": "electric-surge-black-u14"
+            },
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Dome 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Candy",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse Bronze U14",
+              "seed": null,
+              "team": "powerhouse-bronze-u14"
+            },
+            {
+              "label": "Toucans U14",
+              "seed": null,
+              "team": "toucans-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 3A",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Candy",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            },
+            {
+              "label": "Powerhouse Bronze U14",
+              "seed": null,
+              "team": "powerhouse-bronze-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Candy",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black U14",
+              "seed": null,
+              "team": "electric-surge-black-u14"
+            },
+            {
+              "label": "Toucans U14",
+              "seed": null,
+              "team": "toucans-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 3B",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Candy",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Toucans U14",
+              "seed": null,
+              "team": "toucans-u14"
+            },
+            {
+              "label": "Horizon Blue U14",
+              "seed": null,
+              "team": "horizon-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": null
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 3A",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Candy",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black U14",
+              "seed": null,
+              "team": "electric-surge-black-u14"
+            },
+            {
+              "label": "Powerhouse Bronze U14",
+              "seed": null,
+              "team": "powerhouse-bronze-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2B",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Toucans U14",
+              "seed": 1,
+              "team": "toucans-u14"
+            },
+            {
+              "label": "Electric Surge Black U14",
+              "seed": 2,
+              "team": "electric-surge-black-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:16",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Candy",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Candy",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "toucans-u14",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-black-u14",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-blue-u14",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-bronze-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-candy",
+      "teams": [
+        {
+          "club": null,
+          "key": "electric-surge-black-u14",
+          "name": "Electric Surge Black U14"
+        },
+        {
+          "club": null,
+          "key": "horizon-blue-u14",
+          "name": "Horizon Blue U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bronze-u14",
+          "name": "Powerhouse Bronze U14"
+        },
+        {
+          "club": null,
+          "key": "toucans-u14",
+          "name": "Toucans U14"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Dome 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse Bolts U14",
+              "seed": null,
+              "team": "powerhouse-bolts-u14"
+            },
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Spell",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge U14",
+              "seed": null,
+              "team": "electric-surge-u14"
+            },
+            {
+              "label": "X-Calibur FHC U14",
+              "seed": null,
+              "team": "x-calibur-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Dome 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Spell",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U14",
+              "seed": null,
+              "team": "philly-hockey-club-u14"
+            },
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": null
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U14",
+              "seed": null,
+              "team": "philly-hockey-club-u14"
+            },
+            {
+              "label": "Electric Surge U14",
+              "seed": null,
+              "team": "electric-surge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Dome 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur FHC U14",
+              "seed": null,
+              "team": "x-calibur-fhc-u14"
+            },
+            {
+              "label": "Powerhouse Bolts U14",
+              "seed": null,
+              "team": "powerhouse-bolts-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": null
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            },
+            {
+              "label": "Electric Surge U14",
+              "seed": null,
+              "team": "electric-surge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC U14",
+              "seed": null,
+              "team": "blue-lions-fhc-u14"
+            },
+            {
+              "label": "X-Calibur FHC U14",
+              "seed": null,
+              "team": "x-calibur-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2B",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Spell",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U14",
+              "seed": null,
+              "team": "philly-hockey-club-u14"
+            },
+            {
+              "label": "Powerhouse Bolts U14",
+              "seed": null,
+              "team": "powerhouse-bolts-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2A",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Spell",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U14",
+              "seed": null,
+              "team": "philly-hockey-club-u14"
+            },
+            {
+              "label": "X-Calibur FHC U14",
+              "seed": null,
+              "team": "x-calibur-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-10-31",
+          "field": "United Sports - Turf 2B",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Spell",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge U14",
+              "seed": null,
+              "team": "electric-surge-u14"
+            },
+            {
+              "label": "Powerhouse Bolts U14",
+              "seed": null,
+              "team": "powerhouse-bolts-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Spell",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Spell",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-u14",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "x-calibur-fhc-u14",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "blue-lions-fhc-u14",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-bolts-u14",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "philly-hockey-club-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-spell",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-lions-fhc-u14",
+          "name": "Blue Lions FHC U14"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-u14",
+          "name": "Electric Surge U14"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u14",
+          "name": "Philly Hockey Club U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bolts-u14",
+          "name": "Powerhouse Bolts U14"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-fhc-u14",
+          "name": "X-Calibur FHC U14"
+        }
+      ]
+    }
+  ],
+  "end": "2026-10-31",
+  "id": "runway-rampage-2026",
+  "kind": "tournament",
+  "name": "2026 Runway Rampage 7v7",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026072118243889768a34c410c9c49",
+  "series": "runway-rampage",
+  "sources": [
+    {
+      "quote": "Runway Rampage 7v7 Oct 31, 2026 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026072118243889768a34c410c9c49",
+      "what": "TourneyMachine’s results for the Runway Rampage 7v7"
+    },
+    {
+      "quote": "7v7 format (includes GK) Divisions U8, U10, U12, U14, U16, U19 Open to Club, Rec and School teams Games all on ONE day",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/runway-rampage/",
+      "what": "Premier Sticks’ page for the tournament (that it is seven a side, and who may play; read for the 2027 one)"
+    }
+  ],
+  "start": "2026-10-31",
+  "venue": "United Sports"
+}

@@ -1,0 +1,2791 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Crocodiles (Pool A)",
+              "seed": null,
+              "team": "htc-crocodiles"
+            },
+            {
+              "label": "FHCC Select (Pool A)",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "CT Elite Royal (Pool A)",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC Elite (Pool B)",
+              "seed": null,
+              "team": "fhcc-elite"
+            },
+            {
+              "label": "CT Elite White (Pool B)",
+              "seed": null,
+              "team": "ct-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Prime (Pool B)",
+              "seed": null,
+              "team": "fhcc-prime"
+            },
+            {
+              "label": "Strikers #3 (Pool B)",
+              "seed": null,
+              "team": "strikers-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Royal (Pool A)",
+              "seed": null,
+              "team": "ct-elite-royal"
+            },
+            {
+              "label": "HTC Crocodiles (Pool A)",
+              "seed": null,
+              "team": "htc-crocodiles"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "FHCC Select (Pool A)",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Corgies (Pool B)",
+              "seed": null,
+              "team": "htc-corgies"
+            },
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:18",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers #3 (Pool B)",
+              "seed": null,
+              "team": "strikers-3"
+            },
+            {
+              "label": "FHCC Elite (Pool B)",
+              "seed": null,
+              "team": "fhcc-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "CT Elite Royal (Pool A)",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC Crocodiles (Pool A)",
+              "seed": null,
+              "team": "htc-crocodiles"
+            },
+            {
+              "label": "FHCC Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHCC Prime (Pool B)",
+              "seed": null,
+              "team": "fhcc-prime"
+            },
+            {
+              "label": "HTC Corgies (Pool B)",
+              "seed": null,
+              "team": "htc-corgies"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite White (Pool B)",
+              "seed": null,
+              "team": "ct-elite-white"
+            },
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "Hartford Havoc (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Royal (Pool A)",
+              "seed": null,
+              "team": "ct-elite-royal"
+            },
+            {
+              "label": "FHCC Select (Pool A)",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers #3 (Pool B)",
+              "seed": null,
+              "team": "strikers-3"
+            },
+            {
+              "label": "HTC Corgies (Pool B)",
+              "seed": null,
+              "team": "htc-corgies"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:02",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite White (Pool B)",
+              "seed": null,
+              "team": "ct-elite-white"
+            },
+            {
+              "label": "FHCC Prime (Pool B)",
+              "seed": null,
+              "team": "fhcc-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:02",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHCC Select (Pool A)",
+              "seed": null,
+              "team": "fhcc-select"
+            },
+            {
+              "label": "FHCC Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Crocodiles (Pool A)",
+              "seed": null,
+              "team": "htc-crocodiles"
+            },
+            {
+              "label": "Hartford Havoc (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHCC Elite (Pool B)",
+              "seed": null,
+              "team": "fhcc-elite"
+            },
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers #3 (Pool B)",
+              "seed": null,
+              "team": "strikers-3"
+            },
+            {
+              "label": "CT Elite White (Pool B)",
+              "seed": null,
+              "team": "ct-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Corgies (Pool B)",
+              "seed": null,
+              "team": "htc-corgies"
+            },
+            {
+              "label": "FHCC Elite (Pool B)",
+              "seed": null,
+              "team": "fhcc-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "FHCC Prime (Pool B)",
+              "seed": null,
+              "team": "fhcc-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 11,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "htc-crocodiles",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 14,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "fhcc-premier",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "ct-elite-royal",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": null,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "hartford-havoc",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": null,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "fhcc-select",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "htc-corgies",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 8,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "ct-elite-white",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 12,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "nye",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 2,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "fhcc-elite",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 2,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "fhcc-prime",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": null,
+              "gf": 0,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "strikers-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "ct-elite-royal",
+          "name": "CT Elite Royal"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-white",
+          "name": "CT Elite White"
+        },
+        {
+          "club": null,
+          "key": "fhcc-elite",
+          "name": "FHCC Elite"
+        },
+        {
+          "club": null,
+          "key": "fhcc-premier",
+          "name": "FHCC Premier"
+        },
+        {
+          "club": null,
+          "key": "fhcc-prime",
+          "name": "FHCC Prime"
+        },
+        {
+          "club": null,
+          "key": "fhcc-select",
+          "name": "FHCC Select"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc",
+          "name": "Hartford Havoc"
+        },
+        {
+          "club": null,
+          "key": "htc-corgies",
+          "name": "HTC Corgies"
+        },
+        {
+          "club": null,
+          "key": "htc-crocodiles",
+          "name": "HTC Crocodiles"
+        },
+        {
+          "club": null,
+          "key": "nye",
+          "name": "NYE"
+        },
+        {
+          "club": null,
+          "key": "strikers-3",
+          "name": "Strikers #3"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Chameleons (Pool C)",
+              "seed": null,
+              "team": "htc-chameleons"
+            },
+            {
+              "label": "Strikers #3 (Pool C)",
+              "seed": null,
+              "team": "strikers-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHCC Elite (Pool C)",
+              "seed": null,
+              "team": "fhcc-elite"
+            },
+            {
+              "label": "WCU Maroon (Pool C)",
+              "seed": null,
+              "team": "wcu-maroon"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool C)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "Rye FHA 3 (Pool C)",
+              "seed": null,
+              "team": "rye-fha-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite White (Pool C)",
+              "seed": null,
+              "team": "ct-elite-white"
+            },
+            {
+              "label": "WCU Maroon (Pool C)",
+              "seed": null,
+              "team": "wcu-maroon"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FHCC Elite (Pool C)",
+              "seed": null,
+              "team": "fhcc-elite"
+            },
+            {
+              "label": "Strikers #3 (Pool C)",
+              "seed": null,
+              "team": "strikers-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Chameleons (Pool C)",
+              "seed": null,
+              "team": "htc-chameleons"
+            },
+            {
+              "label": "Rye FHA 3 (Pool C)",
+              "seed": null,
+              "team": "rye-fha-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool C)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "WCU Maroon (Pool C)",
+              "seed": null,
+              "team": "wcu-maroon"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Chameleons (Pool C)",
+              "seed": null,
+              "team": "htc-chameleons"
+            },
+            {
+              "label": "CT Elite White (Pool C)",
+              "seed": null,
+              "team": "ct-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA 3 (Pool C)",
+              "seed": null,
+              "team": "rye-fha-3"
+            },
+            {
+              "label": "Strikers #3 (Pool C)",
+              "seed": null,
+              "team": "strikers-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool C)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "CT Elite White (Pool C)",
+              "seed": null,
+              "team": "ct-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA 3 (Pool C)",
+              "seed": null,
+              "team": "rye-fha-3"
+            },
+            {
+              "label": "FHCC Elite (Pool C)",
+              "seed": null,
+              "team": "fhcc-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool C)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "Strikers #3 (Pool C)",
+              "seed": null,
+              "team": "strikers-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCU Maroon (Pool C)",
+              "seed": null,
+              "team": "wcu-maroon"
+            },
+            {
+              "label": "HTC Chameleons (Pool C)",
+              "seed": null,
+              "team": "htc-chameleons"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHCC Elite (Pool C)",
+              "seed": null,
+              "team": "fhcc-elite"
+            },
+            {
+              "label": "CT Elite White (Pool C)",
+              "seed": null,
+              "team": "ct-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA 2 (Pool B)",
+              "seed": null,
+              "team": "rye-fha-2"
+            },
+            {
+              "label": "WCU White (Pool B)",
+              "seed": null,
+              "team": "wcu-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Select (Pool B)",
+              "seed": null,
+              "team": "fhcc-select"
+            },
+            {
+              "label": "HTC Cardinals (Pool B)",
+              "seed": null,
+              "team": "htc-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CT Elite 2 (Pool B)",
+              "seed": null,
+              "team": "ct-elite-2"
+            },
+            {
+              "label": "HTC Cheetahs (Pool B)",
+              "seed": null,
+              "team": "htc-cheetahs"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            },
+            {
+              "label": "Rye FHA 1 (Pool A)",
+              "seed": null,
+              "team": "rye-fha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc Tate (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc-tate"
+            },
+            {
+              "label": "HTC Caribou (Pool A)",
+              "seed": null,
+              "team": "htc-caribou"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CT Elite 2 (Pool B)",
+              "seed": null,
+              "team": "ct-elite-2"
+            },
+            {
+              "label": "FHCC Select (Pool B)",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA (Pool A)",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Aim FHC (Pool A)",
+              "seed": null,
+              "team": "aim-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "HTC Cardinals (Pool B)",
+              "seed": null,
+              "team": "htc-cardinals"
+            },
+            {
+              "label": "WCU White (Pool B)",
+              "seed": null,
+              "team": "wcu-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Cheetahs (Pool B)",
+              "seed": null,
+              "team": "htc-cheetahs"
+            },
+            {
+              "label": "Rye FHA 2 (Pool B)",
+              "seed": null,
+              "team": "rye-fha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA (Pool A)",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "HTC Caribou (Pool A)",
+              "seed": null,
+              "team": "htc-caribou"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc Tate (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc-tate"
+            },
+            {
+              "label": "Rye FHA 1 (Pool A)",
+              "seed": null,
+              "team": "rye-fha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite 2 (Pool B)",
+              "seed": null,
+              "team": "ct-elite-2"
+            },
+            {
+              "label": "HTC Cardinals (Pool B)",
+              "seed": null,
+              "team": "htc-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            },
+            {
+              "label": "Aim FHC (Pool A)",
+              "seed": null,
+              "team": "aim-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC Select (Pool B)",
+              "seed": null,
+              "team": "fhcc-select"
+            },
+            {
+              "label": "Rye FHA 2 (Pool B)",
+              "seed": null,
+              "team": "rye-fha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Cheetahs (Pool B)",
+              "seed": null,
+              "team": "htc-cheetahs"
+            },
+            {
+              "label": "WCU White (Pool B)",
+              "seed": null,
+              "team": "wcu-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc Tate (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc-tate"
+            },
+            {
+              "label": "WCUFHA (Pool A)",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P37",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC Caribou (Pool A)",
+              "seed": null,
+              "team": "htc-caribou"
+            },
+            {
+              "label": "FHCC U16 Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "CT Elite 2 (Pool B)",
+              "seed": null,
+              "team": "ct-elite-2"
+            },
+            {
+              "label": "WCU White (Pool B)",
+              "seed": null,
+              "team": "wcu-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA 1 (Pool A)",
+              "seed": null,
+              "team": "rye-fha-1"
+            },
+            {
+              "label": "Aim FHC (Pool A)",
+              "seed": null,
+              "team": "aim-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC Cheetahs (Pool B)",
+              "seed": null,
+              "team": "htc-cheetahs"
+            },
+            {
+              "label": "FHCC Select (Pool B)",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Cardinals (Pool B)",
+              "seed": null,
+              "team": "htc-cardinals"
+            },
+            {
+              "label": "Rye FHA 2 (Pool B)",
+              "seed": null,
+              "team": "rye-fha-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA (Pool A)",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Rye FHA 1 (Pool A)",
+              "seed": null,
+              "team": "rye-fha-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P38",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc Tate (Pool A)",
+              "seed": null,
+              "team": "hartford-havoc-tate"
+            },
+            {
+              "label": "FHCC U16 Premier (Pool A)",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Caribou (Pool A)",
+              "seed": null,
+              "team": "htc-caribou"
+            },
+            {
+              "label": "Aim FHC (Pool A)",
+              "seed": null,
+              "team": "aim-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 15,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "fhcc-u16-premier",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 8,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "htc-caribou",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 5,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "wcufha",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "aim-fhc",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 2,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "hartford-havoc-tate",
+              "w": 0
+            },
+            {
+              "ga": 13,
+              "gd": null,
+              "gf": 3,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "rye-fha-1",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": null,
+              "gf": 15,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "fhcc-select",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 21,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "wcu-white",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 8,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "htc-cheetahs",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": null,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "htc-cardinals",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": null,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "ct-elite-2",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": null,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "rye-fha-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 12,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "nye",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 8,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "htc-chameleons",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 12,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-3",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "ct-elite-white",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": null,
+              "gf": 5,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "wcu-maroon",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": null,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "fhcc-elite",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": null,
+              "gf": 2,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "rye-fha-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-fhc",
+          "name": "Aim FHC"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-2",
+          "name": "CT Elite 2"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-white",
+          "name": "CT Elite White"
+        },
+        {
+          "club": null,
+          "key": "fhcc-elite",
+          "name": "FHCC Elite"
+        },
+        {
+          "club": null,
+          "key": "fhcc-select",
+          "name": "FHCC Select"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u16-premier",
+          "name": "FHCC U16 Premier"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc-tate",
+          "name": "Hartford Havoc Tate"
+        },
+        {
+          "club": null,
+          "key": "htc-cardinals",
+          "name": "HTC Cardinals"
+        },
+        {
+          "club": null,
+          "key": "htc-caribou",
+          "name": "HTC Caribou"
+        },
+        {
+          "club": null,
+          "key": "htc-chameleons",
+          "name": "HTC Chameleons"
+        },
+        {
+          "club": null,
+          "key": "htc-cheetahs",
+          "name": "HTC Cheetahs"
+        },
+        {
+          "club": null,
+          "key": "nye",
+          "name": "NYE"
+        },
+        {
+          "club": null,
+          "key": "rye-fha-1",
+          "name": "Rye FHA 1"
+        },
+        {
+          "club": null,
+          "key": "rye-fha-2",
+          "name": "Rye FHA 2"
+        },
+        {
+          "club": null,
+          "key": "rye-fha-3",
+          "name": "Rye FHA 3"
+        },
+        {
+          "club": null,
+          "key": "strikers-3",
+          "name": "Strikers #3"
+        },
+        {
+          "club": null,
+          "key": "wcu-maroon",
+          "name": "WCU Maroon"
+        },
+        {
+          "club": null,
+          "key": "wcu-white",
+          "name": "WCU White"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Cougars (Pool B)",
+              "seed": null,
+              "team": "htc-cougars"
+            },
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:46",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pool B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "HTC Condors (Pool B)",
+              "seed": null,
+              "team": "htc-condors"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:46",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Capybaras (Pool A)",
+              "seed": null,
+              "team": "htc-capybaras"
+            },
+            {
+              "label": "WCU Red (Pool A)",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Aim (Pool A)",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "FHCC (Pool A)",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Condors (Pool B)",
+              "seed": null,
+              "team": "htc-condors"
+            },
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Cougars (Pool B)",
+              "seed": null,
+              "team": "htc-cougars"
+            },
+            {
+              "label": "HTC Coyotes (Pool B)",
+              "seed": null,
+              "team": "htc-coyotes"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCU Red (Pool A)",
+              "seed": null,
+              "team": "wcu-red"
+            },
+            {
+              "label": "Aim (Pool A)",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC (Pool A)",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "HTC Cobras (Pool A)",
+              "seed": null,
+              "team": "htc-cobras"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC Coyotes (Pool B)",
+              "seed": null,
+              "team": "htc-coyotes"
+            },
+            {
+              "label": "HTC Condors (Pool B)",
+              "seed": null,
+              "team": "htc-condors"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "Strikers (Pool B)",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC Cobras (Pool A)",
+              "seed": null,
+              "team": "htc-cobras"
+            },
+            {
+              "label": "WCU Red (Pool A)",
+              "seed": null,
+              "team": "wcu-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Capybaras (Pool A)",
+              "seed": null,
+              "team": "htc-capybaras"
+            },
+            {
+              "label": "Aim (Pool A)",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers (Pool B)",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "HTC Coyotes (Pool B)",
+              "seed": null,
+              "team": "htc-coyotes"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Condors (Pool B)",
+              "seed": null,
+              "team": "htc-condors"
+            },
+            {
+              "label": "HTC Cougars (Pool B)",
+              "seed": null,
+              "team": "htc-cougars"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCU Red (Pool A)",
+              "seed": null,
+              "team": "wcu-red"
+            },
+            {
+              "label": "FHCC (Pool A)",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Capybaras (Pool A)",
+              "seed": null,
+              "team": "htc-capybaras"
+            },
+            {
+              "label": "HTC Cobras (Pool A)",
+              "seed": null,
+              "team": "htc-cobras"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Cougars (Pool B)",
+              "seed": null,
+              "team": "htc-cougars"
+            },
+            {
+              "label": "Strikers (Pool B)",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NYE (Pool B)",
+              "seed": null,
+              "team": "nye"
+            },
+            {
+              "label": "HTC Coyotes (Pool B)",
+              "seed": null,
+              "team": "htc-coyotes"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "FHCC (Pool A)",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "HTC Capybaras (Pool A)",
+              "seed": null,
+              "team": "htc-capybaras"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "Star Hill Athletic Center - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim (Pool A)",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "HTC Cobras (Pool A)",
+              "seed": null,
+              "team": "htc-cobras"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 18,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "htc-capybaras",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 8,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "aim",
+              "w": 3
+            },
+            {
+              "ga": 14,
+              "gd": null,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "fhcc",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 7,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "wcu-red",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": null,
+              "gf": 4,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-cobras",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 12,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "htc-condors",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 6,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "strikers",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "htc-cougars",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": null,
+              "gf": 8,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "htc-coyotes",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": null,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "nye",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "fhcc",
+          "name": "FHCC"
+        },
+        {
+          "club": null,
+          "key": "htc-capybaras",
+          "name": "HTC Capybaras"
+        },
+        {
+          "club": null,
+          "key": "htc-cobras",
+          "name": "HTC Cobras"
+        },
+        {
+          "club": null,
+          "key": "htc-condors",
+          "name": "HTC Condors"
+        },
+        {
+          "club": null,
+          "key": "htc-cougars",
+          "name": "HTC Cougars"
+        },
+        {
+          "club": null,
+          "key": "htc-coyotes",
+          "name": "HTC Coyotes"
+        },
+        {
+          "club": null,
+          "key": "nye",
+          "name": "NYE"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "wcu-red",
+          "name": "WCU Red"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-13",
+  "id": "htc-winter-hardcourt-2026-12-12",
+  "kind": "indoor-tournament",
+  "name": "2026 HTC Winter Hardcourt Tournament I",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "HTC Field Hockey",
+  "place": "Tolland, Conn.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261208204003801829365a6048547",
+  "series": "htc-winter-hardcourt",
+  "sources": [
+    {
+      "quote": "HTC Hardcourt Tournament I Dec 12 - 13, 2026 Tolland, CT",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261208204003801829365a6048547",
+      "what": "TourneyMachine’s results for the HTC Hardcourt Tournament I"
+    },
+    {
+      "quote": "This tournament will be an indoor hockey tournament played on a hard surface. The tournament will be held at Star Hill Family Athletic Center on December 12-13, 2026.",
+      "url": "https://www.htcfieldhockey.com/events/htc-winter-hardcourt-tournament-i-winter-2026/",
+      "what": "HTC Field Hockey’s page for the tournament (its dates, venue and ages, and that it is indoor)"
+    }
+  ],
+  "start": "2026-12-12",
+  "venue": "Star Hill Family Athletic Center"
+}

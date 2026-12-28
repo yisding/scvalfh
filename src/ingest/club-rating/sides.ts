@@ -4,8 +4,8 @@
  * and one outing of a named team, whose level its outings share (§61). Indoor and outdoor teams of one name are two teams.
  *
  * An open team (§68.2) plays in one division for high school girls of every age, and tells half as much about each of its
- * club's U-16 and U-19. A 7v7 or co-ed team (§70) tells about the club's level at its age group, but shows no depth. A team no
- * club claims is a club of its own, rated and never ranked.
+ * club's U-16 and U-19. A 7v7 or co-ed team (§70), or one at an indoor event a club or a company runs (§81.2), tells about the
+ * club's level at its age group, but shows no depth. A team no club claims is a club of its own, rated and never ranked.
  */
 
 import type { DivisionKind, GameAge, GameRole } from '../../domain/club-rating/rated-event';
@@ -28,8 +28,10 @@ export interface SideKey {
   /** What the club calls the named team, by club, and the number or colour in it (labels.ts); null for none, and wherever `team` is. */
   label: string | null;
   mark: string | null;
-  /** Where the club's team played, for its depth; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
+  /** Where the club's team played; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
   surface: 'outdoor' | 'indoor' | null;
+  /** Whether the team counts toward the club's depth: one with a `surface`, at an event that shows depth (RatedEvent.noDepth). */
+  showsDepth: boolean;
   /** Its division's kind, for a 7v7 or co-ed team (§70). */
   kind: DivisionKind | null;
 }
@@ -67,10 +69,11 @@ function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
   const name = `${kind === null ? '' : `${kind}:`}${team.trim().toLowerCase()}`;
   if (club === null) {
     const key = `team:${game.event}:${age}:${name}`;
-    return { club: key, age, side: key, event: game.event, attached: false, team: null, label: null, mark: null, surface: null, kind };
+    return { club: key, age, side: key, event: game.event, attached: false, team: null, label: null, mark: null, surface: null, showsDepth: false, kind };
   }
-  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, label: null, mark: null, surface: null, kind };
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, label: null, mark: null, surface: null, showsDepth: false, kind };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
+  const elevenOrIndoor = age !== 'open' && kind === null;
   const { own, mark } = resolver.label(team);
   return {
     club,
@@ -81,7 +84,8 @@ function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
     team: `${club}|${age}|${kind ?? surface}|${name}`,
     label: own === '' ? null : `${club}|${own}`,
     mark: mark === '' ? null : mark,
-    surface: age === 'open' || kind !== null ? null : surface,
+    surface: elevenOrIndoor ? surface : null,
+    showsDepth: elevenOrIndoor && !game.noDepth,
     kind,
   };
 }

@@ -58,7 +58,7 @@ interface HistoryEvent {
   divisionNotes?: TmEditionConfig['divisionNotes'];
   /** Default: USA Field Hockey. */
   organizer?: string;
-  /** Default: a national event. */
+  /** Default: a national event. An `indoor-tournament`, a club's or a company's, shows no depth (RatedEvent.noDepth). */
   kind?: PastEdition['kind'];
 }
 
@@ -249,6 +249,14 @@ const EVENTS: readonly HistoryEvent[] = [
     ['U14 - C', 'U14 - H', 'U14 - S', 'U14 - T', 'U16 - B', 'U16 - K', 'U16 - M', 'U16 - X', 'U16 - Z', 'U19 - L', 'U19 - P', 'U19 - R', 'U19- F'],
     [],
   ),
+  premierSticks('2024-01-06', 'h20231227195746798f849d569fc1e4a', 'January 6, 2024', ['U12A', 'U12B'], ['U14A', 'U14B', 'U16A', 'U16B', 'U16C', 'U19A', 'U19B']),
+  nookWinter(
+    '2024-01-06',
+    'h20231229170628676a97bc036856d41',
+    'January 6, 2024',
+    ['U14 - L', 'U14 - N', 'U14 - T', 'U14 - Z', 'U16 - K', 'U16 - R', 'U16- U', 'U16 - W', 'U19 - A', 'U19 - P', 'U19 - X'],
+    ['U8', 'U10', 'U12- D', 'U12 - H', 'U12 - M', 'U12 - S'],
+  ),
   nitq(
     'collegeville',
     'h202311281401488961cd2da5fa54f47',
@@ -359,6 +367,25 @@ const EVENTS: readonly HistoryEvent[] = [
     notes: ['Its U-14 division is not kept, for TourneyMachine has no score of it, nor its younger one.'],
     formats: { U16: 'indoor', U19: 'indoor' },
     skipDivisions: ['U12', 'U14'],
+  },
+  {
+    // No page about it was found: that it is indoor is its name's, and the building's (NYA Sports & Fitness).
+    id: 'aim-indoor-jamboree-2024',
+    role: 'indoor',
+    divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
+    series: 'aim-indoor-jamboree',
+    tournamentId: 'h20231229160855362a72b5acc9f674c',
+    name: '2024 AIM Indoor Jamboree',
+    organizer: 'AIM Athletes',
+    kind: 'indoor-tournament',
+    start: '2024-01-28',
+    end: '2024-01-28',
+    venue: 'NYA Sports & Fitness',
+    place: 'Newtown, Conn.',
+    sources: [],
+    notes: ['Its division younger than U-14 is not kept.'],
+    formats: { U14: 'indoor', U16: 'indoor', U19: 'indoor' },
+    skipDivisions: ['U12'],
   },
   {
     id: 'winter-escape-2024',
@@ -802,13 +829,14 @@ export const HISTORY_2023_24_JPH_EDITIONS: readonly JphEditionConfig[] = [
 /** The events as the rating reads them (src/domain/club-rating/rated-events.ts). */
 export const HISTORY_2023_24_RATED_EVENTS: readonly RatedEvent[] = [
   ...EVENTS.map(
-    ({ id, role, divisions, kinds, separateDivisions }): RatedEvent => ({
+    ({ id, role, kind, divisions, kinds, separateDivisions }): RatedEvent => ({
       id,
       source: 'ranking',
       role,
       divisions,
       ...(kinds ? { kinds } : {}),
       ...(separateDivisions ? { separateDivisions } : {}),
+      ...(role === 'indoor' && kind === 'indoor-tournament' ? { noDepth: true as const } : {}),
     }),
   ),
   ...HISTORY_2023_24_RCC_EDITIONS.map(
