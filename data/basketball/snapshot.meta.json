@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "93946505aa53212a1e94f4c56a7aac8f7655a44e38605315c65cb71b6b887d83",
+  "contentHash": "63c31ae76da6f438f5e1c5fae65b8f4c3e0d1c7b27b88e878bc44734f0676650",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,7 +20,7 @@
       "bval": {
         "backfilled": 0,
         "finals": 187,
-        "games": 371,
+        "games": 372,
         "leagueGames": 142,
         "teams": 26
       },
@@ -41,7 +41,7 @@
       "pcal": {
         "backfilled": 0,
         "finals": 162,
-        "games": 347,
+        "games": 348,
         "leagueGames": 164,
         "teams": 31
       },
@@ -68,7 +68,7 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 72,
+        "finals": 73,
         "games": 141,
         "leagueGames": 40,
         "teams": 8
@@ -81,11 +81,11 @@
         "teams": 8
       }
     },
-    "finals": 705,
-    "games": 1733,
+    "finals": 706,
+    "games": 1734,
     "leagueGames": 854,
     "mismatches": 7,
-    "pending": 9,
+    "pending": 8,
     "teams": 158
   },
   "crossCheck": {
@@ -95,7 +95,7 @@
     "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-27T15:11:54.341Z",
+  "fetchedAt": "2026-12-28T06:29:57.859Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -423,7 +423,7 @@
     },
     {
       "label": "gilroy schedule",
-      "rowCount": 38,
+      "rowCount": 39,
       "status": "ok"
     },
     {

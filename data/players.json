@@ -40,7 +40,7 @@
     "multiSeason": 1882,
     "multiSport": 240,
     "nameOnly": 1834,
-    "observations": 37556,
+    "observations": 37559,
     "players": 18215,
     "review": 108,
     "stintConflicts": 257,
@@ -4639,6 +4639,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -200482,6 +200487,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "O. Ortiz",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -351293,6 +351303,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "A. Escobar",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -947486,11 +947501,6 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "15",
-              "name": "C. Zhou",
-              "src": "maxpreps-stats"
-            },
-            {
               "classOf": 2030,
               "kind": "maxpreps",
               "src": "profile",
@@ -1068453,6 +1068463,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "O. Osburn",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
