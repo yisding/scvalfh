@@ -1,0 +1,2352 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 2",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 2",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 2",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Black",
+              "seed": null,
+              "team": "warhawks-black"
+            },
+            {
+              "label": "Beastie Hockey Club 2",
+              "seed": null,
+              "team": "beastie-hockey-club-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Beastie Hockey Club 1",
+              "seed": null,
+              "team": "beastie-hockey-club-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Red",
+              "seed": null,
+              "team": "warhawks-red"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 2",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Beastie Hockey Club 2",
+              "seed": null,
+              "team": "beastie-hockey-club-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Warhawks Black",
+              "seed": null,
+              "team": "warhawks-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Red",
+              "seed": null,
+              "team": "warhawks-red"
+            },
+            {
+              "label": "Beastie Hockey Club 1",
+              "seed": null,
+              "team": "beastie-hockey-club-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Hockey Club 2",
+              "seed": null,
+              "team": "beastie-hockey-club-2"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 1",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Red",
+              "seed": null,
+              "team": "warhawks-red"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Black",
+              "seed": null,
+              "team": "warhawks-black"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Beastie Hockey Club 1",
+              "seed": null,
+              "team": "beastie-hockey-club-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool 2",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Warhawks Black",
+              "seed": null,
+              "team": "warhawks-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool 2",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Beastie Hockey Club 2",
+              "seed": null,
+              "team": "beastie-hockey-club-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Warhawks Red",
+              "seed": null,
+              "team": "warhawks-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Hockey Club 1",
+              "seed": null,
+              "team": "beastie-hockey-club-1"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Red",
+              "seed": 1,
+              "team": "warhawks-red"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": 2,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": 1,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "Washington Wolves Black",
+              "seed": 2,
+              "team": "washington-wolves-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-05",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-red",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves-black",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "beastie-hockey-club-1",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "ava-magic-purple",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool 2",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "dmv-prime",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 5,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-green",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-black",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "beastie-hockey-club-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-purple",
+          "name": "AVA Magic Purple"
+        },
+        {
+          "club": null,
+          "key": "beastie-hockey-club-1",
+          "name": "Beastie Hockey Club 1"
+        },
+        {
+          "club": null,
+          "key": "beastie-hockey-club-2",
+          "name": "Beastie Hockey Club 2"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "warhawks-black",
+          "name": "Warhawks Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-red",
+          "name": "Warhawks Red"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "BAYS Gold",
+              "seed": null,
+              "team": "bays-gold"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "BAYS Gold",
+              "seed": null,
+              "team": "bays-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "BAYS White",
+              "seed": null,
+              "team": "bays-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "DMV Prime Stripes",
+              "seed": null,
+              "team": "dmv-prime-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "DMV Prime Stripes",
+              "seed": null,
+              "team": "dmv-prime-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "BAYS Gold",
+              "seed": null,
+              "team": "bays-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "BAYS White",
+              "seed": null,
+              "team": "bays-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "BAYS White",
+              "seed": null,
+              "team": "bays-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "DMV Prime Stripes",
+              "seed": null,
+              "team": "dmv-prime-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "BAYS Gold",
+              "seed": null,
+              "team": "bays-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime Stripes",
+              "seed": null,
+              "team": "dmv-prime-stripes"
+            },
+            {
+              "label": "BAYS White",
+              "seed": null,
+              "team": "bays-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": 1,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": 2,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": 1,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": 2,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "washington-wolves-green"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 20,
+              "gf": 24,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-black",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 14,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "ava-magic-purple",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 7,
+              "gf": 12,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-1",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "dmv-prime",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "alpha-lime",
+              "w": 1
+            },
+            {
+              "ga": 28,
+              "gd": -24,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "bays-gold",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-green",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-purple",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "bays-white",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-2",
+              "w": 0
+            },
+            {
+              "ga": 13,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "dmv-prime-stripes",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-lime",
+          "name": "Alpha Lime"
+        },
+        {
+          "club": null,
+          "key": "alpha-purple",
+          "name": "Alpha Purple"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-purple",
+          "name": "AVA Magic Purple"
+        },
+        {
+          "club": null,
+          "key": "bays-gold",
+          "name": "BAYS Gold"
+        },
+        {
+          "club": null,
+          "key": "bays-white",
+          "name": "BAYS White"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime-stripes",
+          "name": "DMV Prime Stripes"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "BAYS Grey",
+              "seed": null,
+              "team": "bays-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BAYS Grey",
+              "seed": null,
+              "team": "bays-grey"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "BAYS Grey",
+              "seed": null,
+              "team": "bays-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 1",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "BAYS Grey",
+              "seed": null,
+              "team": "bays-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Green",
+              "seed": null,
+              "team": "washington-wolves-green"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": 1,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": 4,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": 2,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "Washington Wolves Green",
+              "seed": 3,
+              "team": "washington-wolves-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Meadowbrook Athletic Complex - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves Black",
+              "seed": null,
+              "team": "washington-wolves-black"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "washington-wolves-black"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves-black",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 11,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-lime",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 5,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "washington-wolves-green",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 0,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-1",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "dmv-prime",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "bays-grey",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -11,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-purple",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-lime",
+          "name": "Alpha Lime"
+        },
+        {
+          "club": null,
+          "key": "alpha-purple",
+          "name": "Alpha Purple"
+        },
+        {
+          "club": null,
+          "key": "bays-grey",
+          "name": "BAYS Grey"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-black",
+          "name": "Washington Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-green",
+          "name": "Washington Wolves Green"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-06",
+  "id": "hcrp-blizzard-bash-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 HCRP Blizzard Bash",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its U-12 and adult divisions are not kept."
+  ],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Ellicott City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261123215541625c824c872a90f4c",
+  "series": "hcrp-blizzard-bash",
+  "sources": [
+    {
+      "quote": "Blizzard Bash Dec 5 - 6, 2026 Ellicott City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261123215541625c824c872a90f4c",
+      "what": "TourneyMachine’s results for the Blizzard Bash"
+    },
+    {
+      "quote": "Youth Indoor Tournament Rules … Six players per team on the field at one time. Each youth age division is allowed one male player on the field at a time.",
+      "url": "https://assets.tourneymachine.com/Tournament/h20261123215541625c824c872a90f4c/Youth-Indoor-Tournament-Rules-2026.pdf",
+      "what": "The tournament’s rules, linked from its TourneyMachine page (that it is indoor, six a side, with at most one boy on the field)"
+    }
+  ],
+  "start": "2026-12-05",
+  "venue": "Meadowbrook Athletic Complex"
+}

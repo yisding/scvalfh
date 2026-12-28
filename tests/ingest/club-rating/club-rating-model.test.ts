@@ -210,6 +210,17 @@ describe('the fit', () => {
     expect(expectedBest(99)).toBe(expectedBest(12));
   });
 
+  it('reads no depth from an indoor event a club or a company runs, and counts its games in full (§81.2)', () => {
+    const teams = ['Alpha Red', 'Alpha Blue', 'Alpha Gold', 'Alpha White'];
+    const day = teams.map((t) => game('day', t, 'Bravo', 2, 0, 'indoor'));
+    const fit = (noDepth: boolean) => fitRatings(day.map((g) => (noDepth ? { ...g, noDepth: true as const } : g))).clubs.get('alpha')!;
+    expect(fit(false).depth).toBeGreaterThan(1);
+    expect(fit(true)).toMatchObject({ depth: 1, showings: [], effect: fit(false).effect });
+    expect(fit(true).sides).toEqual(fit(false).sides);
+    // The club's rating is its level as the games give it, and no more for having brought four teams.
+    expect(fit(true).rating).toBeLessThan(fit(false).rating);
+  });
+
   it('believes depth shown once by half, and never pays for an event by itself (§66)', () => {
     const shown = (...teams: number[]): Showing[] => teams.map((n, i) => ({ event: `e${i}`, surface: 'outdoor', teams: n }));
     const depth = (...teams: number[]) => depthOf(shown(...teams), DEFAULT_PARAMS);

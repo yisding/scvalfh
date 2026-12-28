@@ -57,4 +57,9 @@ export interface RatedEvent {
    * than their clubs are, so forecasts of its games are pulled toward level (RatingParams.seededMargin).
    */
   seededPools?: true;
+  /**
+   * An indoor event a club or a company runs. How many teams a club brings to one is no sign of its depth: the clubs that
+   * brought the most did no better at the championships for it (§81.2). Its games count like any indoor event's.
+   */
+  noDepth?: true;
 }

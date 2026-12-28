@@ -1,0 +1,1324 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Violet",
+              "seed": null,
+              "team": "ava-magic-violet"
+            },
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            },
+            {
+              "label": "AVA Magic Violet",
+              "seed": null,
+              "team": "ava-magic-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "AVA Magic Violet",
+              "seed": null,
+              "team": "ava-magic-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Violet",
+              "seed": null,
+              "team": "ava-magic-violet"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SOMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": 1,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": 2,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": 7,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "somd-eliminators",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "ava-magic-purple",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "the-st-james-field-hockey-club",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "tc-shore",
+              "w": 0
+            },
+            {
+              "ga": 24,
+              "gd": -21,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "ava-magic-violet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "ava-magic-purple",
+          "name": "AVA Magic Purple"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-violet",
+          "name": "AVA Magic Violet"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SOMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey-club",
+          "name": "The St. James Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool South",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool North",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool North",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY2",
+              "seed": null,
+              "team": "freedom-hky2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool South",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Freedom HKY1",
+              "seed": null,
+              "team": "freedom-hky1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool South",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool North",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool North",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool South",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool South",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY1",
+              "seed": null,
+              "team": "freedom-hky1"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool North",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool North",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY2",
+              "seed": null,
+              "team": "freedom-hky2"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool South",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool South",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Freedom HKY1",
+              "seed": null,
+              "team": "freedom-hky1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool North",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool North",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic Purple",
+              "seed": null,
+              "team": "ava-magic-purple"
+            },
+            {
+              "label": "Freedom HKY2",
+              "seed": null,
+              "team": "freedom-hky2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool South",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool South",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Freedom HKY1",
+              "seed": null,
+              "team": "freedom-hky1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool North",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool North",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey Club",
+              "seed": null,
+              "team": "the-st-james-field-hockey-club"
+            },
+            {
+              "label": "Freedom HKY2",
+              "seed": null,
+              "team": "freedom-hky2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool South",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": 1,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": 2,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 5",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY1",
+              "seed": 1,
+              "team": "freedom-hky1"
+            },
+            {
+              "label": "AVA Magic Purple",
+              "seed": 2,
+              "team": "ava-magic-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-21",
+          "field": "Western Regional Park - Field 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY1",
+              "seed": null,
+              "team": "freedom-hky1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "freedom-hky1"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool North",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 7,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "ava-magic-purple",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "typhoon-elite-fhc",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky2",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "the-st-james-field-hockey-club",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool South",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky1",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "washington-wolves",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "maryland-legacy",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -15,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "boro-field-hockey",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-purple",
+          "name": "AVA Magic Purple"
+        },
+        {
+          "club": null,
+          "key": "boro-field-hockey",
+          "name": "Boro Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky1",
+          "name": "Freedom HKY1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky2",
+          "name": "Freedom HKY2"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy",
+          "name": "Maryland Legacy"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey-club",
+          "name": "The St. James Field Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-fhc",
+          "name": "Typhoon Elite FHC"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-21",
+  "id": "hcrp-fall-fest-2026",
+  "kind": "tournament",
+  "name": "2026 HCRP Fall Fest",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Cooksville, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261109144702307b4dfcf4efa4b43",
+  "series": "hcrp-fall-fest",
+  "sources": [
+    {
+      "quote": "Fall Fest Field Hockey Tournament Nov 21, 2026 Cooksville, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261109144702307b4dfcf4efa4b43",
+      "what": "TourneyMachine’s results for the Fall Fest Field Hockey Tournament"
+    },
+    {
+      "quote": "7 v 7. 25-minute games, 4 game-guarantee. … Fall Fest Club Field Hockey Tournament U14 Fall Fest Club Field Hockey Tournament U16",
+      "url": "https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026",
+      "what": "Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is seven a side, for clubs, and its ages)"
+    }
+  ],
+  "start": "2026-11-21",
+  "venue": "Western Regional Park"
+}

@@ -68,7 +68,7 @@ export const RatedClubSchema = z.object({
    * `indoorTeam` of an outdoor one, and a second event not played counting as one team.
    */
   depth: z.number().min(1),
-  /** The one or two events the club fielded the most teams at this season, championships apart, deepest first. */
+  /** The one or two events that show depth (§81.2) at which the club fielded the most teams this season, championships apart, deepest first. */
   deepest: z.array(z.object({ event: slugId, teams: z.number().int().min(1) })).max(2),
   /**
    * Where the club stands today: the middle 80% of its rank, [10th percentile, 90th], over draws of every club's rating

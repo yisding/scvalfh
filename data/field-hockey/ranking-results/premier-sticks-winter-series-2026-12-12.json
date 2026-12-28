@@ -1,0 +1,3464 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U14",
+              "seed": null,
+              "team": "powerhouse-gold-u14"
+            },
+            {
+              "label": "Mayhem White U14",
+              "seed": null,
+              "team": "mayhem-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U14",
+              "seed": null,
+              "team": "powerhouse-lightning-u14"
+            },
+            {
+              "label": "South Jersey Edge U14",
+              "seed": null,
+              "team": "south-jersey-edge-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "u14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black U14",
+              "seed": null,
+              "team": "mayhem-black-u14"
+            },
+            {
+              "label": "Horizon Orange U14",
+              "seed": null,
+              "team": "horizon-orange-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": null
+        }
+      ],
+      "name": "U14 Snowflake Slush",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "u14 Sugar Cookie Milkshake",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-orange-u14",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "mayhem-black-u14",
+              "w": 3
+            },
+            {
+              "ga": 15,
+              "gd": -9,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-gold-u14",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-white-u14",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -3,
+              "gf": 8,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u14",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -14,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "south-jersey-edge-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-snowflake-slush",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-orange-u14",
+          "name": "Horizon Orange U14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-black-u14",
+          "name": "Mayhem Black U14"
+        },
+        {
+          "club": null,
+          "key": "mayhem-white-u14",
+          "name": "Mayhem White U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u14",
+          "name": "PowerHouse Gold U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u14",
+          "name": "PowerHouse Lightning U14"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u14",
+          "name": "South Jersey Edge U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "NJ Grit Onyx U14",
+              "seed": null,
+              "team": "nj-grit-onyx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "RECON Red u14",
+              "seed": null,
+              "team": "recon-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Mayhem Pink U14",
+              "seed": null,
+              "team": "mayhem-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "RECON Red u14",
+              "seed": null,
+              "team": "recon-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:56",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "Recon Yellow U14",
+              "seed": null,
+              "team": "recon-yellow-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "NJ Grit Onyx U14",
+              "seed": null,
+              "team": "nj-grit-onyx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Recon Yellow U14",
+              "seed": null,
+              "team": "recon-yellow-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "Mayhem Pink U14",
+              "seed": null,
+              "team": "mayhem-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RECON Red u14",
+              "seed": null,
+              "team": "recon-red-u14"
+            },
+            {
+              "label": "NJ Grit Onyx U14",
+              "seed": null,
+              "team": "nj-grit-onyx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "Recon Yellow U14",
+              "seed": null,
+              "team": "recon-yellow-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U14",
+              "seed": null,
+              "team": "powerhouse-thunder-u14"
+            },
+            {
+              "label": "Mayhem Pink U14",
+              "seed": null,
+              "team": "mayhem-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U14",
+              "seed": null,
+              "team": "powerhouse-silver-u14"
+            },
+            {
+              "label": "RECON Red u14",
+              "seed": null,
+              "team": "recon-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U14",
+              "seed": null,
+              "team": "powerhouse-strikers-u14"
+            },
+            {
+              "label": "NJ Grit Onyx U14",
+              "seed": null,
+              "team": "nj-grit-onyx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 Sugar Cookie Milkshake",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Recon Yellow U14",
+              "seed": null,
+              "team": "recon-yellow-u14"
+            },
+            {
+              "label": "Mayhem Pink U14",
+              "seed": null,
+              "team": "mayhem-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Sugar Cookie Milkshake",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Sugar Cookie Milkshake",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-pink-u14",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-strikers-u14",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-silver-u14",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "powerhouse-thunder-u14",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "recon-red-u14",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "recon-yellow-u14",
+              "w": 0
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "nj-grit-onyx-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-sugar-cookie-milkshake",
+      "teams": [
+        {
+          "club": null,
+          "key": "mayhem-pink-u14",
+          "name": "Mayhem Pink U14"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-onyx-u14",
+          "name": "NJ Grit Onyx U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u14",
+          "name": "PowerHouse Silver U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u14",
+          "name": "PowerHouse Strikers U14"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u14",
+          "name": "PowerHouse Thunder U14"
+        },
+        {
+          "club": null,
+          "key": "recon-red-u14",
+          "name": "RECON Red u14"
+        },
+        {
+          "club": null,
+          "key": "recon-yellow-u14",
+          "name": "Recon Yellow U14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MJK Black U16",
+              "seed": null,
+              "team": "mjk-black-u16"
+            },
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK White U16",
+              "seed": null,
+              "team": "mjk-white-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK Black U16",
+              "seed": null,
+              "team": "mjk-black-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            },
+            {
+              "label": "MJK White U16",
+              "seed": null,
+              "team": "mjk-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK Black U16",
+              "seed": null,
+              "team": "mjk-black-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U16",
+              "seed": null,
+              "team": "powerhouse-lightning-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "MJK White U16",
+              "seed": null,
+              "team": "mjk-white-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            },
+            {
+              "label": "Total Dutch Light Blue U16",
+              "seed": null,
+              "team": "total-dutch-light-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MJK Black U16",
+              "seed": null,
+              "team": "mjk-black-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "MJK White U16",
+              "seed": null,
+              "team": "mjk-white-u16"
+            },
+            {
+              "label": "Mayhem Pink U16",
+              "seed": null,
+              "team": "mayhem-pink-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U16",
+              "seed": null,
+              "team": "powerhouse-gold-u16"
+            },
+            {
+              "label": "Horizon Flash U16",
+              "seed": null,
+              "team": "horizon-flash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": null
+        }
+      ],
+      "name": "U16 Apple Cider",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Peppermint Mocha",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 11,
+              "gf": 16,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-lightning-u16",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 5,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-pink-u16",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-flash-u16",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "total-dutch-light-blue-u16",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "powerhouse-gold-u16",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "mjk-black-u16",
+              "w": 0
+            },
+            {
+              "ga": 18,
+              "gd": -17,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "mjk-white-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-apple-cider",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-flash-u16",
+          "name": "Horizon Flash U16"
+        },
+        {
+          "club": null,
+          "key": "mayhem-pink-u16",
+          "name": "Mayhem Pink U16"
+        },
+        {
+          "club": null,
+          "key": "mjk-black-u16",
+          "name": "MJK Black U16"
+        },
+        {
+          "club": null,
+          "key": "mjk-white-u16",
+          "name": "MJK White U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u16",
+          "name": "PowerHouse Gold U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u16",
+          "name": "PowerHouse Lightning U16"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-light-blue-u16",
+          "name": "Total Dutch Light Blue U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "Recon Red U16",
+              "seed": null,
+              "team": "recon-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flame U16",
+              "seed": null,
+              "team": "horizon-flame-u16"
+            },
+            {
+              "label": "Powerhouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Red Knots Atlantic U16",
+              "seed": null,
+              "team": "red-knots-atlantic-u16"
+            },
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "Horizon Flame U16",
+              "seed": null,
+              "team": "horizon-flame-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "MJK Scarlet U16",
+              "seed": null,
+              "team": "mjk-scarlet-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Red Knots Atlantic U16",
+              "seed": null,
+              "team": "red-knots-atlantic-u16"
+            },
+            {
+              "label": "Recon Red U16",
+              "seed": null,
+              "team": "recon-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "Horizon Flame U16",
+              "seed": null,
+              "team": "horizon-flame-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            },
+            {
+              "label": "MJK Scarlet U16",
+              "seed": null,
+              "team": "mjk-scarlet-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "Red Knots Atlantic U16",
+              "seed": null,
+              "team": "red-knots-atlantic-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "Recon Red U16",
+              "seed": null,
+              "team": "recon-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flame U16",
+              "seed": null,
+              "team": "horizon-flame-u16"
+            },
+            {
+              "label": "MJK Scarlet U16",
+              "seed": null,
+              "team": "mjk-scarlet-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse Silver U16",
+              "seed": null,
+              "team": "powerhouse-silver-u16"
+            },
+            {
+              "label": "Recon Red U16",
+              "seed": null,
+              "team": "recon-red-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16",
+              "seed": null,
+              "team": "krossfire-u16"
+            },
+            {
+              "label": "PowerHouse Strikers U16",
+              "seed": null,
+              "team": "powerhouse-strikers-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 Gingerbread Latte",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK Scarlet U16",
+              "seed": null,
+              "team": "mjk-scarlet-u16"
+            },
+            {
+              "label": "Red Knots Atlantic U16",
+              "seed": null,
+              "team": "red-knots-atlantic-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Gingerbread Latte",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Gingerbread Latte",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-flame-u16",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "red-knots-atlantic-u16",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-strikers-u16",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-silver-u16",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "recon-red-u16",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "mjk-scarlet-u16",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "krossfire-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-gingerbread-latte",
+      "teams": [
+        {
+          "club": null,
+          "key": "horizon-flame-u16",
+          "name": "Horizon Flame U16"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u16",
+          "name": "Krossfire U16"
+        },
+        {
+          "club": null,
+          "key": "mjk-scarlet-u16",
+          "name": "MJK Scarlet U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u16",
+          "name": "Powerhouse Silver U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u16",
+          "name": "PowerHouse Strikers U16"
+        },
+        {
+          "club": null,
+          "key": "recon-red-u16",
+          "name": "Recon Red U16"
+        },
+        {
+          "club": null,
+          "key": "red-knots-atlantic-u16",
+          "name": "Red Knots Atlantic U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            },
+            {
+              "label": "Long Island White U16",
+              "seed": null,
+              "team": "long-island-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "SWS White U16",
+              "seed": null,
+              "team": "sws-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS White U16",
+              "seed": null,
+              "team": "sws-white-u16"
+            },
+            {
+              "label": "Recon Yellow U16",
+              "seed": null,
+              "team": "recon-yellow-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            },
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SWS White U16",
+              "seed": null,
+              "team": "sws-white-u16"
+            },
+            {
+              "label": "Long Island Gray U16",
+              "seed": null,
+              "team": "long-island-gray-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island White U16",
+              "seed": null,
+              "team": "long-island-white-u16"
+            },
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Recon Yellow U16",
+              "seed": null,
+              "team": "recon-yellow-u16"
+            },
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray U16",
+              "seed": null,
+              "team": "long-island-gray-u16"
+            },
+            {
+              "label": "PowerHouse Thunder U16",
+              "seed": null,
+              "team": "powerhouse-thunder-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Recon Yellow U16",
+              "seed": null,
+              "team": "recon-yellow-u16"
+            },
+            {
+              "label": "Long Island White U16",
+              "seed": null,
+              "team": "long-island-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U16",
+              "seed": null,
+              "team": "south-jersey-edge-u16"
+            },
+            {
+              "label": "Long Island White U16",
+              "seed": null,
+              "team": "long-island-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            },
+            {
+              "label": "SWS White U16",
+              "seed": null,
+              "team": "sws-white-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray U16",
+              "seed": null,
+              "team": "long-island-gray-u16"
+            },
+            {
+              "label": "Recon Yellow U16",
+              "seed": null,
+              "team": "recon-yellow-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Peppermint Mocha",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray U16",
+              "seed": null,
+              "team": "long-island-gray-u16"
+            },
+            {
+              "label": "PowerHouse Bronze U16",
+              "seed": null,
+              "team": "powerhouse-bronze-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Peppermint Mocha",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Peppermint Mocha",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 5,
+              "gf": 5,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "long-island-gray-u16",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-thunder-u16",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "long-island-white-u16",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "sws-white-u16",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "powerhouse-bronze-u16",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "south-jersey-edge-u16",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "recon-yellow-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-peppermint-mocha",
+      "teams": [
+        {
+          "club": null,
+          "key": "long-island-gray-u16",
+          "name": "Long Island Gray U16"
+        },
+        {
+          "club": null,
+          "key": "long-island-white-u16",
+          "name": "Long Island White U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bronze-u16",
+          "name": "PowerHouse Bronze U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u16",
+          "name": "PowerHouse Thunder U16"
+        },
+        {
+          "club": null,
+          "key": "recon-yellow-u16",
+          "name": "Recon Yellow U16"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u16",
+          "name": "South Jersey Edge U16"
+        },
+        {
+          "club": null,
+          "key": "sws-white-u16",
+          "name": "SWS White U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Nationals U19",
+              "seed": null,
+              "team": "freedom-hky-nationals-u19"
+            },
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            },
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            4,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Nationals U19",
+              "seed": null,
+              "team": "freedom-hky-nationals-u19"
+            },
+            {
+              "label": "UPRISE Gold U19",
+              "seed": null,
+              "team": "uprise-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            },
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            },
+            {
+              "label": "UPRISE Gold U19",
+              "seed": null,
+              "team": "uprise-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            },
+            {
+              "label": "Freedom HKY Nationals U19",
+              "seed": null,
+              "team": "freedom-hky-nationals-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            },
+            {
+              "label": "UPRISE Gold U19",
+              "seed": null,
+              "team": "uprise-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold U19",
+              "seed": null,
+              "team": "powerhouse-gold-u19"
+            },
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Orange U19",
+              "seed": null,
+              "team": "total-dutch-orange-u19"
+            },
+            {
+              "label": "UPRISE Gold U19",
+              "seed": null,
+              "team": "uprise-gold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Nationals U19",
+              "seed": null,
+              "team": "freedom-hky-nationals-u19"
+            },
+            {
+              "label": "PowerHouse Lightning U19",
+              "seed": null,
+              "team": "powerhouse-lightning-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": null
+        }
+      ],
+      "name": "U19 Chai",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 13,
+              "gf": 19,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "uprise-gold-u19",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "total-dutch-orange-u19",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -3,
+              "gf": 11,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-nationals-u19",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -4,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "powerhouse-lightning-u19",
+              "w": 0
+            },
+            {
+              "ga": 13,
+              "gd": -8,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "powerhouse-gold-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-chai",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky-nationals-u19",
+          "name": "Freedom HKY Nationals U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold-u19",
+          "name": "PowerHouse Gold U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning-u19",
+          "name": "PowerHouse Lightning U19"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-orange-u19",
+          "name": "Total Dutch Orange U19"
+        },
+        {
+          "club": null,
+          "key": "uprise-gold-u19",
+          "name": "UPRISE Gold U19"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Eggnog",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "Long Island Mint U19",
+              "seed": null,
+              "team": "long-island-mint-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Eggnog",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Spirit u19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Eggnog",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Eggnog",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint U19",
+              "seed": null,
+              "team": "long-island-mint-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit u19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Eggnog",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            },
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Eggnog",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit u19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Eggnog",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint U19",
+              "seed": null,
+              "team": "long-island-mint-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Eggnog",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "Freedom HKY Spirit u19",
+              "seed": null,
+              "team": "freedom-hky-spirit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Eggnog",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver U19",
+              "seed": null,
+              "team": "powerhouse-silver-u19"
+            },
+            {
+              "label": "Mayhem Pink U19",
+              "seed": null,
+              "team": "mayhem-pink-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Eggnog",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers u19",
+              "seed": null,
+              "team": "powerhouse-strikers-u19"
+            },
+            {
+              "label": "Long Island Mint U19",
+              "seed": null,
+              "team": "long-island-mint-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Eggnog",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Eggnog",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-pink-u19",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "long-island-mint-u19",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 1,
+              "gf": 10,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-strikers-u19",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-silver-u19",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky-spirit-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-eggnog",
+      "teams": [
+        {
+          "club": null,
+          "key": "freedom-hky-spirit-u19",
+          "name": "Freedom HKY Spirit u19"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint-u19",
+          "name": "Long Island Mint U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-pink-u19",
+          "name": "Mayhem Pink U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver-u19",
+          "name": "PowerHouse Silver U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers-u19",
+          "name": "PowerHouse Strikers u19"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            },
+            {
+              "label": "Recon U19",
+              "seed": null,
+              "team": "recon-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Long Island U19",
+              "seed": null,
+              "team": "long-island-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Waypoint U19",
+              "seed": null,
+              "team": "waypoint-u19"
+            },
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Recon U19",
+              "seed": null,
+              "team": "recon-u19"
+            },
+            {
+              "label": "Long Island U19",
+              "seed": null,
+              "team": "long-island-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Waypoint U19",
+              "seed": null,
+              "team": "waypoint-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            },
+            {
+              "label": "Long Island U19",
+              "seed": null,
+              "team": "long-island-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder U19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            },
+            {
+              "label": "Recon U19",
+              "seed": null,
+              "team": "recon-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Waypoint U19",
+              "seed": null,
+              "team": "waypoint-u19"
+            },
+            {
+              "label": "Long Island U19",
+              "seed": null,
+              "team": "long-island-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Waypoint U19",
+              "seed": null,
+              "team": "waypoint-u19"
+            },
+            {
+              "label": "Recon U19",
+              "seed": null,
+              "team": "recon-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "United Sports - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Hot Cocoa",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Green U19",
+              "seed": null,
+              "team": "mayhem-green-u19"
+            },
+            {
+              "label": "PowerHouse Thunder U19",
+              "seed": null,
+              "team": "powerhouse-thunder-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:56",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Hot Cocoa",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 Hot Cocoa",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 23,
+              "gf": 23,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "mayhem-green-u19",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "powerhouse-thunder-u19",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "long-island-u19",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "recon-u19",
+              "w": 1
+            },
+            {
+              "ga": 19,
+              "gd": -17,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "waypoint-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-hot-cocoa",
+      "teams": [
+        {
+          "club": null,
+          "key": "long-island-u19",
+          "name": "Long Island U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-green-u19",
+          "name": "Mayhem Green U19"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder-u19",
+          "name": "PowerHouse Thunder U19"
+        },
+        {
+          "club": null,
+          "key": "recon-u19",
+          "name": "Recon U19"
+        },
+        {
+          "club": null,
+          "key": "waypoint-u19",
+          "name": "Waypoint U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-12",
+  "id": "premier-sticks-winter-series-2026-12-12",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Winter Series, December 12, 2026",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261104212322944f6979dc91d2848",
+  "series": "premier-sticks-winter-series",
+  "sources": [
+    {
+      "quote": "Premier Sticks Winter Series Dec 12th Dec 12, 2026 Downingtwon, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261104212322944f6979dc91d2848",
+      "what": "TourneyMachine’s results for the Premier Sticks Winter Series Dec 12th"
+    },
+    {
+      "quote": "Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/",
+      "what": "Premier Sticks’ page for the series (its days, that it is indoor, and who may play)"
+    }
+  ],
+  "start": "2026-12-12",
+  "venue": "United Sports"
+}

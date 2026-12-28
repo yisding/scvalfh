@@ -35,9 +35,9 @@ const dupes = (xs: readonly string[]) => xs.filter((x, i) => xs.indexOf(x) !== i
 const LIVE_OVERLAP = ['nitq-brighton-2027', 'nitq-collegeville-2027', 'nitq-downingtown-2027', 'nitq-ithaca-2027'];
 
 describe('every file is one edition at one address, and back', () => {
-  it('reads 16 past-results and 155 ranking-results files, the same the repository holds', () => {
+  it('reads 16 past-results and 175 ranking-results files, the same the repository holds', () => {
     expect(past).toHaveLength(16);
-    expect(ranking).toHaveLength(155);
+    expect(ranking).toHaveLength(175);
     expect(readPastEditions(REPO).map((e) => e.id)).toEqual(past.map((e) => e.id));
     expect(readRankingEditions(REPO).map((e) => e.id)).toEqual(ranking.map((e) => e.id));
   });
@@ -63,7 +63,7 @@ describe('every file is one edition at one address, and back', () => {
   it('every file but the live overlaps is an archive edition, found again by its params and its id', () => {
     const archive = archiveEditions();
     expect(archive.map((e) => e.archiveId).sort()).toEqual(files.map((f) => f.id).filter((id) => !LIVE_OVERLAP.includes(id)).sort());
-    expect(archive).toHaveLength(167);
+    expect(archive).toHaveLength(187);
     for (const e of archive) {
       expect(archiveEditionAt(e.series, e.edition)).toBe(e);
       expect(builtEdition(e.series, e.edition)).toBe(e);
@@ -107,14 +107,14 @@ describe('an overlap: the registry’s edition wins', () => {
 });
 
 describe('no route collisions', () => {
-  it('no archived division of the 465 is one of an edition’s static segments, nor any division of the four live overlaps', () => {
+  it('no archived division of the 562 is one of an edition’s static segments, nor any division of the four live overlaps', () => {
     const divisions = files.flatMap((f) => f.divisions.map((d) => `${f.id}/${d.slug}`));
-    expect(divisions).toHaveLength(465);
+    expect(divisions).toHaveLength(562);
     for (const f of files) for (const d of f.divisions) expect(EDITION_STATIC_SEGMENTS as readonly string[], `${f.id}/${d.slug}`).not.toContain(d.slug);
     // Eight are the overlaps', and an edition of one division has no division page (DESIGN §74.2).
     const pages = archiveEditions().filter((e) => e.file.divisions.length > 1).flatMap((e) => e.file.divisions.map((d) => `${e.path}/${d.slug}`));
     expect(archiveDivisionParams().map((p) => `/tournaments/${p.series}/${p.edition}/${p.division}`).sort()).toEqual(pages.sort());
-    expect(pages).toHaveLength(465 - 8 - archiveEditions().filter((e) => e.file.divisions.length === 1).length);
+    expect(pages).toHaveLength(562 - 8 - archiveEditions().filter((e) => e.file.divisions.length === 1).length);
   });
 });
 
@@ -122,7 +122,7 @@ describe('the archive series', () => {
   const archiveSeries = new Set(archiveEditions().map((e) => e.series));
   const named = builtSeries().filter((s) => archiveSeries.has(s.slug));
 
-  it('are 63, each named, with an organizer, and each name reads well', () => {
+  it('are 74, each named, with an organizer, and each name reads well', () => {
     expect(Object.fromEntries(named.map((s) => [s.slug, s.name]))).toEqual({
       festival: 'National Hockey Festival',
       shootingstar: 'Shooting Star Thanksgiving',
@@ -187,8 +187,19 @@ describe('the archive series', () => {
       'shooting-star-jamboree': 'Shooting Star Jamboree',
       'summer-fling': 'Cape Ann Summer Fling',
       'winter-bash': 'Winter Bash',
+      'aim-indoor-jamboree': 'AIM Indoor Jamboree',
+      'hcrp-blizzard-bash': 'HCRP Blizzard Bash',
+      'hcrp-fall-classic': 'HCRP Fall Classic',
+      'hcrp-fall-fest': 'HCRP Fall Fest',
+      'hcrp-winterfest': 'HCRP Winterfest',
+      'htc-winter-hardcourt': 'HTC Winter Hardcourt Tournaments',
+      'premier-sticks-campus-series': 'Premier Sticks Indoor Campus Series',
+      'runway-rampage': 'Runway Rampage 7v7',
+      'surf-sand-fall-showcase': 'Surf & Sand Fall College Showcase',
+      'union-fall-fest-11v11': 'Union Sports Fall Fest, 11v11',
+      'union-fall-fest-7v7': 'Union Sports Fall Fest, 7v7',
     });
-    expect(named).toHaveLength(63);
+    expect(named).toHaveLength(74);
     for (const s of named) {
       expect(s.name, s.slug).not.toMatch(/\d{4}|\(|^\s|\s$/);
       expect(s.organizer.length, s.slug).toBeGreaterThan(0);

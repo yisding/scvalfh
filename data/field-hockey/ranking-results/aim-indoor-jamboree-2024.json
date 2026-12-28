@@ -1,0 +1,1903 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye Yellow",
+              "seed": null,
+              "team": "rye-yellow"
+            },
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": null,
+              "team": "lasting-legacy-gales"
+            },
+            {
+              "label": "CT Elite U12 Royal",
+              "seed": null,
+              "team": "ct-elite-u12-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Tempests",
+              "seed": null,
+              "team": "lasting-legacy-tempests"
+            },
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            },
+            {
+              "label": "CT Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U14 B",
+          "score": [
+            9,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": null,
+              "team": "lasting-legacy-gales"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            },
+            {
+              "label": "CT Elite U12 Royal",
+              "seed": null,
+              "team": "ct-elite-u12-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "RYE Green",
+              "seed": null,
+              "team": "rye-green"
+            },
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            },
+            {
+              "label": "Rye Yellow",
+              "seed": null,
+              "team": "rye-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U14 A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Tempests",
+              "seed": null,
+              "team": "lasting-legacy-tempests"
+            },
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "U14 A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye Yellow",
+              "seed": null,
+              "team": "rye-yellow"
+            },
+            {
+              "label": "Lasting Legacy Tempests",
+              "seed": null,
+              "team": "lasting-legacy-tempests"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "RYE Green",
+              "seed": null,
+              "team": "rye-green"
+            },
+            {
+              "label": "CT Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "CT Elite U12 Royal",
+              "seed": null,
+              "team": "ct-elite-u12-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": null,
+              "team": "lasting-legacy-gales"
+            },
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:55",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RYE Green",
+              "seed": null,
+              "team": "rye-green"
+            },
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:55",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": null,
+              "team": "lasting-legacy-gales"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": 4,
+              "team": "lasting-legacy-gales"
+            },
+            {
+              "label": "CT Elite U12 Royal",
+              "seed": 5,
+              "team": "ct-elite-u12-royal"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:45",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": 3,
+              "team": "nyhc"
+            },
+            {
+              "label": "Lasting Legacy Gales",
+              "seed": 4,
+              "team": "lasting-legacy-gales"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:35",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Tempests",
+              "seed": 5,
+              "team": "lasting-legacy-tempests"
+            },
+            {
+              "label": "CT Elite Kelly",
+              "seed": 6,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": 1,
+              "team": "rye-purple"
+            },
+            {
+              "label": "AIM Select",
+              "seed": 2,
+              "team": "aim-select"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Ct Elite Royal",
+              "seed": 3,
+              "team": "ct-elite-royal"
+            },
+            {
+              "label": "RYE Green",
+              "seed": 4,
+              "team": "rye-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Elite",
+              "seed": 1,
+              "team": "aim-elite"
+            },
+            {
+              "label": "Rye Yellow",
+              "seed": 2,
+              "team": "rye-yellow"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:50",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": "The division’s pools did not all play for one title. AIM Elite, the one TourneyMachine names as the winner, won the games one part of them played.",
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 A",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "aim-elite",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "rye-yellow",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": null,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "ct-elite-royal",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "rye-green",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "lasting-legacy-tempests",
+              "w": 0
+            },
+            {
+              "ga": 11,
+              "gd": null,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-kelly",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U14 B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "rye-purple",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "aim-select",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": null,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "nyhc",
+              "w": 2
+            },
+            {
+              "ga": 18,
+              "gd": null,
+              "gf": 12,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "lasting-legacy-gales",
+              "w": 1
+            },
+            {
+              "ga": 21,
+              "gd": null,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-u12-royal",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-elite",
+          "name": "AIM Elite"
+        },
+        {
+          "club": null,
+          "key": "aim-select",
+          "name": "AIM Select"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-kelly",
+          "name": "CT Elite Kelly"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-royal",
+          "name": "Ct Elite Royal"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u12-royal",
+          "name": "CT Elite U12 Royal"
+        },
+        {
+          "club": null,
+          "key": "lasting-legacy-gales",
+          "name": "Lasting Legacy Gales"
+        },
+        {
+          "club": null,
+          "key": "lasting-legacy-tempests",
+          "name": "Lasting Legacy Tempests"
+        },
+        {
+          "club": null,
+          "key": "nyhc",
+          "name": "NYHC"
+        },
+        {
+          "club": null,
+          "key": "rye-green",
+          "name": "RYE Green"
+        },
+        {
+          "club": null,
+          "key": "rye-purple",
+          "name": "Rye Purple"
+        },
+        {
+          "club": null,
+          "key": "rye-yellow",
+          "name": "Rye Yellow"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 A",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            },
+            {
+              "label": "Lasting Legacy Storm",
+              "seed": null,
+              "team": "lasting-legacy-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DELTA White",
+              "seed": null,
+              "team": "delta-white"
+            },
+            {
+              "label": "Rye Green",
+              "seed": null,
+              "team": "rye-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U16B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "Lasting Legacy Tsunami",
+              "seed": null,
+              "team": "lasting-legacy-tsunami"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U16B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ct Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            },
+            {
+              "label": "Rye Orange",
+              "seed": null,
+              "team": "rye-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            },
+            {
+              "label": "Lasting Legacy Storm",
+              "seed": null,
+              "team": "lasting-legacy-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:55",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye Green",
+              "seed": null,
+              "team": "rye-green"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:55",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U16B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye Orange",
+              "seed": null,
+              "team": "rye-orange"
+            },
+            {
+              "label": "Lasting Legacy Tsunami",
+              "seed": null,
+              "team": "lasting-legacy-tsunami"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U16B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            },
+            {
+              "label": "Ct Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "U16 A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            },
+            {
+              "label": "Rye Green",
+              "seed": null,
+              "team": "rye-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U16B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "U16B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Tsunami",
+              "seed": null,
+              "team": "lasting-legacy-tsunami"
+            },
+            {
+              "label": "Ct Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:35",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "U16B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "Rye Orange",
+              "seed": null,
+              "team": "rye-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:35",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Ct Elite Royal",
+              "seed": null,
+              "team": "ct-elite-royal"
+            },
+            {
+              "label": "DELTA White",
+              "seed": null,
+              "team": "delta-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "U16B",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye Purple",
+              "seed": null,
+              "team": "rye-purple"
+            },
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 A",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DELTA White",
+              "seed": null,
+              "team": "delta-white"
+            },
+            {
+              "label": "AIM Elite",
+              "seed": null,
+              "team": "aim-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:25",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U16 A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lasting Legacy Storm",
+              "seed": null,
+              "team": "lasting-legacy-storm"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:25",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16B 4th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16B 5th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:50",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "U16B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Select",
+              "seed": null,
+              "team": "aim-select"
+            },
+            {
+              "label": "Ct Elite Kelly",
+              "seed": null,
+              "team": "ct-elite-kelly"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:50",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16 A 5th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16 A 6th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:15",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16 A 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16 A 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16B 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16B 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16 A 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16 A 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:05",
+          "winner": null
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U16B 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U16B 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:05",
+          "winner": null
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 A",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "lasting-legacy-storm",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": null,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-royal",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "aim-elite",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "delta-white",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nyhc",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "rye-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "U16B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "lasting-legacy-tsunami",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "ct-elite-kelly",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "rye-purple",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "rye-orange",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": null,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "aim-select",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-elite",
+          "name": "AIM Elite"
+        },
+        {
+          "club": null,
+          "key": "aim-select",
+          "name": "AIM Select"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-kelly",
+          "name": "Ct Elite Kelly"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-royal",
+          "name": "Ct Elite Royal"
+        },
+        {
+          "club": null,
+          "key": "delta-white",
+          "name": "DELTA White"
+        },
+        {
+          "club": null,
+          "key": "lasting-legacy-storm",
+          "name": "Lasting Legacy Storm"
+        },
+        {
+          "club": null,
+          "key": "lasting-legacy-tsunami",
+          "name": "Lasting Legacy Tsunami"
+        },
+        {
+          "club": null,
+          "key": "nyhc",
+          "name": "NYHC"
+        },
+        {
+          "club": null,
+          "key": "rye-green",
+          "name": "Rye Green"
+        },
+        {
+          "club": null,
+          "key": "rye-orange",
+          "name": "Rye Orange"
+        },
+        {
+          "club": null,
+          "key": "rye-purple",
+          "name": "Rye Purple"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Pool",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AIM",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Pool",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye",
+              "seed": null,
+              "team": "rye"
+            },
+            {
+              "label": "DELTA Navy",
+              "seed": null,
+              "team": "delta-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Pool",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DELTA Navy",
+              "seed": null,
+              "team": "delta-navy"
+            },
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Pool",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AIM",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Rye",
+              "seed": null,
+              "team": "rye"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Pool",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": null,
+              "team": "nyhc"
+            },
+            {
+              "label": "Rye",
+              "seed": null,
+              "team": "rye"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Pool",
+          "score": [
+            3,
+            8
+          ],
+          "sides": [
+            {
+              "label": "DELTA Navy",
+              "seed": null,
+              "team": "delta-navy"
+            },
+            {
+              "label": "AIM",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NYHC",
+              "seed": 3,
+              "team": "nyhc"
+            },
+            {
+              "label": "Rye",
+              "seed": 4,
+              "team": "rye"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2024-01-28",
+          "field": "Newtown Youth Academy - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AIM",
+              "seed": 1,
+              "team": "aim"
+            },
+            {
+              "label": "DELTA Navy",
+              "seed": 2,
+              "team": "delta-navy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:10",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "aim"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U19 Pool",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": null,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "aim",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": null,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "delta-navy",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": null,
+              "gf": 8,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nyhc",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": null,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "rye",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "AIM"
+        },
+        {
+          "club": null,
+          "key": "delta-navy",
+          "name": "DELTA Navy"
+        },
+        {
+          "club": null,
+          "key": "nyhc",
+          "name": "NYHC"
+        },
+        {
+          "club": null,
+          "key": "rye",
+          "name": "Rye"
+        }
+      ]
+    }
+  ],
+  "end": "2024-01-28",
+  "id": "aim-indoor-jamboree-2024",
+  "kind": "indoor-tournament",
+  "name": "2024 AIM Indoor Jamboree",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its division younger than U-14 is not kept."
+  ],
+  "organizer": "AIM Athletes",
+  "place": "Newtown, Conn.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231229160855362a72b5acc9f674c",
+  "series": "aim-indoor-jamboree",
+  "sources": [
+    {
+      "quote": "AIM Indoor Jamboree Jan 28, 2024 Newtown, CT",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20231229160855362a72b5acc9f674c",
+      "what": "TourneyMachine’s results for the AIM Indoor Jamboree"
+    }
+  ],
+  "start": "2024-01-28",
+  "venue": "NYA Sports & Fitness"
+}

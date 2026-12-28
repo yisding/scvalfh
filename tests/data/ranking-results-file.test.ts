@@ -269,8 +269,8 @@ describe('the 2024-25 events (src/domain/club-rating/history-editions.ts)', () =
 describe('the 2023-24 season', () => {
   const season = [...HISTORY_2023_24_TM_EDITIONS, ...HISTORY_2023_24_RCC_EDITIONS, ...HISTORY_2023_24_JPH_EDITIONS].map((c) => all.find((e) => e.id === c.id)!);
 
-  it('is 51 events from November 2023 to June 2024, each game on a day of its own event', () => {
-    expect(season).toHaveLength(51);
+  it('is 54 events from November 2023 to June 2024, each game on a day of its own event', () => {
+    expect(season).toHaveLength(54);
     for (const e of season) {
       expect(e.start >= '2023-11-24' && (e.end ?? e.start) <= '2024-06-30', e.id).toBe(true);
       for (const g of e.divisions.flatMap((d) => d.games)) expect(g.date! >= e.start && g.date! <= (e.end ?? e.start), `${e.id} ${g.number}`).toBe(true);

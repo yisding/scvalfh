@@ -1,4 +1,4 @@
-# Design: the national club rating (§50-§53, §55, §56, §60-§73, §76, §78)
+# Design: the national club rating (§50-§53, §55, §56, §60-§73, §76, §78, §79, §81)
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 
@@ -751,7 +751,7 @@ stands above the average grows with how many teams the club has.
 ### 60.2 The change
 
 > §66 (2026-12-22) counts depth over a club's two deepest events, an indoor team as 0.8 of an outdoor one; `depthSpread`
-> is 3.
+> is 3. §81.2 (2026-12-28) leaves out indoor events a club or a company runs.
 
 - **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
   (`depth` in `src/ingest/club-rating/`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
@@ -1031,7 +1031,8 @@ Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hoc
 
 ### 64.2 An indoor team is less of a team
 
-> §66 (2026-12-22) replaces this rule: 0.6 was too harsh, and depth is no longer one event's.
+> §66 (2026-12-22) replaces this rule: 0.6 was too harsh, and depth is no longer one event's. §81.2 (2026-12-28) leaves out
+> indoor events a club or a company runs.
 
 Depth (§60) was the most teams a club fielded at one event, on any surface. An indoor squad is about half the size of an
 outdoor one, so a club looked deeper after an indoor event. Depth is now the larger of its outdoor teams at one event
@@ -1238,6 +1239,8 @@ bonus (`lift`) showed in the result, by how many events the club had played (lea
 One event is one weekend's entry list: a club can fill a nearby event with teams it does not otherwise have.
 
 ### 66.2 The change
+
+> §81.2 (2026-12-28) leaves out indoor events a club or a company runs.
 
 Depth is the **average of the club's two deepest events** (`secondEvent` 0.5, `depthOf`), and a second event it has not played
 counts as one team, just as one it played with one team does. So depth shown once is half believed and depth shown twice is
@@ -1480,20 +1483,18 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 | Regional Cup | May 9-10, 2026, St. Louis | the Midwest, thin too |
 | UC Davis 11v11 | February | **California**: its Region 11 championship is the hardest to forecast (half its games have a club not seen before). Last year's scores were never posted: ask the organizer |
 
-*Smaller indoor events, optional* (each on TourneyMachine):
+*Smaller indoor events* (each on TourneyMachine). They are taken in by §81.1's rule, whatever each does to the forecasts:
 
 | Event | When | Id |
 |---|---|---|
 | Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
-| HCRP Resolution Rumble, Ellicott City, Md. | Dec 27, 2026 | `h20261215130524581ae7123c9584b4d` |
 | H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
-| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December 19's is captured (§72.1); the others' ids are found in the search each week |
+| Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December's three are captured (§72.1, §81.3); the others' ids are found in the search each week |
+| Nook Sports Winter Series, Manheim, Pa.; HTC Winter Hardcourt II to V, Tolland, Conn. | to March 2027, each day or weekend a tournament of its own | December's are captured (§81.3); the others' ids are found in the search each week |
+| Premier Sticks United Club League, indoor, Downingtown, Pa. | to Feb 14, 2027 | `h2026081020400639631f43ba446f046`: once it is over. All 42 of its teams are tied |
 
 **Where a new event would help most** is where clubs meet nobody else's: New England (margin error 2.51 at its two regional
 championships, and 38 of their 219 games had a club not seen before) and California (20 of 41), before these additions.
-
-**Tested and left out:** the Premier Sticks United Club League, indoor (`h2026081020400639631f43ba446f046`). The rating picked 52%
-of its winners, and its own earlier days did not predict its later ones.
 
 ### 68.5 What it changed
 
@@ -2473,3 +2474,137 @@ file is ranked in no province and printed by its `region` in the registry, else 
   or on Canada's Atlantic coast, does not fit it: `onMap` (`src/domain/club-rating/us-projection.ts`) refuses its spot, and the frame has to grow first.
 - On a phone the headline lies over British Columbia. No dot is drawn under the words, and a line from a number to its town stops where they begin.
 - Pressed or chosen, Ontario shows its south alone, where its clubs are.
+
+## 81. The national club rating: events taken in by a rule, and indoor days show no depth (2026-12-28)
+
+Owner ask, 2026-12-28: "Are there any other tournaments that should be added to our field hockey rankings?" Twenty were found with
+posted scores. Added one at a time, some improved the forecasts and some did not, and the first answer was to keep the ones that did.
+Then: "Think through why some events don't improve predictions. We don't want to overfit or cherry pick too much." So all twenty are in,
+by a rule that does not look at the forecasts, and one thing the test did find wrong with the method is changed.
+
+### 81.1 One event is too few games to tell
+
+**How far does one event move the forecasts by itself?** Each of 86 events the rating already read was left out in turn, and the later
+games of its clubs were forecast without it. Having the event made the squared error of those forecasts lower for 68 of the 86. The
+median change was −0.088, and the middle 80% ran from −0.270 to +0.043. So about one event in five looks harmful, and only two of the 86
+looked so by more than two standard errors, which is what chance alone gives. All together they help clearly: −0.029 ± 0.005 a game.
+
+The candidates look like draws from the same range:
+
+| Added alone | Change in squared error, later games of its clubs |
+|---|---|
+| Howard County's five | −0.490 ± 0.177 |
+| West Chester's two days | −0.178 ± 0.446 |
+| Union's 11v11 day | −0.070 ± 0.099 |
+| Runway Rampage | −0.058 ± 0.109 |
+| HTC's Hardcourt I | −0.006 ± 0.350 |
+| Union's 7v7 day | +0.009 ± 0.126 |
+| Surf & Sand | +0.027 ± 0.160 |
+| Premier Sticks' two days | +0.170 ± 0.104 |
+| Nook's four days | +0.388 ± 0.243 |
+| **All 17 of autumn 2026** | **−0.100 ± 0.118**, winners 722 → 731 of 1,056 |
+
+Picking the ones with a minus sign would be picking noise. Their games do carry something: the same games with their winners shuffled
+did worse than the real ones in 30 of 30 runs. (This was measured before §81.2, and with Howard County's two outdoor days read as 11v11. Its page
+says 7v7, and they are rated so.)
+
+**The rule.** An event is taken in when it is girls' club hockey at U-14 to U-19, its scores are published, and at least half its teams are
+ones the registry ties to a club. It is asked before the event is tried, and the forecasts have no say. Two listed events fail it, both
+with under a third of their teams tied: the Fall Outdoor 11v11 at Manheim and the Gateway Fall League
+([club event leads](../research/club-event-leads.md)). The Premier Sticks United Club League, which §68.4 once tested and left out for its forecasts,
+passes it, and waits only for its last day.
+
+### 81.2 Indoor events a club or a company runs show no depth
+
+A club's rating is its average team's level plus a bonus for depth: the more teams it fields at its two deepest events, the better its
+best one should be (§60, §66). At a club-run indoor day (Premier Sticks, Nook Sports, Howard County, HTC and the like) that does not hold.
+A club nearby enters six squads for the winter, and one farther off sends one. How much of each goal of bonus came true at the
+championships:
+
+| Teams counted at | Three seasons | 2023-24 alone |
+|---|---|---|
+| All other events | 0.87 ± 0.05 | 0.83 ± 0.14 |
+| Club-run indoor days | 0.12 ± 0.16 | 0.12 ± 0.18 |
+
+So `RatedEvent.noDepth` marks an indoor event that is not USA Field Hockey's (its qualifiers, the National Indoor Tournament, its festivals)
+and not Junior Premier Hockey's league. **Its games count in full, as before; how many teams a club brought to it counts for nothing.**
+No constant changes. A showcase's or an indoor game's forecast does not read this season's depth, and those come out as well as before (+0.000 ± 0.002 a game).
+
+Championships of 2023-24, forecast from the games before each (§53.1), all twenty events in:
+
+| | Squared error a game | Winners picked |
+|---|---|---|
+| Depth from every event, as it was | | 503 of 661 |
+| No depth from club-run indoor days | −0.300 ± 0.104 | 519 of 661 |
+
+- **It rests on one season.** 2023-24 is the only one with many of these days on record: 2024-25 and 2025-26 have none, and there the rule
+  changes next to nothing (−0.013 ± 0.024; +0.008 ± 0.004). It was also found by looking at the games it is tested on.
+- **It is not one club's or one region's doing alone.** Without the club it helps most, the gain is about 70% of its size. Pennsylvania's days
+  carry it (t −3.0); New England's say the same, too weakly to count (t −0.8). Marking as many other events at random did not help.
+- **It stops there.** National indoor events' depth is real: without it the championships are 0.569 worse. So is that of outdoor events clubs
+  run (+0.016 to +0.031 without it), and leaving out the leagues' changes nothing (−0.003).
+
+### 81.3 The twenty events
+
+1,211 scored games; the rating now reads 22,222 of 189 events. Sources are in DATA-SOURCES §1.16m and §1.16n.
+
+| Event | Games | Teams tied to a club |
+|---|---|---|
+| Runway Rampage, Downingtown, Pa., Oct 31 (U-14, 7v7) | 17 | 8 of 9 |
+| Union Sports Fall Fest, Chester, Pa., Nov 7 (7v7) and 8 (11v11) | 40, 37 | 20 of 20, 24 of 24 |
+| HCRP Fall Classic (U-14) and Fall Fest, Howard County, Md., Nov 14 and 21 (7v7) | 12, 38 | 5 of 6, 16 of 17 |
+| Surf & Sand Fall College Showcase, Tinton Falls, N.J., Nov 15 (7v7 and 11v11) | 88 | 38 of 44 |
+| HCRP Blizzard Bash and Winterfest, Ellicott City, Md., Dec 5-6 and 13 (indoor) | 68, 38 | all 30, all 19 |
+| HTC Winter Hardcourt I, Tolland, Conn., Dec 12-13 (indoor) | 80 | all 40 |
+| Premier Sticks' winter series, Downingtown, Pa., Dec 5 and 12 (indoor) | 102, 98 | all 51, all 49 |
+| Premier Sticks' campus series, West Chester, Pa., Dec 12 and 13 (indoor) | 40, 44 | all 20, all 22 |
+| Nook Sports' winter series, Manheim, Pa., Dec 5, 6, 12 and 13 (indoor) | 70, 44, 96, 54 | 130 of 133 |
+| January 2024: Premier Sticks', Nook Sports' and the AIM Indoor Jamboree (indoor) | 90, 106, 49 | 115 of 127 |
+
+- **The January 2024 three make 2023-24's championships harder to forecast** (+0.157 a game, t 2.3), and were held back at first for that. That is the
+  choice the rule forbids. With §81.2 the harm is about a third of it (+0.058 ± 0.026), and they are in.
+- **Names that would have gone to the wrong club.** "CFHC Grit", "Power", "Force", "United", "Pride" and "Bold" at Surf & Sand are Centercourt's, of New
+  Jersey, not Cleveland's; "Aim" and "AIM" in Connecticut are AIM Athletes', not St. Louis's Aim FH, and are tied so at those events alone (`clubAt`, §76.12).
+- **Three clubs are new to the registry**: Waypoint (Long Island, N.Y.), West Chester Shock (Pa.) and Lasting Legacy (N.Y., only in January 2024).
+
+### 81.4 What it did to the forecasts
+
+The same games forecast by both versions, each from the games before it. An error's standard error counts games that share a club together:
+
+| Games | Change in squared error a game | Winners picked |
+|---|---|---|
+| 2023-24 championships (715) | −0.106 ± 0.078 | 505 → 517 of 654 |
+| 2024-25 championships (689) | −0.024 ± 0.023 | 497 → 496 of 632 |
+| 2025-26 championships (742) | +0.009 ± 0.004 | 544 → 544 of 672 |
+| 2026-27 so far, none a championship (1,749) | −0.091 ± 0.090 | 1,060 → 1,066 of 1,528 |
+| Every game (18,228) | −0.007 ± 0.013 | 11,198 → 11,219 of 16,315 |
+
+**The forecasts are about as good as they were**: the 2025-26 championships are a hair worse, and no other gain is beyond doubt. What is gained is coverage: 119 clubs have an overall place, from 107, and 108 one at high school
+ages, from 93. At the 17 new events of 2026 the favourite won less often than the forecasts said (456 of 725 decided games, against 482, 2.1 standard
+errors), most of it at Nook's two days of December 12 and 13 (55 of 113, against 72). No reason was found: look again when its January days are in.
+
+### 81.5 What moved
+
+This season alone; last season no club moves by more than four places. The median club moves 5 or 6 places in an age group and 4 overall. WC Eagles stay first in
+every view, Texas Pride and Mayhem second and third overall. Three steps, so that each cause can be seen: before, with the twenty events, and with
+§81.2 too:
+
+| Club | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| PowerHouse | 27, 17, 18 | 23, 6, 12 | 34, 7, 21 |
+| Phoenix Performance Academy | 70, 19, 31 | 48, 37, 38 | 65, 38, 43 |
+| HTC of Connecticut | new, 28, 28 | 47, 17, 42 | 61, 14, 39 |
+| Horizon | 17, 6, 20 | 25, 28, 21 | 28, 18, 46 |
+| Washington Wolves | 12, 5, 8 | 46, 23, 37 | 27, 27, 41 |
+| PA United | 38, 7, 35 | 34, 36, 45 | 18, 19, 54 |
+
+Phoenix rose on its games, and PowerHouse on its games and on the three teams it brought to Union's Fall Fest at U-14 and at U-16, outdoors, where depth counts. About half of
+HTC's rise at U-19 was its games and half the squads it entered at its own tournament. PA United's fall at U-19 is all §81.2: its place stood on the four squads it entered on
+December 19.
+
+### 81.6 Tried, left out, and what would settle it
+
+- **A series' days counted as one event for depth** (−0.009 ± 0.007), and **less or more weight on the games of club-run days** (a quarter, a half,
+  double: no change beyond 1.6 standard errors): nothing to gain.
+- **The fair test is the 2027 championships.** Before each, freeze the forecasts (§72.3), and from the same commit work them out once more without
+  `noDepth`; compare the two when the games are in. If depth from club-run days does as well there, §81.2 goes. Until then no other constant is changed.

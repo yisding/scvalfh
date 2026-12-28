@@ -22,8 +22,8 @@
  * It holds the U-14 to U-19 divisions that are not girls' eleven a side too (§70), each named in `kinds`: 7v7 (and 6v6,
  * once one posts scores) as `small`, girls' or co-ed, and the indoor festivals' co-ed U-14 as `coed`.
  *
- * Left out on purpose: U-12 and younger (tested, §70.4), divisions for adult and boys' teams, and the events §68.4
- * tested and skipped; it also lists the ones still to capture. The 2027 Winter Escape is not listed until it is over:
+ * Left out on purpose: U-12 and younger (tested, §70.4), divisions for adult and boys' teams, and events most of whose
+ * teams no club claims (§81.1). §68.4 lists the ones still to capture. The 2027 Winter Escape is not listed until it is over:
  * its file is refreshed while it is played, and the rating's own files are not (§68.2 has its line).
  *
  * Pure, with no filesystem, so the scripts (src/ingest/club-rating/) and the site read one

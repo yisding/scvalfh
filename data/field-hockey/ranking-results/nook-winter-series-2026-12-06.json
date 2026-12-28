@@ -1,0 +1,1583 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P2",
+          "pool": "U14",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Krypton",
+              "seed": null,
+              "team": "pa-revolution-u14-krypton"
+            },
+            {
+              "label": "New York Elite Field Hockey 1",
+              "seed": null,
+              "team": "new-york-elite-field-hockey-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P1",
+          "pool": "U14",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Granite",
+              "seed": null,
+              "team": "pa-revolution-u14-granite"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P3",
+          "pool": "U14",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "PPA U14 Flare",
+              "seed": null,
+              "team": "ppa-u14-flare"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P5",
+          "pool": "U14",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "New York Elite Field Hockey 1",
+              "seed": null,
+              "team": "new-york-elite-field-hockey-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P7",
+          "pool": "U14",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Krypton",
+              "seed": null,
+              "team": "pa-revolution-u14-krypton"
+            },
+            {
+              "label": "PAAC u14",
+              "seed": null,
+              "team": "paac-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P4",
+          "pool": "U14",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Granite",
+              "seed": null,
+              "team": "pa-revolution-u14-granite"
+            },
+            {
+              "label": "PAAC u14",
+              "seed": null,
+              "team": "paac-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P6",
+          "pool": "U14",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            },
+            {
+              "label": "PPA U14 Flare",
+              "seed": null,
+              "team": "ppa-u14-flare"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P12",
+          "pool": "U14",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Granite",
+              "seed": null,
+              "team": "pa-revolution-u14-granite"
+            },
+            {
+              "label": "New York Elite Field Hockey 1",
+              "seed": null,
+              "team": "new-york-elite-field-hockey-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P10",
+          "pool": "U14",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PAAC u14",
+              "seed": null,
+              "team": "paac-u14"
+            },
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P11",
+          "pool": "U14",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Krypton",
+              "seed": null,
+              "team": "pa-revolution-u14-krypton"
+            },
+            {
+              "label": "PPA U14 Flare",
+              "seed": null,
+              "team": "ppa-u14-flare"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P9",
+          "pool": "U14",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York Elite Field Hockey 1",
+              "seed": null,
+              "team": "new-york-elite-field-hockey-1"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P8",
+          "pool": "U14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Granite",
+              "seed": null,
+              "team": "pa-revolution-u14-granite"
+            },
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P13",
+          "pool": "U14",
+          "score": [
+            12,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Flare",
+              "seed": null,
+              "team": "ppa-u14-flare"
+            },
+            {
+              "label": "PAAC u14",
+              "seed": null,
+              "team": "paac-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P14",
+          "pool": "U14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            },
+            {
+              "label": "PA Revolution U14 Krypton",
+              "seed": null,
+              "team": "pa-revolution-u14-krypton"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "pa-revolution-u14-granite",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 37,
+              "gf": 39,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "ppa-u14-flare",
+              "w": 4
+            },
+            {
+              "ga": 13,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "stateline-field-hockey-red",
+              "w": 2
+            },
+            {
+              "ga": 18,
+              "gd": -9,
+              "gf": 9,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "paac-u14",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -9,
+              "gf": 8,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "stateline-field-hockey-blue",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revolution-u14-krypton",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -9,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "new-york-elite-field-hockey-1",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "new-york-elite-field-hockey-1",
+          "name": "New York Elite Field Hockey 1"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u14-granite",
+          "name": "PA Revolution U14 Granite"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u14-krypton",
+          "name": "PA Revolution U14 Krypton"
+        },
+        {
+          "club": null,
+          "key": "paac-u14",
+          "name": "PAAC u14"
+        },
+        {
+          "club": null,
+          "key": "ppa-u14-flare",
+          "name": "PPA U14 Flare"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-blue",
+          "name": "Stateline Field Hockey Blue"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-red",
+          "name": "Stateline Field Hockey Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P8",
+          "pool": "U16",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "Panthers",
+              "seed": null,
+              "team": "panthers"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P7",
+          "pool": "U16",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PAAC u16",
+              "seed": null,
+              "team": "paac-u16"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P1",
+          "pool": "U16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New York Elite Field Hockey",
+              "seed": null,
+              "team": "new-york-elite-field-hockey"
+            },
+            {
+              "label": "Panthers",
+              "seed": null,
+              "team": "panthers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P2",
+          "pool": "U16",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P3",
+          "pool": "U16",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PAAC u16",
+              "seed": null,
+              "team": "paac-u16"
+            },
+            {
+              "label": "New York Elite Field Hockey",
+              "seed": null,
+              "team": "new-york-elite-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P9",
+          "pool": "U16",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Panthers",
+              "seed": null,
+              "team": "panthers"
+            },
+            {
+              "label": "PAAC u16",
+              "seed": null,
+              "team": "paac-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P10",
+          "pool": "U16",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New York Elite Field Hockey",
+              "seed": null,
+              "team": "new-york-elite-field-hockey"
+            },
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P4",
+          "pool": "U16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Panthers",
+              "seed": null,
+              "team": "panthers"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P5",
+          "pool": "U16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "PAAC u16",
+              "seed": null,
+              "team": "paac-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P6",
+          "pool": "U16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New York Elite Field Hockey",
+              "seed": null,
+              "team": "new-york-elite-field-hockey"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:28",
+          "winner": 0
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "new-york-elite-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "paac-u16",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "stateline-field-hockey-red",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "panthers",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "stateline-field-hockey-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "new-york-elite-field-hockey",
+          "name": "New York Elite Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "paac-u16",
+          "name": "PAAC u16"
+        },
+        {
+          "club": null,
+          "key": "panthers",
+          "name": "Panthers"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-blue",
+          "name": "Stateline Field Hockey Blue"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-red",
+          "name": "Stateline Field Hockey Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            },
+            {
+              "label": "PPA U19 Scorch",
+              "seed": null,
+              "team": "ppa-u19-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 - A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            },
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 - A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Scorch",
+              "seed": null,
+              "team": "ppa-u19-scorch"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 - A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            },
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 - A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 - A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            },
+            {
+              "label": "PPA U19 Scorch",
+              "seed": null,
+              "team": "ppa-u19-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 - A",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            },
+            {
+              "label": "H2O U19 Blue",
+              "seed": null,
+              "team": "h2o-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 - A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "PPA U19 Fury",
+              "seed": null,
+              "team": "ppa-u19-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 - A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U19 Scorch",
+              "seed": null,
+              "team": "ppa-u19-scorch"
+            },
+            {
+              "label": "Stateline Field Hockey Red",
+              "seed": null,
+              "team": "stateline-field-hockey-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        }
+      ],
+      "name": "U19 - A",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 - A",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 9,
+              "gf": 13,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "ppa-u19-fury",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "ppa-u19-scorch",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o-u19-blue",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -4,
+              "gf": 2,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "stateline-field-hockey-red",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-a",
+      "teams": [
+        {
+          "club": null,
+          "key": "h2o-u19-blue",
+          "name": "H2O U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "ppa-u19-fury",
+          "name": "PPA U19 Fury"
+        },
+        {
+          "club": null,
+          "key": "ppa-u19-scorch",
+          "name": "PPA U19 Scorch"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-red",
+          "name": "Stateline Field Hockey Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 - B",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PAAC u19",
+              "seed": null,
+              "team": "paac-u19"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "PA Revolution U19 Crystal",
+              "seed": null,
+              "team": "pa-revolution-u19-crystal"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            },
+            {
+              "label": "PA Revolution U19 Crystal",
+              "seed": null,
+              "team": "pa-revolution-u19-crystal"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 - B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": null
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 - B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PAAC u19",
+              "seed": null,
+              "team": "paac-u19"
+            },
+            {
+              "label": "PA Revolution U19 Crystal",
+              "seed": null,
+              "team": "pa-revolution-u19-crystal"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 - B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 - B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PAAC u19",
+              "seed": null,
+              "team": "paac-u19"
+            },
+            {
+              "label": "Stateline Field Hockey Blue",
+              "seed": null,
+              "team": "stateline-field-hockey-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 - B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U19 Crystal",
+              "seed": null,
+              "team": "pa-revolution-u19-crystal"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-06",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 - B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            },
+            {
+              "label": "PAAC u19",
+              "seed": null,
+              "team": "paac-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:44",
+          "winner": 0
+        }
+      ],
+      "name": "U19 - B",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 - B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "stateline-field-hockey-blue",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 9,
+              "gf": 15,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "pa-united-silver",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-united-magneta",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -3,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "paac-u19",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -7,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revolution-u19-crystal",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-b",
+      "teams": [
+        {
+          "club": null,
+          "key": "pa-revolution-u19-crystal",
+          "name": "PA Revolution U19 Crystal"
+        },
+        {
+          "club": null,
+          "key": "pa-united-magneta",
+          "name": "PA United Magneta"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "paac-u19",
+          "name": "PAAC u19"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey-blue",
+          "name": "Stateline Field Hockey Blue"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-06",
+  "id": "nook-winter-series-2026-12-06",
+  "kind": "indoor-tournament",
+  "name": "Nook Sports Winter Field Hockey Series, December 6, 2026",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611271601173649921d378e0d34a",
+  "series": "nook-winter-series",
+  "sources": [
+    {
+      "quote": "2026-27 Winter Indoor Hockey Tournament Series - Dec 6 Dec 6, 2026 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611271601173649921d378e0d34a",
+      "what": "TourneyMachine’s results for the 2026-27 Winter Indoor Hockey Tournament Series - Dec 6"
+    },
+    {
+      "quote": "Each team will play four 25-minute games. Games will be played on the same surface as the NIT.",
+      "url": "https://www.active.com/manheim-pa/classes/indoor-field-hockey-tournament-dec-6th-2026",
+      "what": "Spooky Nook Sports’ registration page for the day (that it is indoor, and its ages)"
+    }
+  ],
+  "start": "2026-12-06",
+  "venue": "Spooky Nook Sports"
+}

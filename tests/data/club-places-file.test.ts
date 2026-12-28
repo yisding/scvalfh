@@ -141,9 +141,9 @@ describe('the clubs’ places', () => {
     expect(ClubPlacesFileSchema.safeParse({ ...file, clubs: [given[0]] }).success).toBe(true);
   });
 
-  it('put five clubs in Moorpark, and leave two of no known town without a spot', () => {
+  it('put five clubs in Moorpark, and leave four of no known town without a spot', () => {
     expect(clubs.filter((c) => c.place === 'Moorpark, Calif.').map((c) => c.slug)).toEqual(['bulldogs', 'dragonrunners', 'kings', 'la-tigers', 'vcrd']);
-    expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats']);
+    expect(unplaced.map((c) => c.slug)).toEqual(['banana-devils', 'bearcats', 'pa-accelerated', 'rapid-fire-elite']);
   });
 
   it('have each spot in the state or province the club is counted in, or by a hair off its simplified coast', () => {

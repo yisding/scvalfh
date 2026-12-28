@@ -11,7 +11,16 @@ import { readRankingEditions } from '../../src/store/tournaments/ranking-results
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { REPO } from '../support/helpers';
 
-const UNSCORED: Readonly<Record<string, number>> = { 'winter-escape-2025': 1, 'hcrp-holiday-hockey-2026': 3, 'shooting-star-easter-2026': 1 };
+/** The games TourneyMachine never scored: one of the 2025 Winter Escape's 216, and finals and placing games of indoor days. */
+const UNSCORED: Readonly<Record<string, number>> = {
+  'winter-escape-2025': 1,
+  'hcrp-holiday-hockey-2026': 3,
+  'shooting-star-easter-2026': 1,
+  'hcrp-fall-classic-2026': 1,
+  'hcrp-blizzard-bash-2026': 1,
+  'hcrp-winterfest-2026': 3,
+  'nook-winter-series-2026-12-12': 2,
+};
 
 const files = CLUB_EVENT_TM_EDITIONS.map((c) => readRankingEditions(REPO).find((e) => e.id === c.id)!);
 
@@ -23,7 +32,6 @@ describe('tournaments run by clubs and the coaches’ association', () => {
       expect(e.capturedOn > (e.end ?? e.start), c.id).toBe(true);
       expect(e.sources, c.id).toHaveLength(2);
       expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
-      // TourneyMachine never scored one of the 2025 Winter Escape's 216 games, nor Howard County's three finals.
       expect(e.divisions.flatMap((d) => d.games).filter((g) => g.score === null).length, c.id).toBe(UNSCORED[c.id] ?? 0);
     }
   });
@@ -59,6 +67,16 @@ describe('tournaments run by clubs and the coaches’ association', () => {
     const series = held('premier-sticks-winter-series-2026-12-19');
     expect(series.map(([name]) => name).every((n) => /^U1[469] /.test(String(n)))).toBe(true);
     expect([series.length, series.reduce((n, d) => n + Number(d[2]), 0)]).toEqual([8, 100]);
+  });
+
+  it('hold the 17 of autumn 2026 taken in by the rule, 966 scored games, 7v7 where the organizer’s page says so (§81.3)', () => {
+    const added = CLUB_EVENT_TM_EDITIONS.map((c) => c.id).slice(-17);
+    const held = files.filter((f) => added.includes(f.id));
+    expect(held.flatMap((f) => f.divisions.flatMap((d) => d.games)).filter((g) => g.score !== null)).toHaveLength(966);
+    const format = (id: string) => Object.fromEntries(held.find((f) => f.id === id)!.divisions.map((d) => [d.name, d.format]));
+    expect(format('surf-sand-fall-showcase-2026')).toEqual({ 'U-14': '7v7', 'U-16': '7v7', 'U-19': '7v7', 'U-16 (11v11)': '11v11', 'U-19 (11v11)': '11v11' });
+    expect(format('hcrp-fall-fest-2026')).toEqual({ U14: '7v7', U16: '7v7' });
+    expect(new Set(Object.values(format('nook-winter-series-2026-12-05')))).toEqual(new Set(['indoor']));
   });
 
   it('hold the Pumpkin Classic’s U-14 alone, of the three ages TourneyMachine lists as one division (§76.10)', () => {

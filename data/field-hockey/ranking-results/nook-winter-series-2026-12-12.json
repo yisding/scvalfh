@@ -1,0 +1,3494 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 - H",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hymax Jaguars",
+              "seed": null,
+              "team": "hymax-jaguars"
+            },
+            {
+              "label": "PA Revolution U14 State College 1",
+              "seed": null,
+              "team": "pa-revolution-u14-state-college-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 - H",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Carmine",
+              "seed": null,
+              "team": "warhawks-carmine"
+            },
+            {
+              "label": "AlleyCats U14",
+              "seed": null,
+              "team": "alleycats-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 - H",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Hymax Jaguars",
+              "seed": null,
+              "team": "hymax-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 - H",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 State College 1",
+              "seed": null,
+              "team": "pa-revolution-u14-state-college-1"
+            },
+            {
+              "label": "AlleyCats U14",
+              "seed": null,
+              "team": "alleycats-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 - H",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Carmine",
+              "seed": null,
+              "team": "warhawks-carmine"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 - H",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U14",
+              "seed": null,
+              "team": "alleycats-u14"
+            },
+            {
+              "label": "Hymax Jaguars",
+              "seed": null,
+              "team": "hymax-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 - H",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "AlleyCats U14",
+              "seed": null,
+              "team": "alleycats-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 - H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Carmine",
+              "seed": null,
+              "team": "warhawks-carmine"
+            },
+            {
+              "label": "PA Revolution U14 State College 1",
+              "seed": null,
+              "team": "pa-revolution-u14-state-college-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 - H",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Carmine",
+              "seed": null,
+              "team": "warhawks-carmine"
+            },
+            {
+              "label": "Hymax Jaguars",
+              "seed": null,
+              "team": "hymax-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 - H",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 State College 1",
+              "seed": null,
+              "team": "pa-revolution-u14-state-college-1"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - H",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 - H",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "pa-revolution-u14-state-college-1",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-lightning",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "hymax-jaguars",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-carmine",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "alleycats-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-h",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-u14",
+          "name": "AlleyCats U14"
+        },
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "hymax-jaguars",
+          "name": "Hymax Jaguars"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u14-state-college-1",
+          "name": "PA Revolution U14 State College 1"
+        },
+        {
+          "club": null,
+          "key": "warhawks-carmine",
+          "name": "Warhawks Carmine"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 - I",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            },
+            {
+              "label": "Souderton Strikers u14 Red",
+              "seed": null,
+              "team": "souderton-strikers-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 - I",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "PPA U14 Rise",
+              "seed": null,
+              "team": "ppa-u14-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 - I",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Mercury",
+              "seed": null,
+              "team": "pa-revolution-u14-mercury"
+            },
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 - I",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers u14 Red",
+              "seed": null,
+              "team": "souderton-strikers-u14-red"
+            },
+            {
+              "label": "PPA U14 Rise",
+              "seed": null,
+              "team": "ppa-u14-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 - I",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U14 Mercury",
+              "seed": null,
+              "team": "pa-revolution-u14-mercury"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 - I",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Rise",
+              "seed": null,
+              "team": "ppa-u14-rise"
+            },
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 - I",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Souderton Strikers u14 Red",
+              "seed": null,
+              "team": "souderton-strikers-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 - I",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Rise",
+              "seed": null,
+              "team": "ppa-u14-rise"
+            },
+            {
+              "label": "PA Revolution U14 Mercury",
+              "seed": null,
+              "team": "pa-revolution-u14-mercury"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 - I",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 - I",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers u14 Red",
+              "seed": null,
+              "team": "souderton-strikers-u14-red"
+            },
+            {
+              "label": "PA Revolution U14 Mercury",
+              "seed": null,
+              "team": "pa-revolution-u14-mercury"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - I",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 - I",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "souderton-strikers-u14-red",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-rain",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "ppa-u14-rise",
+              "w": 2
+            },
+            {
+              "ga": 22,
+              "gd": -20,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revolution-u14-mercury",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-i",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-rain",
+          "name": "High Styx Rain"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u14-mercury",
+          "name": "PA Revolution U14 Mercury"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "ppa-u14-rise",
+          "name": "PPA U14 Rise"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u14-red",
+          "name": "Souderton Strikers u14 Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 - J",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Ignite",
+              "seed": null,
+              "team": "ppa-u14-ignite"
+            },
+            {
+              "label": "Hymax Panthers",
+              "seed": null,
+              "team": "hymax-panthers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 - J",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "AlleyCats U14 Tigers",
+              "seed": null,
+              "team": "alleycats-u14-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 - J",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 - J",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Hymax Panthers",
+              "seed": null,
+              "team": "hymax-panthers"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 - J",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Ignite",
+              "seed": null,
+              "team": "ppa-u14-ignite"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 - J",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U14 Tigers",
+              "seed": null,
+              "team": "alleycats-u14-tigers"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 - J",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Hymax Panthers",
+              "seed": null,
+              "team": "hymax-panthers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 - J",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 - J",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U14 Tigers",
+              "seed": null,
+              "team": "alleycats-u14-tigers"
+            },
+            {
+              "label": "PPA U14 Ignite",
+              "seed": null,
+              "team": "ppa-u14-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 - J",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax Panthers",
+              "seed": null,
+              "team": "hymax-panthers"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 - J",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "AlleyCats U14 Tigers",
+              "seed": null,
+              "team": "alleycats-u14-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 - J",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "PPA U14 Ignite",
+              "seed": null,
+              "team": "ppa-u14-ignite"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:08",
+          "winner": 1
+        }
+      ],
+      "name": "U14 - J",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 - J",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 10,
+              "gf": 14,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "ppa-u14-ignite",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "pa-united-silver",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 8,
+              "gf": 12,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "pa-united-white",
+              "w": 3
+            },
+            {
+              "ga": 14,
+              "gd": -9,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "alleycats-u14-tigers",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "high-styx-storm",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -11,
+              "gf": 4,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "hymax-panthers",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-j",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-u14-tigers",
+          "name": "AlleyCats U14 Tigers"
+        },
+        {
+          "club": null,
+          "key": "high-styx-storm",
+          "name": "High Styx Storm"
+        },
+        {
+          "club": null,
+          "key": "hymax-panthers",
+          "name": "Hymax Panthers"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "ppa-u14-ignite",
+          "name": "PPA U14 Ignite"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 - K",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            },
+            {
+              "label": "PPA U14 Char",
+              "seed": null,
+              "team": "ppa-u14-char"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 - K",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Prestige Gold",
+              "seed": null,
+              "team": "prestige-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 - K",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers u14 Silver",
+              "seed": null,
+              "team": "souderton-strikers-u14-silver"
+            },
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 - K",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Char",
+              "seed": null,
+              "team": "ppa-u14-char"
+            },
+            {
+              "label": "Prestige Gold",
+              "seed": null,
+              "team": "prestige-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 - K",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Souderton Strikers u14 Silver",
+              "seed": null,
+              "team": "souderton-strikers-u14-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 - K",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Prestige Gold",
+              "seed": null,
+              "team": "prestige-gold"
+            },
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 - K",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers u14 Silver",
+              "seed": null,
+              "team": "souderton-strikers-u14-silver"
+            },
+            {
+              "label": "Prestige Gold",
+              "seed": null,
+              "team": "prestige-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 - K",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Char",
+              "seed": null,
+              "team": "ppa-u14-char"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 - K",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Magenta",
+              "seed": null,
+              "team": "pa-united-magenta"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 - K",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA U14 Char",
+              "seed": null,
+              "team": "ppa-u14-char"
+            },
+            {
+              "label": "Souderton Strikers u14 Silver",
+              "seed": null,
+              "team": "souderton-strikers-u14-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 0
+        }
+      ],
+      "name": "U14 - K",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 - K",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 21,
+              "gf": 21,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "pa-united-magenta",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "ppa-u14-char",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -3,
+              "gf": 10,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "souderton-strikers-u14-silver",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "high-styx-thunder",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -17,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "prestige-gold",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-k",
+      "teams": [
+        {
+          "club": null,
+          "key": "high-styx-thunder",
+          "name": "High Styx Thunder"
+        },
+        {
+          "club": null,
+          "key": "pa-united-magenta",
+          "name": "PA United Magenta"
+        },
+        {
+          "club": null,
+          "key": "ppa-u14-char",
+          "name": "PPA U14 Char"
+        },
+        {
+          "club": null,
+          "key": "prestige-gold",
+          "name": "Prestige Gold"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u14-silver",
+          "name": "Souderton Strikers u14 Silver"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 - L",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U16 Tungsten",
+              "seed": null,
+              "team": "pa-revolution-u16-tungsten"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 - L",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "BRAVE Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 - L",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris U16",
+              "seed": null,
+              "team": "cpfh-iris-u16"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 - L",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U16 Tungsten",
+              "seed": null,
+              "team": "pa-revolution-u16-tungsten"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:08",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 - L",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "CPFH Iris U16",
+              "seed": null,
+              "team": "cpfh-iris-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 - L",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "BRAVE Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 - L",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 - L",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            },
+            {
+              "label": "CPFH Iris U16",
+              "seed": null,
+              "team": "cpfh-iris-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 - L",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "PA Revolution U16 Tungsten",
+              "seed": null,
+              "team": "pa-revolution-u16-tungsten"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P13",
+          "pool": "U16 - L",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P14",
+          "pool": "U16 - L",
+          "score": [
+            2,
+            9
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U16 Tungsten",
+              "seed": null,
+              "team": "pa-revolution-u16-tungsten"
+            },
+            {
+              "label": "BRAVE Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P15",
+          "pool": "U16 - L",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris U16",
+              "seed": null,
+              "team": "cpfh-iris-u16"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:56",
+          "winner": 1
+        }
+      ],
+      "name": "U16 - L",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 - L",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "high-styx-blaze",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 14,
+              "gf": 19,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "brave-atlas",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 7,
+              "gf": 14,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "high-styx-fire",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -9,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "cpfh-iris-u16",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -5,
+              "gf": 8,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-aqua",
+              "w": 1
+            },
+            {
+              "ga": 29,
+              "gd": -26,
+              "gf": 3,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revolution-u16-tungsten",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-l",
+      "teams": [
+        {
+          "club": null,
+          "key": "brave-atlas",
+          "name": "BRAVE Atlas"
+        },
+        {
+          "club": null,
+          "key": "cpfh-iris-u16",
+          "name": "CPFH Iris U16"
+        },
+        {
+          "club": null,
+          "key": "high-styx-blaze",
+          "name": "High Styx Blaze"
+        },
+        {
+          "club": null,
+          "key": "high-styx-fire",
+          "name": "High Styx Fire"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-aqua",
+          "name": "Maryland Legacy Aqua"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u16-tungsten",
+          "name": "PA Revolution U16 Tungsten"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 - M",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx Black",
+              "seed": null,
+              "team": "majestx-black"
+            },
+            {
+              "label": "PPA U16 Ember",
+              "seed": null,
+              "team": "ppa-u16-ember"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 - M",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "Souderton Strikers u16 Red",
+              "seed": null,
+              "team": "souderton-strikers-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 - M",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "Majestx Black",
+              "seed": null,
+              "team": "majestx-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 - M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA U16 Ember",
+              "seed": null,
+              "team": "ppa-u16-ember"
+            },
+            {
+              "label": "Souderton Strikers u16 Red",
+              "seed": null,
+              "team": "souderton-strikers-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 - M",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA U16 Ember",
+              "seed": null,
+              "team": "ppa-u16-ember"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 - M",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx Black",
+              "seed": null,
+              "team": "majestx-black"
+            },
+            {
+              "label": "Souderton Strikers u16 Red",
+              "seed": null,
+              "team": "souderton-strikers-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": 1,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "PPA U16 Ember",
+              "seed": 2,
+              "team": "ppa-u16-ember"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:08",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers u16 Red",
+              "seed": 3,
+              "team": "souderton-strikers-u16-red"
+            },
+            {
+              "label": "Majestx Black",
+              "seed": 4,
+              "team": "majestx-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:08",
+          "winner": null
+        }
+      ],
+      "name": "U16 - M",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 - M",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "maryland-legacy-steel",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ppa-u16-ember",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "souderton-strikers-u16-red",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -7,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "majestx-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-m",
+      "teams": [
+        {
+          "club": null,
+          "key": "majestx-black",
+          "name": "Majestx Black"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-steel",
+          "name": "Maryland Legacy Steel"
+        },
+        {
+          "club": null,
+          "key": "ppa-u16-ember",
+          "name": "PPA U16 Ember"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u16-red",
+          "name": "Souderton Strikers u16 Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 - N",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "PA Revolution U16 Nickel",
+              "seed": null,
+              "team": "pa-revolution-u16-nickel"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 - N",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Prestige Crimson",
+              "seed": null,
+              "team": "prestige-crimson"
+            },
+            {
+              "label": "AlleyCats U16 Pumas",
+              "seed": null,
+              "team": "alleycats-u16-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 - N",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            },
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 - N",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution U16 Nickel",
+              "seed": null,
+              "team": "pa-revolution-u16-nickel"
+            },
+            {
+              "label": "AlleyCats U16 Pumas",
+              "seed": null,
+              "team": "alleycats-u16-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 - N",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Prestige Crimson",
+              "seed": null,
+              "team": "prestige-crimson"
+            },
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 - N",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U16 Pumas",
+              "seed": null,
+              "team": "alleycats-u16-pumas"
+            },
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 - N",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Prestige Crimson",
+              "seed": null,
+              "team": "prestige-crimson"
+            },
+            {
+              "label": "PA Revolution U16 Nickel",
+              "seed": null,
+              "team": "pa-revolution-u16-nickel"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 - N",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            },
+            {
+              "label": "AlleyCats U16 Pumas",
+              "seed": null,
+              "team": "alleycats-u16-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 - N",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Magneta",
+              "seed": null,
+              "team": "pa-united-magneta"
+            },
+            {
+              "label": "PA Revolution U16 Nickel",
+              "seed": null,
+              "team": "pa-revolution-u16-nickel"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 - N",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "Prestige Crimson",
+              "seed": null,
+              "team": "prestige-crimson"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        }
+      ],
+      "name": "U16 - N",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 - N",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "high-styx-heat",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 8,
+              "gf": 14,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-revolution-u16-nickel",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-united-magneta",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -7,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "prestige-crimson",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -15,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "alleycats-u16-pumas",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-n",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-u16-pumas",
+          "name": "AlleyCats U16 Pumas"
+        },
+        {
+          "club": null,
+          "key": "high-styx-heat",
+          "name": "High Styx Heat"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-u16-nickel",
+          "name": "PA Revolution U16 Nickel"
+        },
+        {
+          "club": null,
+          "key": "pa-united-magneta",
+          "name": "PA United Magneta"
+        },
+        {
+          "club": null,
+          "key": "prestige-crimson",
+          "name": "Prestige Crimson"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 - O",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Prestige Blue",
+              "seed": null,
+              "team": "prestige-blue"
+            },
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 - O",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            },
+            {
+              "label": "AlleyCats U16 Lions",
+              "seed": null,
+              "team": "alleycats-u16-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 - O",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Prestige Blue",
+              "seed": null,
+              "team": "prestige-blue"
+            },
+            {
+              "label": "PA United Fuschia",
+              "seed": null,
+              "team": "pa-united-fuschia"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 - O",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            },
+            {
+              "label": "AlleyCats U16 Lions",
+              "seed": null,
+              "team": "alleycats-u16-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 - O",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            },
+            {
+              "label": "PA United Fuschia",
+              "seed": null,
+              "team": "pa-united-fuschia"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 - O",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Prestige Blue",
+              "seed": null,
+              "team": "prestige-blue"
+            },
+            {
+              "label": "AlleyCats U16 Lions",
+              "seed": null,
+              "team": "alleycats-u16-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:16",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 - O",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Fuschia",
+              "seed": null,
+              "team": "pa-united-fuschia"
+            },
+            {
+              "label": "AlleyCats U16 Lions",
+              "seed": null,
+              "team": "alleycats-u16-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 - O",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            },
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 - O",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Prestige Blue",
+              "seed": null,
+              "team": "prestige-blue"
+            },
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 - O",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            },
+            {
+              "label": "PA United Fuschia",
+              "seed": null,
+              "team": "pa-united-fuschia"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": null
+        }
+      ],
+      "name": "U16 - O",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 - O",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "hymax-bengals",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "pa-united-fuschia",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "high-styx-inferno",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -8,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "alleycats-u16-lions",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -14,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "prestige-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-o",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-u16-lions",
+          "name": "AlleyCats U16 Lions"
+        },
+        {
+          "club": null,
+          "key": "high-styx-inferno",
+          "name": "High Styx Inferno"
+        },
+        {
+          "club": null,
+          "key": "hymax-bengals",
+          "name": "Hymax Bengals"
+        },
+        {
+          "club": null,
+          "key": "pa-united-fuschia",
+          "name": "PA United Fuschia"
+        },
+        {
+          "club": null,
+          "key": "prestige-blue",
+          "name": "Prestige Blue"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 - P",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Everest",
+              "seed": null,
+              "team": "brave-everest"
+            },
+            {
+              "label": "Prestige Elite",
+              "seed": null,
+              "team": "prestige-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 - P",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 - P",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Everest",
+              "seed": null,
+              "team": "brave-everest"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 20",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 - P",
+          "score": [
+            4,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Prestige Elite",
+              "seed": null,
+              "team": "prestige-elite"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 24",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 - P",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Prestige Elite",
+              "seed": null,
+              "team": "prestige-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 - P",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Everest",
+              "seed": null,
+              "team": "brave-everest"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U19 - P 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U19 - P 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "U19 - P 3rd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "U19 - P 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": null
+        }
+      ],
+      "name": "U19 - P",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 - P",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "brave-everest",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 6,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-stampede",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "majestx",
+              "w": 0
+            },
+            {
+              "ga": 10,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "prestige-elite",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-p",
+      "teams": [
+        {
+          "club": null,
+          "key": "brave-everest",
+          "name": "BRAVE Everest"
+        },
+        {
+          "club": null,
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
+        },
+        {
+          "club": null,
+          "key": "majestx",
+          "name": "Majestx"
+        },
+        {
+          "club": null,
+          "key": "prestige-elite",
+          "name": "Prestige Elite"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 - Q",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Prestige Platinum",
+              "seed": null,
+              "team": "prestige-platinum"
+            },
+            {
+              "label": "BRAVE Denali",
+              "seed": null,
+              "team": "brave-denali"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 - Q",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "AlleyCats U19 Pumas",
+              "seed": null,
+              "team": "alleycats-u19-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 21",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 - Q",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Denali",
+              "seed": null,
+              "team": "brave-denali"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 - Q",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Prestige Platinum",
+              "seed": null,
+              "team": "prestige-platinum"
+            },
+            {
+              "label": "AlleyCats U19 Pumas",
+              "seed": null,
+              "team": "alleycats-u19-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 15",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 - Q",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U19 Pumas",
+              "seed": null,
+              "team": "alleycats-u19-pumas"
+            },
+            {
+              "label": "BRAVE Denali",
+              "seed": null,
+              "team": "brave-denali"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 16",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 - Q",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Prestige Platinum",
+              "seed": null,
+              "team": "prestige-platinum"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 22",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "BRAVE Denali",
+              "seed": 1,
+              "team": "brave-denali"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": 2,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": null
+        },
+        {
+          "date": "2026-12-12",
+          "field": "Spooky Nook Field Hockey - Court 23",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats U19 Pumas",
+              "seed": 3,
+              "team": "alleycats-u19-pumas"
+            },
+            {
+              "label": "Prestige Platinum",
+              "seed": 4,
+              "team": "prestige-platinum"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:40",
+          "winner": 1
+        }
+      ],
+      "name": "U19 - Q",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19 - Q",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 7,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "brave-denali",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-wolfpack",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "alleycats-u19-pumas",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "prestige-platinum",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-q",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-u19-pumas",
+          "name": "AlleyCats U19 Pumas"
+        },
+        {
+          "club": null,
+          "key": "brave-denali",
+          "name": "BRAVE Denali"
+        },
+        {
+          "club": null,
+          "key": "high-styx-wolfpack",
+          "name": "High Styx Wolfpack"
+        },
+        {
+          "club": null,
+          "key": "prestige-platinum",
+          "name": "Prestige Platinum"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-12",
+  "id": "nook-winter-series-2026-12-12",
+  "kind": "indoor-tournament",
+  "name": "Nook Sports Winter Field Hockey Series, December 12, 2026",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Nook Sports",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261204175524270575d7a7a4da244",
+  "series": "nook-winter-series",
+  "sources": [
+    {
+      "quote": "2026-27 Winter Indoor Hockey Tournament Series - Dec 12 Dec 12, 2026 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261204175524270575d7a7a4da244",
+      "what": "TourneyMachine’s results for the 2026-27 Winter Indoor Hockey Tournament Series - Dec 12"
+    },
+    {
+      "quote": "Each team will play four 25-minute games. Games will be played on the same surface as the NIT.",
+      "url": "https://www.active.com/manheim-pa/classes/indoor-field-hockey-tournament-dec-12th-2026",
+      "what": "Spooky Nook Sports’ registration page for the day (that it is indoor, and its ages)"
+    }
+  ],
+  "start": "2026-12-12",
+  "venue": "Spooky Nook Sports"
+}

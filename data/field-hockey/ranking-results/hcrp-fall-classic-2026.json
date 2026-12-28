@@ -1,0 +1,480 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 5B",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6A",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6B",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 5B",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6A",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6B",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 5B",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6A",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6B",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 5B",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Boro Field Hockey",
+              "seed": null,
+              "team": "boro-field-hockey"
+            },
+            {
+              "label": "Sharks Select Blue",
+              "seed": null,
+              "team": "sharks-select-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6A",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6B",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-14",
+          "field": "Cedar Lane Park - West - Field 6A",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool A 2nd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": null
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "typhoon-elite-fhc",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "maryland-legacy",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "sharks-select-blue",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "boro-field-hockey",
+              "w": 0
+            },
+            {
+              "ga": 12,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "alpha-hockey",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "boro-field-hockey",
+          "name": "Boro Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy",
+          "name": "Maryland Legacy"
+        },
+        {
+          "club": null,
+          "key": "sharks-select-blue",
+          "name": "Sharks Select Blue"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-fhc",
+          "name": "Typhoon Elite FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-14",
+  "id": "hcrp-fall-classic-2026",
+  "kind": "tournament",
+  "name": "2026 HCRP Fall Classic",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its U-12 and adult divisions are not kept."
+  ],
+  "organizer": "Howard County Recreation and Parks",
+  "place": "Columbia, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611021851276438cf113020ee543",
+  "series": "hcrp-fall-classic",
+  "sources": [
+    {
+      "quote": "Fall Classic Club Field Hockey Tournament Nov 14, 2026 Columbia, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202611021851276438cf113020ee543",
+      "what": "TourneyMachine’s results for the Fall Classic Club Field Hockey Tournament"
+    },
+    {
+      "quote": "7 v 7. 25-minute games, 4 game-guarantee. … Fall Classic Club Field Hockey Tournament U14",
+      "url": "https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026",
+      "what": "Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is seven a side, for clubs, and its ages)"
+    }
+  ],
+  "start": "2026-11-14",
+  "venue": "Cedar Lane Park"
+}

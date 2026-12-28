@@ -81,7 +81,10 @@ export function archiveEditionsOf(past: readonly PastEdition[], ranking: readonl
 const SERIES_NAMES: Readonly<Record<string, string>> = {
   // Each playing day is a tournament of its own, named for its date.
   'premier-sticks-winter-series': 'Premier Sticks Indoor Winter Series',
+  'premier-sticks-campus-series': 'Premier Sticks Indoor Campus Series',
   'nook-winter-series': 'Nook Sports Winter Field Hockey Series',
+  // Five a winter, numbered.
+  'htc-winter-hardcourt': 'HTC Winter Hardcourt Tournaments',
   'nit-richmond': 'National Indoor Tournament, Richmond',
   'nit-u14': 'National Indoor Tournament, U14',
   'nit-u16': 'National Indoor Tournament, U16',
