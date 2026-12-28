@@ -316,7 +316,7 @@ describe('a club’s name (DESIGN §74.1)', () => {
   });
 
   it('is a link on a team’s page and the Clubs tab for a club the registry has, plain text for one made from a team’s name', () => {
-    const rows = new Map(clubs.split('<li class="min-w-0 border-t border-hairline py-2 first:border-t-0" data-fest-club="').slice(1).map((r) => [r.slice(0, r.indexOf('"')), r]));
+    const rows = new Map(clubs.split('<li class="sx-logorow border-t border-hairline py-2 first:border-t-0" data-fest-club="').slice(1).map((r) => [r.slice(0, r.indexOf('"')), r]));
     expect([...rows.keys()].sort()).toEqual(festivalClubs().map((c) => c.slug).sort());
     for (const c of festivalClubs()) expect(clubLinks(rows.get(c.slug)!), c.slug).toHaveLength(c.curated ? 1 : 0);
     for (const t of FILE.teams) expect(clubLinks(TEAM_PAGES.get(t.slug)!), t.slug).toHaveLength(clubOf.get(t.id)!.curated ? 1 : 0);

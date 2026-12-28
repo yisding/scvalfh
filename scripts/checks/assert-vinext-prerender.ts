@@ -48,6 +48,8 @@ const cloudflare = process.argv.includes('--cloudflare');
 
 const dir = 'dist/server/prerendered-routes';
 const PRERENDER = 'dist/server/vinext-prerender.json';
+/** public/'s folders of WebP tiles: the schools' logos (DESIGN §12.4) and the clubs' (§80), in every sport's build. */
+const TILE_FOLDERS = ['mascots', 'club-logos'];
 if (!fs.existsSync(PRERENDER)) {
   console.error(`assert-vinext-prerender: ${PRERENDER} does not exist; run \`pnpm build:vinext\` (or \`pnpm build:cloudflare\`) first`);
   process.exit(1);
@@ -204,16 +206,18 @@ function checkCloudflare(): void {
   const ignorePath = path.join(assets, '.assetsignore');
   const ignored = new Set(['.assetsignore', ...(fs.existsSync(ignorePath) ? fs.readFileSync(ignorePath, 'utf8').split(/\r?\n/) : [])
     .map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/|\/$/g, ''))]);
-  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', 'mascots'].includes(f));
+  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS].includes(f));
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
-  // mascots/ is public/mascots/ copied as is: the same .webp tiles, no subfolder, nothing extra.
-  const mascotsOut = path.join(assets, 'mascots');
-  const mascotsSrc = (fs.readdirSync('public/mascots') as string[]).filter((f) => f.endsWith('.webp')).sort();
-  const mascotsShipped = fs.existsSync(mascotsOut) ? (fs.readdirSync(mascotsOut) as string[]).sort() : [];
-  const mascotsExtra = mascotsShipped.filter((f) => !mascotsSrc.includes(f));
-  const mascotsMissing = mascotsSrc.filter((f) => !mascotsShipped.includes(f));
-  if (mascotsExtra.length) fail(`${mascotsOut} holds files that are not mascot tiles in public/mascots: ${mascotsExtra.slice(0, 5).join(', ')}`);
-  if (mascotsMissing.length) fail(`${mascotsMissing.length} mascot tiles are missing from ${mascotsOut}: ${mascotsMissing.slice(0, 5).join(', ')}`);
+  // Each is its folder in public/ copied as is: the same .webp tiles, no subfolder, nothing extra.
+  for (const folder of TILE_FOLDERS) {
+    const out = path.join(assets, folder);
+    const tiles = (fs.readdirSync(path.join('public', folder)) as string[]).filter((f) => f.endsWith('.webp')).sort();
+    const shippedTiles = fs.existsSync(out) ? (fs.readdirSync(out) as string[]).sort() : [];
+    const extra = shippedTiles.filter((f) => !tiles.includes(f));
+    const missing = tiles.filter((f) => !shippedTiles.includes(f));
+    if (extra.length) fail(`${out} holds files that are not tiles in public/${folder}: ${extra.slice(0, 5).join(', ')}`);
+    if (missing.length) fail(`${missing.length} tiles are missing from ${out}: ${missing.slice(0, 5).join(', ')}`);
+  }
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
   if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();
   checkWorkerHoldsNoImageRenderer();

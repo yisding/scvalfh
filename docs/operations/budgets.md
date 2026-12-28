@@ -42,14 +42,14 @@ same change: the drawn brackets add about 8 KB.
 | `/teams`; largest `/teams/<slug>` | 5.6 ×, 6.0 × `teams` |
 | `/playoffs` | 5.1 × `playoffs` |
 | `/leaders` | 2.7 × `standings` |
-| the festival's hub, schedule, clubs; largest division, team (field hockey) | 0.5, 0.6, 0.3; 0.4, 0.3 × `schedule` |
+| the festival's hub, schedule, clubs; largest division, team (field hockey) | 0.5, 0.6, 0.4; 0.4, 0.3 × `schedule` |
 | Shooting Star's, the same five | 0.8, 1.2, 0.5; 0.7, 0.3 × `schedule` |
 | the Winter Escape's, the same five (DESIGN §54) | 0.5, 0.7, 0.4; 0.7, 0.3 × `schedule` |
 | the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.2 × `schedule` |
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
-| `/national-clubs`; largest club page (DESIGN §59, §74) | 0.3, 0.4 × `schedule` |
-| `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.2, 0.4 × `schedule` |
-| `/rankings` (field hockey, DESIGN §78) | 1.0 × `schedule` |
+| `/national-clubs`; largest club page (DESIGN §59, §74) | 0.4, 0.4 × `schedule` |
+| `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.3, 0.4 × `schedule` |
+| `/rankings` (field hockey, DESIGN §78) | 1.1 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
@@ -307,6 +307,16 @@ fetched once and cached.
 
 With Canada's clubs (DESIGN §79), the same day and build instant: 106,476 B on Next, so room for about 26 clubs more
 there, for seven clubs, the nine provinces and `main`'s own changes since. The outlines are 105,008 B, 38,606 B gzip.
+
+With the clubs' logos (DESIGN §80), 2026-12-28 (`SCVAL_BUILD_AT=2026-12-28T06:00:00Z`), on the Worker, four pages were over
+their line or within 5 % of it. A square's markup is some 15 B of gzip a club, and a page holds it twice:
+
+- `/national-clubs`, 225 clubs: 39,409 B, 3,437 of them the squares' (0.37, so 0.4 from 0.3);
+- `/rankings`: 115,915 B, 2,746 the logos' (1.08, so 1.1 from 1.0);
+- `/clubs`: 23,223 B, 723 the squares' (0.22, so 0.3 from 0.2);
+- the festival's Clubs tab, its games all played: 34,714 B, 866 the squares' (0.32, so 0.4 from 0.3).
+
+The logos themselves are not in these lines: a list's square is 0.6 KB, or 1.6 KB on a 2x screen, fetched as it comes near.
 
 ### The club season (volleyball)
 

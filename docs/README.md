@@ -43,7 +43,7 @@ Start with [ARCHITECTURE.md](ARCHITECTURE.md). The rest is reference: open the p
 | [people/rosters.md](people/rosters.md), [people/player-stats.md](people/player-stats.md) | rosters and stat lines |
 | [people/clubs.md](people/clubs.md), [people/club-rosters.md](people/club-rosters.md) | who plays for which club, and on what evidence |
 | [people/commitments.md](people/commitments.md) | college commitments |
-| [links-and-mascots.md](links-and-mascots.md) | Instagram, Hudl and the mascot tiles |
+| [links-and-mascots.md](links-and-mascots.md) | Instagram, Hudl, the mascot tiles and the clubs' logos |
 
 **Running it**
 

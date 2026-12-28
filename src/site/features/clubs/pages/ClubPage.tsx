@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import { HAS_NATIONAL_CLUBS } from '../../../../catalog/sports/features';
 import { instagramUrl } from '../../../../domain/links/instagram';
 import { plural } from '../../../../core/words';
+import { siteClubLogo } from '../../../../store/tournaments/club-logos';
 import { getClubInstagram } from '../../../../store/links/instagram';
 import { nationalPageOfSiteClub } from '../../../../store/tournaments/national-club-directory';
 import PageHeader from '../../../layout/PageHeader';
+import ClubLogo from '../../../ui/ClubLogo';
 import ExternalLink from '../../../ui/ExternalLink';
 import SectionHeader from '../../../ui/SectionHeader';
 import { clubEventLines } from '../../club-calendar/calendar-view';
@@ -72,12 +74,14 @@ export function ClubPage({ slug }: { slug: string }) {
   const tournaments = national ? nationalClubView(national.slug) : null;
   const events = clubEventLines(slug, tournaments ? (e) => !TOURNAMENT_KINDS.has(e.kind) : undefined);
   const instagram = getClubInstagram(slug);
+  const logo = siteClubLogo(slug);
 
   return (
     <div className="pb-section-lg">
       {HAS_NATIONAL_CLUBS ? <TournamentCrumbs crumbs={[{ label: NAV_LABELS.tournaments, href: '/tournaments' }, { label: NAV_LABELS.californiaClubs, href: '/clubs' }]} /> : null}
       <PageHeader
         title={view.name}
+        lead={logo ? <ClubLogo logo={logo} name={view.name} size={64} /> : undefined}
         meta={
           view.fullName || view.regionLabel || view.facts.length > 0 ? (
             <>

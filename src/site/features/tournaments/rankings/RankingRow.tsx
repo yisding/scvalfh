@@ -4,13 +4,15 @@ import type { CSSProperties } from 'react';
 import { monthDay } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
 import type { ClubRankings, RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
+import ClubLogo from '../../../ui/ClubLogo';
 import { LABEL } from './map-words';
 import { notes, waitingStand } from './rankings-notes';
 import { GOALS, VIEWS, cells, goals, rankText, sentence, span, standing, tags, track, type PageClub, type PageRankings, type PageStanding } from './rankings-view';
 
 /**
  * One club of /rankings (DESIGN §78), as the server writes it: its Overall row, which opens on where it stands at every age
- * group. The browser rewrites the row for the other views and moves it (rankings-list.ts), by the attributes and classes
+ * group, with the club's logo in the column under its rank: in the closed rows it would take a fifth of the name's width
+ * (§80). The browser rewrites the row for the other views and moves it (rankings-list.ts), by the attributes and classes
  * here; the open part's table is the same in every view. A waiting club (`data-wait`), ranked last season and not yet in
  * this one, has last season's place in words where the others have their figures.
  *
@@ -72,6 +74,8 @@ export interface RankingRowProps {
   file: Pick<ClubRankings, 'lastCounts' | 'minGames'>;
   /** Its page's address, or null for a club without one. */
   href: string | null;
+  /** Its logo (src/store/tournaments/club-logos.ts), or null. */
+  logo: string | null;
   /** The club of the list nearest to it. */
   near: RankingsClub | WaitingClub | null;
   /** The clubs a joint squad is made of, and their pages; `apart` where they are ranked on their own games, and it on its own. */
@@ -82,7 +86,7 @@ export interface RankingRowProps {
   next: { name: string; href: string; start: string } | null;
 }
 
-export function RankingRow({ club, index, page, file, href, near, jointOf, squad, next }: RankingRowProps) {
+export function RankingRow({ club, index, page, file, href, logo, near, jointOf, squad, next }: RankingRowProps) {
   const card = page.clubs[index]!;
   const s = card.views[VIEW];
   const [low, high, place] = s ? track(s, page.counts[VIEW]) : [];
@@ -119,6 +123,7 @@ export function RankingRow({ club, index, page, file, href, near, jointOf, squad
           </span>
         </summary>
         <div className="sx-rk-more">
+          {logo ? <ClubLogo logo={logo} name={club.name} /> : null}
           <p className="sx-rk-st">
             <b>{stand}</b> <span>{more}</span>
           </p>

@@ -30,7 +30,7 @@ export interface PageHeaderProps {
   figures?: ReadonlyArray<{ label: string; value: string }>;
   /** Right-hand slot: the team page's pin state; elsewhere the short Updated stamp when the page has no league row. */
   end?: React.ReactNode;
-  /** Team page only: the logo (the 64px file; CSS draws it at 48px below 768). Adds the class `sx-teamhead`. */
+  /** A team's or a club's logo (the 64px file; CSS draws it at 48px below 768). Adds the class `sx-teamhead`. */
   lead?: React.ReactNode;
   /** Appends the long "Updated …" stamp to the meta line. Default FALSE; only /about passes true. */
   stamp?: boolean;

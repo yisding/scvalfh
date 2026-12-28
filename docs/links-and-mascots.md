@@ -1,4 +1,4 @@
-# Instagram accounts, Hudl links and mascots
+# Instagram accounts, Hudl links, mascots and club logos
 
 ## Instagram accounts
 
@@ -118,3 +118,26 @@ pnpm fetch-mascots --only los-altos      # one team (repeatable)
 pnpm fetch-mascots --dry-run             # fetch and process, write nothing
 SCVAL_SPORT=soccer pnpm fetch-mascots --only gunn   # a school only the soccer and basketball registries hold
 ```
+
+## Club logos
+
+Field hockey's clubs have their logos in `public/club-logos/`, a square WebP each at 32, 64 and 128px (DESIGN §80), drawn from
+`data/field-hockey/club-logos.json`: one line a club, with the page its logo was found on and the image's address. The
+file's `without` list has the clubs whose websites gave none, and why. The files are committed, and nothing refreshes them.
+
+To add a logo, or change one:
+
+1. Find it on the club's own website, by hand. Read the site's `robots.txt` first: where it turns AI agents away, or the
+   site refuses, a person has to get the logo, or the club has to send it.
+2. Give the club its line in `logos`, under the slug its page has (its `/clubs` slug where it has one), and take it out of
+   `without`. Art with no address that lasts goes in `scripts/season/club-logo-sources/` as `file`, with a `note`. A logo in
+   white needs its page's color as `background`; a wide banner needs the club's mark cut out of it with `crop`.
+3. Draw it, look at it on a light and a dark page, and commit the file with its tiles:
+
+```bash
+pnpm fetch-club-logos                    # every club; removes the tiles of a club no longer listed
+pnpm fetch-club-logos --only omega       # one club (repeatable)
+pnpm fetch-club-logos --dry-run          # fetch and draw, write nothing
+```
+
+A club that wants its logo taken down gets that the same day: move it to `without` as `none-found` with a `note`, and run it whole.

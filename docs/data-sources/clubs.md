@@ -1,4 +1,4 @@
-# Data sources: the club calendar, club rosters, club league play and club volleyball's results (§1.9, §1.17-§1.18, §1.20)
+# Data sources: the club calendar, club rosters, club league play, club volleyball's results and the clubs' logos (§1.9, §1.17-§1.18, §1.20, §1.21)
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages
 
@@ -720,3 +720,32 @@ other fetches (`SCVAL_CONTACT`). The files of 2026-12-24 were built by the same 
 Capital City Clash 2633 (Apr 3), Bid Tournament 2586 (May 8), Sunset Cup 2579 (May 29). SportWrench: Las Vegas Classic 27232 (Feb 26),
 Red Rock Rave 27235 to 27237 (Mar 5, Apr 16, Apr 23), Pacific Northwest Qualifier 270685 to 270687 (Mar 5, Mar 27, Apr 2), West Coast Cup 27514
 (May 29). The WCVBA's are on AES.
+
+### 1.21 THE CLUBS' LOGOS — each club's own website
+
+Kept in `data/field-hockey/club-logos.json`; the tiles drawn from it are in `public/club-logos/` (DESIGN §80).
+
+Read on 2026-12-28, at the owner's request, from the websites that `data/field-hockey/clubs.json` and
+`data/field-hockey/national-clubs.json` give for the clubs: 214 of them, each asked for its `robots.txt` first and then for its front page.
+Each image a page calls its logo, its icon or its sharing picture was looked at, and one chosen by hand: the club's mark, the sharpest copy, never a
+photograph, a sponsor's or a league's. Nothing refreshes them.
+
+**What gave none**, by the word the file's `without` list has for it:
+
+- `robots` (28): `robots.txt` names AI agents under `Disallow: /`, so no page was read. The three exceptions to that rule
+  ([legal.md](../legal.md#what-we-do)) are for results, and are not these sites. Lightning, Stryker and LA Tigers are the ones in California.
+- `refused` (14): the site answered 403 or a check for a browser, at once or now and then (HTC's), and was left alone. NorCal Impact's and Coastal
+  Clash's are the ones in California, with HTC's.
+- `unreachable` (9): no answer. Fly FHC's failed on each try, and Rush's certificate has run out.
+- `social-only` (6): the club's one page is on a social network, which no script here reads.
+- `too-wide` (10): the logo is a line of words more than three times as wide as it is high.
+- `not-its-own` (4): the only logo there is another organization's.
+- `none-found` (7): no logo on the page, or only the one its website builder gives every site.
+
+A club in neither list had no website on record.
+
+**Kept as files** in `scripts/season/club-logo-sources/` (12), for want of an address to read them at again: Google Sites gives an image a new address
+on each visit, and the rest are in the file's notes. MAX Field Hockey's club directory (§1.16o) has no logos.
+
+**Whose they are.** A logo is its club's, and may be a trademark. It is shown small, beside the club's name, to say which club is meant, and is changed or
+taken down when the club asks ([legal.md](../legal.md)).
