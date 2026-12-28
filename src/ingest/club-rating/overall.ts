@@ -54,7 +54,7 @@ const INDOORS: ReadonlySet<GameRole> = new Set(['indoor', 'festival', 'coed']);
 
 /** The clubs with a game outdoors among `games`, 7v7 ones counted. */
 export function clubsOutdoors(games: readonly RatedGame[], resolver: Resolver): Set<string> {
-  return new Set(games.filter((g) => !INDOORS.has(g.role)).flatMap((g) => g.teams.flatMap((t) => resolver.resolve(t).club ?? [])));
+  return new Set(games.filter((g) => !INDOORS.has(g.role)).flatMap((g) => g.teams.flatMap((t) => resolver.resolve(t, g.event).club ?? [])));
 }
 
 /** Club → its place over a view's age groups, among those that have played `outdoors`: the others stay in the yardstick. */

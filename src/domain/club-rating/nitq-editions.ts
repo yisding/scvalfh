@@ -86,7 +86,7 @@ const row2425 = (name: string, u16: string, u19: string) =>
 
 /**
  * The finished qualifiers on TourneyMachine, oldest first. Brighton's 2026-27 tournament is also the site's live /nitq
- * page (data/field-hockey/nitq.json). USA Field Hockey's 2026-27 page lists eleven more sites through Jan. 18, 2027, to
+ * page (data/field-hockey/nitq.json). USA Field Hockey's 2026-27 page lists ten more sites through Jan. 18, 2027, to
  * add as each finishes. Not found on TourneyMachine or posted as a sheet: The Training Center's 2026 qualifier (Spring
  * City, Pa., Jan. 17-18, 2026).
  */
@@ -354,6 +354,16 @@ const SITES: readonly NitqSite[] = [
     venue: 'Ithaca College',
     place: 'Ithaca, N.Y.',
     row: 'Dec. 19-20, 2026 Ithaca, NY U-16 & U-19',
+  },
+  {
+    site: 'downingtown',
+    season: S2026_27,
+    tournamentId: 'h202612191954499434c2b27ecd9c841',
+    start: '2026-12-27',
+    end: '2026-12-27',
+    venue: 'United Sports',
+    place: 'Downingtown, Pa.',
+    row: 'Dec. 27, 2026 Downingtown, PA U-16 & U-19',
   },
 ];
 

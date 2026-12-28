@@ -12,7 +12,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { getNationalClubs } from '../../../src/store/tournaments/national-clubs';
-import { eventClubs, findNationalClub, loadNationalClubs, rootClub, tieTeam } from '../../../src/domain/tournaments/national-club-registry';
+import { eventClubs, findNationalClub, loadNationalClubs, rootClub, tieArchivedTeam, tieTeam } from '../../../src/domain/tournaments/national-club-registry';
 import { clubDisplayName } from '../../../src/domain/clubs/clubs-schema';
 import { descriptionWords, NationalClubsFileSchema, type NationalClubsFile } from '../../../src/domain/tournaments/national-clubs-schema';
 import { getClub } from '../../../src/store/clubs/clubs';
@@ -141,9 +141,10 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(tieTeam(raw, 'SI Huskies', 'nitq')).toEqual({ club: 'strong-island', via: 'team' });
     expect(tieTeam(raw, 'Surge Orange', 'nitq')).toEqual({ club: 'electric-surge', via: 'team' });
     // Two New York clubs are Stampedes; USA Field Hockey's assignments send only Williamsville's to these qualifiers
-    // (§64.1). Many clubs name a team Storm, and nothing says whose this one is.
+    // (§64.1). Many clubs name a team Storm: these are MetroWest's, by the owner's word and by LIFT's own page (§76.11).
     expect(tieTeam(raw, 'Stampede U19 Black', 'nitq')).toEqual({ club: 'williamsville-stampede', via: 'team' });
-    expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: null, via: 'team' });
+    expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: 'metrowest-storm', via: 'team' });
+    expect(tieTeam(raw, 'Storm/LIFT', 'winterescape')).toEqual({ club: 'metrowest-storm', via: 'prefix' });
     expect(tieTeam(raw, 'Williamsville Stampede U16 Black', 'nitq').club).toBe('williamsville-stampede');
     // Elite H is USA Field Hockey's New York member club, not CT Elite, whose region and website it once had. Its own site
     // was found on 2026-12-25 (DATA-SOURCES §1.16o).
@@ -151,6 +152,15 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(eliteH.state).toBe('NY');
     expect(eliteH.region).toBe('Binghamton, N.Y.');
     expect(eliteH.website).toBe('https://elitehfieldhockey.com/');
+  });
+
+  it('ties a name at some rated events alone where the registry says so, and nowhere else (DESIGN §76.12)', () => {
+    for (const edition of ['winter-escape-2024', 'winter-escape-2025', 'winter-escape-2026']) expect(tieArchivedTeam(raw, 'Storm', edition), edition).toEqual({ club: 'metrowest-storm', via: 'team' });
+    expect(tieArchivedTeam(raw, 'Storm', 'nitq-brighton-2025')).toEqual({ club: 'cfhc', via: 'team' });
+    expect(tieArchivedTeam(raw, 'Storm', 'ncc-2026')).toEqual({ club: null, via: 'team' });
+    expect(tieTeam(raw, 'Storm').club).toBeNull();
+    // A name with nothing of its own at the event is tied as everywhere.
+    expect(tieArchivedTeam(raw, 'Rocky Mountain FHC U14', 'winter-escape-2026')).toEqual(tieTeam(raw, 'Rocky Mountain FHC U14'));
   });
 
   it('ties a program’s team to the program, whose root is its parent', () => {
@@ -253,6 +263,12 @@ describe('a bad registry is refused', () => {
     expect(bad((f) => (f.events.winterescape!.teams = [{ name: 'Ambush', club: 'adk-2' }]))).toThrow("adk-2 is not one of the event's clubs");
   });
 
+  it('refuses a tie at one event to no club, or at an event the name is not checked at', () => {
+    const storm = (f: NationalClubsFile) => f.teams.find((t) => t.name === 'Storm')!;
+    expect(bad((f) => (storm(f).clubAt = { 'winter-escape-2026': 'no-such-club' }))).toThrow('no-such-club is not a club');
+    expect(bad((f) => (storm(f).clubAt = { 'cal-cup-2026': 'metrowest-storm' }))).toThrow("cal-cup-2026 is not one of Storm's events");
+  });
+
   it('refuses a club no prefix, event, teams entry or siteClub can reach', () => {
     const unnamed = (f: NationalClubsFile) => {
       f.teams = f.teams.filter((t) => t.club !== 'kings');
@@ -264,5 +280,12 @@ describe('a bad registry is refused', () => {
       delete at('kings')(f).siteClub;
     };
     expect(bad(unreachable)).toThrow(/kings has no prefix/);
+    // A tie at one event reaches it as well.
+    expect(
+      bad((f) => {
+        unreachable(f);
+        f.teams.find((t) => t.name === 'Storm')!.clubAt = { 'winter-escape-2026': 'kings' };
+      }),
+    ).not.toThrow();
   });
 });

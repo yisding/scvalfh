@@ -1,0 +1,1161 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P1",
+          "pool": "Santa",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Eagles U14",
+              "seed": null,
+              "team": "eagles-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P2",
+          "pool": "Claus",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Londonderry Blue",
+              "seed": null,
+              "team": "londonderry-blue"
+            },
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P3",
+          "pool": "Santa",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier U14",
+              "seed": null,
+              "team": "pine-tree-premier-u14"
+            },
+            {
+              "label": "Billerica Blaze U14",
+              "seed": null,
+              "team": "billerica-blaze-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P4",
+          "pool": "Claus",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P5",
+          "pool": "Santa",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Londonderry",
+              "seed": null,
+              "team": "londonderry"
+            },
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P6",
+          "pool": "Claus",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Storm U14",
+              "seed": null,
+              "team": "storm-u14"
+            },
+            {
+              "label": "Londonderry Blue",
+              "seed": null,
+              "team": "londonderry-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P7",
+          "pool": "Santa",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Eagles U14",
+              "seed": null,
+              "team": "eagles-u14"
+            },
+            {
+              "label": "Billerica Blaze U14",
+              "seed": null,
+              "team": "billerica-blaze-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P8",
+          "pool": "Claus",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P9",
+          "pool": "Santa",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier U14",
+              "seed": null,
+              "team": "pine-tree-premier-u14"
+            },
+            {
+              "label": "Londonderry",
+              "seed": null,
+              "team": "londonderry"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P10",
+          "pool": "Claus",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            },
+            {
+              "label": "Storm U14",
+              "seed": null,
+              "team": "storm-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P11",
+          "pool": "Santa",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Billerica Blaze U14",
+              "seed": null,
+              "team": "billerica-blaze-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P12",
+          "pool": "Claus",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Londonderry Blue",
+              "seed": null,
+              "team": "londonderry-blue"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P13",
+          "pool": "Santa",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Eagles U14",
+              "seed": null,
+              "team": "eagles-u14"
+            },
+            {
+              "label": "Londonderry",
+              "seed": null,
+              "team": "londonderry"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P14",
+          "pool": "Claus",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            },
+            {
+              "label": "Storm U14",
+              "seed": null,
+              "team": "storm-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P15",
+          "pool": "Santa",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "STYX White",
+              "seed": null,
+              "team": "styx-white"
+            },
+            {
+              "label": "Pine Tree Premier U14",
+              "seed": null,
+              "team": "pine-tree-premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P16",
+          "pool": "Claus",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Londonderry Blue",
+              "seed": null,
+              "team": "londonderry-blue"
+            },
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P17",
+          "pool": "Santa",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Billerica Blaze U14",
+              "seed": null,
+              "team": "billerica-blaze-u14"
+            },
+            {
+              "label": "Londonderry",
+              "seed": null,
+              "team": "londonderry"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P18",
+          "pool": "Claus",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            },
+            {
+              "label": "Storm U14",
+              "seed": null,
+              "team": "storm-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P19",
+          "pool": "Santa",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Eagles U14",
+              "seed": null,
+              "team": "eagles-u14"
+            },
+            {
+              "label": "Pine Tree Premier U14",
+              "seed": null,
+              "team": "pine-tree-premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P20",
+          "pool": "Claus",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "STYX Green",
+              "seed": null,
+              "team": "styx-green"
+            },
+            {
+              "label": "Premier Blue Stripes",
+              "seed": null,
+              "team": "premier-blue-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Claus",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 19,
+              "gf": 25,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "styx-green",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "storm-u14",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -4,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "premier-blue-stripes",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "pine-tree-premier-green",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -16,
+              "gf": 2,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "londonderry-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Santa",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 13,
+              "gf": 17,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "pine-tree-premier-u14",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 5,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "styx-white",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 1,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "eagles-u14",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -4,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "billerica-blaze-u14",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -15,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "londonderry",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "billerica-blaze-u14",
+          "name": "Billerica Blaze U14"
+        },
+        {
+          "club": null,
+          "key": "eagles-u14",
+          "name": "Eagles U14"
+        },
+        {
+          "club": null,
+          "key": "londonderry",
+          "name": "Londonderry"
+        },
+        {
+          "club": null,
+          "key": "londonderry-blue",
+          "name": "Londonderry Blue"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier-green",
+          "name": "Pine Tree Premier Green"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier-u14",
+          "name": "Pine Tree Premier U14"
+        },
+        {
+          "club": null,
+          "key": "premier-blue-stripes",
+          "name": "Premier Blue Stripes"
+        },
+        {
+          "club": null,
+          "key": "storm-u14",
+          "name": "Storm U14"
+        },
+        {
+          "club": null,
+          "key": "styx-green",
+          "name": "STYX Green"
+        },
+        {
+          "club": null,
+          "key": "styx-white",
+          "name": "STYX White"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P1",
+          "pool": "Elf - A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree HS",
+              "seed": null,
+              "team": "pine-tree-hs"
+            },
+            {
+              "label": "STYX - HS",
+              "seed": null,
+              "team": "styx-hs"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P2",
+          "pool": "Elf - B",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Eagles House Team",
+              "seed": null,
+              "team": "eagles-house-team"
+            },
+            {
+              "label": "Exeter High School",
+              "seed": null,
+              "team": "exeter-high-school"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P3",
+          "pool": "Elf - A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree HS",
+              "seed": null,
+              "team": "pine-tree-hs"
+            },
+            {
+              "label": "Elves w/ Sticks",
+              "seed": null,
+              "team": "elves-w-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P4",
+          "pool": "Elf - B",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Eagles House Team",
+              "seed": null,
+              "team": "eagles-house-team"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "P5",
+          "pool": "Elf - A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "STYX - HS",
+              "seed": null,
+              "team": "styx-hs"
+            },
+            {
+              "label": "Elves w/ Sticks",
+              "seed": null,
+              "team": "elves-w-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "P6",
+          "pool": "Elf - B",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Exeter High School",
+              "seed": null,
+              "team": "exeter-high-school"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree HS",
+              "seed": 1,
+              "team": "pine-tree-hs"
+            },
+            {
+              "label": "Eagles House Team",
+              "seed": 2,
+              "team": "eagles-house-team"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": 1,
+              "team": "pine-tree-premier-green"
+            },
+            {
+              "label": "STYX - HS",
+              "seed": 2,
+              "team": "styx-hs"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field B",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree HS",
+              "seed": null,
+              "team": "pine-tree-hs"
+            },
+            {
+              "label": "Pine Tree Premier Green",
+              "seed": null,
+              "team": "pine-tree-premier-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Elves w/ Sticks",
+              "seed": 3,
+              "team": "elves-w-sticks"
+            },
+            {
+              "label": "Exeter High School",
+              "seed": 3,
+              "team": "exeter-high-school"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            6,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Eagles House Team",
+              "seed": null,
+              "team": "eagles-house-team"
+            },
+            {
+              "label": "Exeter High School",
+              "seed": null,
+              "team": "exeter-high-school"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-27",
+          "field": "Seacoast United Arena - Field A",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "STYX - HS",
+              "seed": null,
+              "team": "styx-hs"
+            },
+            {
+              "label": "Elves w/ Sticks",
+              "seed": null,
+              "team": "elves-w-sticks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        }
+      ],
+      "name": "Open U16/U19",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "pine-tree-hs"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Elf - A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 11,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pine-tree-hs",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "styx-hs",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -11,
+              "gf": 1,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "elves-w-sticks",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Elf - B",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pine-tree-premier-green",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 5,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "eagles-house-team",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -11,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "exeter-high-school",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "open-u16-u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "eagles-house-team",
+          "name": "Eagles House Team"
+        },
+        {
+          "club": null,
+          "key": "elves-w-sticks",
+          "name": "Elves w/ Sticks"
+        },
+        {
+          "club": null,
+          "key": "exeter-high-school",
+          "name": "Exeter High School"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-hs",
+          "name": "Pine Tree HS"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier-green",
+          "name": "Pine Tree Premier Green"
+        },
+        {
+          "club": null,
+          "key": "styx-hs",
+          "name": "STYX - HS"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-27",
+  "id": "santa-jam-2026",
+  "kind": "tournament",
+  "name": "2026 Santa Jam",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Played seven a side in an indoor arena.",
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261202183243513f47c8431098145",
+  "series": "santa-jam",
+  "sources": [
+    {
+      "quote": "Santa Jam 2026 Dec 27, 2026 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261202183243513f47c8431098145",
+      "what": "TourneyMachine’s results for the Santa Jam 2026"
+    },
+    {
+      "quote": "U14 7v7 (6 + GK) – A/B Field OPEN U16/U19 7v7 (6 + GK) – A/B Field Guaranteed 4, 25 min games",
+      "url": "https://performancesportevents.com/tournament/santa-jam-2026-2/",
+      "what": "Performance Sport Events’ page for the tournament (its date, venue and ages, and that both divisions kept are seven a side)"
+    }
+  ],
+  "start": "2026-12-27",
+  "venue": "Seacoast United Sports Complex"
+}

@@ -6,6 +6,8 @@
  * - A game is frozen once, only on a day before its own, and never changed: `freeze` appends, and throws nothing away.
  * - A game is its age group, its day and its two teams as the event prints them (a pair that meets twice in a day, in
  *   order). One moved to another day is a new game; the old forecast stays, unplayed.
+ * - A team the event renamed after the freeze keeps its old name in the log. RENAMED_TEAMS says what it became, so that its
+ *   games are scored. A freeze made after the rename has its games again under the new name: the first forecast counts.
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -24,6 +26,15 @@ import { forecastGames } from './forecast';
 import { type SeasonPriors } from './equations';
 
 export const FORECAST_DIR = 'data/field-hockey/club-rating/forecasts';
+
+/**
+ * Teams an event renamed between a freeze and its games, by event: the frozen name, then the one in the results.
+ * `pnpm club-forecasts --score` prints the frozen names it cannot find. List one only when it is shown to be the same team.
+ */
+export const RENAMED_TEAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  // Each kept its TourneyMachine team id in data/field-hockey/nitq.json when the read of December 27, 11:24 UTC, renamed it.
+  'nitq-downingtown-2027': { 'Delaware Sharks U!6': 'Delaware Sharks U16', 'PPA Fire': 'PPA 2', 'PPA Heat': 'PPA 1' },
+};
 
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const Chance = z.number().min(0).max(1);
@@ -60,8 +71,8 @@ export const ForecastLogSchema = z
 export type FrozenGame = z.infer<typeof FrozenGameSchema>;
 export type ForecastLog = z.infer<typeof ForecastLogSchema>;
 
-const gameKey = (g: { age: string; date: string; teams: readonly [string, string] }) =>
-  [g.age, g.date, ...g.teams.map((t) => t.trim().toLowerCase()).sort()].join('|');
+const plain = (team: string) => team.trim().toLowerCase();
+const gameKey = (g: { age: string; date: string; teams: readonly [string, string] }) => [g.age, g.date, ...g.teams.map(plain).sort()].join('|');
 
 /** Games by gameKey, each pair's meetings of a day in order. */
 function byKey<T extends { age: string; date: string; teams: readonly [string, string] }>(games: readonly T[]): Map<string, T[]> {
@@ -103,7 +114,7 @@ export function freeze({ event, log, scheduled, held, priors, resolver, today, d
       age: game.age,
       role: game.role,
       teams: game.teams,
-      clubs: [resolver.resolve(game.teams[0]).club!, resolver.resolve(game.teams[1]).club!],
+      clubs: [resolver.resolve(game.teams[0], game.event).club!, resolver.resolve(game.teams[1], game.event).club!],
       margin: round(margin),
       odds: [round(odds.win), round(odds.draw), round(odds.loss)],
     }),
@@ -115,27 +126,51 @@ export function freeze({ event, log, scheduled, held, priors, resolver, today, d
 }
 
 export interface LogScore {
-  /** Forecasts frozen, and those whose game the rated events hold a score of. */
+  /** Games forecast, and those the rated events hold a score of. */
   frozen: number;
   played: number;
   results: CheckResult[];
+  /** Frozen teams, as the log names them, not in the event's results up to the day of its last: renamed since, or never came. */
+  missing: string[];
+}
+
+/**
+ * A log's games under their teams' names now, by gameKey, each pair's meetings of a day in order. Each freeze numbers a
+ * pair's meetings by the names it was made with, so a game frozen again under a new name is the same meeting, not the next.
+ */
+function meetingsNow(log: ForecastLog, nameNow: (team: string) => string): Map<string, FrozenGame[]> {
+  const met = new Map<string, number>();
+  const now = new Map<string, FrozenGame[]>();
+  for (const g of log.freezes.flatMap((f) => f.games)) {
+    const nth = met.get(gameKey(g)) ?? 0;
+    met.set(gameKey(g), nth + 1);
+    const named: FrozenGame = { ...g, teams: [nameNow(g.teams[0]), nameNow(g.teams[1])] };
+    const games = now.get(gameKey(named)) ?? now.set(gameKey(named), []).get(gameKey(named))!;
+    if (nth === games.length) games.push(named);
+  }
+  return now;
 }
 
 /** One log against the results of the rated games. Every season's constants aside, margins are capped as today's are. */
-export function scoreLog(log: ForecastLog, results: readonly RatedGame[], p: RatingParams = DEFAULT_PARAMS): LogScore {
-  const played = byKey(results.filter((g) => g.event === log.event));
-  const forecasts = [...byKey(log.freezes.flatMap((f) => f.games))].flatMap(([key, frozen]) =>
+export function scoreLog(log: ForecastLog, results: readonly RatedGame[], p: RatingParams = DEFAULT_PARAMS, renamed = RENAMED_TEAMS): LogScore {
+  const own = results.filter((g) => g.event === log.event);
+  const played = byKey(own);
+  const nameNow = (team: string) => renamed[log.event]?.[team] ?? team;
+  const said = meetingsNow(log, nameNow);
+  const forecasts = [...said].flatMap(([key, frozen]) =>
     frozen.flatMap((f, i) => {
       const game = played.get(key)?.[i];
       if (!game) return [];
       // The results may print the two teams the other way round.
-      const same = game.teams[0].trim().toLowerCase() === f.teams[0].trim().toLowerCase();
+      const same = plain(game.teams[0]) === plain(f.teams[0]);
       const [win, draw, loss] = same ? f.odds : [f.odds[2], f.odds[1], f.odds[0]];
       return [{ game, margin: same ? f.margin : -f.margin, odds: { win, draw, loss } }];
     }),
   );
-  const frozen = log.freezes.reduce((n, f) => n + f.games.length, 0);
-  return { frozen, played: forecasts.length, results: forecasts.length === 0 ? [] : scoreForecasts(forecasts, forecasts[0]!.game.season, p) };
+  const seen = new Set(own.flatMap((g) => g.teams.map((t) => `${g.age}|${plain(t)}`)));
+  const last = own.reduce((day, g) => (g.date > day ? g.date : day), '');
+  const missing = [...new Set(log.freezes.flatMap((f) => f.games).filter((g) => g.date <= last).flatMap((g) => g.teams.filter((t) => !seen.has(`${g.age}|${plain(nameNow(t))}`))))].sort();
+  return { frozen: [...said.values()].flat().length, played: forecasts.length, missing, results: forecasts.length === 0 ? [] : scoreForecasts(forecasts, forecasts[0]!.game.season, p) };
 }
 
 /** Every log the repository holds, by event id. */

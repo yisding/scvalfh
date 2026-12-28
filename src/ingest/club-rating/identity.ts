@@ -7,7 +7,8 @@
  * exact `teams` entry; else the club whose `match` prefix is the longest one the name starts with at a word boundary
  * (lower case, a leading age token and TourneyMachine's '*' removed: 'U 16 Saints Hockey Rocks' → 'saints hockey
  * rocks'); else no club. A program (`programOf`) gives way to its parent club, and a club in a joint squad ranked
- * `together` to the squad.
+ * `together` to the squad. A name known to be a club's at one event and not at all of them says so (`clubAt`), so a game's
+ * team is resolved with its event.
  */
 
 import { readFileSync } from 'node:fs';
@@ -46,7 +47,8 @@ export interface Resolution {
 }
 
 export interface Resolver {
-  resolve(team: string): Resolution;
+  /** The club of a team, at the rated event it played where one is given. */
+  resolve(team: string, event?: string): Resolution;
   /** What the club calls the team, its own name off (labels.ts). */
   label(team: string): TeamLabel;
   club(slug: string): RatingClub;
@@ -61,8 +63,8 @@ export function makeResolver(identity: NationalClubsFile): Resolver {
 
   return {
     label,
-    resolve(team) {
-      const { club: named, via } = tie(team);
+    resolve(team, event) {
+      const { club: named, via } = tie(team, event);
       const parent = named === null ? undefined : clubs.get(named)?.programOf;
       const matched = parent ?? named;
       const club = matched === null ? null : (squadOf.get(matched) ?? matched);

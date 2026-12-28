@@ -50,7 +50,7 @@ export interface ClubResult {
   surplus?: number;
   /** Its games in the age group, its 7v7 and co-ed teams' apart. `minGames` counts these and `smallGames`. */
   games: number;
-  /** Its open teams' games (§68.2), the same for its U-16 and U-19. */
+  /** Its open teams' games (§68.2), eleven or seven a side, the same for its U-16 and U-19. */
   openGames: number;
   /** Its 7v7 teams' games in the age group, and its co-ed indoor teams' (§70). */
   smallGames: number;
@@ -172,7 +172,7 @@ export function collect(d: Design, x: Float64Array, p: RatingParams, priors: Sea
           teams: new Map(),
           ...(level?.surplus === undefined ? {} : { surplus: level.surplus }),
           games: d.clubGames.get(playedKey(s.club, age, null))?.length ?? 0,
-          openGames: openAge ? (d.clubGames.get(playedKey(s.club, 'open', null))?.length ?? 0) : 0,
+          openGames: openAge ? [null, 'small' as const].reduce((n, kind) => n + (d.clubGames.get(playedKey(s.club, 'open', kind))?.length ?? 0), 0) : 0,
           smallGames: d.clubGames.get(playedKey(s.club, age, 'small'))?.length ?? 0,
           coedGames: d.clubGames.get(playedKey(s.club, age, 'coed'))?.length ?? 0,
           events: [...d.eventsOf.get(ca)!],

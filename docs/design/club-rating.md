@@ -700,7 +700,7 @@ it:
 | NITQ, Collegeville | 34 | 1 | Stampede U16 Lime |
 | NITQ, Ithaca | 38 | 1 | Stampede U19 Black |
 | NITQ, Downingtown | 37 | 1 | U19 Purple |
-| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14, Storm/LIFT, Ambush |
+| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14 and Storm/LIFT (tied since, §76.12), Ambush |
 
 - **No rule changed.** The `nitq` list grew from 9 clubs to 50 and the `winterescape` list from 75 to 86; four clubs
   are new (RNY Field Hockey, Rocky Mountain FHC, Cross River Combo, Live Oak Field Hockey). A team left with no club
@@ -1026,7 +1026,7 @@ which was assigned to North Lake alone. It is Norlanco Stix's second team there,
 > §69.3 (2026-12-22) ties the Strikers, STYX, Rise and Bulldogs names below, from USA Field Hockey's older rankings.
 
 **Left out**, for want of a page: Storm, STORM U16 and U19 (Cleveland is the club one short at Brighton 2025, but
-nothing says it names a team Storm), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
+nothing says it names a team Storm; its site does, §76.12), Strikers U16 and U19, the four STYX, Rise U19 (two spellings), Rye Knots, AIM,
 Bulldogs, Breakaway Recruit - Empower, Lightning Black, Elite, Hockey Rocks, Hockey Rocks Gold and College Connection.
 
 ### 64.2 An indoor team is less of a team
@@ -1449,8 +1449,7 @@ finished one is listed for about 90 days (DATA-SOURCES §1.16m), then found only
 
 | Event | When | How |
 |---|---|---|
-| National Indoor Tournament Qualifiers, 11 sites left | Dec 27, 2026 to Jan 18, 2027 | §53.7. Downingtown is `h202612191954499434c2b27ecd9c841` |
-| Santa Jam, Hampton, N.H. | Dec 27, 2026 | `h20261202183243513f47c8431098145`: see below |
+| National Indoor Tournament Qualifiers, 10 sites left | Jan 2 to 18, 2027 | §53.7 |
 | Arctic Bash, Hampton, N.H. | Jan 2-3, 2027 | `h20261222153341402e646898c429545`: see below |
 | JPIL 2026-27, the rest | to Feb 13, 2027 | `fetch-jph-results --edition jpil-2027` |
 | Winter Escape 2027 | Jan 15-17, Sanford, Fla. | the line in §68.2 |
@@ -1466,8 +1465,7 @@ does Shooting Star's Nor'easter and the Winter Escape) are in New England, one o
 
 - **Arctic Bash** first: U-14, U-16 and U-19, 19 teams, every one tied already (North East Elite, Seacoast United, Summit, WCUFHA,
   Premier, Allegiance, Strikers). Its "OPEN U10/U12" is too young to rate.
-- **Santa Jam** is small: five U-14 teams and three in an "Open U16/U19", which would be an `open` division (§68.2). Four names need
-  a club: Billerica Blaze U14, Londonderry, STYX - HS (Maine Styx?) and Eagles House Team. Its U-10 and U-12 are too young.
+- **Santa Jam** was played on Dec 27, 2026 and is rated (§76.11).
 
 After each: read its divisions' format, then add it to `src/domain/club-rating/club-event-editions.ts`.
 
@@ -1645,7 +1643,7 @@ A division of an event can now be of another kind than the event (`kinds` in `sr
 
 | Kind | What | Weight | Divisions |
 |---|---|---|---|
-| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling |
+| `small` | seven or six a side outdoors, girls' or co-ed | an 11v11 showcase game's | U-14 7v7 at the Festivals (2024 to 2026), Sunshine (2025, 2026), Shooting Star (2025, 2026) and Cal Cup 2026; U-19 at the 2026 Infinity Spring Fling. Since then whole events too: the 2026 Limelight Showcase, Summer Fling and Santa Jam, the last with an open division (its games are `openGames`) |
 | `coed` | an indoor division co-ed teams play in | a National Indoor Festival game's (0.25) | the 2025 NIF's "Co-Ed U-14", and the "U14" of the 2026 NIF and the 2025 Ocean City festival, where co-ed and girls' teams share pools (§55.1) |
 
 - **A side of its own.** "Warhawks U14" played both the 11v11 and the 7v7 of the 2026 Sunshine Showcase: two teams, two
@@ -1852,12 +1850,13 @@ The routine, for an event in `src/ingest/club-rating/forecast-events.ts`:
 1. **A day or two before**: capture the newest results, `pnpm club-forecasts`, commit and merge before the first game. Run it
    again on later evenings for games whose teams have become known.
 2. **After**: capture the event under the same id, move its entry to the rated events, tie its new names.
-3. `pnpm club-forecasts --score`.
+3. `pnpm club-forecasts --score`. It names the frozen teams it cannot find in the results: one the event has renamed since goes in `RENAMED_TEAMS`
+   (`src/ingest/club-rating/forecast-log.ts`), and its log is left as it was.
 
-Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble, the Nor'easter and the Arctic Bash. **Still
+Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble (both scored in §76.11), the Nor'easter and the Arctic Bash. **Still
 to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
 Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
-games first. Santa Jam (Hampton, N.H., Dec 27) is not forecast: most of its teams are towns', schools' or no club's.
+games first. Santa Jam (Hampton, N.H., Dec 27) was not forecast: most of the teams listed that day were towns', schools' or no club's.
 
 ### 72.4 Tried, and left out
 
@@ -2074,6 +2073,56 @@ The same later games, forecast without the three and with them (squared error an
 - **Its games are short**, 28 minutes, and end closer: 1.9 goals apart on average against 3.0 at the other U-14 showcases, a quarter of them level
   against 11%. Read half as far apart again, they forecast no better (54 games: +.25); read at a festival's weight, about the same as left out
   (+.03). Neither is evidence enough for a rule of its own. **Look again** once these clubs have played January's and February's events.
+
+### 76.11 Three events of December 27 (2026-12-28)
+
+The two whose forecasts were frozen (§72.3) are captured, and the Santa Jam, which had none (owner, 2026-12-28: "add Santa Jam"). The rating reads
+21,011 games of 169 events, 165 more:
+
+- **The Downingtown qualifier**: 92 games, U-16 and U-19, 47 teams.
+- **Howard County's Resolution Rumble**: 41 games, U-14, U-16 and U-19, 19 teams. Its U-12 and adult divisions are left out.
+- **The Santa Jam**, Hampton, N.H.: 32 games, 10 teams at U-14 and 6 in an open U-16/U-19 division. Its organizer's page says both are 7v7, so they are
+  `small` (§70.2), and the open one is the first that is both. STYX, Pine Tree Premier and Premier were in the registry; Billerica Youth
+  Field Hockey is new to it, since the owner said (2026-12-28) that Billerica Blaze are its tournament teams, and its site says the same. "Storm U14" is
+  MetroWest Storm (§76.12). The other six are named for a town
+  or a school, or are names no page we read ties to a club ("Eagles"): rated as teams of their own, and never ranked.
+
+**The first games forecast before they were played.** All 104 frozen forecasts of the two were played, and 97 had a winner:
+
+| Event | Games | Winners picked | Margin error | Log loss (a coin flip) |
+|---|---|---|---|---|
+| Downingtown | 69 | 63.5% of 63 | 3.133 | .827 (.928) |
+| Resolution Rumble | 35 | 73.5% of 34 | 3.097 | .725 (.803) |
+| *Both* | 104 | 67.0% of 97 | 3.121 | .793 (.893) |
+
+Too few to judge the model by; the Nor'easter and the Arctic Bash are the next. **Three Downingtown teams were
+renamed on TourneyMachine after the freeze** (Delaware Sharks U!6 to U16, PPA Fire to PPA 2, PPA Heat to PPA 1; each kept its team id). A frozen game is found
+by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§72.3).
+
+**What moved.** WC Eagles go from 9th to 1st at U-19, where they had played one showcase, and stay 1st at U-14, U-16 and overall. Relentless go from 11th to
+4th at U-16, on two teams that met in the Rumble's final, and from 27th to 12th overall; Warhawks from 19th to 9th overall; UPRISE from 14th to 8th.
+Viper is new, 32nd overall. The Santa Jam ranks Pine Tree Premier for the first time this season, 31st at U-14 on 7v7 games alone, lifts STYX from 50th
+to 42nd there, and brings in MetroWest Storm, 66th, and Billerica, 73rd; it changes no top ten.
+
+### 76.12 Two clubs called Storm, and a name one club's at some events alone (2026-12-28)
+
+Many clubs name a team Storm, so the name was tied to none. The owner knows most of them from the clubs' own posts:
+
+| Team | Event | Club | By |
+|---|---|---|---|
+| Storm U14 | 2026 Northeast Regional Cup, 2026 Santa Jam, 2027 Winter Escape | MetroWest Storm | the owner |
+| Storm U19 | 2026 Northeast Regional Cup | MetroWest Storm | the owner |
+| Storm U19 | 2026 New England College Classic | MetroWest Storm | its name alone, at the same organizer's event two months before |
+| Storm | 2024, 2025 and 2026 Winter Escapes | MetroWest Storm | the owner |
+| Storm/LIFT | 2027 Winter Escape | MetroWest Storm | LIFT Field Hockey (Milwaukee): "We will combine with Metrowest Storm … to form a full field team" |
+| STORM U14, U16, U19 | 2026 National Indoor Festival | CFHC, Cleveland Field Hockey Club | the owner; its site calls it "Cleveland Field Hockey Club STORM" |
+| Storm (U-16, U-19) | 2024-25 qualifier, Brighton, Mich. | CFHC | USA Field Hockey assigned "Cleveland Field Hockey" a U-19 team there, and only Storm is without a club |
+
+- **A tie at some events.** A `teams` entry ties a name at every event, and "Storm" is one club's at the Winter Escapes and another's in Michigan. `clubAt` in
+  `national-clubs.json` gives a name's club at a rated event; the rating and the club pages read a team with its event. Its key must be one of the entry's `events`.
+- **The least sure** are the 2024 and 2025 Winter Escapes: Cleveland's site lists the Winter Escape among the events its teams attend.
+- **What it moved.** MetroWest Storm has places last season: 118th overall, 102nd at U-14, 124th at U-19; its 2026-27 place is §76.11's. CFHC is 159th at U-16 and 167th at
+  U-19 last season, on indoor games alone, and has not played in 2026-27. This season's top ten is the same in every view.
 
 ## 78. The club rankings on a page and a map: /rankings (2026-12-25)
 

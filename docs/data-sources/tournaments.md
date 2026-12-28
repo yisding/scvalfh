@@ -544,7 +544,7 @@ dozen-odd sites a season; 12 per age group from each site go to the NIT) are kep
   (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
   `src/domain/club-rating/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
-  --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20).
+  --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20), Downingtown (December 27).
   Brighton's is also the live /nitq page (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. (Collegeville's capture fed the /nitq
   hub's "Last weekend" until DESIGN §49.8 made every site its own pages; USA Field Hockey's "2027 NIT Qualified Teams"
   is now read by itself, §1.16j.)
@@ -705,10 +705,10 @@ names. Eleven are now clubs of the registry, 86 in the event's list, and 18 of t
   **Live Oak Field Hockey** (Livingston and Oakland counties, Mich.; its own domain answers 404, so its website is
   its Facebook page and its description is from a local listing). Live Oak is the least sure: no page names the
   showcase, and it rests on there being one club of the name. "High Voltage/Live Oak U16" stays High Voltage's.
-- **Left with no club (five teams, `teams` entries tied to none):** "YOLO TEAM 1" and "YOLO TEAM 2", the organizer's
+- **Left with no club (five teams, `teams` entries tied to none; three since 2026-12-28, below):** "YOLO TEAM 1" and "YOLO TEAM 2", the organizer's
   house teams for players with no club (Performance Sport Events: "YOLO Sportswear Sponsor of the 2027 Winter Escape
-  House Teams!"); "Storm U14" and "Storm/LIFT" (ST Storm, Horizon Storm, Storm Chasers and MetroWest Storm all use the
-  word; LIFT is probably LIFT Field Hockey of Wisconsin, and the Storm half is unknown); and "Ambush", as before
+  House Teams!"); "Storm U14" and "Storm/LIFT" (MetroWest Storm's since 2026-12-28: the first by the owner's word, the second as
+  LIFT Field Hockey of Milwaukee says at https://www.liftfh.org/winterescape); and "Ambush", as before
   (Charlotte Ambush's 2026-27 schedule sends its U12s to the Sunshine Showcase).
 
 Profiles added with their quotes: DELTA (Middlebury, Conn.), Long Island (Long Island, N.Y.; no page gives a town),
@@ -832,6 +832,9 @@ Read 2026-12-22 for DESIGN §68.
   | 2026 Winter Bash | `h2026112811100309764bc96d847d649` | Hampton, N.H., Dec 12-13, 2026; indoor |
 
   Limelight lists a team once for each day it entered: RAM and Stateline are two rows each, one team on the club's page.
+- **Two of December 27, 2026**, read 2026-12-28 for DESIGN §76.11: Howard County's Resolution Rumble (`h20261215130524581ae7123c9584b4d`, Ellicott City,
+  Md.; indoor) and Performance Sport Events' Santa Jam (`h20261202183243513f47c8431098145`, Hampton, N.H.). The Santa Jam's page at
+  performancesportevents.com says what TourneyMachine does not: its U-14 and "Open U16/U19" are 7v7 (6 and a goalkeeper), in an indoor arena.
 - **The 2026 Pumpkin Classic**, read 2026-12-25 for DESIGN §76.10 (`h2026100813410259581a7cd7bcffd4a`, Northfield, Ill., Oct 25, 2026): one
   TourneyMachine division holds its U-14, U-12 and U-10, told apart by the first word of a pool's name, and "Texas Pride Red" is a team of
   each. The capture splits it (`splitByPool`) and keeps U-14. The host's page, windycityfieldhockey.com/page/tournaments, has the format.

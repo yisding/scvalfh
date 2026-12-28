@@ -543,6 +543,36 @@
       ]
     },
     {
+      "slug": "billerica",
+      "name": "Billerica Youth Field Hockey",
+      "state": "MA",
+      "match": [
+        "billerica"
+      ],
+      "note": "Its tournament teams are Billerica Blaze (the owner, 2026-12-28, and its own site).",
+      "region": "Billerica, Mass.",
+      "website": "https://www.billericafieldhockey.com/",
+      "description": "Youth club with Classic and Elite teams in a league, and Blaze teams that play tournaments in Massachusetts and New Hampshire.",
+      "evidence": [
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "we proudly expand to eight Classic teams, two Elite teams, and three Blaze Tournament Teams for 2026–2027!"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "we’re proud to continue competing in the Baystate Field Hockey League"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/",
+          "quote": "advocate for the development of a Billerica High School field hockey program"
+        },
+        {
+          "url": "https://www.billericafieldhockey.com/new-page",
+          "quote": "Blaze teams will practice twice a month on Sunday evenings at Tyngsborough Sports Center and compete in approximately 3–5 tournaments throughout Massachusetts and New Hampshire during the season."
+        }
+      ]
+    },
+    {
       "slug": "bison",
       "name": "Bison Field Hockey Club",
       "state": "PA",
@@ -1064,7 +1094,7 @@
       "match": [
         "cfhc"
       ],
-      "note": "Seen only at the 2025 National Indoor Festival (\"CFHC U14\", \"CFHC U16\", \"CFHC U19\"). Read as Cleveland Field Hockey Club, which calls itself CFHC, entered USA Field Hockey's 2021 qualifiers as \"CFHC U16 Kilimanjaro\" and reports a U-19 gold at the National Indoor Festival; Centercourt (N.J.) enters under its own name.",
+      "note": "Cleveland Field Hockey Club, which calls itself CFHC and its teams Storm: \"CFHC\" and an age at the 2024 and 2025 National Indoor Festivals, \"STORM\" and an age at the 2026 one (the owner, 2026-12-28), \"Storm\" at Brighton's 2024-25 qualifier. It entered USA Field Hockey's 2021 qualifiers as \"CFHC U16 Kilimanjaro\". Centercourt (N.J.) enters under its own name.",
       "region": "Cleveland, Ohio",
       "website": "https://www.clevelandfieldhockey.org/",
       "evidence": [
@@ -1079,6 +1109,14 @@
         {
           "url": "https://www.clevelandfieldhockey.org/",
           "quote": "Storm wins U19 Gold Medal at National Indoor Festival!"
+        },
+        {
+          "url": "https://www.clevelandfieldhockey.org/Default.aspx?tabid=598655",
+          "quote": "Cleveland Field Hockey Club STORM is a club dedicated to connecting high school players with colleges"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/news/2024/october/15/2024-25-u-19-girls-nitq-site-assignments",
+          "quote": "Cleveland Field Hockey"
         }
       ]
     },
@@ -3683,9 +3721,10 @@
       "name": "MetroWest Storm",
       "state": "MA",
       "match": [
-        "metrowest storm"
+        "metrowest storm",
+        "storm/lift"
       ],
-      "note": "Seen only at the 2024 Arctic Bash (\"Metrowest Storm U16\"). No page says whether a bare \"Storm\" is its.",
+      "note": "\"Metrowest Storm U16\" at the 2024 Arctic Bash; \"Storm\" and an age at the 2026 Northeast Regional Cup and Santa Jam and the 2027 Winter Escape, and \"Storm\" at the 2024, 2025 and 2026 ones (the owner, 2026-12-28). \"Storm/LIFT\" at the 2027 one is its team with LIFT Field Hockey of Milwaukee, as LIFT's page says.",
       "region": "Medway, Mass.",
       "website": "https://www.sluggers-academy.com/page/show/6500464-metrowest-storm-field-hockey-club",
       "description": "Massachusetts club of Sluggers Academy, founded in 2018, with several teams in each age group from 10U to 19U.",
@@ -3705,6 +3744,10 @@
         {
           "url": "https://www.sluggers-academy.com/page/show/6500464-metrowest-storm-field-hockey-club",
           "quote": "we've grown to have multiple teams in each age category ranging from 10U-19U!"
+        },
+        {
+          "url": "https://www.liftfh.org/winterescape",
+          "quote": "We will combine with Metrowest Storm at the Winter Escape Showcase to form a full field team."
         }
       ]
     },
@@ -7361,7 +7404,13 @@
         "winter-escape-2025",
         "winter-escape-2024"
       ],
-      "note": "No page says whose: Cleveland is the club one team short at Brighton’s 2025 U-16 qualifier, but nothing says it names a team Storm, and ST Storm (N.Y.) writes its name out. Winter Escape 2024: the same."
+      "clubAt": {
+        "nitq-brighton-2025": "cfhc",
+        "winter-escape-2024": "metrowest-storm",
+        "winter-escape-2025": "metrowest-storm",
+        "winter-escape-2026": "metrowest-storm"
+      },
+      "note": "Winter Escape 2024, 2025 and 2026: MetroWest Storm's, the owner's word (2026-12-28; 2026's from the club's own Instagram post). Brighton's 2024-25 qualifier: Cleveland Field Hockey Club's, which calls its teams Storm; USA Field Hockey assigned it one team there, and no other team there is without a club."
     },
     {
       "name": "Surge Orange",
@@ -7479,19 +7528,19 @@
     },
     {
       "name": "STORM U16",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-16: as \"Storm\"; no page says whose."
+      "note": "NIF 2026 U-16: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "STORM U19",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-19: as \"STORM U16\"."
+      "note": "NIF 2026 U-19: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "Rebels U16",
@@ -7581,9 +7630,10 @@
       "name": "STYX Green",
       "club": "maine-styx",
       "events": [
-        "winter-escape-2025"
+        "winter-escape-2025",
+        "santa-jam-2026"
       ],
-      "note": "Winter Escape 2025: as \"STYX 16\"."
+      "note": "Winter Escape 2025: as \"STYX 16\". Santa Jam 2026 U-14 (7v7, New England), beside \"STYX White\": the same."
     },
     {
       "name": "STYX White",
@@ -7592,9 +7642,10 @@
         "winter-escape-2025",
         "winter-escape-2024",
         "shooting-star-jamboree-2024",
-        "new-england-college-classic-2026"
+        "new-england-college-classic-2026",
+        "santa-jam-2026"
       ],
-      "note": "Winter Escape 2025: as \"STYX 16\". The Winter Escape and Shooting Star Jamboree of 2024 and the New England College Classic of 2026: the same."
+      "note": "Winter Escape 2025: as \"STYX 16\". The Winter Escape and Shooting Star Jamboree of 2024 and the New England College Classic of 2026: the same. Santa Jam 2026 U-14 (7v7): the same."
     },
     {
       "name": "NFHCA House Team 1",
@@ -7704,11 +7755,11 @@
     },
     {
       "name": "STORM U14",
-      "club": null,
+      "club": "cfhc",
       "events": [
         "nif-2026"
       ],
-      "note": "NIF 2026 U-14: as \"STORM U16\"."
+      "note": "NIF 2026 U-14: Cleveland Field Hockey Club's, the owner's word (2026-12-28), from an Instagram post; the club calls its teams Storm."
     },
     {
       "name": "SC Elite",
@@ -8301,20 +8352,21 @@
     },
     {
       "name": "Storm U14",
-      "club": null,
+      "club": "metrowest-storm",
       "events": [
-        "regional-cup-northeast-2026"
+        "regional-cup-northeast-2026",
+        "santa-jam-2026"
       ],
-      "note": "Northeast Regional Cup 2026 U-14: as \"Storm\"; no page says whose."
+      "note": "Northeast Regional Cup and Santa Jam 2026 U-14 (both 7v7): MetroWest Storm's, the owner's word (2026-12-28), from the club's own Instagram posts of both."
     },
     {
       "name": "Storm U19",
-      "club": null,
+      "club": "metrowest-storm",
       "events": [
         "new-england-college-classic-2026",
         "regional-cup-northeast-2026"
       ],
-      "note": "New England College Classic and Northeast Regional Cup 2026 U-19: as \"Storm\"; MetroWest Storm (Mass.) and ST Storm (N.Y.) are both near, and no page says whose."
+      "note": "Northeast Regional Cup 2026 U-19: MetroWest Storm was there, the owner's word (2026-12-28), from the club's own Instagram post. New England College Classic 2026 U-19: taken to be the same, no page saying so: the same name at the same organizer's event two months before, in Epping, N.H."
     },
     {
       "name": "Stampede U16",
@@ -8421,6 +8473,62 @@
         "winter-escape-2024"
       ],
       "note": "Winter Escape 2024: as \"NFHCA House Team 1*\"."
+    },
+    {
+      "name": "STYX - HS",
+      "club": "maine-styx",
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): as \"STYX White\" and \"STYX Green\", which played U-14 there; HS is its high school team."
+    },
+    {
+      "name": "Eagles U14",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): no page we read says whose."
+    },
+    {
+      "name": "Eagles House Team",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): as \"Eagles U14\"."
+    },
+    {
+      "name": "Londonderry",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): seen at no other event here, and no page we read says whose."
+    },
+    {
+      "name": "Londonderry Blue",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 U-14 (7v7): as \"Londonderry\"."
+    },
+    {
+      "name": "Exeter High School",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): a school’s team, not a club’s."
+    },
+    {
+      "name": "Elves w/ Sticks",
+      "club": null,
+      "events": [
+        "santa-jam-2026"
+      ],
+      "note": "Santa Jam 2026 Open U16/U19 (7v7): no page we read says whose."
     }
   ],
   "events": {
@@ -8934,6 +9042,7 @@
         "long-island",
         "louisville-magic",
         "maine-styx",
+        "metrowest-storm",
         "mid-jersey-knights",
         "myto",
         "new-england-stars",
@@ -8997,11 +9106,7 @@
         },
         {
           "name": "Storm U14",
-          "club": null
-        },
-        {
-          "name": "Storm/LIFT",
-          "club": null
+          "club": "metrowest-storm"
         },
         {
           "name": "YOLO TEAM 1",

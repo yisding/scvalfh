@@ -71,7 +71,10 @@ function score(): number {
         : `${played} played: winner ${(r.hit * 100).toFixed(1)}% of ${r.decisive}, margin RMSE ${r.rmse.toFixed(3)}, odds log loss ${r.odds!.logLoss.toFixed(3)} (coin flip ${r.odds!.coinLoss.toFixed(3)})`;
     console.log(`${label.padEnd(30)} ${String(frozen).padStart(4)} frozen, ${did}`);
   };
-  for (const s of scored) line(s.event, s.frozen, s.played, s.results);
+  for (const s of scored) {
+    line(s.event, s.frozen, s.played, s.results);
+    if (s.missing.length > 0) console.log(`  not in the results, so not scored: ${s.missing.join(', ')} (renamed? RENAMED_TEAMS in src/ingest/club-rating/forecast-log.ts)`);
+  }
   const sum = (of: (s: (typeof scored)[number]) => number) => scored.reduce((n, s) => n + of(s), 0);
   if (scored.length !== 1) line('all', sum((s) => s.frozen), sum((s) => s.played), scored.flatMap((s) => s.results));
   return 0;
@@ -104,7 +107,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     const scheduled = upcoming.tournamentId ? await tmSchedule(upcoming, async (url) => (await http.text(url)).body) : readScheduledGames(upcoming.event);
     const priors = scheduled.length === 0 ? null : seasonPriors(held, resolver, scheduled[0]!.season);
     const { log, added } = freeze({ event: id, log: logs.get(id) ?? null, scheduled, held, priors: priors ?? undefined, resolver, today, days });
-    const untied = [...new Set(scheduled.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t).club === null);
+    const untied = [...new Set(scheduled.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t, id).club === null);
     console.log(`${id}: ${scheduled.length} games to play with both teams named, ${added} frozen now${untied.length > 0 ? `; no club for ${untied.join(', ')}` : ''}`);
     if (added === 0 || args['dry-run']) continue;
     mkdirSync(path.join(REPO_ROOT, FORECAST_DIR), { recursive: true });

@@ -5,7 +5,7 @@
  * - **A live edition**: the event's own resolution (src/domain/tournaments/event-clubs.ts), curated clubs only. A team
  *   no curated club claims takes an automatic club there, and belongs to no national club.
  * - **An archived edition**: the club the team's own file ties it to by hand, one of this site's clubs (`club`, or
- *   `joint`, §44.1, §51.3), in any division; else the registry's one rule with no event (`tieTeam`), in a division the
+ *   `joint`, §44.1, §51.3), in any division; else the registry's one rule (`tieArchivedTeam`), in a division the
  *   national club rating reads (src/domain/club-rating/rated-events.ts `isRatedArchiveDivision`), where every team name
  *   has been tied or listed by hand (§52.1), and in the U8 to U12 ones, which the rating leaves out but a club's page does
  *   not. A team of any other division (boys, adults) stays untied: 'Wolves U21' is not the Washington Wolves'.
@@ -18,7 +18,7 @@
 
 import type { FestivalClub } from '../tournaments/event-clubs';
 import type { LiveEdition } from '../tournaments/event-keys';
-import { rootClub, tieTeam } from '../tournaments/national-club-registry';
+import { rootClub, tieArchivedTeam } from '../tournaments/national-club-registry';
 import type { NationalClub, NationalClubsFile } from '../tournaments/national-clubs-schema';
 import type { PastDivision, PastEdition } from '../tournaments/past-results-schema';
 import { isRatedArchiveDivision } from './rated-events';
@@ -60,7 +60,7 @@ function ruledTies(file: NationalClubsFile, editions: readonly PastEdition[]): N
     for (const division of edition.divisions) {
       if (!isRatedArchiveDivision(edition.id, division.name) && !isYoungDivision(division.name)) continue;
       for (const t of division.teams) {
-        const club = tieTeam(file, t.name).club;
+        const club = tieArchivedTeam(file, t.name, edition.id).club;
         if (club !== null) out.push({ club, team: { kind: 'archive', edition, division, teamKey: t.key } });
       }
     }

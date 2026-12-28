@@ -88,6 +88,14 @@ describe('which club a team is', () => {
     expect(resolver.resolve('Mystery')).toEqual({ club: null, via: 'team', matched: null });
   });
 
+  it('ties a name at one event alone where the registry says so, and rates its games there as that club’s', () => {
+    const at = makeResolver({ ...identity, teams: [...identity.teams, { name: 'Gale', club: null, events: ['jam', 'cup'], clubAt: { jam: 'alpha' } }] });
+    expect([at.resolve('Gale', 'jam').club, at.resolve('Gale', 'cup').club, at.resolve('Gale').club]).toEqual(['alpha', null, null]);
+    const fit = fitSeason([game('jam', 'Gale', 'Bravo', 2, 0), game('cup', 'Gale', 'Bravo', 0, 2)], at);
+    const alpha = fit.u16.clubs.get('alpha')!;
+    expect([alpha.games, alpha.sides.map((s) => [s.event, s.teams])]).toEqual([1, [['jam', ['Gale']]]]);
+  });
+
   it('gives a member of a joint squad ranked together to the squad', () => {
     expect(resolver.resolve('RUSH')).toEqual({ club: 'rush-devils', via: 'prefix', matched: 'rush' });
     expect(resolver.resolve('VCRD').club).toBe('rush-devils');
@@ -386,6 +394,12 @@ describe('an open division’s team (§68.2): half its club’s U-16, half its U
     expect(alpha.showings).toEqual([{ event: 'a', surface: 'outdoor', teams: 1 }]);
     expect([club(fit, 'u19', 'alpha').games, club(fit, 'u19', 'alpha').openGames]).toEqual([0, 3]);
     expect(club(fit, 'u19', 'alpha').showings).toEqual([]);
+  });
+
+  it('counts its 7v7 games as open ones, and as no 7v7 games of either age group', () => {
+    const fit = fitSeason([game('jam', 'Alpha HS', 'Bravo', 2, 0, 'small', 'open'), open('Alpha', 'Charlie', 1, 0), game('jam', 'Alpha', 'Bravo', 1, 0, 'small', 'u14')], resolver);
+    for (const age of ['u16', 'u19'] as const) expect(club(fit, age, 'alpha'), age).toMatchObject({ games: 0, openGames: 2, smallGames: 0 });
+    expect(fit.u14.clubs.get('alpha')).toMatchObject({ games: 0, openGames: 0, smallGames: 1 });
   });
 
   it('is in no age group’s fit when no club claims it, though its opponents are rated from the game', () => {

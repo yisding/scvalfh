@@ -61,7 +61,7 @@ export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideK
 const sidesRead = new WeakMap<Resolver, WeakMap<RatedGame, Map<string, SideKey>>>();
 
 function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
-  const club = resolver.resolve(team).club;
+  const club = resolver.resolve(team, game.event).club;
   const { age } = game;
   const kind = kindOf(game.role);
   const name = `${kind === null ? '' : `${kind}:`}${team.trim().toLowerCase()}`;
@@ -94,7 +94,7 @@ export function elevens(games: readonly RatedGame[], resolver: Resolver): Set<st
   for (const g of games) {
     if (g.role !== 'showcase') continue;
     for (const team of g.teams) {
-      const { club } = resolver.resolve(team);
+      const { club } = resolver.resolve(team, g.event);
       if (club !== null) out.add(elevenKey(g.event, g.age, club));
     }
   }
