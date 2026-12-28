@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-28T00:33:00.183Z",
+      "fetchedAt": "2026-12-28T03:23:10.399Z",
       "fields": [
         {
           "id": "field-1",
@@ -8285,7 +8285,10 @@
           },
           "number": "B12",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "Horizon Fierce",
@@ -8306,7 +8309,7 @@
           ],
           "start": "2026-12-27T19:00:00",
           "startUtc": "2026-12-28T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8320,7 +8323,10 @@
           },
           "number": "B7",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            3
+          ],
           "sides": [
             {
               "label": "UPRISE U16 Gold",
@@ -8341,7 +8347,7 @@
           ],
           "start": "2026-12-27T19:00:00",
           "startUtc": "2026-12-28T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -8355,7 +8361,10 @@
           },
           "number": "B12",
           "poolId": null,
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "sides": [
             {
               "label": "PPA 1",
@@ -8376,7 +8385,7 @@
           ],
           "start": "2026-12-27T19:00:00",
           "startUtc": "2026-12-28T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -8390,7 +8399,10 @@
           },
           "number": "B7",
           "poolId": null,
-          "score": null,
+          "score": [
+            6,
+            1
+          ],
           "sides": [
             {
               "label": "WC EAGLES U19 G",
@@ -8411,7 +8423,7 @@
           ],
           "start": "2026-12-27T19:00:00",
           "startUtc": "2026-12-28T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8425,7 +8437,10 @@
           },
           "number": "B8",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "Viper red",
@@ -8446,7 +8461,7 @@
           ],
           "start": "2026-12-27T19:30:00",
           "startUtc": "2026-12-28T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -8460,7 +8475,10 @@
           },
           "number": "B9",
           "poolId": null,
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Pa Revs Coral",
@@ -8481,7 +8499,7 @@
           ],
           "start": "2026-12-27T19:30:00",
           "startUtc": "2026-12-28T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -8495,7 +8513,10 @@
           },
           "number": "B8",
           "poolId": null,
-          "score": null,
+          "score": [
+            0,
+            7
+          ],
           "sides": [
             {
               "label": "Uprise U19 Purple",
@@ -8516,7 +8537,7 @@
           ],
           "start": "2026-12-27T19:30:00",
           "startUtc": "2026-12-28T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -8530,7 +8551,10 @@
           },
           "number": "B9",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "Pa Revs Quartz",
@@ -8551,10 +8575,10 @@
           ],
           "start": "2026-12-27T19:30:00",
           "startUtc": "2026-12-28T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         }
       ],
-      "sourceVersion": "v6_12/28/2026 12:28:01 AM",
+      "sourceVersion": "v6_12/28/2026 1:36:37 AM",
       "teams": [
         {
           "divisionKey": 1,
