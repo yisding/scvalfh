@@ -20,6 +20,7 @@ import { timeOfDay } from '../../../core/dates';
 import { EN_DASH, MINUS } from '../../../core/words';
 import { isOfficialContestId } from '../../../domain/games/game-id';
 import { type ScoreView, renderScore } from '../../../domain/games/score';
+import { isOfficialJvContestId } from '../../../domain/levels/jv-official';
 import type { Game, Outcome } from '../../../model/game';
 import type { TeamSlug } from '../../../model/ids';
 import { scoreGlyph, scoreSentence } from '../../words/score-sentence';
@@ -131,14 +132,23 @@ export interface GameDisplay {
   sentence: string;
 }
 
-const UNREPORTED_NOTE = 'We will update when MaxPreps posts it.';
-
-const OFFICIAL_ONLY_NOTE = 'On the league’s schedule for this day; no source has listed the game or a score.';
+/**
+ * The note on a game whose day has passed with no score, true of the source that lists the game: a promise names only a
+ * source that has the game. One only the league's schedule has (src/domain/results/fixture-games.ts,
+ * src/domain/levels/jv-official.ts) is listed nowhere else; one recorded from another official source with no score (the
+ * fixture ledger’s listings, src/domain/corrections/) says what is known in its own note.
+ */
+function unreportedNote(game: Game): string {
+  if (isOfficialJvContestId(game.contestId) || (isOfficialContestId(game.contestId) && game.official)) {
+    return 'On the league’s schedule for this day; no source has listed the game or a score.';
+  }
+  return isOfficialContestId(game.contestId) ? 'No source has published the score.' : 'We will update when MaxPreps posts it.';
+}
 
 /** 'Bishop’s won (the owner’s report, Nov 15, 2026); no source has published the score yet.' */
 function reportedWinnerNote(game: Game, source: string): string {
   const side = game.home.result === 'W' ? game.home : game.away.result === 'W' ? game.away : null;
-  return side ? `${side.name} won (${source}); no source has published the score yet.` : UNREPORTED_NOTE;
+  return side ? `${side.name} won (${source}); no source has published the score yet.` : unreportedNote(game);
 }
 
 const SOURCE_MARKS: Partial<Record<Game['provenance']['scores'], SourceMark>> = {
@@ -258,13 +268,9 @@ export function describeGame(game: Game, perspective?: Perspective | null): Game
         kind: 'unreported',
         statusLabel: 'SCORE NOT REPORTED',
         statusTone: 'ink-3',
-        // A game only the league's schedule has (src/domain/results/fixture-games.ts): no source has listed it at all.
-        // or one recorded from another official source with no score (the fixture ledger’s listings,
-        // src/domain/corrections/), whose own note says what is known. A winner a source names with no score (the
-        // fixture ledger’s result, src/domain/corrections/, `goals` null): who won, and from where.
-        note: game.provenance.reportedWinner
-          ? reportedWinnerNote(game, game.provenance.reportedWinner.source)
-          : !isOfficialContestId(game.contestId) ? UNREPORTED_NOTE : game.official ? OFFICIAL_ONLY_NOTE : 'No source has published the score.',
+        // A winner a source names with no score (the fixture ledger’s result, src/domain/corrections/, `goals` null): who
+        // won, and from where.
+        note: game.provenance.reportedWinner ? reportedWinnerNote(game, game.provenance.reportedWinner.source) : unreportedNote(game),
         showScores: true, // two en dashes, never two zeroes
         home: sideView(game.home.name, game.home.slug, null, 'level', 'pending'),
         away: sideView(game.away.name, game.away.slug, null, 'level', 'pending'),

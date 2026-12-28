@@ -18,7 +18,10 @@ import {
   getJvVarsityGame,
   jvGameHref,
 } from '../../../../src/store/levels/jv';
+import { mergeJvOfficial } from '../../../../src/domain/levels/jv-official';
 import { jvVarsityTwins } from '../../../../src/domain/levels/jv-standings';
+import { JV } from '../../../../src/site/features/levels/jv';
+import { describeGame } from '../../../../src/site/shared/games/describe-game';
 import { regionOf } from '../../../../src/catalog/leagues/leagues';
 import { TEAMS, getTeamBySlug } from '../../../../src/catalog/teams/teams';
 import { game as makeGame } from '../../../support/game-builder';
@@ -81,6 +84,18 @@ describe('the JV game page model', () => {
     expect(model.away.outcome).toBe('L');
     expect(model.home.sub).toMatch(/^\d+-\d+(-\d+)? JV$/);
     expect(model.recordsCaption).toMatch(/after this game$/);
+  });
+
+  it('says once that only the league’s schedule has a game: in the page’s notes before its day, with the status after it', () => {
+    const slot = {
+      fixtureId: 'de-anza:2027-01-06:homestead@los-altos',
+      division: 'de-anza', source: 'scval-pdf', homeSlug: 'los-altos', awaySlug: 'homestead', dateKey: '2027-01-06', time: '17:30',
+    } as const;
+    const listed = (today: string) => mergeJvOfficial({ games: [], slots: [slot], today, fetchedAt: `${today}T20:00:00.000Z` }).games[0];
+    const ahead = listed('2027-01-05');
+    expect([JV.gamePage.notes(ahead, null), describeGame(ahead).note]).toEqual([['Listed from the league’s own JV schedule; no source lists this game yet.'], null]);
+    const past = listed('2027-01-07');
+    expect([JV.gamePage.notes(past, null), describeGame(past).note]).toEqual([[], 'On the league’s schedule for this day; no source has listed the game or a score.']);
   });
 
   it('lists the two teams’ JV meetings as the series, this game among them', () => {

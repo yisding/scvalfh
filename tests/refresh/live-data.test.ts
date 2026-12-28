@@ -10,6 +10,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { localDateKey } from '../../src/core/dates';
 import { isPlaceholderName, isPlaceholderRow } from '../../src/domain/names/placeholder-name';
 import type { SportId } from '../../src/catalog/sports/current';
 import type { Game } from '../../src/model/game';
@@ -201,11 +202,12 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     const withoutJv = new Set(fixtures.filter((f) => !f.jv).map((f) => f.id));
     for (const id of merge.added) expect(withoutJv.has(m.jvOfficial.officialJvFixtureId(id) ?? ''), id).toBe(false);
     for (const slot of merge.claims.values()) expect(withoutJv.has(slot.fixtureId), slot.fixtureId).toBe(false);
-    // A game listed from the schedule is a league game still to be played, with no score.
+    // A game listed from the schedule is a league game with no score: still to be played, or its day passed unreported.
+    const today = localDateKey(m.jv.getJvFetchedAt());
     const added = m.jv.getJvGames().filter((g) => m.jvOfficial.isOfficialJvContestId(g.contestId));
     expect(added).toHaveLength(merge.added.length);
     for (const g of added) {
-      expect(g.status, g.contestId).toBe('scheduled');
+      expect(g.status, g.contestId).toBe(g.dateKey < today ? 'score-pending' : 'scheduled');
       expect([g.home.score, g.away.score], g.contestId).toEqual([null, null]);
       expect(g.countsFor, g.contestId).toBe(g.leagueDivision);
       expect(m.jv.getJvClassification(g.contestId), g.contestId).toMatchObject({ kind: 'league', via: 'official-fixture' });

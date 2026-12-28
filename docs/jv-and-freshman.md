@@ -113,9 +113,10 @@ league's schedule document sets the JV round itself, each official fixture carri
 (`OfficialFixture.jv`, `jv` on a bundle fixture, `Game.official.jv` on the varsity game the fixture matched),
 and `src/domain/levels/jv-official.ts` (`mergeJvOfficial`, the fourth JV layer, after the school sites) makes every slot
 a JV game: MaxPreps' own row where one exists for the two schools within three days of the slot's date (or,
-with the same host, on any other day: the game moved), and otherwise a scheduled game with the schedule's
-date, time and host and no score, contest id `official-jv:<fixture id>`, tagged **SCHED** in every list and
-classified a league game without a varsity counterpart. It is gone the day MaxPreps lists the game. A
+with the same host, on any other day: the game moved), and otherwise a game with the schedule's date, time and
+host and no score, contest id `official-jv:<fixture id>`, tagged **SCHED** in every list and classified a league
+game without a varsity counterpart. Before its day it is scheduled; after it, "score not reported", as a varsity
+fixture no source lists is. It is gone the day MaxPreps lists the game. A
 MaxPreps JV game on the slot's date with its time still TBA takes the schedule's time. A JV game on the day the
 fixture's varsity game is played (`JvSlot.playedOn`) is as near as one on the slot's own date, whatever that day is:
 Lynbrook at Saratoga, volleyball, was played at both levels on Aug 31, before El Camino's first JV slot, so it is the

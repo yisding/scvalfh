@@ -19,7 +19,8 @@
  *      another day, and nothing is added (so a rescheduled game is never listed twice): with the slot's host,
  *      or with the other host when that host's own slots of the pair are already claimed. A meeting outside
  *      the window (a December tournament) is never a slot's game;
- *   3. otherwise the slot is added as a scheduled JV game: the schedule's date, time and host, no score,
+ *   3. otherwise the slot is added as a JV game: the schedule's date, time and host, no score, 'scheduled' until its
+ *      day has passed and 'score-pending' after it (as src/domain/results/fixture-games.ts lists a varsity fixture),
  *      contest id `official-jv:<fixture id>`, `provenance.schedule` the league document. It is a league game
  *      by definition (src/domain/levels/jv-standings.ts classifies it without a varsity counterpart), and it disappears
  *      the day MaxPreps lists the game, which then carries the score.
@@ -130,7 +131,7 @@ function side(slug: TeamSlug): GameSide {
   return { teamId: team.id, slug, name: team.name, score: null, result: null };
 }
 
-function slotGame(slot: JvSlot, fetchedAt: string): Game {
+function slotGame(slot: JvSlot, today: string, fetchedAt: string): Game {
   // A slot with no time is listed at noon with the time TBA, as a MaxPreps row with no time is.
   const dateLocal = `${slot.dateKey}T${slot.time ?? '12:00'}:00`;
   return {
@@ -143,7 +144,7 @@ function slotGame(slot: JvSlot, fetchedAt: string): Game {
     home: side(slot.homeSlug),
     away: side(slot.awaySlug),
     site: 'home',
-    status: 'scheduled',
+    status: slot.dateKey < today ? 'score-pending' : 'scheduled',
     isLeague: true,
     leagueDivision: slot.division,
     contestTypes: { home: null, away: null },
@@ -164,6 +165,8 @@ function slotGame(slot: JvSlot, fetchedAt: string): Game {
 export function mergeJvOfficial(input: {
   games: readonly Game[];
   slots: readonly JvSlot[];
+  /** The JV file's day ('YYYY-MM-DD'). */
+  today: string;
   /** Stamped on an added game's provenance: the JV file's fetchedAt. */
   fetchedAt: string;
 }): JvOfficialMergeResult {
@@ -249,7 +252,7 @@ export function mergeJvOfficial(input: {
   }
 
   // Rule 3: what is left is listed from the schedule.
-  const added: Game[] = slots.filter((f) => !claimedSlots.has(f.fixtureId)).map((f) => slotGame(f, input.fetchedAt));
+  const added: Game[] = slots.filter((f) => !claimedSlots.has(f.fixtureId)).map((f) => slotGame(f, input.today, input.fetchedAt));
 
   const games = input.games.map((g) => {
     const time = timeOf.get(g.contestId);

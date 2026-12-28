@@ -112,6 +112,7 @@ const JV_SLOTS: readonly JvSlot[] = jvSlotsOf(getSnapshot().games, getOfficialFi
 const official: JvOfficialMergeResult = mergeJvOfficial({
   games: notJv.games,
   slots: JV_SLOTS,
+  today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
 });
 // The JV game of a varsity game no feed lists, where the source gives one (src/domain/levels/jv-added.ts).
