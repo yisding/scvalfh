@@ -117,10 +117,11 @@ function followSameAs(previous: readonly Player[], sameAs: readonly SameAs[], kn
 
 /**
  * A row can come under a career id its player never had: MaxPreps moves it to another of her careers, or a coach enters her
- * again. A previous player no draft answers for is then
+ * again. A previous player no draft answers for is then, of the drafts with no class year that contradicts hers (a list
+ * row with no grade joins whichever namesake is on the team),
  *   - the draft that holds one of her rows, word for word and naming her in full;
  *   - else the one draft the overlay's records about her followed her to (../overlay-join.ts). Those can read as a
- *     teammate's do, so it must have her name, no class year that contradicts hers, and no other claim on it.
+ *     teammate's do, so it must have her name, and no other claim on it.
  */
 function followRows(drafts: readonly Draft[], previous: readonly Player[], heirOf: Map<string, Draft>): void {
   const holders = new Map<string, Set<Draft>>();
@@ -131,18 +132,18 @@ function followRows(drafts: readonly Draft[], previous: readonly Player[], heirO
     ...new Set(p.stints.flatMap((s) => s.observations.filter(which).flatMap((o) => [...(holders.get(statementKey(s, o)) ?? [])]))),
   ];
   const namesHer = (o: Observation) => isRow(o) && o.name !== undefined && !isShortName(o.name);
-  const couldBeAbout = (d: Draft, p: Player) =>
-    d.spellings.some((a) => p.names.some((b) => nameKey(a) === nameKey(b))) && classGap(classYearsOfRows(d.stints), classYearsOfRows(p.stints)) <= MAX_CLASS_GAP;
+  const sameClass = (d: Draft, p: Player) => classGap(classYearsOfRows(d.stints), classYearsOfRows(p.stints)) <= MAX_CLASS_GAP;
+  const sameName = (d: Draft, p: Player) => d.spellings.some((a) => p.names.some((b) => nameKey(a) === nameKey(b)));
 
   const claims = new Map<Draft, Player[]>();
   for (const p of previous) {
     if (heirOf.has(p.id)) continue;
-    const [hers] = holding(p, namesHer).sort(bestClaim(p, []));
+    const [hers] = holding(p, namesHer).filter((d) => sameClass(d, p)).sort(bestClaim(p, []));
     if (hers) {
       heirOf.set(p.id, hers);
       continue;
     }
-    const about = holding(p, (o) => !isRow(o)).filter((d) => couldBeAbout(d, p));
+    const about = holding(p, (o) => !isRow(o)).filter((d) => sameName(d, p) && sameClass(d, p));
     if (about.length === 1) claims.set(about[0], [...(claims.get(about[0]) ?? []), p]);
   }
   const answering = new Set(heirOf.values());

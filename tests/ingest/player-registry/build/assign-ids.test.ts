@@ -176,6 +176,15 @@ describe('ids', () => {
       expect(namesakes).toHaveLength(3);
       expect(namesakes).toContainEqual(kept);
     });
+
+    it('never passes it to a namesake of another class who takes over a list row with no grade', () => {
+      const listed = row({ name: 'Ada Stone', observations: [{ src: 'school-roster', name: 'Ada Stone' }] });
+      const senior = build([entered('Ada Stone', 'c1', 'a1', 12, []), listed]);
+      expect(senior.players).toHaveLength(1);
+      const after = build([entered('Ada Stone', 'c9', 'a9', 9, []), listed], { previous: senior });
+      const freshman = after.players.find((p) => p.identifiers.some((i) => identifierKey(i) === 'mp:c9')) as Player;
+      expect([freshman.id, ...freshman.formerIds]).not.toContain(senior.players[0].id);
+    });
   });
 
   it('a first and last name swapped on the same row keep their id, and leave no second player', () => {
