@@ -281,6 +281,29 @@ describe('PCAL: partition-restart by the bucket-start chain', () => {
       expect(row(rows, s).tiebreak.shared, s).toBe(true);
     }
   });
+
+  it('a tie for 2nd: two teams level above the pair are walked as one, not in the order of their names', () => {
+    // Four level on 9 behind Stevenson. Head-to-head puts Carmel and Greenfield above Hollister and Monterey, and the
+    // upper two have not played Stevenson, so they stay level. Hollister took its one win among the four from Carmel,
+    // Monterey its own from Greenfield.
+    const rows = table(
+      finals([
+        ['hollister', 'carmel', 1, 0], ['carmel', 'hollister', 1, 0],
+        ['carmel', 'monterey', 1, 0], ['monterey', 'carmel', 0, 1],
+        ['greenfield', 'hollister', 1, 0], ['hollister', 'greenfield', 0, 1],
+        ['monterey', 'greenfield', 1, 0], ['greenfield', 'monterey', 1, 0],
+        ['hollister', 'salinas', 1, 0], ['hollister', 'santa-catalina', 1, 0],
+        ['monterey', 'salinas', 1, 0], ['monterey', 'santa-catalina', 1, 0],
+        ['stevenson', 'hollister', 1, 0], ['stevenson', 'monterey', 1, 0],
+        ['stevenson', 'salinas', 1, 0], ['stevenson', 'santa-catalina', 1, 0],
+      ]),
+      'pcal',
+    );
+    for (const s of ['carmel', 'greenfield', 'hollister', 'monterey']) expect(row(rows, s).computed.pts, s).toBe(9);
+    expect(places(rows, ['stevenson', 'carmel', 'greenfield', 'hollister', 'monterey'])).toEqual([1, 2, 2, 4, 4]);
+    expect(row(rows, 'hollister').tiebreak).toMatchObject({ resolvedBy: 'ccs-points', shared: true });
+    expect(row(rows, 'hollister').tiebreak.note).toMatch(/fared differently against teams that are themselves tied/);
+  });
 });
 
 // ---------------------------------------------------------------- BVAL (seed-one-restart)

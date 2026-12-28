@@ -12,7 +12,7 @@ import type { TeamId } from '../../model/ids';
 import type { Standing, TiebreakStage } from '../../model/standings';
 import { divisionGames, perspective } from './records';
 import type { DivisionCtx } from './tiebreak';
-import { HALT, allEqual, nameOf, slugOfId, stageKeys } from './tiebreak';
+import { allEqual, byName, isStop, leaveLevel, slugOfId, stageKeys } from './tiebreak';
 
 /**
  * How MCAL's last tournament place was settled, as `lastSpotSeed` decided it: one team swept the other 2-0, or a
@@ -33,9 +33,6 @@ interface SeedCtx extends DivisionCtx {
   fifth: { id: TeamId; group: TeamId[] } | null;
 }
 
-const byName = (ids: readonly TeamId[]): TeamId[] =>
-  [...ids].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
-
 /**
  * Bring the first team (or a shared first cluster) out of `group` with `chain`. `narrow` decides among several teams
  * level on the deciding stage's best key.
@@ -48,15 +45,11 @@ function pickFirst(
   narrow: (best: TeamId[]) => TeamId[],
 ): { cluster: TeamId[]; terminal: boolean } {
   for (const stage of chain) {
-    if (UNCOMPUTABLE_STAGES.has(stage)) {
-      for (const id of group) ctx.resolvedBy.set(id, stage);
-      return { cluster: byName(group), terminal: true };
-    }
+    if (UNCOMPUTABLE_STAGES.has(stage)) return { cluster: leaveLevel(group, stage, null, ctx), terminal: true };
     const keys = stageKeys(stage, group, above, ctx.below, ctx);
-    if (keys === HALT) {
+    if (isStop(keys)) {
       const terminal = chain.find((st) => UNCOMPUTABLE_STAGES.has(st)) ?? 'coin-flip';
-      for (const id of group) ctx.resolvedBy.set(id, terminal);
-      return { cluster: byName(group), terminal: true };
+      return { cluster: leaveLevel(group, terminal, keys, ctx), terminal: true };
     }
     if (keys === null) continue;
     const values = group.map((id) => keys.get(id) as number);
@@ -77,8 +70,9 @@ function pickFirst(
  *
  * `narrowing` is set when `group` is the subgroup a stage left level at its best key while seeding one team out of a
  * larger tie: the chain then runs among the subgroup only ("The above criteria will be used to break the tie, seeding
- * one team"). MCAL's last-place rules (the three-way 5-7 draw and the play-in) apply to teams tied ON POINTS for those
- * places, never to such a remainder.
+ * one team"), and only its first cluster is returned, for the rest of the larger tie starts again without it. MCAL's
+ * last-place rules (the three-way 5-7 draw and the play-in) apply to teams tied ON POINTS for those places, never to
+ * such a remainder.
  */
 export function seedOne(
   group: readonly TeamId[],
@@ -96,9 +90,9 @@ export function seedOne(
   }
   const chain = tiebreakChainFor(ctx.division, ctx.bucketStart);
   const head = pickFirst(group, chain, above, ctx, (best) => seedOne(best, place, above, ctx, true)[0]);
-  if (head.terminal) return [head.cluster];
+  if (head.terminal || narrowing) return [head.cluster];
   const rest = group.filter((id) => !head.cluster.includes(id));
-  return [head.cluster, ...seedOne(rest, place + head.cluster.length, [...above, ...head.cluster], ctx, narrowing)];
+  return [head.cluster, ...seedOne(rest, place + head.cluster.length, [...above, ...head.cluster], ctx)];
 }
 
 /** MCAL Tie-Breaking Criteria for the play-in pair: criteria 1-2, then draw numbers. */

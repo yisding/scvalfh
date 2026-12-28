@@ -36,8 +36,8 @@ import { playoffStatusFor } from './ladder';
 import { accumulate, divisionGames, emptyTally, toComputed } from './records';
 import type { Tally } from './records';
 import { seedOne } from './seed-one';
-import { nameOf, resolveGroup, settledBeforeWalk } from './tiebreak';
-import type { DivisionCtx } from './tiebreak';
+import { HALT, nameOf, resolveGroup, settledBeforeWalk } from './tiebreak';
+import type { DivisionCtx, Stop } from './tiebreak';
 
 /*
  * SCVAL (SCVAL Field Hockey By-Laws 2026-27) is the reference and is golden-gated byte for byte:
@@ -142,7 +142,7 @@ function computeDivision(
     resolvedBy,
     placedBelowOf: (i) => resolved.slice(i + 1).flatMap((r) => r ?? []),
     levelWith: new Map(),
-    halted: new Set(),
+    stopped: new Map(),
   };
 
   const resolveBucket = (i: number): void => {
@@ -202,7 +202,7 @@ function computeDivision(
     const stage = resolvedBy.get(entry.id) ?? 'points';
     const tiebreak: TiebreakInfo = {
       resolvedBy: stage,
-      note: tiebreakNote(team, record, stage, entry.cluster, rules, ctx.halted?.has(entry.id) ?? false),
+      note: tiebreakNote(team, record, stage, entry.cluster, rules, ctx.stopped?.get(entry.id) ?? null),
       tiedWith: shared ? entry.cluster.filter((id) => id !== entry.id) : [],
       shared,
     };
@@ -231,7 +231,7 @@ function tiebreakNote(
   stage: TiebreakStage,
   cluster: readonly TeamId[],
   rules: LeagueRules,
-  halted = false,
+  stop: Stop | null,
 ): string {
   const { citations, points } = rules;
   // A league ordered on its league record (rules.orderBy 'win-pct') has no points to name: its notes give
@@ -265,9 +265,12 @@ function tiebreakNote(
   if (stage === 'play-in') {
     return `${level}${tiedWith} for the last tournament place — ${citations.stages['play-in'] ?? ''}. We show them level.`;
   }
-  if (UNCOMPUTABLE_STAGES.has(stage) && halted) {
-    // The chain stopped on a meeting not yet played, not on its last step: say that, not "every criterion".
+  // A chain that stopped before its last step has not tried "every criterion": the note says what stopped it.
+  if (UNCOMPUTABLE_STAGES.has(stage) && stop === HALT) {
     return `${level}${tiedWith}; not separable yet, because the tied teams have not all played the opponents the next step compares them on. We show them level.`;
+  }
+  if (UNCOMPUTABLE_STAGES.has(stage) && stop !== null) {
+    return `${level}${tiedWith}; not separable, because they fared differently against teams that are themselves tied — ${citations.stages[stage] ?? ''}. We show them level.`;
   }
   if (UNCOMPUTABLE_STAGES.has(stage)) {
     return `${level}${tiedWith} and unresolved by every criterion — ${citations.stages[stage] ?? ''}. We show them level.`;
