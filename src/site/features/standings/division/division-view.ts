@@ -80,7 +80,7 @@ export interface DivisionView {
   missing: MissingRowView[];
   postponed: MissingRowView[];
   /**
-   * `On <League>’s official schedule for a date that has passed, with no counted result yet:`, or, for
+   * `Games on <League>’s official schedule, dated before today, with no counted result yet:`, or, for
    * a league with no schedule document, `Marked by MaxPreps as <SHORT> league games, dated before
    * today, with no counted result yet:`.
    */

@@ -123,7 +123,13 @@ describe('the "league added" upgrade (a v2 file written before the EAL existed)'
     expect(loaded.teams).toHaveLength(102);
     expect(loaded.season.sections.map((s) => s.id)).toEqual(['ccs', 'ncs', 'ns', 'ss', 'sds']);
     expect(loaded.leagueHealth.map((h) => h.leagueId)).toEqual(LEAGUES.map((l) => l.id));
-    expect(stableStringify(loaded.leagueHealth.slice(0, 4))).toBe(stableStringify(raw.leagueHealth));
+    // The file counts a De Anza game of Sep 9 as missing though it is now set for Oct 8, after the file was written: the
+    // load counts it by the day it is set for.
+    const health = structuredClone(raw.leagueHealth);
+    const deAnza = health[0].divisions.find((d) => d.divisionId === 'de-anza')!.official!;
+    expect(deAnza.missingPast).toBe(7);
+    deAnza.missingPast = 6;
+    expect(stableStringify(loaded.leagueHealth.slice(0, 4))).toBe(stableStringify(health));
     expect(loaded.leagueHealth[4]).toEqual({
       leagueId: 'eal',
       state: 'degraded',

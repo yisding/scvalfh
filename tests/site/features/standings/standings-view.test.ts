@@ -148,7 +148,7 @@ describe('missing official results and postponed rows', () => {
       '⚑ 2 official league results missing — listed below the table.',
     );
     expect(st.missingIntro).toBe(
-      'On Blossom Valley Athletic League’s official schedule for a date that has passed, with no counted result yet:',
+      'Games on Blossom Valley Athletic League’s official schedule, dated before today, with no counted result yet:',
     );
     const html = await renderLeague('bval');
     expect(html, 'src/site/features/standings/MissingResultsBanner.tsx link').toContain('href="#missing-santa-teresa"');

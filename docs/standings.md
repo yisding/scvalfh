@@ -44,7 +44,8 @@ or sport, and a postseason game never does. How a league game is recognized is a
 | `contest-type` | MaxPreps marks it a league game | SCVAL field hockey (the official schedule corroborates it), the EAL |
 | `membership` | both teams are in the division and it falls inside league play | every other league, where there is no schedule we can read |
 
-An official league game with no result is listed under the table as missing. It is never counted, and never shown as 0-0.
+An official league game with no result is listed under the table as missing once the day it is set for has passed (a moved
+game's new day, not the schedule's). It is never counted, and never shown as 0-0.
 
 ## The result of a game
 

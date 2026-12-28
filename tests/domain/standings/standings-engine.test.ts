@@ -965,6 +965,21 @@ describe('missingOfficialResults', () => {
     expect(missingOfficialResults([pending], [], 'santa-teresa', '2026-09-25')).toEqual([]);
   });
 
+  it('reads a moved game on the date it is now set for, not the official one', () => {
+    // Put off from Sep 24 to Oct 7: nothing is missing until it has been played.
+    const later = game({
+      home: 'del-mar', away: 'prospect', date: '2026-10-07', official: { scheduledDate: '2026-09-24' },
+    });
+    // Brought forward from Oct 9 to Sep 29, and nobody has reported it.
+    const earlier = game({
+      home: 'live-oak', away: 'westmont', date: '2026-09-29', status: 'score-pending', official: { scheduledDate: '2026-10-09' },
+    });
+    const on = (today: string) =>
+      missingOfficialResults([later, earlier], [], 'santa-teresa', today).map((r) => [r.homeSlug, r.dateKey]);
+    expect(on('2026-10-02')).toEqual([['live-oak', '2026-09-29']]);
+    expect(on('2026-10-08')).toEqual([['live-oak', '2026-09-29'], ['del-mar', '2026-10-07']]);
+  });
+
   it('is the same function for every league’s config (SCVAL included)', () => {
     expect(getLeague('scval').divisions.map((d) => missingOfficialResults([], [], d.id, '2026-12-01'))).toEqual([[], []]);
   });
