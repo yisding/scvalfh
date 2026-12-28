@@ -52,8 +52,8 @@ export interface LadderFacts {
   aqPlaces: number;
   /**
    * The one place that plays in: SCVAL and Mt. Hamilton 4, Santa Teresa 1. Null with no play-in (PCAL), and where the
-   * rung covers several places (the SCCAL tournament, 2nd and lower): every team on it plays, so no place in it is
-   * contested.
+   * rung covers several places (the SCCAL tournament): every team on it plays, so only a tie across its last place is
+   * contested, and the tied rows' own statuses show that.
    */
   playInPlace: number | null;
   /** The play-in's date as 'Oct 30', or null. */
@@ -198,6 +198,17 @@ export function buildDivisionProjection(
         `${listWords(playInRows.map((r) => r.team.name))} ${
           allAtPlace ? `are level at ${place}` : `are level across ${place}`
         }, so which of them plays in${when ? ` on${when}` : ''} is not settled — ${ladder.unresolved}.`,
+      );
+    }
+  }
+  if (ladder.playInPlace === null) {
+    // Level across the last of several play-in places: each row holds the play-in and what is below it (statuses run
+    // best first).
+    const across = rows.filter((r) => holds(r, 'play-in') && r.statuses.at(-1) !== 'play-in');
+    if (across.length > 1) {
+      notes.push(
+        `${listWords(across.map((r) => r.team.name))} are level across the last place that plays in, so which of them plays in ` +
+          `is not settled — ${ladder.unresolved}.`,
       );
     }
   }

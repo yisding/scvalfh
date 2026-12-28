@@ -52,7 +52,7 @@ function project(division: DivisionId, groups: readonly number[]): DivisionProje
   return m.view.buildDivisionProjection(division, m.names.divisionLabel(division), rows, m.view.ladderFactsFor(division));
 }
 
-describe('a play-in rung that covers several places: every team on it plays, so nothing waits on a tie', () => {
+describe('a play-in rung that covers several places: a tie inside it changes nobody’s game', () => {
   describe.each([
     ['basketball', 'sccal'],
     ['volleyball', 'sccal'],
@@ -70,6 +70,17 @@ describe('a play-in rung that covers several places: every team on it plays, so 
     it('leaves a tie inside the rung to the tied teams’ own note', () => {
       expect(project(division, division === 'psal-coastal' ? [2] : [1, 1, 2]).notes).toEqual([]);
     });
+  });
+
+  it.each([
+    ['sccal', [1, 1, 1, 1, 1, 2], 5, 'SCCAL Article XLV §K.2.b settles it by a coin toss or a drawing.'],
+    ['psal-coastal', [1, 2], 1, ''],
+  ] as const)('says a tie across its last place is not settled (volleyball %s)', async (division, groups, above, unresolved) => {
+    m = await loadSport('volleyball');
+    const p = project(division, groups);
+    const [one, other] = p.rows.slice(above).map((r) => r.team.name);
+    expect(p.notes).toHaveLength(1);
+    expect(p.notes[0]).toContain(`${one} and ${other} are level across the last place that plays in, so which of them plays in is not settled — ${unresolved}`);
   });
 });
 
