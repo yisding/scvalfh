@@ -78,6 +78,9 @@
     {
       "slug": "a-c-fha",
       "name": "A&C Field Hockey Academy",
+      "alsoNamed": [
+        "A&C FHA"
+      ],
       "state": "Canada",
       "match": [
         "a&c"
@@ -769,6 +772,9 @@
     {
       "slug": "brave",
       "name": "BRAVE Field Hockey Club",
+      "alsoNamed": [
+        "BRAVE FHC"
+      ],
       "aliases": [
         "brave-fhc"
       ],
@@ -1013,6 +1019,9 @@
     {
       "slug": "centercourt",
       "name": "Centercourt Field Hockey",
+      "alsoNamed": [
+        "Centercourt FHC"
+      ],
       "aliases": [
         "centercourt-field-hockey"
       ],
@@ -1440,6 +1449,9 @@
     {
       "slug": "d-city",
       "name": "D-City",
+      "alsoNamed": [
+        "D-City FHC"
+      ],
       "state": "CA",
       "match": [
         "d-city"
@@ -3032,6 +3044,9 @@
     {
       "slug": "jhs",
       "name": "JHS Field Hockey Club",
+      "alsoNamed": [
+        "JHS FHC"
+      ],
       "state": "VA",
       "match": [
         "jhs"
@@ -5065,6 +5080,9 @@
     {
       "slug": "raiders",
       "name": "Raiders Field Hockey",
+      "alsoNamed": [
+        "Raiders FH"
+      ],
       "aliases": [
         "raiders-fh"
       ],
@@ -5976,6 +5994,9 @@
       "slug": "st-james",
       "name": "The St. James Field Hockey",
       "short": "St. James",
+      "alsoNamed": [
+        "St James FHC"
+      ],
       "aliases": [
         "jackals"
       ],

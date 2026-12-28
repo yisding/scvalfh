@@ -17,6 +17,7 @@ import type { NationalIndexView } from '../../../../src/site/features/tournament
 import { NationalClubsIndexPage } from '../../../../src/site/features/tournaments/clubs/NationalClubsIndexPage';
 import { siteClubInfo } from '../../../../src/site/features/tournaments/event/site-clubs';
 import { getClubSlugs } from '../../../../src/store/clubs/clubs';
+import { getClubRankings } from '../../../../src/store/tournaments/club-rankings';
 import { getNationalClubPages, siteClubsOfNational } from '../../../../src/store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../src/store/tournaments/national-clubs';
 import { clubOfPath } from '../../../support/club-paths';
@@ -96,6 +97,19 @@ describe('the clubs on /national-clubs', () => {
         if (q !== undefined && !found(q).includes(c.slug)) missed.push(`${c.slug}: ${q}`);
       }
     }
+    expect(missed).toEqual([]);
+  });
+
+  it('finds a club by the name it had here before, on /rankings too, one that shortens "Field Hockey" among them (§76.13)', () => {
+    const { clubs: ranked, waiting } = getClubRankings()!;
+    const listed = [...ranked, ...waiting];
+    const onRankings = (query: string) => listed.filter((c) => findsClub(clubWords([c.name, ...c.find].join(' ')), query)).map((c) => c.slug);
+    for (const [name, slug] of [['CFHC', 'cfhc'], ['WCUFHA', 'wcufha'], ['JHS FHC', 'jhs'], ['St James FHC', 'st-james'], ['BRAVE FHC', 'brave'], ['Centercourt FHC', 'centercourt'], ['Raiders FH', 'raiders']] as const) {
+      expect(found(name), name).toContain(slug);
+      expect(onRankings(name), name).toContain(slug);
+    }
+    const inRankings = new Set(listed.map((c) => c.slug));
+    const missed = clubs.filter((c) => inRankings.has(c.slug)).flatMap((c) => (c.alsoNamed ?? []).filter((n) => !onRankings(n).includes(c.slug)).map((n) => `${c.slug}: ${n}`));
     expect(missed).toEqual([]);
   });
 
