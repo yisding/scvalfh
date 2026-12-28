@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T06:29:57.859Z",
+  "fetchedAt": "2026-12-28T15:13:50.502Z",
   "fixtures": [
     {
       "claims": {
@@ -394,72 +394,6 @@
       "published": [
         {
           "contestId": "72bd2117-bf5d-4f18-956d-244e19611bd5"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Campbell",
-              "name": "Westmont",
-              "result": null,
-              "score": null,
-              "slug": "westmont",
-              "teamId": "1959d651-408f-4764-94a5-144cea89c499"
-            },
-            "contestId": "56826e9b-1d0c-4648-8c96-17ea3649f603",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-11-19",
-            "dateLocal": "2026-11-19T19:00:00",
-            "dateUtc": "2026-11-20T03:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Los Altos",
-              "name": "Los Altos",
-              "result": null,
-              "score": null,
-              "slug": "los-altos",
-              "teamId": "0279f2de-d5ce-484d-b210-2286ded42058"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-17T17:00:37",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": "https://gofan.co/event/7088765?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-altos-vs-westmont-campbell/11-19-2026/?c=56826e9b-1d0c-4648-8c96-17ea3649f603",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "Los Altos High School-Los Altos"
-            }
-          },
-          "ref": "56826e9b-1d0c-4648-8c96-17ea3649f603"
-        }
-      },
-      "id": "2026-11-19-westmont-at-los-altos",
-      "published": [
-        {
-          "contestId": "56826e9b-1d0c-4648-8c96-17ea3649f603"
         }
       ]
     },
@@ -21462,6 +21396,71 @@
         "maxpreps": {
           "game": {
             "away": {
+              "name": "Varsity Opponent",
+              "result": "L",
+              "score": 30,
+              "slug": null,
+              "teamId": "23bae8a4-95f3-4f43-99bb-9c0a28566b66"
+            },
+            "contestId": "ddc65a24-8325-4437-93db-7a30976208b1",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-08",
+            "dateLocal": "2026-12-08T17:30:00",
+            "dateUtc": "2026-12-09T01:30:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Burton",
+              "result": "W",
+              "score": 56,
+              "slug": "burton",
+              "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-28T08:27:34",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/burton-san-francisco-ca-vs-varsity-opponent-intl/12-8-2026/?c=ddc65a24-8325-4437-93db-7a30976208b1",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Opponent-RASOTA"
+            }
+          },
+          "ref": "ddc65a24-8325-4437-93db-7a30976208b1"
+        }
+      },
+      "id": "2026-12-08-name:varsityopponent-at-burton",
+      "published": [
+        {
+          "contestId": "ddc65a24-8325-4437-93db-7a30976208b1"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Pacifica",
               "name": "Pacific Bay Christian",
               "result": "W",
@@ -26515,7 +26514,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-28T06:29:57.859Z",
+          "builtAt": "2026-12-28T15:13:50.502Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37655,7 +37654,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-28T06:29:57.859Z",
+          "builtAt": "2026-12-28T15:13:50.502Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -46862,7 +46861,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T17:56:39",
+              "maxprepsModifiedOn": "2026-12-28T06:32:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47324,7 +47323,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-27T04:41:29",
+              "maxprepsModifiedOn": "2026-12-28T08:44:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -49246,8 +49245,8 @@
             },
             "countsFor": null,
             "dateKey": "2026-12-28",
-            "dateLocal": "2026-12-28T19:00:00",
-            "dateUtc": "2026-12-29T03:00:00Z",
+            "dateLocal": "2026-12-28T19:30:00",
+            "dateUtc": "2026-12-29T03:30:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -49267,7 +49266,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-09T16:46:35",
+              "maxprepsModifiedOn": "2026-12-28T07:32:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -49277,7 +49276,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/inter-state/basketball/game/kings-academy-sunnyvale-ca-vs-reno-nv/12-28-2026/?c=d4de4c76-548c-44a8-9f92-8b7f1bf671c1",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/the-kings-academy-sunnyvale-ca/gam09386b7031?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": "NorCal Sports TV Invitational"
@@ -57071,7 +57070,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:57:29",
+              "maxprepsModifiedOn": "2026-12-28T08:32:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -57084,7 +57083,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/oakwood-high-school-morgan-hill-ca/gam562a3bc267?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Oakwood Country School-Morgan Hill"
             }
           },
           "ref": "3c70b403-f5e1-4f9a-9604-712ee69c6c86"
@@ -72688,7 +72687,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-28T06:29:57.859Z",
+          "builtAt": "2026-12-28T15:13:50.502Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -72719,7 +72718,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-28T06:29:57.859Z",
+          "builtAt": "2026-12-28T15:13:50.502Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -76410,7 +76409,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-25T13:27:05",
+              "maxprepsModifiedOn": "2026-12-28T14:04:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -85701,7 +85700,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-26T16:00:12",
+              "maxprepsModifiedOn": "2026-12-28T08:30:42",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -108418,7 +108417,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-28T06:29:57.859Z",
+          "builtAt": "2026-12-28T15:13:50.502Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
