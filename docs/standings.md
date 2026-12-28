@@ -28,7 +28,8 @@ each changes results:
 
 Some leagues publish no points rule and no table. The EAL uses points only to name its champion, and Southern
 California's leagues publish nothing we could find. The site still orders their tables, by its own 3-1-0 points, and says so
-on the page (`orderScope`).
+on the page (`orderScope`). The basketball and volleyball independents are in no league to publish a rule: the site orders
+them by the share of games won, and says that instead.
 
 A shared place uses competition ranking: two teams sharing 3rd are both 3rd, and the next is 5th. A team with no results
 is listed last, unranked. A tie at the top becomes "co-champions" only when the league's regular season is over.

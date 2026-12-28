@@ -2,8 +2,9 @@
  * What orders a league's table and where its games come from, in words, by `rules.orderScope` and the league's
  * `official` config. The EAL uses its points only to decide its title and publishes no standings (`'title'`); the
  * Sunset and the San Diego leagues publish no points rule and no standings at all (`'site'`, DESIGN §24.5), so every
- * sentence says the order is this site's own points, never that a league rule requires it. Held by
- * tests/site/features/standings/standings-view.test.ts and tests/site/routes/eal-views.test.ts.
+ * sentence says the order is this site's own, never that a league rule requires it. A table ordered on the league record
+ * is never said to be ordered on points: its `rules.points` only count wins. Held by the tests of
+ * tests/site/features/standings and tests/site/routes/eal-views.test.ts.
  */
 import type { DivisionConfig, LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { standaloneName } from '../../../catalog/leagues/league-names';
@@ -28,16 +29,26 @@ export function orderedOnWords(league: LeagueConfig, own = false): string {
 }
 
 /** `3-1-0`: the league's points for a win, a tie and a loss, from config (never typed into copy). */
-export function pointsWords(league: LeagueConfig): string {
+function pointsWords(league: LeagueConfig): string {
   const { win, tie, loss } = league.rules.points;
   return `${win}-${tie}-${loss}`;
+}
+
+/** The order of a `'site'` league's table: 'this site’s 3-1-0 points', or 'this site’s own, by the share of games won'. */
+function siteOrderWords(league: LeagueConfig): string {
+  return ordersByRecord(league.rules) ? 'this site’s own, by the share of games won' : `this site’s ${pointsWords(league)} points`;
+}
+
+/** 'The order is this site’s 3-1-0 points; no Sunset rule orders the table.', for a league whose order is the site's. */
+export function siteOrderSentence(league: LeagueConfig): string {
+  return `The order is ${siteOrderWords(league)}; no ${league.shortName} rule orders the table.`;
 }
 
 /**
  * `SCVAL ranks by points (Art. VI §2), and so do we.` — from the league's citations. A league that
  * uses points only for its title (`orderScope: 'title'`, the EAL) publishes no standings, so the
  * sentence says the order is the site's. A league with no points rule at all (`'site'`: the Sunset and
- * the San Diego leagues) gets the site's own points, said as the site's, never as a league rule.
+ * the San Diego leagues) gets the site's own order, said as the site's, never as a league rule.
  */
 export function rankRuleText(league: LeagueConfig): string {
   const { shortName: short } = league;
@@ -50,7 +61,7 @@ export function rankRuleText(league: LeagueConfig): string {
     case 'title':
       return `${short} decides its title on points (${cite}) and publishes no standings; this site orders the whole table by the same points.`;
     case 'site':
-      return `The order is this site’s ${pointsWords(league)} points; no ${short} rule orders the table.`;
+      return siteOrderSentence(league);
   }
 }
 
@@ -73,7 +84,9 @@ export function orderLegendText(league: LeagueConfig): string {
     case 'title':
       return `This order is our computation from published results, not a league ruling: ${subject} ${publishes} no standings.`;
     case 'site':
-      return `This order is our computation from published results, not a league ruling: ${subject} ${publishes} no standings and no points rule, so the order is this site’s ${pointsWords(league)} points.`;
+      return `This order is our computation from published results, not a league ruling: ${subject} ${publishes} no standings${
+        ordersByRecord(league.rules) ? '' : ' and no points rule'
+      }, so the order is ${siteOrderWords(league)}.`;
   }
 }
 

@@ -8,7 +8,7 @@ import { ordinal } from '../../../core/words';
 import { orderHead, ordersByRecord } from '../../../domain/standings/order';
 import type { LeagueId } from '../../../model/ids';
 import type { TiebreakStage } from '../../../model/standings';
-import { pointsWords } from './rule-words';
+import { siteOrderSentence } from './rule-words';
 
 const STAGE_WORDS: Readonly<Record<TiebreakStage, string>> = {
   points: 'points',
@@ -98,7 +98,7 @@ function unevenOrderSentence(league: LeagueConfig): string {
       return `The order is points, which ${league.shortName} uses to decide its title.`;
     case 'site':
       // Never "rules require": no Southern California league publishes a points rule (copy-rules).
-      return `The order is this site’s ${pointsWords(league)} points; no ${league.shortName} rule orders the table.`;
+      return siteOrderSentence(league);
   }
 }
 
@@ -107,25 +107,28 @@ function unevenOrderSentence(league: LeagueConfig): string {
  * has played within one game of the others. With a fixed schedule (`scheduled` = DivisionConfig.gamesPerTeam)
  * it reads 'Teams have played between 9 and 12 of 16 league games, so points favour teams that have played
  * more.' A league with no fixed schedule (gamesPerTeam null: the Sunset, whose ten teams meet 0, 1 or 2
- * times) has no "of N" to say; its sentence says what the gap is instead. The rest of the footnote, how
- * the table is ordered, is unevenGpFootnote's below, which reads this.
+ * times) has no "of N" to say; its sentence says what the gap is instead. A table ordered on the league record
+ * favours no team for playing more, so there the gap is only what each record rests on. The rest of the footnote,
+ * how the table is ordered, is unevenGpFootnote's below, which reads this.
  */
 export function unevenGamesSentence(
   leagueId: LeagueId,
   spread: { min: number; max: number; scheduled: number | null },
 ): string | null {
   if (spread.max - spread.min < 2) return null;
-  const league = getLeague(leagueId);
-  if (spread.scheduled !== null) {
-    return ordersByRecord(league.rules)
-      ? `Teams have played between ${spread.min} and ${spread.max} of ${spread.scheduled} league games, so a record can look better or worse than it will once the others catch up.`
-      : `Teams have played between ${spread.min} and ${spread.max} of ${spread.scheduled} league games, so points favour teams that have played more.`;
-  }
+  const { rules, shortName } = getLeague(leagueId);
+  const effect = ordersByRecord(rules)
+    ? 'some records rest on more games than others'
+    : 'points favour teams that have played more';
+  const played = `Teams have played between ${spread.min} and ${spread.max}`;
+  if (spread.scheduled !== null) return `${played} of ${spread.scheduled} league games, so ${effect}.`;
   // 'membership' with no fixed schedule (the Sunset, the LA independents): every game between two members counts,
   // so the gap is in games played against each other; 'contest-type' with none (no league today): MaxPreps' flag.
-  return league.rules.classification === 'membership'
-    ? `Teams have played between ${spread.min} and ${spread.max} games against other ${league.shortName} teams, and there is no fixed league schedule, so points favour teams that have played more.`
-    : `Teams have played between ${spread.min} and ${spread.max} of the games MaxPreps marks as ${league.shortName} league games, and there is no fixed league schedule, so points favour teams that have played more.`;
+  const games =
+    rules.classification === 'membership'
+      ? `games against other ${shortName} teams`
+      : `of the games MaxPreps marks as ${shortName} league games`;
+  return `${played} ${games}, and there is no fixed league schedule, so ${effect}.`;
 }
 
 /**
