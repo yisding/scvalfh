@@ -1,9 +1,16 @@
 /**
- * What a standings page says of its order in the sports whose tables are ordered on the league record
- * (LeagueRules.orderBy 'win-pct': basketball and volleyball): the uneven-games footnote (page-footnotes.ts), the rank
- * rule and the legend (rule-words.ts). Config only: no snapshot is read.
+ * What a standings page says in the sports whose tables are ordered on the league record (LeagueRules.orderBy 'win-pct':
+ * basketball and volleyball): the uneven-games footnote (page-footnotes.ts), the rank rule and the legend
+ * (rule-words.ts), from config alone; and the independents' preseason notice (standings-page-view.ts buildNotice), over
+ * the basketball fixture snapshot with the group's games set by the test.
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
+import type { Game } from '../../../../src/model/game';
+import type { Snapshot } from '../../../../src/model/snapshot';
 
 async function loadSport(sport: string) {
   vi.stubEnv('SCVAL_SPORT', sport);
@@ -61,5 +68,40 @@ describe.each(['basketball', 'volleyball'])('a table ordered on the league recor
     expect(m.footnotes.unevenGpFootnote('aaa', { min: 3, max: 11, scheduled: 12 })).toBe(
       `Teams have played between 3 and 11 of 12 league games, so some records rest on more games than others. ${order}`,
     );
+  });
+});
+
+describe('the preseason notice of a group of independents', () => {
+  /** The notice's heading on a snapshot read on `day` whose independents' games are `games`. */
+  async function heading(day: string, games: (game: typeof import('../../../support/game-builder')['game']) => Game[]): Promise<string | undefined> {
+    vi.stubEnv('SCVAL_SPORT', 'basketball');
+    vi.resetModules();
+    const { game, withGames } = await import('../../../support/game-builder');
+    const { REPO, writeTempSnapshot } = await import('../../../support/helpers');
+    const { computeStandings } = await import('../../../../src/domain/standings/engine');
+    const base = JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/basketball/snapshot.json'), 'utf8')) as Snapshot;
+    const all = [...base.games, ...games(game)];
+    const staged = withGames(base, all, { standings: computeStandings(all), fetchedAt: `${day}T20:00:00.000Z` });
+    vi.stubEnv('SCVAL_SNAPSHOT', writeTempSnapshot(staged, 'independents-notice'));
+    vi.resetModules();
+    const { buildNotice } = await import('../../../../src/site/features/standings/standings-page-view');
+    return buildNotice('independents', [])?.heading;
+  }
+
+  it('dates the first game listed that the table can count, not the day its window opens', async () => {
+    const games = (game: typeof import('../../../support/game-builder')['game']) => [
+      // A tournament game never counts, and a postponed game has no day.
+      game({ home: 'granada-islamic', away: 'apostles-lutheran', date: '2026-12-04', hs: 50, as: 40, contestTypes: { home: 2, away: 2 } }),
+      game({ home: 'hillbrook', away: 'chesterton-st-james', date: '2027-01-07', status: 'postponed' }),
+      game({ home: 'hillbrook', away: 'khan-lab', date: '2027-01-12' }),
+      game({ home: 'granada-islamic', away: 'apostles-lutheran', date: '2027-01-08' }),
+    ];
+    expect(await heading('2026-12-28', games)).toBe('The first counted game between two of the CCS independents is Fri Jan 8.');
+    // Its score is not in the next day, so the notice still stands.
+    expect(await heading('2027-01-09', games)).toBe('The first counted game between two of the CCS independents was Fri Jan 8.');
+  });
+
+  it('says from when games count where none is listed', async () => {
+    expect(await heading('2026-11-10', () => [])).toBe('Games between two of the CCS independents count from Mon Nov 23.');
   });
 });

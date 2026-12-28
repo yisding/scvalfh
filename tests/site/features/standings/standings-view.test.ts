@@ -402,9 +402,10 @@ describe('the preseason notice (standings-page-view.ts buildNotice, DESIGN §8)'
   it('is absent once a league has a counted final, and shown while it has none (the EAL here)', () => {
     // The corpus predates the Southern California leagues too: they load with no games at all.
     const empty = ['eal', 'sunset', 'city', 'north-county', 'metro', 'independents'];
-    // The independents' notice names the group, not "Independent league play" (DESIGN §24.10).
+    // The independents' notice names the group, not "Independent league play" (DESIGN §24.10). With no game of theirs
+    // listed, it dates the counting, never a game.
     expect(sd.buildStandingsPageView('independents').notice?.heading, `${SPV}: independents`).toBe(
-      'The first game between two of the LA independents is Tue Sep 8.',
+      'Games between two of the LA independents count from Tue Sep 8.',
     );
     for (const id of data.getLeagueIds().filter((l) => !empty.includes(l))) {
       expect(sd.buildStandingsPageView(id).notice, `${SPV}: ${id}`).toBeNull();
