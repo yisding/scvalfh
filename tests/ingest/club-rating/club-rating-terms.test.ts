@@ -14,7 +14,7 @@ describe('the forward-chain test, with a term and without (§53.1)', () => {
     const seasons = ['2024-25', '2025-26'];
     const champs = (of: readonly string[], depthSpread: number) =>
       poolChecks(of.flatMap((season) => margins(season, { depthSpread })), 'championship');
-    // The winners picked, over both seasons' 1,308 games together: 1,039 against 1,034. In 2025-26 alone it is 541 either way (§81.7).
+    // The winners picked, over both seasons' 1,308 games together: 1,039 against 1,035. In 2025-26 alone it is 541 against 542 (§81.7).
     expect(champs(seasons, DEFAULT_PARAMS.depthSpread).hit).toBeGreaterThan(champs(seasons, 0).hit);
     for (const season of seasons) {
       const [w, wo] = [champs([season], DEFAULT_PARAMS.depthSpread), champs([season], 0)];

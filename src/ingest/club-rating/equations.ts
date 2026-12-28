@@ -4,8 +4,8 @@
  * (§61) + what its label means at the club and its number or colour at any (§76.2) + the side's own deviation (§53.3). Each is
  * pulled toward what is expected of it before a game is played: the age-group effect toward last season's aged up (priorFrom),
  * a label, number or colour toward what it meant last season, a championship side's deviation toward what the club's depth
- * (lift), best named team (§76.3) and last championships (§76.4) expect, a held-back 7v7 side's below its club's level
- * (§70.3), and the rest toward 0.
+ * (lift), best named team (§76.3) and last championships (§76.4) expect, a held-back side's below its club's level (§70.3,
+ * §81.8), and the rest toward 0.
  */
 
 import type { GameAge, RatingAge } from '../../domain/club-rating/rated-event';
@@ -15,7 +15,7 @@ import type { RatedGame } from './games';
 import type { Resolver } from './identity';
 import type { RatingParams } from './params';
 import type { SideKey } from './sides';
-import { clubAgeKey, elevens, gameWeight, heldBack, levelsOf, playedKey, sideOf } from './sides';
+import { clubAgeKey, firstTeams, gameWeight, heldBack, levelsOf, playedKey, sideOf } from './sides';
 
 /** Club priors for one age group: club slug → prior club effect. */
 export type Priors = ReadonlyMap<string, number>;
@@ -134,8 +134,8 @@ export function design(games: readonly RatedGame[], resolver: Resolver, p: Ratin
     if (shown) shown.teams += 1;
     else showings.get(ca)!.push({ event: s.event!, surface: s.surface, teams: 1 });
   }
-  const eleven = elevens(games, resolver);
-  const held = sides.map((s) => heldBack(s, eleven, p));
+  const firsts = firstTeams(games, resolver);
+  const held = sides.map((s) => heldBack(s, firsts, p));
   return { programs: [...programIndex.keys()], showings, teams: [...teamIndex.keys()], labels: [...labelIndex.keys()], marks: [...markIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, held, eventsOf };
 }
 

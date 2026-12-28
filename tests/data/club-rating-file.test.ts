@@ -16,8 +16,9 @@ import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-s
 import { buildRating, DEFAULT_BUILD, rateSeason, seasonFits } from '../../src/ingest/club-rating/build';
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { GAME_AGES, RATING_AGES } from '../../src/domain/club-rating/rated-event';
-import { readRatedGames } from '../../src/ingest/club-rating/games';
+import { printedName, readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
+import { sideOf } from '../../src/ingest/club-rating/sides';
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
 import { predictStrength } from '../../src/ingest/club-rating/forecast';
@@ -110,6 +111,29 @@ describe('the rated games', () => {
         if (/7v7|6v6|co-?ed/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeDefined();
         if (/11v11/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeUndefined();
       }
+  });
+
+  it('name the top flight of a league that has them, and of no other event (§81.8)', () => {
+    expect(RATED_EVENTS.filter((e) => e.topFlights?.length).map((e) => [e.id, e.topFlights]).sort()).toEqual([
+      ...['jpol-2024', 'jpol-2025', 'jpol-2026'].map((id) => [id, ['U-16 Elite', 'U-19 Elite']]),
+      ['united-club-league-2026', ['UCL - Elite U14', 'UCL - Elite U16', 'UCL - Elite U19']],
+    ]);
+    for (const e of RATED_EVENTS) for (const d of Object.keys(e.divisions)) if (/elite/i.test(d)) expect(e.topFlights, `${e.id} ${d}`).toContain(d);
+    // JPOL's U-14 has no Elite, so no flights.
+    const flights = (event: string, age: string) => new Set(games.filter((g) => g.event === event && g.age === age).map((g) => g.flight));
+    expect(flights('jpol-2026', 'u14')).toEqual(new Set([undefined]));
+    expect(flights('united-club-league-2026', 'u14')).toEqual(new Set(['top', 'lower']));
+  });
+
+  it('read no division as part of what a club calls its team (§81.8)', () => {
+    const label = (event: string, team: string) => {
+      const g = games.find((x) => x.event === event && x.teams.includes(team))!;
+      return [sideOf(g, team, resolver).label, sideOf(g, team, resolver).mark];
+    };
+    for (const flight of ['Elite', 'Competitive']) expect(label('united-club-league-2026', `Freedom HKY 14 (UCL - ${flight} U14)`), flight).toEqual([null, null]);
+    expect(label('nook-winter-series-2023-12-17', 'Blue Lions FHC (U16 - B)')).toEqual([null, null]);
+    const added = games.flatMap((g) => g.teams.filter((t) => printedName(g, t) !== t));
+    expect(new Set(added).size).toBeGreaterThan(20);
   });
 
   it('show no depth at an indoor event a club or a company runs, and only there (§81.2)', () => {

@@ -1,6 +1,7 @@
 /**
  * What the national club rating gains from 7v7 and co-ed games, from holding back a side beside its club's eleven, from
- * believing depth shown once by half, and from pulling strength-drawn pools toward level (DESIGN §66, §70, §72.2).
+ * believing depth shown once by half, from pulling strength-drawn pools toward level, and from holding back a club's team in
+ * a lower flight than another of its own (DESIGN §66, §70, §72.2, §81.8).
  */
 
 import { describe, expect, it } from 'vitest';
@@ -63,6 +64,25 @@ describe('the forward-chain test, with a kind of game or a rule and without (§5
     const [held, not] = [small(DEFAULT_PARAMS.reserve), small(0)];
     expect(held.games).toBeGreaterThan(200);
     expect(held.rmse).toBeLessThan(not.rmse - 0.05);
+  });
+
+  it('forecasts a lower flight better for knowing which teams have another of their club’s above them, in each league (§81.8)', () => {
+    const noPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
+    const cap = (x: number) => Math.max(-DEFAULT_PARAMS.cap, Math.min(DEFAULT_PARAMS.cap, x));
+    // The three leagues with a top flight where a club had teams in both; none had in JPOL 2026.
+    for (const [event, count] of [['jpol-2024', 39], ['jpol-2025', 44], ['united-club-league-2026', 40]] as const) {
+      const league = games.filter((g) => g.event === event);
+      const { season } = league[0]!;
+      const start = league.reduce((m, g) => (g.date < m ? g.date : m), league[0]!.date);
+      const { fits, priors } = seasonFits(games, resolver, season, DEFAULT_PARAMS, start);
+      const run = (lowerFlight: number) => forecastMargins(fits, priors ?? noPriors, league, resolver, { ...DEFAULT_PARAMS, lowerFlight });
+      const [held, not] = [run(DEFAULT_PARAMS.lowerFlight), run(0)];
+      const moved = held.flatMap((x, i) => (Math.abs(x.margin - not[i]!.margin) > 0.5 ? [i] : []));
+      expect(moved.length, event).toBe(count);
+      const error = (of: typeof held) => moved.reduce((s, i) => s + (cap(of[i]!.game.score[0] - of[i]!.game.score[1]) - cap(of[i]!.margin)) ** 2, 0) / moved.length;
+      // By 3.2, 2.3 and 3.1.
+      expect(error(held), event).toBeLessThan(error(not) - 1.5);
+    }
   });
 
   it('forecasts events whose pools were drawn by strength better for pulling them toward level, in both seasons (§72.2)', () => {

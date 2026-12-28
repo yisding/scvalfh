@@ -18,7 +18,7 @@ import type { Resolver } from './identity';
 import type { RatingParams } from './params';
 import { DEFAULT_PARAMS } from './params';
 import type { SideKey } from './sides';
-import { clubAgeKey, elevens, heldBack, levelsOf, sideOf } from './sides';
+import { clubAgeKey, firstTeams, heldBack, levelsOf, sideOf } from './sides';
 import { solveNormal } from './solve-normal';
 
 /**
@@ -108,7 +108,7 @@ export interface GameForecast extends MarginForecast {
 /**
  * The margins a fit and its priors predict for `upcoming`, nearer level where pools were drawn by strength (§72.2). A game of
  * a team no club claims, of two teams of one club, or of a club neither the season nor the priors know is left out. Which
- * clubs bring an eleven, and so hold back their 7v7 sides (§70.3), is read from `upcoming` too: an event's entries are known
+ * clubs bring an eleven or a team in the top flight, and so hold back their others (§70.3, §81.8), is read from `upcoming` too: an event's entries are known
  * before it is played.
  */
 export function forecastMargins(
@@ -118,14 +118,14 @@ export function forecastMargins(
   resolver: Resolver,
   p: RatingParams = DEFAULT_PARAMS,
 ): MarginForecast[] {
-  const eleven = elevens(upcoming, resolver);
+  const firsts = firstTeams(upcoming, resolver);
   return upcoming.flatMap((game) => {
     const [x, y] = game.teams;
     const [sx, sy] = [sideOf(game, x, resolver), sideOf(game, y, resolver)];
     if (sx.club === sy.club) return [];
     const a = predictStrength(fit, priors, game, x, resolver);
     const b = predictStrength(fit, priors, game, y, resolver);
-    return a === undefined || b === undefined ? [] : [{ game, margin: (a - heldBack(sx, eleven, p) - (b - heldBack(sy, eleven, p))) * (game.seeded ? p.seededMargin : 1) }];
+    return a === undefined || b === undefined ? [] : [{ game, margin: (a - heldBack(sx, firsts, p) - (b - heldBack(sy, firsts, p))) * (game.seeded ? p.seededMargin : 1) }];
   });
 }
 

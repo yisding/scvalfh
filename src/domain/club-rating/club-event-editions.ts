@@ -37,6 +37,8 @@ interface ClubEvent {
   kinds?: Readonly<Record<string, DivisionKind>>;
   /** As RatedEvent's: a name in two divisions of one age group is two teams. */
   separateDivisions?: true;
+  /** As RatedEvent's: the divisions that are an age group's top flight (§81.8). */
+  topFlights?: readonly string[];
   /** TourneyMachine divisions not captured: younger than any the rating reads, or no competition. */
   skipDivisions: readonly string[];
   /** As TmEditionConfig's: a division that holds several age groups → the words its pools' names begin with. */
@@ -570,6 +572,7 @@ const EVENTS: readonly ClubEvent[] = [
     },
     // A club may have a team in each of an age group's two flights, both by its bare name ("Freedom HKY 14").
     separateDivisions: true,
+    topFlights: ['UCL - Elite U14', 'UCL - Elite U16', 'UCL - Elite U19'],
     skipDivisions: [],
     notes: [],
   },
@@ -834,12 +837,13 @@ export const CLUB_EVENT_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map((e)
 }));
 
 /** The events as the rating reads them (src/domain/club-rating/rated-events.ts). */
-export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions }) => ({
+export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions, topFlights }) => ({
   id,
   source: 'ranking',
   role,
   divisions,
   ...(kinds ? { kinds } : {}),
   ...(separateDivisions ? { separateDivisions } : {}),
+  ...(topFlights ? { topFlights } : {}),
   ...(role === 'indoor' ? { noDepth: true } : {}),
 }));

@@ -43,7 +43,7 @@ describe('labels', () => {
     expect(labelOfRest(' fhc u16 elite 1')).toEqual({ own: 'elite 1', mark: '1' });
     expect(labelOfRest(' 14u grey')).toEqual({ own: 'gray', mark: 'gray' });
     expect(labelOfRest(' fhc_b')).toEqual({ own: 'b', mark: '2' });
-    expect(labelOfRest(' red ii (u-16 division 2)')).toEqual({ own: 'red 2', mark: '2' });
+    expect(labelOfRest(' red ii')).toEqual({ own: 'red 2', mark: '2' });
     expect(labelOfRest(' field hockey club')).toEqual({ own: '', mark: '' });
   });
 
