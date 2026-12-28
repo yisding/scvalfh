@@ -4,7 +4,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { PlayersFileSchema, identifierKey, type Player, type PlayersFile } from '../../../../src/ingest/player-registry/registry-schema';
+import type { Sighting } from '../../../../src/ingest/player-registry/build/sightings';
+import { PlayersFileSchema, identifierKey, type Observation, type Player, type PlayersFile } from '../../../../src/ingest/player-registry/registry-schema';
 import { NO_IDENTITY, build, jv, named, rebuilt, row, stat } from '../../../support/registry-rows';
 
 describe('ids', () => {
@@ -137,6 +138,44 @@ describe('ids', () => {
     const later = build([row({ name: 'Andrew Duong', careerIds: ['c1'], obs: { grade: 12 } })], { previous: before });
     expect(named(later, 'Andrew Duong')[0].id).not.toBe(nicolas);
     expect(named(later, 'Nicolas Finuliar')[0]).toMatchObject({ id: nicolas, identifiers: [{ kind: 'name', sport: 'field-hockey', team: 'alpha', name: 'nicolasfinuliar' }] });
+  });
+
+  describe('a player whose row has a career id nobody had', () => {
+    const page: Observation = { src: 'enrichment', kind: 'school-site', url: 'https://school.example/roster', positions: ['Goalkeeper'] };
+    /** A MaxPreps row, with the overlay's statement about it where there is one. */
+    const entered = (name: string, careerId: string, athleteId: string, grade: number, about: Observation[] = [page]) =>
+      row({ name, careerIds: [careerId], observations: [{ src: 'maxpreps-roster', name, athleteId, grade }, ...about] });
+    const before = build([entered('Ada Stone', 'c1', 'a1', 11), entered('Uma Hale', 'c2', 'a2', 10)]);
+    const [ada, uma] = [named(before, 'Ada Stone')[0].id, named(before, 'Uma Hale')[0].id];
+    const idsNow = (rows: Sighting[], over: Parameters<typeof build>[1] = {}) => {
+      const after = build([...rows, entered('Uma Hale', 'c2', 'a2', 10)], { previous: before, ...over });
+      expect(build([...rows, entered('Uma Hale', 'c2', 'a2', 10)], { ...over, previous: after })).toEqual(after);
+      return after.players.map((p) => [p.name, p.id, p.stints.map((s) => s.gone ?? false)]).sort();
+    };
+
+    it('keeps her id when the coach entered her again and the overlay’s record about her followed her', () => {
+      expect(idsNow([entered('Ada Stone', 'c9', 'a9', 11)])).toEqual([['Ada Stone', ada, [false]], ['Uma Hale', uma, [false]]]);
+    });
+
+    it('keeps it when MaxPreps moved the row itself to another career, and takes in the player that career was', () => {
+      expect(idsNow([entered('Ada Stone', 'c9', 'a1', 11, [])])).toEqual([['Ada Stone', ada, [false]], ['Uma Hale', uma, [false]]]);
+      // The career was hers in another sport: two records of one person.
+      const onSoccer = row({ name: 'Ada Stone', careerIds: ['c5'], sport: 'soccer' });
+      const two = build([entered('Ada Stone', 'c1', 'a1', 11, []), onSoccer]);
+      expect(two.players).toHaveLength(2);
+      const one = build([entered('Ada Stone', 'c5', 'a1', 11, []), onSoccer], { previous: two });
+      expect(one.players).toHaveLength(1);
+      expect([one.players[0].id, ...one.players[0].formerIds].sort()).toEqual(two.players.map((p) => p.id).sort());
+    });
+
+    it('never passes it to a teammate the overlay says the same of, nor to a namesake of another class', () => {
+      const kept = ['Ada Stone', ada, [true]];
+      const [bea, , ...others] = idsNow([entered('Bea Lund', 'c9', 'a9', 11)]);
+      expect([bea, ...others]).toEqual([kept, ['Uma Hale', uma, [false]]]);
+      const namesakes = idsNow([entered('Ada Stone', 'c9', 'a9', 9)]);
+      expect(namesakes).toHaveLength(3);
+      expect(namesakes).toContainEqual(kept);
+    });
   });
 
   it('a first and last name swapped on the same row keep their id, and leave no second player', () => {

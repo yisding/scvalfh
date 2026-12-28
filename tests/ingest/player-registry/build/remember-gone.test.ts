@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildRegistry } from '../../../../src/ingest/player-registry/build/build-registry';
+import type { Observation } from '../../../../src/ingest/player-registry/registry-schema';
 import { NO_IDENTITY, build, named, row, stat } from '../../../support/registry-rows';
 
 describe('players and stints no source lists now', () => {
@@ -111,6 +112,20 @@ describe('players and stints no source lists now', () => {
     expect(named(after, 'Ada Stone')[0].stints).toEqual([{ ...before.players[0].stints[0], gone: true }]);
     expect(named(after, 'Bob Jones')[0].id).not.toBe(before.players[0].id);
     expect(build([row({ name: 'Bob Jones', careerIds: ['c1'], obs: { grade: 10 } })], { previous: after })).toEqual(after);
+  });
+
+  it('a player is not still listed because a teammate has the same overlay statement', () => {
+    // One page of a school's site gives a whole class its grade: word for word the same statement about each of them.
+    const page: Observation = { src: 'enrichment', kind: 'school-site', url: 'https://school.example/roster', grade: 11 };
+    const withPage = (name: string, careerId: string) => row({ name, careerIds: [careerId], observations: [{ src: 'maxpreps-roster', name, athleteId: `a-${careerId}` }, page] });
+    const before = build([withPage('Ada Stone', 'c1'), withPage('Uma Hale', 'c2')]);
+    const [ada] = named(before, 'Ada Stone');
+    // Her recruiting pages are filed under her id, which a build must still know.
+    const accounts = [{ playerId: ada.id, accounts: [{ platform: 'hudl', url: 'https://www.hudl.com/profile/1', sports: ['field-hockey'], classOf: 2028 }] }];
+    const after = build([withPage('Uma Hale', 'c2')], { previous: before, accounts });
+    expect(named(after, 'Ada Stone').map((p) => [p.id, p.stints.map((s) => s.gone ?? false)])).toEqual([[ada.id, [true]]]);
+    expect(named(after, 'Uma Hale')[0].id).toBe(named(before, 'Uma Hale')[0].id);
+    expect(build([withPage('Uma Hale', 'c2')], { previous: after, accounts })).toEqual(after);
   });
 
   it('a gone stint is still gone once its season is only carried forward', () => {

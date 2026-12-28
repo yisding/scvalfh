@@ -38,6 +38,9 @@ export function classGap(a: ReadonlySet<number>, b: ReadonlySet<number>): number
   return gap;
 }
 
+/** Class years further apart than this are two people's. */
+export const MAX_CLASS_GAP = 1;
+
 /** One statement that implies a class year. */
 export interface ClassClaim {
   classOf: number;

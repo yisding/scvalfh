@@ -10,7 +10,7 @@ import { nameKey } from '../../../domain/names/name-compare';
 import { identifierKey, type Player, type PlayerIdentifier, type Stint } from '../registry-schema';
 import type { Identities } from './assign-ids';
 import type { Draft } from './draft-players';
-import { byIdentifier, byLevel, byText, statementKey, stintKey } from './keys';
+import { byIdentifier, byLevel, byText, isRow, statementKey, stintKey } from './keys';
 import { isShortName } from './name-rules';
 import type { BuildScope } from './scope';
 
@@ -18,11 +18,12 @@ import type { BuildScope } from './scope';
 export function rememberGone(drafts: Draft[], ids: Identities, previous: readonly Player[], scope: BuildScope): void {
   // A stint whose rows are still in the sources, on whichever record, is not lost: when a join is undone the stint goes
   // back to the other player, it does not vanish.
-  const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap((s) => s.observations.map((o) => statementKey(s, o)))));
+  const rowsOf = (s: Stint) => s.observations.filter(isRow).map((o) => statementKey(s, o));
+  const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap(rowsOf)));
   for (const p of previous) {
     if (neverAPerson(p)) continue;
     const lost = p.stints
-      .filter((s) => scope.inFull(s.sport, s.season) && !s.observations.some((o) => stillListed.has(statementKey(s, o))))
+      .filter((s) => scope.inFull(s.sport, s.season) && !rowsOf(s).some((k) => stillListed.has(k)))
       // A recruiting page is no row's: it is added afresh (recruiting-pages.ts), never kept on a stint no source lists.
       .map((s): Stint => ({ ...s, observations: s.observations.filter((o) => o.src !== 'profile'), gone: true }))
       .filter((s) => s.observations.some((o) => o.name !== undefined));

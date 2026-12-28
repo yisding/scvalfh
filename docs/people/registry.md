@@ -136,6 +136,11 @@ rollover it does not (a carried-forward season is kept as it was): `docs/DATA-SO
 the way back, from the registry file as it was before the join. Deleting a `notSame` entry puts the pair
 back on the review list.
 
+A row can come under another career id: MaxPreps moves it, or a coach enters the player again. She keeps her registry id
+when the row is otherwise as it was, or when the overlay's record about her followed her to the new row under her name
+(`src/ingest/player-registry/build/assign-ids.ts`). Otherwise, with no earlier season to join the two by name, the row is
+a new player and she is kept, marked `gone`.
+
 Last season's players come from MaxPreps' stat sheets, which are not rosters (a sheet lists only the
 players a coach entered a line for):
 
