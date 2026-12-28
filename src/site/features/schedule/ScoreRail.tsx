@@ -11,6 +11,7 @@ import { standingsLabel } from '../../../catalog/leagues/league-names';
 import StandingsTable from '../standings/standings-table/StandingsTable';
 import SectionHeader from '../../ui/SectionHeader';
 import { LeagueFact } from './MyTeamLine';
+import { ladderLineAfter, ladderRow } from '../standings/ladder-line';
 import { buildOverviewDivision } from '../standings/overview-view';
 
 /**
@@ -62,7 +63,7 @@ function LeagueRail({ league }: { league: LeagueSummary }) {
             rows={division.rows}
             variant="mini"
             caption={division.caption}
-            berthRuleAfter={division.ladderLine?.after}
+            berthRuleAfter={ladderLineAfter(division.rows.map(ladderRow), division.ladderLine?.after) ?? undefined}
           />
         </Fragment>
       ))}
