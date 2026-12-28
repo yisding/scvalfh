@@ -1,7 +1,8 @@
 /**
  * The refresh timer (workers/refresh-timer/), the Cloudflare Worker that starts the tournament refreshes GitHub drops:
- * its lines are the workflows' own; a tick answers for the ten minutes since the last; it starts a run only when GitHub
- * has not, with inputs the workflow takes; and one refresh that fails neither stops the others nor passes unseen.
+ * its lines are the workflows' own; a tick answers for the last half hour; it starts a run only when `main` has had none
+ * since that does the same work, with inputs the workflow takes; one that fails is tried again, and neither stops the
+ * others nor passes unseen.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,7 @@ import ts from 'typescript';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import timer from '../../workers/refresh-timer/index';
-import { dueSince, TICK_MINUTES, TIMED_REFRESHES } from '../../workers/refresh-timer/schedule';
+import { lastDue, LOOK_BACK_MINUTES, TICK_MINUTES, TIMED_REFRESHES } from '../../workers/refresh-timer/schedule';
 import { firings } from '../support/cron';
 import { REPO } from '../support/helpers';
 import { cronLines, otherWorkflows, readWorkflow } from '../support/workflow';
@@ -41,6 +42,13 @@ describe('the schedule', () => {
     }
   });
 
+  it('knows the NITQ’s daily run by the title its workflow gives one that reads everything', () => {
+    const [daily, ...others] = TIMED_REFRESHES.filter((r) => r.title !== undefined);
+    expect(others).toEqual([]);
+    const named = /^run-name: .*$/m.exec(readWorkflow(daily!.workflow))![0];
+    expect(named).toBe(`run-name: update-data-nitq\${{ (github.event.schedule == '${daily!.crons[0]}' || inputs.daily || inputs.force) && ' ${daily!.title}' || '' }}`);
+  });
+
   it('ticks every ten minutes, all day, and has no address', () => {
     expect(config.triggers.crons).toHaveLength(1);
     const day = firings(config.triggers.crons[0]!, at('2027-01-02T00:00'), at('2027-01-03T00:00')).map((t) => at(t));
@@ -49,17 +57,19 @@ describe('the schedule', () => {
     expect([config.main, config.workers_dev, config.preview_urls]).toEqual(['index.ts', false, false]);
   });
 
-  it('finds every minute a line is due at exactly one tick, over the season', () => {
+  it('finds the last minute a line was due in the half hour before each tick, and misses none, over the season', () => {
     const [from, to] = [at('2026-11-20T00:04'), at('2027-02-01T00:04')];
     for (const { workflow, crons } of TIMED_REFRESHES) {
       const due = [...new Set(crons.flatMap((c) => firings(c, from + MINUTE, to + MINUTE)))].sort();
-      const found: string[] = [];
+      const minute = (t: number) => new Date(t).toISOString().slice(0, 16);
+      const found = new Set<string>();
       for (let tick = from + TICK_MINUTES * MINUTE; tick <= to; tick += TICK_MINUTES * MINUTE) {
-        const d = dueSince(crons, tick);
-        if (d) found.push(d.toISOString().slice(0, 16));
+        const d = lastDue(crons, tick);
+        expect(d ? minute(d.getTime()) : undefined, minute(tick)).toBe(due.filter((m) => m <= minute(tick) && m > minute(tick - LOOK_BACK_MINUTES * MINUTE)).at(-1));
+        if (d) found.add(minute(d.getTime()));
       }
       expect(due.length, workflow).toBeGreaterThan(50);
-      expect(found, workflow).toEqual(due);
+      expect([...found], workflow).toEqual(due);
     }
   });
 
@@ -70,14 +80,15 @@ describe('the schedule', () => {
 
 describe('a tick', () => {
   const env = { GITHUB_DISPATCH_TOKEN: 'secret-token' };
-  /** GitHub: how many runs it says there are since a line was due, and how it answers a start. */
+  /** GitHub: the runs it lists since a line was due, and how it answers a start. */
   let runs: () => Response;
+  const listed = (...titles: string[]) => () => Response.json({ workflow_runs: titles.map((display_title) => ({ display_title })) });
   let start: (workflow: string) => Response;
   let calls: { method: string; workflow: string; url: URL; body: unknown; headers: Record<string, string> }[];
 
   beforeEach(() => {
     calls = [];
-    runs = () => Response.json({ total_count: 0 });
+    runs = listed();
     start = () => new Response(null, { status: 204 });
     vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
       const url = new URL(input);
@@ -100,15 +111,40 @@ describe('a tick', () => {
     expect(started()).toEqual([['update-data-nitq.yml', { ref: 'main', inputs: { daily: 'false' } }]]);
     const [asked, sent] = calls;
     expect(asked!.url.searchParams.get('created')).toBe('>=2027-01-02T14:09:00Z');
+    expect(asked!.url.searchParams.get('branch')).toBe('main');
     expect(sent!.url.href).toBe('https://api.github.com/repos/yisding/scvalfh/actions/workflows/update-data-nitq.yml/dispatches');
     expect(sent!.headers).toMatchObject({ Authorization: 'Bearer secret-token', 'User-Agent': 'scvalfh-refresh-timer' });
   });
 
   it('leaves alone a refresh GitHub started since it was due', async () => {
-    runs = () => Response.json({ total_count: 1 });
+    runs = listed('update-data-nitq');
     await tick('2027-01-02T14:14');
     expect(calls).toHaveLength(1);
     expect(started()).toEqual([]);
+  });
+
+  it('takes only a run that read everything for the daily one', async () => {
+    runs = listed('update-data-nitq');
+    await tick('2027-01-02T11:24');
+    expect(started()).toEqual([['update-data-nitq.yml', { ref: 'main', inputs: { daily: 'true' } }]]);
+    calls = [];
+    runs = listed('update-data-nitq', 'update-data-nitq (daily)');
+    await tick('2027-01-02T11:24');
+    expect(started()).toEqual([]);
+  });
+
+  it('tries a start that failed again at the next two ticks, unless a run has appeared', async () => {
+    start = () => new Response('busy', { status: 502 });
+    await expect(tick('2027-01-05T11:24')).rejects.toThrow('GitHub answered 502');
+    await expect(tick('2027-01-05T11:34')).rejects.toThrow('GitHub answered 502');
+    expect(started()).toHaveLength(2);
+    runs = listed('update-data-nitq (daily)');
+    await tick('2027-01-05T11:44');
+    expect(started()).toHaveLength(2);
+    expect(calls.filter((c) => c.method === 'GET').map((c) => c.url.searchParams.get('created'))).toEqual(Array(3).fill('>=2027-01-05T11:17:00Z'));
+    calls = [];
+    await tick('2027-01-05T11:54');
+    expect(calls).toEqual([]);
   });
 
   it('asks GitHub nothing when none is due', async () => {

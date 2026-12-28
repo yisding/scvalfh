@@ -2,16 +2,16 @@
  * The refresh timer: a Cloudflare Worker that starts the tournament refreshes when GitHub does not. GitHub drops
  * scheduled runs: on the qualifiers' game days of December 2026 it started 3, 2 and 29 of the 72 due.
  *
- * Every ten minutes it asks which refreshes were due since its last tick (schedule.ts). One that GitHub has started since
- * is left alone; another is started by hand, as the "Run workflow" button would. It reads no score and writes no file:
+ * Every ten minutes it asks which refreshes were due in the last half hour (schedule.ts). One started on `main` since is
+ * left alone; another is started by hand, as the "Run workflow" button would. It reads no score and writes no file:
  * the workflow does what it always did, with its own checks. docs/operations/refreshes.md, "The timer", has the reasons,
  * and docs/operations/runbook.md, "The refresh timer", the setup.
  *
- * It has no address. A tick that fails throws, so it shows as an error in Cloudflare's dashboard; the next is ten
- * minutes on.
+ * It has no address. A tick that fails throws, so it shows as an error in Cloudflare's dashboard; the next, ten minutes
+ * on, tries again unless a run has appeared, as one can after a start that seemed to fail.
  */
 
-import { dueSince, TIMED_REFRESHES, type TimedRefresh } from './schedule';
+import { lastDue, TIMED_REFRESHES, type TimedRefresh } from './schedule';
 
 const WORKFLOWS = 'https://api.github.com/repos/yisding/scvalfh/actions/workflows';
 const BRANCH = 'main';
@@ -37,23 +37,28 @@ async function github(path: string, token: string, init: { method?: string; body
   return res;
 }
 
-/** Whether a run of the workflow was created at `since` or later. When GitHub cannot say, none was: a spare run costs little. */
-async function startedSince(workflow: string, since: Date, token: string): Promise<boolean> {
+/**
+ * Whether a run of the workflow on `main` was created at `since` or later, with `title` in its title. When GitHub cannot
+ * say, none was: a spare run costs less than a missed one.
+ */
+async function startedSince({ workflow, title = '' }: TimedRefresh, since: Date, token: string): Promise<boolean> {
   try {
     const created = encodeURIComponent(`>=${since.toISOString().slice(0, 19)}Z`);
-    const res = await github(`${workflow}/runs?per_page=1&created=${created}`, token);
-    return ((await res.json()) as { total_count: number }).total_count > 0;
+    const res = await github(`${workflow}/runs?branch=${BRANCH}&per_page=30&created=${created}`, token);
+    const { workflow_runs: runs } = (await res.json()) as { workflow_runs: { display_title: string }[] };
+    return runs.some((run) => run.display_title.includes(title));
   } catch (e) {
     console.warn(`${workflow}: could not read its runs, starting one anyway`, e);
     return false;
   }
 }
 
-async function refresh({ workflow, crons, inputs }: TimedRefresh, tick: number, token: string): Promise<void> {
-  const due = dueSince(crons, tick);
+async function refresh(timed: TimedRefresh, tick: number, token: string): Promise<void> {
+  const { workflow, crons, inputs } = timed;
+  const due = lastDue(crons, tick);
   if (!due) return;
   const at = due.toISOString().slice(0, 16);
-  if (await startedSince(workflow, due, token)) return console.log(`${workflow}: due ${at}, already started`);
+  if (await startedSince(timed, due, token)) return console.log(`${workflow}: due ${at}, already started`);
   await github(`${workflow}/dispatches`, token, { method: 'POST', body: JSON.stringify({ ref: BRANCH, ...(inputs ? { inputs } : {}) }) });
   console.log(`${workflow}: due ${at}, started`);
 }

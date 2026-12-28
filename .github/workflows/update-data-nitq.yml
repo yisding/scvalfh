@@ -11,6 +11,8 @@
 # (NITQ)".
 
 name: update-data-nitq
+# The timer finds the day's full read by this title: a run's inputs are not in GitHub's list of runs.
+run-name: update-data-nitq${{ (github.event.schedule == '17 11 * 12,1 *' || inputs.daily || inputs.force) && ' (daily)' || '' }}
 
 on:
   schedule:

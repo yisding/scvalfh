@@ -59,16 +59,18 @@ it started 3 on the 19th, 2 on the 20th and 29 on the 27th, with none from 14:09
 succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot.
 
 So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well. Every ten
-minutes it looks for the cron lines due since its last tick (`schedule.ts`, a copy of the workflows' own that
-tests/operations/refresh-timer.test.ts holds to them). It asks GitHub whether a run has been created since, and starts one
-if not, as the **Run workflow** button would. GitHub's own schedule stays on: it goes first when it works, and is what is
-left if the timer stops.
+minutes it looks for the latest cron line due in the last half hour (`schedule.ts`, a copy of the workflows' own that
+tests/operations/refresh-timer.test.ts holds to them). It asks GitHub whether a run has been created on `main` since, and
+starts one if not, as the **Run workflow** button would. GitHub's own schedule stays on: it goes first when it works, and
+is what is left if the timer stops.
 
 - **It decides nothing else.** The workflow's `window` job, its change check, its tests and its concurrency group are
-  the same whoever starts it, so a run too many costs a few small requests. In a later year it starts runs that stop at
-  the window.
+  the same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
+  every site and USA Field Hockey's lists again. In a later year it starts runs that stop at the window.
+- **A start that fails is tried again** at the next two ticks, unless a run has appeared by then.
 - **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
-  run has it on, and reads every site and USA Field Hockey's lists.
+  run has it on, and reads every site and USA Field Hockey's lists. Only a run that does so counts as the day's: the
+  workflow puts "(daily)" in its title, since GitHub's list of runs does not give their inputs.
 - **It ticks at :04, :14 … :54**, five to seven minutes after the lines it answers for.
 - **It has no address** and holds one secret, a GitHub token for this repository alone. Setting it up, renewing the token
   and reading its failures: [the runbook](runbook.md#the-refresh-timer).

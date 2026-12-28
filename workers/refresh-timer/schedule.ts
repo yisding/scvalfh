@@ -12,6 +12,8 @@ export interface TimedRefresh {
   crons: readonly string[];
   /** The inputs of the run it starts. A run given none takes the workflow's defaults. */
   inputs?: Readonly<Record<string, string>>;
+  /** What the title of a run must hold for the run to be this one (the workflow's `run-name`). Without it any run is. */
+  title?: string;
 }
 
 export const TIMED_REFRESHES: readonly TimedRefresh[] = [
@@ -39,6 +41,7 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
     workflow: 'update-data-nitq.yml',
     crons: ['17 11 * 12,1 *'],
     inputs: { daily: 'true' },
+    title: '(daily)',
   },
   {
     workflow: 'update-data-winterescape.yml',
@@ -46,8 +49,11 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
   },
 ];
 
-/** Minutes between two ticks (wrangler.jsonc `triggers`): each answers for the lines due since the one before it. */
+/** Minutes between two ticks (wrangler.jsonc `triggers`). */
 export const TICK_MINUTES = 10;
+
+/** How far back a tick looks: three ticks, so the next two make good a start that failed, or a tick that never came. */
+export const LOOK_BACK_MINUTES = 3 * TICK_MINUTES;
 
 const MINUTE = 60_000;
 
@@ -66,10 +72,10 @@ function fires(cron: string, at: Date): boolean {
   return holds(minute, at.getUTCMinutes()) && holds(hour, at.getUTCHours()) && holds(day, at.getUTCDate()) && holds(month, at.getUTCMonth() + 1);
 }
 
-/** The first minute since the last tick at which one of the lines was due, or null. */
-export function dueSince(crons: readonly string[], tick: number): Date | null {
+/** The latest minute a tick looks back on at which one of the lines was due, or null. */
+export function lastDue(crons: readonly string[], tick: number): Date | null {
   const last = Math.floor(tick / MINUTE) * MINUTE;
-  for (let ago = TICK_MINUTES - 1; ago >= 0; ago--) {
+  for (let ago = 0; ago < LOOK_BACK_MINUTES; ago++) {
     const at = new Date(last - ago * MINUTE);
     if (crons.some((cron) => fires(cron, at))) return at;
   }
