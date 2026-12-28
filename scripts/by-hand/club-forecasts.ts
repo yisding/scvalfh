@@ -71,7 +71,10 @@ function score(): number {
         : `${played} played: winner ${(r.hit * 100).toFixed(1)}% of ${r.decisive}, margin RMSE ${r.rmse.toFixed(3)}, odds log loss ${r.odds!.logLoss.toFixed(3)} (coin flip ${r.odds!.coinLoss.toFixed(3)})`;
     console.log(`${label.padEnd(30)} ${String(frozen).padStart(4)} frozen, ${did}`);
   };
-  for (const s of scored) line(s.event, s.frozen, s.played, s.results);
+  for (const s of scored) {
+    line(s.event, s.frozen, s.played, s.results);
+    if (s.missing.length > 0) console.log(`  not in the results, so not scored: ${s.missing.join(', ')} (renamed? RENAMED_TEAMS in src/ingest/club-rating/forecast-log.ts)`);
+  }
   const sum = (of: (s: (typeof scored)[number]) => number) => scored.reduce((n, s) => n + of(s), 0);
   if (scored.length !== 1) line('all', sum((s) => s.frozen), sum((s) => s.played), scored.flatMap((s) => s.results));
   return 0;

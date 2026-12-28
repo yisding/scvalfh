@@ -6,8 +6,9 @@ import { describe, expect, it } from 'vitest';
 
 import { RATED_EVENTS } from '../../../src/domain/club-rating/rated-events';
 import { UPCOMING_EVENTS } from '../../../src/ingest/club-rating/forecast-events';
-import { ForecastLogSchema, freeze, readForecastLogs, scoreLog, type FreezeInput } from '../../../src/ingest/club-rating/forecast-log';
-import type { RatedGame } from '../../../src/ingest/club-rating/games';
+import { ForecastLogSchema, freeze, readForecastLogs, RENAMED_TEAMS, scoreLog, type FreezeInput } from '../../../src/ingest/club-rating/forecast-log';
+import { readRatedGames, type RatedGame } from '../../../src/ingest/club-rating/games';
+import { DEFAULT_PARAMS } from '../../../src/ingest/club-rating/params';
 import { makeResolver, readIdentity } from '../../../src/ingest/club-rating/identity';
 import { REPO } from '../../support/helpers';
 
@@ -78,7 +79,21 @@ describe('scoring', () => {
 
   it('leaves out a game played on another day, at another event, or not at all', () => {
     const other = [made('2026-12-13', ['WC Eagles', 'Mayhem'], [3, 0]), made('2026-12-12', ['WC Eagles', 'Mayhem'], [3, 0], 'elsewhere')];
-    expect(scoreLog(log, other)).toEqual({ frozen: 2, played: 0, results: [] });
+    expect(scoreLog(log, other)).toEqual({ frozen: 2, played: 0, results: [], missing: ['Windy City'] });
+  });
+
+  it('names a team the results do not have, and scores its game once its new name is listed', () => {
+    const results = [made('2026-12-12', ['WC Eagles', 'Mayhem 1'], [3, 0]), made('2026-12-12', ['WC Eagles', 'Windy City'], [1, 0])];
+    expect(scoreLog(log, results)).toMatchObject({ frozen: 2, played: 1, missing: ['Mayhem'] });
+    const listed = scoreLog(log, results, DEFAULT_PARAMS, { next: { Mayhem: 'Mayhem 1' } });
+    expect(listed).toMatchObject({ frozen: 2, played: 2, missing: [] });
+    // As it would have scored had the name never changed; a rename of another event's team changes nothing.
+    expect(listed.results).toEqual(scoreLog(log, [made('2026-12-12', ['WC Eagles', 'Mayhem'], [3, 0]), results[1]!]).results);
+    expect(scoreLog(log, results, DEFAULT_PARAMS, { before: { Mayhem: 'Mayhem 1' } })).toMatchObject({ played: 1 });
+  });
+
+  it('expects no result yet of a game after the event’s last', () => {
+    expect(scoreLog(log, [made('2026-12-11', ['WC Eagles', 'Mayhem'], [3, 0])])).toMatchObject({ played: 0, missing: [] });
   });
 });
 
@@ -89,6 +104,17 @@ describe('the logs the repository holds', () => {
     const known = new Set([...UPCOMING_EVENTS.map((u) => u.event.id), ...RATED_EVENTS.map((e) => e.id)]);
     expect(logs.length).toBeGreaterThanOrEqual(4);
     for (const l of logs) expect(known.has(l.event), l.event).toBe(true);
+  });
+
+  it('are read through renames that are real: of a frozen name the results lack, to one they have, and none left to find at that event', () => {
+    const results = readRatedGames(REPO);
+    for (const [event, names] of Object.entries(RENAMED_TEAMS)) {
+      const log = logs.find((l) => l.event === event)!;
+      expect(scoreLog(log, results).missing, event).toEqual([]);
+      const frozen = new Set(log.freezes.flatMap((f) => f.games.flatMap((g) => g.teams)));
+      const now = new Set(results.filter((g) => g.event === event).flatMap((g) => g.teams));
+      for (const [then, since] of Object.entries(names)) expect([frozen.has(then), now.has(then), now.has(since)], `${event}: ${then}`).toEqual([true, false, true]);
+    }
   });
 
   it('list an event to come in one place: only the league under way is rated already', () => {
