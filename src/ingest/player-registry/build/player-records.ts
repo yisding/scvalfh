@@ -12,20 +12,27 @@ import { classClaims, resolveClassOf, type ClassClaim } from './class-years';
 import type { ReportDrift } from './decisions';
 import type { Draft } from './draft-players';
 import { latestFirst, teamKey } from './keys';
-import { isShortName } from './name-rules';
+import { isShortFor, isShortName } from './name-rules';
 
 type NamesEntry = PlayerIdentity['names'][number];
 
 /** One record a draft, in the drafts' order. */
-export function playerRecords(drafts: readonly Draft[], { idOf, formerIdsOf }: Identities, identity: PlayerIdentity, drift: ReportDrift): Player[] {
+export function playerRecords(
+  drafts: readonly Draft[],
+  { idOf, formerIdsOf }: Identities,
+  previous: readonly Player[],
+  identity: PlayerIdentity,
+  drift: ReportDrift,
+): Player[] {
   const decided = new DecidedNames(identity.names);
+  const before = new Map(previous.map((p) => [p.id, p]));
   const players = drafts.map((d): Player => {
     const claims = classClaims(d.stints);
     const classOf = resolveClassOf(claims);
     return {
       id: idOf.get(d) as string,
       formerIds: [...(formerIdsOf.get(d) ?? [])].sort(),
-      ...namesOf(d.stints, decided),
+      ...namesOf(d.stints, before.get(idOf.get(d) as string), decided),
       classOf,
       classOfConflicts: classOfConflicts(claims, classOf),
       identifiers: d.identifiers,
@@ -36,15 +43,41 @@ export function playerRecords(drafts: readonly Draft[], { idOf, formerIdsOf }: I
   return players;
 }
 
+type Names = Pick<Player, 'name' | 'nameParts' | 'names' | 'aliases'>;
+
 /** The official name, part by part, and what every other spelling is (src/domain/names/official-name.ts, name-parts.ts). */
-function namesOf(stints: readonly Stint[], decided: DecidedNames): Pick<Player, 'name' | 'nameParts' | 'names' | 'aliases'> {
-  const spelled = spellingsInOrder(stints);
-  const entry = decided.forPlayer(spelled, stints);
+function namesOf(stints: readonly Stint[], was: Player | undefined, decided: DecidedNames): Names {
+  const listed = spellingsInOrder(stints);
+  if (was !== undefined && keepsNames(was, stints, listed)) return namesKept(was, stints, decided);
+  const entry = decided.forPlayer(listed, stints);
   const seenAs = stints.flatMap((s) => s.observations.flatMap((o) => (o.name ? [seen(s, o, o.name)] : [])));
-  const choice = chooseNames(spelled, seenAs, entry);
+  const choice = chooseNames(listed, seenAs, entry);
   const nameParts = settleNameParts(choice.name, seenAs, choice.aliases, entry?.parts);
-  const { name, names, aliases } = namesWithParts(choice.name, choice.aliases, nameParts);
-  return { name, nameParts, names, aliases };
+  return { nameParts, ...namesWithParts(choice.name, choice.aliases, nameParts) };
+}
+
+/**
+ * Whether a player keeps the names she had: a team of her latest season has her by an initial alone (its stat sheet lists
+ * her and its roster does not), which could be one of them, and no row spells her a way they do not.
+ */
+function keepsNames(was: Player, stints: readonly Stint[], listed: readonly string[]): boolean {
+  const { season } = [...stints].sort(latestFirst)[0];
+  const had = new Set(was.names.map(nameKey));
+  const byInitialAlone = (s: Stint) => {
+    const lines = s.observations.flatMap((o) => o.name ?? []);
+    return lines.length > 0 && lines.every((n) => isShortName(n) && was.names.some((full) => isShortFor(n, full)));
+  };
+  return stints.some((s) => s.season === season && !s.gone && byInitialAlone(s)) && listed.every((n) => isShortName(n) || had.has(nameKey(n)));
+}
+
+/** The names a player had, or, where a person has decided one, what the decision makes of them. */
+function namesKept({ name, nameParts, names, aliases }: Player, stints: readonly Stint[], decided: DecidedNames): Names {
+  const entry = decided.forPlayer(names, stints);
+  if (entry === undefined) return { name, nameParts, names, aliases };
+  const choice = chooseNames(names, [], entry);
+  const lastName = nameParts.last === null ? [] : [{ name, src: 'registry', season: '', lastName: nameParts.last }];
+  const parts = settleNameParts(choice.name, lastName, choice.aliases, entry.parts);
+  return { nameParts: parts, ...namesWithParts(choice.name, choice.aliases, parts) };
 }
 
 const seen = (s: Stint, o: Observation, name: string): SpellingSeen & { lastName?: string } => ({
@@ -56,8 +89,8 @@ const seen = (s: Stint, o: Observation, name: string): SpellingSeen & { lastName
 });
 
 /**
- * A player's spellings, her latest stint's name first. A stat sheet's rebuilt or abbreviated name comes last, and is
- * listed only when no other source spells that name.
+ * A player's spellings, her latest stint's name first. A stat sheet's rebuilt name comes last, and is listed only when no
+ * other source spells that name; its abbreviated one is listed only when no spelling could be the name in full.
  */
 function spellingsInOrder(stints: readonly Stint[]): string[] {
   const latest = [...stints].sort(latestFirst);
@@ -72,7 +105,7 @@ function spellingsInOrder(stints: readonly Stint[]): string[] {
     spelled.add(o.name);
     keys.add(nameKey(o.name));
   }
-  return [...spelled];
+  return [...spelled].filter((n) => !isShortName(n) || ![...spelled].some((full) => isShortFor(n, full)));
 }
 
 /** The names a person has decided (data/player-identity.json `names`), and which players each one was used for. */

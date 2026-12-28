@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildRegistry } from '../../../../src/ingest/player-registry/build/build-registry';
-import type { Observation } from '../../../../src/ingest/player-registry/registry-schema';
+import type { Sighting } from '../../../../src/ingest/player-registry/build/sightings';
+import type { Observation, PlayersFile } from '../../../../src/ingest/player-registry/registry-schema';
 import { NO_IDENTITY, build, named, row, stat } from '../../../support/registry-rows';
 
 describe('players and stints no source lists now', () => {
@@ -126,6 +127,68 @@ describe('players and stints no source lists now', () => {
     expect(named(after, 'Ada Stone').map((p) => [p.id, p.stints.map((s) => s.gone ?? false)])).toEqual([[ada.id, [true]]]);
     expect(named(after, 'Uma Hale')[0].id).toBe(named(before, 'Uma Hale')[0].id);
     expect(build([withPage('Uma Hale', 'c2')], { previous: after, accounts })).toEqual(after);
+  });
+
+  describe('a player only a stat sheet still lists, by her initial', () => {
+    const rosterRow = row({ name: 'Ada Stone', careerIds: ['c1'], obs: { grade: 12, jersey: '9' } });
+    const statLine = stat('A. Stone', 'c1', {}, { jersey: '9' });
+    const allLeague = (over: Partial<Sighting> = {}) => row({ name: 'Ada Stone', season: '25-26', observations: [{ src: 'all-league', name: 'Ada Stone', award: 'firstTeam' }], ...over });
+    const seasonsOf = (file: PlayersFile) => file.players.map((p) => [p.name, p.stints.map((s) => `${s.sport} ${s.season}`)]);
+
+    it('is the player of the rows that have only her name, as she was', () => {
+      const before = build([rosterRow, statLine, allLeague()]);
+      const rows = [statLine, allLeague()];
+      const after = build(rows, { previous: before });
+      expect(seasonsOf(after)).toEqual([['Ada Stone', ['field-hockey 25-26', 'field-hockey 26-27']]]);
+      expect(after.players[0].id).toBe(before.players[0].id);
+      expect(build(rows, { previous: after })).toEqual(after);
+    });
+
+    it('is that player though another sport still names the career', () => {
+      const soccer = { sport: 'soccer' as const };
+      const rows = [rosterRow, { ...statLine, ...soccer }, allLeague(soccer)];
+      const after = build(rows, { previous: build([...rows, { ...rosterRow, ...soccer }]) });
+      expect(seasonsOf(after)).toEqual([['Ada Stone', ['soccer 25-26', 'field-hockey 26-27', 'soccer 26-27']]]);
+      expect(build(rows, { previous: after })).toEqual(after);
+    });
+
+    it('is not the player her career was last season', () => {
+      // A coach typed her over last year's row, so last year's sheet has another name under the career.
+      const lastYear = stat('Bea Reed', 'c1', { season: '25-26' }, { grade: 11 });
+      const before = build([lastYear, rosterRow, statLine]);
+      const after = build([lastYear, statLine], { previous: before });
+      expect(after.players.map((p) => [p.id, p.name, p.stints.map((s) => s.season)])).toEqual(before.players.map((p) => [p.id, p.name, p.stints.map((s) => s.season)]));
+      expect(build([lastYear, statLine], { previous: after })).toEqual(after);
+    });
+
+    it('stays the player a person said she is by that name', () => {
+      const volleyball = row({ name: 'Ada Stowe', careerIds: ['c2'], sport: 'volleyball' });
+      const identity = { ...NO_IDENTITY, sameAs: [{ sport: 'field-hockey' as const, team: 'alpha', name: 'Ada Stone', careerId: 'c2', basis: 'one player in two sports' }] };
+      const before = build([rosterRow, statLine, volleyball], { identity });
+      const after = build([statLine, volleyball], { identity, previous: before });
+      expect(after.players.map((p) => [p.id, p.names])).toEqual(before.players.map((p) => [p.id, p.names]));
+      expect(after.players).toHaveLength(1);
+      expect(build([statLine, volleyball], { identity, previous: after })).toEqual(after);
+    });
+
+    it('is not the player the career was, when the sheet gives another name', () => {
+      const rows = [stat('B. Reed', 'c1'), allLeague()];
+      const after = build(rows, { previous: build([rosterRow, allLeague()]) });
+      expect(seasonsOf(after)).toEqual(expect.arrayContaining([['B. Reed', ['field-hockey 26-27']], ['Ada Stone', ['field-hockey 25-26']]]));
+      expect(after.players).toHaveLength(2);
+    });
+
+    it('is never joined to a teammate of the same name', () => {
+      const namesake = row({ name: 'Ada Stone', careerIds: ['c2'], obs: { grade: 9, jersey: '4' } });
+      const rows = [statLine, namesake];
+      const careers = (file: PlayersFile) => file.players.map((p) => [p.name, p.identifiers.map((i) => (i.kind === 'maxpreps-career' ? i.careerId : i.kind))]);
+      for (const before of [build([rosterRow, statLine, namesake]), build([rosterRow, statLine])]) {
+        const after = build(rows, { previous: before });
+        expect(careers(after)).toEqual([['Ada Stone', ['c1']], ['Ada Stone', ['c2']]]);
+        expect(after.players[0].id).toBe(before.players[0].id);
+        expect(build(rows, { previous: after })).toEqual(after);
+      }
+    });
   });
 
   it('a gone stint is still gone once its season is only carried forward', () => {

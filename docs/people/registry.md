@@ -141,6 +141,11 @@ when the row is otherwise as it was, or when the overlay's record about her foll
 (`src/ingest/player-registry/build/assign-ids.ts`). Otherwise, with no earlier season to join the two by name, the row is
 a new player and she is kept, marked `gone`.
 
+A player the roster page has dropped can still have a line on the stat sheet, which gives only an initial and a last
+name. She keeps the name the registry had for her career, and the rows that have only her name stay hers, when the line
+could be short for that name and no teammate has it too (`withNamesBefore` in
+`src/ingest/player-registry/build/previous-registry.ts`).
+
 Last season's players come from MaxPreps' stat sheets, which are not rosters (a sheet lists only the
 players a coach entered a line for):
 
