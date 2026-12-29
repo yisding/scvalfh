@@ -7,7 +7,7 @@ comment citing the Next behaviour it matches.
 
 ## The ten gaps of vinext 1.4.9
 
-`patches/vinext@1.4.9.patch`, 53 hunks in 16 files. Paths are under `node_modules/vinext/dist/`.
+`patches/vinext@1.4.9.patch`, 54 hunks in 16 files. Paths are under `node_modules/vinext/dist/`.
 
 | # | Gap | Files |
 | --- | --- | --- |
@@ -59,6 +59,11 @@ comment citing the Next behaviour it matches.
     when the project sets one. Next compares the build ID itself, so there two builds with one ID are already one build.
     `scripts/bundler/build-id.ts` makes ours. Two builds with one ID are one to a page left open as well: it keeps its
     layouts and takes only the next page's data, so the ID changes with anything a layout shows.
+
+The patch also adds one thing no Next.js has, in build/prerender.js: before it draws a page, the prerender offers it to the
+function at `globalThis[Symbol.for("scvalfh.keptPage")]`, where there is one. `scripts/bundler/kept-pages.ts` puts it there,
+and returns a page an earlier build drew ([what a deploy draws](../deployment.md#how-the-sites-deploy)). Without it a build
+draws every page.
 
 ## The one gap of @vinext/cloudflare 1.5.1
 

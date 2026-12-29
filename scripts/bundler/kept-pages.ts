@@ -3,7 +3,7 @@
  *
  * A qualifier's new score is on some fifty of field hockey's 3,650 pages, and a build drew them all. Two builds with one
  * build ID differ only in the RESULTS files (build-id.ts), so of a build with the same ID as the last full one, only the
- * pages that can show results have to be drawn. The rest are copied from the ones that build left behind.
+ * pages that can show results have to be drawn. The rest are the ones that build left behind.
  *
  * Which pages can show results:
  * - the pages of NO_RESULTS cannot: nothing they import reaches the results, and what the root layout shows of them is in
@@ -13,7 +13,7 @@
  *   No import says so: check-kept-pages.yml builds the site with two sets of real results every night, and compares.
  *
  * `SCVAL_PAGE_CACHE` names the folder the pages are left in; without it a build draws every page and leaves none.
- * `.github/workflows/deploy.yml` alone sets it. vinext asks for each page before it draws it (patches/vinext@1.4.9.patch).
+ * Only deploy.yml and check-kept-pages.yml set it. vinext asks for each page before it draws it (patches/vinext@1.4.9.patch).
  */
 
 import { execFileSync } from 'node:child_process';
@@ -106,10 +106,19 @@ interface KeptPages {
 const LIST = 'pages.json';
 export const pageOf = (entry: PageEntry): string => entry.path ?? entry.route;
 export const filesOf = (page: string): string[] => ['html', 'rsc'].map((extension) => `${page.slice(1)}.${extension}`);
-const copy = (from: string, to: string) => {
+/**
+ * Puts a file in a second place without writing it again: field hockey's are 900 MB. A build removes its last output
+ * before it writes, and keepPages() what it replaces, so neither writes into a file the other has.
+ */
+function share(from: string, to: string): void {
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(from, to);
-};
+  try {
+    fs.linkSync(from, to);
+  } catch {
+    // Another disk, or one without links.
+    fs.copyFileSync(from, to);
+  }
+}
 
 /** The pages kept in `folder` under `key`, or null: none there, another build's, or a list that cannot be read. */
 export function readKept(folder: string, key: string): KeptPages | null {
@@ -137,7 +146,7 @@ export function keptPage(folder: string, key: string, results: Record<string, st
     const entry = pages.get(urlPath);
     if (!entry || entry.route !== routePattern || showsResults(routePattern, urlPath, changed)) return undefined;
     const outputFiles = filesOf(urlPath);
-    for (const file of outputFiles) copy(path.join(folder, file), path.join(outDir, file));
+    for (const file of outputFiles) share(path.join(folder, file), path.join(outDir, file));
     return { ...entry, outputFiles };
   };
 }
@@ -147,7 +156,7 @@ export function keepPages(folder: string, key: string, results: Record<string, s
   const { routes } = JSON.parse(fs.readFileSync(path.join(serverDir, 'vinext-prerender.json'), 'utf8')) as { routes: PageEntry[] };
   const pages = routes.filter((entry) => entry.router === 'app' && entry.status === 'rendered' && !showsResults(entry.route, pageOf(entry), []));
   fs.rmSync(folder, { recursive: true, force: true });
-  for (const file of pages.flatMap((entry) => filesOf(pageOf(entry)))) copy(path.join(serverDir, 'prerendered-routes', file), path.join(folder, file));
+  for (const file of pages.flatMap((entry) => filesOf(pageOf(entry)))) share(path.join(serverDir, 'prerendered-routes', file), path.join(folder, file));
   // Last, so a folder that was not finished has no list and is not used.
   const kept: KeptPages = { key, results, pages };
   fs.writeFileSync(path.join(folder, LIST), JSON.stringify(kept));

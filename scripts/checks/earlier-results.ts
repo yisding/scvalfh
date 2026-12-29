@@ -13,6 +13,7 @@ import { loadFestival } from '../../src/domain/tournaments/event-file-schema';
 import { loadNitqSeason } from '../../src/domain/tournaments/nitq-schema';
 import { RESULTS } from '../bundler/build-id';
 import { eventsOf, RESULTS_FILES } from '../bundler/kept-pages';
+import { runCliIfMain } from '../lib/cli';
 
 /** How many commits back to look: about two game days. */
 const COMMITS = 60;
@@ -37,7 +38,7 @@ function eventsAt(commit: string, file: string): Map<string, unknown> {
 }
 
 /** The file today with one event as it was, or null: the same results, other facts, or one the site no longer reads. */
-function putBack(file: string, now: unknown, key: string, event: unknown): unknown {
+export function putBack(file: string, now: unknown, key: string, event: unknown): unknown {
   const today = new Map(eventsOf(file, now));
   if (event === undefined || !today.has(key) || JSON.stringify(today.get(key)) === JSON.stringify(event)) return null;
   const json = withEvent(file, now, key, event);
@@ -51,7 +52,7 @@ function putBack(file: string, now: unknown, key: string, event: unknown): unkno
   }
 }
 
-function main(): void {
+export function main(): number {
   const now = new Map(RESULTS_FILES.map((file) => [file, JSON.parse(readFileSync(file, 'utf8')) as unknown]));
   const commits = git('log', `-${COMMITS}`, '--format=%H', '--', ...RESULTS_FILES).split('\n').filter(Boolean);
   for (const [i, commit] of commits.entries()) {
@@ -68,11 +69,11 @@ function main(): void {
         }
         writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
         console.log(`${key} as it was at ${at.slice(0, 8)}`);
-        return;
+        return 0;
       }
     }
   }
   throw new Error(`no results of the last ${COMMITS} commits differ from today's in results alone`);
 }
 
-main();
+runCliIfMain(import.meta.url, main);

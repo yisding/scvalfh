@@ -111,7 +111,8 @@ describe('a build that keeps its pages', () => {
     rmSync(dist, { recursive: true, force: true });
     put(dist, 'BUILD_ID', id);
     const packed: string[] = [];
-    const adapter = withKeptPages({ output: { finalizePrerenderOutput: () => void packed.push('packed') } }, { folder, root, builtAt });
+    const pack = (output: { root: string; clientOutDir: string }) => void packed.push(output.clientOutDir);
+    const adapter = withKeptPages({ output: { finalizePrerenderOutput: pack } }, { folder, root, builtAt });
     const hook = (globalThis as Record<symbol, unknown>)[Symbol.for('scvalfh.keptPage')] as Hook;
     const out = path.join(dist, 'prerendered-routes');
     const drawn: string[] = [];
@@ -128,8 +129,8 @@ describe('a build that keeps its pages', () => {
       return entry;
     });
     put(dist, 'vinext-prerender.json', JSON.stringify({ routes }));
-    await adapter.output.finalizePrerenderOutput({ root, clientOutDir: 'x' });
-    expect(packed).toEqual(['packed']);
+    await adapter.output.finalizePrerenderOutput({ root, clientOutDir: 'assets' });
+    expect(packed).toEqual(['assets']);
     expect(routes).toEqual(ENTRIES);
     return { drawn, text: (file: string) => readFileSync(path.join(out, file), 'utf8') };
   }
@@ -175,6 +176,10 @@ describe('a build that keeps its pages', () => {
     await build(at, 'first');
     rmSync(path.join(at.folder, 'pages.json'));
     expect((await build(at, 'second')).drawn).toEqual(EVERY);
+  });
+
+  it('is asked by the patched vinext, which has no such question of its own', () => {
+    expect(readFileSync(path.join(REPO, 'node_modules/vinext/dist/build/prerender.js'), 'utf8')).toContain('globalThis[Symbol.for("scvalfh.keptPage")]');
   });
 
   it('asks and keeps nothing where no folder is named', () => {

@@ -57,10 +57,23 @@ just the pages the new scores are on. Any other change makes a new ID and sends 
 each page says when it was read. A build with something not committed gets a random ID. Eight batches of files go up at
 once, where `cf` alone sends three ([the patch](operations/vinext-patch.md#the-one-setting-added-to-cf)).
 
-**What a deploy draws** is the preview images it has not drawn before. They are nearly half of a build's rendering, and most
-stay the same from one build to the next. `src/site/metadata/draw-image.ts` keeps each under a hash of what is on it, in a
-folder that GitHub's Actions cache holds between deploys, one per site. A new version of the renderer starts it afresh, and
-`ci` draws them all.
+**What a deploy draws** is what no earlier build has drawn. GitHub's Actions cache holds both kinds between deploys, and `ci`
+draws everything.
+
+- **Preview images**, nearly half of a build's rendering. `src/site/metadata/draw-image.ts` keeps each under a hash of what
+  is on it, one folder per site. A new version of the renderer starts it afresh.
+- **Field hockey's pages**, when only a tournament's results changed. A full build leaves its pages behind, and a later one
+  with the same build ID, the same files in `public/` and the same Pacific day takes them back, all but the ones that can
+  show the new results: the changed event's own, the clubs', the tournament lists, the home page and a few more.
+  `scripts/bundler/kept-pages.ts` has the rules.
+
+A kept page that should have been drawn would go on showing old results, so two things watch the rules. A test walks the
+imports of every school page and fails if one reaches a results file. For the tournaments' pages, which all do,
+`check-kept-pages.yml` builds the site twice every night, with one event's results as they were some days ago and as they are
+now, and compares each page that would have been kept. If one differs, the run is red and deploys draw every page until
+`scripts/bundler/kept-pages.ts` changes. **To draw every page once**, run the `deploy` workflow by hand with "Deploy every
+site, changed or not". **To turn kept pages back on** after a fault that was not in that file, delete the `pages-off-…` entry
+under Actions, Caches.
 
 **The comparison is with what is live**, not with the push before: each version is tagged with its commit, and
 `scripts/deploy/deploy-gate.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by

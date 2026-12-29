@@ -101,7 +101,7 @@ export default defineConfig(({ mode }) => {
                */
               cache: {
                 cdn: withKeptPages(stripAfterPrerender(withPlainFiles(staticAssetsAdapter())), {
-                  folder: sport === 'field-hockey' ? env.SCVAL_PAGE_CACHE : undefined,
+                  folder: sport === 'field-hockey' ? process.env.SCVAL_PAGE_CACHE : undefined,
                   root: import.meta.dirname,
                   builtAt: buildAt,
                 }),

@@ -10,10 +10,17 @@ import { appendFileSync } from 'node:fs';
 
 import { buildId } from '../bundler/build-id';
 import { keptPagesKey } from '../bundler/kept-pages';
+import { runCliIfMain } from '../lib/cli';
 
-const root = process.cwd();
-const now = new Date().toISOString();
-const id = buildId(root, 'field-hockey', process.env.SITE_URL ?? '', now);
-const key = id === null ? '' : keptPagesKey(root, id, now);
-console.log(key || 'no key: something here is not committed');
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `key=${key}\n`);
+export function main(): number {
+  const { SITE_URL = '', GITHUB_OUTPUT } = process.env;
+  const root = process.cwd();
+  const now = new Date().toISOString();
+  const id = buildId(root, 'field-hockey', SITE_URL, now);
+  const key = id === null ? '' : keptPagesKey(root, id, now);
+  console.log(key || 'no key: something here is not committed');
+  if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `key=${key}\n`);
+  return 0;
+}
+
+runCliIfMain(import.meta.url, main);
