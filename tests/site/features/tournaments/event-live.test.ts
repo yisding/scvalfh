@@ -241,7 +241,7 @@ describe('a game in progress on the pages', () => {
       games: 1,
       days,
       rows: [],
-      fresh: { stamp: 's', url: `${m.base}/clubs`, read: 'Thu 3:42 PM ET', source: m.file.tournament.resultsUrl, windows },
+      fresh: { stamp: 's', base: m.base, read: 'Thu 3:42 PM ET', source: m.file.tournament.resultsUrl, windows },
     });
     const page = createElement(ClubNextSection, { club: row.team.clubName, next: { events: [next('0-1')], undated: [], datesRead: null } });
     const html = render(page);

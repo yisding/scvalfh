@@ -43,7 +43,7 @@ Cloudflare build reads `.env.cloudflare` and never `.env.production`. The produc
 minutes, and GitHub's runners are free for a public repository.
 
 **What starts it**: a push to `main`, the end of any workflow that pushes data (GitHub starts nothing for a push made with a
-workflow's own token), and once a day a schedule. Each run has a job per site, and every job does the same: check out
+workflow's own token), a tournament's refresh as soon as it has pushed, and once a day a schedule. Each run has a job per site, and every job does the same: check out
 `main`'s tip, ask Cloudflare which commit the site is serving, and deploy only if a file the site is built from has
 changed since. The run's summary says why each site was deployed or left.
 
@@ -54,7 +54,13 @@ list, and `tests/operations/site-paths.test.ts` fails if a build reaches a path 
 **What a deploy uploads** is the files Cloudflare does not have yet. Every page carries the build's ID
 (`scripts/bundler/build-id.ts`), which stays the same when only a tournament's results changed, so on its days a deploy sends
 just the pages the new scores are on. Any other change makes a new ID and sends every page; a snapshot's would anyway, as
-each page says when it was read. A build with something not committed gets a random ID.
+each page says when it was read. A build with something not committed gets a random ID. Eight batches of files go up at
+once, where `cf` alone sends three ([the patch](operations/vinext-patch.md#the-one-setting-added-to-cf)).
+
+**What a deploy draws** is the preview images it has not drawn before. They are nearly half of a build's rendering, and most
+stay the same from one build to the next. `src/site/metadata/draw-image.ts` keeps each under a hash of what is on it, in a
+folder that GitHub's Actions cache holds between deploys, one per site. A new version of the renderer starts it afresh, and
+`ci` draws them all.
 
 **The comparison is with what is live**, not with the push before: each version is tagged with its commit, and
 `scripts/deploy/deploy-gate.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
@@ -71,8 +77,8 @@ runs `tests/refresh/` before it pushes. A build that fails leaves the last good 
 comparison. **To go back to an earlier version**, roll back on the Worker's Deployments page in Cloudflare, and revert
 the commit before anything else is pushed: the next run finds the site behind and deploys `main` again.
 
-**One Worker is not a site**: `scvalfh-refresh-timer`, which starts the tournament refreshes GitHub drops. It is deployed
-by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
+**One Worker is not a site**: `scvalfh-refresh-timer`, which starts the tournament refreshes when scores change and when
+GitHub drops a run. It is deployed by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
 
 ### The token
 
@@ -120,6 +126,10 @@ One `vite.config.ts` serves both vinext targets. `--mode cloudflare` adds Cloudf
 A Worker has no filesystem, so the prerendered pages are packed into the static assets with an index. `/_next/static/**`
 is served without touching the Worker. A page's address always reaches the Worker, which looks it up in the index and
 answers with the stored bytes. The raw stored files cannot be fetched directly.
+
+One route is a file at its own address, which the Worker never sees: `/tournaments/stamps.json`
+(`scripts/bundler/plain-files.ts`). Every open tournament page asks for it once a minute, and a request that reaches a Worker
+counts against the free plan's 100,000 a day, which the five sites share.
 
 `pnpm preview:cloudflare` serves that output in workerd, the runtime Cloudflare runs. It differs from the Node servers
 only here:

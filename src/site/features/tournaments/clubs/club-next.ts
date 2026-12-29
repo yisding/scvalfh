@@ -71,7 +71,7 @@ export interface NextLive extends NextHead {
   /** How its teams are doing, once one of them has a result (club-page-view.ts fills it). */
   rows: ClubTeamRow[];
   /** The files' stamp for the soonest event's "New scores are in" line, and its live windows. */
-  fresh: { stamp: string; url: string; read: string; source: string; windows: string | null } | null;
+  fresh: { stamp: string; base: string; read: string; source: string; windows: string | null } | null;
 }
 
 /** An event with dates and no schedule here: the club's plan to enter it, or the NIT its teams qualified for. */
@@ -136,7 +136,7 @@ function liveEvent(e: LiveEdition, teams: readonly LiveTeam[]): NextLive {
     games: games.length,
     days: open > 0 ? [days[open]!, ...days.filter((_, i) => i !== open)] : days,
     rows: [],
-    fresh: { stamp: chrome.resultsStamp, url: `${m.base}/clubs`, read: chrome.stamp, source: chrome.resultsUrl, windows: liveWindowsOf(e.festivalKey) },
+    fresh: { stamp: chrome.resultsStamp, base: m.base, read: chrome.stamp, source: chrome.resultsUrl, windows: liveWindowsOf(e.festivalKey) },
   };
 }
 

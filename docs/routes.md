@@ -60,7 +60,8 @@ Per-league pages show their own region's league chips.
 
 Every prerendered game, date, team and league page also has a generated `opengraph-image` route
 (the clubs pages and `/rankings` take the site's root card), and the site publishes `sitemap.xml`, `robots.txt` and
-a web manifest (`app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`). The phone tab bar has five
+a web manifest (`app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`), and `/tournaments/stamps.json`, which an open
+tournament page asks for new scores (DESIGN §35.7). The phone tab bar has five
 cells (Scores, Standings, Playoffs, Teams, More) and the header six links (Scores, Standings, Playoffs, Teams,
 Leaders, JV; DESIGN §33), field hockey's a seventh, Tournaments (DESIGN §74.6). In the volleyball build, while the club season is its home, the header gains a seventh,
 "Club season", and the More sheet a first row for it, above the reader's team (DESIGN §40.4). After hydration Scores, Teams and Playoffs follow the league you are

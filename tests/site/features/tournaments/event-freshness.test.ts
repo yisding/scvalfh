@@ -1,37 +1,37 @@
 /**
  * "New scores are in" (DESIGN §35.7; src/site/features/tournaments/event/freshness-poll.ts, EventFreshness.tsx):
- * ncfh.net sends no ETag or Last-Modified, so the poll compares the scores stamp every festival page prints
- * (`data-fest-stamp`, the committed file's fetchedAt) instead. Here: the stamp is on the rendered pages, including the
- * one polled, and the poll, driven with a fake fetch, clock and tab, asks the right page, says so once on a change and
- * otherwise keeps quiet, and never polls when it cannot tell.
+ * an open page asks /tournaments/stamps.json for the stamp of each event's scores and compares its own event's with the
+ * one it was built with. Here: the file has every live event, with the stamp its pages print, and the poll, driven with a
+ * fake fetch, clock and tab, asks for that file, says so once on a change and otherwise keeps quiet, and never polls when
+ * it cannot tell.
  */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import {
-  FEST_STAMP_ATTR,
-  FRESHNESS_EVERY_MS,
-  FRESHNESS_URL,
-  freshnessUrl,
-  freshnessVerdict,
-  pollFreshness,
-  stampIn,
-  type FreshnessEnv,
-} from '../../../../src/site/features/tournaments/event/freshness-poll';
+import * as stampsRoute from '../../../../app/tournaments/stamps.json/route';
+import { FRESHNESS_EVERY_MS, freshnessVerdict, pollFreshness, STAMPS_URL, type FreshnessEnv } from '../../../../src/site/features/tournaments/event/freshness-poll';
+import { PLAIN_FILES } from '../../../../scripts/bundler/plain-files';
+import { liveEditions } from '../../../../src/store/tournaments/tournaments';
 import { getFestival } from '../../../../src/store/tournaments/live-event-files';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
 import { festivalResultsStamp } from '../../../../src/domain/tournaments/results-stamp';
+import { REPO } from '../../../support/helpers';
 import { festivalRoutes } from '../../../support/tournament-routes';
 
 // The festival's hub and club index, at /tournaments/festival/2026 (DESIGN §57), through the real route files.
 const { Hub: FestivalPage, Clubs: ClubsPage } = festivalRoutes('festival');
 
 const FILE = getFestival();
-const OWN = '2026-11-26T17:08:00.000Z';
-const page = (stamp: string | null) => `<p class="m-0"${stamp === null ? '' : ` ${FEST_STAMP_ATTR}="${stamp}"`}>Scores as of …</p>`;
+const EVENT = FESTIVAL_EVENTS.festival.base;
+const OWN = '42d46798';
+const NEWER = '0c1e5f22';
+const stamps = (stamp: string | null) => ({ '/tournaments/other/2026': NEWER, ...(stamp === null ? {} : { [EVENT]: stamp }) });
 
 /** A browser the poll can run in: `tick()` fires the interval once and lets the fetch settle. */
-function fakeBrowser(bodies: Array<string | Error>, visible = true) {
+function fakeBrowser(bodies: unknown[], visible = true) {
   const calls: Array<{ url: string; init: unknown }> = [];
   let interval: (() => void) | null = null;
   let listener: (() => void) | null = null;
@@ -39,9 +39,9 @@ function fakeBrowser(bodies: Array<string | Error>, visible = true) {
   const env: FreshnessEnv = {
     fetch: async (url, init) => {
       calls.push({ url, init });
-      const body = bodies.shift() ?? page(OWN);
+      const body = bodies.shift() ?? stamps(OWN);
       if (body instanceof Error) throw body;
-      return { ok: true, text: async () => body };
+      return { ok: true, json: async () => body };
     },
     visible: () => state.visible,
     onVisibility: (fn) => {
@@ -79,18 +79,18 @@ function fakeBrowser(bodies: Array<string | Error>, visible = true) {
 }
 
 describe('the scores stamp on the pages', () => {
-  it('every festival page prints the stamp of the results, the polled page included', async () => {
-    expect(FRESHNESS_URL).toBe('/tournaments/festival/2026/clubs');
-    // A literal in the import-free leaf: the festival's club index under its edition's base
-    // (src/domain/tournaments/editions.ts).
-    expect(FRESHNESS_URL).toBe(freshnessUrl(FESTIVAL_EVENTS.festival.base));
-    const clubs = renderToStaticMarkup(await ClubsPage());
-    const hub = renderToStaticMarkup(await FestivalPage());
-    const stamp = festivalResultsStamp(FILE);
-    expect(stamp).toMatch(/^[0-9a-f]{8}$/);
-    expect(stampIn(clubs)).toBe(stamp);
-    expect(stampIn(hub)).toBe(stamp);
-    expect(freshnessVerdict(stamp, clubs)).toBe('same');
+  it('is in the file for every live event, and on that event’s pages', async () => {
+    expect(stampsRoute.dynamic).toBe('force-static');
+    const file = (await (await stampsRoute.GET()).json()) as Record<string, string>;
+    expect(Object.keys(file).sort()).toEqual(liveEditions().map((e) => e.path).sort());
+    for (const stamp of Object.values(file)) expect(stamp).toMatch(/^[0-9a-f]{8}$/);
+    expect(file[EVENT]).toBe(festivalResultsStamp(FILE));
+    for (const html of [renderToStaticMarkup(await ClubsPage()), renderToStaticMarkup(await FestivalPage())]) {
+      expect(html).toContain(`data-fest-stamp="${file[EVENT]}"`);
+    }
+    // The address the poll asks for is this route's.
+    expect(existsSync(path.join(REPO, 'app', STAMPS_URL, 'route.ts'))).toBe(true);
+    expect(PLAIN_FILES).toContain(STAMPS_URL);
   });
 
   // TourneyMachine moves its version about once an hour with no new result (5:01:59, 6:02:01, 7:02:03 PM on
@@ -116,33 +116,33 @@ describe('the scores stamp on the pages', () => {
   });
 
   it('reads the verdict: same, changed, or unknown with no stamp', () => {
-    expect(freshnessVerdict(OWN, page(OWN))).toBe('same');
-    expect(freshnessVerdict(OWN, page('2026-11-26T17:31:00.000Z'))).toBe('changed');
-    expect(freshnessVerdict(OWN, page(null))).toBe('unknown');
+    expect(freshnessVerdict(OWN, EVENT, stamps(OWN))).toBe('same');
+    expect(freshnessVerdict(OWN, EVENT, stamps(NEWER))).toBe('changed');
+    for (const none of [stamps(null), {}, null, 'no', { [EVENT]: 7 }]) expect(freshnessVerdict(OWN, EVENT, none)).toBe('unknown');
   });
 });
 
 describe('the poll', () => {
-  it('GETs the small festival page uncached every 3 minutes, and keeps quiet while the stamp is the same', async () => {
-    const b = fakeBrowser([page(OWN), page(OWN)]);
+  it('GETs the file uncached every minute, and keeps quiet while the stamp is the same', async () => {
+    const b = fakeBrowser([stamps(OWN), stamps(OWN)]);
     let changed = 0;
-    pollFreshness({ stamp: OWN, complete: false, onChange: () => changed++, env: b.env });
+    pollFreshness({ stamp: OWN, event: EVENT, complete: false, onChange: () => changed++, env: b.env });
     // Nothing on load: the page's own stamp is the baseline.
     expect(b.calls).toEqual([]);
     await b.tick();
     await b.tick();
     expect(b.calls).toEqual([
-      { url: FRESHNESS_URL, init: { cache: 'no-store' } },
-      { url: FRESHNESS_URL, init: { cache: 'no-store' } },
+      { url: STAMPS_URL, init: { cache: 'no-store' } },
+      { url: STAMPS_URL, init: { cache: 'no-store' } },
     ]);
     expect(changed).toBe(0);
     expect(b.running()).toBe(true);
   });
 
   it('says so once when the stamp moves, then stops', async () => {
-    const b = fakeBrowser([page(OWN), page('2026-11-26T17:31:00.000Z')]);
+    const b = fakeBrowser([stamps(OWN), stamps(NEWER)]);
     let changed = 0;
-    pollFreshness({ stamp: OWN, complete: false, onChange: () => changed++, env: b.env });
+    pollFreshness({ stamp: OWN, event: EVENT, complete: false, onChange: () => changed++, env: b.env });
     await b.tick();
     await b.tick();
     expect(changed).toBe(1);
@@ -152,10 +152,10 @@ describe('the poll', () => {
     expect(b.calls).toHaveLength(2);
   });
 
-  it('stops without a word when the page carries no stamp (it cannot tell), and keeps going after an error', async () => {
-    const b = fakeBrowser([new Error('offline'), page(null)]);
+  it('stops without a word when the file has no stamp of the event (it cannot tell), and keeps going after an error', async () => {
+    const b = fakeBrowser([new Error('offline'), stamps(null)]);
     let changed = 0;
-    pollFreshness({ stamp: OWN, complete: false, onChange: () => changed++, env: b.env });
+    pollFreshness({ stamp: OWN, event: EVENT, complete: false, onChange: () => changed++, env: b.env });
     await b.tick();
     expect(b.running()).toBe(true);
     await b.tick();
@@ -169,7 +169,7 @@ describe('the poll', () => {
       { stamp: OWN, complete: true },
     ]) {
       const b = fakeBrowser([]);
-      pollFreshness({ ...opts, onChange: () => {}, env: b.env });
+      pollFreshness({ ...opts, event: EVENT, onChange: () => {}, env: b.env });
       await b.tick();
       expect(b.running()).toBe(false);
       expect(b.listening()).toBe(false);
@@ -178,8 +178,8 @@ describe('the poll', () => {
   });
 
   it('pauses while the tab is hidden, and checks at once when it comes back', async () => {
-    const b = fakeBrowser([page(OWN)], false);
-    pollFreshness({ stamp: OWN, complete: false, onChange: () => {}, env: b.env });
+    const b = fakeBrowser([stamps(OWN)], false);
+    pollFreshness({ stamp: OWN, event: EVENT, complete: false, onChange: () => {}, env: b.env });
     expect(b.running()).toBe(false);
     await b.show(true);
     expect(b.calls).toHaveLength(1);

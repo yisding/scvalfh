@@ -48,6 +48,8 @@ on:
 
 permissions:
   contents: write
+  # Starts deploy.yml.
+  actions: write
 
 jobs:
   # In the event's dates, and did TourneyMachine's version stamp move? Nothing is checked out or installed.
@@ -162,44 +164,6 @@ jobs:
           # Unquoted: one argument a file.
           pnpm exec vitest run $TEST_FILES
 
-      # Non-blocking: what the pages' copy says of the event still holds for the file just fetched. The two describes
-      # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run,
-      # never a failure: the scores still commit, and the fix is to the copy.
-      - name: Copy check
-        if: inputs.copy_test != ''
-        continue-on-error: true
-        env:
-          COPY_TEST: ${{ inputs.copy_test }}
-        run: |
-          set +e -uo pipefail
-          if pnpm exec vitest run "$COPY_TEST" -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
-            echo "the pages' copy still holds for this read"
-          else
-            echo "::warning::the ${LABEL#the } pages' copy no longer matches the data: see ${COPY_TEST}"
-            tail -40 copy-check.log
-          fi
-          rm -f copy-check.log
-          exit 0
-
-      # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from the
-      # caller's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines it
-      # prints under the caller's `schedule:`. The suite checks the derivation on frozen slots only.
-      - name: Schedule drift check
-        continue-on-error: true
-        run: |
-          # Not -e: a failed derivation is a warning like the rest, not a failed step.
-          set +e -uo pipefail
-          derived=$(pnpm -s festival-crons --event "$EVENT" | grep -E "^ *- cron: " | sed 's/^ *//')
-          scheduled=$(grep -E "^ *- cron: " ".github/workflows/update-data-${EVENT}.yml" | sed 's/^ *//')
-          if [ -z "$derived" ]; then
-            echo "::warning::could not derive ${LABEL}'s cron lines (pnpm festival-crons --event ${EVENT}); schedule not checked"
-          elif [ "$derived" != "$scheduled" ]; then
-            echo "::warning::${LABEL}'s slots moved: paste these under schedule: in update-data-${EVENT}.yml%0A${derived//$'\n'/%0A}"
-          else
-            echo "the cron lines match ${LABEL}'s slots"
-          fi
-          exit 0
-
       - name: Commit the data that changed
         id: commit
         run: |
@@ -238,6 +202,54 @@ jobs:
           done
           echo "::error::could not push the ${LABEL#the } commit after three tries"
           exit 1
+
+      # deploy.yml follows this workflow, but only once it has ended: after the checks below, the job's clean-up and
+      # GitHub's handing over. So the deploy is started here, by hand as it were, which is the one start GitHub allows a
+      # workflow's own token. The run that follows at the end finds the site up to date. A deploy builds main alone.
+      - name: Start the deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+      # Non-blocking: what the pages' copy says of the event still holds for the file just fetched. The two describes
+      # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run,
+      # never a failure: the scores still commit, and the fix is to the copy.
+      - name: Copy check
+        if: inputs.copy_test != ''
+        continue-on-error: true
+        env:
+          COPY_TEST: ${{ inputs.copy_test }}
+        run: |
+          set +e -uo pipefail
+          if pnpm exec vitest run "$COPY_TEST" -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+            echo "the pages' copy still holds for this read"
+          else
+            echo "::warning::the ${LABEL#the } pages' copy no longer matches the data: see ${COPY_TEST}"
+            tail -40 copy-check.log
+          fi
+          rm -f copy-check.log
+          exit 0
+
+      # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from the
+      # caller's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines it
+      # prints under the caller's `schedule:`. The suite checks the derivation on frozen slots only.
+      - name: Schedule drift check
+        continue-on-error: true
+        run: |
+          # Not -e: a failed derivation is a warning like the rest, not a failed step.
+          set +e -uo pipefail
+          derived=$(pnpm -s festival-crons --event "$EVENT" | grep -E "^ *- cron: " | sed 's/^ *//')
+          scheduled=$(grep -E "^ *- cron: " ".github/workflows/update-data-${EVENT}.yml" | sed 's/^ *//')
+          if [ -z "$derived" ]; then
+            echo "::warning::could not derive ${LABEL}'s cron lines (pnpm festival-crons --event ${EVENT}); schedule not checked"
+          elif [ "$derived" != "$scheduled" ]; then
+            echo "::warning::${LABEL}'s slots moved: paste these under schedule: in update-data-${EVENT}.yml%0A${derived//$'\n'/%0A}"
+          else
+            echo "the cron lines match ${LABEL}'s slots"
+          fi
+          exit 0
 
       - name: Summary
         if: always()

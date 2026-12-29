@@ -255,7 +255,7 @@ lines and leaves a warning (never a failure) on the run when they differ, the cu
 and stops when it equals the committed `sourceVersion`: no install, no download, no commit, no deploy. Only a
 changed stamp downloads the ~275 KB feed, runs the festival tests and commits on a content change; `deploy.yml`
 then redeploys the site, in two to three minutes. So a score entered at the field appears here a few minutes
-after the check that finds it; score entry itself lags the games by 10–30 minutes.
+after the check that finds it (since 2026-12-29 the refresh timer checks every two minutes, docs/operations/refreshes.md); score entry itself lags the games by 10–30 minutes.
 
 ### 35.7 Following teams, and the freshness notice
 
@@ -270,17 +270,17 @@ after the check that finds it; score entry itself lags the games by 10–30 minu
   team's hidden "Your teams" card and marks its name with the accent star (with hidden words, "Following") and a
   bold name. The attributes are `data-fest-*`, never `data-team-slug`, so the site's pinned-team marks never pick
   them up. With no JavaScript the hub explains how following works and shows every other section unchanged.
-- **The freshness notice: the one network request.** ncfh.net sends no ETag or Last-Modified (vinext on Cloudflare
-  Workers; checked 2026-11-26), so the notice compares content, not headers. Every festival page prints a stamp of
+- **The freshness notice: the one network request.** The notice compares content, not headers. Every festival page prints a stamp of
   the results alone (`festivalResultsStamp`: each game's status, score and teams, each pool's order and each team's
   record, hashed) as `data-fest-stamp` on its "Scores as of" line, so the stamp moves with the scores and nothing
   else: not with TourneyMachine's hourly version bumps, which move `fetchedAt` (§35.1), and not with another sport's
-  deploy, which changes the bytes and the build id. While a festival tab is visible, a small client component GETs one small festival
-  page, `/festival/clubs`, with `cache: 'no-store'` every three minutes (and once when a hidden tab comes back),
-  reads its stamp and compares it with its own page's; when they differ it shows "New scores are in. Reload" and
-  stops (src/site/features/tournaments/event/freshness-poll.ts). It does not poll at all without a stamp of its own, stops when a
-  response carries none (it cannot tell), pauses while the tab is hidden and never runs once every game is final.
-  It asks only our own static origin, and it is the only polling on the site (§6.7 otherwise holds: no refetch).
+  deploy, which changes the bytes and the build id. While a festival tab is visible, a small client component GETs
+  `/tournaments/stamps.json`, a few hundred bytes with every live event's stamp, with `cache: 'no-store'` every minute (and
+  once when a hidden tab comes back), and compares its event's with its own page's; when they differ it shows "New scores
+  are in. Reload" and stops (src/site/features/tournaments/event/freshness-poll.ts). It does not poll at all without a
+  stamp of its own, stops when the file has none for the event (it cannot tell), pauses while the tab is hidden and never
+  runs once every game is final. It asks only our own static origin, and it is the only polling on the site (§6.7
+  otherwise holds: no refetch). Until 2026-12-29 it read a whole page, the event's club index, every three minutes.
 
 ### 35.8 Gates and budgets
 

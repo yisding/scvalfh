@@ -35,7 +35,9 @@ refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) 
   conflict unless a person commits the same file by hand.
 - **The push has no `[skip ci]`.** `deploy.yml` compares commits, whatever their message.
 - **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
-  that stands between the file and the site.
+  that stands between the file and the site. `deploy.yml` follows the end of each run instead. A tournament's refresh does
+  not wait for its end: it starts the deploy itself once it has pushed, and only then checks the pages' copy and the cron
+  lines, which can only warn.
 - **Inputs reach a script through `env`**, never interpolated into it.
 
 ### The hours, and who waits for whom
@@ -59,8 +61,16 @@ GitHub drops scheduled runs, and says so nowhere: of the 72 the NITQ was due on 
 it started 3 on the 19th, 2 on the 20th and 29 on the 27th, with none from 14:09 to 18:50 UTC. Every run that did start
 succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot.
 
-So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well. Every ten
-minutes it looks for the latest cron line due in the last half hour (`schedule.ts`, a copy of the workflows' own that
+So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well, and does better
+than it: it notices new scores between two lines.
+
+**A change starts a run.** Every two minutes while an event's lines are due, it reads the committed file's version stamps
+from GitHub and asks TourneyMachine for the stamp of each tournament playing that day or the day before, some 30 bytes.
+One that differs starts the refresh, with the stamp in the run's title (the `change` input). It does not start another
+while a run is under way, nor for the same stamp within ten minutes: a run can bring nothing new, since TourneyMachine
+moves a stamp about hourly with no new score and can answer with a copy of the feed older than its stamp.
+
+**A dropped line is made good.** Every ten minutes it looks for the latest cron line due in the last half hour (`schedule.ts`, a copy of the workflows' own that
 tests/operations/refresh-timer.test.ts holds to them). It asks GitHub whether a run has been created on `main` since, and
 starts one if not, as the **Run workflow** button would. GitHub's own schedule stays on: it goes first when it works, and
 is what is left if the timer stops.
@@ -68,11 +78,13 @@ is what is left if the timer stops.
 - **It decides nothing else.** The workflow's `window` job, its change check, its tests and its concurrency group are
   the same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
   every site and USA Field Hockey's lists again. In a later year it starts runs that stop at the window.
-- **A start that fails is tried again** at the next two ticks, unless a run has appeared by then.
+- **A start that fails is tried again**, a dropped line's at the next two looks, a change's at the next tick, unless a run
+  has appeared by then.
 - **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
   run has it on, and reads every site and USA Field Hockey's lists. Only a run that does so counts as the day's: the
   workflow puts "(daily)" in its title, since GitHub's list of runs does not give their inputs.
-- **It ticks at :04, :14 … :54**, five to seven minutes after the lines it answers for.
+- **It looks for dropped lines at :04, :14 … :54**, five to seven minutes after the lines it answers for.
+- **When TourneyMachine gives it no stamp** it logs that and does nothing: the ten-minute lines still run.
 - **It has no address** and holds one secret, a GitHub token for this repository alone. Setting it up, renewing the token
   and reading its failures: [the runbook](runbook.md#the-refresh-timer).
 - **A cron line that changes** changes in the workflow and in `schedule.ts`, and the Worker is deployed again.
@@ -135,8 +147,9 @@ warning on the run with the lines to paste.
 
 **The load.** The `window` job checks nothing out. Inside the event's Eastern dates it asks TourneyMachine for a version
 stamp of some 30 bytes (`TournamentResultsLastUpdated`, which its own web app polls), and compares it with the committed
-file's `sourceVersion`. Equal, and the rest is skipped: no install, no download, no commit. So the source sees about six
-tiny requests an hour, and the whole feed only when scores have moved. When the check itself fails the refresh runs: a
+file's `sourceVersion`. Equal, and the rest is skipped: no install, no download, no commit. So the source sees about 36
+tiny requests an hour for a tournament being played, six of them these runs' and thirty the timer's, and the whole feed
+only when its stamp has moved. When the check itself fails the refresh runs: a
 missed score costs more than one read. The fetch script checks again against its checkout, which is what a manual run
 relies on. The dates carry the year the crons cannot, so the lines do nothing in a later year. `force` skips both.
 

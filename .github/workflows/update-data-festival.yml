@@ -8,6 +8,8 @@
 # events".
 
 name: update-data-festival
+# The timer knows a run it started for a change by this title: a run's inputs are not in GitHub's list of runs.
+run-name: update-data-festival${{ inputs.change && format(' ({0})', inputs.change) || '' }}
 
 on:
   schedule:
@@ -22,9 +24,15 @@ on:
         description: 'Run even outside Nov 26-28 (Eastern), and read the whole feed even when its version is the committed one'
         type: boolean
         default: false
+      change:
+        description: 'What the refresh timer saw change, for the title of the run'
+        type: string
+        default: ''
 
 permissions:
   contents: write
+  # update-data-tournament.yml starts deploy.yml.
+  actions: write
 
 # Its own group, not the other refreshes' `update-data`: GitHub keeps one pending run a group, and that one is busy in
 # the event's hours. One festival refresh at a time, never cancelled.

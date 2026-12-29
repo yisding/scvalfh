@@ -40,7 +40,7 @@ function FestivalAbout({ resultsUrl, infoUrl, minutes }: { resultsUrl: string; i
         so a final decided by one shows “Shoot-out, result not posted”, with no winner.
       </p>
       <p>
-        While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
+        While games are on, new scores are checked for every few minutes. Scores are often entered late, and these
         results are unofficial.
       </p>
     </>
@@ -74,7 +74,7 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
         rank (“=1”).
       </p>
       <p>
-        While games are on, new scores are checked for every 10 minutes. A game shows only as to come or final. Scores
+        While games are on, new scores are checked for every few minutes. A game shows only as to come or final. Scores
         are often entered late, and these results are unofficial.
       </p>
     </>
@@ -128,7 +128,7 @@ function WinterEscapeAbout({
         team.
       </p>
       <p>
-        While games are on, new scores are checked for every 10 minutes. A game shows only as to come or final. Scores
+        While games are on, new scores are checked for every few minutes. A game shows only as to come or final. Scores
         are often entered late, and these results are unofficial.
       </p>
     </>
@@ -174,7 +174,7 @@ function ShootingStarAbout({
         level share a rank (“=1”).
       </p>
       <p>
-        While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
+        While games are on, new scores are checked for every few minutes. Scores are often entered late, and these
         results are unofficial.
       </p>
     </>

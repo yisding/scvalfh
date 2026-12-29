@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 import { atFinalSite } from '../../../domain/postseason/postseason-kind';
 import { notFound } from 'next/navigation';
 
@@ -60,7 +60,7 @@ export default async function Image({ params }: { params: Promise<{ league: stri
     ? `Champion: ${headline.champion.replace(/\.$/, '')}`
     : headline.next ?? (projection.status === 'projected' && !early ? 'Seeds if the season ended today' : 'Seeds');
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -102,6 +102,6 @@ export default async function Image({ params }: { params: Promise<{ league: stri
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

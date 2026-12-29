@@ -23,6 +23,7 @@ import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../../src/catalog/sports/feature
 import { ncvaEvents } from '../../src/store/club-season/ncva';
 import { LABEL_SHAPE } from '../../src/domain/club-season/bracket';
 import { markedTeams, otherSportsTeamsIn } from '../bundler/fold-by-sport';
+import { PLAIN_FILES } from '../bundler/plain-files';
 import { strippedProblems } from '../bundler/worker-prerender-only';
 import { imageRoutes, unrenderedImageProblems } from '../bundler/image-routes';
 import { FIXED_PAGES, NOINDEX_PAGES, SKIPPED_ROUTES } from './lib/prerender/fixed-pages';
@@ -206,8 +207,15 @@ function checkCloudflare(): void {
   const ignorePath = path.join(assets, '.assetsignore');
   const ignored = new Set(['.assetsignore', ...(fs.existsSync(ignorePath) ? fs.readFileSync(ignorePath, 'utf8').split(/\r?\n/) : [])
     .map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/|\/$/g, ''))]);
-  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS].includes(f));
+  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS, ...PLAIN_FILES.map((p) => p.split('/')[1])].includes(f));
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
+  // The routes served as files of their own (scripts/bundler/plain-files.ts): each its prerendered body, and nothing beside.
+  const plain = [...new Set(PLAIN_FILES.map((p) => p.split('/')[1]!))].flatMap((top) =>
+    (fs.readdirSync(path.join(assets, top), { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `/${path.relative(assets, path.join(f.parentPath, f.name))}`));
+  if ([...plain].sort().join() !== [...PLAIN_FILES].sort().join()) fail(`plain files in ${assets}: ${plain.join(', ') || 'none'}, expected ${PLAIN_FILES.join(', ')}`);
+  for (const file of PLAIN_FILES) {
+    if (plain.includes(file) && !fs.readFileSync(path.join(assets, file)).equals(fs.readFileSync(path.join(dir, `${file}.route`)))) fail(`${file} is not the body the build prerendered`);
+  }
   // Each is its folder in public/ copied as is: the same .webp tiles, no subfolder, nothing extra.
   for (const folder of TILE_FOLDERS) {
     const out = path.join(assets, folder);

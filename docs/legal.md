@@ -11,8 +11,8 @@ SI or any other source named here.
 - **Derived records, not copies.** The sites store normalized scores and tables they compute themselves, not pages.
 - **Attribution on every page**, in the footer, and a link from a game, a table and a team to the page it came from.
 - **Few requests.** A refresh runs once or twice a day in season, at most three requests at a time to MaxPreps and at
-  least half a second apart. An event's refresh on a game day first asks only whether anything changed, where the
-  source can say so. A visitor's page view never causes a request to a source.
+  least half a second apart. On an event's game days the source is asked every two minutes only whether anything changed,
+  where it can say so, and is read when something has. A visitor's page view never causes a request to a source.
 - **A refusal is respected, with exceptions only the owner makes.** GoFan disallows everything: it is linked, and no
   refresh or script here reads it. The events the site's ticket links open were read once, on 2026-12-24, at the site
   owner's request, by Claude Code outside the repository, to find the dead links (DATA-SOURCES §1.19). Three sources

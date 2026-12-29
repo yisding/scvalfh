@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../src/site/metadata/draw-image';
 
 import { LEAGUES_PROPER } from '../../src/catalog/leagues/leagues';
 import { ordersByRecord } from '../../src/domain/standings/order';
@@ -25,5 +25,5 @@ export const contentType = 'image/png';
 
 export default async function StandingsOpengraphImage() {
   const { RegionCard, standingsCardProps } = await import('../../src/site/features/standings/og-region-card');
-  return new ImageResponse(<RegionCard {...standingsCardProps()} />, { ...OG_SIZE });
+  return drawImage(<RegionCard {...standingsCardProps()} />, OG_SIZE);
 }

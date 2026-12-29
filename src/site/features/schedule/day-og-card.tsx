@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 
 import { dayCardTitle, dayLines, headlineGame, orderedForPreview } from './day-summary';
 import { statusCase } from '../../shared/games/StatusLabel';
@@ -53,7 +53,7 @@ export default async function Image({ params }: { params: Promise<{ date: string
   const finals = games.filter((game) => game.status === 'final').length;
   const heading = dayCardTitle(shortDate(date), games);
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -155,6 +155,6 @@ export default async function Image({ params }: { params: Promise<{ date: string
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

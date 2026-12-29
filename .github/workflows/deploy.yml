@@ -10,6 +10,7 @@
 #   workflow_run  a data refresh ending. Its push is made with the workflow's own token, and GitHub starts no `push`
 #                 workflow for those. A refresh that pushed nothing starts this too, and it finds nothing to do. Every
 #                 workflow that pushes is in the list (tests/operations/workflows/deploy.test.ts).
+#   by hand       a tournament's refresh, as soon as it has pushed: it does not wait for its own end ("Start the deploy")
 #   schedule      once a day, for what goes by the build's date (the home page's event notice, a club league's "today")
 #                 and for any run GitHub dropped
 #
@@ -95,6 +96,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          # All but the largest of what no build reads (scripts/bundler/site-paths.mjs), about a third of the bytes.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/
+            !/tests/
+            !/data/players.json
+            !/data/player-accounts.json
 
       # Before the install, so a site with nothing to do is done in seconds.
       - name: Compare with the live site
@@ -109,19 +118,55 @@ jobs:
         uses: ./.github/actions/setup
         if: steps.gate.outputs.deploy == 'true'
 
+      # The cards and icons this site's last builds drew, nearly half of a build's rendering (src/site/metadata/
+      # draw-image.ts). They are kept by what draws them, so a new version of the renderer starts over.
+      - name: Fetch the images already drawn
+        if: steps.gate.outputs.deploy == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/images
+          key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
+          restore-keys: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-
+
       # The build ci checks on every pull request. SCVAL_BUILD_AT is not pinned as it is there: the pages measure their
       # data's age against the moment they were really built.
       - name: Build the Worker
         if: steps.gate.outputs.deploy == 'true'
-        run: pnpm build:cloudflare
+        run: |
+          mkdir -p "$SCVAL_IMAGE_CACHE"
+          ls "$SCVAL_IMAGE_CACHE" > "$RUNNER_TEMP/images-before"
+          pnpm build:cloudflare
         env:
           SITE_URL: ${{ matrix.origin }}
+          SCVAL_IMAGE_CACHE: ${{ runner.temp }}/images
 
       # Uploads the files Cloudflare does not have yet, then moves all traffic to the new version. The tag is what the
-      # next run's gate reads.
+      # next run's gate reads. Eight batches of files go up at once, not cf's own three (patches/cf@1.0.0-beta.6.patch); if
+      # that fails, once more at three, which sends only the files still missing.
       - name: Deploy
         if: steps.gate.outputs.deploy == 'true'
-        run: pnpm exec cf deploy --prebuilt --mode cloudflare --tag "$COMMIT"
+        run: |
+          deploy() { pnpm exec cf deploy --prebuilt --mode cloudflare --tag "$COMMIT"; }
+          SCVAL_UPLOADS_AT_ONCE=8 deploy || deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           COMMIT: ${{ steps.gate.outputs.commit }}
+
+      # From here on the site is live. A build touches every image it uses, so one older than the checkout is no longer
+      # on the site. A few new ones are not worth keeping: the next build draws them again.
+      - name: Sort out the images
+        id: images
+        if: steps.gate.outputs.deploy == 'true'
+        run: |
+          cd "$RUNNER_TEMP/images"
+          find . -type f ! -newer "$GITHUB_WORKSPACE/package.json" -delete
+          drawn=$(ls | comm -13 "$RUNNER_TEMP/images-before" - | wc -l)
+          echo "$(ls | wc -l) images, $drawn of them drawn by this build"
+          echo "keep=$([ "$drawn" -ge 25 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the images
+        if: steps.images.outputs.keep == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/images
+          key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}

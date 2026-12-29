@@ -84,8 +84,9 @@ describe('the shared tournament refresh job (update-data-tournament.yml)', () =>
     const required = [...declared.matchAll(/^ {6}(\w+):\n(?: {8}.*\n)*? {8}required: true$/gm)].map((m) => m[1]);
     expect(required.length).toBeGreaterThan(5);
     for (const name of required) expect(Object.keys(given), name).toContain(name);
-    const permissions = (text: string) => /^permissions:\n((?: {2}.*\n)+)/m.exec(text)?.[1];
-    expect(permissions(own)).toBe('  contents: write\n');
+    const permissions = (text: string) => /^permissions:\n((?: {2}.*\n)+)/m.exec(uncommented(text))?.[1];
+    // The push, and the deploy it starts.
+    expect(permissions(own)).toBe('  contents: write\n  actions: write\n');
     expect(permissions(CALLED)).toBe(permissions(own));
   });
 
@@ -278,12 +279,11 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     const runDrift = (printed: string[] | null): string =>
       runStep(step, { pnpm: printed === null ? 'exit 1' : `printf '%s\\n' ${printed.map((l) => `"${l}"`).join(' ')}` }).stdout;
 
-    it('runs after the tests and before the commit, and can never fail the job', () => {
+    it('runs once the deploy is started, and can never fail the job', () => {
       expect(step).toContain('continue-on-error: true');
       expect(step).toContain(suite.cronsCmd);
       const at = (name: string) => yml.indexOf(`- name: ${name}\n`);
-      expect(at('Test')).toBeLessThan(at('Schedule drift check'));
-      expect(at('Schedule drift check')).toBeLessThan(at('Commit the data that changed'));
+      expect(at('Start the deploy')).toBeLessThan(at('Schedule drift check'));
     });
 
     it('is quiet when the derived lines are the workflow’s', () => {
