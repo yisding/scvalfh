@@ -1,14 +1,14 @@
 {
  "builtBy": "pnpm fetch-club-rosters:volleyball (scripts/fetch-club-rosters-ncva.mjs): the public team rosters of the NCVA Girls Power League, read from TM2Sign's public API (the NCVA's own event system). clubSlugs is kept by hand and carried over.",
- "fetchedAt": "2026-12-22T17:58:04.534Z",
+ "fetchedAt": "2026-12-29T10:48:42.636Z",
  "season": "26-27",
  "notes": [
   "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Rendered since 2026-12-13 (owner decision): a team's season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.",
   "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), and a player playing up on an older team is matched up to two classes after them (lib/players/club-rosters.ts, since 2026-12-14); a team whose own classes have all graduated is compared on the two classes after them (below).",
   "Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team's page; never compared). Not kept: staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).",
-  "2026 NCVA Girls Power League (the 2025-26 club season): 641 teams read on 2026-12-22, 631 listing players.",
-  "2027 NCVA Girls Power League (the 2026-27 club season): 600 teams read on 2026-12-22, 96 listing players.",
-  "Carried forward (owner decision, 2026-12-12: keep what we know while clubs empty their rosters for a new season): 1 team whose source no longer lists the players an earlier read did keep those players, marked carriedForward (1 whose page now lists nobody, 0 no longer in the league's team list); a later read that lists players replaces them."
+  "2026 NCVA Girls Power League (the 2025-26 club season): 641 teams read on 2026-12-29, 631 listing players.",
+  "2027 NCVA Girls Power League (the 2026-27 club season): 601 teams read on 2026-12-29, 107 listing players.",
+  "Carried forward (owner decision, 2026-12-12: keep what we know while clubs empty their rosters for a new season): 2 teams whose source no longer lists the players an earlier read did keep those players, marked carriedForward (2 whose page now lists nobody, 0 no longer in the league's team list); a later read that lists players replaces them."
  ],
  "leagues": [
   {
@@ -102,11 +102,11 @@
   "tm2-NCVC - Northern California Volleyball Club": "northern-california-volleyball-club"
  },
  "counts": {
-  "teams": 1241,
-  "players": 8639,
+  "teams": 1242,
+  "players": 8781,
   "hidden": 0,
   "tooYoung": 0,
-  "emptyTeams": 513
+  "emptyTeams": 502
  },
  "teams": [
   {
@@ -73642,7 +73642,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Quinn",
+     "lastName": "Wilhelm",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Sloane",
+     "lastName": "McFadden",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Shelby",
+     "lastName": "Sims",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Bella",
+     "lastName": "Ospina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Finley",
+     "lastName": "Elsen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Anna",
+     "lastName": "Zhu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Leora",
+     "lastName": "Kokotov",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 16
+    },
+    {
+     "firstName": "Charlotte",
+     "lastName": "Paige",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 21
+    },
+    {
+     "firstName": "Charlotte",
+     "lastName": "Kilian",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 22
+    },
+    {
+     "firstName": "Cristina",
+     "lastName": "Guarriello",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 24
+    },
+    {
+     "firstName": "Elizabeth Karla",
+     "lastName": "Hackl Benitez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 28
+    },
+    {
+     "firstName": "Lola",
+     "lastName": "Babb",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 45
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -73690,7 +73787,96 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Charlotte",
+     "lastName": "Connors",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Charlotte",
+     "lastName": "Moore",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Brigitte",
+     "lastName": "Houtkooper",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Jora",
+     "lastName": "Vangorder",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Kelsey",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Kate",
+     "lastName": "Craine",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Eloise",
+     "lastName": "Guyon",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Harlow",
+     "lastName": "Huston",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Julieta",
+     "lastName": "Pani",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Kennedy",
+     "lastName": "Milener",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 20
+    },
+    {
+     "firstName": "Emerson",
+     "lastName": "Mogan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 24
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74284,7 +74470,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Jillian",
+     "lastName": "Mostasisa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 1
+    },
+    {
+     "firstName": "Taylor",
+     "lastName": "Rivera",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 2
+    },
+    {
+     "firstName": "Andrea",
+     "lastName": "Fong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Garcia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Medina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "Leung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Tsang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 14
+    },
+    {
+     "firstName": "Haylie",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Ella Marie",
+     "lastName": "Pascual",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 19
+    },
+    {
+     "firstName": "Jordan",
+     "lastName": "Villasana",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 23
+    },
+    {
+     "firstName": "Madilyn",
+     "lastName": "Yue",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 27
+    },
+    {
+     "firstName": "Haylie",
+     "lastName": "Liu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 28
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74300,7 +74583,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Aulola",
+     "lastName": "Lavulo-Sablad",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Hanna",
+     "lastName": "Alsalte",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Yara",
+     "lastName": "Bshara",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Amarissa Lucia",
+     "lastName": "Zevada",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Alina",
+     "lastName": "Staroushnik",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Annette",
+     "lastName": "Arutyunov",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Tay",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Kayley",
+     "lastName": "Tam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Lauren",
+     "lastName": "Ahmed",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
+     "firstName": "Nathaly",
+     "lastName": "Lopez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 16
+    },
+    {
+     "firstName": "Anais",
+     "lastName": "Tse",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 25
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Valenzuela",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 30
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74889,7 +75269,88 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Alani",
+     "lastName": "Stephens",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 2
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "McCabe",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "London",
+     "lastName": "Che",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Mahadew",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Riley",
+     "lastName": "Kim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Gardner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Halo",
+     "lastName": "ShamsShirazi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 18
+    },
+    {
+     "firstName": "Brooke",
+     "lastName": "Robinson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 21
+    },
+    {
+     "firstName": "Chayse",
+     "lastName": "Strother",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 25
+    },
+    {
+     "firstName": "Briar",
+     "lastName": "Griffith",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 26
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74904,7 +75365,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Kaylanie",
+     "lastName": "Lin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Eliana",
+     "lastName": "Ramirez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Brianna",
+     "lastName": "Wong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Abigail",
+     "lastName": "Bui",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Janice",
+     "lastName": "Guan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Juliana",
+     "lastName": "Jiang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 14
+    },
+    {
+     "firstName": "Stella",
+     "lastName": "Ledford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Amber",
+     "lastName": "Pau",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 16
+    },
+    {
+     "firstName": "Taryn",
+     "lastName": "Luu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 19
+    },
+    {
+     "firstName": "Adalyn",
+     "lastName": "Agresti",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 24
+    },
+    {
+     "firstName": "Julia Rose",
+     "lastName": "Santos",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 25
+    },
+    {
+     "firstName": "Gabriela",
+     "lastName": "Sanford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 28
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74935,7 +75493,96 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Orion",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Chan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Madalynn",
+     "lastName": "Liddell",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Adrian",
+     "lastName": "Yong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Kristin",
+     "lastName": "Iimura",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
+     "firstName": "Justice",
+     "lastName": "Keeton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 14
+    },
+    {
+     "firstName": "Audra",
+     "lastName": "Banez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Adrienne",
+     "lastName": "Ashcraft",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 17
+    },
+    {
+     "firstName": "Bella",
+     "lastName": "Kavaliku",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 18
+    },
+    {
+     "firstName": "Tyina",
+     "lastName": "Canales",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 22
+    },
+    {
+     "firstName": "Natalia",
+     "lastName": "Borowicz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 28
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74951,7 +75598,112 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Catarina",
+     "lastName": "Brione de Oliveira",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 1
+    },
+    {
+     "firstName": "Penelope Valentina",
+     "lastName": "Peixoto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 2
+    },
+    {
+     "firstName": "Melanie",
+     "lastName": "Mejia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 4
+    },
+    {
+     "firstName": "Antonia",
+     "lastName": "Ribero",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Kayla",
+     "lastName": "Tam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Jessica",
+     "lastName": "Quinn",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Alea",
+     "lastName": "Wondany",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Tayla",
+     "lastName": "Yip",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Hallie",
+     "lastName": "Unruh",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Shena",
+     "lastName": "Cheung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Nicolette",
+     "lastName": "Navarrete",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Thais",
+     "lastName": "Ross",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 17
+    },
+    {
+     "firstName": "Andrea",
+     "lastName": "Amaral",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 26
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -74967,7 +75719,112 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Angela",
+     "lastName": "Deng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Georgia",
+     "lastName": "Pimentel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Iman",
+     "lastName": "Bayyari Ali",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Canilao",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Taisia",
+     "lastName": "Kozmin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Christal",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Alexis \"Lexie\"",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 16
+    },
+    {
+     "firstName": "Madison",
+     "lastName": "Morelli",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 20
+    },
+    {
+     "firstName": "Harper",
+     "lastName": "Loughlin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 21
+    },
+    {
+     "firstName": "Quinn",
+     "lastName": "OConnell",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 22
+    },
+    {
+     "firstName": "Lake",
+     "lastName": "Herberts",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 24
+    },
+    {
+     "firstName": "Genevie",
+     "lastName": "Kwon",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 25
+    },
+    {
+     "firstName": "Malika",
+     "lastName": "McKinney",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 27
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -80012,7 +80869,12 @@
      "playerType": null,
      "number": 32
     }
-   ]
+   ],
+   "carriedForward": {
+    "reason": "emptied",
+    "lastListed": "2026-12-22",
+    "since": "2026-12-29"
+   }
   },
   {
    "league": "ncva-power-2027",
@@ -82165,6 +83027,14 @@
      "number": 11
     },
     {
+     "firstName": "Tabitha",
+     "lastName": "Murai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
      "firstName": "Amber",
      "lastName": "Gu",
      "gradYear": null,
@@ -82315,7 +83185,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Juni",
+     "lastName": "Janhunen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 1
+    },
+    {
+     "firstName": "Syleena",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 2
+    },
+    {
+     "firstName": "Emma",
+     "lastName": "Vichaita",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 5
+    },
+    {
+     "firstName": "Sender",
+     "lastName": "Bayarbat",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 6
+    },
+    {
+     "firstName": "Alin",
+     "lastName": "Aybar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Leyna",
+     "lastName": "Rempel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 10
+    },
+    {
+     "firstName": "Iya",
+     "lastName": "Surmava",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Viviana",
+     "lastName": "Bockenkamp",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
+     "firstName": "Himari",
+     "lastName": "Kanno",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 16
+    },
+    {
+     "firstName": "Reiss",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 19
+    },
+    {
+     "firstName": "Ainsley",
+     "lastName": "Pianca",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 24
+    },
+    {
+     "firstName": "Allyson",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 29
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -82330,7 +83297,96 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Nina",
+     "lastName": "Dayton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 2
+    },
+    {
+     "firstName": "Aniya",
+     "lastName": "Suafai- Walker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 4
+    },
+    {
+     "firstName": "Megan",
+     "lastName": "Tam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
+     "firstName": "Noelle",
+     "lastName": "Alberdi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 14
+    },
+    {
+     "firstName": "Emma",
+     "lastName": "Medak",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Leja",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 17
+    },
+    {
+     "firstName": "Ameira",
+     "lastName": "De Guzman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 18
+    },
+    {
+     "firstName": "Gillian",
+     "lastName": "Ng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 19
+    },
+    {
+     "firstName": "Audrey",
+     "lastName": "Sterrett",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 21
+    },
+    {
+     "firstName": "Kate",
+     "lastName": "Huynh",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 25
+    },
+    {
+     "firstName": "Eliana",
+     "lastName": "Ng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 26
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -82345,7 +83401,104 @@
    ],
    "hidden": 0,
    "tooYoung": 0,
-   "players": []
+   "players": [
+    {
+     "firstName": "Mila",
+     "lastName": "Kennedy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 1
+    },
+    {
+     "firstName": "Emilee",
+     "lastName": "Woo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 3
+    },
+    {
+     "firstName": "Aubree",
+     "lastName": "Zamora",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 4
+    },
+    {
+     "firstName": "Kingsley",
+     "lastName": "Noble",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 7
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Tsai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 8
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Costello",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 9
+    },
+    {
+     "firstName": "Principal",
+     "lastName": "Bee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 11
+    },
+    {
+     "firstName": "Arianna",
+     "lastName": "Fong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 12
+    },
+    {
+     "firstName": "Anna",
+     "lastName": "Winter",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 13
+    },
+    {
+     "firstName": "Ali",
+     "lastName": "Zucca",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 15
+    },
+    {
+     "firstName": "Layla",
+     "lastName": "Mitchell",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 20
+    },
+    {
+     "firstName": "Savanna",
+     "lastName": "Sanchez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 22
+    }
+   ]
   },
   {
    "league": "ncva-power-2027",
@@ -88183,14 +89336,6 @@
      "number": 4
     },
     {
-     "firstName": "Elise",
-     "lastName": "Hill",
-     "gradYear": null,
-     "position": null,
-     "playerType": null,
-     "number": 7
-    },
-    {
      "firstName": "Ximena",
      "lastName": "Juarez",
      "gradYear": null,
@@ -88213,6 +89358,14 @@
      "position": null,
      "playerType": null,
      "number": 12
+    },
+    {
+     "firstName": "Marley",
+     "lastName": "Rinaldi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null,
+     "number": 14
     },
     {
      "firstName": "Lily",
@@ -89407,6 +90560,22 @@
    "classYears": [
     2028,
     2029
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": []
+  },
+  {
+   "league": "ncva-power-2027",
+   "division": "15s",
+   "teamId": 281614,
+   "teamName": "NNJ 15 Amanda",
+   "clubId": "Northern Nevada Juniors Volleyball Club",
+   "clubName": "Northern Nevada Juniors Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/281614/roster",
+   "classYears": [
+    2029,
+    2030
    ],
    "hidden": 0,
    "tooYoung": 0,
