@@ -40,7 +40,7 @@
     "multiSeason": 1882,
     "multiSport": 240,
     "nameOnly": 1798,
-    "observations": 37618,
+    "observations": 37627,
     "players": 18231,
     "review": 109,
     "stintConflicts": 252,
@@ -81782,6 +81782,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/21409806"
+            },
+            {
+              "jersey": "13",
+              "name": "R. Tyler",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -370458,6 +370463,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "G. Jabagchourian",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -482685,6 +482695,11 @@
               "lastName": "Tollinger",
               "name": "Preston Tollinger",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "P. Tollinger",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -658825,6 +658840,11 @@
               "url": "https://www.hudl.com/profile/21391438"
             },
             {
+              "jersey": "10",
+              "name": "M. Agrawal",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -693164,6 +693184,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "H. Smit",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -699877,6 +699902,11 @@
               "lastName": "Chen",
               "name": "Evan Chen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "E. Chen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -777129,6 +777159,11 @@
               "url": "https://www.hudl.com/profile/20980406"
             },
             {
+              "jersey": "15",
+              "name": "E. Freed",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -787628,6 +787663,11 @@
               "lastName": "Cohen",
               "name": "Sawyer Cohen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "S. Cohen",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -815761,6 +815801,11 @@
               "lastName": "Fakhry",
               "name": "Ahmad Fakhry",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "A. Fakhry",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
