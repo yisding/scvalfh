@@ -107,6 +107,7 @@ Without `--fixtures`, `pnpm fetch-data` reads the live sources. The scheduled jo
 | `src/site` | components, and the view models that decide what they show |
 | `app` | the routes |
 | `scripts` | command lines: refresh jobs, checks, the bundler steps, new-season tools |
+| `workers` | the refresh timer, a Worker that starts the refreshes GitHub drops |
 | `data` | the committed data, a folder per sport |
 | `tests` | the tests, in the shape of the tree they test |
 

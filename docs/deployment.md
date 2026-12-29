@@ -55,6 +55,9 @@ every Worker.
 **A build does not wait for CI.** What keeps a broken commit off `main` is the pull request's own CI run, and a refresh
 runs `tests/refresh/` before it pushes. A build that fails leaves the last good version serving.
 
+**One Worker is not a site**: `scvalfh-refresh-timer`, which starts the tournament refreshes GitHub drops. It is deployed
+by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
+
 ### By hand
 
 ```bash

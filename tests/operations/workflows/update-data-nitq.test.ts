@@ -71,18 +71,18 @@ describe('the NITQ season refresh (update-data-nitq.yml)', () => {
     return r;
   }
 
-  function runGate(today: string, opts: { force?: string; schedule?: string; event?: string } = {}): string {
+  function runGate(today: string, opts: { force?: string; schedule?: string; daily?: string } = {}): string {
     return runStep(gate, { date: `echo ${today}` }, {
       SEASON_FIRST: /SEASON_FIRST: '([^']+)'/.exec(gate)![1]!,
       SEASON_LAST: /SEASON_LAST: '([^']+)'/.exec(gate)![1]!,
       DAILY_CRON: DAILY,
       SCHEDULE: opts.schedule ?? crons[0]!,
       FORCE: opts.force ?? '',
-      GITHUB_EVENT_NAME: opts.event ?? 'schedule',
+      DAILY: opts.daily ?? 'false',
     }).output;
   }
 
-  it('runs in the season and not outside it, unless forced; the daily cron and a manual run read everything', () => {
+  it('runs in the season and not outside it, unless forced; the daily cron and a manual run read everything, unless told not to', () => {
     expect(runGate('2026-11-28')).toBe('in_window=true\ndaily=false');
     expect(runGate('2027-01-19')).toBe('in_window=true\ndaily=false');
     expect(runGate('2026-11-27')).toBe('in_window=false\ndaily=false');
@@ -90,7 +90,11 @@ describe('the NITQ season refresh (update-data-nitq.yml)', () => {
     expect(runGate('2027-12-19')).toBe('in_window=false\ndaily=false');
     expect(runGate('2027-12-19', { force: '1' })).toBe('in_window=true\ndaily=true');
     expect(runGate('2027-01-05', { schedule: DAILY })).toBe('in_window=true\ndaily=true');
-    expect(runGate('2027-01-05', { schedule: '', event: 'workflow_dispatch' })).toBe('in_window=true\ndaily=true');
+    // A manual run's `daily` is on unless it is turned off, as the refresh timer does on a game day; a scheduled run has none.
+    expect(runGate('2027-01-05', { schedule: '', daily: 'true' })).toBe('in_window=true\ndaily=true');
+    expect(runGate('2027-01-05', { schedule: '', daily: 'false' })).toBe('in_window=true\ndaily=false');
+    expect(gate).toContain("DAILY: ${{ github.event_name == 'workflow_dispatch' && inputs.daily }}");
+    expect(yml).toMatch(/^ {6}daily:\n {8}description: .+\n {8}type: boolean\n {8}default: true$/m);
     expect(gate.slice(gate.indexOf('run: |'))).not.toContain('inputs.');
   });
 

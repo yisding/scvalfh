@@ -6,10 +6,13 @@
 # Every 10 minutes on the host table's game days, 9:09 AM to 8:59 PM ET, and daily at 6:17 AM ET. The crons, the game
 # days and SEASON_FIRST … SEASON_LAST follow src/domain/tournaments/nitq-season.ts
 # (tests/operations/workflows/update-data-nitq.test.ts). A site that cannot be read keeps its committed entry, the
-# others are committed, and the run ends red. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers
+# others are committed, and the run ends red. GitHub drops scheduled runs, so workers/refresh-timer/ starts the ones it
+# misses: its schedule.ts repeats the crons. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers
 # (NITQ)".
 
 name: update-data-nitq
+# The timer finds the day's full read by this title: a run's inputs are not in GitHub's list of runs.
+run-name: update-data-nitq${{ (github.event.schedule == '17 11 * 12,1 *' || inputs.daily || inputs.force) && ' (daily)' || '' }}
 
 on:
   schedule:
@@ -20,6 +23,10 @@ on:
     - cron: '17 11 * 12,1 *'
   workflow_dispatch:
     inputs:
+      daily:
+        description: 'Read every site in its window and USA Field Hockey’s lists, as the daily run does. Off: only when a site playing today moved'
+        type: boolean
+        default: true
       force:
         description: 'Run even outside the season, read every site in its window whatever its version, and read USA Field Hockey’s lists'
         type: boolean
@@ -49,12 +56,13 @@ jobs:
           SEASON_LAST: '2027-01-19'
           DAILY_CRON: '17 11 * 12,1 *'
           SCHEDULE: ${{ github.event.schedule }}
+          DAILY: ${{ github.event_name == 'workflow_dispatch' && inputs.daily }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
         run: |
           set -euo pipefail
           today="$(TZ=America/New_York date +%F)"
           daily=false
-          if [ -n "$FORCE" ] || [ "$SCHEDULE" = "$DAILY_CRON" ] || [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then daily=true; fi
+          if [ -n "$FORCE" ] || [ "$SCHEDULE" = "$DAILY_CRON" ] || [ "$DAILY" = true ]; then daily=true; fi
           if [ -n "$FORCE" ]; then
             echo "forced: running on ${today}, whatever the window"
             in_window=true

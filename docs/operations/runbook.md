@@ -90,6 +90,50 @@ winterescape …` only on a content change. Its crons are `pnpm festival-crons -
 first published (`tests/fixtures/winterescape/slots-2027.json`): every 10 minutes from the first game's end to about an
 hour after the day's last (DESIGN §54.5).
 
+## The refresh timer
+
+`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts the tournament refreshes GitHub
+drops ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
+
+**To set it up**, once, after its workflows' changes are on `main` (GitHub refuses an input the default branch does not have):
+
+1. **Make the token.** On GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new
+   token. Resource owner `yisding`; Only select repositories, `scvalfh`; under Repository permissions, **Actions: Read and
+   write** and nothing else (GitHub adds Metadata: Read-only). Choose an expiry after January, and note it.
+2. **Deploy**, from a checkout of `main`, signed in to the Cloudflare account that has the sites:
+
+   ```bash
+   cd workers/refresh-timer
+   npx wrangler@4.177.0 login
+   npx wrangler@4.177.0 deploy
+   ```
+
+3. **Save the token** in the Worker. The command asks for it, so it is in no file and no shell history:
+
+   ```bash
+   npx wrangler@4.177.0 secret put GITHUB_DISPATCH_TOKEN
+   ```
+
+Cloudflare can take 15 minutes to start a new schedule. The free plan allows five schedules an account; this is one.
+
+**To see that it works**: the Worker's logs in the dashboard have a line for each refresh due, "started" or "already
+started", and a run it started is a `workflow_dispatch` in the workflow's history. The two ticks after a day's last run
+look for it again, and say "already started". Outside a game day the only lines are the NITQ's daily ones, at 11:24, 11:34
+and 11:44 UTC in December and January.
+
+**When it fails**, the tick is an error in the dashboard with GitHub's answer in it. The next two ticks try again, and
+GitHub's own schedule goes on. An error that stays:
+
+| The error | What to do |
+| --- | --- |
+| `GITHUB_DISPATCH_TOKEN is not set` | step 3 |
+| 401, "Bad credentials" | the token expired or was revoked: steps 1 and 3 |
+| 403 or 404 | the token lacks Actions: Read and write, or is not for this repository: steps 1 and 3 |
+| 422, "Unexpected inputs" | `schedule.ts` sends an input that the workflow on `main` does not take: merge it, or deploy `main` |
+
+**After a change to `schedule.ts`**, a new season's lines above all, deploy again (step 2). The token stays. **To stop it**,
+delete the Worker in the dashboard, or take the crons out of `wrangler.jsonc` and deploy.
+
 ## The weekly volleyball roster check
 
 `.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; [the plan](../design/club-season-plan.md), item 2b) re-reads
