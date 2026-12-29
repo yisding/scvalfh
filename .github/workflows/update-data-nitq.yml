@@ -47,15 +47,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # In the season, and did a site playing today move? Nothing is checked out or installed.
-  window:
+  # One job, not one that looks and one that refreshes (see update-data-tournament.yml).
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
-    outputs:
-      in_window: ${{ steps.check.outputs.in_window }}
-      daily: ${{ steps.check.outputs.daily }}
-      changed: ${{ steps.upstream.outputs.changed }}
+    timeout-minutes: 18
+
     steps:
+      # In the season, and did a site playing today move? Until both are known, nothing is checked out or installed; when
+      # either is not so, every step below is skipped.
       - name: Season window
         id: check
         env:
@@ -130,14 +129,8 @@ jobs:
           echo "- changed upstream: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
           exit 0
 
-  refresh:
-    needs: window
-    if: needs.window.outputs.in_window == 'true' && needs.window.outputs.changed != 'false'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
       - name: Check out
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         uses: actions/checkout@v7
         with:
           # The branch's tip, not the commit the run was queued at (see update-data-festival.yml).
@@ -145,16 +138,18 @@ jobs:
           fetch-depth: 2
 
       - name: Install dependencies
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         uses: ./.github/actions/setup
 
       # Exit 1 when a site (or USA Field Hockey's page) could not be read; what was read is still written, and the
       # last step fails the job after the commit.
       - name: Fetch the season
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         id: fetch
         continue-on-error: true
         timeout-minutes: 8
         env:
-          DAILY: ${{ needs.window.outputs.daily }}
+          DAILY: ${{ steps.check.outputs.daily }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
         run: |
           set -euo pipefail
@@ -165,9 +160,11 @@ jobs:
 
       # The season's files through the validating loader and their joins; not the whole suite.
       - name: Test
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         run: pnpm exec vitest run tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/nitq-file.test.ts
 
       - name: Commit the data that changed
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         id: commit
         run: |
           set -euo pipefail
@@ -229,6 +226,7 @@ jobs:
       # tests/site/features/tournaments/nitq-qualify.test.ts: a data commit runs no ci). A warning on the run, never a
       # failure: the scores still commit.
       - name: Copy check
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         continue-on-error: true
         run: |
           set +e -uo pipefail
@@ -242,7 +240,7 @@ jobs:
           exit 0
 
       - name: Summary
-        if: always()
+        if: always() && steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         run: |
           {
             echo "### update-data-nitq"

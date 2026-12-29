@@ -1,0 +1,94 @@
+# Whether a deploy may go on taking pages from an earlier build (scripts/bundler/kept-pages.ts; docs/deployment.md, "What
+# a deploy draws"). It builds field hockey's site twice in full, once with one tournament's results put back to an earlier
+# state and once as main has them, and compares every page the second could have taken from the first. The two differ in
+# results alone, so a page that differs is one the rules missed: it would have gone on showing the old results.
+#
+# A page that differs turns the run red and, on main, turns kept pages off: deploy.yml looks for the marker this leaves,
+# named after the rules' file, and draws every page until that file changes.
+#
+# Every night, for the data the refreshes brought, and on a pull request that changes what the rules are about.
+
+name: check-kept-pages
+
+on:
+  schedule:
+    # 4:25 AM Pacific (5:25 in summer), in an hour no refresh uses.
+    - cron: '25 12 * * *'
+  pull_request:
+    paths:
+      - 'app/tournaments/**'
+      - 'src/domain/tournaments/**'
+      - 'src/site/features/tournaments/**'
+      - 'src/store/tournaments/**'
+      - 'scripts/bundler/build-id.ts'
+      - 'scripts/bundler/kept-pages.ts'
+      - 'patches/vinext@*.patch'
+      - '.github/workflows/check-kept-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-kept-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    if: github.repository == 'yisding/scvalfh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SCVAL_SPORT: field-hockey
+      SITE_URL: https://ncfh.net
+      SCVAL_IMAGE_CACHE: ${{ github.workspace }}/../images
+      SCVAL_PAGE_CACHE: ${{ github.workspace }}/../pages
+
+    steps:
+      # The history without the files' contents, which git fetches as they are asked for.
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Install dependencies
+        uses: ./.github/actions/setup
+
+      # Both builds measure their data's age against one moment. The commit is this run's own: only a build of committed
+      # files has an ID that another can share.
+      - name: Put one tournament's results back
+        run: |
+          set -euo pipefail
+          echo "SCVAL_BUILD_AT=$(date -u +%FT%T.000Z)" >> "$GITHUB_ENV"
+          pnpm exec tsx scripts/checks/earlier-results.ts | tee -a "$GITHUB_STEP_SUMMARY"
+          git -c user.name=check -c user.email=check@users.noreply.github.com commit -qam 'earlier results'
+
+      - name: Build with the earlier results, and leave the pages
+        run: pnpm build:cloudflare
+
+      - name: Build as main is, and draw every page
+        run: |
+          git reset -q --hard HEAD~1
+          SCVAL_PAGE_CACHE= pnpm build:cloudflare
+
+      - name: Compare the pages
+        id: compare
+        run: |
+          set -o pipefail
+          pnpm exec tsx scripts/checks/assert-kept-pages.ts | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Turn kept pages off
+        id: off
+        if: failure() && steps.compare.outcome == 'failure' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-off"
+          echo "$GITHUB_RUN_ID" > "$RUNNER_TEMP/pages-off/run"
+          echo "::error::A kept page would have been wrong. Deploys draw every page until scripts/bundler/kept-pages.ts changes."
+
+      - name: Leave the marker
+        if: failure() && steps.off.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/pages-off
+          key: pages-off-${{ hashFiles('scripts/bundler/kept-pages.ts') }}

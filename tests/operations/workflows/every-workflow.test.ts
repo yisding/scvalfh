@@ -24,7 +24,7 @@ describe('every workflow', () => {
       // A job that runs pnpm has it from the action; one that only looks at the clock checks nothing out.
       if (/\bpnpm\b/.test(uncommented(job))) expect(calls, steps.join(' | ')).toBe(1);
       if (calls === 0) continue;
-      expect(job).toMatch(/^ {6}- name: Install dependencies\n {8}uses: \.\/\.github\/actions\/setup$/m);
+      expect(job).toMatch(/^ {6}- name: Install dependencies\n(?: {8}if: .+\n)? {8}uses: \.\/\.github\/actions\/setup$/m);
       expect(steps).toContain('Check out');
       expect(steps.indexOf('Install dependencies')).toBeGreaterThan(steps.indexOf('Check out'));
     }

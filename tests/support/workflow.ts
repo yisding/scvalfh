@@ -53,6 +53,9 @@ export function stepNames(text: string): string[] {
   return [...text.matchAll(/^ {6}- name: (.+)$/gm)].map((m) => m[1]);
 }
 
+/** The `if:` of one named step, as written; empty for a step that always runs. */
+export const ifOf = (text: string, name: string): string => /^ {8}if: (.+)$/m.exec(stepBody(text, name))?.[1] ?? '';
+
 /** The `run: |` block of a step, dedented: the shell GitHub runs. */
 export function runBlock(step: string): string {
   const lines = step.split('\n');
