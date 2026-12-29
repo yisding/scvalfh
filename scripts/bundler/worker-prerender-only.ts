@@ -185,7 +185,7 @@ export function stripWorkerAfterPrerender(clientOutDir: string, root = process.c
     throw new Error(`worker-prerender-only: the static cache in ${clientOutDir} lists no prerendered image, so next/og stays in the Worker`);
   }
   // vinext keeps building when one image's prerender fails or comes out dynamic; the Worker drew such an image on
-  // request before, and would answer it 500 now. Workers Builds deploys without
+  // request before, and would answer it 500 now. deploy.yml deploys without
   // scripts/checks/assert-vinext-prerender.ts, so the strip itself refuses.
   const failed = failedImagePrerenders(root);
   if (failed.length > 0) {

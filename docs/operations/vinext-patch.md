@@ -1,13 +1,13 @@
 # The vinext patches
 
 pnpm applies two patches at install (`patchedDependencies` in pnpm-workspace.yaml), so `node_modules/vinext` is never the
-stock package. They close nine gaps of vinext 1.4.5 and one of `@vinext/cloudflare` 1.3.4 that broke this site's contract
+stock package. They close ten gaps of vinext 1.4.9 and one of `@vinext/cloudflare` 1.5.1 that broke this site's contract
 with `next build` and `next start`, or kept one of the two vinext targets from building or serving it. Each hunk carries a
 comment citing the Next behaviour it matches.
 
-## The nine gaps of vinext 1.4.5
+## The ten gaps of vinext 1.4.9
 
-`patches/vinext@1.4.5.patch`, 47 hunks in 15 files. Paths are under `node_modules/vinext/dist/`.
+`patches/vinext@1.4.9.patch`, 53 hunks in 16 files. Paths are under `node_modules/vinext/dist/`.
 
 | # | Gap | Files |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ comment citing the Next behaviour it matches.
 | 7 | The client entry manifest was served publicly | index.js |
 | 8 | A Cloudflare prerender could not import next/og's `.wasm` | build/prerender-cloudflare-loader.js |
 | 9 | A `force-static` Route Handler could run again | server/app-route-handler-dispatch.js |
+| 10 | Two builds of the same code shared no page | config/next-config.js |
 
 1. **`notFound()` in a metadata route.** The OG images of a game, a date and a team answered an unknown param with a 500
    instead of a 404.
@@ -52,10 +53,16 @@ comment citing the Next behaviour it matches.
    `X-Vinext-Interception-Context` header it cannot verify, which anyone can send) ran `/icon-192` and `/icon-512` again.
    The Worker cannot draw an image (scripts/bundler/worker-prerender-only.ts), so they answered 500. A `force-static`
    handler reads no request, so its stored body is always the answer.
+10. **One ID for the same code.** Every prerendered page carries two IDs of its build: the build ID, which `generateBuildId`
+    sets, and a token the browser compares before it uses the next page's data, which was random whatever the build ID was.
+    So every page of every build was a new file, and a deploy uploaded all of them. The token is now a hash of the build ID
+    when the project sets one. Next compares the build ID itself, so there two builds with one ID are already one build.
+    `scripts/bundler/build-id.ts` makes ours. Two builds with one ID are one to a page left open as well: it keeps its
+    layouts and takes only the next page's data, so the ID changes with anything a layout shows.
 
-## The one gap of @vinext/cloudflare 1.3.4
+## The one gap of @vinext/cloudflare 1.5.1
 
-`patches/@vinext__cloudflare@1.3.4.patch`, one hunk, in dist/cache/static-assets-adapter.build.js. `staticAssetsAdapter()`
+`patches/@vinext__cloudflare@1.5.1.patch`, one hunk, in dist/cache/static-assets-adapter.build.js. `staticAssetsAdapter()`
 packaged the prerendered pages and metadata routes but not Route Handlers, so the Worker rendered `/icon-192` and
 `/icon-512` on every request. It packages them as it does metadata routes, under the key the Worker reads.
 
@@ -63,7 +70,8 @@ packaged the prerendered pages and metadata routes but not Route Handlers, so th
 
 Both patches are pinned to exact versions: package.json pins the two packages, and the `patchedDependencies` keys name
 them. A new version means checking each hunk against upstream. What works: install the new versions unpatched, run both
-builds, both prerender assertions and scripts/checks/smoke-server.sh on both targets, and port only what fails.
+builds, both prerender assertions and scripts/checks/smoke-server.sh on both targets, and port only what fails. From 1.4.5 to 1.4.9
+(2026-12-28) every hunk was still needed; only the metadata routes' (gap 5) had to be rewritten.
 
 Four more fixes were in the patch for 1.0.0, and 1.4.5 ships them: a header source with a nested group
 (`/:path((?!_next/static/).*)`), the no-store header of a 404 rendered on request, the root not-found for an unknown param

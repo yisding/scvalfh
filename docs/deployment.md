@@ -37,28 +37,57 @@ Cloudflare build reads `.env.cloudflare` and never `.env.production`. The produc
 
 ## How the sites deploy
 
-Cloudflare's own Git integration (Workers Builds) builds and deploys every site's Worker on every push to `main`, the
-refreshes' data commits included. The Workers are `scvalfh` (field hockey), `scvalfh-soccer`, `scvalfh-basketball`,
-`scvalfh-volleyball` and `scvalfh-val-soccer`; `cloudflare.config.ts` picks the name from `SCVAL_SPORT`. Each build reports
-to GitHub as a check on the commit, "Workers Builds: <worker>".
+`.github/workflows/deploy.yml` builds each site on a GitHub runner and uploads it to its Cloudflare Worker. The Workers are
+`scvalfh` (field hockey), `scvalfh-soccer`, `scvalfh-basketball`, `scvalfh-volleyball` and `scvalfh-val-soccer`;
+`cloudflare.config.ts` picks the name from `SCVAL_SPORT`. Cloudflare builds nothing itself, so no build uses its build
+minutes, and GitHub's runners are free for a public repository.
 
-**These settings are in the Cloudflare dashboard, not here** (Workers & Pages, the Worker, Settings, Build): the build and
-deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, the credentials, and the build watch paths.
+**What starts it**: a push to `main`, the end of any workflow that pushes data (GitHub starts nothing for a push made with a
+workflow's own token), and once a day a schedule. Each run has a job per site, and every job does the same: check out
+`main`'s tip, ask Cloudflare which commit the site is serving, and deploy only if a file the site is built from has
+changed since. The run's summary says why each site was deployed or left.
 
-**Watch paths** decide which pushes rebuild which site. A Worker builds on everything except the docs, the tests, the
-workflows, Markdown at the root and the other sports' data folders. So one sport's scores rebuild one site, and the weekly
-roster refresh, which writes `data/players.json`, rebuilds them all. `pnpm -s watch-paths` prints the lines to paste.
-`scripts/bundler/build-watch-paths.ts` is the record of them, and `tests/operations/build-watch-paths.test.ts` fails if a
-build renders from an excluded path. Change the file and the dashboard together. A push of 20 or more commits builds
-every Worker.
+**What a site is built from** is everything but what no build reads (the docs, the tests, the refreshes' code, the player
+registry) and the other sports' data folders. So one sport's scores rebuild one site. `scripts/bundler/site-paths.mjs` is the
+list, and `tests/operations/site-paths.test.ts` fails if a build reaches a path it leaves out.
 
-**A build does not wait for CI.** What keeps a broken commit off `main` is the pull request's own CI run, and a refresh
-runs `tests/refresh/` before it pushes. A build that fails leaves the last good version serving.
+**What a deploy uploads** is the files Cloudflare does not have yet. Every page carries the build's ID
+(`scripts/bundler/build-id.ts`), which stays the same when only a tournament's results changed, so on its days a deploy sends
+just the pages the new scores are on. Any other change makes a new ID and sends every page; a snapshot's would anyway, as
+each page says when it was read. A build with something not committed gets a random ID.
+
+**The comparison is with what is live**, not with the push before: each version is tagged with its commit, and
+`scripts/deploy/deploy-gate.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
+the next run. A version uploaded by hand has no tag, so the next run deploys that site again.
+
+**The daily run** also deploys a site built more than 20 hours ago. Some pages go by the day they are built: the home page's
+notice of an event goes up in the first build of its week, and a club league's "today" is the build's.
+
+**A deploy does not wait for CI.** What keeps a broken commit off `main` is the pull request's own CI run, and a refresh
+runs `tests/refresh/` before it pushes. A build that fails leaves the last good version serving, and shows as a failed
+`deploy` run.
+
+**To deploy by hand**, run the `deploy` workflow from the Actions tab; "Deploy every site, changed or not" skips the
+comparison. **To go back to an earlier version**, roll back on the Worker's Deployments page in Cloudflare, and revert
+the commit before anything else is pushed: the next run finds the site behind and deploys `main` again.
 
 **One Worker is not a site**: `scvalfh-refresh-timer`, which starts the tournament refreshes GitHub drops. It is deployed
 by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
 
-### By hand
+### The token
+
+One Cloudflare token deploys every site. It is in the repository's `cloudflare` environment (Settings, Environments), which only
+`main` can use, so no pull request can read it:
+
+- secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens) with one policy, scope
+  **Specified Workers**, the five sites' Workers, role **Editor**. That role updates Workers that exist; it cannot make or
+  delete one, or touch a domain;
+- variable `CLOUDFLARE_ACCOUNT_ID`: the account they are in. It is not a secret.
+
+A new sport's Worker is made by hand once (below), then added to the token's policy. When the token has expired or been
+revoked, each job fails in its first seconds with Cloudflare's answer.
+
+### From your machine
 
 ```bash
 pnpm deploy:cloudflare              # build, prerender, upload, promote
@@ -146,7 +175,7 @@ out would need vinext to read a route's settings without importing the route.
 
 ## The vinext patch
 
-`patches/vinext@1.4.5.patch` and `patches/@vinext__cloudflare@1.3.4.patch` are applied when pnpm installs, so
+`patches/vinext@1.4.9.patch` and `patches/@vinext__cloudflare@1.5.1.patch` are applied when pnpm installs, so
 `node_modules/vinext` is never the stock package. Each fix has a comment in the patch, and
 [operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
 

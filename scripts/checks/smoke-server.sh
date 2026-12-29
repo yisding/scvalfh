@@ -53,7 +53,7 @@ expect() {
   [ -z "$type" ] || [[ "$(header content-type)" == "$type"* ]] || fail "$path" "content-type '$(header content-type)', expected $type"
   [ -z "$cache" ] || [ "$(header cache-control)" = "$cache" ] || fail "$path" "cache-control '$(header cache-control)', expected '$cache'"
   [ -z "$(header x-powered-by)" ] || fail "$path" "sends x-powered-by"
-  # The two side channels of patches/vinext@1.4.5.patch never leave the server: the build
+  # The two side channels of patches/vinext@1.4.9.patch never leave the server: the build
   # prerender's header is only set while VINEXT_PRERENDER=1, and the marker on a 404 page served
   # from the cache is removed by the response finalizer (server/app-rsc-response-finalizer.js).
   [ -z "$(header x-vinext-prerender-page-cache-control)" ] || fail "$path" "leaks x-vinext-prerender-page-cache-control"
@@ -403,7 +403,7 @@ png /standings/opengraph-image 1200 630
 # cannot verify (server/app-rsc-handler.js reads the header only with `RSC: 1`), which anyone can send. vinext first
 # redirects it to the URL with its `_rsc` hash, then answers that privately. The Worker cannot draw an image
 # (scripts/bundler/worker-prerender-only.ts), so each must still be the build's: /icon-192 and /icon-512, Route
-# Handlers, rely on patches/vinext@1.4.5.patch (server/app-route-handler-dispatch.js) for that. vinext's routing only.
+# Handlers, rely on patches/vinext@1.4.9.patch (server/app-route-handler-dispatch.js) for that. vinext's routing only.
 if [ "$target" != next ]; then
   for spec in '/icon 32 32' '/icon-192 192 192' '/icon-512 512 512' '/opengraph-image 1200 630'; do
     read -r img w h <<< "$spec"
@@ -518,7 +518,7 @@ expect /standings/ 308 '' ''
 
 # Build metadata the vinext builds leave beside their assets is never public: Vite's manifest
 # (vinext start refuses /.vite/; the Workers upload leaves it out through .assetsignore) and
-# vinext's client-entry manifest (left out of the Workers upload by patches/vinext@1.4.5.patch,
+# vinext's client-entry manifest (left out of the Workers upload by patches/vinext@1.4.9.patch,
 # index.js). On Next both are plain misses.
 for path in /.vite/manifest.json /vinext-client-entry-manifest.json; do expect "$path" 404 '' ''; done
 

@@ -1012,8 +1012,8 @@ build nor the file's `fetchedAt` can say whether the refreshes are still running
 - **The windows.** `src/domain/tournaments/event-crons.ts` `shortRefreshWindows`: one per unbroken run of slot refreshes (a
   day of the event), from its first scheduled run to 20 minutes after its last (GitHub's lateness plus one interval).
   The day's catch-up run is not one.
-- **The clock.** `src/site/features/tournaments/event/EventLiveWindow.tsx` (client, rendered by the event's layout only when the
-  file has a game in progress) stamps `<html data-fest-live>` while the reader's clock is inside a window, at each
+- **The clock.** `src/site/features/tournaments/event/EventLiveWindow.tsx` (client, rendered in the head of each of the event's
+  pages, `EventChrome.tsx`, only when the file has a game in progress) stamps `<html data-fest-live>` while the reader's clock is inside a window, at each
   edge and whenever the tab is shown again; `src/site/features/tournaments/event/live-window.ts` is the import-free logic.
 - **The words.** Every live word and in-progress score carries `data-fest-live-only`, hidden without the stamp; a
   team's "Now" sits beside a `data-fest-live-off` "Next", and a team's row gives its start time in place of the score

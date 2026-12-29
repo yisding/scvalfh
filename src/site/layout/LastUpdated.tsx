@@ -1,9 +1,10 @@
 import Link from 'next/link';
 
 import ExternalLink from '../ui/ExternalLink';
-import { formatStamp, hoursBetween, localDateKey } from '../../core/dates';
+import { formatStamp, localDateKey } from '../../core/dates';
 
 import { DATA_CORRECTIONS_URL } from '../metadata/site';
+import { isStale } from './stale';
 
 /**
  * The freshness stamp (DESIGN §33). Formatted server-side in America/Los_Angeles so it can never
@@ -38,7 +39,6 @@ export interface LastUpdatedProps {
   seasonComplete?: boolean;
 }
 
-const STALE_AFTER_HOURS = 36;
 
 /**
  * '3:42 PM' when `at` is on `now`'s Pacific date (or `now` is unknown), else 'Tue 9:12 PM'. Cut from
@@ -55,7 +55,7 @@ export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false
   const time = <time dateTime={at}>{formatStamp(at)}</time>;
 
   if (variant === 'strip') {
-    const stale = now ? hoursBetween(at, now) > STALE_AFTER_HOURS : false;
+    const stale = now ? isStale(at, now) : false;
     if (!stale || seasonComplete) return null;
     // An <aside> with a label, so the notice sits in a landmark of its own (axe `region`).
     return (

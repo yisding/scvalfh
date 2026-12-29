@@ -257,7 +257,7 @@ reads it, so the site it builds is the one already live.
 volleyball build's club season current: twice a day it reads the 2027 NCVA Girls Power League (TM2Sign event 2585,
 Jan 9 – May 23, 2027) whole with `pnpm fetch-ncva`, and commits `data/volleyball/ncva-<key>-<season>.json` (`ncva-power-league-2026-27.json` for this one) only
 when a fact of the file changed (`ncvaContentKey`: everything the file holds but the read's time, so a fact no page shows,
-such as a court or a label, counts too). The commit is the deploy: it is under `data/volleyball/`, so Workers Builds
+such as a court or a label, counts too). The commit is the deploy: it is under `data/volleyball/`, so `deploy.yml`
 rebuilds the volleyball Worker and no other. The file's "as of" time (`fetchedAt`) is the time of the last read that
 changed a fact, not of the last read: a read that changed nothing writes nothing.
 
@@ -276,7 +276,7 @@ branch. After that date every run reads nothing, prints a warning ("NCVA league 
 summary, until a person turns the registry and the date over (below). Then `scripts/refresh/ncva-refresh.sh` runs the fetch (no
 `--event`: the registry's current entries, never the archive) and decides from the fetch's `--status` file and git, never
 from its log, which holds the source's names. On a file that changed it runs **the gate** (`scripts/refresh/ncva-gate.sh`): the
-whole suite (`pnpm test`), then the volleyball Worker, the build Workers Builds deploys, and the four checks ci's
+whole suite (`pnpm test`), then the volleyball Worker, the build `deploy.yml` uploads, and the four checks ci's
 volleyball job runs on it, with ci's env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
 `assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`). It
 puts back whatever it does not commit. The gate is the suite and the volleyball Worker with those four checks, and nothing
@@ -311,8 +311,7 @@ the branch may be red until a person fixes it. A failed, empty or cut answer, a 
 deploy fails and the site keeps the old pages until that is fixed.
 
 **What is not gated.** The typecheck and the lint (ci's gates job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
-the Workers Builds check on the commit (the commit's checks on GitHub, and the Cloudflare dashboard's build log); nothing
-else reports it.
+a failed `deploy` run in the Actions tab; nothing else reports it.
 
 | The run finds | It writes | The run ends | The issue |
 |---|---|---|---|

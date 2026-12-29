@@ -6,7 +6,7 @@
  * the build's own value at run time, so every other sport's value was still evaluated and bundled.
  * src/catalog/teams/table.ts and src/catalog/leagues/table.ts choose every sport's registry and league configs that
  * way, so every sport's Worker carried all five sports' teams and leagues. The data files were already limited to their
- * sport by the folded `process.env.SCVAL_SPORT === …` chains (tests/operations/build-watch-paths.test.ts).
+ * sport by the folded `process.env.SCVAL_SPORT === …` chains (tests/operations/site-paths.test.ts).
  *
  * `foldBySportPlugin(sport)` does the same for `bySport`: a call whose one argument is an object literal naming each
  * sport once, by a plain key, becomes the build's own value, which is what the call returns. The other values are

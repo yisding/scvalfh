@@ -637,7 +637,7 @@ describe('copies the weekly run could commit pass every expectation the suite ha
 });
 
 /**
- * Every module a build reaches, walked from what the build starts from (as tests/operations/build-watch-paths.test.ts walks it): the
+ * Every module a build reaches, walked from what the build starts from (as tests/operations/site-paths.test.ts walks it): the
  * kept copies of the club rosters name players who are on no tracked roster. Until 2026-12-13 none could be imported, read
  * or rendered. Since then (owner decision, DESIGN §43) the volleyball build's team season pages list a team's roster from
  * its copy, through ONE module, src/store/clubs/league-rosters.ts, which reads the file at build time (never imports it, so no

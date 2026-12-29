@@ -254,6 +254,8 @@ December"). What the review changed:
   (Feb 13–15), the Sierra qualifier (Feb 26–28), March Madness (Mar 6–7), the Far Western's three weekends (Apr
   9–11, 16–18, 23–25), the Bid Tournament (May 8–9) and the Sunset Cup (May 29–31). At festival's cadence (six
   runs an hour over about ten hours) a tournament day is about 60 runs, most of which commit.
+  - *Settled on 2026-12-28*: option 3, for all five Workers (`.github/workflows/deploy.yml`,
+    [How the sites deploy](../deployment.md#how-the-sites-deploy)). What follows is how it stood before.
   - *What builds today* (the "Workers Builds" checks on `main`, 2026-12-04 to 06). Cloudflare's own Git
     integration builds a Worker for every push to `main` that its build watch paths take. Some are set already: a
     soccer or basketball refresh builds that sport's Worker only. A VAL refresh builds all five (nothing leaves
@@ -271,8 +273,8 @@ December"). What the review changed:
        other four sports' whole data folders: each build renders only its own sport's copy of a data file, chosen by
        the literal `process.env.SCVAL_SPORT` the build replaces (17 modules, `src/store/players/player-index.ts` and its
        siblings). So no NCVA-only exclusion is needed: the volleyball folder is out of the other four Workers whole.
-       The shared files at `data/` itself stay in. `scripts/bundler/build-watch-paths.ts` is the record
-       (`pnpm -s watch-paths` prints the lines to paste), and `tests/operations/build-watch-paths.test.ts` holds it to the code.
+       The shared files at `data/` itself stay in. A script kept the record of them (now
+       `scripts/bundler/site-paths.mjs`), and a test holds it to the code (now `tests/operations/site-paths.test.ts`).
        It walks the build's imports from app/, src/, proxy.ts, cloudflare.config.ts and the two configs. It
        fails on any import of an excluded path, whether it names the file or a folder whose index it loads. It also
        fails on any use of a sport's data that a build other than that sport's would evaluate, which it checks by
@@ -414,7 +416,7 @@ decisions stand. What this review changed or pinned down:
   `archive` entry keeps the 13s to 18s and a `current` entry the 14s to 18s (`NCVA_SLOT_AGES`, src/domain/club-season/ncva-events.ts);
   "Age groups" above stands for the current season.
 
-**Open for the owner (2026-12-06).** Pull request #300 is merged (2026-12-06): paste `pnpm -s watch-paths` into each Worker's build
+**Open for the owner (2026-12-06; the deploy's part was settled on 2026-12-28, above).** Pull request #300 is merged (2026-12-06): paste `pnpm -s watch-paths` into each Worker's build
 watch paths in the Cloudflare dashboard (option 1, now); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
 Cloudflare API token that can edit Workers and the account id, as repository secrets, and the volleyball Worker's
 build settings. The Sierra qualifier is in (owner, 2026-12-06). Still open on 2026-12-12: all of the above but

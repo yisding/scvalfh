@@ -21,10 +21,10 @@ const VINEXT_PRERENDER = 'dist/server/vinext-prerender.json';
 
 const ALLOWANCE = 24 * KB;
 /**
- * What vinext's client runtime weighs over Next's, alike on every route (32.9 KB on most; next 16.4.6, vinext 1.4.5). A
- * vinext upgrade moves it: build each sport both ways at one instant and compare route by route.
+ * What vinext's client runtime weighs over Next's, alike on every route (next 16.4.6, vinext 1.4.9). A vinext upgrade
+ * moves it: docs/operations/budgets.md has how it was measured.
  */
-const VINEXT_RUNTIME = 33 * KB;
+const VINEXT_RUNTIME = 52 * KB;
 
 const ROUTES: readonly (readonly [route: string, base: BaselineName])[] = [
   ['/', 'index'],

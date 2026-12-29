@@ -7,6 +7,8 @@ import type { FestivalKey } from '../../../../domain/tournaments/event-keys';
 import { freshnessUrl } from './freshness-poll';
 import { buildChrome } from './event-hub-view';
 import EventFreshness from './EventFreshness';
+import EventLiveWindow from './EventLiveWindow';
+import { liveWindowsOf } from './live-windows-of';
 import { eventModel } from './model/build-model';
 
 /**
@@ -14,7 +16,8 @@ import { eventModel } from './model/build-model';
  * the event's own starts with the event, its place and its dates; the event's tab row
  * (Overview · Schedule · one tab per division · Clubs; it scrolls sideways on a phone, `.sx-tabs`), and the
  * freshness line: when the scores were read, in ET and PT, and from where, with the client's "New scores are in"
- * notice beside it.
+ * notice beside it. While the file has a game in progress it also carries the clock that lets the page call it "Live"
+ * only during the event's 10-minute refreshes (src/site/features/tournaments/event/live-window.ts).
  *
  * `current` lights a tab: `aria-current="page"` on the tab's own page, `"true"` on a page under it (a team page
  * under its division, a club page under Clubs), which stays a link back.
@@ -37,8 +40,10 @@ const pieces = (meta: React.ReactNode): React.ReactNode[] =>
 export function EventChrome({ title, lead, meta, current, exact = true, event }: EventChromeProps) {
   const m = eventModel(event);
   const chrome = buildChrome(m);
+  const liveWindows = liveWindowsOf(event);
   return (
     <>
+      {liveWindows !== null ? <EventLiveWindow windows={liveWindows} /> : null}
       <PageHeader title={title} lead={lead} meta={current === 'overview' ? meta : [...chrome.facts.map((fact) => <span key={fact}>{fact}</span>), ...pieces(meta)]}>
         <nav aria-label={m.event.navLabel} className="sx-print-hide">
           <ul className="sx-tabs">

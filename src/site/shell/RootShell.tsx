@@ -84,6 +84,9 @@ const DAY_AHEAD_SCRIPT =
 /**
  * The document every page is rendered in: the head scripts, the header, `<main>`, the footer and the phone tab bar.
  * app/layout.tsx renders it and holds the fonts, whose class names it passes in.
+ *
+ * What it shows of the data is in the build ID (scripts/bundler/build-id.ts): the snapshot, and the events' dates. A page
+ * left open across a deploy with the same ID keeps this document, so anything more it reads of an event's file goes there.
  */
 export default function RootShell({ children, fontVariables }: { children: ReactNode; fontVariables: string }) {
   const snapshotAt = getFetchedAt();

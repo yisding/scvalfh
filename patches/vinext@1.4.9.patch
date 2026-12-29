@@ -1,12 +1,12 @@
 diff --git a/dist/build/prerender-cloudflare-loader.js b/dist/build/prerender-cloudflare-loader.js
-index e71eb7e06169a8ff7626af0a5a68662fdaeae463..50b89df4aedd231ba48b85bbf0dd6ab90fdf7f6d 100644
+index e71eb7e06169a8ff7626af0a5a68662fdaeae463..922dfe68a92c031283deb7f0a352c83e9bbd6815 100644
 --- a/dist/build/prerender-cloudflare-loader.js
 +++ b/dist/build/prerender-cloudflare-loader.js
 @@ -5,6 +5,14 @@ let registered = false;
  function registerPrerenderCloudflareLoader() {
  	if (registered) return;
  	registered = true;
-+	// Patched (scvalfh, patches/vinext@1.4.5.patch): the `load` hook. The Worker bundle imports
++	// Patched (scvalfh, patches/vinext@1.4.9.patch): the `load` hook. The Worker bundle imports
 +	// next/og's .wasm (harfbuzz and its callback modules, yoga, resvg) the workerd way,
 +	// `import m from "./media/x.wasm"` (resvg through `import()`) yielding a compiled
 +	// WebAssembly.Module (plugins/og-assets.js, og-harfbuzz.js). Node's loader treats a .wasm import
@@ -35,41 +35,43 @@ index e71eb7e06169a8ff7626af0a5a68662fdaeae463..50b89df4aedd231ba48b85bbf0dd6ab9
  }
  export { registerPrerenderCloudflareLoader };
 diff --git a/dist/build/prerender.d.ts b/dist/build/prerender.d.ts
-index 6d85d34646c8c0954a665e6ff68820f5d4e8685f..5ef26f0c983b1f3329db2d858da67dd1dadc5456 100644
+index f888d62163d6b7bcdaf8104d210b28ae3c3e9688..c1b6bf8438f02d847bd03bcf6a5f929fd204657e 100644
 --- a/dist/build/prerender.d.ts
 +++ b/dist/build/prerender.d.ts
-@@ -26,7 +26,9 @@ export type PrerenderRouteResult = {
+@@ -43,7 +43,9 @@ export type PrerenderRouteResult = {
     */
    path?: string;
    /** Which router produced this route. Used by cache seeding. */
 -  router: "app" | "pages" | "metadata";
-+  // "route": Patched (scvalfh, patches/vinext@1.4.5.patch) — a static GET Route Handler
++  // "route": Patched (scvalfh, patches/vinext@1.4.9.patch) — a static GET Route Handler
 +  // prerendered by build/prerender.js and seeded by server/seed-cache.js.
 +  router: "app" | "pages" | "metadata" | "route";
    /** Response headers that must be replayed with the prerendered artifact. */
    headers?: Record<string, string | string[]>;
    /** Original HTTP status for prerendered route responses. */
 diff --git a/dist/build/prerender.js b/dist/build/prerender.js
-index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2219e1ae0 100644
+index 38ce259b6fde6c31b6f433cb34e29f37adf7b0d7..d2d0b3d00579528dad05947d383cec043e711bf0 100644
 --- a/dist/build/prerender.js
 +++ b/dist/build/prerender.js
-@@ -1,9 +1,10 @@
+@@ -1,3 +1,4 @@
 +import { VINEXT_PRERENDER_PAGE_CACHE_CONTROL_HEADER } from "../server/internal-marker-headers.js";
  import path from "../deps/.pnpm/pathslash@0.1.0/deps/pathslash/dist/index.js";
- import { appRouteLayoutStaticParamsGroups } from "../routing/app-router.js";
- import { buildPregeneratedConcretePathTable } from "../server/prerender-manifest.js";
- import { BLOCKED_PAGES } from "../shims/constants.js";
  import { VINEXT_PRERENDER_ROUTE_PARAMS_HEADER, VINEXT_PRERENDER_SECRET_HEADER, VINEXT_PRERENDER_SPECULATIVE_HEADER } from "../utils/protocol-headers.js";
+ import fs from "node:fs";
+@@ -6,7 +7,7 @@ import { appRouteLayoutStaticParamsGroups } from "../routing/app-router.js";
+ import { buildPregeneratedConcretePathTable } from "../server/prerender-manifest.js";
+ import { paramsToJson, staticParamsFromJson, staticPathsFromJson } from "../server/prerender-static-params-json.js";
+ import { BLOCKED_PAGES } from "../shims/constants.js";
 -import { classifyAppRoute, classifyPagesRoute, getAppRouteRenderEntryPath } from "./report.js";
 +import { classifyAppRoute, classifyAppRouteHandler, classifyPagesRoute, extractExportConstNumber, getAppRouteRenderEntryPath } from "./report.js";
  import { concatUint8Arrays, decodeRscEmbeddedChunk } from "../server/app-rsc-embedded-chunks.js";
  import { NoOpCacheHandler, getCacheHandler, setCacheHandler } from "../shims/cache-handler.js";
  import { _consumeRequestScopedCacheLife } from "../shims/cache-request-state.js";
-@@ -808,6 +809,29 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -846,6 +847,29 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  		for (const route of routes) {
  			const renderEntryPath = getAppRouteRenderEntryPath(route);
  			if (!renderEntryPath && route.routePath) {
-+				// Patched (scvalfh, patches/vinext@1.4.5.patch): `next build` prerenders a GET Route
++				// Patched (scvalfh, patches/vinext@1.4.9.patch): `next build` prerenders a GET Route
 +				// Handler that opts into static generation (`dynamic = 'force-static'`, a `revalidate`,
 +				// or `generateStaticParams`) and has no other method; vinext 1.0.0 skipped every Route
 +				// Handler as "api", so /icon-192 and /icon-512 rendered per request. Render the
@@ -95,7 +97,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  				results.push({
  					route: route.pattern,
  					status: "skipped",
-@@ -968,6 +992,9 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1013,6 +1037,9 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  				if (typeof metadataEntry !== "object" || metadataEntry === null || typeof Reflect.get(metadataEntry, "path") !== "string" || typeof Reflect.get(metadataEntry, "routePattern") !== "string" || !Array.isArray(Reflect.get(metadataEntry, "routeSegments"))) continue;
  				const { path: metadataPath, routePattern, routeSegments } = metadataEntry;
  				if (!metadataPath.startsWith("/") || !routePattern.startsWith("/") || routeSegments.some((segment) => typeof segment !== "string") || queuedMetadataPaths.has(metadataPath)) continue;
@@ -105,7 +107,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  				queuedMetadataPaths.add(metadataPath);
  				urlsToRender.push({
  					kind: "metadata",
-@@ -988,22 +1015,29 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1033,22 +1060,29 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  		*/
  		async function renderUrl({ kind, metadataRouteSegments, urlPath, routePattern, prerenderRouteParams, revalidate, isSpeculative, isFallback }) {
  			try {
@@ -139,7 +141,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  						await response.body?.cancel();
  						return {
  							route: routePattern,
-@@ -1013,13 +1047,16 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1058,13 +1092,16 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  					}
  					const collectedTags = readPrerenderCacheTagsHeader(response.headers);
  					const cacheValue = await buildAppRouteCacheValue(response, cacheControl);
@@ -158,7 +160,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  					const renderedStale = resolveClientStaleTimeSeconds(requestCacheLife ?? void 0);
  					return {
  						route: routePattern,
-@@ -1029,7 +1066,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1074,7 +1111,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  						revalidate: renderedRevalidate,
  						...typeof renderedRevalidate === "number" ? { expire: renderedCacheControl.expire } : {},
  						...renderedStale === void 0 ? {} : { stale: renderedStale },
@@ -167,7 +169,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  						headers: cacheValue.headers,
  						responseStatus: cacheValue.status,
  						routeSegments: metadataRouteSegments ?? [],
-@@ -1046,6 +1083,9 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1091,6 +1128,9 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  				const htmlRender = await runWithHeadersContext(headersContextFromRequest(htmlRequest), async () => {
  					const response = await rscHandler(htmlRequest);
  					const cacheControl = response.headers.get("cache-control") ?? "";
@@ -177,7 +179,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  					const linkHeader = response.headers.get("link");
  					const responseCacheLife = readPrerenderCacheLifeHeader(response.headers);
  					const cacheTags = readPrerenderCacheTagsHeader(response.headers);
-@@ -1057,6 +1097,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1102,6 +1142,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  						await response.body?.cancel();
  						return {
  							cacheControl,
@@ -185,7 +187,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  							linkHeader,
  							html: null,
  							ok,
-@@ -1072,6 +1113,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1117,6 +1158,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  					const processCacheLife = _consumeRequestScopedCacheLife();
  					return {
  						cacheControl,
@@ -193,7 +195,7 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  						linkHeader,
  						html,
  						ok: true,
-@@ -1139,7 +1181,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
+@@ -1184,7 +1226,7 @@ async function prerenderApp({ routes, metadataRoutes = [], outDir, config, mode,
  				fs.mkdirSync(path.dirname(rscFullPath), { recursive: true });
  				fs.writeFileSync(rscFullPath, rscData);
  				outputFiles.push(rscOutputPath);
@@ -202,11 +204,53 @@ index 04bcc0e6a4080207d36daf4b82eda4287b75f473..db59bf4cbd732eeb68692b07565958a2
  				const renderedRevalidate = typeof revalidate === "number" ? renderedCacheControl.revalidate === void 0 ? revalidate : Math.min(revalidate, renderedCacheControl.revalidate) : renderedCacheControl.revalidate ?? revalidate;
  				const renderedStale = resolveClientStaleTimeSeconds(htmlRender.requestCacheLife);
  				return {
+diff --git a/dist/config/next-config.js b/dist/config/next-config.js
+index 2e871d00699f2a27fa5c6375fee4543c5be01fd8..7edd636b94472a467cedc68c82879686b212b775 100644
+--- a/dist/config/next-config.js
++++ b/dist/config/next-config.js
+@@ -3,7 +3,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
+ import { Module, createRequire } from "node:module";
+ import fs from "node:fs";
+ import { fileURLToPath } from "node:url";
+-import { randomUUID } from "node:crypto";
++import { createHash, randomUUID } from "node:crypto";
+ import commonjs from "vite-plugin-commonjs";
+ import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "../shims/constants.js";
+ import { DEFAULT_PAGE_EXTENSIONS, normalizePageExtensions } from "../routing/file-matcher.js";
+@@ -490,6 +490,8 @@ function safeUUID() {
+ 	while (/ad/i.test(id)) id = randomUUID();
+ 	return id;
+ }
++/** Patched (scvalfh, patches/vinext@1.4.9.patch): the build IDs that came from the project's own `generateBuildId`. */
++const configuredBuildIds = /* @__PURE__ */ new Set();
+ /**
+ * Call the user's generateBuildId function and validate its return value.
+ * Follows Next.js semantics: null return falls back to a random UUID; any
+@@ -504,6 +506,7 @@ async function resolveBuildId(generate) {
+ 	if (typeof result !== "string") throw new Error("generateBuildId did not return a string. https://nextjs.org/docs/messages/generatebuildid-not-a-string");
+ 	const trimmed = result.trim();
+ 	if (trimmed.length === 0) throw new Error("generateBuildId returned an empty string. https://nextjs.org/docs/messages/generatebuildid-not-a-string");
++	configuredBuildIds.add(trimmed);
+ 	return trimmed;
+ }
+ /**
+@@ -586,6 +589,11 @@ function resolveDeploymentId(configDeploymentId) {
+ */
+ function createRscCompatibilityId(nextConfig) {
+ 	if (nextConfig.deploymentId) return nextConfig.deploymentId;
++	// Patched (scvalfh, patches/vinext@1.4.9.patch): Next.js compares the build ID itself (the flight payload's `b`,
++	// client/components/router-reducer/fetch-server-response.ts), so two builds given one ID by `generateBuildId` are one
++	// build to its router. Here the token stayed random, so it differed in every prerendered page of every build, and an
++	// open page reloaded in full after a deploy that changed no code. Hashed, so the page still does not show the build ID.
++	if (configuredBuildIds.has(nextConfig.buildId)) return createHash("sha256").update(`rsc-compatibility:${nextConfig.buildId}`).digest("hex").slice(0, 32);
+ 	return randomUUID();
+ }
+ /**
 diff --git a/dist/index.js b/dist/index.js
-index 8a2b1135d59e9035c1a92ea192c42f147daf8185..82ba72b9b9fc10337fd6e161a749c39c95fdf1ee 100644
+index 3a69a7c0f5c6d0df44be67060c688cd10e2ed7ca..0aef235c54890341f43ac9f4cb8ae870c684453f 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -48,7 +48,7 @@ import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "./shims/consta
+@@ -54,7 +54,7 @@ import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "./shims/consta
  import { precompressAssets } from "./build/precompress.js";
  import { VINEXT_BUILD_LIFECYCLE_CONFIG, createBuildLifecyclePlugins } from "./build/lifecycle.js";
  import { VINEXT_DEV_CLI_LIFECYCLE, applyDevServerDefaults, claimViteCliDevInvocation, createDevServerLifecyclePlugin, reserveViteCliDevInvocation } from "./cli-dev-config.js";
@@ -215,7 +259,7 @@ index 8a2b1135d59e9035c1a92ea192c42f147daf8185..82ba72b9b9fc10337fd6e161a749c39c
  import { registerNitroPublicFiles } from "./build/nitro-public-files.js";
  import { emitNextClientRuntimeManifests, getPagesManifestPage } from "./build/next-client-runtime-manifests.js";
  import { collectInlineCssManifest, injectInlineCssManifestGlobal } from "./build/inline-css.js";
-@@ -224,6 +224,51 @@ const INVALID_SERVER_ONLY_ID_RE = /^\0vinext:invalid-server-only:/;
+@@ -298,6 +298,51 @@ const INVALID_SERVER_ONLY_ID_RE = /^\0vinext:invalid-server-only:/;
  function createServerOnlyClientImportError(importer) {
  	return /* @__PURE__ */ new Error(`You're importing a module that depends on "server-only". This API is only available in Server Components in the App Router, but ${importer || "this module"} is reachable from a client bundle.`);
  }
@@ -267,7 +311,7 @@ index 8a2b1135d59e9035c1a92ea192c42f147daf8185..82ba72b9b9fc10337fd6e161a749c39c
  function hasServerOnlyMarkerImport(code) {
  	if (!code.includes("server-only")) return false;
  	const record = parseModuleRecord(code, "js");
-@@ -2240,7 +2285,8 @@ function vinext(options = {}) {
+@@ -2641,7 +2686,8 @@ function vinext(options = {}) {
  				if (rscPluginPromise) {
  					if (config.plugins.filter((p) => p && typeof p === "object" && "name" in p && p.name === "rsc").length > 1) throw new Error("[vinext] Duplicate @vitejs/plugin-rsc detected.\n         vinext auto-registers @vitejs/plugin-rsc when app/ is detected.\n         Your config also registers it manually, which doubles build time.\n\n         Fix: remove the explicit rsc() call from your plugins array.\n         Or: pass rsc: false to vinext() if you want to configure rsc() yourself.");
  				}
@@ -277,7 +321,7 @@ index 8a2b1135d59e9035c1a92ea192c42f147daf8185..82ba72b9b9fc10337fd6e161a749c39c
  					isAppRouter: hasAppDir,
  					configFile: config.configFile
  				}));
-@@ -4388,7 +4434,14 @@ export const loadServerActionClient = ${hasServerActions ? `() => import(${JSON.
+@@ -4969,7 +5015,14 @@ export const loadServerActionClient = ${hasServerActions ? `() => import(${JSON.
  						fs.mkdirSync(clientDir, { recursive: true });
  						fs.writeFileSync(headersPath, headersContent);
  					}
@@ -294,7 +338,7 @@ index 8a2b1135d59e9035c1a92ea192c42f147daf8185..82ba72b9b9fc10337fd6e161a749c39c
  			}
  		},
 diff --git a/dist/server/app-page-cache.js b/dist/server/app-page-cache.js
-index 5728aa0ae0f934e7180fa08ef5fde2ffcd2ba6b6..5aceacf8e722152169977810546bac4efbb5d2aa 100644
+index 5728aa0ae0f934e7180fa08ef5fde2ffcd2ba6b6..05a0b8cd34aea693159e3658e290211e6f4c9047 100644
 --- a/dist/server/app-page-cache.js
 +++ b/dist/server/app-page-cache.js
 @@ -1,6 +1,7 @@
@@ -310,7 +354,7 @@ index 5728aa0ae0f934e7180fa08ef5fde2ffcd2ba6b6..5aceacf8e722152169977810546bac4e
  	return buildPageCacheTags(pathname, [...extraTags], [...routeSegments], "route");
  }
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): Next.js's FNV-1a 52-bit hash and ETag format
++* Patched (scvalfh, patches/vinext@1.4.9.patch): Next.js's FNV-1a 52-bit hash and ETag format
 +* (next/dist/server/lib/etag.js), so a byte-identical page gets the same validator on both servers.
 +*/
 +function fnv1a52(str) {
@@ -334,7 +378,7 @@ index 5728aa0ae0f934e7180fa08ef5fde2ffcd2ba6b6..5aceacf8e722152169977810546bac4e
 +	return (v3 & 15) * 281474976710656 + v2 * 4294967296 + v1 * 65536 + (v0 ^ v3 >> 4);
 +}
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): the ETag of a page payload served whole from the
++* Patched (scvalfh, patches/vinext@1.4.9.patch): the ETag of a page payload served whole from the
 +* APP_PAGE cache (every prerendered page). vinext sent no validator on them, so a CDN or browser
 +* revalidating after `s-maxage` always refetched the full body. Next.js's sendRenderResult
 +* (next/dist/server/send-payload.js) sets one on every non-streamed payload (`generateEtags`
@@ -383,7 +427,7 @@ index 5728aa0ae0f934e7180fa08ef5fde2ffcd2ba6b6..5aceacf8e722152169977810546bac4e
  		status,
  		headers: htmlHeaders
 diff --git a/dist/server/app-page-response.js b/dist/server/app-page-response.js
-index f58a1ad70097d4f2e0900304620fa4b67e10cbef..33a5622908d53f0ec2e583aca744e75483facda9 100644
+index 7157ad55dcbca9ee968dabf0acb3f01b5b1a4598..e61c5380110b92b9e591de0977061ba23b3992bd 100644
 --- a/dist/server/app-page-response.js
 +++ b/dist/server/app-page-response.js
 @@ -1,3 +1,4 @@
@@ -396,7 +440,7 @@ index f58a1ad70097d4f2e0900304620fa4b67e10cbef..33a5622908d53f0ec2e583aca744e754
  	headers.set(NEXT_ROUTER_STALE_TIME_HEADER, String(Math.floor(staleTimeSeconds)));
  }
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): during a build prerender, record the page's own
++* Patched (scvalfh, patches/vinext@1.4.9.patch): during a build prerender, record the page's own
 +* Cache-Control policy. The prerender used to derive the cache entry's `revalidate` from the FINAL
 +* response Cache-Control, after next.config `headers()` had overwritten it, so a header rule such as
 +* `public, s-maxage=300, stale-while-revalidate=86400` turned every static page into ISR with
@@ -427,15 +471,15 @@ index f58a1ad70097d4f2e0900304620fa4b67e10cbef..33a5622908d53f0ec2e583aca744e754
  	applyTimingHeader(headers, options.timing);
  	const response = new Response(body, {
 diff --git a/dist/server/app-route-handler-dispatch.js b/dist/server/app-route-handler-dispatch.js
-index 43625ee4e5a1d833501850bc841d8c7a4339d235..997e73b5ec2171a447741e51677b23d647bf1e99 100644
+index 15510ccc04fd89357451490a0c88e093546fdae9..607d97ff56773960cece5b3d924250d7e630a988 100644
 --- a/dist/server/app-route-handler-dispatch.js
 +++ b/dist/server/app-route-handler-dispatch.js
 @@ -1,3 +1,4 @@
 +import { VINEXT_PRERENDER_PAGE_CACHE_CONTROL_HEADER } from "./internal-marker-headers.js";
- import { ensureFetchPatch, getCollectedFetchTags, setCurrentFetchCacheMode, setCurrentFetchRevalidate, setCurrentFetchSoftTags, setCurrentForceDynamicFetchDefault } from "../shims/fetch-cache.js";
  import { PRERENDER_REVALIDATE_HEADER } from "../utils/protocol-headers.js";
+ import { ensureFetchPatch, getCollectedFetchTags, setCurrentFetchCacheMode, setCurrentFetchRevalidate, setCurrentFetchSoftTags, setCurrentForceDynamicFetchDefault } from "../shims/fetch-cache.js";
  import { runInWorkStoreScope } from "../shims/internal/work-store-scope.js";
-@@ -166,7 +167,20 @@ async function runInRouteHandlerRevalidationContext(options, renderFn) {
+@@ -93,7 +94,20 @@ async function runInRouteHandlerRevalidationContext(options, renderFn) {
  	}
  }
  async function dispatchAppRouteHandler(options) {
@@ -443,7 +487,7 @@ index 43625ee4e5a1d833501850bc841d8c7a4339d235..997e73b5ec2171a447741e51677b23d6
 +	return traceResponseStart(recordPrerenderRouteHandlerCacheControl(await dispatchAppRouteHandlerImpl(options)));
 +}
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): during a build prerender, record the handler's own
++* Patched (scvalfh, patches/vinext@1.4.9.patch): during a build prerender, record the handler's own
 +* Cache-Control (static, ISR, or private after a request API) before next.config headers() replace
 +* it, so build/prerender.js can tell a static GET handler from a dynamic one. Same side channel as
 +* applyPrerenderPageCacheControlHeader in app-page-response.js.
@@ -457,18 +501,18 @@ index 43625ee4e5a1d833501850bc841d8c7a4339d235..997e73b5ec2171a447741e51677b23d6
  }
  async function dispatchAppRouteHandlerImpl(options) {
  	const { route } = options;
-@@ -226,7 +240,16 @@ async function dispatchAppRouteHandlerImpl(options) {
+@@ -154,7 +168,16 @@ async function dispatchAppRouteHandlerImpl(options) {
  	}));
  	const resolvedHandlerFn = isAppRouteHandlerFunction(handlerFn) ? handlerFn : void 0;
  	const isOnDemandRevalidate = isOnDemandRevalidateRequest(options.request.headers.get(PRERENDER_REVALIDATE_HEADER));
 -	const isStoredRoute = options.bypassSharedCache !== true && revalidateSeconds !== null && !getRouteCacheabilityDynamicReason() && shouldReadAppRouteHandlerCache({
 +	/**
-+	* Patched (scvalfh, patches/vinext@1.4.5.patch): a `force-static` handler reads no request (Next empties its
++	* Patched (scvalfh, patches/vinext@1.4.9.patch): a `force-static` handler reads no request (Next empties its
 +	* headers, cookies and search params), so nothing about the request can change its body; read its stored
 +	* response even where the request would otherwise bypass the shared cache (an unverified
 +	* X-Vinext-Interception-Context header, a next.config headers() rule with has/missing). Unpatched, such a
 +	* request ran the handler again, and a handler the Worker cannot run (next/og, stubbed out of the Worker by
-+	* scripts/lib/worker-prerender-only.ts) answered 500.
++	* scripts/bundler/worker-prerender-only.ts) answered 500.
 +	*/
 +	const isForceStatic = handler.dynamic === "force-static";
 +	const isStoredRoute = (isForceStatic || options.bypassSharedCache !== true && !getRouteCacheabilityDynamicReason()) && revalidateSeconds !== null && shouldReadAppRouteHandlerCache({
@@ -476,13 +520,13 @@ index 43625ee4e5a1d833501850bc841d8c7a4339d235..997e73b5ec2171a447741e51677b23d6
  		handlerFn: resolvedHandlerFn,
  		isAutoHead,
 diff --git a/dist/server/app-router-entry.js b/dist/server/app-router-entry.js
-index f511d240f9c1a906496a1d6ff4cc59b66de74533..49f2ad66500b12b4fd572182ce8a339dd4404b8e 100644
+index fe47dc3498491dea06dfc8f8b6e37cbe380d06d1..30f318ec6fe3ba055fbdbf7ecaa2d29e0521e4db 100644
 --- a/dist/server/app-router-entry.js
 +++ b/dist/server/app-router-entry.js
-@@ -18,6 +18,7 @@ import { traceFrameworkRequest } from "./request-tracing.js";
- import { registerConfiguredImageOptimizer } from "virtual:vinext-image-adapters";
- import { registerConfiguredCacheAdapters } from "virtual:vinext-cache-adapters";
- import rscHandler, { __assetPrefix, __basePath, __cacheabilityManifest, __clientBuildFiles, __ensureHybridPagesApplication, __ensureInstrumentation, __imageAllowedWidths, __imageConfig, __prerenderSecret } from "virtual:vinext-rsc-entry";
+@@ -18,6 +18,7 @@ import { assetPrefixPathname, isNextStaticPath } from "../utils/asset-prefix.js"
+ import { createWorkerRevalidationContext } from "./worker-revalidation-context.js";
+ import { createWorkerPrerenderDiscoveryContext, createWorkerPrerenderReadinessResponse } from "./worker-prerender-discovery.js";
+ import { traceFrameworkRequest } from "./request-tracing.js";
 +import { matchesIfNoneMatch } from "./http-conditional.js";
  // src/server/app-router-entry.ts
  const __workerBasePath = typeof __basePath === "string" ? __basePath : "";
@@ -492,7 +536,7 @@ index f511d240f9c1a906496a1d6ff4cc59b66de74533..49f2ad66500b12b4fd572182ce8a339d
  	return true;
  }
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): the Worker counterpart of prod-server.js's
++* Patched (scvalfh, patches/vinext@1.4.9.patch): the Worker counterpart of prod-server.js's
 +* withCachedResponseNotModified. app-page-cache.js gives every page payload (HTML or RSC) served
 +* whole from the APP_PAGE cache the ETag Next.js gives it (cachedPayloadEtag there), on every
 +* target; only the Node server answered a matching If-None-Match, so a revalidation through the
@@ -530,23 +574,24 @@ index f511d240f9c1a906496a1d6ff4cc59b66de74533..49f2ad66500b12b4fd572182ce8a339d
  				headers: request.headers,
  				isRsc: request.headers.get("RSC") === "1",
 diff --git a/dist/server/app-rsc-response-finalizer.js b/dist/server/app-rsc-response-finalizer.js
-index 24f022422d87d15afc8cc154f9c64d79f11fe0eb..a0ae339df53464736ef4352c89d4137f7ffe3a10 100644
+index 3f6165fa875cdeb38884b57565115c2d51036b67..f1f1516e10ee153b1a25978fde482f9059653de6 100644
 --- a/dist/server/app-rsc-response-finalizer.js
 +++ b/dist/server/app-rsc-response-finalizer.js
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
+ import { VINEXT_RSC_VARY_HEADER } from "./app-rsc-vary.js";
  import { isStaticFileSignal } from "./static-file-signal.js";
 -import { NO_STORE_CACHE_CONTROL, applyCdnResponseHeaders, captureCdnResponsePolicyHeaders, hasExplicitNonCacheableResponsePolicy, isCdnResponsePolicyHeader } from "./cache-control.js";
 +import { VINEXT_CACHED_NOT_FOUND_PAGE_HEADER } from "./internal-marker-headers.js";
 +import { NEVER_CACHE_CONTROL, NO_STORE_CACHE_CONTROL, applyCdnResponseHeaders, captureCdnResponsePolicyHeaders, hasExplicitNonCacheableResponsePolicy, isCdnResponsePolicyHeader } from "./cache-control.js";
- import { VINEXT_RSC_VARY_HEADER } from "./app-rsc-vary.js";
  import "./app-rsc-cache-busting.js";
  import { mergeVaryHeader } from "./middleware-response-headers.js";
-@@ -23,6 +24,23 @@ function normalizeExplicitNonCacheablePolicy(headers) {
+ import { isNonCacheableCacheControl } from "../shims/cdn-cache.js";
+@@ -24,6 +25,23 @@ function normalizeExplicitNonCacheablePolicy(headers) {
  		browserCacheControl: cacheControl ?? void 0
  	});
  }
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): a page whose prerender ended in `notFound()` is
++* Patched (scvalfh, patches/vinext@1.4.9.patch): a page whose prerender ended in `notFound()` is
 +* stored with its 404 and served from the cache (this site's field-hockey-only pages on the other
 +* sports' builds). vinext sent it with the page's ISR policy, which a next.config `headers()`
 +* Cache-Control rule then replaced, so the 404 went out cacheable, where a 404 rendered on request
@@ -565,7 +610,7 @@ index 24f022422d87d15afc8cc154f9c64d79f11fe0eb..a0ae339df53464736ef4352c89d4137f
  /** Mark a response whose final target pipeline has already applied config headers. */
  function markAppRscResponseConfigHeadersApplied(response) {
  	configHeadersAlreadyApplied.add(response);
-@@ -131,6 +149,7 @@ async function finalizeAppRscResponse(response, request, options) {
+@@ -133,6 +151,7 @@ async function finalizeAppRscResponse(response, request, options) {
  	}
  	if (configHeadersAlreadyApplied.has(response)) {
  		normalizeExplicitNonCacheablePolicy(response.headers);
@@ -573,7 +618,7 @@ index 24f022422d87d15afc8cc154f9c64d79f11fe0eb..a0ae339df53464736ef4352c89d4137f
  		return response;
  	}
  	await applyAppRscConfigHeaders(response.headers, request, {
-@@ -138,6 +157,7 @@ async function finalizeAppRscResponse(response, request, options) {
+@@ -140,6 +159,7 @@ async function finalizeAppRscResponse(response, request, options) {
  		routeHandlerRuntime
  	});
  	normalizeExplicitNonCacheablePolicy(response.headers);
@@ -583,13 +628,13 @@ index 24f022422d87d15afc8cc154f9c64d79f11fe0eb..a0ae339df53464736ef4352c89d4137f
  }
 diff --git a/dist/server/internal-marker-headers.js b/dist/server/internal-marker-headers.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..0822257f97d1f199b77f4a10c2296abea2a6ed6c
+index 0000000000000000000000000000000000000000..8b99e1b160028ceff73ae882d3ef16c7e74bc838
 --- /dev/null
 +++ b/dist/server/internal-marker-headers.js
 @@ -0,0 +1,18 @@
 +// src/server/internal-marker-headers.ts
 +/**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): the response-header side channels the patch adds,
++* Patched (scvalfh, patches/vinext@1.4.9.patch): the response-header side channels the patch adds,
 +* each named once here. Not in server/headers.js: that module's constant table ships in the client
 +* bundle, and these never leave the server — the prerender header is only ever set while
 +* VINEXT_PRERENDER=1, and the marker is consumed and removed by applyCachedNotFoundPagePolicy in
@@ -606,35 +651,36 @@ index 0000000000000000000000000000000000000000..0822257f97d1f199b77f4a10c2296abe
 +const VINEXT_CACHED_NOT_FOUND_PAGE_HEADER = "x-vinext-cached-not-found-page";
 +export { VINEXT_CACHED_NOT_FOUND_PAGE_HEADER, VINEXT_PRERENDER_PAGE_CACHE_CONTROL_HEADER };
 diff --git a/dist/server/metadata-route-response.js b/dist/server/metadata-route-response.js
-index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85a3a4c05f 100644
+index 47e79aea9cfe9915035fb45b5ab5b5c214f82075..13a27ead799e94dcf8af7b5b7382cf3b09ba4906 100644
 --- a/dist/server/metadata-route-response.js
 +++ b/dist/server/metadata-route-response.js
-@@ -2,6 +2,8 @@ import { markFullyBufferedBody } from "./fully-buffered-response.js";
- import { createStaticGenerationHeadersContext } from "./app-static-generation.js";
- import { isValidMetadataImageId, manifestToJson, matchMetadataRoutePattern, robotsToText, sitemapToXml } from "./metadata-routes.js";
- import { notFoundResponse } from "./http-error-responses.js";
+@@ -16,7 +16,8 @@ import { getRequestExecutionContext } from "../shims/request-context.js";
+ import { beginRouteCacheability, markRouteCacheabilityExplicitResponsePolicy, markRouteCacheabilityResponseBodyComplete, recordRouteCacheability } from "../shims/cacheability-classification.js";
+ import { NEVER_CACHE_CONTROL, applyCdnResponseBuildIdentityHeaders, applyCdnResponseHeaders, hasCdnResponsePolicy } from "./cache-control.js";
+ import { buildPageCacheTags } from "./implicit-tags.js";
+-import { interceptionMarkerPatternParam } from "../routing/route-pattern.js";
++import { fillRoutePatternSegments, interceptionMarkerPatternParam } from "../routing/route-pattern.js";
 +import { getNextErrorDigest, parseNextHttpErrorDigest } from "./next-error-digest.js";
-+import { fillRoutePatternSegments } from "../routing/route-pattern.js";
- import { closeAfterResponse, createRequestContext, runWithRequestContext } from "../shims/unified-request-context.js";
- import { runInWorkStoreScope } from "../shims/internal/work-store-scope.js";
- import { coalesceOnDemandResponse, isrCacheControl } from "./isr-cache.js";
-@@ -107,21 +109,75 @@ function isUseCacheFunction(value) {
+ import { resolveClientStaleTimeSeconds } from "../utils/cache-control-metadata.js";
+ import { VINEXT_METADATA_ROUTE_CACHE_HEADER } from "./headers.js";
+ import { getActiveDraftModeState, getHeadersContext, hasDraftModeCookieHeader, replaceHeadersContext } from "../shims/headers.js";
+@@ -138,9 +139,50 @@ function isUseCacheFunction(value) {
  	return value !== null && Reflect.get(value, USE_CACHE_FUNCTION_SYMBOL) === true;
  }
  /**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): whether a code-generated metadata route is static
++* Patched (scvalfh, patches/vinext@1.4.9.patch): whether a code-generated metadata route is static
 +* by default the way Next.js treats it. Next compiles icon/opengraph-image/sitemap/robots/manifest
 +* files to App Route handlers that `next build` prerenders unless they opt out with segment config
 +* or touch a request API (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/
 +* 01-metadata/opengraph-image.md: "Generated images are statically optimized (generated at build
 +* time and cached) unless they use Request-time APIs or uncached data"; sitemap.md says the same).
-+* vinext 1.0.0 prerendered only a `"use cache"` default export, which in Next needs
-+* `cacheComponents`, so every other metadata route rendered per request. A route that exports a
-+* numeric `revalidate` is left to request time (its ISR lifetime is not carried by this path), as is
-+* one that uses request APIs while prerendering (see captureRenderedMetadataRoute).
++* vinext prerenders only a `"use cache"` default export, which in Next needs `cacheComponents`, so
++* every other metadata route rendered per request. A route that exports a numeric `revalidate` is
++* left to request time (its ISR lifetime is not carried by this path), as is one that uses request
++* APIs while prerendering (see captureRenderedMetadataRoute).
 +*/
 +function isStaticByDefaultMetadataRoute(route, functions) {
-+	if (typeof functions.defaultExport !== "function" || functions.hasGeneratedImageMetadata) return false;
++	if (functions.hasGeneratedImageMetadata) return false;
 +	const dynamic = route.module?.dynamic;
 +	const revalidate = route.module?.revalidate;
 +	return dynamic !== "force-dynamic" && (revalidate === void 0 || revalidate === false);
@@ -646,7 +692,7 @@ index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85
 +*/
 +async function getMetadataRouteStaticParamPaths(route, functions) {
 +	if (!functions.generateStaticParams) return [];
-+	const paramSets = await functions.generateStaticParams({ params: {} });
++	const paramSets = await runMetadataRouteGenerator(route, async () => functions.generateStaticParams({ params: {} }));
 +	if (!Array.isArray(paramSets)) return [];
 +	const paths = [];
 +	for (const params of paramSets) {
@@ -669,16 +715,16 @@ index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85
  */
  async function getPrerenderableMetadataRoutePaths(metadataRoutes) {
  	const paths = [];
- 	for (const route of metadataRoutes) {
--		if (!route.isDynamic || route.servedUrl.includes("[")) continue;
-+		if (!route.isDynamic) continue;
+@@ -148,12 +190,25 @@ async function getPrerenderableMetadataRoutePaths(metadataRoutes) {
+ 		if (!route.isDynamic) continue;
  		const functions = getMetadataRouteFunctions(route);
--		if (!isUseCacheFunction(functions.defaultExport)) continue;
+ 		if (!functions.defaultExport || skipsEdgeMetadataRoute(route, functions)) continue;
+-		if (route.servedUrl.includes("[") || !isUseCacheFunction(functions.defaultExport)) continue;
 +		const isUseCache = isUseCacheFunction(functions.defaultExport);
 +		if (!isUseCache && !isStaticByDefaultMetadataRoute(route, functions)) continue;
 +		const extra = isUseCache ? {} : { staticByDefault: true };
-+		if (route.patternParts) {
-+			if (route.type === "sitemap" && functions.generateSitemaps) continue;
++		if (route.servedUrl.includes("[")) {
++			if (isUseCache || route.type === "sitemap" && functions.generateSitemaps) continue;
 +			for (const pathname of await getMetadataRouteStaticParamPaths(route, functions)) paths.push({
 +				path: pathname,
 +				routePattern: route.servedUrl,
@@ -697,17 +743,17 @@ index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85
  			});
  			continue;
  		}
-@@ -135,7 +191,8 @@ async function getPrerenderableMetadataRoutePaths(metadataRoutes) {
- 			paths.push({
- 				path: `${sitemapPrefix}/${encodeURIComponent(id)}.xml`,
- 				routePattern: route.servedUrl,
--				routeSegments: route.routeSegments ?? []
-+				routeSegments: route.routeSegments ?? [],
-+				...extra
- 			});
- 		}
+@@ -162,7 +217,8 @@ async function getPrerenderableMetadataRoutePaths(metadataRoutes) {
+ 		for (const path of generatedSitemapPaths(route, sitemaps)) paths.push({
+ 			path,
+ 			routePattern: route.servedUrl,
+-			routeSegments: route.routeSegments ?? []
++			routeSegments: route.routeSegments ?? [],
++			...extra
+ 		});
  	}
-@@ -439,16 +496,27 @@ async function callDynamicMetadataRoute(route, match, makeThenableParams, functi
+ 	return paths;
+@@ -597,16 +653,27 @@ async function callDynamicMetadataRoute(route, match, makeThenableParams, functi
  	}
  	const paramsThenable = makeThenableParams(match.params ?? {});
  	let result;
@@ -721,7 +767,7 @@ index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85
 -			id: makeThenableMetadataRouteId(matchedImageId)
 -		});
 -	} else result = await functions.defaultExport({ params: paramsThenable });
-+	// Patched (scvalfh, patches/vinext@1.4.5.patch): `notFound()` (or forbidden()/unauthorized())
++	// Patched (scvalfh, patches/vinext@1.4.9.patch): `notFound()` (or forbidden()/unauthorized())
 +	// thrown from a metadata route escaped as an uncaught error and became a 500. Next.js compiles a
 +	// metadata route to an App Route handler, which answers that digest with its HTTP status and an
 +	// empty body; do the same.
@@ -746,27 +792,27 @@ index 151b69e8d3b602ff59af6aabfb39c22608e9f732..5f97655d8a493a083ac7fc10ba6eff85
  		userMetadataResponses.add(result);
  		return result;
 diff --git a/dist/server/prerender-manifest.d.ts b/dist/server/prerender-manifest.d.ts
-index 66359258b753d2f03b3f7458c59b172e8655ae93..1bba23d38633a26694e37d8573893b4384b8731b 100644
+index 66359258b753d2f03b3f7458c59b172e8655ae93..675f2a13ca89ad16942fd0d76bdb74df957fd7e8 100644
 --- a/dist/server/prerender-manifest.d.ts
 +++ b/dist/server/prerender-manifest.d.ts
 @@ -36,6 +36,8 @@ export type PrerenderedPathSelectionOptions = {
  export declare function readPrerenderManifest(manifestPath: string): PrerenderManifest | null;
  export declare function getRenderedAppRoutes(routes: PrerenderManifestRoute[]): PrerenderManifestRoute[];
  export declare function getRenderedMetadataRoutes(routes: PrerenderManifestRoute[]): PrerenderManifestRoute[];
-+/** Patched (scvalfh, patches/vinext@1.4.5.patch): static GET Route Handlers prerendered by build/prerender.js. */
++/** Patched (scvalfh, patches/vinext@1.4.9.patch): static GET Route Handlers prerendered by build/prerender.js. */
 +export declare function getRenderedRouteHandlerRoutes(routes: PrerenderManifestRoute[]): PrerenderManifestRoute[];
  /**
   * Returns true when `pathname` contains bracket-delimited route params,
   * indicating it is a fallback-shell placeholder (e.g. `/en/blog/[slug]`)
 diff --git a/dist/server/prerender-manifest.js b/dist/server/prerender-manifest.js
-index f0c65976dd412c5f5ed7567338fab015aa054949..9a7f018ab4ba3c8066fb8e35a4af9b5c8f2d5e2d 100644
+index f0c65976dd412c5f5ed7567338fab015aa054949..935eb428464e644a80ce32fc2e3c671288eb15f5 100644
 --- a/dist/server/prerender-manifest.js
 +++ b/dist/server/prerender-manifest.js
 @@ -15,6 +15,10 @@ function getRenderedAppRoutes(routes) {
  function getRenderedMetadataRoutes(routes) {
  	return routes.filter((route) => route.status === "rendered" && route.router === "metadata");
  }
-+/** Patched (scvalfh, patches/vinext@1.4.5.patch): static GET Route Handlers prerendered by build/prerender.js. */
++/** Patched (scvalfh, patches/vinext@1.4.9.patch): static GET Route Handlers prerendered by build/prerender.js. */
 +function getRenderedRouteHandlerRoutes(routes) {
 +	return routes.filter((route) => route.status === "rendered" && route.router === "route");
 +}
@@ -780,10 +826,10 @@ index f0c65976dd412c5f5ed7567338fab015aa054949..9a7f018ab4ba3c8066fb8e35a4af9b5c
 -export { buildPregeneratedConcretePathTable, getPrerenderedConcretePaths, getRenderedAppRoutes, getRenderedMetadataRoutes, isFallbackShellArtifactPath, readPrerenderManifest };
 +export { buildPregeneratedConcretePathTable, getPrerenderedConcretePaths, getRenderedAppRoutes, getRenderedMetadataRoutes, getRenderedRouteHandlerRoutes, isFallbackShellArtifactPath, readPrerenderManifest };
 diff --git a/dist/server/prod-server.js b/dist/server/prod-server.js
-index a51dc496a1923536a102737ca4b32823f97771fe..890d72e10aaed77716a1f4deef996a7e82451e0d 100644
+index 5b50d59c1a563e12e072192f5af42c22dad8c129..3fd4de979ed7aaeca374de85fad856072747d96e 100644
 --- a/dist/server/prod-server.js
 +++ b/dist/server/prod-server.js
-@@ -29,7 +29,7 @@ import { resolveRequestHost, resolveRequestProtocol, resolveTrustedForwardedHost
+@@ -40,7 +40,7 @@ import { resolveRequestHost, resolveRequestProtocol, resolveTrustedForwardedHost
  import { negotiateEncoding, parseAcceptedEncodings, selectContentEncoding } from "./accept-encoding.js";
  import { COMPRESS_THRESHOLD, hasNoTransform, isCompressibleContentType, parseContentLengthHeader, resolveResponseCompression } from "./response-compression.js";
  import { ifRangeAllowsRange, parseByteRange } from "./http-range.js";
@@ -792,11 +838,11 @@ index a51dc496a1923536a102737ca4b32823f97771fe..890d72e10aaed77716a1f4deef996a7e
  import { parseHttpDate } from "./http-date.js";
  import { readTrustedRevalidationHostname } from "./revalidation-host.js";
  import { readStaticFileSignal } from "./static-file-signal.js";
-@@ -845,10 +845,41 @@ function nodeToWebRequest(req, urlOverride, prerenderSecret, i18nConfig, authori
+@@ -902,10 +902,41 @@ function nodeToWebRequest(req, urlOverride, prerenderSecret, i18nConfig, authori
  	return new Request(url, init);
  }
  /**
-+* Patched (scvalfh, patches/vinext@1.4.5.patch): a bodiless 304 for a page served whole from the
++* Patched (scvalfh, patches/vinext@1.4.9.patch): a bodiless 304 for a page served whole from the
 +* ISR cache (`X-Vinext-Cache: HIT`/`STALE`) whose ETag — set by app-page-cache.js on every cached
 +* page payload, see cachedPayloadEtag there — matches the request's If-None-Match. Next.js's
 +* sendRenderResult (next/dist/server/send-payload.js) does the same via `fresh`, which also treats
@@ -835,24 +881,24 @@ index a51dc496a1923536a102737ca4b32823f97771fe..890d72e10aaed77716a1f4deef996a7e
  	const statusText = webResponse.statusText || void 0;
  	const writeHead = (headers) => {
 diff --git a/dist/server/seed-cache.js b/dist/server/seed-cache.js
-index 8c2d616b0dfeff72b74f2b223b1845861aaf17e4..1cb4579bd90be5a354a2286d193754c39ba9c50c 100644
+index be0864c92fe755d7543b987528f433a454617c7b..f255f0b3106357abcfd28419be92bb1f613d4185 100644
 --- a/dist/server/seed-cache.js
 +++ b/dist/server/seed-cache.js
-@@ -3,7 +3,7 @@ import { appIsrCacheKey, appIsrFallbackShellKey, isrSet, isrSetPrerenderedAppPag
+@@ -4,7 +4,7 @@ import { appIsrCacheKey, appIsrFallbackShellKey, isrSet, isrSetPrerenderedAppPag
  import { buildAppPageCacheTags, buildAppRouteCacheTags } from "./app-page-cache.js";
  import { getAppRouteOutputPath, getOutputPath, getRscOutputPath } from "../utils/prerender-output-paths.js";
  import { addPregeneratedConcretePath, addPregeneratedRoute, clearPregeneratedConcretePaths, normalizePregeneratedPathname } from "./pregenerated-concrete-paths.js";
 -import { getRenderedAppRoutes, getRenderedMetadataRoutes, isFallbackShellArtifactPath, readPrerenderManifest } from "./prerender-manifest.js";
 +import { getRenderedAppRoutes, getRenderedMetadataRoutes, getRenderedRouteHandlerRoutes, isFallbackShellArtifactPath, readPrerenderManifest } from "./prerender-manifest.js";
- import fs from "node:fs";
  // src/server/seed-cache.ts
  /**
+ * Seed the memory cache from pre-rendered build output.
 @@ -79,7 +79,9 @@ async function seedMemoryCacheFromPrerender(serverDir, options) {
  			seeded++;
  		}
  	}
 -	for (const route of getRenderedMetadataRoutes(routes)) {
-+	// Patched (scvalfh, patches/vinext@1.4.5.patch): prerendered Route Handlers (`router: "route"`,
++	// Patched (scvalfh, patches/vinext@1.4.9.patch): prerendered Route Handlers (`router: "route"`,
 +	// written by build/prerender.js) are App Route artifacts with the same shape and cache key.
 +	for (const route of [...getRenderedMetadataRoutes(routes), ...getRenderedRouteHandlerRoutes(routes)]) {
  		const artifactPathname = route.path ?? route.route;
