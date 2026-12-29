@@ -14,16 +14,23 @@ export interface TimedRefresh {
   inputs?: Readonly<Record<string, string>>;
   /** What the title of a run must hold for the run to be this one (the workflow's `run-name`). Without it any run is. */
   title?: string;
+  /**
+   * The committed file the workflow writes, whose tournaments are watched while the lines are due: a change of one's
+   * version stamp starts a run at once. Without it the lines alone do.
+   */
+  watch?: string;
 }
 
 export const TIMED_REFRESHES: readonly TimedRefresh[] = [
   {
     workflow: 'update-data-festival.yml',
     crons: ['7,17,27,37,47,57 14-22 26 11 *', '7,17,27,37,47,57 14-23 27 11 *', '7,17,27,37,47,57 0,14-20 28 11 *', '10 0 27 11 *', '10 2,22 28 11 *'],
+    watch: 'data/field-hockey/festival.json',
   },
   {
     workflow: 'update-data-shootingstar.yml',
     crons: ['7,17,27,37,47,57 14-23 27 11 *', '7,17,27,37,47,57 0,1,14-23 28 11 *', '7,17,27,37,47,57 0,1,14-19 29 11 *', '10 3 28 11 *', '10 3,21 29 11 *'],
+    watch: 'data/field-hockey/shootingstar.json',
   },
   {
     // The game days. A manual run reads every site whatever its version: `daily` off has it check for a change first.
@@ -35,6 +42,7 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
       '9,19,29,39,49,59 0,1 3,4,10,11,17,18,19 1 *',
     ],
     inputs: { daily: 'false' },
+    watch: 'data/field-hockey/nitq.json',
   },
   {
     // The daily run, which finds a site posted overnight: without it the day's other runs do not know the site.
@@ -46,16 +54,29 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
   {
     workflow: 'update-data-winterescape.yml',
     crons: ['7,17,27,37,47,57 16-23 15 1 *', '7,17,27,37,47,57 0-3,14-23 16 1 *', '7,17,27,37,47,57 0-3,14-19 17 1 *', '10 5 16 1 *', '10 5,21 17 1 *'],
+    watch: 'data/field-hockey/winterescape.json',
   },
 ];
 
-/** Minutes between two ticks (wrangler.jsonc `triggers`). */
-export const TICK_MINUTES = 10;
+/** Minutes between two ticks (wrangler.jsonc `triggers`), each of which looks for a change of scores. */
+export const TICK_MINUTES = 2;
 
-/** How far back a tick looks: three ticks, so the next two make good a start that failed, or a tick that never came. */
-export const LOOK_BACK_MINUTES = 3 * TICK_MINUTES;
+/** Minutes between two ticks that also look for a line GitHub dropped: the ones at :04, :14 … :54 (`isLineTick`). */
+export const LINE_TICK_MINUTES = 10;
+
+/** How far back such a tick looks: three of them, so the next two make good a start that failed, or a tick that never came. */
+export const LOOK_BACK_MINUTES = 3 * LINE_TICK_MINUTES;
+
+/**
+ * How long one version of a tournament is taken as read once a run was started for it. A run can bring nothing (a cached
+ * copy of the feed older than the version, a version with no new score), and is then made again, but no sooner.
+ */
+export const RETRY_MINUTES = 10;
 
 const MINUTE = 60_000;
+
+/** Whether a tick is one that looks for dropped lines: five to seven minutes after the workflows' own, so GitHub can go first. */
+export const isLineTick = (tick: number): boolean => new Date(tick).getUTCMinutes() % LINE_TICK_MINUTES === 4;
 
 /** Whether one cron field (`*`, or a list of numbers and ranges) holds `value`. */
 function holds(field: string, value: number): boolean {
@@ -72,10 +93,10 @@ function fires(cron: string, at: Date): boolean {
   return holds(minute, at.getUTCMinutes()) && holds(hour, at.getUTCHours()) && holds(day, at.getUTCDate()) && holds(month, at.getUTCMonth() + 1);
 }
 
-/** The latest minute a tick looks back on at which one of the lines was due, or null. */
-export function lastDue(crons: readonly string[], tick: number): Date | null {
+/** The latest minute of the last `within`, a tick's own included, at which one of the lines was due, or null. */
+export function lastDue(crons: readonly string[], tick: number, within = LOOK_BACK_MINUTES): Date | null {
   const last = Math.floor(tick / MINUTE) * MINUTE;
-  for (let ago = 0; ago < LOOK_BACK_MINUTES; ago++) {
+  for (let ago = 0; ago < within; ago++) {
     const at = new Date(last - ago * MINUTE);
     if (crons.some((cron) => fires(cron, at))) return at;
   }

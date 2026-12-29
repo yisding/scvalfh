@@ -92,8 +92,8 @@ hour after the day's last (DESIGN §54.5).
 
 ## The refresh timer
 
-`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts the tournament refreshes GitHub
-drops ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
+`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts a tournament's refresh when its scores
+change, and when GitHub drops a run ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
 
 **To set it up**, once, after its workflows' changes are on `main` (GitHub refuses an input the default branch does not have):
 
@@ -116,13 +116,15 @@ drops ([why, and what it does](refreshes.md#the-timer)). A site's build neither 
 
 Cloudflare can take 15 minutes to start a new schedule. The free plan allows five schedules an account; this is one.
 
-**To see that it works**: the Worker's logs in the dashboard have a line for each refresh due, "started" or "already
-started", and a run it started is a `workflow_dispatch` in the workflow's history. The two ticks after a day's last run
-look for it again, and say "already started". Outside a game day the only lines are the NITQ's daily ones, at 11:24, 11:34
+**To see that it works**: the Worker's logs in the dashboard have a line for each refresh due and for each change it saw,
+"started" or "already started", and a run it started is a `workflow_dispatch` in the workflow's history, with the version
+it saw in its title when it was a change. "could not read its version" on every tick of a game day means TourneyMachine
+does not answer the Worker: then only the ten-minute lines start runs. The two looks after a day's last run
+find it again, and say "already started". Outside a game day the only lines are the NITQ's daily ones, at 11:24, 11:34
 and 11:44 UTC in December and January.
 
-**When it fails**, the tick is an error in the dashboard with GitHub's answer in it. The next two ticks try again, and
-GitHub's own schedule goes on. An error that stays:
+**When it fails**, the tick is an error in the dashboard with GitHub's answer in it. The next ones try again, and GitHub's
+own schedule goes on. An error that stays:
 
 | The error | What to do |
 | --- | --- |
