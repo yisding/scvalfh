@@ -91,6 +91,8 @@ describe('a build that keeps its pages', () => {
     { route: '/freshman/:league', path: '/freshman/x', status: 'skipped', reason: 'dynamic' },
   ];
   const DAY = '2027-01-02T20:00:00Z';
+  const EVENT = { fetchedAt: '2027-01-02T18:00:00Z', teams: [{ id: 'h1', name: 'A', slug: 'a', divisionKey: 1 }], games: [] as number[] };
+  const nitq = (over: object = {}) => JSON.stringify({ sites: { ithaca: { ...EVENT, ...over } } });
   type Entry = (typeof ENTRIES)[number];
   type Hook = (url: { urlPath: string; routePattern: string }, outDir: string) => object | undefined;
 
@@ -99,8 +101,8 @@ describe('a build that keeps its pages', () => {
     gitInit(root);
     put(root, '.gitignore', 'dist/\n');
     put(root, 'public/logo.webp', '1');
-    for (const name of ['festival', 'shootingstar', 'winterescape']) put(root, `data/field-hockey/${name}.json`, '{"games":[]}');
-    put(root, 'data/field-hockey/nitq.json', '{"sites":{"ithaca":{"games":[]}}}');
+    for (const name of ['festival', 'shootingstar', 'winterescape']) put(root, `data/field-hockey/${name}.json`, JSON.stringify(EVENT));
+    put(root, 'data/field-hockey/nitq.json', nitq());
     commitAll(root, 'first');
     return { root, folder: path.join(root, '..', 'kept') };
   }
@@ -149,7 +151,7 @@ describe('a build that keeps its pages', () => {
   it('draws an edition’s pages, and the season’s it is one of, from the time its results differ from the kept build’s', async () => {
     const at = site();
     await build(at, 'first');
-    put(at.root, 'data/field-hockey/nitq.json', '{"sites":{"ithaca":{"games":[1]}}}');
+    put(at.root, 'data/field-hockey/nitq.json', nitq({ games: [1], fetchedAt: '2027-01-02T18:30:00Z' }));
     commitAll(at.root, 'a score');
     for (const words of ['second', 'third']) {
       const next = await build(at, words);
@@ -169,6 +171,21 @@ describe('a build that keeps its pages', () => {
     put(at.root, 'public/logo.webp', '2');
     commitAll(at.root, 'a logo');
     expect((await build(at, 'x', { id: 'two', builtAt: '2027-01-03T08:01:00Z' })).drawn).toEqual(EVERY);
+  });
+
+  it('draws all of them when an event’s file says something new on the others’ pages: a later day, or who its teams are', async () => {
+    const at = site();
+    await build(at, 'first');
+    // The other events' team cards say what is ahead by the newest day any file was read (data-day.ts).
+    for (const over of [{ fetchedAt: '2027-01-03T18:00:00Z' }, { teams: [{ ...EVENT.teams[0], id: 'h2' }] }, { teams: [{ ...EVENT.teams[0], name: 'B' }] }]) {
+      put(at.root, 'data/field-hockey/nitq.json', nitq(over));
+      commitAll(at.root, 'a refresh');
+      expect((await build(at, 'x')).drawn, JSON.stringify(over)).toEqual(EVERY);
+    }
+    // A team's record is a result like any other.
+    put(at.root, 'data/field-hockey/nitq.json', nitq({ teams: [{ ...EVENT.teams[0], name: 'B', record: { w: 1 } }] }));
+    commitAll(at.root, 'a score');
+    expect((await build(at, 'x')).drawn).not.toEqual(EVERY);
   });
 
   it('draws all of them when what was kept was not finished', async () => {

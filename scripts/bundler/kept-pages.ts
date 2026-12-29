@@ -9,7 +9,7 @@
  * - the pages of NO_RESULTS cannot: nothing they import reaches the results, and what the root layout shows of them is in
  *   the build ID. tests/operations/kept-pages.test.ts walks the imports. A route that is not in the list is drawn.
  * - a tournament edition's own pages show that edition's, so they are drawn when its results changed. The qualifiers'
- *   season shows every site's.
+ *   season shows every site's. What one event's file says on another's pages (sharedFacts) is in the key instead.
  *   No import says so: check-kept-pages.yml builds the site with two sets of real results every night, and compares.
  *
  * `SCVAL_PAGE_CACHE` names the folder the pages are left in; without it a build draws every page and leaves none.
@@ -65,16 +65,31 @@ const sha = (text: string) => createHash('sha256').update(text).digest('hex').sl
 /** Field hockey's results files. */
 export const RESULTS_FILES = ['festival', 'shootingstar', 'winterescape', 'nitq'].map((name) => `data/field-hockey/${name}.json`);
 
-/** Each event of a results file, by its key (src/domain/tournaments/event-keys.ts): one, or the qualifiers' one a site. */
-export function eventsOf(file: string, json: unknown): [key: string, event: unknown][] {
-  const name = path.basename(file, '.json');
-  return name === 'nitq' ? Object.entries((json as { sites: Record<string, unknown> }).sites).map(([site, event]) => [`nitq/${site}`, event]) : [[name, json]];
+/** What is read here of an event; the rest is hashed whole. */
+export interface EventFile {
+  fetchedAt: string;
+  teams: { id: string; name: string; slug: string; divisionKey: number }[];
 }
+
+/** Each event of a results file, by its key (src/domain/tournaments/event-keys.ts): one, or the qualifiers' one a site. */
+export function eventsOf(file: string, json: unknown): [key: string, event: EventFile][] {
+  const name = path.basename(file, '.json');
+  return name === 'nitq' ? Object.entries((json as { sites: Record<string, EventFile> }).sites).map(([site, event]) => [`nitq/${site}`, event]) : [[name, json as EventFile]];
+}
+const eventsIn = (root: string) => RESULTS_FILES.flatMap((name) => eventsOf(name, JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'))));
+
+/**
+ * What an event's file says on the pages of other events too: the newest day any was read, Pacific, which decides what a
+ * team has ahead of it (src/store/tournaments/data-day.ts), and who the teams are, which ties a club's together
+ * (src/store/tournaments/national-club-directory.ts). Neither moves with a score.
+ */
+export const sharedFacts = (events: readonly [key: string, event: EventFile][]): string =>
+  JSON.stringify([events.map(([, e]) => localDateKey(e.fetchedAt)).sort().at(-1), events.map(([key, e]) => [key, e.teams.map((t) => [t.id, t.name, t.slug, t.divisionKey])])]);
 
 /** The results a build of field hockey has: a hash for each edition that shows some, by the edition's address. */
 export function resultsOf(root: string): Record<string, string> {
   const shown = new Map<string, string[]>();
-  for (const [key, file] of RESULTS_FILES.flatMap((name) => eventsOf(name, JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'))))) {
+  for (const [key, file] of eventsIn(root)) {
     const { path: own, parentPath } = editionOfFestivalKey(key);
     for (const at of parentPath ? [own, parentPath] : [own]) shown.set(at, [...(shown.get(at) ?? []), JSON.stringify(file)]);
   }
@@ -83,11 +98,12 @@ export function resultsOf(root: string): Record<string, string> {
 
 /**
  * What two builds must share for one to take the other's pages: the build ID; the files in public/, which are not in it;
- * and the day, Pacific, that they are built on: a game page says when it was updated on the day of its game.
+ * the day, Pacific, that they are built on, since a game page says when it was updated on the day of its game; and what one
+ * event's file says on another's pages.
  */
 export function keptPagesKey(root: string, buildId: string, builtAt: string): string {
   const files = execFileSync('git', ['rev-parse', 'HEAD:public'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  return sha(`${buildId}\n${files}\n${localDateKey(builtAt)}`);
+  return sha([buildId, files, localDateKey(builtAt), sharedFacts(eventsIn(root))].join('\n'));
 }
 
 /** A page's entry in dist/server/vinext-prerender.json, all of what vinext needs to know of a page it did not draw. */

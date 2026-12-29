@@ -62,15 +62,16 @@ describe('putBack (scripts/checks/earlier-results.ts)', () => {
   const [site, event] = Object.entries(now.sites)[0]!;
   const back = (changed: object) => putBack(FILE, now, `nitq/${site}`, { ...event, ...changed });
 
-  it('puts one site’s results in today’s file, and leaves the other sites', () => {
-    const json = back({ sourceVersion: 'v6_earlier' }) as NitqSeasonFile;
-    expect(json.sites[site]!.sourceVersion).toBe('v6_earlier');
+  it('puts one site’s results in today’s file, read when today’s were, and leaves the other sites', () => {
+    const json = back({ sourceVersion: 'v6_earlier', fetchedAt: '2026-01-01T00:00:00Z' }) as NitqSeasonFile;
+    expect(json.sites[site]).toEqual({ ...event, sourceVersion: 'v6_earlier' });
     expect({ ...json.sites, [site]: event }).toEqual(now.sites);
   });
 
   it('takes none that is the same, that would change the build ID, or that the site would refuse', () => {
     expect(back({})).toBeNull();
     expect(back({ teams: event.teams.slice(1) })).toBeNull();
+    expect(back({ teams: event.teams.map((t) => ({ ...t, id: `${t.id}x` })) })).toBeNull();
     expect(back({ games: [{}] })).toBeNull();
     expect(putBack(FILE, now, 'nitq/nowhere', event)).toBeNull();
     expect(putBack(FILE, now, `nitq/${site}`, undefined)).toBeNull();
@@ -79,6 +80,7 @@ describe('putBack (scripts/checks/earlier-results.ts)', () => {
 
 describe('compareKept (scripts/checks/assert-kept-pages.ts)', () => {
   const DAY = '2027-01-02T20:00:00Z';
+  const EVENT = { fetchedAt: '2027-01-02T18:00:00Z', teams: [] };
   const ROUTES = [
     { route: '/game/:id', path: '/game/a', status: 'rendered', router: 'app' },
     { route: '/tournaments/:series/:edition', path: '/tournaments/festival/2026', status: 'rendered', router: 'app' },
@@ -90,9 +92,9 @@ describe('compareKept (scripts/checks/assert-kept-pages.ts)', () => {
     gitInit(root);
     put(root, '.gitignore', 'dist/\n');
     put(root, 'public/x', '1');
-    for (const name of ['festival', 'shootingstar', 'winterescape']) put(root, `data/field-hockey/${name}.json`, '{}');
+    for (const name of ['festival', 'shootingstar', 'winterescape']) put(root, `data/field-hockey/${name}.json`, JSON.stringify(EVENT));
     const results = (score: number) => {
-      put(root, 'data/field-hockey/nitq.json', JSON.stringify({ sites: { ithaca: { score } } }));
+      put(root, 'data/field-hockey/nitq.json', JSON.stringify({ sites: { ithaca: { ...EVENT, score } } }));
       commitAll(root, `score ${score}`);
     };
     const build = (words: Record<string, string>) => {

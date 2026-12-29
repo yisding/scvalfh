@@ -1,7 +1,8 @@
 /**
  * Puts one tournament's results back to an earlier state, for check-kept-pages.yml to build the site with: the event
  * whose results changed last, as they were at its oldest version among the last commits that differs in results alone, so
- * the two builds have one ID. Real results of the site's own, so every rule of the data holds for them.
+ * the two builds have one key (keptPagesKey). Real results of the site's own, so every rule of the data holds for them; only
+ * the time they were read is today's.
  *
  * Changes the file, commits nothing, and prints which event it took. Exits 1 when no version will do.
  */
@@ -12,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { loadFestival } from '../../src/domain/tournaments/event-file-schema';
 import { loadNitqSeason } from '../../src/domain/tournaments/nitq-schema';
 import { RESULTS } from '../bundler/build-id';
-import { eventsOf, RESULTS_FILES } from '../bundler/kept-pages';
+import { type EventFile, eventsOf, RESULTS_FILES, sharedFacts } from '../bundler/kept-pages';
 import { runCliIfMain } from '../lib/cli';
 
 /** How many commits back to look: about two game days. */
@@ -22,14 +23,14 @@ const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8',
 const isSeason = (file: string) => file.endsWith('/nitq.json');
 
 /** `now` with one event as it was; the file's own shape kept. */
-const withEvent = (file: string, now: unknown, key: string, event: unknown): unknown =>
+const withEvent = (file: string, now: unknown, key: string, event: EventFile): unknown =>
   isSeason(file) ? { ...(now as object), sites: { ...(now as { sites: object }).sites, [key.slice('nitq/'.length)]: event } } : event;
 
-/** What the build ID takes of a results file. */
-const facts = (file: string, json: unknown): string => JSON.stringify(RESULTS.find(([pattern]) => pattern.test(file))![1](json as never));
+/** What the build ID and the key take of a results file. */
+const facts = (file: string, json: unknown): string => JSON.stringify([RESULTS.find(([pattern]) => pattern.test(file))![1](json as never), sharedFacts(eventsOf(file, json))]);
 
 /** Each event of a results file as it was at a commit; none where the file was not there yet, or had another shape. */
-function eventsAt(commit: string, file: string): Map<string, unknown> {
+function eventsAt(commit: string, file: string): Map<string, EventFile> {
   try {
     return new Map(eventsOf(file, JSON.parse(git('show', `${commit}:${file}`))));
   } catch {
@@ -38,12 +39,14 @@ function eventsAt(commit: string, file: string): Map<string, unknown> {
 }
 
 /** The file today with one event as it was, or null: the same results, other facts, or one the site no longer reads. */
-export function putBack(file: string, now: unknown, key: string, event: unknown): unknown {
-  const today = new Map(eventsOf(file, now));
-  if (event === undefined || !today.has(key) || JSON.stringify(today.get(key)) === JSON.stringify(event)) return null;
-  const json = withEvent(file, now, key, event);
-  if (facts(file, json) !== facts(file, now)) return null;
+export function putBack(file: string, now: unknown, key: string, event: EventFile | undefined): unknown {
+  const today = eventsOf(file, now).find(([k]) => k === key)?.[1];
+  if (!event || !today) return null;
+  const earlier = { ...event, fetchedAt: today.fetchedAt };
+  if (JSON.stringify(today) === JSON.stringify(earlier)) return null;
   try {
+    const json = withEvent(file, now, key, earlier);
+    if (facts(file, json) !== facts(file, now)) return null;
     if (isSeason(file)) loadNitqSeason(json);
     else loadFestival(json);
     return json;
