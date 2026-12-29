@@ -742,7 +742,7 @@ operator's page.
   workflow: `SUITE_TIMEOUT` 25 minutes (ci's test job has 20) and `BUILD_TIMEOUT` 25 minutes. The refresh step's
   timeout (130 minutes) fits the fetch and two gates, the push step's (70) one install of 10 minutes and one gate, each
   bound with its 30-second kill window; a test ties them together and holds the push script to one gate call. Not
-  gated: the typecheck, the lint, the smoke test and axe, which only ci runs and a pushed commit does not start; a failed deploy shows as the Workers Builds check on the commit. The gate's build is a departure from the plan, which named the suite alone
+  gated: the typecheck, the lint, the smoke test and axe, which only ci runs and a pushed commit does not start; a failed deploy shows as a failed `deploy` run. The gate's build is a departure from the plan, which named the suite alone
   ([the plan](club-season-plan.md), item 8, for the owner to confirm).
 - **What the NCVA withdraws leaves the site on the next build, and only the withdrawal skips the gate** (narrowed in the
   second review). An event file `written` with a flag turned off is a withdrawal; the fetch also writes its withdrawal
@@ -820,7 +820,6 @@ build (`HAS_CLUB_LEAGUE`), from `src/site/metadata/site.ts`:
 
 ### 42.5 Not built
 
-- 8b, the volleyball Worker deployed from GitHub Actions: the commit is still the deploy through Workers Builds.
 - The tournaments, the Premier League, the day read, the frequent lines, "Live", and any change to
   `update-data-sport.yml` ("Order of work", step 5).
 
@@ -920,7 +919,7 @@ league's rosters, which was "never rendered", is now read by the build.
 
 - The copy is refreshed by the weekly roster check (`update-club-rosters-volleyball.yml`, mid December to February),
   whose commit now changes the team pages' rosters; a push to `main` that changes `data/volleyball/` already builds
-  the volleyball Worker (the build watch paths). That workflow's gate is the whole suite, not the build: the suite
+  the volleyball Worker (`scripts/bundler/site-paths.mjs`). That workflow's gate is the whole suite, not the build: the suite
   renders every team page with its roster from the committed files (`tests/site/features/club-season/club-team-roster.test.ts`,
   `tests/site/features/club-season/club-league.test.ts`, which also runs the volleyball copy rule over each page), and the build's own
   checks (budgets, `assert:copy`, `assert:text-runs`) run on the next pull request or push that starts ci. Not

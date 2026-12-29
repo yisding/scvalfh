@@ -1,12 +1,11 @@
 /**
- * scripts/bundler/build-watch-paths.ts, the record of each Worker's Cloudflare build watch paths, held to the code: a
- * path a Worker leaves out must be one its site never renders from, or a push that changes only that path would leave
- * the site built from stale files.
+ * scripts/bundler/site-paths.mjs, what each site is built from, held to the code: a path it leaves out must be one the
+ * site never renders from, or a push that changes only that path would leave the site built from stale files.
  *
  * The build is walked from what it starts from (app/, proxy.ts, cloudflare.config.ts, next.config.ts with the script it
  * runs, and vite.config.ts) on the import graph the boundary tests walk (tests/support/import-graph.ts). Two things are held:
- * - no module it reaches imports a file under a path every Worker leaves out (docs/, tests/, .github/, the root's
- *   Markdown), whether the specifier names the file or a folder whose index it resolves to;
+ * - no module it reaches imports a file under a path every site leaves out (docs/, tests/, src/ingest/, the player
+ *   registry), whether the specifier names the file or a folder whose index it resolves to;
  * - every use of a value imported from a sport's data folder sits where only that sport's build evaluates it: under
  *   conditions on the literal `process.env.SCVAL_SPORT` (which each build replaces with its own sport) that leave
  *   that sport alone. The five-way chains (`=== 'basketball' ? … : … : fieldHockey`) and the field hockey fallback
@@ -16,13 +15,13 @@
  * Worker gzip line in scripts/checks/assert-budgets.ts counts them), so an unreadable file in another sport's folder
  * would fail any build. Leaving a folder out changes only when a site rebuilds, never what it renders.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { NOT_READ_BY_ANY_BUILD, WATCH_SPORTS, WORKER_NAMES, dataFolder, watchPaths, type WatchSport } from '../../scripts/bundler/build-watch-paths';
+import { dataFolder, isBuiltFrom, names, NOT_READ_BY_ANY_BUILD, SITE_SPORTS, WORKER_NAMES, type SiteSport } from '../../scripts/bundler/site-paths.mjs';
 import { REPO as ROOT } from '../support/helpers';
 import { bannedChain, repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, specifierBase, type Target } from '../support/import-graph';
 
@@ -32,15 +31,8 @@ const ENTRIES = [
   ...['proxy.ts', 'cloudflare.config.ts', 'next.config.ts', 'scripts/bundler/print-redirects.ts', 'vite.config.ts'].map((f) => path.join(ROOT, f)),
 ].sort();
 
-/** A watch path as a test of a repo-relative path: `dir/*` is the folder itself and everything under it. */
-function matches(pattern: string, rel: string): boolean {
-  if (!pattern.endsWith('/*')) return rel === pattern;
-  const dir = pattern.slice(0, -2);
-  return rel === dir || rel.startsWith(`${dir}/`);
-}
-
 const excluded = (rel: string): boolean =>
-  NOT_READ_BY_ANY_BUILD.some((p) => matches(p, rel) || matches(p, rel.replace(/\.(ts|tsx|js|mjs|jsx|json)$/, '')));
+  names(NOT_READ_BY_ANY_BUILD, rel) || names(NOT_READ_BY_ANY_BUILD, `${rel}/`) || names(NOT_READ_BY_ANY_BUILD.map((p) => p.replace(/\.(ts|js|mjs|mts|json)$/, '')), rel);
 
 function resolveTo(spec: string, fromFile: string): string | null {
   const base = specifierBase(spec, fromFile, ROOT);
@@ -78,13 +70,13 @@ function classify(spec: string, fromFile: string): Target {
 
 // ------------------------------------------------------------------ sport-data imports
 
-const SPORT_FOLDER = new RegExp(`^data/(${WATCH_SPORTS.join('|')})/`);
+const SPORT_FOLDER = new RegExp(`^data/(${SITE_SPORTS.join('|')})/`);
 
 /** The sport whose data folder a specifier imports from, or null. */
-function sportOf(spec: string, fromFile: string): WatchSport | null {
+function sportOf(spec: string, fromFile: string): SiteSport | null {
   const target = resolveTo(spec, fromFile);
   if (!target) return null;
-  return (SPORT_FOLDER.exec(repoPath(target, ROOT))?.[1] as WatchSport | undefined) ?? null;
+  return (SPORT_FOLDER.exec(repoPath(target, ROOT))?.[1] as SiteSport | undefined) ?? null;
 }
 
 const unwrap = (e: ts.Expression): ts.Expression => (ts.isParenthesizedExpression(e) ? unwrap(e.expression) : e);
@@ -119,8 +111,8 @@ function sportTest(cond: ts.Expression): { sport: string; equal: boolean } | nul
  * The builds in which `node` is evaluated, from the sport conditions around it (a condition of another kind narrows
  * nothing).
  */
-function buildsEvaluating(node: ts.Node): Set<WatchSport> {
-  let builds = new Set<WatchSport>(WATCH_SPORTS);
+function buildsEvaluating(node: ts.Node): Set<SiteSport> {
+  let builds = new Set<SiteSport>(SITE_SPORTS);
   const narrow = (cond: ts.Expression, taken: boolean) => {
     const t = sportTest(cond);
     if (!t) return;
@@ -139,11 +131,11 @@ function buildsEvaluating(node: ts.Node): Set<WatchSport> {
  * Every place in a module where a sport's data is used outside that sport's build: a use of an imported binding, an
  * `import()`, or a re-export, each as "<sport file binding>: <the builds that evaluate it>".
  */
-export function unguardedUses(source: string, fileName: string, sportOfSpec: (spec: string) => WatchSport | null): string[] {
+export function unguardedUses(source: string, fileName: string, sportOfSpec: (spec: string) => SiteSport | null): string[] {
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, fileName.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const bindings = new Map<string, WatchSport>();
+  const bindings = new Map<string, SiteSport>();
   const found: string[] = [];
-  const report = (node: ts.Node, sport: WatchSport, what: string) => {
+  const report = (node: ts.Node, sport: SiteSport, what: string) => {
     const builds = buildsEvaluating(node);
     if ([...builds].some((b) => b !== sport)) found.push(`${what} (${sport}): evaluated in ${[...builds].join(', ')}`);
   };
@@ -181,7 +173,7 @@ export function unguardedUses(source: string, fileName: string, sportOfSpec: (sp
 
 const REACHED = reachable();
 
-describe('build watch paths (scripts/bundler/build-watch-paths.ts)', () => {
+describe('what each site is built from (scripts/bundler/site-paths.mjs)', () => {
   it('names the Workers cloudflare.config.ts declares, each under its sport', () => {
     const config = readFileSync(path.join(ROOT, 'cloudflare.config.ts'), 'utf8');
     const block = /const WORKER_NAMES[^{]*\{([^}]*)\}/.exec(config)?.[1] ?? '';
@@ -189,20 +181,18 @@ describe('build watch paths (scripts/bundler/build-watch-paths.ts)', () => {
     expect(declared).toEqual(WORKER_NAMES);
   });
 
-  it('each Worker builds on everything but the shared exclusions and the other four sports’ data folders', () => {
-    for (const sport of WATCH_SPORTS) {
-      const { include, exclude } = watchPaths(sport);
-      expect(include).toEqual(['*']);
-      expect(exclude).toEqual([
-        ...NOT_READ_BY_ANY_BUILD,
-        ...WATCH_SPORTS.filter((s) => s !== sport).map((s) => `data/${s}/*`),
-      ]);
-      // Never its own folder, nor the data every build shares.
-      expect(exclude.some((p) => matches(p, `${dataFolder(sport)}/snapshot.json`))).toBe(false);
-      for (const shared of ['data/players.json', 'data/commitments.json', 'data/player-accounts.json']) {
-        expect(exclude.some((p) => matches(p, shared))).toBe(false);
-      }
+  it('a site is built from its own data and what the sites share, and from no other sport’s data', () => {
+    for (const sport of SITE_SPORTS) {
+      for (const other of SITE_SPORTS) expect(isBuiltFrom(sport, `${dataFolder(other)}snapshot.json`), `${sport} from ${other}`).toBe(other === sport);
+      for (const shared of ['data/commitments.json', 'data/broken-links.json', 'src/site/shell/RootShell.tsx', 'app/page.tsx', 'public/x.webp', 'package.json', 'pnpm-lock.yaml', 'patches/x.patch', 'scripts/bundler/fold-by-sport.ts', 'a-new-folder/x.ts'])
+        expect(isBuiltFrom(sport, shared), shared).toBe(true);
+      for (const unread of ['docs/deployment.md', 'tests/x.test.ts', '.github/workflows/ci.yml', 'src/ingest/x.ts', 'scripts/refresh/x.sh', 'workers/refresh-timer/index.ts', 'data/players.json', 'README.md'])
+        expect(isBuiltFrom(sport, unread), unread).toBe(false);
     }
+  });
+
+  it('leaves out only paths that are there', () => {
+    for (const p of [...NOT_READ_BY_ANY_BUILD, ...SITE_SPORTS.map(dataFolder)]) expect(existsSync(path.join(ROOT, p)), p).toBe(true);
   });
 
   it('walks the build: the entries, src/, the data files', () => {
@@ -211,15 +201,16 @@ describe('build watch paths (scripts/bundler/build-watch-paths.ts)', () => {
     expect(ENTRIES).toContain(path.join(ROOT, 'cloudflare.config.ts'));
     expect(rels).toContain('src/catalog/sports/current.ts');
     expect(rels).toContain('data/commitments.json');
-    for (const sport of WATCH_SPORTS) expect(rels.some((r) => r.startsWith(`${dataFolder(sport)}/`))).toBe(true);
+    for (const sport of SITE_SPORTS) expect(rels.some((r) => r.startsWith(dataFolder(sport)))).toBe(true);
   });
 
-  it('no module the build reaches imports a path every Worker leaves out', () => {
+  it('no module the build reaches is one every site leaves out, or imports one', () => {
     const offenders = ENTRIES.flatMap((file) => {
       const chain = bannedChain(file, ROOT, classify);
       return chain ? [chain.join(' → ')] : [];
     });
     expect(offenders).toEqual([]);
+    expect(REACHED.map((f) => repoPath(f, ROOT)).filter(excluded)).toEqual([]);
   });
 
   it('the exclusion rule catches a file, a folder by its own name, and a folder’s index', () => {
@@ -228,8 +219,8 @@ describe('build watch paths (scripts/bundler/build-watch-paths.ts)', () => {
     expect(classify('@/docs/notes.json', path.join(ROOT, 'app', 'x.ts'))).toEqual({ kind: 'banned', name: 'docs/notes.json' });
     expect(classify('../tests', lib)).toEqual({ kind: 'banned', name: 'tests' });
     expect(classify('../docs', lib)).toEqual({ kind: 'banned', name: 'docs' });
-    expect(matches('tests/*', 'tests')).toBe(true);
-    expect(matches('tests/*', 'testsuite/x')).toBe(false);
+    expect(classify('@/data/players.json', path.join(ROOT, 'app', 'x.ts'))).toEqual({ kind: 'banned', name: 'data/players.json' });
+    expect(excluded('testsuite/x')).toBe(false);
   });
 
   it('every use of a sport’s data is evaluated only in that sport’s build', () => {
@@ -246,9 +237,9 @@ describe('build watch paths (scripts/bundler/build-watch-paths.ts)', () => {
   });
 
   describe('the guard rule itself', () => {
-    const SPEC = (sport: WatchSport) => `../data/${sport}/x.json`;
-    const sportOfSpec = (spec: string) => (WATCH_SPORTS.find((s) => spec === SPEC(s)) ?? null) as WatchSport | null;
-    const imports = WATCH_SPORTS.map((s, i) => `import d${i} from '${SPEC(s)}';`).join('\n');
+    const SPEC = (sport: SiteSport) => `../data/${sport}/x.json`;
+    const sportOfSpec = (spec: string) => (SITE_SPORTS.find((s) => spec === SPEC(s)) ?? null) as SiteSport | null;
+    const imports = SITE_SPORTS.map((s, i) => `import d${i} from '${SPEC(s)}';`).join('\n');
     const check = (body: string) => unguardedUses(`${imports}\n${body}`, 'm.ts', sportOfSpec);
 
     it('passes a five-way chain with the field hockey fallback, and a field hockey branch by default', () => {

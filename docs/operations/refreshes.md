@@ -1,8 +1,8 @@
 # The scheduled refreshes
 
 Each refresh is a GitHub workflow that reads a public source, tests what it wrote, and commits the files whose content
-changed. The commit is the deploy: Cloudflare Workers Builds rebuilds a site's Worker on a push that touches its
-`data/<sport>/` (`scripts/bundler/build-watch-paths.ts`; [deployment](../deployment.md)). `ci` is apart from all of this: it
+changed. The commit is the deploy: when the refresh ends, `deploy.yml` rebuilds the site whose
+`data/<sport>/` it touched ([deployment](../deployment.md#how-the-sites-deploy)). `ci` is apart from all of this: it
 gates what a person changes, and never runs on a refresh's push.
 
 ## The table
@@ -33,7 +33,7 @@ refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) 
 - **It rebases before it pushes.** One workflow writes each file, but for the player registry (data/players.json), which
   the soccer, basketball and volleyball refreshes all write, one run at a time and each from the tip. So a rebase does not
   conflict unless a person commits the same file by hand.
-- **The push has no `[skip ci]`.** The commit is what starts the host's rebuild.
+- **The push has no `[skip ci]`.** `deploy.yml` compares commits, whatever their message.
 - **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
   that stands between the file and the site.
 - **Inputs reach a script through `env`**, never interpolated into it.
@@ -172,7 +172,7 @@ committed file with just those taken out is committed, whatever the gate says, a
 **The gate is `ci`'s part for the file**: the whole suite, then the volleyball Worker's build and four of the checks `ci`
 runs on it (scripts/refresh/ncva-gate.sh). Not the typecheck, the lint, the smoke test or axe. It runs on exactly the tree
 to be committed, and once more if a rebase moved the base. A base that moves again after that pushes nothing but a
-withdrawal. A failed deploy shows as the Workers Builds check on the commit.
+withdrawal. A failed deploy shows as a failed `deploy` run.
 
 **The issue is the signal.** A failed or refused fetch, or a held file, ends the run green and opens "NCVA league refresh"
 (scripts/refresh/ncva-refresh-issue.sh). It is commented on when the kind of trouble changes, and closed by the first

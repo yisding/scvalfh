@@ -403,7 +403,7 @@ jobs:
         if: matrix.checks
         run: pnpm exec vitest run tests/refresh
 
-      # This sport's Cloudflare Worker (Workers Builds deploys one per sport), from data/<sport>/snapshot.json, pinned
+      # This sport's Cloudflare Worker (deploy.yml uploads one per sport), from data/<sport>/snapshot.json, pinned
       # as the field hockey builds are. The VAL's snapshot is the one committed too: its pipeline reads the league's own
       # site (src/ingest/pipeline/primary.ts), and nothing is fetched here. The Worker build prerenders every route in
       # Node first; its type check is gates'.

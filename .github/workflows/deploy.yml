@@ -1,0 +1,127 @@
+# Brings each site's Cloudflare Worker up to main (docs/deployment.md, "How the sites deploy").
+#
+# Every job does the same thing whatever started it: check out main's tip, ask Cloudflare which commit its site is
+# serving, and build and upload only if a file the site is built from has changed since (scripts/deploy/deploy-gate.mjs).
+# So no trigger has to be right about what changed, a run started twice does nothing the second time, and a deploy that
+# failed is made up by the next run.
+#
+# What starts it:
+#   push          a person's push or merge
+#   workflow_run  a data refresh ending. Its push is made with the workflow's own token, and GitHub starts no `push`
+#                 workflow for those. A refresh that pushed nothing starts this too, and it finds nothing to do. Every
+#                 workflow that pushes is in the list (tests/operations/workflows/deploy.test.ts).
+#   schedule      once a day, for what goes by the build's date (the home page's event notice, a club league's "today")
+#                 and for any run GitHub dropped
+#
+# It does not wait for ci: what keeps a broken commit off main is the pull request's own run, and a refresh tests its
+# data before it pushes. A build that fails leaves the site as it was.
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - update-club-rosters-volleyball
+      - update-data
+      - update-data-basketball
+      - update-data-festival
+      - update-data-ncva
+      - update-data-nitq
+      - update-data-shootingstar
+      - update-data-soccer
+      - update-data-val-soccer
+      - update-data-volleyball
+      - update-data-winterescape
+    types: [completed]
+    branches: [main]
+  schedule:
+    # 1:40 AM Pacific (2:40 in summer), in an hour no refresh uses.
+    - cron: '40 9 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Deploy every site, changed or not'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Five jobs that each decide for themselves, not one that decides and hands out the rest: a job that waits for another
+  # starts about 13 seconds later, and every deploy would pay it.
+  site:
+    name: ${{ matrix.sport }}
+    # A fork has no Worker to deploy.
+    if: github.repository == 'yisding/scvalfh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The origins are src/catalog/sports/sites.ts's.
+        include:
+          - sport: field-hockey
+            origin: https://ncfh.net
+          - sport: soccer
+            origin: https://soccer.ncfh.net
+          - sport: basketball
+            origin: https://basketball.ncfh.net
+          - sport: volleyball
+            origin: https://volleyball.ncfh.net
+          - sport: val-soccer
+            origin: https://mssoccer.ncfh.net
+
+    # One deploy of a site at a time, never stopped halfway. GitHub keeps one more waiting, the newest, and it builds
+    # main as it is when its turn comes: of three pushes in a minute, the second is never built alone.
+    concurrency:
+      group: deploy-${{ matrix.sport }}
+      cancel-in-progress: false
+
+    # Holds the one Cloudflare token, and gives it to main alone.
+    environment:
+      name: cloudflare
+      deployment: false
+
+    env:
+      SCVAL_SPORT: ${{ matrix.sport }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      # Before the install, so a site with nothing to do is done in seconds.
+      - name: Compare with the live site
+        id: gate
+        run: node scripts/deploy/deploy-gate.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FORCE: ${{ inputs.force }}
+          MAX_AGE_HOURS: ${{ github.event_name == 'schedule' && '20' || '' }}
+
+      - name: Install dependencies
+        uses: ./.github/actions/setup
+        if: steps.gate.outputs.deploy == 'true'
+
+      # The build ci checks on every pull request. SCVAL_BUILD_AT is not pinned as it is there: the pages measure their
+      # data's age against the moment they were really built.
+      - name: Build the Worker
+        if: steps.gate.outputs.deploy == 'true'
+        run: pnpm build:cloudflare
+        env:
+          SITE_URL: ${{ matrix.origin }}
+
+      # Uploads the files Cloudflare does not have yet, then moves all traffic to the new version. The tag is what the
+      # next run's gate reads.
+      - name: Deploy
+        if: steps.gate.outputs.deploy == 'true'
+        run: pnpm exec cf deploy --prebuilt --mode cloudflare --tag "$COMMIT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COMMIT: ${{ steps.gate.outputs.commit }}

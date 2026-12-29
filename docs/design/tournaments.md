@@ -253,8 +253,8 @@ gates field hockey's own Saturday refresh and ci, and a slot TourneyMachine move
 them. Drift is reported instead: after its tests, the refresh job compares `pnpm festival-crons` with its own cron
 lines and leaves a warning (never a failure) on the run when they differ, the cue to paste the new lines. Each run first reads TourneyMachine's ~30-byte "last updated" stamp
 and stops when it equals the committed `sourceVersion`: no install, no download, no commit, no deploy. Only a
-changed stamp downloads the ~275 KB feed, runs the festival tests and commits on a content change; Cloudflare
-Workers Builds redeploys the push in about 2.5 minutes. So a score entered at the field appears here a few minutes
+changed stamp downloads the ~275 KB feed, runs the festival tests and commits on a content change; `deploy.yml`
+then redeploys the site, in two to three minutes. So a score entered at the field appears here a few minutes
 after the check that finds it; score entry itself lags the games by 10–30 minutes.
 
 ### 35.7 Following teams, and the freshness notice
