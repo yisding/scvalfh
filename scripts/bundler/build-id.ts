@@ -12,14 +12,16 @@
  * - public/, whose files keep their own addresses;
  * - the RESULTS files. Of these it takes only what the layouts read. Another score leaves the ID as it was.
  *
- * A snapshot stays in: the root layout says when it was read, and so does every page, so there is nothing to save.
+ * A snapshot stays in: the root layout says when it was read, and so does every page, so there is nothing to save. One
+ * thing in that layout comes with time alone, the notice that the snapshot is old, so whether it is old is in the ID too.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { isBuiltFrom, type SiteSport } from './site-paths.mjs';
+import { isStale } from '../../src/site/layout/stale';
+import { dataFolder, isBuiltFrom, type SiteSport } from './site-paths.mjs';
 
 interface EventFile {
   tournament: unknown;
@@ -41,19 +43,21 @@ export const RESULTS: readonly (readonly [file: RegExp, layoutFacts: (json: neve
 
 /**
  * The ID, or null (for a random one) where git cannot vouch for the files: no repository, or something not committed.
- * `origin` is the site's own, which the build writes into the scripts beside the code.
+ * `origin` is the site's own, which the build writes into the scripts beside the code; `now` is the build's instant.
  */
-export function buildId(root: string, sport: SiteSport, origin: string): string | null {
+export function buildId(root: string, sport: SiteSport, origin: string, now: string): string | null {
   const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
   try {
     if (git('status', '--porcelain') !== '') return null;
-    const hash = createHash('sha256').update(`${sport}\n${origin}\n`);
+    const json = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
+    const old = isStale(json(`${dataFolder(sport)}snapshot.json`).fetchedAt, now);
+    const hash = createHash('sha256').update(`${sport}\n${origin}\n${old}\n`);
     // `<mode> <hash> <stage>\t<path>`, a line per file in the commit.
     for (const line of git('ls-files', '--stage', '-z').split('\0').filter(Boolean)) {
       const file = line.slice(line.indexOf('\t') + 1);
       if (!isBuiltFrom(sport, file) || file.startsWith('public/')) continue;
       const results = RESULTS.find(([pattern]) => pattern.test(file));
-      hash.update(results ? `${file} ${JSON.stringify(results[1](JSON.parse(readFileSync(path.join(root, file), 'utf8')) as never))}\n` : `${line}\n`);
+      hash.update(results ? `${file} ${JSON.stringify(results[1](json(file) as never))}\n` : `${line}\n`);
     }
     return hash.digest('hex').slice(0, 20);
   } catch {

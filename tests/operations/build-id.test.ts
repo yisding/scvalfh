@@ -13,12 +13,15 @@ import { commitAll, gitInit, put, scratchDir } from '../support/shell';
 
 const ORIGIN = 'https://ncfh.example';
 const event = (score: number, over: object = {}) => ({ tournament: { endDate: '2026-12-20' }, teams: [{ slug: 'a', name: 'A' }], games: [{ score }], fetchedAt: `t${score}`, ...over });
+const NOW = '2026-12-20T12:00:00Z';
+const snapshot = (fetchedAt: string) => JSON.stringify({ fetchedAt });
 const NITQ = 'data/field-hockey/nitq.json';
 
 function repository(): string {
   const dir = path.join(scratchDir(), 'repo');
   gitInit(dir);
-  for (const file of ['src/a.ts', 'app/page.tsx', 'data/field-hockey/snapshot.json', 'data/soccer/snapshot.json', 'docs/x.md', 'public/logo.webp', 'pnpm-lock.yaml', 'patches/x.patch']) put(dir, file, '1');
+  for (const file of ['src/a.ts', 'app/page.tsx', 'docs/x.md', 'public/logo.webp', 'pnpm-lock.yaml', 'patches/x.patch']) put(dir, file, '1');
+  for (const sport of ['field-hockey', 'soccer']) put(dir, `data/${sport}/snapshot.json`, snapshot('2026-12-20T09:00:00Z'));
   put(dir, 'data/field-hockey/festival.json', JSON.stringify(event(1)));
   put(dir, NITQ, JSON.stringify({ sites: { brighton: event(1) } }));
   commitAll(dir, 'first');
@@ -27,13 +30,13 @@ function repository(): string {
 const idAfter = (dir: string, file: string, text: string): string | null => {
   put(dir, file, text);
   commitAll(dir, file);
-  return buildId(dir, 'field-hockey', ORIGIN);
+  return buildId(dir, 'field-hockey', ORIGIN, NOW);
 };
 
 describe('buildId', () => {
   it('is the same after an event’s new scores, and after a change that is not in this site', () => {
     const dir = repository();
-    const id = buildId(dir, 'field-hockey', ORIGIN);
+    const id = buildId(dir, 'field-hockey', ORIGIN, NOW);
     expect(id).toMatch(/^[0-9a-f]{20}$/);
     expect(idAfter(dir, NITQ, JSON.stringify({ sites: { brighton: event(2) } }))).toBe(id);
     expect(idAfter(dir, 'data/field-hockey/festival.json', JSON.stringify(event(2)))).toBe(id);
@@ -42,8 +45,9 @@ describe('buildId', () => {
 
   it('is another one after a change of code, of a dependency, of the snapshot, or of what a layout reads of an event', () => {
     const dir = repository();
-    const ids = [buildId(dir, 'field-hockey', ORIGIN), buildId(dir, 'soccer', ORIGIN), buildId(dir, 'field-hockey', 'https://other.example')];
-    for (const file of ['src/a.ts', 'pnpm-lock.yaml', 'patches/x.patch', 'data/field-hockey/snapshot.json', 'data/commitments.json', 'a-new-folder/x.ts']) ids.push(idAfter(dir, file, '2'));
+    const ids = [buildId(dir, 'field-hockey', ORIGIN, NOW), buildId(dir, 'soccer', ORIGIN, NOW), buildId(dir, 'field-hockey', 'https://other.example', NOW)];
+    for (const file of ['src/a.ts', 'pnpm-lock.yaml', 'patches/x.patch', 'data/commitments.json', 'a-new-folder/x.ts']) ids.push(idAfter(dir, file, '2'));
+    ids.push(idAfter(dir, 'data/field-hockey/snapshot.json', snapshot('2026-12-20T10:00:00Z')));
     ids.push(idAfter(dir, NITQ, JSON.stringify({ sites: { brighton: event(1, { teams: [{ slug: 'b' }] }) } })));
     ids.push(idAfter(dir, NITQ, JSON.stringify({ sites: { brighton: event(1), ithaca: event(1) } })));
     ids.push(idAfter(dir, 'data/field-hockey/festival.json', JSON.stringify(event(1, { tournament: { endDate: '2026-12-21' } }))));
@@ -51,14 +55,22 @@ describe('buildId', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('is the same from day to day, until the root layout says the snapshot is old', () => {
+    const dir = repository();
+    const at = (now: string) => buildId(dir, 'field-hockey', ORIGIN, now);
+    expect(at('2026-12-21T20:00:00Z')).toBe(at(NOW));
+    expect(at('2026-12-21T22:00:00Z')).not.toBe(at(NOW));
+    expect(at('2026-12-25T00:00:00Z')).toBe(at('2026-12-21T22:00:00Z'));
+  });
+
   it('is none, so the build takes a random one, with something not committed and outside a repository', () => {
     const changed = repository();
     put(changed, 'data/field-hockey/snapshot.json', '2');
-    expect(buildId(changed, 'field-hockey', ORIGIN)).toBeNull();
+    expect(buildId(changed, 'field-hockey', ORIGIN, NOW)).toBeNull();
     const added = repository();
     put(added, 'src/b.ts', '1');
-    expect(buildId(added, 'field-hockey', ORIGIN)).toBeNull();
-    expect(buildId(path.join(scratchDir(), 'none'), 'field-hockey', ORIGIN)).toBeNull();
+    expect(buildId(added, 'field-hockey', ORIGIN, NOW)).toBeNull();
+    expect(buildId(path.join(scratchDir(), 'none'), 'field-hockey', ORIGIN, NOW)).toBeNull();
   });
 });
 

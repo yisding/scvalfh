@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
   env: { SCVAL_SPORT: process.env.SCVAL_SPORT || 'field-hockey', SCVAL_HOME: SPORT_HOME },
 
   /** The same ID for every build of a tournament's day, so a deploy of its scores uploads only the pages they are on. */
-  generateBuildId: () => buildId(import.meta.dirname, (process.env.SCVAL_SPORT || 'field-hockey') as SiteSport, process.env.SITE_URL ?? ''),
+  generateBuildId: () => buildId(import.meta.dirname, (process.env.SCVAL_SPORT || 'field-hockey') as SiteSport, process.env.SITE_URL ?? '', process.env.SCVAL_BUILD_AT ?? new Date().toISOString()),
 
   // Nothing about this site benefits from advertising the framework.
   poweredByHeader: false,
