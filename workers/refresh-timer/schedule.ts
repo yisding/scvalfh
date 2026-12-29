@@ -73,6 +73,9 @@ export const LOOK_BACK_MINUTES = 3 * LINE_TICK_MINUTES;
  */
 export const RETRY_MINUTES = 10;
 
+/** How far back a run may have been created and still be under way: its jobs' time limits, and a wait behind another. */
+export const LONGEST_RUN_MINUTES = 60;
+
 const MINUTE = 60_000;
 
 /** Whether a tick is one that looks for dropped lines: five to seven minutes after the workflows' own, so GitHub can go first. */

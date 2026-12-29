@@ -98,7 +98,8 @@ describe('a tick', () => {
   const env = { GITHUB_DISPATCH_TOKEN: 'secret-token' };
   /** GitHub: the runs it lists since a line was due, how it answers a start, and the event file on `main`. */
   let runs: () => Response;
-  const listed = (...titles: string[]) => () => Response.json({ workflow_runs: titles.map((display_title) => ({ display_title, status: 'completed' })) });
+  const run = (display_title: string, status = 'completed', created = '2027-01-02T14:36') => ({ display_title, status, created_at: `${created}:00Z` });
+  const listed = (...titles: string[]) => () => Response.json({ workflow_runs: titles.map((title) => run(title)) });
   let file: () => Response;
   /** TourneyMachine's version of a tournament. */
   let version: (id: string) => Response;
@@ -231,17 +232,37 @@ describe('a tick', () => {
     expect(calls).toEqual([]);
   });
 
-  it('starts one run for a version, looking ten minutes back, and waits for one under way', async () => {
+  it('starts one run for a version in ten minutes, and waits for one under way', async () => {
     version = () => Response.json(MOVED);
     runs = listed('update-data-nitq', 'update-data-nitq (v6_1/2/2027 9:41:05 AM)');
     await tick('2027-01-02T14:42');
     expect(started()).toEqual([]);
-    expect(calls[0]!.url.searchParams.get('created')).toBe('>=2027-01-02T14:32:00Z');
-    runs = () => Response.json({ workflow_runs: [{ display_title: 'update-data-nitq', status: 'in_progress' }] });
+    // One started long before may still be running.
+    runs = () => Response.json({ workflow_runs: [run('update-data-nitq', 'in_progress', '2027-01-02T14:09')] });
     await tick('2027-01-02T14:44');
     expect(started()).toEqual([]);
     // One that ended before the version moved does not count.
     runs = listed('update-data-nitq', 'update-data-nitq (v6_1/2/2027 9:27:40 AM)');
+    await tick('2027-01-02T14:46');
+    expect(started()).toHaveLength(1);
+    // Nor does one started for this version over ten minutes ago.
+    runs = () => Response.json({ workflow_runs: [run('update-data-nitq (v6_1/2/2027 9:41:05 AM)', 'completed', '2027-01-02T14:36')] });
+    await tick('2027-01-02T14:46');
+    expect(started()).toHaveLength(1);
+    await tick('2027-01-02T14:48');
+    expect(started()).toHaveLength(2);
+  });
+
+  it('does not start again for the sites a run could not read, until one of them moves again', async () => {
+    const sites = (...ids: string[]) => ids.map((id) => ({ sourceVersion: READ, teams: [], tournament: { endDate: '2027-01-03', id, startDate: '2027-01-02' } }));
+    file = () => new Response(JSON.stringify(sites('h1', 'h3'), null, 2));
+    const now: Record<string, string> = { h1: MOVED, h3: 'v6_1/2/2027 9:43:00\u202fAM' };
+    version = (id) => Response.json(now[id]);
+    // It was started for three, and committed the second alone.
+    runs = listed('update-data-nitq (v6_1/2/2027 9:41:05 AM, v6_1/2/2027 9:42:10 AM, v6_1/2/2027 9:43:00 AM)');
+    await tick('2027-01-02T14:42');
+    expect(started()).toEqual([]);
+    now.h3 = 'v6_1/2/2027 9:45:30\u202fAM';
     await tick('2027-01-02T14:46');
     expect(started()).toHaveLength(1);
   });

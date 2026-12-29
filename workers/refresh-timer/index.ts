@@ -16,7 +16,7 @@
  * again unless a run has appeared, as one can after a start that seemed to fail.
  */
 
-import { isLineTick, lastDue, LINE_TICK_MINUTES, RETRY_MINUTES, TIMED_REFRESHES, type TimedRefresh } from './schedule';
+import { isLineTick, lastDue, LINE_TICK_MINUTES, LONGEST_RUN_MINUTES, RETRY_MINUTES, TIMED_REFRESHES, type TimedRefresh } from './schedule';
 import { changeTitle, committedTournaments, isOn, lastUpdatedUrl } from './versions';
 
 const REPO = 'https://api.github.com/repos/yisding/scvalfh';
@@ -51,6 +51,7 @@ async function github(path: string, token: string, init: { method?: string; body
 interface Run {
   display_title: string;
   status: string;
+  created_at: string;
 }
 
 /** The runs of a workflow created on `main` at `since` or later. */
@@ -110,9 +111,13 @@ async function startChanged({ workflow, crons, inputs, watch }: TimedRefresh, ti
   const changed = versions.flatMap(({ committed, now }) => (now !== null && now !== committed ? [now] : []));
   if (changed.length === 0) return;
   const change = changeTitle(changed);
-  const runs = await runsSince(workflow, new Date(tick - RETRY_MINUTES * MINUTE), token);
+  const runs = await runsSince(workflow, new Date(tick - LONGEST_RUN_MINUTES * MINUTE), token);
   // One under way may be reading it already; the next tick compares again.
-  if (runs.some((run) => run.status !== 'completed' || run.display_title.includes(change))) return console.log(`${workflow}: ${change}, already started`);
+  const underWay = runs.some((run) => run.status !== 'completed');
+  // Version by version: a run that could read only some of the qualifiers' sites leaves the others changed.
+  const recent = runs.filter((run) => Date.parse(run.created_at) >= tick - RETRY_MINUTES * MINUTE);
+  const tried = changed.every((v) => recent.some((run) => run.display_title.includes(changeTitle([v]))));
+  if (underWay || tried) return console.log(`${workflow}: ${change}, already started`);
   await start(workflow, { ...inputs, change }, token);
   console.log(`${workflow}: ${change}, started`);
 }
