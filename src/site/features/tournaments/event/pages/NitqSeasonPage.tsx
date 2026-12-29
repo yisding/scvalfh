@@ -151,7 +151,7 @@ export function NitqSeasonPage() {
             Eastern (ET), with Pacific (PT) beside each.
           </p>
           <p className="m-0">
-            While a site’s games are on, new scores are checked for every 10 minutes; a new site’s schedule is looked for
+            While a site’s games are on, new scores are checked for every few minutes; a new site’s schedule is looked for
             every day. Scores are often entered late, and these results are unofficial.
           </p>
           <p className="m-0">
