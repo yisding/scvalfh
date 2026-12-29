@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../src/site/metadata/draw-image';
 
 import { OG_SIZE } from '../src/site/metadata/og-theme';
 import { ROOT_OG_ALT } from '../src/site/metadata/site';
@@ -22,5 +22,5 @@ export const contentType = 'image/png';
 
 export default async function OpengraphImage() {
   const { RegionCard, rootCardProps } = await import('../src/site/features/standings/og-region-card');
-  return new ImageResponse(<RegionCard {...rootCardProps()} />, { ...OG_SIZE });
+  return drawImage(<RegionCard {...rootCardProps()} />, OG_SIZE);
 }

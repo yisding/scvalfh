@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 
 import { buildGameView, gameStaticParams, type GameModel } from './game-view';
 import { gameKicker } from './game-sentences';
@@ -59,7 +59,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     ? `${dateWithYear(game.dateLocal)} · time TBA`
     : `${dateWithYear(game.dateLocal)} · ${timeOfDayPT(game.dateLocal)}`;
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -148,6 +148,6 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

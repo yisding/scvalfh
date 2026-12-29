@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 
 import { getLeague } from '../../../catalog/leagues/leagues';
 import { orderValueShort } from '../../../domain/standings/order';
@@ -66,7 +66,7 @@ function rowTracks(divisions: number) {
  * Division labels come only from `divisionHeading()` (via the league summary): a single-division
  * league (PCAL, MCAL, EAL) gets none.
  */
-export function leagueStandingsCard(leagueId: string): ImageResponse {
+export function leagueStandingsCard(leagueId: string): Response | Promise<Response> {
   const league = getLeagueSummary(leagueId);
   if (!league) throw new Error(`src/site/features/standings/league-standings-card.tsx: unknown league ${leagueId}`);
   const teams = getTeams();
@@ -89,7 +89,7 @@ export function leagueStandingsCard(leagueId: string): ImageResponse {
 
   const t = rowTracks(league.divisions.length);
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -212,6 +212,6 @@ export function leagueStandingsCard(leagueId: string): ImageResponse {
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

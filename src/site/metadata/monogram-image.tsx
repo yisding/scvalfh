@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { drawImage } from './draw-image';
 import { SPORT } from '../../catalog/sports/current';
 
 /**
@@ -10,8 +10,8 @@ import { SPORT } from '../../catalog/sports/current';
  * installable manifest icons, app/icon-192/route.tsx and app/icon-512/route.tsx. Generated at build
  * from type — no bitmap icon asset in the repo and no third-party image request anywhere on the site.
  */
-export function monogramImage(size: number): ImageResponse {
-  return new ImageResponse(
+export function monogramImage(size: number): Response | Promise<Response> {
+  return drawImage(
     (
       <div
         style={{

@@ -1,7 +1,7 @@
 # The vinext patches
 
-pnpm applies two patches at install (`patchedDependencies` in pnpm-workspace.yaml), so `node_modules/vinext` is never the
-stock package. They close ten gaps of vinext 1.4.9 and one of `@vinext/cloudflare` 1.5.1 that broke this site's contract
+pnpm applies three patches at install (`patchedDependencies` in pnpm-workspace.yaml), so `node_modules/vinext` is never the
+stock package. The third is [one setting added to `cf`](#the-one-setting-added-to-cf). The other two close ten gaps of vinext 1.4.9 and one of `@vinext/cloudflare` 1.5.1 that broke this site's contract
 with `next build` and `next start`, or kept one of the two vinext targets from building or serving it. Each hunk carries a
 comment citing the Next behaviour it matches.
 
@@ -66,9 +66,18 @@ comment citing the Next behaviour it matches.
 packaged the prerendered pages and metadata routes but not Route Handlers, so the Worker rendered `/icon-192` and
 `/icon-512` on every request. It packages them as it does metadata routes, under the key the Worker reads.
 
+## The one setting added to cf
+
+`patches/cf@1.0.0-beta.6.patch`, one line of dist/containers-BY8pinEV.mjs. `cf deploy` uploads the files Cloudflare does not
+have in batches of 50, three batches at once, and has no option for more. Field hockey's 7,354 files took 83 seconds that
+way (2026-12-28). The patch reads the number from `SCVAL_UPLOADS_AT_ONCE`, three when it is unset. `.github/workflows/deploy.yml`
+sets eight, and deploys again at three if that fails: `cf` retries a batch five times itself, and what is already up is not
+sent twice. Cloudflare documents no limit, so watch the first deploys for warnings from the upload. A new version of `cf` has the number under
+another name in another file: find `concurrency` beside "asset upload". Without the patch a deploy works, only slower.
+
 ## Taking a new version
 
-Both patches are pinned to exact versions: package.json pins the two packages, and the `patchedDependencies` keys name
+All three patches are pinned to exact versions: package.json pins the packages, and the `patchedDependencies` keys name
 them. A new version means checking each hunk against upstream. What works: install the new versions unpatched, run both
 builds, both prerender assertions and scripts/checks/smoke-server.sh on both targets, and port only what fails. From 1.4.5 to 1.4.9
 (2026-12-28) every hunk was still needed; only the metadata routes' (gap 5) had to be rewritten.

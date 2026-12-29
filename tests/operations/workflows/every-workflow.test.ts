@@ -40,8 +40,9 @@ describe('every workflow', () => {
     for (const text of [...WORKFLOWS.map(readWorkflow), ...localActions().map(readAction)]) {
       for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
     }
-    expect([...pins.keys()].sort()).toEqual(['actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
+    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
     for (const [action, versions] of pins) expect([...versions], action).toHaveLength(1);
+    expect(pins.get('actions/cache/save')).toEqual(pins.get('actions/cache/restore'));
   });
 
   it('calls only local actions and workflows that exist', () => {

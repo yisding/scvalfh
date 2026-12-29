@@ -14,8 +14,9 @@ allowBuilds:
 # all four, so bump the two together and re-run the Workers build, preview and `--dry-run` deploy.
 # cloudflare.config.ts's compatibilityDate follows the workerd the plugin bundles. The lockfile
 # pins the tarballs' integrity; if npm ever drops a sha-tagged build, move to the next `beta`.
-# The two patches below close ten gaps of vinext 1.4.9 and one of @vinext/cloudflare 1.5.1: docs/operations/vinext-patch.md
-# lists them and says how to take a new version. Drop each patch once upstream ships all of its fixes.
+# Three patches below. Two close ten gaps of vinext 1.4.9 and one of @vinext/cloudflare 1.5.1; the third lets a deploy say
+# how many batches of files cf uploads at once. docs/operations/vinext-patch.md lists them and says how to take a new
+# version. Drop each patch once upstream ships all of its fixes.
 # Security backports the resolved versions do not reach on their own (`pnpm audit` is clean with
 # these; drop each once the dependant moves past the vulnerable range):
 #  - satori (next/og's renderer, via vinext -> @vercel/og) pins fflate 0.7.3 exactly;
@@ -42,4 +43,5 @@ overrides:
   'zod@>=4.0.0 <4.6.6': 4.6.7
 patchedDependencies:
   '@vinext/cloudflare@1.5.1': patches/@vinext__cloudflare@1.5.1.patch
+  cf@1.0.0-beta.6: patches/cf@1.0.0-beta.6.patch
   vinext@1.4.9: patches/vinext@1.4.9.patch

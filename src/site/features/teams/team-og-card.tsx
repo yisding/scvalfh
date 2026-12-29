@@ -3,7 +3,7 @@ import { leagueOfDivision } from '../../../catalog/leagues/leagues';
 import { orderHead, orderValue } from '../../../domain/standings/order';
 import { SCORE_UNITS_TITLE } from '../../words/score-words';
 import { capitalized } from '../../words/capitalized';
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 
 import { gameHeadline, officialFixtureHeadline, placeHeadline } from './team-headlines';
 import { nextOfficialFixture } from './team-schedule';
@@ -92,7 +92,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       ? officialFixtureHeadline(upcomingFixture, team)
       : 'No games left on the published schedule';
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -157,6 +157,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

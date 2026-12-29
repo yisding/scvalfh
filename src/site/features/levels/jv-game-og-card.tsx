@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ImageResponse } from 'next/og';
+import { drawImage } from '../../metadata/draw-image';
 
 import { jvCountsAs } from './jv-counts-as';
 import { buildJvGameView, jvGameStaticParams } from './jv-game-view';
@@ -39,7 +39,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const sides = [away, home];
   const when = model.whenLabel;
 
-  return new ImageResponse(
+  return drawImage(
     (
       <div
         style={{
@@ -130,6 +130,6 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
       </div>
     ),
-    { ...OG_SIZE },
+    OG_SIZE,
   );
 }

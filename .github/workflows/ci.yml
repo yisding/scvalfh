@@ -271,7 +271,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # This applies both patches (patchedDependencies in pnpm-workspace.yaml): vinext's, as in
+      # This applies the patches (patchedDependencies in pnpm-workspace.yaml): vinext's, as in
       # the vinext job, and @vinext/cloudflare's, without which the Worker renders /icon-192 and
       # /icon-512 on every request. It also runs workerd's postinstall (allowBuilds), which checks
       # the platform binary `vite preview` runs the Worker in below.

@@ -2,11 +2,16 @@
  * deploy.yml: it follows every workflow that pushes to main, knows every site, builds main's tip one deploy at a time,
  * and hands the Cloudflare token to the two steps that need it.
  */
+import { existsSync, mkdirSync, readFileSync, utimesSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
-import { SITE_SPORTS } from '../../../scripts/bundler/site-paths.mjs';
+import { names, NOT_READ_BY_ANY_BUILD, SITE_SPORTS } from '../../../scripts/bundler/site-paths.mjs';
 import { SPORT_SITE_ORIGINS } from '../../../src/catalog/sports/sites';
-import { otherWorkflows, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { REPO } from '../../support/helpers';
+import { fakeCommands, put, runShell, scratchDir } from '../../support/shell';
+import { otherWorkflows, readWorkflow, runBlock, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const deploy = uncommented(readWorkflow('deploy.yml'));
 
@@ -38,8 +43,19 @@ describe('deploy.yml', () => {
 
   it('decides before it installs, and does nothing more for a site that is up to date', () => {
     const steps = stepNames(deploy);
-    expect(steps).toEqual(['Check out', 'Compare with the live site', 'Install dependencies', 'Build the Worker', 'Deploy']);
-    for (const step of steps.slice(2)) expect(stepBody(deploy, step), step).toContain("if: steps.gate.outputs.deploy == 'true'");
+    expect(steps).toEqual([
+      'Check out',
+      'Compare with the live site',
+      'Install dependencies',
+      'Fetch the images already drawn',
+      'Build the Worker',
+      'Deploy',
+      'Sort out the images',
+      'Keep the images',
+    ]);
+    for (const step of steps.slice(2, -1)) expect(stepBody(deploy, step), step).toContain("if: steps.gate.outputs.deploy == 'true'");
+    // Set only by a step that a site up to date skips.
+    expect(stepBody(deploy, 'Keep the images')).toContain("if: steps.images.outputs.keep == 'true'");
   });
 
   it('gives the token to the gate and the upload alone, from the environment only main can use', () => {
@@ -54,5 +70,77 @@ describe('deploy.yml', () => {
     const step = stepBody(deploy, 'Deploy');
     expect(step).toContain('--tag "$COMMIT"');
     expect(step).toContain('COMMIT: ${{ steps.gate.outputs.commit }}');
+  });
+
+  it('checks out all but files no build reads', () => {
+    const [all, ...left] = stepBody(deploy, 'Check out').split('sparse-checkout: |\n')[1]!.trimEnd().split('\n').map((l) => l.trim());
+    expect(all).toBe('/*');
+    expect(left.length).toBeGreaterThan(2);
+    for (const line of left) {
+      const file = /^!\/(.+)$/.exec(line)![1]!;
+      expect(names(NOT_READ_BY_ANY_BUILD, file), line).toBe(true);
+      expect(existsSync(path.join(REPO, file)), line).toBe(true);
+    }
+  });
+
+  it('uploads eight batches at once, and once more at cf’s own three when that fails', () => {
+    const script = runBlock(stepBody(deploy, 'Deploy'));
+    const args = 'exec cf deploy --prebuilt --mode cloudflare --tag abc';
+    const upload = (pnpm: string) => runShell(script, { env: { COMMIT: 'abc' }, bin: fakeCommands(scratchDir(), { pnpm: `echo "$* at \${SCVAL_UPLOADS_AT_ONCE:-3}"; ${pnpm}` }) });
+    expect(upload('exit 0')).toMatchObject({ status: 0, stdout: `${args} at 8\n` });
+    expect(upload('[ -z "$SCVAL_UPLOADS_AT_ONCE" ]')).toMatchObject({ status: 0, stdout: `${args} at 8\n${args} at 3\n` });
+    expect(upload('exit 1').status).toBe(1);
+    // The patch that reads it: cf has no such setting of its own.
+    expect(readFileSync(path.join(REPO, 'node_modules/cf/dist/containers-BY8pinEV.mjs'), 'utf8')).toContain('=Number(process.env.SCVAL_UPLOADS_AT_ONCE)||3,');
+  });
+
+  it('keeps the images the build used, and stores them again only when it drew many', () => {
+    const script = runBlock(stepBody(deploy, 'Sort out the images'));
+    const sort = (drawn: number) => {
+      const dir = scratchDir();
+      const images = path.join(dir, 'images');
+      mkdirSync(images);
+      put(dir, 'package.json', '{}');
+      put(images, 'gone', '');
+      put(images, 'used', '');
+      utimesSync(path.join(images, 'gone'), 1_000, 1_000);
+      utimesSync(path.join(dir, 'package.json'), 2_000, 2_000);
+      put(dir, 'images-before', 'gone\nused\n');
+      for (let i = 0; i < drawn; i++) put(images, `drawn-${i}`, '');
+      const run = runShell(script, { cwd: dir, env: { RUNNER_TEMP: dir, GITHUB_WORKSPACE: dir } });
+      expect(existsSync(path.join(images, 'gone'))).toBe(false);
+      expect(existsSync(path.join(images, 'used'))).toBe(true);
+      return [run.stdout.trim(), run.outputs.keep];
+    };
+    expect(sort(2)).toEqual(['3 images, 2 of them drawn by this build', 'false']);
+    expect(sort(25)).toEqual(['26 images, 25 of them drawn by this build', 'true']);
+  });
+
+  it('looks for the images under the name it kept them by, and starts over with a new renderer', () => {
+    const key = (step: string) => /^ +key: (.+)$/m.exec(stepBody(deploy, step))![1]!;
+    expect(key('Fetch the images already drawn')).toBe(key('Keep the images'));
+    const restore = /^ +restore-keys: (.+)$/m.exec(stepBody(deploy, 'Fetch the images already drawn'))![1]!;
+    expect(key('Keep the images')).toBe(`${restore}\${{ github.run_id }}`);
+    expect(restore).toContain('${{ matrix.sport }}');
+    // @vercel/og, which draws them, is a dependency of a dependency: only the lockfile names its version.
+    for (const file of ['pnpm-lock.yaml', 'src/site/metadata/draw-image.ts']) {
+      expect(restore).toContain(`'${file}'`);
+      expect(existsSync(path.join(REPO, file)), file).toBe(true);
+    }
+  });
+
+  it('is started by a tournament’s refresh as soon as it has pushed, on main, and a start that fails costs nothing', () => {
+    for (const file of ['update-data-tournament.yml', 'update-data-nitq.yml']) {
+      const text = uncommented(readWorkflow(file));
+      const steps = stepNames(text);
+      expect(steps.indexOf('Start the deploy'), file).toBe(steps.indexOf('Push') + 1);
+      const step = stepBody(text, 'Start the deploy');
+      expect(step).toContain("if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'");
+      expect(step).toContain('continue-on-error: true');
+      expect(step).toContain('run: gh workflow run deploy.yml --ref main');
+      expect(text).toMatch(/^permissions:\n {2}contents: write\n {2}actions: write\n/m);
+      // What only warns comes after it.
+      for (const later of ['Copy check', 'Schedule drift check']) if (steps.includes(later)) expect(steps.indexOf(later), later).toBeGreaterThan(steps.indexOf('Start the deploy'));
+    }
   });
 });
