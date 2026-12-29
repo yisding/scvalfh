@@ -5,19 +5,18 @@ import type { TournamentEdition } from '../../../../../domain/tournaments/editio
 import TournamentCrumbs from '../../crumbs/TournamentCrumbs';
 import { editionCrumbs } from '../../crumbs/edition-crumbs';
 import EventFollowSync from '../EventFollowSync';
-import EventLiveWindow from '../EventLiveWindow';
-import { liveWindowsOf } from '../live-windows-of';
 import { buildEventFollowCss } from '../event-follow-css';
 
 /**
  * Every page of an event (DESIGN §35, §37), as EditionLayout below renders it for the festival family's events: the
  * followed-team stylesheet, generated from the event's team slugs
  * (src/site/features/tournaments/event/event-follow-css.ts), which turns the head script's `<html data-fest-follow>`
- * (Shooting Star: `data-star-follow`) stamp into stars and bold names before first paint; the client cleanup of
- * followed slugs the event no longer has; and, while the file has a game in progress, the clock that lets the pages
- * call it "Live" only during the event's 10-minute refreshes (src/site/features/tournaments/event/live-window.ts). Only
- * the event's pages carry these, so no other route's HTML or first-load JS grows. Another sport's build renders the
- * pages as 404s and this adds nothing.
+ * (Shooting Star: `data-star-follow`) stamp into stars and bold names before first paint, and the client cleanup of
+ * followed slugs the event no longer has. Only the event's pages carry these, so no other route's HTML or first-load JS
+ * grows. Another sport's build renders the pages as 404s and this adds nothing.
+ *
+ * Nothing here may show a result. A page left open across a refresh's deploy keeps its layouts and takes only the next
+ * page (scripts/bundler/build-id.ts), so what a score changes is EventChrome's, on each page.
  *
  * Below the 48rem breakpoint the site's bottom chrome is hidden: the fixed tab bar
  * (Scores, Standings, Playoffs, Teams, More) and the footer's index read as the event's own sections on a phone.
@@ -44,12 +43,10 @@ const CSS: Record<OwnEvent, string> = {
 
 export function EventLayout({ event, children }: { event: OwnEvent; children: React.ReactNode }) {
   if (!HAS_FESTIVAL) return children;
-  const liveWindows = liveWindowsOf(event);
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS[event] }} />
       <EventFollowSync knownSlugs={SLUGS[event]} event={event} />
-      {liveWindows !== null ? <EventLiveWindow windows={liveWindows} /> : null}
       {children}
     </>
   );
@@ -71,18 +68,13 @@ export function NitqLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * One NITQ site's pages (/tournaments/nitq-<site>/2027/…): its followed-team marks, and the live clock while a game is
- * in progress.
- */
+/** One NITQ site's pages (/tournaments/nitq-<site>/2027/…): its followed-team marks. */
 export function NitqSiteLayout({ site, children }: { site: string; children: React.ReactNode }) {
   const key: FestivalKey = `nitq/${site}`;
   if (!HAS_FESTIVAL || !hasFestival(key)) return children;
-  const liveWindows = liveWindowsOf(key);
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: buildEventFollowCss(festivalTeamSlugs(key), { event: 'nitq' }) }} />
-      {liveWindows !== null ? <EventLiveWindow windows={liveWindows} /> : null}
       {children}
     </>
   );

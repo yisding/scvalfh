@@ -18,7 +18,7 @@ file a subject, each beside its current number. This page says how a limit is se
   in every case so far).
 - **A live event's lines** come from the larger of two builds: its file as committed, and the same file with every game
   final and every placement side named.
-- **First-load JS** may be 24 KB over the baseline page nearest in size, and 33 KB more on vinext, whose client runtime
+- **First-load JS** may be 24 KB over the baseline page nearest in size, and 52 KB more on vinext, whose client runtime
   weighs that over Next's. A config, the registry or zod reaching the browser is tens of KB, which is what the line is for.
 - **The Worker's gzip** is the measured bytes plus about 10 %, rounded up to 100 KB over the baseline, a sport at a time.
   **Its start-up JS** has one line for every sport, 1600 KB.
@@ -57,7 +57,7 @@ same change: the drawn brackets add about 8 KB.
 | first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 24 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
 | the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 16 KB |
-| Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 300 KB |
+| Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 100 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
 
 The rows of a live event name its pages by the event (`/festival/clubs`), wherever they are under `/tournaments`.
@@ -376,6 +376,11 @@ instant on the same snapshot, no app code changed: `/` 509,407 → 510,463 (+1,0
 left before it, so the allowance went from 20 KB to 24 KB on every line: /teams is now 491,581 of 494,463 B (2,882 B
 left). A config, registry or zod leak is tens of KB, so the line still catches what it is for.
 
+vinext 1.4.5 → 1.4.9 (2026-12-28) grew its client runtime by 19.4 KB on every route alike, about 5 KB of gzip: the VAL's
+pages, built with each version (`/` 512.6 → 532.0 KB, /teams 510.4 → 529.8, /standings/[league] 501.3 → 520.7). It is
+in the App Router's client and nothing of ours is in it, so what vinext weighs over Next went from 33 to 52 KB, and each
+route keeps the headroom it had. The measurement it is added to:
+
 What vinext's client runtime weighs over Next's, on every route alike. Measured on 2026-12-14
 (next 16.4.6, vinext 1.4.5) by building each of the five sports both ways at one instant and taking, route by route,
 the page's first-load JS (scripts/checks/lib/vinext-first-load.ts) less Next's firstLoadUncompressedJsBytes for the
@@ -408,6 +413,9 @@ start-up JS 1,296.6 of 1600 KB. `/rankings` adds its code and none of its data, 
 The line is due to be measured again and moved by the rule above.
 
 Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
+
+vinext 1.4.9 (2026-12-28) added 22.1 KB to the VAL's Worker, 1,088.8 → 1,110.9 KB, over a line it had filled to 99.7 %.
+By the rule of every move below its line goes from - 300 to - 100 KB (86 % used). The other four had the room.
 
 The corrections, off-campus and JV tables, and the data files every sport shares, reach a Worker with its own sport's part
 only (scripts/bundler/fold-by-sport.ts, own-sport-data.ts). `pnpm build:cloudflare` at SCVAL_BUILD_AT=2026-12-24T23:00:00Z

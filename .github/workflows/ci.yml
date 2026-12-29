@@ -201,7 +201,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      # This also applies patches/vinext@1.4.5.patch (patchedDependencies in pnpm-workspace.yaml;
+      # This also applies patches/vinext@1.4.9.patch (patchedDependencies in pnpm-workspace.yaml;
       # docs/operations/vinext-patch.md lists the gaps it closes). Without it the build below is refused outright: stock
       # vinext stops any build that lacks the cloudflare() plugin while cloudflare.config.ts
       # exists. A patch that applies only in part is caught after the build: the assertions fail

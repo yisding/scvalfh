@@ -51,6 +51,11 @@ changed since. The run's summary says why each site was deployed or left.
 registry) and the other sports' data folders. So one sport's scores rebuild one site. `scripts/bundler/site-paths.mjs` is the
 list, and `tests/operations/site-paths.test.ts` fails if a build reaches a path it leaves out.
 
+**What a deploy uploads** is the files Cloudflare does not have yet. Every page carries the build's ID
+(`scripts/bundler/build-id.ts`), which stays the same when only a tournament's results changed, so on its days a deploy sends
+just the pages the new scores are on. Any other change makes a new ID and sends every page; a snapshot's would anyway, as
+each page says when it was read. A build with something not committed gets a random ID.
+
 **The comparison is with what is live**, not with the push before: each version is tagged with its commit, and
 `scripts/deploy/deploy-gate.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
 the next run. A version uploaded by hand has no tag, so the next run deploys that site again.
@@ -170,7 +175,7 @@ out would need vinext to read a route's settings without importing the route.
 
 ## The vinext patch
 
-`patches/vinext@1.4.5.patch` and `patches/@vinext__cloudflare@1.3.4.patch` are applied when pnpm installs, so
+`patches/vinext@1.4.9.patch` and `patches/@vinext__cloudflare@1.5.1.patch` are applied when pnpm installs, so
 `node_modules/vinext` is never the stock package. Each fix has a comment in the patch, and
 [operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
 

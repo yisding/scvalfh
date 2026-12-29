@@ -3,6 +3,8 @@ import { promisify } from 'node:util';
 
 import type { NextConfig } from 'next';
 
+import { buildId } from './scripts/bundler/build-id';
+import type { SiteSport } from './scripts/bundler/site-paths.mjs';
 import { SPORT_HOME } from './src/catalog/sports/home-switch';
 
 /**
@@ -32,6 +34,10 @@ const nextConfig: NextConfig = {
    * script stays out of `/` where `/` is the club season's hub (DESIGN §40.3).
    */
   env: { SCVAL_SPORT: process.env.SCVAL_SPORT || 'field-hockey', SCVAL_HOME: SPORT_HOME },
+
+  /** The same ID for every build of a tournament's day, so a deploy of its scores uploads only the pages they are on. */
+  generateBuildId: () => buildId(import.meta.dirname, (process.env.SCVAL_SPORT || 'field-hockey') as SiteSport, process.env.SITE_URL ?? ''),
+
   // Nothing about this site benefits from advertising the framework.
   poweredByHeader: false,
 

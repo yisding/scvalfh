@@ -46,7 +46,7 @@ import { type FestivalFile } from '../../../../src/domain/tournaments/event-file
 import { festivalSlots } from '../../../../src/domain/tournaments/event-slots';
 import { REPO } from '../../../support/helpers';
 import { stripTags } from '../../../support/html-text';
-import { festivalRoutes } from '../../../support/tournament-routes';
+import EventChrome from '../../../../src/site/features/tournaments/event/EventChrome';
 
 const FILE = getFestival();
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
@@ -262,6 +262,9 @@ describe('a game in progress on the pages', () => {
     // A club's page prints its games with the event's own list and starts the event's own clock.
     expect(source('clubs/ClubNextSection.tsx')).not.toMatch(/'(?:Now|Live)'|>\s*(?:Now|Live)\b/);
     expect(source('clubs/ClubNextSection.tsx')).toContain('<EventLiveWindow windows={e.fresh.windows} />');
+    // The clock is each page's own, not the layout's, which a page left open across a refresh's deploy keeps.
+    expect(source('event/EventChrome.tsx')).toContain('<EventLiveWindow windows={liveWindows} />');
+    for (const page of ['ClubsPage', 'DivisionPage', 'HubPage', 'SchedulePage', 'TeamPage']) expect(source(`event/pages/${page}.tsx`), page).toContain('<EventChrome');
   });
 });
 
@@ -286,7 +289,7 @@ describe('the stylesheet and the layout', () => {
     }
   });
 
-  it('the 2026 festival and Shooting Star are over: every game is final, so no page has a live word and no layout a clock', async () => {
+  it('the 2026 festival and Shooting Star are over: every game is final, so no page has a live word or a clock', async () => {
     // The last refresh of each event (2026-11-28 and 2026-11-29) left every game final. Should a later season's
     // refresh run through this suite mid-event, the structural tests above still hold; this one is the 2026 record.
     for (const event of ALL_KEYS) {
@@ -295,9 +298,9 @@ describe('the stylesheet and the layout', () => {
       expect(file.games.filter((g) => g.status !== 'final'), event).toEqual([]);
       expect(liveWindowsOf(event), event).toBeNull();
     }
-    // Their editions' layouts (app/tournaments/[series]/[edition]/layout.tsx, DESIGN §57).
-    for (const { Layout } of [festivalRoutes('festival'), festivalRoutes('shootingstar')]) {
-      const html = render((await Layout({ children: createElement('main') })) as React.ReactElement);
+    for (const event of ['festival', 'shootingstar'] as const) {
+      const html = render(createElement(EventChrome, { title: 'T', current: 'overview', event }));
+      expect(html).toContain('data-fest-stamp');
       expect(html).not.toContain('data-fest-live');
     }
   });
