@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T05:42:00.786Z",
+  "fetchedAt": "2026-12-29T14:37:18.676Z",
   "fixtures": [
     {
       "claims": {
@@ -3254,8 +3254,7 @@
                 }
               }
             },
-            "ref": "contest:8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
-            "seenAt": "2026-12-28T14:37:11.604Z"
+            "ref": "contest:8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae"
           }
         ]
       },
@@ -13024,8 +13023,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6860341-notre-dame-vs-ann-sobrato"
-            },
-            "seenAt": "2026-12-28T14:37:11.604Z"
+            }
           }
         ]
       },
@@ -14206,8 +14204,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6919644-design-tech-vs-pinewood"
-            },
-            "seenAt": "2026-12-28T14:37:11.604Z"
+            }
           }
         ]
       },
@@ -22929,8 +22926,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6890987-james-lick-vs-gunderson"
-            },
-            "seenAt": "2026-12-28T14:37:11.604Z"
+            }
           }
         ]
       },
