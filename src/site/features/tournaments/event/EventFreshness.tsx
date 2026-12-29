@@ -6,17 +6,16 @@ import { pollFreshness } from './freshness-poll';
 
 /**
  * "New scores are in" (DESIGN §35.7). The event pages are static and a refresh is a redeploy, so a page left open at
- * the fields goes stale. While the tab is visible this asks OUR OWN origin, every 3 minutes, for one small page of the
- * event and compares the scores stamp it carries (`data-fest-stamp`, the committed file's `fetchedAt`) with this page's
- * own, `stamp`; when they differ, one line offers a reload (src/site/features/tournaments/event/freshness-poll.ts says
- * why a stamp and not the ETag: ncfh.net sends none). It never reloads by itself (a reader may be mid-scroll), never
- * calls TourneyMachine, stops while the tab is hidden and after the first change, and does nothing once every game is
- * final (`complete`) or without a stamp.
+ * the fields goes stale. While the tab is visible this asks OUR OWN origin, every minute, for the stamp of the scores
+ * each live event has now, and compares `event`'s with this page's own, `stamp`; when they differ, one line offers a
+ * reload (src/site/features/tournaments/event/freshness-poll.ts). It never reloads by itself (a reader may be
+ * mid-scroll), never calls TourneyMachine, stops while the tab is hidden and after the first change, and does nothing
+ * once every game is final (`complete`) or without a stamp.
  *
  * The line sits in a polite live region, so the news is announced once. Without JS there is nothing: the
  * freshness stamp beside it says how old the scores are.
  */
-export function EventFreshness({ complete, stamp, url }: { complete: boolean; stamp: string; url?: string }) {
+export function EventFreshness({ complete, stamp, event }: { complete: boolean; stamp: string; event: string }) {
   const [changed, setChanged] = useState(false);
 
   useEffect(() => {
@@ -24,7 +23,7 @@ export function EventFreshness({ complete, stamp, url }: { complete: boolean; st
     return pollFreshness({
       stamp,
       complete,
-      url,
+      event,
       onChange: () => setChanged(true),
       env: {
         fetch: (url, init) => fetch(url, init),
@@ -37,7 +36,7 @@ export function EventFreshness({ complete, stamp, url }: { complete: boolean; st
         clearInterval: (id) => window.clearInterval(id as number),
       },
     });
-  }, [complete, stamp, url]);
+  }, [complete, stamp, event]);
 
   return (
     <p role="status" aria-live="polite" className={changed ? 'm-0 text-meta font-semibold text-ink' : 'sr-only'}>

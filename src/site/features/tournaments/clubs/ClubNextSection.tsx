@@ -79,7 +79,7 @@ function NextBlock({ event: e, club }: { event: NextEvent; club: string }) {
                   TourneyMachine
                 </ExternalLink>
               </p>{' '}
-              <EventFreshness complete={false} stamp={e.fresh.stamp} url={e.fresh.url} />
+              <EventFreshness complete={false} stamp={e.fresh.stamp} event={e.fresh.base} />
               {e.fresh.windows ? <EventLiveWindow windows={e.fresh.windows} /> : null}
             </div>
           ) : null}

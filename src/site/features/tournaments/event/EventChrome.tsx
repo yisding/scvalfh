@@ -4,7 +4,6 @@ import { Children, Fragment, isValidElement } from 'react';
 import PageHeader from '../../../layout/PageHeader';
 import ExternalLink from '../../../ui/ExternalLink';
 import type { FestivalKey } from '../../../../domain/tournaments/event-keys';
-import { freshnessUrl } from './freshness-poll';
 import { buildChrome } from './event-hub-view';
 import EventFreshness from './EventFreshness';
 import EventLiveWindow from './EventLiveWindow';
@@ -63,16 +62,16 @@ export function EventChrome({ title, lead, meta, current, exact = true, event }:
         </nav>
       </PageHeader>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {/* The stamp EventFreshness polls for (FEST_STAMP_ATTR in freshness-poll.ts): a stamp of the results
-            alone, which moves only when a score, a pool order or a placement team does (not with TourneyMachine's
-            hourly version bumps, which change fetchedAt). */}
+        {/* The stamp EventFreshness compares, for a check of what a page shows: of the results alone, so it moves only
+            when a score, a pool order or a placement team does (not with TourneyMachine's hourly version bumps, which
+            change fetchedAt). */}
         <p className="m-0 text-cell text-ink-2" data-fest-stamp={chrome.resultsStamp}>
           Scores as of {chrome.stamp}, from{' '}
           <ExternalLink href={chrome.resultsUrl} arrow={false}>
             TourneyMachine
           </ExternalLink>
         </p>{' '}
-        <EventFreshness complete={chrome.complete} stamp={chrome.resultsStamp} url={freshnessUrl(m.base)} />
+        <EventFreshness complete={chrome.complete} stamp={chrome.resultsStamp} event={m.base} />
       </div>
     </>
   );

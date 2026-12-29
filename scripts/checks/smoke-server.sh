@@ -419,6 +419,19 @@ for family in /game/ /scores/ /teams/ /standings/ /schedule/ /playoffs/; do
   path=$(grep -m1 "^$family" <<< "$paths" || true)
   [ -z "$path" ] || png "$path/opengraph-image" 1200 630
 done
+# The stamps an open page asks for every minute (app/tournaments/stamps.json/route.ts): from the build, and on Cloudflare a
+# file the Worker is not asked for, so not one of its headers is there (scripts/bundler/plain-files.ts).
+expect /tournaments/stamps.json 200 application/json "$public"
+if [ "$target" = workers ]; then
+  [ -z "$(header x-nextjs-cache)" ] || fail /tournaments/stamps.json "answered by the Worker, expected a plain file"
+else
+  from_build /tournaments/stamps.json
+fi
+stamps=$(node -e '
+  const all = Object.entries(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")));
+  const bad = all.filter(([at, stamp]) => !at.startsWith("/tournaments/") || !/^[0-9a-f]{8}$/.test(stamp));
+  console.log(bad.length ? "odd entries: " + JSON.stringify(bad) : (process.env.SCVAL_SPORT || "field-hockey") === "field-hockey" && !all.length ? "empty" : "");' "$tmp/b" 2>&1 || echo "not JSON")
+[ -z "$stamps" ] || fail /tournaments/stamps.json "$stamps"
 expect /manifest.webmanifest 200 application/manifest+json "$public"
 from_build /manifest.webmanifest
 # app/manifest.ts: a name and the four icon routes checked above, or Chromium's install prompt has

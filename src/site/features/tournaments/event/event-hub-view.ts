@@ -213,7 +213,7 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
 /** The chrome every page of an event shares: the event's name, where and when, and how fresh its scores are. */
 export interface EventChromeModel {
   stamp: string;
-  /** A stamp of the results alone (festivalResultsStamp), printed as `data-fest-stamp` for the freshness poll. */
+  /** A stamp of the results alone (festivalResultsStamp), which the freshness poll compares (freshness-poll.ts); the pages print it as `data-fest-stamp`. */
   resultsStamp: string;
   resultsUrl: string;
   complete: boolean;
