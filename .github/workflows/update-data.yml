@@ -92,6 +92,9 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
         with:
+          # The branch's tip, not the commit the run was queued at: a run queued behind another refresh must start from
+          # that run's commit, or its own would conflict with it on the rebase.
+          ref: ${{ github.ref_name }}
           # A shallow clone is enough; we only ever add one commit on top of the default branch.
           fetch-depth: 1
 

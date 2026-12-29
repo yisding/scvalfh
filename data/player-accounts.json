@@ -20656,6 +20656,27 @@
       ]
     },
     {
+      "playerId": "p1c198e2f15",
+      "name": "Sam McReynolds",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22613270",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball JV, 2025 - Present); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, “Jr.”, class of 2028 as Hudl says), which replaced MaxPreps’ emptied Serra roster."
+        }
+      ]
+    },
+    {
       "playerId": "p1c1df25201",
       "name": "Sophia Wei",
       "accounts": [
@@ -23921,6 +23942,27 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (Red Rock RWC 18-Katie; Red Rock Volleyball); class of 2026. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 18 Katie - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p2010f9c5dc",
+      "name": "Payton Langridge",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19644116",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #0, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -29259,27 +29301,6 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (Bay Area Eagles Volleyball Club; NorCal 15-3 White; NorCal Volleyball Club; ’27 16:2 Red); class of 2029. On NorCal Volleyball Club's league roster (2025-26 NorCal 15-3 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p276b3d2ad9",
-      "name": "Blake Baldi",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/19588515",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #2, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -55852,6 +55873,27 @@
       ]
     },
     {
+      "playerId": "p4b8c80e149",
+      "name": "RJ Guldbech",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19592658",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #3, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
+        }
+      ]
+    },
+    {
       "playerId": "p4ba2245157",
       "name": "Zakiya Genovese",
       "accounts": [
@@ -60847,27 +60889,6 @@
           ],
           "classOf": null,
           "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club De Anza Force is a club she is tied to in clubs.json; page location San Mateo, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Mateo, CA; teams: Force (CA) ECNL G2011/12 (De Anza Force, Soccer, 2026 - Present); search record: De Anza Force, San Mateo”)."
-        }
-      ]
-    },
-    {
-      "playerId": "p53d54534f6",
-      "name": "Sam McReynolds",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/22613270",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball JV, 2025 - Present); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, “Jr.”, class of 2028 as Hudl says), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -88826,6 +88847,57 @@
       ]
     },
     {
+      "playerId": "p7c4c9144be",
+      "name": "Caleb Bandel",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/football-recruiting/california/san-mateo/junipero-serra-high-school3/caleb-bandel",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA football profile naming Junipero Serra High School, San Mateo, CA; it states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 NCSA pass; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/caleb_bandel",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits football profile naming Junipero Serra High School (San Mateo, CA); it states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Read from the page's own profile JSON, twice at assembly, the reads agreeing. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19593787",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
+        }
+      ]
+    },
+    {
       "playerId": "p7c4d1f56f5",
       "name": "Mia Rempel",
       "accounts": [
@@ -94763,6 +94835,27 @@
       ]
     },
     {
+      "playerId": "p84c5be72c8",
+      "name": "Blake Baldi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19588515",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #2, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
+        }
+      ]
+    },
+    {
       "playerId": "p84d9207f91",
       "name": "Kaitlyn Shi",
       "accounts": [
@@ -96129,57 +96222,6 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (NorCal 14-1 Black; NorCal Volleyball Club); class of 2030. On NorCal Volleyball Club's league roster (2025-26 NorCal 14-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p86579d522f",
-      "name": "Caleb Bandel",
-      "accounts": [
-        {
-          "platform": "ncsa",
-          "url": "https://www.ncsasports.org/football-recruiting/california/san-mateo/junipero-serra-high-school3/caleb-bandel",
-          "sports": [
-            "football"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "NCSA football profile naming Junipero Serra High School, San Mateo, CA; it states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 NCSA pass; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
-        },
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/caleb_bandel",
-          "sports": [
-            "football"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "SportsRecruits football profile naming Junipero Serra High School (San Mateo, CA); it states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Read from the page's own profile JSON, twice at assembly, the reads agreeing. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/19593787",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #11, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -98114,27 +98156,6 @@
           ],
           "classOf": 2029,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Synergy Force); class of 2029. On SynergyForce Volleyball Club's league roster (2025-26 SynergyForce G 15-1 Natl). Found by the 2026-12-14 round of the top 25 teams of each age group (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p88f8349a42",
-      "name": "Tillman Langridge",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/28841374",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #1, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -164781,27 +164802,6 @@
       ]
     },
     {
-      "playerId": "pe9be12f22a",
-      "name": "RJ Guldbech",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/19592658",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #3, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
-        }
-      ]
-    },
-    {
       "playerId": "pe9c5a0d5f3",
       "name": "Caliana Nelson",
       "accounts": [
@@ -166571,27 +166571,6 @@
           ],
           "classOf": 2027,
           "note": null
-        }
-      ]
-    },
-    {
-      "playerId": "pec00c17b89",
-      "name": "Payton Langridge",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/19644116",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #0, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },
@@ -172057,6 +172036,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        }
+      ]
+    },
+    {
+      "playerId": "pf47f4555e1",
+      "name": "Tillman Langridge",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28841374",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Junipero Serra High School's own boys basketball team on Hudl (Padres Basketball Varsity, 2025 - Present); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly. Moved on 2026-11-28 to his row on the school’s 2026-27 varsity list (padreathletics.com, #1, “Sr.”, class of 2027), which replaced MaxPreps’ emptied Serra roster."
         }
       ]
     },

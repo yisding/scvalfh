@@ -7,6 +7,7 @@ import ClubSort from '../ClubSort';
 import { ageBeside } from '../team-row';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../../metadata/site';
+import ClubLogo from '../../../../ui/ClubLogo';
 import SectionHeader from '../../../../ui/SectionHeader';
 import { plural } from '../../../../../core/words';
 import { festivalInfo } from '../../../../../store/tournaments/live-event-files';
@@ -65,35 +66,38 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
             {group.clubs.map((club, az) => (
               <li
                 key={club.slug}
-                className="min-w-0 border-t border-hairline py-2 first:border-t-0"
+                className="sx-logorow border-t border-hairline py-2 first:border-t-0"
                 data-fest-club={club.slug}
                 data-az={az}
                 data-win-rank={club.winRank}
                 data-teams-rank={club.teamsRank}
               >
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <ClubName club={club} className={club.href === null ? 'font-semibold text-ink' : 'sx-action font-semibold whitespace-normal'} />{' '}
-                  <span className="text-cell text-ink-2">
-                    {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null, club.winRateWords]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                </div>
-                <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-cell">
-                  {club.teams.map((team) => (
-                    <li key={team.id}>
-                      <span data-fest-team={team.slug}>
-                        <Link href={team.href} prefetch={false} className="sx-action text-cell">
-                          {team.name}
-                        </Link>
-                        <span className="sx-pin-note" hidden>
-                          {' Following '}
+                <ClubLogo logo={club.logo} name={club.name} />{' '}
+                <div>
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <ClubName club={club} className={club.href === null ? 'font-semibold text-ink' : 'sx-action font-semibold whitespace-normal'} />{' '}
+                    <span className="text-cell text-ink-2">
+                      {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null, club.winRateWords]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </div>
+                  <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-cell">
+                    {club.teams.map((team) => (
+                      <li key={team.id}>
+                        <span data-fest-team={team.slug}>
+                          <Link href={team.href} prefetch={false} className="sx-action text-cell">
+                            {team.name}
+                          </Link>
+                          <span className="sx-pin-note" hidden>
+                            {' Following '}
+                          </span>
                         </span>
-                      </span>
-                      {ageBeside(team.name, team.divisionShort) ? <span className="text-ink-2"> {team.divisionShort}</span> : null}
-                    </li>
-                  ))}
-                </ul>
+                        {ageBeside(team.name, team.divisionShort) ? <span className="text-ink-2"> {team.divisionShort}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>

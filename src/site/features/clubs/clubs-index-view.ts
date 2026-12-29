@@ -4,6 +4,7 @@
  * tournaments its teams have played too, and the ones known from the tournaments alone follow the regions.
  */
 
+import { HAS_NATIONAL_CLUBS } from '../../../catalog/sports/features';
 import { compareNames } from '../../../core/name-order';
 import { listWords, plural } from '../../../core/words';
 import {
@@ -25,6 +26,7 @@ import {
   getClubsFile,
   getVarsityClubAffiliations,
 } from '../../../store/clubs/clubs';
+import { nationalClubLogo, siteClubLogo } from '../../../store/tournaments/club-logos';
 import { getRosters } from '../../../store/players/rosters';
 import { clubPagePath, getNationalOnlyPages, nationalPageOfSiteClub, tournamentsPlayed } from '../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../store/tournaments/national-clubs';
@@ -38,6 +40,8 @@ export interface ClubIndexRow {
   href: string;
   /** The display name. */
   name: string;
+  /** Its logo (src/store/tournaments/club-logos.ts), or null; absent in a build whose clubs have none, whose list shows no square. */
+  logo?: string | null;
   /**
    * The full name (only when a short name is displayed) and the city: "San Francisco Youth Field Hockey Club · San
    * Francisco".
@@ -142,6 +146,7 @@ function tournamentOnlyGroups(): ClubRegionGroup[] {
           slug: c.slug,
           href: clubPagePath(c.slug),
           name: c.name,
+          logo: nationalClubLogo(c.slug),
           subline: [c.joint ? `Joint squad of ${listWords(c.joint.members.map(nameOf))}` : null, c.region ?? null].filter(Boolean).join(' · ') || null,
           current: 0,
           other: 0,
@@ -172,6 +177,7 @@ export function buildClubsIndexView(): ClubsIndexView {
         slug: club.slug,
         href: `/clubs/${club.slug}`,
         name: clubDisplayName(club),
+        ...(HAS_NATIONAL_CLUBS ? { logo: siteClubLogo(club.slug) } : {}),
         subline: [club.shortName !== null ? club.name : null, club.city].filter(Boolean).join(' · ') || null,
         current,
         other: ties.length - current,

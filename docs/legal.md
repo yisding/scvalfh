@@ -21,11 +21,18 @@ SI or any other source named here.
   crawler. Finished events' public results are read by hand, one request at a time, a second apart. TourneyMachine is
   also read by the scheduled jobs of the events the site follows live, and USA Field Hockey's list of qualified teams
   once a day in the qualifiers' season (docs/operations/refreshes.md). Nothing is read past a sign-in or a block. AES
-  was linked and never read until that day. No other source that names those agents or disallows the pages needed is
-  read.
+  was linked and never read until that day. No other source that disallows the pages needed is
+  read; the next rule says which files do that.
+- **A `robots.txt` that names only crawlers does not stop a person's reader** (the owner, 2026-12-28: "We aren't ClaudeBot"). ClaudeBot,
+  anthropic-ai and Claude-Web are crawlers' names, so a file that turns away only those, and lets every other agent in, is read by hand as any
+  other. One that turns away Claude-User, the agent for a person's own request, or every agent, is still respected, but for the exceptions the
+  owner has named. Instagram is one since the same day: a team's or a club's public profile is opened signed out, by hand, to check the account and
+  copy a club's logo. Where Instagram answers with its login page, that is the end of it; no script or refresh reads it.
 - **Players.** They are minors, so pages show less than the files hold: no quote or evidence kept about a person, and no
   player who is only on a club's own roster, except on the club team pages DESIGN §43 and §45 decided. The VAL's middle
   school site names no player (DESIGN §17.2, §21.2).
+- **Logos.** A school's or a club's logo is its own, and may be a trademark. Each is shown small beside the name, to say who is
+  meant, from a copy on this site: a club's from its own website, its entry in USA Field Hockey's club finder or on SportsRecruits, or its Instagram profile (DATA-SOURCES §1.21).
 - **Corrections and removals.** The About page says where to write. A request to take something down is honored at once.
 
 ## 6. Legal / robots posture and attribution
@@ -47,6 +54,9 @@ SI or any other source named here.
 | tourneymachine.com | names ClaudeBot, anthropic-ai and Claude-Web under `Disallow: /`, and disallows every agent it does not list | field hockey's tournaments (above) |
 | usafieldhockey.com | names ClaudeBot and anthropic-ai under `Disallow: /` | field hockey's championships and rankings (above) |
 | maxfh.longstreth.com (MAX Field Hockey's club directory) | allows it, with 10 seconds between requests (read 2026-12-25) | the towns of some national clubs; read once |
+| usafieldhockey.sport80.com (USA Field Hockey's club finder) | names ClaudeBot, anthropic-ai and Claude-Web under `Disallow: /`, and allows every other agent (read 2026-12-28) | clubs' websites, Instagram handles and logos; read by hand |
+| nfhca.sportsrecruits.com | disallows `/cms` and `/krumo` only | three clubs' logos |
+| instagram.com | names ClaudeBot, and disallows every agent it does not list (read 2026-12-28) | profiles opened by hand, on the owner's word (above) |
 | gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links' events read once, on 2026-12-24, at the site owner's request |
 | scval.com, cifccs.org, si.com, the VNN calendars, pcalathletics.org, mcalsports.org, cifns.org, fieldhockeyumpires.org, Google Drive | not verified | schedules, scores, calendars |
 

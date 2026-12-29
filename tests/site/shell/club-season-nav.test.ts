@@ -14,16 +14,18 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { createElement } from 'react';
+import { Children, createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 let mockPath = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 
+import { LEAGUE_IDS } from '../../../src/catalog/leagues/leagues';
 import { BottomTabBar as DefaultBottomTabBar } from '../../../src/site/shell/BottomTabBar';
 import { MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE, TOP_LINKS as DEFAULT_TOP } from '../../../src/site/shell/nav-links';
 import { moreIsCurrent as defaultMoreIsCurrent } from '../../../src/site/shell/MoreMenu';
+import { getScoresLandingDate } from '../../../src/store/season/games';
 import { REPO } from '../../support/helpers';
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { stripTags } from '../../support/html-text';
@@ -83,14 +85,14 @@ function renderAt(pathname: string, element: React.ReactElement): string {
 
 /**
  * The phone bar as rendered on `/` where home is Scores: the Scores tab is the one current tab (BottomTabBar passes
- * NavLink its `exact`, src/catalog/sports/home.ts homeExact; its href carries the landing date as a fragment) and the
- * More cell is not lit. Rendered, so it reads what BottomTabBar itself passes, not an `exact` the test builds.
+ * NavLink its `exact`, src/catalog/sports/home.ts homeExact) and the More cell is not lit. Rendered, so it reads what
+ * BottomTabBar itself passes, not an `exact` the test builds.
  */
 function expectScoresTabLitOnHome(bar: typeof DefaultBottomTabBar): void {
   const html = renderAt('/', createElement(bar, {}));
   const current = [...html.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]).filter((a) => /class="sx-tabbar-tab"/.test(a) && a.includes('aria-current="page"'));
   expect(current).toHaveLength(1);
-  expect(/href="([^"]+)"/.exec(current[0])?.[1]).toMatch(/^\/schedule(#\d{4}-\d{2}-\d{2})?$/);
+  expect(/href="([^"]+)"/.exec(current[0])?.[1]).toBe('/schedule');
   expect(html).toContain('<summary class="sx-tabbar-tab">More</summary>');
   expect(html).not.toMatch(/<summary class="sx-tabbar-tab" data-current/);
 }
@@ -232,6 +234,37 @@ describe('the default (field hockey) build', () => {
 
   it('renders the phone bar on / with the Scores tab the current one, as before', () => {
     expectScoresTabLitOnHome(DefaultBottomTabBar);
+  });
+});
+
+describe('the phone bar’s Scores tab', () => {
+  /** The props BottomTabBar hands the Scores tab's NavLink. */
+  function scoresTab(): { href: string; leagueHrefs: Readonly<Record<string, string>> } {
+    const list = Children.toArray(DefaultBottomTabBar({}).props.children)[0] as React.ReactElement<{ children: React.ReactNode }>;
+    const first = Children.toArray(list.props.children)[0] as React.ReactElement<{ children: React.ReactElement }>;
+    return first.props.children.props as ReturnType<typeof scoresTab>;
+  }
+
+  it('opens /schedule at its top: a date there names a day in the closed calendar, which would hold the old scroll', () => {
+    expect(scoresTab().href).toBe('/schedule');
+  });
+
+  it('opens a league’s season list on the league’s latest results', () => {
+    const { leagueHrefs } = scoresTab();
+    expect(Object.keys(leagueHrefs)).toEqual(LEAGUE_IDS);
+    for (const id of LEAGUE_IDS) {
+      const date = getScoresLandingDate({ league: id });
+      expect(leagueHrefs[id]).toBe(date ? `/schedule/${id}#${date}` : `/schedule/${id}`);
+    }
+  });
+});
+
+describe('the More cell', () => {
+  it('is lit on the freshman pages, as on JV’s beside them', () => {
+    for (const root of ['/jv', '/freshman']) {
+      expect(defaultMoreIsCurrent(root), root).toBe(true);
+      expect(defaultMoreIsCurrent(`${root}/scval`), root).toBe(true);
+    }
   });
 });
 

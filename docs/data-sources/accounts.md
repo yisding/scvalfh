@@ -193,6 +193,17 @@ Left out because nothing seen places them, and the owner can confirm any of them
 `fsc_field_hockey`. Carolina All-Stars' site refuses Claude's crawler in its `robots.txt`, so no account is taken from it. Omega Blue is a program
 of Omega, whose record has the club's account. The namesakes turned down are in each file's `rejected`.
 
+**The club finder's round, 2026-12-28.** The owner gave Focus Field Hockey's account (`focusfieldhockey`) as an example of what was still missing. No search
+limited to `instagram.com` returns it, even by its exact handle, and the club's website turns away Claude-User, so neither way used until then could have found
+it. What did find more is USA Field Hockey's club finder read whole, not one name at a time (§1.21 has the address): 141 of its 313 clubs give a handle,
+which the clubs enter themselves. It gave nine national clubs' accounts (NJ Starz, Philly Hockey Club, RAM, Rise, Shore Sticks, Speedy Beast, Stealth,
+Team Golden Triangle, Waypoint), and Billerica's website links its own. Two records were wrong and are replaced: Falcon's account is gone (`falconfhc` is
+the club's), and RNY's was the parent soccer club's (`rnyfhc` is field hockey's). The old ones are in `rejected`.
+
+The owner also had profiles opened again: Instagram's `robots.txt` no longer stops a check by hand ([legal.md](../legal.md#what-we-do)). Signed out, it
+showed about one in three, then its login page for nearly all, and each note says which. 62 clubs still have no account: most have no website and no entry in
+the finder, and Hartford Havoc, Typhoon Elite, Saints and WC Eagles have an entry that gives none. The school teams were not searched again.
+
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site
 
 Kept in `data/field-hockey/hudl-streams.json`.

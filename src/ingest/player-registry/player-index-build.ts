@@ -9,7 +9,7 @@ import { maxPrepsCareerId, primaryFirst } from '../../domain/players/accounts-sc
 import type { IndexAccountTuple, PlayerIndexFile } from '../../domain/players/player-index-schema';
 import type { TeamRostersFile } from '../../domain/players/team-rosters-schema';
 import { SQUAD_LEVELS } from '../../domain/players/team-rosters-schema';
-import type { PlayersFile } from './registry-schema';
+import type { Observation, PlayersFile } from './registry-schema';
 
 export const PLAYER_INDEX_NOTES = [
   'What this sport\'s pages show of the people on its rosters that is filed under the person: their recruiting pages (data/player-accounts.json), and the people something is filed under whom no roster lists any more. Written by pnpm build-players from the registry; never edited by hand.',
@@ -19,6 +19,9 @@ export const PLAYER_INDEX_NOTES = [
 const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster']);
 
 const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster', 'school-freshman-roster', 'assembled-roster']);
+
+/** Whether a statement is a row of a roster list. A line of a stat sheet is none, though it names a player of the team. */
+const onRosterList = (o: Observation) => (MAXPREPS_PAGES.has(o.src) && o.athleteId !== undefined) || (SCHOOL_LISTS.has(o.src) && o.name !== undefined);
 
 /** The season a sport's registry stints are current in: the latest it holds. */
 export function currentSeason(file: PlayersFile, sport: SportId): string | null {
@@ -59,8 +62,9 @@ export function careerOfAnotherSport(rosters: ReadonlyMap<SportId, TeamRostersFi
 }
 
 /**
- * The index for one sport, from a registry: the recruiting pages of the people a source lists on the sport's
- * current rosters, and those something is filed under whom none lists any more (a stint the registry marks `gone`).
+ * The index for one sport, from a registry: the recruiting pages of the people on the sport's current roster lists, and
+ * those something is filed under whom no list names any more: the registry marks her stint `gone`, or only a stat sheet
+ * still says anything of it.
  * A MaxPreps career page `elsewhere` calls another sport's (careerOfAnotherSport) is left out.
  */
 export function buildPlayerIndex(
@@ -76,18 +80,15 @@ export function buildPlayerIndex(
   const season = currentSeason(file, sport);
   /** The people a roster list of this season names. */
   const listed = new Set<string>();
-  /** person → the team of a stint of this season no source lists any more. */
+  /** person → the team of a stint of this season no roster list names her on. */
   const goneAt = new Map<string, string>();
   if (season !== null) {
     for (const p of file.players) {
       for (const s of p.stints) {
         // A club stint (a club person's, src/ingest/player-registry/club-people.ts) is no school's row: the club index is hers.
         if (s.sport !== sport || s.season !== season || s.level === 'club') continue;
-        if (s.gone) {
-          if (!goneAt.has(p.id)) goneAt.set(p.id, s.team);
-          continue;
-        }
-        if (s.observations.some((o) => (MAXPREPS_PAGES.has(o.src) && o.athleteId) || (SCHOOL_LISTS.has(o.src) && o.name))) listed.add(p.id);
+        if (!s.gone && s.observations.some(onRosterList)) listed.add(p.id);
+        else if (!goneAt.has(p.id)) goneAt.set(p.id, s.team);
       }
     }
   }

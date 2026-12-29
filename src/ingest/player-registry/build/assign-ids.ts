@@ -4,16 +4,17 @@
  * A new player's id is `p` and the first ten hex digits of the SHA-256 of its first identifier (a career id before a
  * name), so a build from nothing gives the same ids every time. An id once in the previous registry stays with the
  * identifiers it had: a player who gains a career id keeps the id she had under her name, and when two previous players
- * become one, the id that founded the larger claim stays and the other moves to `formerIds`. An id never passes to a row
- * that could not be the same person (a retyped roster slot).
+ * become one, the id that founded the larger claim stays and the other moves to `formerIds`. A row that comes under another
+ * career id keeps its player's id. An id never passes to a row that could not be the same person (a retyped roster slot).
  */
 
 import { nameKey } from '../../../domain/names/name-compare';
-import { identifierKey, type Player } from '../registry-schema';
+import { identifierKey, type Observation, type Player } from '../registry-schema';
+import { MAX_CLASS_GAP, classGap, classYearsOfRows } from './class-years';
 import type { SameAs } from './decisions';
 import type { Draft } from './draft-players';
-import { byIdentifier, byText, hashId, statementKey } from './keys';
-import { namesCompatible, sameWords } from './name-rules';
+import { byIdentifier, byText, hashId, isRow, statementKey } from './keys';
+import { isShortName, namesCompatible, sameWords } from './name-rules';
 
 /** Who each draft is, and what became of each previous player. */
 export interface Identities {
@@ -30,6 +31,7 @@ export function assignIds(drafts: readonly Draft[], previous: readonly Player[],
   const knownBy = new Map(drafts.flatMap((d) => d.primary.map((k) => [k, d] as const)));
   const heirOf = heirs(drafts, previous, knownBy);
   followSameAs(previous, sameAs, knownBy, heirOf);
+  followRows(drafts, previous, heirOf);
   const ids: Identities = { ...inheritedIds(previous, heirOf), heirOf, knownBy };
 
   const taken = new Set(previous.flatMap((p) => [p.id, ...p.formerIds]));
@@ -111,6 +113,41 @@ function followSameAs(previous: readonly Player[], sameAs: readonly SameAs[], kn
       if (named && p.stints.some((s) => s.sport === e.sport && s.team === e.team) && couldBe(to, p)) heirOf.set(p.id, to);
     }
   }
+}
+
+/**
+ * A row can come under a career id its player never had: MaxPreps moves it to another of her careers, or a coach enters her
+ * again. A previous player no draft answers for is then, of the drafts with no class year that contradicts hers (a list
+ * row with no grade joins whichever namesake is on the team),
+ *   - the draft that holds one of her rows, word for word and naming her in full;
+ *   - else the one draft the overlay's records about her followed her to (../overlay-join.ts). Those can read as a
+ *     teammate's do, so it must have her name, and no other claim on it.
+ */
+function followRows(drafts: readonly Draft[], previous: readonly Player[], heirOf: Map<string, Draft>): void {
+  const holders = new Map<string, Set<Draft>>();
+  for (const d of drafts) {
+    for (const s of d.stints) for (const o of s.observations) holders.set(statementKey(s, o), (holders.get(statementKey(s, o)) ?? new Set()).add(d));
+  }
+  const holding = (p: Player, which: (o: Observation) => boolean) => [
+    ...new Set(p.stints.flatMap((s) => s.observations.filter(which).flatMap((o) => [...(holders.get(statementKey(s, o)) ?? [])]))),
+  ];
+  const namesHer = (o: Observation) => isRow(o) && o.name !== undefined && !isShortName(o.name);
+  const sameClass = (d: Draft, p: Player) => classGap(classYearsOfRows(d.stints), classYearsOfRows(p.stints)) <= MAX_CLASS_GAP;
+  const sameName = (d: Draft, p: Player) => d.spellings.some((a) => p.names.some((b) => nameKey(a) === nameKey(b)));
+
+  const claims = new Map<Draft, Player[]>();
+  for (const p of previous) {
+    if (heirOf.has(p.id)) continue;
+    const [hers] = holding(p, namesHer).filter((d) => sameClass(d, p)).sort(bestClaim(p, []));
+    if (hers) {
+      heirOf.set(p.id, hers);
+      continue;
+    }
+    const about = holding(p, (o) => !isRow(o)).filter((d) => sameName(d, p) && sameClass(d, p));
+    if (about.length === 1) claims.set(about[0], [...(claims.get(about[0]) ?? []), p]);
+  }
+  const answering = new Set(heirOf.values());
+  for (const [d, players] of claims) if (players.length === 1 && !answering.has(d)) heirOf.set(players[0].id, d);
 }
 
 /** Of the previous players a draft is, the record with the most behind it keeps its id; the others' become former ids. */

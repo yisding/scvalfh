@@ -15,6 +15,7 @@ import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../words/level-words';
 import TeamFreshmanGames from '../../levels/TeamFreshmanGames';
 import TeamJvGames from '../../levels/TeamJvGames';
 import TeamLevelRoster from '../../levels/TeamLevelRoster';
+import { ladderLineAfter, ladderRow } from '../../standings/ladder-line';
 import StandingsTable from '../../standings/standings-table/StandingsTable';
 import { buildTeamPageParts, postseasonKicker, type TeamPageParts } from '../team-page-view';
 import { buildTeamPageView, type TeamPageView } from '../team-view';
@@ -86,7 +87,7 @@ function TeamRail({ view, parts }: { view: TeamPageView; parts: TeamPageParts })
           rows={table.rows}
           variant="mini"
           caption={table.caption}
-          berthRuleAfter={table.ladderLine?.after}
+          berthRuleAfter={ladderLineAfter(table.rows.map(ladderRow), table.ladderLine?.after) ?? undefined}
           self={team.slug}
         />
         <ul className="sx-linkrow">

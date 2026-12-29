@@ -33,8 +33,6 @@ const LETTERS: Readonly<Record<string, string>> = { a: '1', b: '2', c: '3' };
 /** The label of what is left of a team's name (lower case) once its club's prefix is off. */
 export function labelOfRest(rest: string): TeamLabel {
   const words = rest
-    // The division a rated event adds after a name two squads share (`separateDivisions`).
-    .replace(/\([^)]*(?:division|pool|tier|wave|league|elite|region)[^)]*\)/g, ' ')
     .replace(/\bu\s?-?\s?\d\d\b|\b\d\d\s?-?\s?u\b|\b1[4689]s?\b/g, ' ')
     .replace(/[^a-z0-9']+/g, ' ')
     .split(' ')

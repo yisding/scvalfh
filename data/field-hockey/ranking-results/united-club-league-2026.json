@@ -1,0 +1,6569 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            },
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            },
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            },
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            },
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            },
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL - Comp 14",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            },
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-04-12",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            },
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-12",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL - Comp 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-12",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL - Comp 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            },
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            },
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            },
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL - Comp 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            },
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            },
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            },
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL - Comp 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            },
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            },
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 14",
+              "seed": null,
+              "team": "souderton-strikers-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL - Comp 14",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            },
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL - Comp 14",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 14",
+              "seed": null,
+              "team": "centercourt-fhc-14"
+            },
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            },
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL - Comp 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL - Comp 14",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            },
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            },
+            {
+              "label": "Horizon 14",
+              "seed": null,
+              "team": "horizon-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL - Comp 14",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 14",
+              "seed": null,
+              "team": "delaware-sharks-14"
+            },
+            {
+              "label": "Krossfire 14",
+              "seed": null,
+              "team": "krossfire-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL - Comp 14",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 14",
+              "seed": null,
+              "team": "elite-fhc-14"
+            },
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL - Comp 14",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA 14",
+              "seed": null,
+              "team": "ppa-14"
+            },
+            {
+              "label": "Uprise 14",
+              "seed": null,
+              "team": "uprise-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Competitive U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL - Comp 14",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 27,
+              "gf": 33,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "ppa-14",
+              "w": 8
+            },
+            {
+              "ga": 4,
+              "gd": 16,
+              "gf": 20,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-14",
+              "w": 6
+            },
+            {
+              "ga": 4,
+              "gd": 18,
+              "gf": 22,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "delaware-sharks-14",
+              "w": 6
+            },
+            {
+              "ga": 10,
+              "gd": 10,
+              "gf": 20,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "uprise-14",
+              "w": 3
+            },
+            {
+              "ga": 22,
+              "gd": -11,
+              "gf": 11,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-14",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -4,
+              "gf": 7,
+              "l": 3,
+              "pts": null,
+              "t": 4,
+              "team": "krossfire-14",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -15,
+              "gf": 9,
+              "l": 5,
+              "pts": null,
+              "t": 1,
+              "team": "souderton-strikers-14",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -5,
+              "gf": 10,
+              "l": 5,
+              "pts": null,
+              "t": 1,
+              "team": "elite-fhc-14",
+              "w": 2
+            },
+            {
+              "ga": 38,
+              "gd": -36,
+              "gf": 2,
+              "l": 8,
+              "pts": null,
+              "t": 0,
+              "team": "centercourt-fhc-14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-competitive-u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "centercourt-fhc-14",
+          "name": "Centercourt FHC 14"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks-14",
+          "name": "Delaware Sharks 14"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-14",
+          "name": "Elite FHC 14"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-14",
+          "name": "Freedom HKY 14"
+        },
+        {
+          "club": null,
+          "key": "horizon-14",
+          "name": "Horizon 14"
+        },
+        {
+          "club": null,
+          "key": "krossfire-14",
+          "name": "Krossfire 14"
+        },
+        {
+          "club": null,
+          "key": "ppa-14",
+          "name": "PPA 14"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-14",
+          "name": "Souderton Strikers 14"
+        },
+        {
+          "club": null,
+          "key": "uprise-14",
+          "name": "Uprise 14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            },
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            },
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            },
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 2",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL Elite 14",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            },
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            },
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 2",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL Elite 14",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 1",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL Elite 14",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 2",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            },
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-04-11",
+          "field": "University of Delaware - Field 1",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            },
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            },
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            },
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            },
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            },
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            },
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            },
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            },
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            },
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            },
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            },
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            },
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 14",
+              "seed": null,
+              "team": "south-jersey-edge-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 14",
+              "seed": null,
+              "team": "pa-revs-14"
+            },
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL Elite 14",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            },
+            {
+              "label": "Freedom HKY 14",
+              "seed": null,
+              "team": "freedom-hky-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks 14",
+              "seed": null,
+              "team": "warhawks-14"
+            },
+            {
+              "label": "Electric Surge 14",
+              "seed": null,
+              "team": "electric-surge-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL Elite 14",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            },
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL Elite 14",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            },
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL Elite 14",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 14",
+              "seed": null,
+              "team": "alpha-empower-14"
+            },
+            {
+              "label": "Blue Star 14",
+              "seed": null,
+              "team": "blue-star-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL Elite 14",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac 14",
+              "seed": null,
+              "team": "cpfh-lilac-14"
+            },
+            {
+              "label": "Next Level MD - Blue 14",
+              "seed": null,
+              "team": "next-level-md-blue-14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Elite U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL Elite 14",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "freedom-hky-14",
+              "w": 6
+            },
+            {
+              "ga": 9,
+              "gd": 9,
+              "gf": 18,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "cpfh-lilac-14",
+              "w": 6
+            },
+            {
+              "ga": 7,
+              "gd": 10,
+              "gf": 17,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-14",
+              "w": 6
+            },
+            {
+              "ga": 9,
+              "gd": 15,
+              "gf": 24,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "electric-surge-14",
+              "w": 5
+            },
+            {
+              "ga": 13,
+              "gd": -1,
+              "gf": 12,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "next-level-md-blue-14",
+              "w": 3
+            },
+            {
+              "ga": 23,
+              "gd": -9,
+              "gf": 14,
+              "l": 5,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-14",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": 0,
+              "gf": 11,
+              "l": 5,
+              "pts": null,
+              "t": 1,
+              "team": "south-jersey-edge-14",
+              "w": 2
+            },
+            {
+              "ga": 16,
+              "gd": -12,
+              "gf": 4,
+              "l": 6,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-empower-14",
+              "w": 2
+            },
+            {
+              "ga": 24,
+              "gd": -23,
+              "gf": 1,
+              "l": 8,
+              "pts": null,
+              "t": 0,
+              "team": "warhawks-14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-elite-u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-empower-14",
+          "name": "Alpha / Empower 14"
+        },
+        {
+          "club": null,
+          "key": "blue-star-14",
+          "name": "Blue Star 14"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac-14",
+          "name": "CPFH Lilac 14"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-14",
+          "name": "Electric Surge 14"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-14",
+          "name": "Freedom HKY 14"
+        },
+        {
+          "club": null,
+          "key": "next-level-md-blue-14",
+          "name": "Next Level MD - Blue 14"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-14",
+          "name": "PA Revs 14"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-14",
+          "name": "South Jersey Edge 14"
+        },
+        {
+          "club": null,
+          "key": "warhawks-14",
+          "name": "Warhawks 14"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL - Comp 16",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            },
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL - Comp 16",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            },
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL - Comp 16",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            },
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            },
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - Ferrell - Stadium",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            },
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            },
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL - Comp 16",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            },
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            },
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            },
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            },
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Field 1",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            },
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Field 1",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            },
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:15",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 16",
+              "seed": null,
+              "team": "blue-star-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 16",
+              "seed": null,
+              "team": "souderton-strikers-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL - Comp 16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse 16",
+              "seed": null,
+              "team": "powerhouse-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL - Comp 16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL - Comp 16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "Elite FHC 16",
+              "seed": null,
+              "team": "elite-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL - Comp 16",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "PPA 16",
+              "seed": null,
+              "team": "ppa-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL - Comp 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL - Comp 16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL - Comp 16",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Brave FHC 16",
+              "seed": null,
+              "team": "brave-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Competitive U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL - Comp 16",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 15,
+              "gf": 18,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-16",
+              "w": 7
+            },
+            {
+              "ga": 2,
+              "gd": 12,
+              "gf": 14,
+              "l": 1,
+              "pts": null,
+              "t": 3,
+              "team": "powerhouse-16",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": 9,
+              "gf": 19,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-16",
+              "w": 5
+            },
+            {
+              "ga": 5,
+              "gd": 8,
+              "gf": 13,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "freedom-hky-16",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "brave-fhc-16",
+              "w": 3
+            },
+            {
+              "ga": 8,
+              "gd": 3,
+              "gf": 11,
+              "l": 4,
+              "pts": null,
+              "t": 1,
+              "team": "ppa-16",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -5,
+              "gf": 8,
+              "l": 5,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-16",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -7,
+              "gf": 4,
+              "l": 5,
+              "pts": null,
+              "t": 2,
+              "team": "south-jersey-edge-16",
+              "w": 1
+            },
+            {
+              "ga": 35,
+              "gd": -34,
+              "gf": 1,
+              "l": 6,
+              "pts": null,
+              "t": 2,
+              "team": "souderton-strikers-16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-competitive-u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-16",
+          "name": "Blue Star 16"
+        },
+        {
+          "club": null,
+          "key": "brave-fhc-16",
+          "name": "Brave FHC 16"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-16",
+          "name": "Elite FHC 16"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-16",
+          "name": "Freedom HKY 16"
+        },
+        {
+          "club": null,
+          "key": "horizon-16",
+          "name": "Horizon 16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-16",
+          "name": "Powerhouse 16"
+        },
+        {
+          "club": null,
+          "key": "ppa-16",
+          "name": "PPA 16"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-16",
+          "name": "Souderton Strikers 16"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-16",
+          "name": "South Jersey Edge 16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL Elite 16",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            },
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            },
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL Elite 16",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "University of Pennsylvania",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-03-29",
+          "field": "University of Pennsylvania",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "University of Pennsylvania",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL Elite 16",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL Elite 16",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            },
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL Elite 16",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL Elite 16",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL Elite 16",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            },
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            },
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL Elite 16",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL Elite 16",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            },
+            {
+              "label": "Freedom HKY 16",
+              "seed": null,
+              "team": "freedom-hky-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Ursinus Snell Field",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            },
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Ursinus Snell Field",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL Elite 16",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            },
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": "Ursinus Snell Field",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL Elite 16",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            },
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            },
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL Elite 16",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL Elite 16",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 16",
+              "seed": null,
+              "team": "pa-revs-16"
+            },
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 16",
+              "seed": null,
+              "team": "electric-surge-16"
+            },
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL Elite 16",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            },
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 16",
+              "seed": null,
+              "team": "alpha-empower-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL Elite 16",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks 16",
+              "seed": null,
+              "team": "delaware-sharks-16"
+            },
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL Elite 16",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon 16",
+              "seed": null,
+              "team": "horizon-16"
+            },
+            {
+              "label": "South Jersey Edge 16",
+              "seed": null,
+              "team": "south-jersey-edge-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL Elite 16",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 16",
+              "seed": null,
+              "team": "next-level-md-blue-16"
+            },
+            {
+              "label": "Centercourt FHC 16",
+              "seed": null,
+              "team": "centercourt-fhc-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Elite U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL Elite 16",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 6,
+              "gf": 13,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "freedom-hky-16",
+              "w": 5
+            },
+            {
+              "ga": 10,
+              "gd": 17,
+              "gf": 27,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "south-jersey-edge-16",
+              "w": 5
+            },
+            {
+              "ga": 9,
+              "gd": 23,
+              "gf": 32,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "next-level-md-blue-16",
+              "w": 5
+            },
+            {
+              "ga": 11,
+              "gd": 1,
+              "gf": 12,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "centercourt-fhc-16",
+              "w": 5
+            },
+            {
+              "ga": 10,
+              "gd": 8,
+              "gf": 18,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "electric-surge-16",
+              "w": 4
+            },
+            {
+              "ga": 14,
+              "gd": 8,
+              "gf": 22,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "horizon-16",
+              "w": 4
+            },
+            {
+              "ga": 15,
+              "gd": 1,
+              "gf": 16,
+              "l": 5,
+              "pts": null,
+              "t": 0,
+              "team": "pa-revs-16",
+              "w": 3
+            },
+            {
+              "ga": 35,
+              "gd": -32,
+              "gf": 3,
+              "l": 6,
+              "pts": null,
+              "t": 1,
+              "team": "delaware-sharks-16",
+              "w": 1
+            },
+            {
+              "ga": 35,
+              "gd": -32,
+              "gf": 3,
+              "l": 8,
+              "pts": null,
+              "t": 0,
+              "team": "alpha-empower-16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-elite-u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-empower-16",
+          "name": "Alpha / Empower 16"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-16",
+          "name": "Centercourt FHC 16"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks-16",
+          "name": "Delaware Sharks 16"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-16",
+          "name": "Electric Surge 16"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-16",
+          "name": "Freedom HKY 16"
+        },
+        {
+          "club": null,
+          "key": "horizon-16",
+          "name": "Horizon 16"
+        },
+        {
+          "club": null,
+          "key": "next-level-md-blue-16",
+          "name": "Next Level MD - Blue 16"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-16",
+          "name": "PA Revs 16"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-16",
+          "name": "South Jersey Edge 16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            },
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            },
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            },
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-03-21",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL - Comp 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL - Comp 19",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            },
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": null
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL - Comp 19",
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            },
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            },
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL - Comp 19",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-11",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL - Comp 19",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            },
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL - Comp 19",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            },
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL - Comp 19",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            },
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            },
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL - Comp 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            },
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL - Comp 19",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            },
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "United Sports - United Turf 3",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks 19",
+              "seed": null,
+              "team": "warhawks-19"
+            },
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            },
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - Steffen",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 2",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL - Comp 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy 19",
+              "seed": null,
+              "team": "md-legacy-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-25",
+          "field": "United Sports - United Turf 1",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL - Comp 19",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            },
+            {
+              "label": "Uprise FHC 19",
+              "seed": null,
+              "team": "uprise-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            },
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL - Comp 19",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL - Comp 19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL - Comp 19",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave FHC 19",
+              "seed": null,
+              "team": "brave-fhc-19"
+            },
+            {
+              "label": "Souderton Strikers 19",
+              "seed": null,
+              "team": "souderton-strikers-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL - Comp 19",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA 19",
+              "seed": null,
+              "team": "ppa-19"
+            },
+            {
+              "label": "Blue Star 19",
+              "seed": null,
+              "team": "blue-star-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Competitive U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL - Comp 19",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": 15,
+              "gf": 23,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "md-legacy-19",
+              "w": 7
+            },
+            {
+              "ga": 3,
+              "gd": 23,
+              "gf": 26,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "ppa-19",
+              "w": 6
+            },
+            {
+              "ga": 8,
+              "gd": 18,
+              "gf": 26,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "brave-fhc-19",
+              "w": 6
+            },
+            {
+              "ga": 9,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 3,
+              "team": "souderton-strikers-19",
+              "w": 3
+            },
+            {
+              "ga": 17,
+              "gd": 1,
+              "gf": 18,
+              "l": 3,
+              "pts": null,
+              "t": 2,
+              "team": "warhawks-19",
+              "w": 3
+            },
+            {
+              "ga": 22,
+              "gd": -15,
+              "gf": 7,
+              "l": 4,
+              "pts": null,
+              "t": 2,
+              "team": "freedom-hky-19",
+              "w": 2
+            },
+            {
+              "ga": 27,
+              "gd": -14,
+              "gf": 13,
+              "l": 5,
+              "pts": null,
+              "t": 2,
+              "team": "uprise-fhc-19",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -8,
+              "gf": 6,
+              "l": 5,
+              "pts": null,
+              "t": 2,
+              "team": "pa-revs-19",
+              "w": 1
+            },
+            {
+              "ga": 30,
+              "gd": -20,
+              "gf": 10,
+              "l": 7,
+              "pts": null,
+              "t": 1,
+              "team": "blue-star-19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-competitive-u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-19",
+          "name": "Blue Star 19"
+        },
+        {
+          "club": null,
+          "key": "brave-fhc-19",
+          "name": "Brave FHC 19"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-19",
+          "name": "Freedom HKY 19"
+        },
+        {
+          "club": null,
+          "key": "md-legacy-19",
+          "name": "MD Legacy 19"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-19",
+          "name": "PA Revs 19"
+        },
+        {
+          "club": null,
+          "key": "ppa-19",
+          "name": "PPA 19"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-19",
+          "name": "Souderton Strikers 19"
+        },
+        {
+          "club": null,
+          "key": "uprise-fhc-19",
+          "name": "Uprise FHC 19"
+        },
+        {
+          "club": null,
+          "key": "warhawks-19",
+          "name": "Warhawks 19"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P22",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            },
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P34",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            },
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-21",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P31",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            },
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P13",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P17",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            },
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P32",
+          "pool": "UCL Elite 19",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-03-28",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P14",
+          "pool": "UCL Elite 19",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            },
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-03-29",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P16",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            },
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P12",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            },
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-03-29",
+          "field": "Agnes Irwin - Carter (Astro)",
+          "label": null,
+          "number": "P30",
+          "pool": "UCL Elite 19",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            },
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P9",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            },
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P26",
+          "pool": "UCL Elite 19",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P25",
+          "pool": "UCL Elite 19",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            },
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P4",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P19",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            },
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-12",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P7",
+          "pool": "UCL Elite 19",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            },
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P29",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            },
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P20",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            },
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-18",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P5",
+          "pool": "UCL Elite 19",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            },
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P18",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P27",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            },
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P11",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            },
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-19",
+          "field": "West Chester - WCU - Vonnie Gros",
+          "label": null,
+          "number": "P36",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Alpha / Empower 19",
+              "seed": null,
+              "team": "alpha-empower-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P8",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P33",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            },
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P3",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "South Jersey Edge 19",
+              "seed": null,
+              "team": "south-jersey-edge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P21",
+          "pool": "UCL Elite 19",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC 19",
+              "seed": null,
+              "team": "centercourt-fhc-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-25",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P6",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            },
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P23",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P15",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P2",
+          "pool": "UCL Elite 19",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            },
+            {
+              "label": "CPFH Purple 19",
+              "seed": null,
+              "team": "cpfh-purple-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P10",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 19",
+              "seed": null,
+              "team": "freedom-hky-19"
+            },
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Proving Grounds - Villanova",
+          "label": null,
+          "number": "P35",
+          "pool": "UCL Elite 19",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            },
+            {
+              "label": "PA Revs 19",
+              "seed": null,
+              "team": "pa-revs-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P1",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            },
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P24",
+          "pool": "UCL Elite 19",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            },
+            {
+              "label": "Horizon 19",
+              "seed": null,
+              "team": "horizon-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Bryn Mawr",
+          "label": null,
+          "number": "P28",
+          "pool": "UCL Elite 19",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD - Blue 19",
+              "seed": null,
+              "team": "next-level-md-blue-19"
+            },
+            {
+              "label": "Electric Surge 19",
+              "seed": null,
+              "team": "electric-surge-19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        }
+      ],
+      "name": "UCL - Elite U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "UCL Elite 19",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 33,
+              "gf": 40,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "cpfh-purple-19",
+              "w": 6
+            },
+            {
+              "ga": 10,
+              "gd": 14,
+              "gf": 24,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "south-jersey-edge-19",
+              "w": 5
+            },
+            {
+              "ga": 12,
+              "gd": 10,
+              "gf": 22,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "pa-revs-19",
+              "w": 5
+            },
+            {
+              "ga": 7,
+              "gd": 11,
+              "gf": 18,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "next-level-md-blue-19",
+              "w": 5
+            },
+            {
+              "ga": 18,
+              "gd": 7,
+              "gf": 25,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "centercourt-fhc-19",
+              "w": 4
+            },
+            {
+              "ga": 21,
+              "gd": -6,
+              "gf": 15,
+              "l": 3,
+              "pts": null,
+              "t": 3,
+              "team": "freedom-hky-19",
+              "w": 2
+            },
+            {
+              "ga": 27,
+              "gd": -19,
+              "gf": 8,
+              "l": 5,
+              "pts": null,
+              "t": 1,
+              "team": "electric-surge-19",
+              "w": 2
+            },
+            {
+              "ga": 29,
+              "gd": -21,
+              "gf": 8,
+              "l": 5,
+              "pts": null,
+              "t": 1,
+              "team": "alpha-empower-19",
+              "w": 2
+            },
+            {
+              "ga": 32,
+              "gd": -29,
+              "gf": 3,
+              "l": 8,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "ucl-elite-u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-empower-19",
+          "name": "Alpha / Empower 19"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-19",
+          "name": "Centercourt FHC 19"
+        },
+        {
+          "club": null,
+          "key": "cpfh-purple-19",
+          "name": "CPFH Purple 19"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-19",
+          "name": "Electric Surge 19"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-19",
+          "name": "Freedom HKY 19"
+        },
+        {
+          "club": null,
+          "key": "horizon-19",
+          "name": "Horizon 19"
+        },
+        {
+          "club": null,
+          "key": "next-level-md-blue-19",
+          "name": "Next Level MD - Blue 19"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-19",
+          "name": "PA Revs 19"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-19",
+          "name": "South Jersey Edge 19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-10",
+  "id": "united-club-league-2026",
+  "kind": "league",
+  "name": "2026 United Club League",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [],
+  "organizer": "Premier Sticks",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250819195558956a31baf3fffd147",
+  "series": "united-club-league",
+  "sources": [
+    {
+      "quote": "United Club League (UCL) Mar 21 - May 10, 2026 DE • PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250819195558956a31baf3fffd147",
+      "what": "TourneyMachine’s results for the United Club League (UCL)"
+    },
+    {
+      "quote": "11v11 Full Field Games 50 minute games | 2 x 25 minute halves 8 Guaranteed Competitions Dates: Saturdays/Sundays from late March through May",
+      "url": "https://unitedsports.net/premiersticksfh/leagues/united-club-league/",
+      "what": "Premier Sticks’ page for the league (its format and its two flights; read for the 2027 season)"
+    }
+  ],
+  "start": "2026-03-21",
+  "venue": "United Sports"
+}

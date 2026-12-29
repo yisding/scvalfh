@@ -5,7 +5,7 @@ import { teamGames, type TeamGameModel } from './model/team-games';
 import { type TeamCardModel } from './model/team-card';
 import { clubProfile, type ClubProfileModel } from './club-profile';
 import { cardOf } from './qualify-view';
-import { siteClubInfo, type SiteClubLookup } from './site-clubs';
+import { eventClubLogo, siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
  * A team's page at an event (DESIGN §35 §6): its record and place, every game it plays (pool games, and a
@@ -24,6 +24,8 @@ export interface TeamViewModel {
   resultsUrl: string;
   /** The team's club: its hometown, description and website, as on the club's own page. */
   club: ClubProfileModel;
+  /** The club's logo (eventClubLogo), or null. */
+  logo: string | null;
 }
 
 export function buildTeamView(slug: string, m: EventModel, site: SiteClubLookup = siteClubInfo): TeamViewModel | null {
@@ -40,5 +42,6 @@ export function buildTeamView(slug: string, m: EventModel, site: SiteClubLookup 
     path: placementPath(m, team.id),
     resultsUrl: m.file.tournament.resultsUrl,
     club: clubProfile(club, club.siteClub ? site(club.siteClub) : null),
+    logo: eventClubLogo(club),
   };
 }

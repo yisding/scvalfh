@@ -1,0 +1,1570 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Pumas u14",
+              "seed": null,
+              "team": "alley-cats-pumas-u14"
+            },
+            {
+              "label": "Horizon White u14",
+              "seed": null,
+              "team": "horizon-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Gold u14",
+              "seed": null,
+              "team": "horizon-gold-u14"
+            },
+            {
+              "label": "SWS Purple u14",
+              "seed": null,
+              "team": "sws-purple-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:42",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 2",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Blue u14",
+              "seed": null,
+              "team": "wc-shock-blue-u14"
+            },
+            {
+              "label": "Alley Cats Pumas u14",
+              "seed": null,
+              "team": "alley-cats-pumas-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:09",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H20 Blue u14",
+              "seed": null,
+              "team": "h20-blue-u14"
+            },
+            {
+              "label": "SWS Purple u14",
+              "seed": null,
+              "team": "sws-purple-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Gold u14",
+              "seed": null,
+              "team": "horizon-gold-u14"
+            },
+            {
+              "label": "Alley Cats Jaguars u14",
+              "seed": null,
+              "team": "alley-cats-jaguars-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:03",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 2",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon White u14",
+              "seed": null,
+              "team": "horizon-white-u14"
+            },
+            {
+              "label": "WC Shock Blue u14",
+              "seed": null,
+              "team": "wc-shock-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:03",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 2",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty u14",
+              "seed": null,
+              "team": "dynasty-u14"
+            },
+            {
+              "label": "Alley Cats Pumas u14",
+              "seed": null,
+              "team": "alley-cats-pumas-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Horizon Gold u14",
+              "seed": null,
+              "team": "horizon-gold-u14"
+            },
+            {
+              "label": "Elite FHC Black u14",
+              "seed": null,
+              "team": "elite-fhc-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 2",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty u14",
+              "seed": null,
+              "team": "dynasty-u14"
+            },
+            {
+              "label": "WC Shock Blue u14",
+              "seed": null,
+              "team": "wc-shock-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:57",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple u14",
+              "seed": null,
+              "team": "sws-purple-u14"
+            },
+            {
+              "label": "Elite FHC Black u14",
+              "seed": null,
+              "team": "elite-fhc-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:57",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 2",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon White u14",
+              "seed": null,
+              "team": "horizon-white-u14"
+            },
+            {
+              "label": "H2O White u14",
+              "seed": null,
+              "team": "h2o-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple u14",
+              "seed": null,
+              "team": "sws-purple-u14"
+            },
+            {
+              "label": "Alley Cats Jaguars u14",
+              "seed": null,
+              "team": "alley-cats-jaguars-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:24",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 2",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Pumas u14",
+              "seed": null,
+              "team": "alley-cats-pumas-u14"
+            },
+            {
+              "label": "H2O White u14",
+              "seed": null,
+              "team": "h2o-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon Gold u14",
+              "seed": null,
+              "team": "horizon-gold-u14"
+            },
+            {
+              "label": "H20 Blue u14",
+              "seed": null,
+              "team": "h20-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:51",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black u14",
+              "seed": null,
+              "team": "elite-fhc-black-u14"
+            },
+            {
+              "label": "Alley Cats Jaguars u14",
+              "seed": null,
+              "team": "alley-cats-jaguars-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool 2",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon White u14",
+              "seed": null,
+              "team": "horizon-white-u14"
+            },
+            {
+              "label": "Dynasty u14",
+              "seed": null,
+              "team": "dynasty-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:18",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 1",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H20 Blue u14",
+              "seed": null,
+              "team": "h20-blue-u14"
+            },
+            {
+              "label": "Alley Cats Jaguars u14",
+              "seed": null,
+              "team": "alley-cats-jaguars-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool 2",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O White u14",
+              "seed": null,
+              "team": "h2o-white-u14"
+            },
+            {
+              "label": "WC Shock Blue u14",
+              "seed": null,
+              "team": "wc-shock-blue-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H20 Blue u14",
+              "seed": null,
+              "team": "h20-blue-u14"
+            },
+            {
+              "label": "Elite FHC Black u14",
+              "seed": null,
+              "team": "elite-fhc-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:39",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool 2",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O White u14",
+              "seed": null,
+              "team": "h2o-white-u14"
+            },
+            {
+              "label": "Dynasty u14",
+              "seed": null,
+              "team": "dynasty-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:39",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "h20-blue-u14",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 17,
+              "gf": 21,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-black-u14",
+              "w": 3
+            },
+            {
+              "ga": 12,
+              "gd": -5,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-gold-u14",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -14,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "sws-purple-u14",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alley-cats-jaguars-u14",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool 2",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 26,
+              "gf": 26,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "horizon-white-u14",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "dynasty-u14",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "h2o-white-u14",
+              "w": 2
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "wc-shock-blue-u14",
+              "w": 1
+            },
+            {
+              "ga": 19,
+              "gd": -18,
+              "gf": 1,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "alley-cats-pumas-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats-jaguars-u14",
+          "name": "Alley Cats Jaguars u14"
+        },
+        {
+          "club": null,
+          "key": "alley-cats-pumas-u14",
+          "name": "Alley Cats Pumas u14"
+        },
+        {
+          "club": null,
+          "key": "dynasty-u14",
+          "name": "Dynasty u14"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black-u14",
+          "name": "Elite FHC Black u14"
+        },
+        {
+          "club": null,
+          "key": "h20-blue-u14",
+          "name": "H20 Blue u14"
+        },
+        {
+          "club": null,
+          "key": "h2o-white-u14",
+          "name": "H2O White u14"
+        },
+        {
+          "club": null,
+          "key": "horizon-gold-u14",
+          "name": "Horizon Gold u14"
+        },
+        {
+          "club": null,
+          "key": "horizon-white-u14",
+          "name": "Horizon White u14"
+        },
+        {
+          "club": null,
+          "key": "sws-purple-u14",
+          "name": "SWS Purple u14"
+        },
+        {
+          "club": null,
+          "key": "wc-shock-blue-u14",
+          "name": "WC Shock Blue u14"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Dynasty Green U16",
+              "seed": null,
+              "team": "dynasty-green-u16"
+            },
+            {
+              "label": "Elite FHC Blue U16",
+              "seed": null,
+              "team": "elite-fhc-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:12",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Blue U16",
+              "seed": null,
+              "team": "wc-shock-blue-u16"
+            },
+            {
+              "label": "Marojoka Peach",
+              "seed": null,
+              "team": "marojoka-peach"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:12",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Blue U16",
+              "seed": null,
+              "team": "wc-shock-blue-u16"
+            },
+            {
+              "label": "Dynasty Green U16",
+              "seed": null,
+              "team": "dynasty-green-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:06",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Tigers U16",
+              "seed": null,
+              "team": "alley-cats-tigers-u16"
+            },
+            {
+              "label": "Elite FHC Blue U16",
+              "seed": null,
+              "team": "elite-fhc-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:06",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Green U16",
+              "seed": null,
+              "team": "wc-shock-green-u16"
+            },
+            {
+              "label": "Elite FHC Blue U16",
+              "seed": null,
+              "team": "elite-fhc-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:33",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U16",
+              "seed": null,
+              "team": "elite-fhc-black-u16"
+            },
+            {
+              "label": "Marojoka Peach",
+              "seed": null,
+              "team": "marojoka-peach"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:33",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Green U16",
+              "seed": null,
+              "team": "wc-shock-green-u16"
+            },
+            {
+              "label": "Dynasty Green U16",
+              "seed": null,
+              "team": "dynasty-green-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool 1",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U16",
+              "seed": null,
+              "team": "elite-fhc-black-u16"
+            },
+            {
+              "label": "WC Shock Blue U16",
+              "seed": null,
+              "team": "wc-shock-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Tigers U16",
+              "seed": null,
+              "team": "alley-cats-tigers-u16"
+            },
+            {
+              "label": "WC Shock Blue U16",
+              "seed": null,
+              "team": "wc-shock-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:27",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "WC Shock Green U16",
+              "seed": null,
+              "team": "wc-shock-green-u16"
+            },
+            {
+              "label": "Elite FHC Black U16",
+              "seed": null,
+              "team": "elite-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Peach",
+              "seed": null,
+              "team": "marojoka-peach"
+            },
+            {
+              "label": "Elite FHC Blue U16",
+              "seed": null,
+              "team": "elite-fhc-blue-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:54",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Peach",
+              "seed": null,
+              "team": "marojoka-peach"
+            },
+            {
+              "label": "Dynasty Green U16",
+              "seed": null,
+              "team": "dynasty-green-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:21",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Tigers U16",
+              "seed": null,
+              "team": "alley-cats-tigers-u16"
+            },
+            {
+              "label": "WC Shock Green U16",
+              "seed": null,
+              "team": "wc-shock-green-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool 1",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats Tigers U16",
+              "seed": null,
+              "team": "alley-cats-tigers-u16"
+            },
+            {
+              "label": "Elite FHC Black U16",
+              "seed": null,
+              "team": "elite-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 34,
+              "gf": 34,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-black-u16",
+              "w": 4
+            },
+            {
+              "ga": 6,
+              "gd": 9,
+              "gf": 15,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "alley-cats-tigers-u16",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 10,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-blue-u16",
+              "w": 3
+            },
+            {
+              "ga": 14,
+              "gd": -9,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "marojoka-peach",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -23,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "wc-shock-green-u16",
+              "w": 1
+            },
+            {
+              "ga": 21,
+              "gd": -16,
+              "gf": 5,
+              "l": 2,
+              "pts": null,
+              "t": 2,
+              "team": "wc-shock-blue-u16",
+              "w": 0
+            },
+            {
+              "ga": 8,
+              "gd": -5,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 1,
+              "team": "dynasty-green-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats-tigers-u16",
+          "name": "Alley Cats Tigers U16"
+        },
+        {
+          "club": null,
+          "key": "dynasty-green-u16",
+          "name": "Dynasty Green U16"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black-u16",
+          "name": "Elite FHC Black U16"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-blue-u16",
+          "name": "Elite FHC Blue U16"
+        },
+        {
+          "club": null,
+          "key": "marojoka-peach",
+          "name": "Marojoka Peach"
+        },
+        {
+          "club": null,
+          "key": "wc-shock-blue-u16",
+          "name": "WC Shock Blue U16"
+        },
+        {
+          "club": null,
+          "key": "wc-shock-green-u16",
+          "name": "WC Shock Green U16"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Purple",
+              "seed": null,
+              "team": "marojoka-purple"
+            },
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:27",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            },
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:21",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            },
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:48",
+          "winner": null
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool 1",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Purple",
+              "seed": null,
+              "team": "marojoka-purple"
+            },
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool 1",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:42",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            },
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:42",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool 1",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "Marojoka Purple",
+              "seed": null,
+              "team": "marojoka-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:09",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O White U19",
+              "seed": null,
+              "team": "h2o-white-u19"
+            },
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:09",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool 1",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Purple",
+              "seed": null,
+              "team": "marojoka-purple"
+            },
+            {
+              "label": "Souderton Strikers U19",
+              "seed": null,
+              "team": "souderton-strikers-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:03",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-13",
+          "field": "West Chester University - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool 1",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black U19",
+              "seed": null,
+              "team": "elite-fhc-black-u19"
+            },
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:03",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool 1",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 14,
+              "gf": 21,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "elite-fhc-black-u19",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "dynasty-u19",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "h2o-white-u19",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -9,
+              "gf": 5,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "marojoka-purple",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -14,
+              "gf": 3,
+              "l": 4,
+              "pts": null,
+              "t": 0,
+              "team": "souderton-strikers-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "dynasty-u19",
+          "name": "Dynasty U19"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black-u19",
+          "name": "Elite FHC Black U19"
+        },
+        {
+          "club": null,
+          "key": "h2o-white-u19",
+          "name": "H2O White U19"
+        },
+        {
+          "club": null,
+          "key": "marojoka-purple",
+          "name": "Marojoka Purple"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-u19",
+          "name": "Souderton Strikers U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-13",
+  "id": "premier-sticks-campus-series-2026-12-13",
+  "kind": "indoor-tournament",
+  "name": "Premier Sticks Indoor Campus Series, December 13, 2026",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Premier Sticks",
+  "place": "West Chester, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026112716424658847509e499fe54a",
+  "series": "premier-sticks-campus-series",
+  "sources": [
+    {
+      "quote": "WCU Indoor Campus Series 12/13 Dec 13, 2026 West Chester, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026112716424658847509e499fe54a",
+      "what": "TourneyMachine’s results for the WCU Indoor Campus Series 12/13"
+    },
+    {
+      "quote": "December 12, 2026 -Saturday December 13, 2026 -Sunday Game Format: Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules*",
+      "url": "https://unitedsports.net/premiersticksfh/tournaments/indoor-campus-series-west-chester-university/",
+      "what": "Premier Sticks’ page for the series (its days, that it is indoor, and who may play)"
+    }
+  ],
+  "start": "2026-12-13",
+  "venue": "West Chester University"
+}

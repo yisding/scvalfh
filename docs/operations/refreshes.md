@@ -29,8 +29,9 @@ A scheduled workflow runs only from the default branch, so a cron line does noth
   finds nothing new writes the committed bytes back and commits nothing.
 - **It works on the branch's tip.** The checkout names the branch, not the commit the run was queued at, so a run that
   waited behind another sees what that one pushed.
-- **It rebases before it pushes.** Only one workflow writes each file, so a rebase does not conflict unless a person
-  commits the same file by hand.
+- **It rebases before it pushes.** One workflow writes each file, but for the player registry (data/players.json), which
+  the soccer, basketball and volleyball refreshes all write, one run at a time and each from the tip. So a rebase does not
+  conflict unless a person commits the same file by hand.
 - **The push has no `[skip ci]`.** The commit is what starts the host's rebuild.
 - **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
   that stands between the file and the site.
@@ -71,7 +72,8 @@ each run then reads up to 300 stored ones of an older version again, varsity and
 own time limits, and nothing once they are all read.
 
 **The window.** Each script reads its season's window (src/ingest/pipeline/steps/window-step.ts, from the league configs)
-and writes nothing outside it. Field hockey's workflow also has a `window` job that decides before anything is checked
+and writes nothing outside it; `fetch-rosters` does so for a scheduled run (`--in-season`), since a person may read
+rosters on any day. Field hockey's workflow also has a `window` job that decides before anything is checked
 out; its dates repeat the config's, and tests/operations/workflows/update-data.test.ts holds them to it. The window is
 Pacific and the cron UTC, which is 7 or 8 hours ahead: an evening run falls on the next UTC day, so a window that ends on
 the last day of a month needs the next month in an evening run's cron.

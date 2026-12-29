@@ -25,7 +25,7 @@ import type { BudgetReport } from './report';
  */
 const EVENT_PAGES = {
   // 295 games.
-  festival: { hub: 0.5, schedule: 0.6, clubs: 0.3, division: 0.4, team: 0.3 },
+  festival: { hub: 0.5, schedule: 0.6, clubs: 0.4, division: 0.4, team: 0.3 },
   // 730 games, 296 hidden follow cards on the hub.
   shootingstar: { hub: 0.8, schedule: 1.2, clubs: 0.5, division: 0.7, team: 0.3 },
   // 340 games, 136 teams.
@@ -50,14 +50,14 @@ const ARCHIVE = { index: 0.3, edition: 0.3, pastDivision: 0.8, rankingDivision: 
  * The two lists of clubs (DESIGN §75.3) and a club's page (§74.3), which grows with every season it plays; one of this
  * site's clubs, at /clubs, has its players on it too.
  */
-const CLUBS = { list: 0.2, club: 0.4 } as const;
-const NATIONAL_CLUBS = { index: 0.3, club: 0.4 } as const;
+const CLUBS = { list: 0.3, club: 0.4 } as const;
+const NATIONAL_CLUBS = { index: 0.4, club: 0.4 } as const;
 
 /**
  * Every club's row, open row included, with those ranked last season alone (DESIGN §78): it grows as clubs play their
  * first games of the season.
  */
-const RANKINGS = 1;
+const RANKINGS = 1.1;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);

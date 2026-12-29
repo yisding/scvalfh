@@ -1,4 +1,4 @@
-# Data sources: the club calendar, club rosters, club league play and club volleyball's results (§1.9, §1.17-§1.18, §1.20)
+# Data sources: the club calendar, club rosters, club league play, club volleyball's results and the clubs' logos (§1.9, §1.17-§1.18, §1.20, §1.21)
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages
 
@@ -720,3 +720,44 @@ other fetches (`SCVAL_CONTACT`). The files of 2026-12-24 were built by the same 
 Capital City Clash 2633 (Apr 3), Bid Tournament 2586 (May 8), Sunset Cup 2579 (May 29). SportWrench: Las Vegas Classic 27232 (Feb 26),
 Red Rock Rave 27235 to 27237 (Mar 5, Apr 16, Apr 23), Pacific Northwest Qualifier 270685 to 270687 (Mar 5, Mar 27, Apr 2), West Coast Cup 27514
 (May 29). The WCVBA's are on AES.
+
+### 1.21 THE CLUBS' LOGOS — the clubs' websites, directories and Instagram
+
+Kept in `data/field-hockey/club-logos.json`; the tiles drawn from it are in `public/club-logos/` (DESIGN §80).
+
+Read on 2026-12-28, at the owner's request, from the websites that `data/field-hockey/clubs.json` and
+`data/field-hockey/national-clubs.json` give for the clubs: 214 of them, each asked for its `robots.txt` first and then for its front page.
+Each image a page calls its logo, its icon or its sharing picture was looked at, and one chosen by hand: the club's mark, the sharpest copy, never a
+photograph, a sponsor's or a league's. Nothing refreshes them.
+
+**The second round, the same day**, added 49, at the owner's request for more. 135 clubs had one after the first and 184 have one now. Each was looked at
+before it was kept:
+
+- **USA Field Hockey's club finder, 30.** Its entries have an `img_url`, a logo the club put there itself. All 313 clubs were read in four requests
+  (`usafieldhockey.sport80.com/api/public/widget/data/new/1?p=<0 to 3>&i=100&s=&l=&d=`): 148 have a logo and 141 an Instagram handle (§1.10). They were matched
+  by name and state, then by eye. NorCal Impact, Lightning and the Huntington Beach Surfers are the ones in California.
+- **Instagram, 12**: the profile's picture, where it is the club's logo (Fly FHC, LA Tigers, H2O, Jersey Intensity). The owner had profiles opened again
+  that day ([legal.md](../legal.md#what-we-do)). Four clubs' pictures are photographs of players, and were not used.
+- **SportsRecruits, 4 lines for 3 clubs**: Rise, Hartford Havoc, and HTC's, for its Connecticut and its California page.
+- **Their own websites, 3**: Viper's and Coastal Clash's, which did not answer or refused in the first round, and Bison's, whose `robots.txt` names only
+  crawlers. Coastal Clash's asks some visits for a browser check, so its art is kept as a file.
+
+**What gave none**, by the word the file's `without` list has for it (38):
+
+- `robots` (11): `robots.txt` names Claude-User, the agent for a person's own request, under `Disallow: /`, so the website was not read. All 11 are
+  SportsEngine sites, which share one such file. Stryker's is the one in California.
+- `refused` (4): the site answered 403 or a check for a browser, and was left alone.
+- `unreachable` (2): no answer. Rush's certificate has run out.
+- `social-only` (5): the club's one page is on a social network, which asked for a sign-in or was not read.
+- `too-wide` (11): the logo is a line of words more than three times as wide as it is high.
+- `not-its-own` (1): the only logo there is another organization's.
+- `none-found` (4): no logo on the page, or only the one its website builder gives every site.
+
+A club in neither list has no website on record and no logo found elsewhere. Excelsior's was left out: the finder's Excelsior Hockey Club is entered under
+Florida, nothing says it is Jamaica's, and its logo is 68px wide.
+
+**Kept as files** in `scripts/season/club-logo-sources/` (25), for want of an address to read them at again: Google Sites gives an image a new address
+on each visit, Instagram's addresses expire, and the rest are in the file's notes. MAX Field Hockey's club directory (§1.16o) has no logos.
+
+**Whose they are.** A logo is its club's, and may be a trademark. It is shown small, beside the club's name, to say which club is meant, and is changed or
+taken down when the club asks ([legal.md](../legal.md)).

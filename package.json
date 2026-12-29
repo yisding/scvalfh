@@ -44,6 +44,7 @@
     "compare-club-rosters:basketball": "SCVAL_SPORT=basketball tsx scripts/refresh/compare-club-rosters.ts",
     "fetch-club-rosters:field-hockey": "node scripts/by-hand/fetch-club-rosters-field-hockey.mjs",
     "compare-club-rosters:field-hockey": "SCVAL_SPORT=field-hockey tsx scripts/refresh/compare-club-rosters.ts",
+    "fetch-club-logos": "tsx scripts/season/fetch-club-logos.ts",
     "fetch-mascots": "tsx scripts/season/fetch-mascots.ts",
     "claims-seed": "tsx scripts/by-hand/claims-seed.ts",
     "claims-diff": "tsx scripts/by-hand/claims-diff.ts",

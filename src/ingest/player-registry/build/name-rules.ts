@@ -84,17 +84,30 @@ export function namesLookAlike(a: string, b: string): boolean {
   return Math.min(ka.length, kb.length) >= 8 && editDistance(ka, kb) <= 2;
 }
 
-/** "S. Lewis", "S.Lewis": a stat sheet's initial and last name, which identifies nobody and matches nothing. */
+/**
+ * "S. Lewis", "S.Lewis": a stat sheet's initial and last name, which identifies nobody and matches nothing. A first name of
+ * initials is a full one ("J.J. Lewis", "J. J. Lewis", "J.J Lewis").
+ */
 export function isShortName(name: string): boolean {
-  return /^\p{L}\.\s*\p{L}/u.test(name);
+  return /^\p{L}\.(?!\s*\p{L}\.|\p{L}\s)\s*\p{L}/u.test(name);
 }
 
-/** Every full spelling a row's observations give, in the order they give them. */
-export function fullNames(row: { observations: ReadonlyArray<{ name?: string }> }): string[] {
-  return [...new Set(row.observations.flatMap((o) => (o.name && !isShortName(o.name) ? [o.name] : [])))];
+/** Whether a stat sheet's short name could be this full one: its initial, and a last name that could be one person's. */
+export function isShortFor(short: string, full: string): boolean {
+  const first = full.trim().split(/\s+/)[0];
+  if (isShortName(full) || nameKey(first)[0] !== nameKey(short)[0]) return false;
+  return namesCompatible(short.replace(/^\p{L}\.\s*/u, `${first} `), full);
+}
+
+/**
+ * Every full spelling of a row: those its observations give, in the order they give them, then those the registry before
+ * has for it (previous-registry.ts `withNamesBefore`).
+ */
+export function fullNames(row: { observations: ReadonlyArray<{ name?: string }>; knownAs?: readonly string[] }): string[] {
+  return [...new Set([...row.observations.flatMap((o) => (o.name && !isShortName(o.name) ? [o.name] : [])), ...(row.knownAs ?? [])])];
 }
 
 /** What a row is called when a sentence has to name it: its first full spelling, else the short one it has. */
-export function spellingOf(row: { observations: ReadonlyArray<{ name?: string }> }): string {
+export function spellingOf(row: Parameters<typeof fullNames>[0]): string {
   return fullNames(row)[0] ?? row.observations.find((o) => o.name)?.name ?? '?';
 }

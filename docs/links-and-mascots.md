@@ -1,4 +1,4 @@
-# Instagram accounts, Hudl links and mascots
+# Instagram accounts, Hudl links, mascots and club logos
 
 ## Instagram accounts
 
@@ -118,3 +118,33 @@ pnpm fetch-mascots --only los-altos      # one team (repeatable)
 pnpm fetch-mascots --dry-run             # fetch and process, write nothing
 SCVAL_SPORT=soccer pnpm fetch-mascots --only gunn   # a school only the soccer and basketball registries hold
 ```
+
+## Club logos
+
+Field hockey's clubs have their logos in `public/club-logos/`, a square WebP each at 32, 64 and 128px (DESIGN §80), drawn from
+`data/field-hockey/club-logos.json`: one line a club, with the page its logo was found on and the image's address. The
+file's `without` list has the clubs with a website and no logo, and why. The files are committed, and nothing refreshes them.
+
+To add a logo, or change one:
+
+1. Find it by hand, in the first of these that has it:
+   - the club's own website, after its `robots.txt` ([what stops us](legal.md#what-we-do): not a line that names only ClaudeBot);
+   - its entry in USA Field Hockey's club finder, where clubs put their own logo, website and Instagram handle. The whole list is four
+     requests, and one read finds what every club has added since the last:
+     `https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=<page, from 0>&i=100&s=&l=&d=` (`img_url`, and `info`). Match by
+     name *and* state: Peak is Vermont's or Colorado's;
+   - its page on SportsRecruits (`nfhca.sportsrecruits.com/organization/<club>`, the `profile-photo`);
+   - its Instagram profile's picture, when that is the logo and not a photograph of the team. It is 150px and its address expires, so it is kept
+     as a `file`. Signed out, Instagram shows its login page for most profiles after the first few dozen: stop there.
+2. Give the club its line in `logos`, under the slug its page has (its `/clubs` slug where it has one), and take it out of
+   `without`. Art with no address that lasts goes in `scripts/season/club-logo-sources/` as `file`, with a `note`. A logo in
+   white needs its page's color as `background`; a wide banner needs the club's mark cut out of it with `crop`.
+3. Draw it, look at it on a light and a dark page, and commit the file with its tiles:
+
+```bash
+pnpm fetch-club-logos                    # every club; removes the tiles of a club no longer listed
+pnpm fetch-club-logos --only omega       # one club (repeatable)
+pnpm fetch-club-logos --dry-run          # fetch and draw, write nothing
+```
+
+A club that wants its logo taken down gets that the same day: move it to `without` as `none-found` with a `note`, and run it whole.

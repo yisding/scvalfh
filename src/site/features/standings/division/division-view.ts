@@ -80,7 +80,7 @@ export interface DivisionView {
   missing: MissingRowView[];
   postponed: MissingRowView[];
   /**
-   * `On <League>’s official schedule for a date that has passed, with no counted result yet:`, or, for
+   * `Games on <League>’s official schedule, dated before today, with no counted result yet:`, or, for
    * a league with no schedule document, `Marked by MaxPreps as <SHORT> league games, dated before
    * today, with no counted result yet:`.
    */
@@ -175,8 +175,8 @@ function footnotesOf(pendingLeagueGames: number, leagueFinals: number): string[]
   if (pendingLeagueGames > 0) {
     notes.push(
       pendingLeagueGames === 1
-        ? '1 league game was played but has no score yet, so it isn’t counted anywhere above.'
-        : `${pendingLeagueGames} league games were played but have no score yet, so they aren’t counted anywhere above.`,
+        ? '1 past league game has no score yet, so it isn’t counted anywhere above.'
+        : `${pendingLeagueGames} past league games have no score yet, so they aren’t counted anywhere above.`,
     );
   }
   if (leagueFinals === 0) {

@@ -30,9 +30,10 @@ const NOT_YET_REPORTED: ReadonlySet<Game['status']> = new Set<Game['status']>([
  * (the contest id where there is no fixture).
  *
  * A fixture-backed division: unmatched fixtures of `division` dated before `today` (kind 'missing',
- * game null), plus matched contests (official.division === division, official.scheduledDate < today)
- * with status 'scheduled' | 'live' | 'score-pending' (kind 'missing') or 'postponed' (kind
- * 'postponed', never counted as missing).
+ * game null), plus matched contests (official.division === division) dated before `today`, with status
+ * 'scheduled' | 'live' | 'score-pending' (kind 'missing') or 'postponed' (kind 'postponed', never counted
+ * as missing). A contest's date is the day it is now set for (`dateKey`), never the fixture's: a game the
+ * schools moved to a later day is not missing before it has been played.
  *
  * A division whose league publishes no schedule (`official.mode === 'none'`: the EAL, the Sunset,
  * the San Diego divisions): there are no fixtures, so the rows are its classified games
@@ -83,12 +84,12 @@ export function missingOfficialResults(
   }
   for (const g of games) {
     const o = g.official;
-    if (!o || o.division !== division || !(o.scheduledDate < today)) continue;
+    if (!o || o.division !== division || !(g.dateKey < today)) continue;
     const kind = missingKindOf(g);
     if (kind === null) continue;
     rows.push({
       kind,
-      dateKey: o.scheduledDate,
+      dateKey: g.dateKey,
       awayName: g.away.name,
       homeName: g.home.name,
       awaySlug: g.away.slug,

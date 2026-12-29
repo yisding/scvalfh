@@ -50,7 +50,7 @@ export interface DivisionHealth {
     source: OfficialSourceId;
     total: number;
     matched: number;
-    /** Official fixtures dated before today with no counted result. */
+    /** Official league games dated before today with no counted result (src/domain/standings/missing.ts). */
     missingPast: number;
     carried: boolean;
     /** The upstream document's sha256 differs from our bundled copy's. */

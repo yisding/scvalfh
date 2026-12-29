@@ -76,6 +76,14 @@ function sectionPlayoffsName(
 }
 
 /**
+ * An unbracketed league's postseason with the league in front, 'EAL Super Regional', unless the event's own name opens
+ * with it: 'AAA/CIF San Francisco City Section playoffs'. The chip and the game page both call it.
+ */
+export function unbracketedEventName(leagueShort: string, event: string): string {
+  return event.startsWith(leagueShort) ? event : `${leagueShort} ${event}`;
+}
+
+/**
  * `SCVAL crossover` (`SCVAL play-in` for the game the pairings call the play-in), `BVAL play-in`, `MCAL tournament`,
  * `EAL Super Regional`, `San Diego Section playoffs`, `CCS`; null for no or an unnamed postseason. Pass the sides too
  * (a whole Game does): a San Diego playoff game between two conferences carries no league on its tag, and its sides
@@ -104,9 +112,9 @@ export function postseasonTagOf(
   if (tag.leagueId === null) return null;
   const league = findLeague(tag.leagueId);
   if (!league) return null;
-  // An unbracketed league's postseason has a name of its own ('EAL Super Regional').
+  // An unbracketed league's postseason has a name of its own.
   if (tag.kind === 'league-postseason' && league.postseason.kind === 'unbracketed-tournament') {
-    return `${league.shortName} ${league.postseason.name}`;
+    return unbracketedEventName(league.shortName, league.postseason.name);
   }
   return `${league.shortName} ${word}`;
 }
@@ -143,12 +151,14 @@ export function gameKindLabel(game: Pick<Game, 'countsFor' | 'postseason'>): 'Le
  * What the game was, as the noun of the result sentence: `De Anza Division league game`, `MCAL
  * league game`, `CCS playoff game`, `MCAL tournament game`, `non-league game`. `postseasonLabel` is
  * the postseason's own name (`postseasonTagOf` by default; the game page passes its round label,
- * `MCAL semifinal`). A postseason game is named as one even when it also counts for a table.
+ * `MCAL semifinal`). A postseason game is named as one even when it also counts for a table. A label that ends in
+ * "game" already (`EAL Super Regional third-place game`) is the noun.
  */
 export function gameContextNoun(game: Game, postseasonLabel: string | null = postseasonTagOf(game)): string {
   if (game.postseason) {
     const label = postseasonLabel ?? 'postseason';
-    return label === 'CCS' ? 'CCS playoff game' : `${label} game`;
+    if (label === 'CCS') return 'CCS playoff game';
+    return label.endsWith(' game') ? label : `${label} game`;
   }
   if (game.countsFor !== null) {
     const heading = divisionHeading(game.countsFor);

@@ -8,6 +8,7 @@ import { NATIONAL_CLUBS_PATH } from '../../../../domain/club-rating/national-clu
 import { RANKINGS_PATH } from '../../../../domain/club-rating/rankings-path';
 import type { ClubRankings, RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { TOURNAMENTS_PATH } from '../../../../domain/tournaments/editions';
+import { nationalClubLogo } from '../../../../store/tournaments/club-logos';
 import { getClubRankings } from '../../../../store/tournaments/club-rankings';
 import { clubPagePath, hasNationalClubPage } from '../../../../store/tournaments/national-club-directory';
 import { getNationalClubs } from '../../../../store/tournaments/national-clubs';
@@ -75,6 +76,7 @@ function linksOf(club: RankingsClub | WaitingClub, listed: ReadonlyMap<string, u
   const squad = all.find((c) => c.joint && !c.joint.together && c.joint.members.includes(club.slug) && listed.has(c.slug));
   return {
     href: clubHref(club.slug),
+    logo: nationalClubLogo(club.slug),
     jointOf: joint ? { clubs: joint.members.map((slug) => ({ name: nameOf(slug), href: clubHref(slug) })), apart: !joint.together } : null,
     squad: squad ? { slug: squad.slug, name: squad.name, with: squad.joint!.members.filter((m) => m !== club.slug).map(nameOf) } : null,
     next: ('games' in club && nationalClubView(club.slug)?.next.events[0]) || null,

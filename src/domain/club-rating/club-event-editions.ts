@@ -2,10 +2,11 @@
  * Tournaments run by clubs and by the coaches' association that the national club rating reads (DESIGN §68.1,
  * DATA-SOURCES §1.16m), on TourneyMachine, captured by `pnpm fetch-past-results --set ranking` into
  * data/field-hockey/ranking-results/<id>.json as USA Field Hockey's are. They are rated like any other event of their
- * kind: an indoor one as `indoor`, an outdoor 11v11 one as `showcase`.
+ * kind: an indoor one as `indoor`, an outdoor 11v11 one as `showcase`. An indoor one shows no depth (§81.2).
  *
- * An event belongs here when it is girls' club hockey at U-14 to U-19, enough of its clubs play elsewhere to compare
- * them, and its scores are published. DESIGN §68.4 lists the ones still to capture, and the one tested and left out.
+ * An event belongs here when it is girls' club hockey at U-14 to U-19, its scores are published and at least half its
+ * teams are ones the club registry ties to a club. Whether it helps the forecasts is no reason either way: one event is
+ * too few games to tell (DESIGN §81.1). DESIGN §68.4 lists the ones still to capture.
  *
  * To add one: a line below with its TourneyMachine id, dates and page, then `pnpm fetch-past-results --set ranking
  * --edition <id>`, tie its new team names (data/field-hockey/national-clubs.json; the rating's tests list them) and run
@@ -14,7 +15,7 @@
 
 import type { PastEdition, PastSource } from '../tournaments/past-results-schema';
 import type { TmEditionConfig } from './capture-config';
-import type { DivisionKind, GameAge, RatedEvent, RatedEventRole } from './rated-event';
+import { RATING_AGES, type DivisionKind, type GameAge, type RatedEvent, type RatedEventRole, type RatingAge } from './rated-event';
 
 interface ClubEvent {
   id: string;
@@ -36,12 +37,89 @@ interface ClubEvent {
   kinds?: Readonly<Record<string, DivisionKind>>;
   /** As RatedEvent's: a name in two divisions of one age group is two teams. */
   separateDivisions?: true;
+  /** As RatedEvent's: the divisions that are an age group's top flight (§81.8). */
+  topFlights?: readonly string[];
   /** TourneyMachine divisions not captured: younger than any the rating reads, or no competition. */
   skipDivisions: readonly string[];
   /** As TmEditionConfig's: a division that holds several age groups → the words its pools' names begin with. */
   splitByPool?: TmEditionConfig['splitByPool'];
   notes: readonly string[];
 }
+
+/** A day's divisions as TourneyMachine names them, by age group, and the younger ones, which are not captured. */
+type DayDivisions = Readonly<Record<RatingAge | 'younger', readonly string[]>>;
+
+/** What a day of an indoor series is, but for its series, organizer and place. A day is a TourneyMachine tournament of its own. */
+const seriesDay = (series: string, date: string, tournamentId: string, { younger, ...rated }: DayDivisions) =>
+  ({
+    id: `${series}-${date}`,
+    series,
+    tournamentId,
+    kind: 'indoor-tournament',
+    role: 'indoor',
+    start: date,
+    end: date,
+    divisions: Object.fromEntries(RATING_AGES.flatMap((age) => rated[age].map((name) => [name, age]))),
+    skipDivisions: younger,
+    notes: younger.length > 0 ? ['Its divisions younger than U-14 are not kept.'] : [],
+  }) as const;
+
+/** A day of Premier Sticks' winter series, which runs to February 27, 2027. `day` is the date in words. */
+const premierSticks = (date: string, tournamentId: string, day: string, divisions: DayDivisions): ClubEvent => ({
+  ...seriesDay('premier-sticks-winter-series', date, tournamentId, divisions),
+  name: `Premier Sticks Indoor Winter Series, ${day}`,
+  organizer: 'Premier Sticks',
+  venue: 'United Sports',
+  place: 'Downingtown, Pa.',
+  source: {
+    url: 'https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/',
+    what: 'Premier Sticks’ page for the series (its days, that it is indoor, and who may play)',
+    quote: 'Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games',
+  },
+});
+
+/** A day of Premier Sticks' other indoor series, at West Chester University, which TourneyMachine calls "WCU Indoor Campus Series". */
+const campusSeries = (date: string, tournamentId: string, day: string, divisions: DayDivisions): ClubEvent => ({
+  ...seriesDay('premier-sticks-campus-series', date, tournamentId, divisions),
+  name: `Premier Sticks Indoor Campus Series, ${day}`,
+  organizer: 'Premier Sticks',
+  venue: 'West Chester University',
+  place: 'West Chester, Pa.',
+  source: {
+    url: 'https://unitedsports.net/premiersticksfh/tournaments/indoor-campus-series-west-chester-university/',
+    what: 'Premier Sticks’ page for the series (its days, that it is indoor, and who may play)',
+    quote: 'December 12, 2026 -Saturday December 13, 2026 -Sunday Game Format: Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules*',
+  },
+});
+
+/**
+ * A day of Nook Sports' winter series at Spooky Nook. On most days an age group plays in pools TourneyMachine lists as
+ * divisions, by a letter ("U16 - A"), and a club may have a squad of its bare name in two, hence `separateDivisions`.
+ */
+const nookWinter = (date: string, tournamentId: string, day: string, page: string, divisions: DayDivisions): ClubEvent => ({
+  ...seriesDay('nook-winter-series', date, tournamentId, divisions),
+  name: `Nook Sports Winter Field Hockey Series, ${day}`,
+  organizer: 'Nook Sports',
+  venue: 'Spooky Nook Sports',
+  place: 'Manheim, Pa.',
+  separateDivisions: true,
+  source: {
+    url: `https://www.active.com/manheim-pa/classes/indoor-field-hockey-tournament-${page}-2026`,
+    what: 'Spooky Nook Sports’ registration page for the day (that it is indoor, and its ages)',
+    quote: 'Each team will play four 25-minute games. Games will be played on the same surface as the NIT.',
+  },
+});
+
+/** The two days of Union Sports' Fall Fest, each a TourneyMachine tournament of its own. */
+const UNION_FALL_FEST: PastSource = {
+  url: 'https://www.wsfsbanksportsplex.com/fall-fest-field-hockey-tournament/',
+  what: 'The WSFS Bank Sportsplex’s page for the tournament (its dates, and the ages that play seven and eleven a side)',
+  quote:
+    'The third annual Fall Fest Field Hockey Tournament presented by Union Sports returns to the WSFS Bank Sportsplex this November 7th and 8th! … open to 7v7 (U10-U19) and 11v11 (U14, U16, U19) teams.',
+};
+
+/** Howard County Recreation and Parks' registration page for its 2026 tournaments. */
+const HOWARD_COUNTY = 'https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026';
 
 const EVENTS: readonly ClubEvent[] = [
   {
@@ -145,7 +223,7 @@ const EVENTS: readonly ClubEvent[] = [
     venue: 'Meadowbrook Athletic Complex',
     place: 'Ellicott City, Md.',
     source: {
-      url: 'https://www.active.com/columbia-md/hockey/field-hockey-classes/fall-field-hockey-tournaments-2026',
+      url: HOWARD_COUNTY,
       what: 'Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is indoor, for clubs, and its age groups)',
       quote: 'Resolution Rumble Indoor Club Field Hockey Tournament U14 Resolution Rumble Indoor Club Field Hockey Tournament U16 Resolution Rumble Indoor Club Field Hockey Tournament U19',
     },
@@ -176,37 +254,12 @@ const EVENTS: readonly ClubEvent[] = [
     skipDivisions: ['U10 Division', 'U12 Division'],
     notes: ['Played seven a side in an indoor arena.', 'Its divisions younger than U-14 are not kept.'],
   },
-  {
-    // One day of a series that runs to February 27, 2027: each day is a TourneyMachine tournament of its own.
-    id: 'premier-sticks-winter-series-2026-12-19',
-    series: 'premier-sticks-winter-series',
-    tournamentId: 'h20261104173402631ad66e2be53894a',
-    name: 'Premier Sticks Indoor Winter Series, December 19, 2026',
-    organizer: 'Premier Sticks',
-    kind: 'indoor-tournament',
-    role: 'indoor',
-    start: '2026-12-19',
-    end: '2026-12-19',
-    venue: 'United Sports',
-    place: 'Downingtown, Pa.',
-    source: {
-      url: 'https://unitedsports.net/premiersticksfh/tournaments/indoor-winter-series/',
-      what: 'Premier Sticks’ page for the series (its days, that it is indoor, and who may play)',
-      quote: 'Open to club, rec, and school teams 6v6 format (includes GK) *USAFH indoor rules* Guaranteed 4 x 25-minute games',
-    },
-    divisions: {
-      'U14 Cardinals': 'u14',
-      'U14 Robins': 'u14',
-      'U16 Arctic Fox': 'u16',
-      'U16 Penguins': 'u16',
-      'U16 Reindeer': 'u16',
-      'U19 Frosty Falcons': 'u19',
-      'U19 Ice Wolves': 'u19',
-      'U19 Winter Wildcats': 'u19',
-    },
-    skipDivisions: ['U10 Polar Bears', 'U12 Polar Paws', 'U12 Snowy Seals'],
-    notes: ['Its divisions younger than U-14 are not kept.'],
-  },
+  premierSticks('2026-12-19', 'h20261104173402631ad66e2be53894a', 'December 19, 2026', {
+    u14: ['U14 Cardinals', 'U14 Robins'],
+    u16: ['U16 Arctic Fox', 'U16 Penguins', 'U16 Reindeer'],
+    u19: ['U19 Frosty Falcons', 'U19 Ice Wolves', 'U19 Winter Wildcats'],
+    younger: ['U10 Polar Bears', 'U12 Polar Paws', 'U12 Snowy Seals'],
+  }),
   // Found on 2026-12-24 (DATA-SOURCES §1.16m): most are Performance Sport Events', which runs the Shooting Star tournaments.
   {
     // The showcase of November 2025 is one of last season's results, and 2026's is a page of its own.
@@ -491,6 +544,272 @@ const EVENTS: readonly ClubEvent[] = [
     skipDivisions: ['U10', 'U12'],
     notes: ['Its divisions younger than U-14 are not kept.'],
   },
+  {
+    // The spring season; the league's indoor winter is a TourneyMachine tournament of its own (DESIGN §68.4).
+    id: 'united-club-league-2026',
+    series: 'united-club-league',
+    tournamentId: 'h20250819195558956a31baf3fffd147',
+    name: '2026 United Club League',
+    organizer: 'Premier Sticks',
+    kind: 'league',
+    role: 'showcase',
+    start: '2026-03-21',
+    end: '2026-05-10',
+    venue: 'United Sports',
+    place: 'Downingtown, Pa.',
+    source: {
+      url: 'https://unitedsports.net/premiersticksfh/leagues/united-club-league/',
+      what: 'Premier Sticks’ page for the league (its format and its two flights; read for the 2027 season)',
+      quote: '11v11 Full Field Games 50 minute games | 2 x 25 minute halves 8 Guaranteed Competitions Dates: Saturdays/Sundays from late March through May',
+    },
+    divisions: {
+      'UCL - Elite U14': 'u14',
+      'UCL - Competitive U14': 'u14',
+      'UCL - Elite U16': 'u16',
+      'UCL - Competitive U16': 'u16',
+      'UCL - Elite U19': 'u19',
+      'UCL - Competitive U19': 'u19',
+    },
+    // A club may have a team in each of an age group's two flights, both by its bare name ("Freedom HKY 14").
+    separateDivisions: true,
+    topFlights: ['UCL - Elite U14', 'UCL - Elite U16', 'UCL - Elite U19'],
+    skipDivisions: [],
+    notes: [],
+  },
+  // Seventeen of autumn 2026, taken in by the rule above, whatever each did to the forecasts (DESIGN §81.3).
+  {
+    id: 'runway-rampage-2026',
+    series: 'runway-rampage',
+    tournamentId: 'h2026072118243889768a34c410c9c49',
+    name: '2026 Runway Rampage 7v7',
+    organizer: 'Premier Sticks',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-10-31',
+    end: '2026-10-31',
+    venue: 'United Sports',
+    place: 'Downingtown, Pa.',
+    source: {
+      url: 'https://unitedsports.net/premiersticksfh/tournaments/runway-rampage/',
+      what: 'Premier Sticks’ page for the tournament (that it is seven a side, and who may play; read for the 2027 one)',
+      quote: '7v7 format (includes GK) Divisions U8, U10, U12, U14, U16, U19 Open to Club, Rec and School teams Games all on ONE day',
+    },
+    divisions: { 'U14 Candy': 'u14', 'U14 Spell': 'u14' },
+    kinds: { 'U14 Candy': 'small', 'U14 Spell': 'small' },
+    skipDivisions: ['U8 Skeleton', 'U10 Pumpkin', 'U10 Zombies', 'U12 Bats', 'U12 Haunted', 'U12 Tombstone', 'U12 Wicked'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
+  },
+  {
+    id: 'union-fall-fest-7v7-2026',
+    series: 'union-fall-fest-7v7',
+    tournamentId: 'h2026091714171331125d32eb06c5c42',
+    name: '2026 Union Sports Fall Fest, 7v7',
+    organizer: 'Union Sports',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-11-07',
+    end: '2026-11-07',
+    venue: 'WSFS Bank Sportsplex',
+    place: 'Chester, Pa.',
+    source: UNION_FALL_FEST,
+    divisions: { 'U14 Leaves': 'u14', 'U14 Maple': 'u14', 'U14 Orchard': 'u14', 'U16 Pumpkin': 'u16' },
+    kinds: { 'U14 Leaves': 'small', 'U14 Maple': 'small', 'U14 Orchard': 'small', 'U16 Pumpkin': 'small' },
+    skipDivisions: ['U10 Acorn', 'U10 Autumn', 'U12 Cranberry', 'U12 Foliage', 'U12 Gourd', 'U12 Harvest'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
+  },
+  {
+    id: 'union-fall-fest-11v11-2026',
+    series: 'union-fall-fest-11v11',
+    tournamentId: 'h202609171418287705ae5e02d359341',
+    name: '2026 Union Sports Fall Fest, 11v11',
+    organizer: 'Union Sports',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-11-08',
+    end: '2026-11-08',
+    venue: 'WSFS Bank Sportsplex',
+    place: 'Chester, Pa.',
+    source: UNION_FALL_FEST,
+    divisions: { 'U14 Apple Cider': 'u14', 'U14 Apple Crisp': 'u14', 'U16 Pumpkin Pie': 'u16', 'U16 Pumpkin Spice': 'u16', 'U19 Caramel Apple': 'u19' },
+    skipDivisions: [],
+    notes: [],
+  },
+  {
+    id: 'hcrp-fall-classic-2026',
+    series: 'hcrp-fall-classic',
+    tournamentId: 'h202611021851276438cf113020ee543',
+    name: '2026 HCRP Fall Classic',
+    organizer: 'Howard County Recreation and Parks',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-11-14',
+    end: '2026-11-14',
+    venue: 'Cedar Lane Park',
+    place: 'Columbia, Md.',
+    source: {
+      url: HOWARD_COUNTY,
+      what: 'Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is seven a side, for clubs, and its ages)',
+      quote: '7 v 7. 25-minute games, 4 game-guarantee. … Fall Classic Club Field Hockey Tournament U14',
+    },
+    divisions: { U14: 'u14' },
+    kinds: { U14: 'small' },
+    skipDivisions: ['Adult', 'U12'],
+    notes: ['Its U-12 and adult divisions are not kept.'],
+  },
+  {
+    // U-14 to U-19 in one division each, seven a side outdoors, and eleven a side beside them for U-16 and U-19.
+    id: 'surf-sand-fall-showcase-2026',
+    series: 'surf-sand-fall-showcase',
+    tournamentId: 'h20260716124426839002451252fea4c',
+    name: '2026 Surf & Sand Fall College Showcase',
+    organizer: 'Surf & Sand Field Hockey',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-11-15',
+    end: '2026-11-15',
+    venue: 'Monmouth Regional High School',
+    place: 'Tinton Falls, N.J.',
+    source: {
+      url: 'https://www.surfandsandfieldhockey.com/copy-of-2026-fall-college-showcase',
+      what: 'Surf & Sand’s page for the showcase (its date and venue, and that it has games of seven and of eleven a side)',
+      quote: 'Date: November 15, 2026 … Format: 7 v 7 & 11 v 11',
+    },
+    divisions: { 'U-14': 'u14', 'U-16': 'u16', 'U-19': 'u19', 'U-16 (11v11)': 'u16', 'U-19 (11v11)': 'u19' },
+    kinds: { 'U-14': 'small', 'U-16': 'small', 'U-19': 'small' },
+    skipDivisions: ['U-10', 'U-12'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
+  },
+  {
+    id: 'hcrp-fall-fest-2026',
+    series: 'hcrp-fall-fest',
+    tournamentId: 'h20261109144702307b4dfcf4efa4b43',
+    name: '2026 HCRP Fall Fest',
+    organizer: 'Howard County Recreation and Parks',
+    kind: 'tournament',
+    role: 'showcase',
+    start: '2026-11-21',
+    end: '2026-11-21',
+    venue: 'Western Regional Park',
+    place: 'Cooksville, Md.',
+    source: {
+      url: HOWARD_COUNTY,
+      what: 'Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is seven a side, for clubs, and its ages)',
+      quote: '7 v 7. 25-minute games, 4 game-guarantee. … Fall Fest Club Field Hockey Tournament U14 Fall Fest Club Field Hockey Tournament U16',
+    },
+    divisions: { U14: 'u14', U16: 'u16' },
+    kinds: { U14: 'small', U16: 'small' },
+    skipDivisions: [],
+    notes: [],
+  },
+  {
+    id: 'hcrp-blizzard-bash-2026',
+    series: 'hcrp-blizzard-bash',
+    tournamentId: 'h20261123215541625c824c872a90f4c',
+    name: '2026 HCRP Blizzard Bash',
+    organizer: 'Howard County Recreation and Parks',
+    kind: 'indoor-tournament',
+    role: 'indoor',
+    start: '2026-12-05',
+    end: '2026-12-06',
+    venue: 'Meadowbrook Athletic Complex',
+    place: 'Ellicott City, Md.',
+    source: {
+      url: 'https://assets.tourneymachine.com/Tournament/h20261123215541625c824c872a90f4c/Youth-Indoor-Tournament-Rules-2026.pdf',
+      what: 'The tournament’s rules, linked from its TourneyMachine page (that it is indoor, six a side, with at most one boy on the field)',
+      quote: 'Youth Indoor Tournament Rules … Six players per team on the field at one time. Each youth age division is allowed one male player on the field at a time.',
+    },
+    divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
+    skipDivisions: ['Adult', 'U12'],
+    notes: ['Its U-12 and adult divisions are not kept.'],
+  },
+  {
+    // The first of HTC's five of the winter; each is a TourneyMachine tournament of its own.
+    id: 'htc-winter-hardcourt-2026-12-12',
+    series: 'htc-winter-hardcourt',
+    tournamentId: 'h20261208204003801829365a6048547',
+    name: '2026 HTC Winter Hardcourt Tournament I',
+    organizer: 'HTC Field Hockey',
+    kind: 'indoor-tournament',
+    role: 'indoor',
+    start: '2026-12-12',
+    end: '2026-12-13',
+    venue: 'Star Hill Family Athletic Center',
+    place: 'Tolland, Conn.',
+    source: {
+      url: 'https://www.htcfieldhockey.com/events/htc-winter-hardcourt-tournament-i-winter-2026/',
+      what: 'HTC Field Hockey’s page for the tournament (its dates, venue and ages, and that it is indoor)',
+      quote:
+        'This tournament will be an indoor hockey tournament played on a hard surface. The tournament will be held at Star Hill Family Athletic Center on December 12-13, 2026.',
+    },
+    divisions: { 'U14 Division': 'u14', 'U16 Division': 'u16', 'U19 Division': 'u19' },
+    skipDivisions: ['U12 Division', 'U8/U10 Division'],
+    notes: ['Its divisions younger than U-14 are not kept.'],
+  },
+  {
+    id: 'hcrp-winterfest-2026',
+    series: 'hcrp-winterfest',
+    tournamentId: 'h202612021928270412d462b06456c4f',
+    name: '2026 HCRP Winterfest',
+    organizer: 'Howard County Recreation and Parks',
+    kind: 'indoor-tournament',
+    role: 'indoor',
+    start: '2026-12-13',
+    end: '2026-12-13',
+    venue: 'Meadowbrook Athletic Complex',
+    place: 'Ellicott City, Md.',
+    source: {
+      url: HOWARD_COUNTY,
+      what: 'Howard County Recreation and Parks’ registration page for its 2026 tournaments (that it is indoor, for clubs, and its age groups)',
+      quote:
+        'Winterfest Indoor Club Field Hockey Tournament U14 Winterfest Indoor Club Field Hockey Tournament U16 Winterfest Indoor Club Field Hockey Tournament U19',
+    },
+    divisions: { U14: 'u14', U16: 'u16', U19: 'u19' },
+    skipDivisions: [],
+    notes: [],
+  },
+  premierSticks('2026-12-05', 'h202611042120310895d183a25032e49', 'December 5, 2026', {
+    u14: ['U14 Chilly', 'U14 Wind'],
+    u16: ['U16 Frostbite', 'U16 Icicle', 'U16 Shiver'],
+    u19: ['U19 Cold', 'U19 Frost', 'U19 Snow'],
+    younger: ['U12 Freeze', 'U12 Ice'],
+  }),
+  premierSticks('2026-12-12', 'h20261104212322944f6979dc91d2848', 'December 12, 2026', {
+    u14: ['U14 Snowflake Slush', 'U14 Sugar Cookie Milkshake'],
+    u16: ['U16 Apple Cider', 'U16 Gingerbread Latte', 'U16 Peppermint Mocha'],
+    u19: ['U19 Chai', 'U19 Eggnog', 'U19 Hot Cocoa'],
+    younger: ['U10 Frosty Float', 'U12 Cinnamon Tea', 'U12 Hot Chocolate'],
+  }),
+  campusSeries('2026-12-12', 'h202611271548571590d486db635bc40', 'December 12, 2026', { u14: ['U14'], u16: ['U16'], u19: ['U19'], younger: [] }),
+  campusSeries('2026-12-13', 'h2026112716424658847509e499fe54a', 'December 13, 2026', {
+    u14: ['U14 Division'],
+    u16: ['U16 Division'],
+    u19: ['U19 Division'],
+    younger: ['U12 Division'],
+  }),
+  nookWinter('2026-12-05', 'h20261127155929508109a176b5a374a', 'December 5, 2026', 'dec-5th', {
+    u14: ['U14'],
+    u16: ['U16 - A', 'U16 - B', 'U16 - C'],
+    u19: ['U19 - D', 'U19 - E', 'U19 - F'],
+    younger: ['U10', 'U12'],
+  }),
+  nookWinter('2026-12-06', 'h202611271601173649921d378e0d34a', 'December 6, 2026', 'dec-6th', {
+    u14: ['U14'],
+    u16: ['U16'],
+    u19: ['U19 - A', 'U19 - B'],
+    younger: ['U10', 'U12'],
+  }),
+  nookWinter('2026-12-12', 'h20261204175524270575d7a7a4da244', 'December 12, 2026', 'dec-12th', {
+    u14: ['U14 - H', 'U14 - I', 'U14 - J', 'U14 - K'],
+    u16: ['U16 - L', 'U16 - M', 'U16 - N', 'U16 - O'],
+    u19: ['U19 - P', 'U19 - Q'],
+    younger: ['U8', 'U10 - A', 'U10 - B', 'U10 - C', 'U10 - D', 'U12 - E', 'U12 - F', 'U12 - G'],
+  }),
+  nookWinter('2026-12-13', 'h20261204175724167faff5b90af0743', 'December 13, 2026', 'dec-13th', {
+    u14: ['U14'],
+    u16: ['U16 - C', 'U16 - D'],
+    u19: ['U19 - E', 'U19 - F'],
+    younger: ['U12'],
+  }),
 ];
 
 export const CLUB_EVENT_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map((e) => ({
@@ -518,11 +837,13 @@ export const CLUB_EVENT_TM_EDITIONS: readonly TmEditionConfig[] = EVENTS.map((e)
 }));
 
 /** The events as the rating reads them (src/domain/club-rating/rated-events.ts). */
-export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions }) => ({
+export const CLUB_EVENT_RATED: readonly RatedEvent[] = EVENTS.map(({ id, role, divisions, kinds, separateDivisions, topFlights }) => ({
   id,
   source: 'ranking',
   role,
   divisions,
   ...(kinds ? { kinds } : {}),
   ...(separateDivisions ? { separateDivisions } : {}),
+  ...(topFlights ? { topFlights } : {}),
+  ...(role === 'indoor' ? { noDepth: true } : {}),
 }));

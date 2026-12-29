@@ -46,6 +46,7 @@ Code and data cite this record as `DATA-SOURCES §n`. A number is never reused o
 | 1.18 | [NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings](data-sources/clubs.md#118-ncva-club-league-play--tm2signs-public-schedule-results-and-standings) | data-sources/clubs.md |
 | 1.19 | [GAME LINKS — streams and tickets that do not open their game](data-sources/scores.md#119-game-links--streams-and-tickets-that-do-not-open-their-game) | data-sources/scores.md |
 | 1.20 | [CLUB VOLLEYBALL'S RESULTS — for the club rating](data-sources/clubs.md#120-club-volleyballs-results--for-the-club-rating) | data-sources/clubs.md |
+| 1.21 | [THE CLUBS' LOGOS — the clubs' websites, directories and Instagram](data-sources/clubs.md#121-the-clubs-logos--the-clubs-websites-directories-and-instagram) | data-sources/clubs.md |
 | 2 | [Verified constants for 2026-27](data-sources/constants-and-membership.md#2-verified-constants-for-2026-27) | data-sources/constants-and-membership.md |
 | 2.1 | [The 102 teams](data-sources/constants-and-membership.md#21-the-102-teams) | data-sources/constants-and-membership.md |
 | 2.2 | [Schools that are not in the registry](data-sources/constants-and-membership.md#22-schools-that-are-not-in-the-registry) | data-sources/constants-and-membership.md |

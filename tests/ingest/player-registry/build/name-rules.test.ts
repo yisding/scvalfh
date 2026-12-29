@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { isShortName, namesCompatible } from '../../../../src/ingest/player-registry/build/name-rules';
+import { isShortFor, isShortName, namesCompatible } from '../../../../src/ingest/player-registry/build/name-rules';
 import { nameKey } from '../../../../src/domain/names/name-compare';
 
 describe('name rules', () => {
@@ -18,6 +18,14 @@ describe('name rules', () => {
     expect(isShortName('S. Lewis')).toBe(true);
     expect(isShortName('Storey Lewis')).toBe(false);
     expect(isShortName('AJ Lewis')).toBe(false);
+    for (const initials of ['A.J. Lewis', 'A. J. Lewis', 'A.J Lewis']) expect(isShortName(initials), initials).toBe(false);
+  });
+
+  it('a short name could be a full one of the same initial and last name', () => {
+    const hers = [['S. Lewis', 'Storey Lewis'], ['S.Lewis', 'Storey Lewis'], ['S. Lewis', 'Storey Ann Lewis'], ['S. Lewis-Reed', 'Storey Lewis'], ['S. Lewis', 'Storey Lewis Reed'], ['S. Lewes', 'Storey Lewis'], ['S. L', 'Storey Lewis'], ['É. Lewis', 'Eva Lewis'], ['A. Lewis', 'A.J. Lewis']];
+    const other = [['R. Lewis', 'Storey Lewis'], ['S. Reed', 'Storey Lewis'], ['S. Storey', 'Storey Lewis'], ['S. Lewis', 'S. Lewis'], ['S. Lee', 'Storey Liu']];
+    for (const [short, full] of hers) expect(isShortFor(short, full), `${short} / ${full}`).toBe(true);
+    for (const [short, full] of other) expect(isShortFor(short, full), `${short} / ${full}`).toBe(false);
   });
 
   it('namesCompatible tells a respelling from another person', () => {

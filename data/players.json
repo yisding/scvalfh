@@ -35,17 +35,17 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 246,
+    "classOfConflicts": 241,
     "clubOnly": 5294,
     "multiSeason": 1882,
     "multiSport": 240,
-    "nameOnly": 1834,
-    "observations": 37556,
-    "players": 18215,
-    "review": 108,
-    "stintConflicts": 257,
-    "stints": 21438,
-    "withCareer": 11087
+    "nameOnly": 1798,
+    "observations": 37618,
+    "players": 18231,
+    "review": 109,
+    "stintConflicts": 252,
+    "stints": 21459,
+    "withCareer": 11139
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -4639,6 +4639,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -15228,25 +15233,19 @@
       ],
       "stints": [
         {
-          "captain": false,
-          "conflicts": [
-            {
-              "field": "jersey",
-              "kept": "2",
-              "other": "11",
-              "src": "maxpreps-stats"
-            }
-          ],
+          "captain": true,
+          "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "2",
+          "jersey": "11",
           "level": "varsity",
           "name": "Mason Lagandaon",
           "observations": [
             {
               "athleteId": "ded70bcf-ba67-4903-a278-40a4942f4c13",
+              "captain": true,
               "grade": 12,
-              "jersey": "2",
+              "jersey": "11",
               "lastName": "Lagandaon",
               "name": "Mason Lagandaon",
               "positions": [
@@ -26093,44 +26092,57 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p06641adcd7",
       "identifiers": [
         {
           "careerId": "rgap8vn805tff",
-          "careerProfileId": null,
+          "careerProfileId": "85a3e16c-2d7e-49cd-ab58-b715d2183eeb",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "R. Walker III",
+      "name": "Raydell Walker III",
       "nameParts": {
-        "first": "R.",
-        "last": "III",
-        "middle": "Walker",
+        "first": "Raydell",
+        "last": "Walker III",
+        "middle": null,
         "nickname": null
       },
       "names": [
-        "R. Walker III"
+        "Raydell Walker III"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": "10",
           "level": "varsity",
-          "name": "R. Walker III",
+          "name": "Raydell Walker III",
           "observations": [
+            {
+              "athleteId": "f3e5dc7c-a425-466f-8f72-c97a35af1931",
+              "grade": 12,
+              "jersey": "10",
+              "lastName": "Walker III",
+              "name": "Raydell Walker III",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "jersey": "10",
               "name": "R. Walker III",
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "F"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -43186,7 +43198,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p09f6b8c196",
@@ -43211,7 +43223,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": "24",
           "level": "varsity",
@@ -43219,6 +43231,7 @@
           "observations": [
             {
               "athleteId": "eef74a63-aaf6-45b9-ad53-b9a6c9eb2e13",
+              "grade": 12,
               "jersey": "24",
               "lastName": "Simmons",
               "name": "Canon Simmons",
@@ -54811,6 +54824,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 10,
           "height": null,
           "jersey": "4",
@@ -76892,6 +76906,40 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
+          "jersey": "22",
+          "level": "jv",
+          "name": "Tristan Cadatal",
+          "observations": [
+            {
+              "athleteId": "03ab0a2c-d0f0-4a7e-a477-1e9ec104db00",
+              "grade": 9,
+              "jersey": "22",
+              "lastName": "Cadatal",
+              "name": "Tristan Cadatal",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33267582"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "leland"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
           "jersey": "4",
           "level": "freshman",
           "name": "Tristan Cadatal",
@@ -76908,12 +76956,6 @@
               "name": "Tristan Cadatal",
               "src": "school-freshman-roster",
               "url": "https://www.lelandathletics.com/lower/basketball-boys-freshman/roster/?selected_year=2026"
-            },
-            {
-              "classOf": 2030,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/33267582"
             }
           ],
           "positions": [],
@@ -82742,10 +82784,9 @@
       "id": "p131bcaae82",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "calebsimpson",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "8992a2h3keasc",
+          "careerProfileId": "662145f5-2482-41d4-980c-77c6ca99536f",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Caleb Simpson",
@@ -82764,10 +82805,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Caleb Simpson",
           "observations": [
+            {
+              "athleteId": "4bad93d0-07a0-495b-81bd-40b2029b8365",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Simpson",
+              "name": "Caleb Simpson",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Caleb Simpson",
@@ -87167,6 +87216,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": null,
           "height": "5'8\"",
           "jersey": "35",
@@ -87196,6 +87246,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "35",
@@ -87212,6 +87263,35 @@
             }
           ],
           "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "22",
+          "level": "freshman",
+          "name": "Brandon Sallaku",
+          "observations": [
+            {
+              "athleteId": "ddb86375-daa1-4cdd-b8ae-94ed814196d6",
+              "grade": 9,
+              "height": "5'8\"",
+              "jersey": "22",
+              "lastName": "Sallaku",
+              "name": "Brandon Sallaku",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-freshman-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "san-mateo"
@@ -112035,6 +112115,63 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p19b5cefda3",
+      "identifiers": [
+        {
+          "careerId": "hp53floqntiaa",
+          "careerProfileId": "08f2bff6-aacb-4115-91d7-e7ae773cbbba",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Travion Zinn",
+      "nameParts": {
+        "first": "Travion",
+        "last": "Zinn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Travion Zinn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "6'3\"",
+          "jersey": "23",
+          "level": "varsity",
+          "name": "Travion Zinn",
+          "observations": [
+            {
+              "athleteId": "ada567bf-7275-4eea-8bb3-445528834adc",
+              "grade": 12,
+              "height": "6'3\"",
+              "jersey": "23",
+              "lastName": "Zinn",
+              "name": "Travion Zinn",
+              "positions": [
+                "C",
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "C",
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "marshall-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -123380,20 +123517,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "serra",
-          "url": "https://www.hudl.com/profile/22613270"
-        }
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [
+        "p53d54534f6"
       ],
-      "formerIds": [],
       "id": "p1c198e2f15",
       "identifiers": [
         {
@@ -123415,39 +123543,55 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "10",
-              "kind": "hudl",
-              "other": "11",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/22613270"
-            }
-          ],
-          "gone": true,
-          "grade": 10,
-          "height": null,
-          "jersey": "34",
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'8\"",
+          "jersey": "33",
           "level": "varsity",
           "name": "Sam McReynolds",
           "observations": [
             {
-              "athleteId": "06eb7841-957a-4756-ac64-99a90305951d",
-              "grade": 10,
-              "jersey": "34",
+              "athleteId": "4e970ba1-081b-44b4-94b3-51a98b0b7ba2",
+              "grade": 11,
+              "height": "6'8\"",
+              "jersey": "33",
+              "lastName": "McReynolds",
               "name": "Sam McReynolds",
+              "positions": [
+                "F"
+              ],
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/22613270"
+            },
+            {
+              "grade": 11,
+              "height": "6'8\"",
+              "jersey": "33",
+              "lastName": "McReynolds",
+              "name": "Sam McReynolds",
+              "positions": [
+                "forward"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22613270"
             }
           ],
-          "positions": [],
+          "positions": [
+            "F"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -124678,8 +124822,12 @@
             {
               "athleteId": "c8accb99-f576-4433-8c67-e1a65c1aebc8",
               "grade": 11,
+              "jersey": "21",
               "lastName": "Gunardi",
               "name": "Samuel Gunardi",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -124688,7 +124836,9 @@
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -128077,6 +128227,55 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-cathedral"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1d483d7ea6",
+      "identifiers": [
+        {
+          "careerId": "us37dfvsrok11",
+          "careerProfileId": "ec164629-ab68-485f-b601-b0695c463eff",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Ryder Rodriguez",
+      "nameParts": {
+        "first": "Ryder",
+        "last": "Rodriguez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ryder Rodriguez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "44",
+          "level": "jv",
+          "name": "Ryder Rodriguez",
+          "observations": [
+            {
+              "athleteId": "6fe4824c-5174-4ecf-bf0c-9ffec6d97d1c",
+              "grade": 9,
+              "jersey": "44",
+              "lastName": "Rodriguez",
+              "name": "Ryder Rodriguez",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -140260,20 +140459,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "serra",
-          "url": "https://www.hudl.com/profile/19644116"
-        }
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pec00c17b89"
       ],
-      "formerIds": [],
       "id": "p2010f9c5dc",
       "identifiers": [
         {
@@ -140297,38 +140487,61 @@
           "captain": false,
           "conflicts": [
             {
-              "field": "grade",
-              "kept": "11",
-              "kind": "hudl",
-              "other": "12",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/19644116"
+              "field": "positions",
+              "kept": "G",
+              "other": "forward",
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
             }
           ],
-          "gone": true,
-          "grade": 11,
-          "height": "6'0\"",
-          "jersey": "23",
+          "grade": 12,
+          "height": "6'1\"",
+          "jersey": "0",
           "level": "varsity",
           "name": "Payton Langridge",
           "observations": [
             {
-              "athleteId": "4c320c98-1469-447f-8385-7471f06b1721",
-              "grade": 11,
-              "height": "6'0\"",
-              "jersey": "23",
+              "athleteId": "84439d76-fd67-46c9-a264-7407db0c4a0a",
+              "grade": 12,
+              "height": "6'1\"",
+              "jersey": "0",
+              "lastName": "Langridge",
               "name": "Payton Langridge",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/19644116"
+            },
+            {
+              "grade": 12,
+              "height": "6'1\"",
+              "jersey": "0",
+              "lastName": "Langridge",
+              "name": "Payton Langridge",
+              "positions": [
+                "forward"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19644116"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -140392,10 +140605,9 @@
       "id": "p20138acdeb",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "myleslagandaon",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "gokq3l8o7f7n7",
+          "careerProfileId": "3fbd35d3-40dd-4fdf-8a2a-d442a02724cb",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Myles Lagandaon",
@@ -140414,10 +140626,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Myles Lagandaon",
           "observations": [
+            {
+              "athleteId": "5567ec6e-17c9-49f9-8f34-4a5ac76d3a7b",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Lagandaon",
+              "name": "Myles Lagandaon",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Myles Lagandaon",
@@ -161994,11 +162214,6 @@
           "careerId": "1r712gdpnjb66",
           "careerProfileId": "99443e4e-069e-4d80-bf36-49dc41692409",
           "kind": "maxpreps-career"
-        },
-        {
-          "careerId": "6setl49c3detd",
-          "careerProfileId": "8a5db088-db17-4ea8-8833-eda4052bb661",
-          "kind": "maxpreps-career"
         }
       ],
       "name": "Brian Zamudio",
@@ -162016,6 +162231,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": null,
           "height": null,
           "jersey": "5",
@@ -174070,68 +174286,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p276b3d2ad9",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "blakebaldi",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "Blake Baldi",
-      "nameParts": {
-        "first": "Blake",
-        "last": "Baldi",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Blake Baldi"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "5'11\"",
-          "jersey": "2",
-          "level": "varsity",
-          "name": "Blake Baldi",
-          "observations": [
-            {
-              "grade": 12,
-              "height": "5'11\"",
-              "jersey": "2",
-              "lastName": "Baldi",
-              "name": "Blake Baldi",
-              "positions": [
-                "guard"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/19588515"
-            }
-          ],
-          "positions": [
-            "guard"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -178566,8 +178720,12 @@
             {
               "athleteId": "a53a5ccb-8912-4685-a4f1-ae9657439f9b",
               "grade": 12,
+              "jersey": "3",
               "lastName": "Stone",
               "name": "Eli Stone",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -178582,7 +178740,9 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/eli-stone/?careerid=hplb27pfpm299"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -184263,10 +184423,9 @@
       "id": "p29df15a6e4",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "christophermoreno",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "uu0jj62vctjdd",
+          "careerProfileId": "9af92c5d-6b7b-4703-992e-518400614fb9",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Christopher Moreno",
@@ -184285,10 +184444,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Christopher Moreno",
           "observations": [
+            {
+              "athleteId": "fadda251-ff34-49b0-a2c1-e7737670e8fa",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Moreno",
+              "name": "Christopher Moreno",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Christopher Moreno",
@@ -184635,6 +184802,59 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "helix"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p29f6a5428b",
+      "identifiers": [
+        {
+          "careerId": "irgc9ilql8400",
+          "careerProfileId": "9da86d22-ea38-47f2-85df-76156eb6076d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Robert Stargen III",
+      "nameParts": {
+        "first": "Robert",
+        "last": "Stargen III",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Robert Stargen III"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Robert Stargen III",
+          "observations": [
+            {
+              "athleteId": "8329c199-1f12-400d-aca2-0661d436efb9",
+              "grade": 12,
+              "lastName": "Stargen III",
+              "name": "Robert Stargen III",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "balboa-sf"
         }
       ]
     },
@@ -186929,6 +187149,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2a830e8c57",
+      "identifiers": [
+        {
+          "careerId": "qjbhgi3fd6k88",
+          "careerProfileId": "de0cae93-593b-47bd-bbf2-2e4844d130ca",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Jackson Ciraolo",
+      "nameParts": {
+        "first": "Jackson",
+        "last": "Ciraolo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jackson Ciraolo"
+      ],
+      "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "level": "jv",
+          "name": "Jackson Ciraolo",
+          "observations": [
+            {
+              "athleteId": "6a199a05-c60e-4ab3-85ad-ccdde139b2aa",
+              "captain": true,
+              "grade": 10,
+              "jersey": "24",
+              "lastName": "Ciraolo",
+              "name": "Jackson Ciraolo",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -189138,10 +189408,9 @@
       "id": "p2b1fa83eeb",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "deaconnash",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "eemf53qg8i900",
+          "careerProfileId": "3997517e-f58f-4aea-b6d6-cce365e6d6b3",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Deacon Nash",
@@ -189160,10 +189429,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Deacon Nash",
           "observations": [
+            {
+              "athleteId": "8f7f1d7e-cbed-4964-adbe-77c847d95951",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Nash",
+              "name": "Deacon Nash",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Deacon Nash",
@@ -200480,6 +200757,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "O. Ortiz",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -214647,10 +214929,9 @@
       "id": "p30c3fa629c",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "rylancruz",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "0kao6b70qo8k4",
+          "careerProfileId": "10c49b85-a062-4f59-88ac-9bc6d6fa8d55",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Rylan Cruz",
@@ -214674,6 +214955,18 @@
           "name": "Rylan Cruz",
           "observations": [
             {
+              "athleteId": "35d741eb-ab1a-45ec-85e2-d65e90a28eac",
+              "grade": 11,
+              "height": "5'10\"",
+              "jersey": "12",
+              "lastName": "Cruz",
+              "name": "Rylan Cruz",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "5'10\"",
               "jersey": "12",
@@ -214693,7 +214986,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -220442,6 +220735,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3201b4af46",
+      "identifiers": [
+        {
+          "careerId": "c00983snpk5vf",
+          "careerProfileId": "6f80833d-2f93-44b0-8152-5f4770084855",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Chance Ratliff",
+      "nameParts": {
+        "first": "Chance",
+        "last": "Ratliff",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Chance Ratliff"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "50",
+          "level": "jv",
+          "name": "Chance Ratliff",
+          "observations": [
+            {
+              "athleteId": "49f76934-0f2a-4404-af34-2e7e2e7c24bb",
+              "grade": 9,
+              "jersey": "50",
+              "lastName": "Ratliff",
+              "name": "Chance Ratliff",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -223496,6 +223838,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "union-volleyball-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p32c69426be",
+      "identifiers": [
+        {
+          "careerId": "eorj6533b8c55",
+          "careerProfileId": "c7438b5a-eec0-4f88-bb01-7c980a39c4cd",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Quincey Cadatal",
+      "nameParts": {
+        "first": "Quincey",
+        "last": "Cadatal",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Quincey Cadatal"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "level": "jv",
+          "name": "Quincey Cadatal",
+          "observations": [
+            {
+              "athleteId": "bae220d3-fa0d-4111-9841-93806f4f09eb",
+              "grade": 9,
+              "jersey": "4",
+              "lastName": "Cadatal",
+              "name": "Quincey Cadatal",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "leland"
         }
       ]
     },
@@ -241272,7 +241668,7 @@
       ],
       "stints": [
         {
-          "captain": false,
+          "captain": true,
           "conflicts": [],
           "grade": 12,
           "height": null,
@@ -241282,9 +241678,14 @@
           "observations": [
             {
               "athleteId": "b90e7c03-41a2-4852-8f7e-cd162ad0d806",
+              "captain": true,
               "grade": 12,
+              "jersey": "4",
               "lastName": "McGovern",
               "name": "Max McGovern",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -241299,7 +241700,9 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/max-mcgovern/?careerid=h03sdgqnifl55"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -254960,6 +255363,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p39fa04c587",
+      "identifiers": [
+        {
+          "careerId": "02sbgaq3tb2vf",
+          "careerProfileId": "47432deb-cf45-4391-95c1-d4f905ce4201",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Asa Turvey",
+      "nameParts": {
+        "first": "Asa",
+        "last": "Turvey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Asa Turvey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "31",
+          "level": "jv",
+          "name": "Asa Turvey",
+          "observations": [
+            {
+              "athleteId": "cdb8b220-9d20-4cd0-8731-eb057a57c6a8",
+              "grade": 9,
+              "jersey": "31",
+              "lastName": "Turvey",
+              "name": "Asa Turvey",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -257280,8 +257732,13 @@
             {
               "athleteId": "b5cd4cdf-c5a1-439d-9e85-5cb7febf468a",
               "grade": 11,
+              "jersey": "25",
               "lastName": "Chen",
               "name": "Evan Chen",
+              "positions": [
+                "G",
+                "F"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -257290,7 +257747,10 @@
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G",
+            "F"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -264920,10 +265380,9 @@
       "id": "p3c002836cb",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "jaxoncrosby",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "9v08kkus0tog0",
+          "careerProfileId": "f6f1cb80-668d-474c-a6e4-9e495aa45aac",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Jaxon Crosby",
@@ -264942,10 +265401,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Jaxon Crosby",
           "observations": [
+            {
+              "athleteId": "fb409231-fdf1-48c6-9619-60ca1628459e",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Crosby",
+              "name": "Jaxon Crosby",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Jaxon Crosby",
@@ -276456,6 +276923,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3e99ccab50",
+      "identifiers": [
+        {
+          "careerId": "p2gjv02cn9km6",
+          "careerProfileId": "8ae1cddd-5312-4df7-8f80-64d706a737cb",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Carmelo Piccolo",
+      "nameParts": {
+        "first": "Carmelo",
+        "last": "Piccolo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Carmelo Piccolo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "level": "jv",
+          "name": "Carmelo Piccolo",
+          "observations": [
+            {
+              "athleteId": "b8e4a2e2-d18a-4283-a0b6-7937880d21f3",
+              "grade": 10,
+              "jersey": "14",
+              "lastName": "Piccolo",
+              "name": "Carmelo Piccolo",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -279286,6 +279802,55 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sacred-heart-cathedral"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3f5e2570f7",
+      "identifiers": [
+        {
+          "careerId": "1r7lbqga5nndd",
+          "careerProfileId": "3a23bd7c-5a47-4f4a-ae3f-75bee3a54d8d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Val Martinez",
+      "nameParts": {
+        "first": "Val",
+        "last": "Martinez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Val Martinez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "54",
+          "level": "jv",
+          "name": "Val Martinez",
+          "observations": [
+            {
+              "athleteId": "c19dafda-5fea-402c-b915-fe99c2658a69",
+              "grade": 10,
+              "jersey": "54",
+              "lastName": "Martinez",
+              "name": "Val Martinez",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -285690,23 +286255,9 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "spelling",
-          "name": "Julez Zepeda"
-        }
-      ],
+      "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [
-        {
-          "classOf": 2030,
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "maxpreps-roster",
-          "team": "san-mateo"
-        }
-      ],
+      "classOfConflicts": [],
       "formerIds": [
         "pef9ac2238b"
       ],
@@ -285715,11 +286266,6 @@
         {
           "careerId": "050igp25felee",
           "careerProfileId": "b19c8ba3-9c3c-40b4-8f57-3feb5ec3a1ec",
-          "kind": "maxpreps-career"
-        },
-        {
-          "careerId": "pb7pdl1u55ij3",
-          "careerProfileId": "8f3a7121-600d-4bf5-8634-6eda1bfcfaf4",
           "kind": "maxpreps-career"
         }
       ],
@@ -285731,20 +286277,12 @@
         "nickname": null
       },
       "names": [
-        "Julio Zepeda",
-        "Julez Zepeda"
+        "Julio Zepeda"
       ],
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "10",
-              "other": "9",
-              "src": "maxpreps-roster"
-            }
-          ],
+          "conflicts": [],
           "grade": 10,
           "height": "5'11\"",
           "jersey": "33",
@@ -285760,14 +286298,6 @@
               "positions": [
                 "G"
               ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "athleteId": "eb72e87b-6b40-4bfe-87db-fba0db82d059",
-              "grade": 9,
-              "jersey": "33",
-              "lastName": "Zepeda",
-              "name": "Julez Zepeda",
               "src": "maxpreps-roster"
             },
             {
@@ -292186,17 +292716,16 @@
       "id": "p4229ed4147",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "dominicdrummondmurray",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "j0auidbd5qpo8",
+          "careerProfileId": "bb087957-8dfd-48f8-8018-dc24abfe030e",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Dominic Drummond Murray",
       "nameParts": {
         "first": "Dominic",
-        "last": "Murray",
-        "middle": "Drummond",
+        "last": "Drummond Murray",
+        "middle": null,
         "nickname": null
       },
       "names": [
@@ -292208,10 +292737,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Dominic Drummond Murray",
           "observations": [
+            {
+              "athleteId": "b2825190-c761-4e96-9cc3-cacaafa0c302",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Drummond Murray",
+              "name": "Dominic Drummond Murray",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Dominic Drummond Murray",
@@ -335618,20 +336155,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "serra",
-          "url": "https://www.hudl.com/profile/19592658"
-        }
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pe9be12f22a"
       ],
-      "formerIds": [],
       "id": "p4b8c80e149",
       "identifiers": [
         {
@@ -335640,53 +336168,68 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Rj Guldbech",
+      "name": "RJ Guldbech",
       "nameParts": {
-        "first": "Rj",
+        "first": "RJ",
         "last": "Guldbech",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "Rj Guldbech"
+        "RJ Guldbech"
       ],
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "11",
-              "kind": "hudl",
-              "other": "12",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/19592658"
-            }
-          ],
-          "gone": true,
-          "grade": 11,
-          "height": "5'9\"",
-          "jersey": "13",
+          "conflicts": [],
+          "grade": 12,
+          "height": "5'8\"",
+          "jersey": "3",
           "level": "varsity",
-          "name": "Rj Guldbech",
+          "name": "RJ Guldbech",
           "observations": [
             {
-              "athleteId": "a29c20bf-6894-40ce-aa4d-c71a6a132029",
-              "grade": 11,
-              "height": "5'9\"",
-              "jersey": "13",
-              "name": "Rj Guldbech",
+              "athleteId": "6ab9ef9d-bcc2-4c34-b024-04982767d6df",
+              "grade": 12,
+              "height": "5'8\"",
+              "jersey": "3",
+              "lastName": "Guldbech",
+              "name": "RJ Guldbech",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/19592658"
+            },
+            {
+              "grade": 12,
+              "height": "5'8\"",
+              "jersey": "3",
+              "lastName": "Guldbech",
+              "name": "RJ Guldbech",
+              "positions": [
+                "guard"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19592658"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -345934,7 +346477,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4e3b1cae98",
@@ -345959,15 +346502,16 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": "1",
+          "jersey": "5",
           "level": "varsity",
           "name": "Isaac Figueroa",
           "observations": [
             {
               "athleteId": "71e598ac-e414-4407-95b9-e96f6701af97",
-              "jersey": "1",
+              "grade": 12,
+              "jersey": "5",
               "lastName": "Figueroa",
               "name": "Isaac Figueroa",
               "positions": [
@@ -351293,6 +351837,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "A. Escobar",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -369509,68 +370058,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p53d54534f6",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "sammcreynolds",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "Sam McReynolds",
-      "nameParts": {
-        "first": "Sam",
-        "last": "McReynolds",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Sam McReynolds"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": "6'8\"",
-          "jersey": "33",
-          "level": "varsity",
-          "name": "Sam McReynolds",
-          "observations": [
-            {
-              "grade": 11,
-              "height": "6'8\"",
-              "jersey": "33",
-              "lastName": "McReynolds",
-              "name": "Sam McReynolds",
-              "positions": [
-                "forward"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/22613270"
-            }
-          ],
-          "positions": [
-            "forward"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -379258,10 +379745,9 @@
       "id": "p5622aaae3f",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "timostepanenkov",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "fj3o276hf49ue",
+          "careerProfileId": "33bb6336-36b6-4cd5-a198-518e98065b03",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Timo Stepanenkov",
@@ -379277,13 +379763,33 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "positions",
+              "kept": "G",
+              "other": "forward",
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            }
+          ],
           "grade": 11,
           "height": "6'3\"",
           "jersey": "5",
           "level": "varsity",
           "name": "Timo Stepanenkov",
           "observations": [
+            {
+              "athleteId": "baeb6126-d584-48bd-90f2-d17ae233bf95",
+              "grade": 11,
+              "height": "6'3\"",
+              "jersey": "5",
+              "lastName": "Stepanenkov",
+              "name": "Timo Stepanenkov",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "grade": 11,
               "height": "6'3\"",
@@ -379304,7 +379810,7 @@
             }
           ],
           "positions": [
-            "forward"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -389525,14 +390031,41 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'1\"",
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Carlos Artiga",
+          "observations": [
             {
-              "field": "jersey",
-              "kept": "32",
-              "other": "24",
+              "athleteId": "de2d6100-a645-4e3f-b6f0-e6334ba42481",
+              "grade": 11,
+              "height": "6'1\"",
+              "jersey": "24",
+              "lastName": "Artiga",
+              "name": "Carlos Artiga",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "C. Artiga",
               "src": "maxpreps-stats"
             }
           ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "oceana"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
           "grade": 11,
           "height": "6'1\"",
           "jersey": "32",
@@ -389550,11 +390083,6 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
-            },
-            {
-              "jersey": "24",
-              "name": "C. Artiga",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -394672,10 +395200,9 @@
       "id": "p5995b2b4a6",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "landonwong",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "kgtd317bsv0bb",
+          "careerProfileId": "8b5d35e5-7106-467c-8a8c-84c6e6a0cd7c",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Landon Wong",
@@ -394694,10 +395221,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Landon Wong",
           "observations": [
+            {
+              "athleteId": "5eec677a-1811-470b-8648-fb5be044841b",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Wong",
+              "name": "Landon Wong",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Landon Wong",
@@ -396915,8 +397450,12 @@
             {
               "athleteId": "e0a72685-ec88-48ad-a5fa-b80a9aab2073",
               "grade": 11,
+              "jersey": "22",
               "lastName": "Mercado",
               "name": "Dominic Mercado",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -396931,7 +397470,9 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/dominic-mercado/?careerid=sigqb62qga644"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -401256,7 +401797,7 @@
           "captain": false,
           "conflicts": [],
           "grade": 12,
-          "height": "5'8\"",
+          "height": "5'10\"",
           "jersey": "21",
           "level": "varsity",
           "name": "Eli Safine",
@@ -401264,7 +401805,7 @@
             {
               "athleteId": "42433b82-94db-49e0-b957-b8467e74dd5d",
               "grade": 12,
-              "height": "5'8\"",
+              "height": "5'10\"",
               "jersey": "21",
               "lastName": "Safine",
               "name": "Eli Safine",
@@ -413481,6 +414022,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": "5'7\"",
           "jersey": "5",
@@ -418110,6 +418652,55 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "point-loma"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5eeecfd6c4",
+      "identifiers": [
+        {
+          "careerId": "6i72vke1itq33",
+          "careerProfileId": "cfc634ab-dc9c-4b29-8644-4991b99e226f",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Royce Boyd",
+      "nameParts": {
+        "first": "Royce",
+        "last": "Boyd",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Royce Boyd"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "00",
+          "level": "jv",
+          "name": "Royce Boyd",
+          "observations": [
+            {
+              "athleteId": "4e346a42-54fa-41d1-927f-1a7c71f734a0",
+              "grade": 9,
+              "jersey": "00",
+              "lastName": "Boyd",
+              "name": "Royce Boyd",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -453386,10 +453977,9 @@
       "id": "p6723a2e131",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "kingstondeguzman",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "bqu7u57l82arb",
+          "careerProfileId": "db4c0a6d-b696-4fde-9af6-c183878b56e3",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Kingston Deguzman",
@@ -453408,10 +453998,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Kingston Deguzman",
           "observations": [
+            {
+              "athleteId": "78722d08-2262-45d5-b17b-c614929c3e2b",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Deguzman",
+              "name": "Kingston Deguzman",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Kingston Deguzman",
@@ -458840,10 +459438,9 @@
       "id": "p688146944b",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "matthewhanna",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "80kn351rcfsj3",
+          "careerProfileId": "25320322-a81d-4ed1-9249-3b21053eabee",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Matthew Hanna",
@@ -458862,10 +459459,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Matthew Hanna",
           "observations": [
+            {
+              "athleteId": "8971bdde-3764-44d9-bf7e-4af16822aa81",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Hanna",
+              "name": "Matthew Hanna",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Matthew Hanna",
@@ -475808,17 +476413,16 @@
       "id": "p6c818fee12",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "vincenttiomartinez",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "tto5thpvj9qbb",
+          "careerProfileId": "054fd12f-02ba-4bf6-ae26-089720d9a019",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Vincent Tio Martinez",
       "nameParts": {
         "first": "Vincent",
-        "last": "Martinez",
-        "middle": "Tio",
+        "last": "Tio Martinez",
+        "middle": null,
         "nickname": null
       },
       "names": [
@@ -475830,10 +476434,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Vincent Tio Martinez",
           "observations": [
+            {
+              "athleteId": "94bd7001-a88b-43c9-9614-d2f375a25bcb",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Tio Martinez",
+              "name": "Vincent Tio Martinez",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Vincent Tio Martinez",
@@ -484842,10 +485454,9 @@
       "id": "p6e5c03ed8c",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "andrewha",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "6me21s9t6cmsc",
+          "careerProfileId": "23c641bb-22f3-4925-92b0-2f6accda4366",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Andrew Ha",
@@ -484864,10 +485475,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Andrew Ha",
           "observations": [
+            {
+              "athleteId": "835409e0-ee5d-44cd-b25a-6c0e1c550d00",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Ha",
+              "name": "Andrew Ha",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Andrew Ha",
@@ -485437,10 +486056,9 @@
       "id": "p6e7fe953f9",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "georgeruiz",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "u1ks89ricl255",
+          "careerProfileId": "d59c6aa9-2462-4abb-98ef-4a8fbd46f05c",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "George Ruiz",
@@ -485459,10 +486077,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "George Ruiz",
           "observations": [
+            {
+              "athleteId": "3fc3fee1-9eee-48d5-8924-3b135fb00fef",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Ruiz",
+              "name": "George Ruiz",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "George Ruiz",
@@ -491666,6 +492292,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "norcal-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p702c4c2be6",
+      "identifiers": [
+        {
+          "careerId": "e63uepv7j98dd",
+          "careerProfileId": "bab14fb1-1d9e-4e87-a763-e8d7c6dfd1dc",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Mathias Barcelona",
+      "nameParts": {
+        "first": "Mathias",
+        "last": "Barcelona",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mathias Barcelona"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'2\"",
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Mathias Barcelona",
+          "observations": [
+            {
+              "athleteId": "7cd963ff-db5b-443e-afd1-b5a9c6a3fe03",
+              "grade": 11,
+              "height": "6'2\"",
+              "jersey": "24",
+              "lastName": "Barcelona",
+              "name": "Mathias Barcelona",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "serra"
         }
       ]
     },
@@ -502567,6 +503248,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p72b5cd0d77",
+      "identifiers": [
+        {
+          "careerId": "77vkl9ue4or44",
+          "careerProfileId": "df16b0e3-2f98-4665-9503-28f4ee422f0d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Troy Carlson",
+      "nameParts": {
+        "first": "Troy",
+        "last": "Carlson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Troy Carlson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "43",
+          "level": "jv",
+          "name": "Troy Carlson",
+          "observations": [
+            {
+              "athleteId": "5812f20c-f269-4839-ba6c-39bc5a2cd9fb",
+              "grade": 9,
+              "jersey": "43",
+              "lastName": "Carlson",
+              "name": "Troy Carlson",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -509592,6 +510322,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7437686c9c",
+      "identifiers": [
+        {
+          "careerId": "bbntg4ajqu2rb",
+          "careerProfileId": "be4c4c31-b20f-4ea3-b9fc-a7ffa6ee0b27",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Soloman Addington",
+      "nameParts": {
+        "first": "Soloman",
+        "last": "Addington",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Soloman Addington"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "level": "jv",
+          "name": "Soloman Addington",
+          "observations": [
+            {
+              "athleteId": "c4ca6aa1-86db-4a7b-bf3c-39a352140e28",
+              "grade": 10,
+              "jersey": "12",
+              "lastName": "Addington",
+              "name": "Soloman Addington",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -510716,6 +511495,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "synergyforce-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7476d812c6",
+      "identifiers": [
+        {
+          "careerId": "cbro7e7dqi2g0",
+          "careerProfileId": "bf26c82d-7d83-4011-af6d-abbff4ec0233",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Cruz Scoma",
+      "nameParts": {
+        "first": "Cruz",
+        "last": "Scoma",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cruz Scoma"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "53",
+          "level": "jv",
+          "name": "Cruz Scoma",
+          "observations": [
+            {
+              "athleteId": "f4d26ff9-6009-4edf-9fe4-8ee3e58a4311",
+              "grade": 9,
+              "jersey": "53",
+              "lastName": "Scoma",
+              "name": "Cruz Scoma",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -514686,7 +515514,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p75555e8ca0",
@@ -514711,7 +515539,7 @@
         {
           "captain": true,
           "conflicts": [],
-          "grade": 11,
+          "grade": 12,
           "height": null,
           "jersey": "13",
           "level": "jv",
@@ -514720,7 +515548,7 @@
             {
               "athleteId": "e7f0bfec-7780-4a8e-8d6a-3d48c7cc05dd",
               "captain": true,
-              "grade": 11,
+              "grade": 12,
               "jersey": "13",
               "lastName": "Duenas",
               "name": "Dayanara Duenas",
@@ -529913,10 +530741,9 @@
       "id": "p7900eb30da",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "caydencarlos",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "5fipacof2tcm6",
+          "careerProfileId": "71a0a3ed-edcf-440a-9c20-b248338e8904",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Cayden Carlos",
@@ -529940,6 +530767,18 @@
           "name": "Cayden Carlos",
           "observations": [
             {
+              "athleteId": "1c05e45f-cd59-4938-9100-3ebabf3105e5",
+              "grade": 11,
+              "height": "5'9\"",
+              "jersey": "4",
+              "lastName": "Carlos",
+              "name": "Cayden Carlos",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "5'9\"",
               "jersey": "4",
@@ -529959,7 +530798,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -543411,20 +544250,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "serra",
-          "url": "https://www.hudl.com/profile/19593787"
-        }
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "p86579d522f"
       ],
-      "formerIds": [],
       "id": "p7c4c9144be",
       "identifiers": [
         {
@@ -543446,40 +544276,67 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "11",
-              "kind": "hudl",
-              "other": "12",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/19593787"
-            }
-          ],
-          "gone": true,
-          "grade": 11,
+          "conflicts": [],
+          "grade": 12,
           "height": "6'5\"",
-          "jersey": "24",
+          "jersey": "11",
           "level": "varsity",
           "name": "Caleb Bandel",
           "observations": [
             {
-              "athleteId": "1bd4b31b-4ca1-4d33-b39b-c8b5d93504f4",
-              "grade": 11,
+              "athleteId": "31c3f2a6-828f-479c-a3f1-afb742fe57e0",
+              "grade": 12,
               "height": "6'5\"",
-              "jersey": "24",
+              "jersey": "11",
+              "lastName": "Bandel",
               "name": "Caleb Bandel",
+              "positions": [
+                "F"
+              ],
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/19593787"
+            },
+            {
+              "grade": 12,
+              "height": "6'5\"",
+              "jersey": "11",
+              "lastName": "Bandel",
+              "name": "Caleb Bandel",
+              "positions": [
+                "forward"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/football-recruiting/california/san-mateo/junipero-serra-high-school3/caleb-bandel"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/caleb_bandel"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19593787"
             }
           ],
-          "positions": [],
+          "positions": [
+            "F"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -544286,8 +545143,19 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
+      "classOf": 2029,
+      "classOfConflicts": [
+        {
+          "classOf": 2030,
+          "kind": "maxpreps",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "cindy-avitia",
+          "url": "https://www.maxpreps.com/ca/san-jose/cindy-avitia-jaguars/athletes/alonzo-siqueiros/?careerid=5vfdkl7hip455"
+        }
+      ],
       "formerIds": [],
       "id": "p7c71e67992",
       "identifiers": [
@@ -544311,7 +545179,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
+          "grade": 10,
           "height": null,
           "jersey": "32",
           "level": "varsity",
@@ -544319,7 +545187,7 @@
           "observations": [
             {
               "athleteId": "542c8a32-8253-4530-a9c1-bb4cbd457787",
-              "grade": 9,
+              "grade": 10,
               "jersey": "32",
               "lastName": "Siqueiros",
               "name": "Alonzo Siqueiros",
@@ -556442,6 +557310,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7f7213d283",
+      "identifiers": [
+        {
+          "careerId": "ogd79jgitg022",
+          "careerProfileId": "9ace4b2e-3d0e-490e-92a0-49f14b8714f3",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Marcus Aguilar",
+      "nameParts": {
+        "first": "Marcus",
+        "last": "Aguilar",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Marcus Aguilar"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "35",
+          "level": "jv",
+          "name": "Marcus Aguilar",
+          "observations": [
+            {
+              "athleteId": "ed02f64a-283d-46ba-9bb9-969d83d34deb",
+              "grade": 10,
+              "jersey": "35",
+              "lastName": "Aguilar",
+              "name": "Marcus Aguilar",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -561653,14 +562570,41 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "45",
+          "level": "varsity",
+          "name": "Abel Baston",
+          "observations": [
             {
-              "field": "jersey",
-              "kept": "3",
-              "other": "45",
+              "athleteId": "8ac5fa81-aa78-49ac-ab43-42c847ce3319",
+              "grade": 9,
+              "height": "5'5\"",
+              "jersey": "45",
+              "lastName": "Baston",
+              "name": "Abel Baston",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "45",
+              "name": "A. Baston",
               "src": "maxpreps-stats"
             }
           ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "oceana"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
           "grade": 9,
           "height": "5'5\"",
           "jersey": "3",
@@ -561678,11 +562622,6 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
-            },
-            {
-              "jersey": "45",
-              "name": "A. Baston",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -562943,10 +563882,9 @@
       "id": "p80de819706",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "jacobgaddi",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "ij2ja4kc6diff",
+          "careerProfileId": "9a1406c8-d628-40f6-bfad-1e26abf4be69",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Jacob Gaddi",
@@ -562965,10 +563903,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Jacob Gaddi",
           "observations": [
+            {
+              "athleteId": "52e16865-4ab4-4e3c-adab-0edff9a4d4b1",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Gaddi",
+              "name": "Jacob Gaddi",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Jacob Gaddi",
@@ -568208,6 +569154,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p823949b028",
+      "identifiers": [
+        {
+          "careerId": "a4col4r2ib8cc",
+          "careerProfileId": "bc7e416b-6ae1-44ed-889c-8551e989428f",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Billy Grant",
+      "nameParts": {
+        "first": "Billy",
+        "last": "Grant",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Billy Grant"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "52",
+          "level": "jv",
+          "name": "Billy Grant",
+          "observations": [
+            {
+              "athleteId": "3a6606a1-97cf-4567-8d62-347b8cb79a67",
+              "grade": 9,
+              "jersey": "52",
+              "lastName": "Grant",
+              "name": "Billy Grant",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -569101,7 +570096,7 @@
           "conflicts": [],
           "grade": 10,
           "height": "6'2\"",
-          "jersey": "23",
+          "jersey": "3",
           "level": "varsity",
           "name": "Kashyap Vangala",
           "observations": [
@@ -569109,7 +570104,7 @@
               "athleteId": "58b99628-a25b-45b1-9040-d9391b4c84b5",
               "grade": 10,
               "height": "6'2\"",
-              "jersey": "23",
+              "jersey": "3",
               "lastName": "Vangala",
               "name": "Kashyap Vangala",
               "positions": [
@@ -570814,10 +571809,9 @@
       "id": "p82e9ddb978",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "olivermaino",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "ia9iirq1587l5",
+          "careerProfileId": "deeafb70-c655-466e-bf4e-7d747f6ce615",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Oliver Maino",
@@ -570836,10 +571830,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Oliver Maino",
           "observations": [
+            {
+              "athleteId": "c765b71d-0293-498e-8779-a620010d5e1c",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Maino",
+              "name": "Oliver Maino",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Oliver Maino",
@@ -578963,9 +579965,11 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p276b3d2ad9"
+      ],
       "id": "p84c5be72c8",
       "identifiers": [
         {
@@ -578988,22 +579992,46 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
-          "grade": null,
-          "height": "5'9\"",
-          "jersey": "5",
+          "grade": 12,
+          "height": "5'11\"",
+          "jersey": "2",
           "level": "varsity",
           "name": "Blake Baldi",
           "observations": [
             {
-              "athleteId": "a8080c85-5f55-48b2-a07f-3b1109649aed",
-              "height": "5'9\"",
-              "jersey": "5",
+              "athleteId": "aa315200-5316-4818-8b0a-87f767863c54",
+              "grade": 12,
+              "height": "5'11\"",
+              "jersey": "2",
+              "lastName": "Baldi",
               "name": "Blake Baldi",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 12,
+              "height": "5'11\"",
+              "jersey": "2",
+              "lastName": "Baldi",
+              "name": "Blake Baldi",
+              "positions": [
+                "guard"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19588515"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -584684,6 +585712,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p85bc1137e6",
+      "identifiers": [
+        {
+          "careerId": "v74om8qp6gitd",
+          "careerProfileId": "3860b479-46f3-41f8-b448-6e87befb4b17",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Elijah Wong",
+      "nameParts": {
+        "first": "Elijah",
+        "last": "Wong",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elijah Wong"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "2",
+          "level": "jv",
+          "name": "Elijah Wong",
+          "observations": [
+            {
+              "athleteId": "5f6d2910-44b9-45fd-bc62-1dcab1786bbc",
+              "grade": 9,
+              "height": "5'6\"",
+              "jersey": "2",
+              "lastName": "Wong",
+              "name": "Elijah Wong",
+              "positions": [
+                "PG"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "PG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -588378,80 +589461,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "edison"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p86579d522f",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "calebbandel",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "Caleb Bandel",
-      "nameParts": {
-        "first": "Caleb",
-        "last": "Bandel",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Caleb Bandel"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "6'5\"",
-          "jersey": "11",
-          "level": "varsity",
-          "name": "Caleb Bandel",
-          "observations": [
-            {
-              "grade": 12,
-              "height": "6'5\"",
-              "jersey": "11",
-              "lastName": "Bandel",
-              "name": "Caleb Bandel",
-              "positions": [
-                "forward"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2027,
-              "kind": "ncsa",
-              "src": "profile",
-              "url": "https://www.ncsasports.org/football-recruiting/california/san-mateo/junipero-serra-high-school3/caleb-bandel"
-            },
-            {
-              "classOf": 2027,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/caleb_bandel"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/19593787"
-            }
-          ],
-          "positions": [
-            "forward"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
         }
       ]
     },
@@ -596809,9 +597818,10 @@
       "id": "p884c970ff4",
       "identifiers": [
         {
-          "careerId": "u4fk7qekuvv00",
-          "careerProfileId": "5b765d5e-badc-4381-a870-ca029506871d",
-          "kind": "maxpreps-career"
+          "kind": "name",
+          "name": "jahmirdickson",
+          "sport": "basketball",
+          "team": "riordan"
         }
       ],
       "name": "Jahmir Dickson",
@@ -599835,68 +600845,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "pescadero"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p88f8349a42",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "tillmanlangridge",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "Tillman Langridge",
-      "nameParts": {
-        "first": "Tillman",
-        "last": "Langridge",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Tillman Langridge"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "6'1\"",
-          "jersey": "1",
-          "level": "varsity",
-          "name": "Tillman Langridge",
-          "observations": [
-            {
-              "grade": 12,
-              "height": "6'1\"",
-              "jersey": "1",
-              "lastName": "Langridge",
-              "name": "Tillman Langridge",
-              "positions": [
-                "forward"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/28841374"
-            }
-          ],
-          "positions": [
-            "forward"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
         }
       ]
     },
@@ -653150,8 +654098,12 @@
             {
               "athleteId": "0247311c-442e-4936-8e92-95cd111e9143",
               "grade": 10,
+              "jersey": "20",
               "lastName": "Benefield",
               "name": "Jaden Benefield",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -653160,7 +654112,9 @@
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -656933,10 +657887,9 @@
       "id": "p95ecaacffe",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "tobiasphan",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "k276ird60j4o8",
+          "careerProfileId": "ab3538b5-f40d-4f00-9356-e98fda964e79",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Tobias Phan",
@@ -656955,10 +657908,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Tobias Phan",
           "observations": [
+            {
+              "athleteId": "ef441ca4-faf1-47d6-8ea8-e238690061aa",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Phan",
+              "name": "Tobias Phan",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Tobias Phan",
@@ -657324,8 +658285,12 @@
             {
               "athleteId": "bf392b7b-a983-42a0-8c90-e7819abbe72b",
               "grade": 11,
+              "jersey": "15",
               "lastName": "McGovern",
               "name": "Jack McGovern",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -657340,7 +658305,9 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/jack-mcgovern/?careerid=0cmqb2vnu0lbb"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -660831,10 +661798,9 @@
       "id": "p974f2b2d1e",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "alexandergee",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "rnmatjf2u6u55",
+          "careerProfileId": "c57330b7-8f4a-4c6d-9fcd-5afe4b21f8a9",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Alexander Gee",
@@ -660853,10 +661819,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Alexander Gee",
           "observations": [
+            {
+              "athleteId": "26b5e9fd-53d3-459d-a1c6-5e13c8b30d9b",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Gee",
+              "name": "Alexander Gee",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Alexander Gee",
@@ -661502,10 +662476,9 @@
       "id": "p9777c0029d",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "roysimpson",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "fj42qfulh4mm6",
+          "careerProfileId": "79529786-063a-44ee-b62d-f8d58c13a8a5",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Roy Simpson",
@@ -661529,6 +662502,18 @@
           "name": "Roy Simpson",
           "observations": [
             {
+              "athleteId": "ff94fd9c-28a4-4abd-ae05-23aa48f274eb",
+              "grade": 11,
+              "height": "6'3\"",
+              "jersey": "34",
+              "lastName": "Simpson",
+              "name": "Roy Simpson",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "6'3\"",
               "jersey": "34",
@@ -661548,7 +662533,7 @@
             }
           ],
           "positions": [
-            "forward"
+            "F"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -674019,10 +675004,9 @@
       "id": "p9a82cdef5f",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "aidenkwan",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "li5brj23258o8",
+          "careerProfileId": "9f8b121b-0b27-482c-858a-292c48539193",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Aiden Kwan",
@@ -674046,6 +675030,18 @@
           "name": "Aiden Kwan",
           "observations": [
             {
+              "athleteId": "a69ced55-02ae-41d6-9ab4-fef0dbcf1190",
+              "grade": 11,
+              "height": "6'0\"",
+              "jersey": "22",
+              "lastName": "Kwan",
+              "name": "Aiden Kwan",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "6'0\"",
               "jersey": "22",
@@ -674065,7 +675061,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -686986,6 +687982,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "3",
@@ -701501,14 +702498,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "32",
+          "jersey": "34",
           "level": "varsity",
           "name": "Ceaser Ortega",
           "observations": [
             {
               "athleteId": "22aa6c0b-7117-4149-8bba-1c1e5652e25f",
               "grade": 10,
-              "jersey": "32",
+              "jersey": "34",
               "lastName": "Ortega",
               "name": "Ceaser Ortega",
               "positions": [
@@ -712299,6 +713296,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa3cc231844",
+      "identifiers": [
+        {
+          "careerId": "1t23i4rnrs100",
+          "careerProfileId": "1cf27062-1b48-446a-850e-cb8f189c3afa",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Finn O'Brien",
+      "nameParts": {
+        "first": "Finn",
+        "last": "O'Brien",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Finn O'Brien"
+      ],
+      "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "jv",
+          "name": "Finn O'Brien",
+          "observations": [
+            {
+              "athleteId": "f37881f8-4ae8-4ffa-9f43-892c01503ad2",
+              "captain": true,
+              "grade": 10,
+              "jersey": "10",
+              "lastName": "O'Brien",
+              "name": "Finn O'Brien",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -716223,6 +717270,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "north-valley-baptist"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa4d65762d9",
+      "identifiers": [
+        {
+          "careerId": "onl0fa7cooh33",
+          "careerProfileId": "b6507a88-64d9-460e-9c39-58a51a2904f3",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Ryder Cromwell",
+      "nameParts": {
+        "first": "Ryder",
+        "last": "Cromwell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ryder Cromwell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "40",
+          "level": "jv",
+          "name": "Ryder Cromwell",
+          "observations": [
+            {
+              "athleteId": "5a553bd7-a989-4434-a0b1-065c8f59e6b2",
+              "grade": 9,
+              "jersey": "40",
+              "lastName": "Cromwell",
+              "name": "Ryder Cromwell",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -742459,6 +743555,7 @@
               "url": "https://www.hudl.com/profile/31025894"
             }
           ],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "15",
@@ -757832,10 +758929,9 @@
       "id": "paea681cc54",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "mckinleypointer",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "4vgpq9glhngee",
+          "careerProfileId": "3494c1a4-202c-459a-8295-ba0a54ac89d8",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "McKinley Pointer",
@@ -757854,10 +758950,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "McKinley Pointer",
           "observations": [
+            {
+              "athleteId": "96cc68b7-8fc8-41d3-9e63-0676c45881a2",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Pointer",
+              "name": "McKinley Pointer",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "McKinley Pointer",
@@ -758103,10 +759207,9 @@
       "id": "paeab2bc014",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "nathanmiller",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "b2a84amc79n66",
+          "careerProfileId": "6bdbe505-0773-425f-8080-4b55d622b971",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Nathan Miller",
@@ -758130,6 +759233,18 @@
           "name": "Nathan Miller",
           "observations": [
             {
+              "athleteId": "11d204a8-80e7-49c8-ac6a-3307795faaee",
+              "grade": 11,
+              "height": "5'9\"",
+              "jersey": "14",
+              "lastName": "Miller",
+              "name": "Nathan Miller",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "5'9\"",
               "jersey": "14",
@@ -758149,7 +759264,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -775707,10 +776822,15 @@
               "grade": 12,
               "lastName": "Mitchell",
               "name": "Keion Mitchell",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -783799,17 +784919,21 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Luke de Guzman"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb4f45bc898",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "lukedeguzman",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "ivgvjnh1vn2m6",
+          "careerProfileId": "328f7b8a-3508-422d-a08e-26ae92e84c72",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Luke De Guzman",
@@ -783820,7 +784944,8 @@
         "nickname": null
       },
       "names": [
-        "Luke De Guzman"
+        "Luke De Guzman",
+        "Luke de Guzman"
       ],
       "stints": [
         {
@@ -783830,8 +784955,20 @@
           "height": "6'0\"",
           "jersey": "10",
           "level": "varsity",
-          "name": "Luke De Guzman",
+          "name": "Luke de Guzman",
           "observations": [
+            {
+              "athleteId": "2d309b14-8f77-49e5-aeff-a6642fe4ebe3",
+              "grade": 11,
+              "height": "6'0\"",
+              "jersey": "10",
+              "lastName": "de Guzman",
+              "name": "Luke de Guzman",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "grade": 11,
               "height": "6'0\"",
@@ -783852,7 +784989,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -785297,6 +786434,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb5407b417a",
+      "identifiers": [
+        {
+          "careerId": "g5codl9sse5ee",
+          "careerProfileId": "f2f77657-0c95-468c-a2d6-30c1904f6d53",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Adam Hrizi",
+      "nameParts": {
+        "first": "Adam",
+        "last": "Hrizi",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Adam Hrizi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Adam Hrizi",
+          "observations": [
+            {
+              "athleteId": "6207c7f1-8d9b-41f5-9730-8e556df63c52",
+              "grade": 11,
+              "lastName": "Hrizi",
+              "name": "Adam Hrizi",
+              "positions": [
+                "C",
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "C",
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "balboa-sf"
         }
       ]
     },
@@ -819533,44 +820725,57 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pbdac8757be",
       "identifiers": [
         {
           "careerId": "jvm9n1684iag0",
-          "careerProfileId": null,
+          "careerProfileId": "69f9ab20-04d0-4b4e-9b4b-955396aab70b",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "A. Fletcher",
+      "name": "Anthony Fletcher",
       "nameParts": {
-        "first": "A.",
+        "first": "Anthony",
         "last": "Fletcher",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "A. Fletcher"
+        "Anthony Fletcher"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": "32",
           "level": "varsity",
-          "name": "A. Fletcher",
+          "name": "Anthony Fletcher",
           "observations": [
+            {
+              "athleteId": "d12ccecb-f130-40f6-b832-253a553e0879",
+              "grade": 12,
+              "jersey": "32",
+              "lastName": "Fletcher",
+              "name": "Anthony Fletcher",
+              "positions": [
+                "C"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "jersey": "32",
               "name": "A. Fletcher",
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "C"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -819742,10 +820947,9 @@
       "id": "pbdbdfef6e3",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "romanbarrozo",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "qr5agiov27n99",
+          "careerProfileId": "222fdd80-8544-439a-b39e-43e427baf982",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Roman Barrozo",
@@ -819764,10 +820968,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Roman Barrozo",
           "observations": [
+            {
+              "athleteId": "62466b46-da79-434d-9aa1-e090201114c4",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Barrozo",
+              "name": "Roman Barrozo",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Roman Barrozo",
@@ -823849,8 +825061,12 @@
             {
               "athleteId": "4365c96d-0732-4e47-a0b4-f34de87b1a94",
               "grade": 11,
+              "jersey": "12",
               "lastName": "McCannon",
               "name": "Marcos McCannon",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -823865,7 +825081,9 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/marcos-mccannon/?careerid=9d1v1e528lntd"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -845131,10 +846349,9 @@
       "id": "pc3897dbac7",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "amarihill",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "oijnvijo07bsc",
+          "careerProfileId": "47aedfb3-1bb3-4e23-aaba-cb041517bbfa",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Amari Hill",
@@ -845150,13 +846367,33 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'11\"",
+              "other": "5'10\"",
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            }
+          ],
           "grade": 10,
-          "height": "5'10\"",
+          "height": "5'11\"",
           "jersey": "13",
           "level": "varsity",
           "name": "Amari Hill",
           "observations": [
+            {
+              "athleteId": "029d8b32-02c2-44ca-91b3-453dabff19c8",
+              "grade": 10,
+              "height": "5'11\"",
+              "jersey": "13",
+              "lastName": "Hill",
+              "name": "Amari Hill",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "grade": 10,
               "height": "5'10\"",
@@ -845177,7 +846414,7 @@
             }
           ],
           "positions": [
-            "guard"
+            "G"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -854083,6 +855320,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 10,
           "height": null,
           "jersey": "0",
@@ -854350,14 +855588,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "14",
+          "jersey": "4",
           "level": "varsity",
           "name": "Joselyn Lopez",
           "observations": [
             {
               "athleteId": "10f3ffc7-933b-4d5c-93e5-f236f6f8862f",
               "grade": 10,
-              "jersey": "14",
+              "jersey": "4",
               "lastName": "Lopez",
               "name": "Joselyn Lopez",
               "positions": [
@@ -855616,6 +856854,56 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "absolute-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc6439e2cec",
+      "identifiers": [
+        {
+          "careerId": "357lcsh985j55",
+          "careerProfileId": "832fa273-564f-4a11-b132-28e1b2edf5ef",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Charlie Turner",
+      "nameParts": {
+        "first": "Charlie",
+        "last": "Turner",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlie Turner"
+      ],
+      "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "level": "jv",
+          "name": "Charlie Turner",
+          "observations": [
+            {
+              "athleteId": "24c91cde-10fe-48f3-b7ad-78b186cdc60b",
+              "captain": true,
+              "grade": 10,
+              "jersey": "23",
+              "lastName": "Turner",
+              "name": "Charlie Turner",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -879248,8 +880536,12 @@
             {
               "athleteId": "1c70aa19-8500-4d9a-a88b-6029efa2a4e5",
               "grade": 12,
+              "jersey": "14",
               "lastName": "Berry",
               "name": "Massai Berry",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -879258,7 +880550,9 @@
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -881523,10 +882817,9 @@
       "id": "pcccf1c5025",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "aidenchoi",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "u4fk7qekuvv00",
+          "careerProfileId": "5b765d5e-badc-4381-a870-ca029506871d",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Aiden Choi",
@@ -881545,10 +882838,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "A's",
           "level": "freshman",
           "name": "Aiden Choi",
           "observations": [
+            {
+              "athleteId": "8d1ae062-b2c1-4468-a8d0-5e704485f269",
+              "grade": 9,
+              "jersey": "A's",
+              "lastName": "Choi",
+              "name": "Aiden Choi",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Aiden Choi",
@@ -893478,10 +894779,9 @@
       "id": "pcfa5eaffe6",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "maximohaas",
-          "sport": "basketball",
-          "team": "serra"
+          "careerId": "6oeuevurstcee",
+          "careerProfileId": "40910f8a-bff0-4d5e-b6d6-d6178a3ed607",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Maximo Haas",
@@ -893505,6 +894805,18 @@
           "name": "Maximo Haas",
           "observations": [
             {
+              "athleteId": "ac1f7eb9-902d-4234-9684-70419d9fb4dc",
+              "grade": 11,
+              "height": "6'6\"",
+              "jersey": "23",
+              "lastName": "Haas",
+              "name": "Maximo Haas",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
               "grade": 11,
               "height": "6'6\"",
               "jersey": "23",
@@ -893524,7 +894836,7 @@
             }
           ],
           "positions": [
-            "forward"
+            "F"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -893963,10 +895275,9 @@
       "id": "pcfc6538578",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "keonijamesbenitez",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "lb21ocl7vmlg0",
+          "careerProfileId": "61a18fe0-4c84-4a63-af04-96c219eb8c1b",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Keoni James Benitez",
@@ -893985,10 +895296,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Keoni James Benitez",
           "observations": [
+            {
+              "athleteId": "55060214-5234-41a6-b247-794c8c2459c6",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Benitez",
+              "name": "Keoni James Benitez",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Keoni James Benitez",
@@ -947468,6 +948787,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "15",
@@ -947484,11 +948804,6 @@
                 "G"
               ],
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "15",
-              "name": "C. Zhou",
-              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -1002263,68 +1003578,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pe9be12f22a",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "rjguldbech",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "RJ Guldbech",
-      "nameParts": {
-        "first": "RJ",
-        "last": "Guldbech",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "RJ Guldbech"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "5'8\"",
-          "jersey": "3",
-          "level": "varsity",
-          "name": "RJ Guldbech",
-          "observations": [
-            {
-              "grade": 12,
-              "height": "5'8\"",
-              "jersey": "3",
-              "lastName": "Guldbech",
-              "name": "RJ Guldbech",
-              "positions": [
-                "guard"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/19592658"
-            }
-          ],
-          "positions": [
-            "guard"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1013019,68 +1014272,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "norcal-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pec00c17b89",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "paytonlangridge",
-          "sport": "basketball",
-          "team": "serra"
-        }
-      ],
-      "name": "Payton Langridge",
-      "nameParts": {
-        "first": "Payton",
-        "last": "Langridge",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Payton Langridge"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "6'1\"",
-          "jersey": "0",
-          "level": "varsity",
-          "name": "Payton Langridge",
-          "observations": [
-            {
-              "grade": 12,
-              "height": "6'1\"",
-              "jersey": "0",
-              "lastName": "Langridge",
-              "name": "Payton Langridge",
-              "positions": [
-                "forward"
-              ],
-              "src": "school-roster",
-              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/19644116"
-            }
-          ],
-          "positions": [
-            "forward"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "serra"
         }
       ]
     },
@@ -1035319,8 +1036510,13 @@
             {
               "athleteId": "e1dace27-ffe1-4d61-8f0f-2aedae7be8a8",
               "grade": 10,
+              "jersey": "2",
               "lastName": "Sanders",
               "name": "Sterling Sanders",
+              "positions": [
+                "G",
+                "F"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -1035335,7 +1036531,10 @@
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/sterling-sanders/?careerid=vgl7ortnkscff"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G",
+            "F"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -1035418,6 +1036617,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "12",
@@ -1035434,6 +1036634,35 @@
             }
           ],
           "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'9\"",
+          "jersey": "0",
+          "level": "freshman",
+          "name": "Jonathan Colio Real",
+          "observations": [
+            {
+              "athleteId": "dfa54026-c4f1-48f2-8dbc-43d27467cef8",
+              "grade": 9,
+              "height": "5'9\"",
+              "jersey": "0",
+              "lastName": "Colio Real",
+              "name": "Jonathan Colio Real",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-freshman-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "san-mateo"
@@ -1037071,6 +1038300,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 9,
           "height": null,
           "jersey": "35",
@@ -1047747,20 +1048977,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "serra",
-          "url": "https://www.hudl.com/profile/28841374"
-        }
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "p88f8349a42"
       ],
-      "formerIds": [],
       "id": "pf47f4555e1",
       "identifiers": [
         {
@@ -1047784,37 +1049005,61 @@
           "captain": false,
           "conflicts": [
             {
-              "field": "grade",
-              "kept": "11",
-              "kind": "hudl",
-              "other": "12",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/28841374"
+              "field": "positions",
+              "kept": "G",
+              "other": "forward",
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
             }
           ],
-          "gone": true,
-          "grade": 11,
-          "height": null,
-          "jersey": "10",
+          "grade": 12,
+          "height": "6'1\"",
+          "jersey": "1",
           "level": "varsity",
           "name": "Tillman Langridge",
           "observations": [
             {
-              "athleteId": "4aeeae1a-4a76-4106-ab94-b3a19b08aa90",
-              "grade": 11,
-              "jersey": "10",
+              "athleteId": "c8dd9f14-bcef-4136-b33b-238802540132",
+              "grade": 12,
+              "height": "6'1\"",
+              "jersey": "1",
+              "lastName": "Langridge",
               "name": "Tillman Langridge",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/28841374"
+            },
+            {
+              "grade": 12,
+              "height": "6'1\"",
+              "jersey": "1",
+              "lastName": "Langridge",
+              "name": "Tillman Langridge",
+              "positions": [
+                "forward"
+              ],
+              "src": "school-roster",
+              "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28841374"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
@@ -1049952,10 +1051197,9 @@
       "id": "pf4f10625f6",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "abdullahalbasiri",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "akjq0memn1kbb",
+          "careerProfileId": "e05553bd-b216-4b27-9e6e-c1fa1af03f58",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Abdullah Albasiri",
@@ -1049974,10 +1051218,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Abdullah Albasiri",
           "observations": [
+            {
+              "athleteId": "1d528e9b-c98d-4da9-b742-a79d86c31653",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Albasiri",
+              "name": "Abdullah Albasiri",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Abdullah Albasiri",
@@ -1055919,6 +1057171,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "live-oak"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf68d7cd5f9",
+      "identifiers": [
+        {
+          "careerId": "fjgae3h4qdmn7",
+          "careerProfileId": "fc50ee2f-eaf3-48ab-996a-afc77eb40562",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Cooper Stevens",
+      "nameParts": {
+        "first": "Cooper",
+        "last": "Stevens",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cooper Stevens"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "45",
+          "level": "jv",
+          "name": "Cooper Stevens",
+          "observations": [
+            {
+              "athleteId": "d82a686a-cba8-4f4d-8bad-bdbb1412be0f",
+              "grade": 9,
+              "jersey": "45",
+              "lastName": "Stevens",
+              "name": "Cooper Stevens",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-lorenzo-valley"
         }
       ]
     },
@@ -1068455,6 +1069756,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "2",
+              "name": "O. Osburn",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -1072803,8 +1074109,12 @@
             {
               "athleteId": "5f6d8ebf-2f1e-4085-abb7-02a697106163",
               "grade": 11,
+              "jersey": "30",
               "lastName": "Galimba",
               "name": "Rodrigo Galimba",
+              "positions": [
+                "G"
+              ],
               "src": "maxpreps-roster"
             },
             {
@@ -1072813,7 +1074123,9 @@
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "balboa-sf"
@@ -1078661,10 +1079973,9 @@
       "id": "pfb81d096b4",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "kierananthonydulceasis",
-          "sport": "basketball",
-          "team": "riordan"
+          "careerId": "u6lpt3sh316i2",
+          "careerProfileId": "3409191d-cb37-4187-a120-e92df408e1fe",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Kieran Anthony Dulce-Asis",
@@ -1078683,10 +1079994,18 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "B's",
           "level": "freshman",
           "name": "Kieran Anthony Dulce-Asis",
           "observations": [
+            {
+              "athleteId": "f13e0c56-2460-4eba-a252-ac6d229219dd",
+              "grade": 9,
+              "jersey": "B's",
+              "lastName": "Dulce-Asis",
+              "name": "Kieran Anthony Dulce-Asis",
+              "src": "maxpreps-freshman-roster"
+            },
             {
               "grade": 9,
               "name": "Kieran Anthony Dulce-Asis",
@@ -1095973,13 +1097292,15 @@
     {
       "kind": "career-two-names",
       "names": [
+        "Aiden Choi",
         "Jahmir Dickson",
         "Malik Key",
         "Marcel Banks",
         "Talor Travis"
       ],
-      "note": "MaxPreps career u4fk7qekuvv00 is listed as Jahmir Dickson (26-27) and as Malik Key (26-27) and as Marcel Banks (26-27) and as Talor Travis (26-27), names that share nothing: read as 4 players, and the career id stays with Jahmir Dickson. A coach who retypes a name over last year's row leaves this behind.",
+      "note": "MaxPreps career u4fk7qekuvv00 is listed as Aiden Choi (26-27) and as Jahmir Dickson (26-27) and as Malik Key (26-27) and as Marcel Banks (26-27) and as Talor Travis (26-27), names that share nothing: read as 5 players, and the career id stays with Aiden Choi. A coach who retypes a name over last year's row leaves this behind.",
       "players": [
+        "pcccf1c5025",
         "p884c970ff4",
         "p40274fab26",
         "pdbd4a5016b",
@@ -1096413,6 +1097734,40 @@
       ],
       "sport": "volleyball",
       "team": "westmoor"
+    },
+    {
+      "kind": "possible-match",
+      "names": [
+        "Quincy Cadatal",
+        "Quincey Cadatal"
+      ],
+      "note": "\"Quincy Cadatal\" (26-27) and \"Quincey Cadatal\" (26-27) may be one player of this team; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
+      "players": [
+        "pa30553f268",
+        "p32c69426be"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "basketball",
+      "team": "leland"
+    },
+    {
+      "kind": "possible-match",
+      "names": [
+        "Mathias Barcelona",
+        "Matias Barcelona"
+      ],
+      "note": "\"Mathias Barcelona\" (26-27) and \"Matias Barcelona\" (26-27) may be one player of this team; both wear #24: not joined. If they are one, say so in data/player-identity.json sameAs.",
+      "players": [
+        "p702c4c2be6",
+        "p17a01ab33d"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "basketball",
+      "team": "serra"
     },
     {
       "kind": "possible-match",
@@ -1097158,22 +1098513,6 @@
       ],
       "sport": "soccer",
       "team": "lincoln-sf"
-    },
-    {
-      "kind": "same-name-two-careers",
-      "names": [
-        "Darsy Morales"
-      ],
-      "note": "MaxPreps careers 0q7jd2o2eq933 and q2gd4e5qetfdd are listed under one name on this team, but their class years are 2 apart: kept as two players.",
-      "players": [
-        "p0cb777e666",
-        "p123ef3267b"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "seaside"
     },
     {
       "kind": "same-name-two-careers",

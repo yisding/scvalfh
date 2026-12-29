@@ -10,7 +10,7 @@ import type { TeamSlug } from '../../../../model/ids';
 import type { Team } from '../../../../model/team';
 import type { MissingOfficialResult } from '../../../../store/season/standings';
 
-/** One past official fixture with no counted result, or one postponed (never counted as missing). */
+/** One official league game dated before today with no counted result, or one postponed (never counted as missing). */
 export interface MissingRowView {
   key: string;
   dateKey: string;
@@ -33,7 +33,7 @@ export interface MissingRowView {
 /** The intro of the missing-results list, by whether the league has a schedule document, and by its classification. */
 export function missingIntroText(league: LeagueConfig, official: DivisionConfig['official'], label: string): string {
   if (official.mode !== 'none') {
-    return `On ${league.name}’s official schedule for a date that has passed, with no counted result yet:`;
+    return `Games on ${league.name}’s official schedule, dated before today, with no counted result yet:`;
   }
   return league.rules.classification === 'membership'
     ? `Games between two ${label} teams on MaxPreps’ schedules, dated before today, with no counted result yet:`

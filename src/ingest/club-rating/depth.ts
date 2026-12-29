@@ -2,6 +2,7 @@
  * A club's depth (§60, §64.2, §66). Its championship side is the best of its teams, so it is expected above the club's
  * average team by `depthSpread` × the expected largest of k standard normal draws, k being the depth: the teams the club
  * fielded at its two deepest events of the age group that season, averaged. A club seen with one team at a time has none.
+ * An indoor event a club or a company runs is no showing (RatedEvent.noDepth, §81.2).
  */
 
 import type { RatingParams } from './params';

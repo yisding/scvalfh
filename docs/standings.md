@@ -28,7 +28,8 @@ each changes results:
 
 Some leagues publish no points rule and no table. The EAL uses points only to name its champion, and Southern
 California's leagues publish nothing we could find. The site still orders their tables, by its own 3-1-0 points, and says so
-on the page (`orderScope`).
+on the page (`orderScope`). The basketball and volleyball independents are in no league to publish a rule: the site orders
+them by the share of games won, and says that instead.
 
 A shared place uses competition ranking: two teams sharing 3rd are both 3rd, and the next is 5th. A team with no results
 is listed last, unranked. A tie at the top becomes "co-champions" only when the league's regular season is over.
@@ -44,7 +45,8 @@ or sport, and a postseason game never does. How a league game is recognized is a
 | `contest-type` | MaxPreps marks it a league game | SCVAL field hockey (the official schedule corroborates it), the EAL |
 | `membership` | both teams are in the division and it falls inside league play | every other league, where there is no schedule we can read |
 
-An official league game with no result is listed under the table as missing. It is never counted, and never shown as 0-0.
+An official league game with no result is listed under the table as missing once the day it is set for has passed (a moved
+game's new day, not the schedule's). It is never counted, and never shown as 0-0.
 
 ## The result of a game
 

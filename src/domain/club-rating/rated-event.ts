@@ -53,8 +53,19 @@ export interface RatedEvent {
    */
   separateDivisions?: true;
   /**
+   * The divisions the organizer makes an age group's top flight; the age group's other divisions are lower ones, and the
+   * flights never meet. A club's team in a lower flight is its lesser one where it has a team in the top flight too, and
+   * is expected below the club's level (RatingParams.lowerFlight, §81.8).
+   */
+  topFlights?: readonly string[];
+  /**
    * The organizer drew the pools by strength, checked against last season's levels (§72.2): teams that meet are closer
    * than their clubs are, so forecasts of its games are pulled toward level (RatingParams.seededMargin).
    */
   seededPools?: true;
+  /**
+   * An indoor event a club or a company runs. How many teams a club brings to one is no sign of its depth: the clubs that
+   * brought the most did no better at the championships for it (§81.2). Its games count like any indoor event's.
+   */
+  noDepth?: true;
 }

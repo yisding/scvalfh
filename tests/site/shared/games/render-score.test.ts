@@ -385,6 +385,30 @@ describe('§5.2 row 8 — score not reported', () => {
     expect(d.statusLabel).toBe('SCORE NOT REPORTED');
     expect(d.note).toMatch(/MaxPreps/);
   });
+  it('promises an update only from a source that lists the game', () => {
+    const official: Game['official'] = {
+      scheduledDate: '2026-09-24', division: 'de-anza', source: 'scval-pdf', fixtureId: 'de-anza:2026-09-24:saint-francis@homestead', pass: 'same-date',
+    };
+    const noteOf = (contestId: string, source: Game['provenance']['schedule'], extra: Partial<Game> = {}) =>
+      describeGame(game({ contestId, status: 'score-pending', provenance: { scores: source, schedule: source, fetchedAt: '2026-09-29T23:26:02.770Z' }, ...extra })).note;
+    expect(noteOf('1b8a5c1e-0000-4000-8000-000000000001', 'maxpreps-api')).toBe('We will update when MaxPreps posts it.');
+    // The San Diego Section's sheet sets a MaxPreps contest's time: its score is still MaxPreps' to post.
+    const sheetTime: Game['provenance'] = { scores: 'maxpreps-api', schedule: 'cifsds-sheet', fetchedAt: '2026-09-29T23:26:02.770Z' };
+    expect(noteOf('1b8a5c1e-0000-4000-8000-000000000001', 'maxpreps-api', { provenance: sheetTime })).toBe('We will update when MaxPreps posts it.');
+    // The VAL's own site is the only source of its build: MaxPreps never posts its scores.
+    expect(noteOf('teamsideline:731407-hyde-at-graham', 'teamsideline')).toBe('We will update when the league posts it.');
+    // Only a league's schedule has the game, at either level.
+    const scheduleOnly = 'On the league’s schedule for this day; no source has listed the game or a score.';
+    expect(noteOf('official:2026-09-24-saint-francis-at-homestead', 'scval-pdf', { official })).toBe(scheduleOnly);
+    expect(noteOf(`official-jv:${official.fixtureId}`, 'scval-pdf')).toBe(scheduleOnly);
+    // A game no feed lists: the fixture ledger's, at either level, a school page's, the San Diego Section sheet's.
+    for (const [id, source] of [
+      ['official:2026-09-24-saint-francis-at-homestead', 'derived'],
+      ['added-jv:2026-09-24-saint-francis-at-homestead', 'derived'],
+      ['school:homestead:2026-09-24:saint-francis', 'school-site'],
+      ['cifsds:saint-francis-at-homestead', 'cifsds-sheet'],
+    ] as const) expect(noteOf(id, source), id).toBe('No source has published the score.');
+  });
 });
 
 describe('§5.2 row 9 — cancelled', () => {

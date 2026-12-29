@@ -838,6 +838,28 @@ Read 2026-12-22 for DESIGN §68.
 - **The 2026 Pumpkin Classic**, read 2026-12-25 for DESIGN §76.10 (`h2026100813410259581a7cd7bcffd4a`, Northfield, Ill., Oct 25, 2026): one
   TourneyMachine division holds its U-14, U-12 and U-10, told apart by the first word of a pool's name, and "Texas Pride Red" is a team of
   each. The capture splits it (`splitByPool`) and keeps U-14. The host's page, windycityfieldhockey.com/page/tournaments, has the format.
+- **Seventeen of autumn 2026**, read 2026-12-28 for DESIGN §81.3, each found on the list of finished tournaments below:
+
+  | Event | TourneyMachine id | Where and when |
+  |---|---|---|
+  | 2026 Runway Rampage | `h2026072118243889768a34c410c9c49` | Downingtown, Pa., Oct 31; 7v7, its U-14 |
+  | 2026 Union Sports Fall Fest, 7v7 | `h2026091714171331125d32eb06c5c42` | Chester, Pa., Nov 7 |
+  | 2026 Union Sports Fall Fest, 11v11 | `h202609171418287705ae5e02d359341` | Chester, Pa., Nov 8 |
+  | 2026 HCRP Fall Classic | `h202611021851276438cf113020ee543` | Columbia, Md., Nov 14; 7v7, its U-14 |
+  | 2026 Surf & Sand Fall College Showcase | `h20260716124426839002451252fea4c` | Tinton Falls, N.J., Nov 15; 7v7, and 11v11 at U-16 and U-19 |
+  | 2026 HCRP Fall Fest | `h20261109144702307b4dfcf4efa4b43` | Cooksville, Md., Nov 21; 7v7 |
+  | 2026 HCRP Blizzard Bash | `h20261123215541625c824c872a90f4c` | Ellicott City, Md., Dec 5-6; indoor |
+  | 2026 HCRP Winterfest | `h202612021928270412d462b06456c4f` | Ellicott City, Md., Dec 13; indoor |
+  | 2026 HTC Winter Hardcourt Tournament I | `h20261208204003801829365a6048547` | Tolland, Conn., Dec 12-13; indoor |
+  | Premier Sticks Indoor Winter Series | `h202611042120310895d183a25032e49`, `h20261104212322944f6979dc91d2848` | Downingtown, Pa., Dec 5 and 12 |
+  | Premier Sticks Indoor Campus Series | `h202611271548571590d486db635bc40`, `h2026112716424658847509e499fe54a` | West Chester, Pa., Dec 12 and 13 |
+  | Nook Sports Winter Series | `h20261127155929508109a176b5a374a`, `h202611271601173649921d378e0d34a`, `h20261204175524270575d7a7a4da244`, `h20261204175724167faff5b90af0743` | Manheim, Pa., Dec 5, 6, 12 and 13; indoor |
+
+  How each is played is on its organizer's page: unitedsports.net for Premier Sticks, wsfsbanksportsplex.com for Union, and active.com, where Howard County and Spooky Nook
+  register teams. TourneyMachine never scored seven of their games: Howard County's finals and placing games (five) and two of Nook's on December 12.
+- **The spring United Club League of 2026**, read 2026-12-28 for DESIGN §81.7 (`h20250819195558956a31baf3fffd147`, Downingtown and West Chester, Pa., and six other fields, Mar 21-May 10, 2026):
+  Premier Sticks' page for the league had moved on to the next season, and the owner found the link in the Internet Archive.
+- **TourneyMachine's robots.txt** (read 2026-12-28) turns AI companies' crawlers away by name, Anthropic's among them, and allows others.
 - **A short link leads to a tournament**: `tourneymachine.com/R<number>`, numbered in the order tournaments are made. It is how an event no page
   links any more is found, by reading the numbers of the weeks it was probably made in, one a second.
 - **The search that finds ids.** `https://api.tourneymachine.com/v2/Tournaments/Search?query=hockey&per_page=100` answers a
@@ -855,20 +877,22 @@ Read 2026-12-22 for DESIGN §68.
   between competitions of one league and do not say who plays: the Boys' Participation Policy does
   (juniorpremierhockey.com, `RULES-JPH-Boys-Policy-20250401.pdf`: "A maximum of one boy per team will be permitted on the field
   of play" indoors, two outdoors, "no boys are permitted to participate in any age division of a JPOL Elite competition").
-- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Midwest's Regional Cup, the
-  spring United Club League and last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
+- **Looked for and not found**: scores of the Battle of the Giants, the Spring Flick, the Southern Showdown, the Midwest's Regional Cup and
+  last February's UC Davis 11v11 (DESIGN §68.4 lists how to catch the next ones).
 
 ### 1.16n FIELD HOCKEY'S 2023-24 SEASON — for the club rating
 
-Read 2026-12-24 for DESIGN §76, so that 2024-25 is rated with a season before it. Kept in `data/field-hockey/ranking-results/` as 51 files, listed with
+Read 2026-12-24 for DESIGN §76, so that 2024-25 is rated with a season before it. Kept in `data/field-hockey/ranking-results/` as 54 files, listed with
 their sources in `src/domain/club-rating/history-2023-24-editions.ts`.
 
-- **TourneyMachine** (27 tournaments, `pnpm fetch-past-results --set ranking`): the 2023 Festival and Shooting Star, the 2024 Winter Escape, Sunshine
+- **TourneyMachine** (30 tournaments, `pnpm fetch-past-results --set ranking`): the 2023 Festival and Shooting Star, the 2024 Winter Escape, Sunshine
   Showcase, National Indoor Tournament and Festival, National Club Championship and Shooting Star Jamboree, seven indoor qualifiers, and the winter days of
   Premier Sticks, Nook Sports, the Winter Bash and the Arctic Bash. USA Field Hockey's event pages link the national ones; the rest were
   found by TourneyMachine's short links (§1.16m), R136486 to R136757, R138300 to R139457 and R164161 to R164260.
   Two of the qualifiers came on 2026-12-25 (DESIGN §76.10), from 150 numbers read between R139458 and R140250: Charlotte
   (`h2023122218450046096d5ec6ce71d40`, R139566) and Downingtown (`h20231221195524060fb7918e5804949`, R139543).
+  Three more of January 2024 came on 2026-12-28 (DESIGN §81.3): Premier Sticks' (`h20231227195746798f849d569fc1e4a`) and Nook Sports' (`h20231229170628676a97bc036856d41`) winter
+  days of January 6, and the AIM Indoor Jamboree, Newtown, Conn., January 28 (`h20231229160855362a72b5acc9f674c`), which no page found describes.
 - **USA Field Hockey's results pages** (22 files): the 2024 Regional Club Championships have no TourneyMachine link. Each region's page
   (`usafieldhockey.com/events/2024/may/04/rcc/result-<region>`) prints its games and final standings in tables. They were read once by hand and no reader is kept.
 - **Junior Premier Hockey** (`pnpm fetch-jph-results`, `jpil-2024` and `jpol-2024`): AltiusLive's competitions 195-197 and 201-214.
@@ -932,8 +956,8 @@ For `/rankings` (DESIGN §78.6, §78.7, §79), read and drawn 2026-12-25. No scr
   and Rye FHA are the middle of the city on land, and each entry's note says so.
 - **Coordinates of Canadian towns**: Natural Resources Canada's Canadian Geographical Names, asked by name (https://geogratis.gc.ca/services/geoname/en/geonames,
   2026-12-25): the point it gives the city or municipality. Open Government Licence – Canada, whose words and link are on the About page (docs/legal.md).
-- **Where a club is** (`data/field-hockey/club-places.json`, 202 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
-  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 8 on the owner's word (GoA Reds' Halton and Peel, Ontario, the latest), and most of the others on the club's own site.
+- **Where a club is** (`data/field-hockey/club-places.json`, 210 spots): a page's own words, kept with its address. 45 rest on USA Field Hockey's pages (its lists of qualified and regional
+  teams, its clubs of the year), five of them on its archive (`archive.teamusa.com`), 6 on MAX Field Hockey's directory (§1.16o), 10 on the owner's word (PA Accelerated's Newville, Pa., and Rapid Fire Elite's Clifton, N.J., the latest), and most of the others on the club's own site.
 - **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
 - **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer, or for Canada from the Geographical Names; add the row with the page's words. `tests/data/club-places-file.test.ts`
   says what is missing, and that the spot is in the club's state.

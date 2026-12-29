@@ -312,7 +312,8 @@
       "match": [
         "alpha/empower",
         "alpha-empower",
-        "alpha - empower"
+        "alpha - empower",
+        "alpha / empower"
       ],
       "joint": {
         "members": [
@@ -320,7 +321,7 @@
           "empower-fha"
         ],
         "together": false,
-        "note": "Alpha Hockey and Empower FHA play the showcases as one squad (\"Alpha/Empower\", \"Alpha-Empower\") and enter Region 7 apart: in 2026 one club per age group (Alpha at U-14 and U-19, Empower at U-16), in 2024 both at U-16 and U-19, where they met (Alpha 2-1 at each). They met twice more at Meadowbrook (Alpha 5-2 in 2025, 3-0 in 2026). At the rated events of 2025-26 and of 2026-27 so far the squad's teams played 36 games, and under their own names Alpha's played 112 and Empower's 40. Ranked apart from both, on its own games (owner decision, 2026-12-26; from 2026-12-19 until then the three were one line)."
+        "note": "Alpha Hockey and Empower FHA play the showcases and the United Club League as one squad (\"Alpha/Empower\", \"Alpha-Empower\", \"Alpha / Empower\") and enter Region 7 apart: in 2026 one club per age group (Alpha at U-14 and U-19, Empower at U-16), in 2024 both at U-16 and U-19, where they met (Alpha 2-1 at each). They met twice more at Meadowbrook (Alpha 5-2 in 2025, 3-0 in 2026). At the rated events of 2025-26 and of 2026-27 so far the squad's teams played 60 games, and under their own names Alpha's played 178 and Empower's 40. Ranked apart from both, on its own games (owner decision, 2026-12-26; from 2026-12-19 until then the three were one line)."
       },
       "region": "Maryland and Delaware",
       "evidence": [
@@ -3222,6 +3223,24 @@
         {
           "url": "https://www.latigershockey.com/",
           "quote": "LA TIGERS FIELD HOCKEY CLUB The Premier Field Hockey Club in California with players of all ages and gender."
+        }
+      ]
+    },
+    {
+      "slug": "lasting-legacy",
+      "name": "Lasting Legacy Field Hockey",
+      "state": "NY",
+      "match": [
+        "lasting legacy"
+      ],
+      "evidence": [
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html",
+          "quote": "Lasting Legacy Field Hockey Lasting Legacy Gales"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/membership/types-of-membership/club-membership/-/media/updated%20rankings%20-%20september%202022_u14.pdf",
+          "quote": "Lasting Legacy NY"
         }
       ]
     },
@@ -6775,6 +6794,26 @@
       ]
     },
     {
+      "slug": "waypoint",
+      "name": "Waypoint Field Hockey",
+      "state": "NY",
+      "match": [
+        "waypoint"
+      ],
+      "region": "Long Island, N.Y.",
+      "website": "https://www.waypointfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://www.waypointfieldhockey.com/",
+          "quote": "Located in Long Island, New York"
+        },
+        {
+          "url": "https://www.waypointfieldhockey.com/",
+          "quote": "Players are matched into age-division teams so they can play, practice, and attend tournaments"
+        }
+      ]
+    },
+    {
       "slug": "wc-eagles",
       "name": "WC Eagles",
       "state": "PA",
@@ -6858,6 +6897,33 @@
         {
           "url": "https://wcunitedfh.com/",
           "quote": "*WCUFHA will roster multiple U10-U19 Indoor Court Teams and U8-U19 Indoor Turf Teams."
+        }
+      ]
+    },
+    {
+      "slug": "west-chester-shock",
+      "name": "West Chester SHOCK",
+      "short": "WC Shock",
+      "state": "PA",
+      "match": [
+        "wc shock",
+        "west chester shock"
+      ],
+      "note": "Not WC Eagles, nor West Chester University’s club. \"Shock\" alone is not tied to it: `teams` says where that played.",
+      "region": "West Chester, Pa.",
+      "website": "https://www.wclax.net/west-chester-shock-winter-indoor",
+      "evidence": [
+        {
+          "url": "https://www.wclax.net/west-chester-shock-winter-indoor",
+          "quote": "West Chester SHOCK 2026-27 Indoor Field Hockey Club"
+        },
+        {
+          "url": "https://www.wclax.net/west-chester-shock-winter-indoor",
+          "quote": "West Chester Field Hockey West Chester, Pennsylvania"
+        },
+        {
+          "url": "https://www.wclax.net/west-chester-shock-winter-indoor",
+          "quote": "4 local tournaments 2026-27 Teams: U12, U14, U16"
         }
       ]
     },
@@ -7109,9 +7175,13 @@
       "name": "AIM",
       "club": null,
       "events": [
-        "shootingstar-2025"
+        "shootingstar-2025",
+        "aim-indoor-jamboree-2024"
       ],
-      "note": "Shooting Star 2025 U-19: Aim FH's teams there are \"Aim Orange\"; no page says whether \"AIM\" is Aim FH's or AIM Athletes'."
+      "clubAt": {
+        "aim-indoor-jamboree-2024": "aim-athletes"
+      },
+      "note": "Shooting Star 2025 U-19: Aim FH's teams there are \"Aim Orange\"; no page says whether \"AIM\" is Aim FH's or AIM Athletes'. AIM Indoor Jamboree 2024, in Newtown, Conn., U-19: the host's own, as \"AIM Elite\"."
     },
     {
       "name": "Rye Knots*",
@@ -7266,9 +7336,10 @@
       "events": [
         "nit-richmond-2026",
         "nitq-york-2026",
-        "nitq-lock-haven-2026"
+        "nitq-lock-haven-2026",
+        "nook-winter-series-2026-12-05"
       ],
-      "note": "USA Field Hockey’s 2025-26 site assignments give PA Power two U-16 teams at York (\"Pa Power\" is the other) and one U-19 at Lock Haven, and PowerHouse none at either; the 2026 NIT Qualified Teams page prints Lock Haven’s as \"PA Power Blue\"."
+      "note": "USA Field Hockey’s 2025-26 site assignments give PA Power two U-16 teams at York (\"Pa Power\" is the other) and one U-19 at Lock Haven, and PowerHouse none at either; the 2026 NIT Qualified Teams page prints Lock Haven’s as \"PA Power Blue\". At the Nook Winter Series of December 5, 2026, U-16, taken to be the same, no page saying so."
     },
     {
       "name": "U 19 SHR",
@@ -7958,9 +8029,10 @@
       "name": "NYHC",
       "club": "new-york-hc",
       "events": [
-        "rcc-region-4-u16-u19-2024"
+        "rcc-region-4-u16-u19-2024",
+        "aim-indoor-jamboree-2024"
       ],
-      "note": "Region 4 2024 U-16: USA Field Hockey’s October 2024 rankings give New York H.C. a tie for fifth there, this team’s place, and its U-19 team at the same regional is \"New York H.C.\"."
+      "note": "Region 4 2024 U-16: USA Field Hockey’s October 2024 rankings give New York H.C. a tie for fifth there, this team’s place, and its U-19 team at the same regional is \"New York H.C.\". AIM Indoor Jamboree 2024, in Newtown, Conn., the same winter: taken to be the same."
     },
     {
       "name": "NYHC u19",
@@ -8064,9 +8136,10 @@
       "name": "Stinger Sharks",
       "club": "delaware-sharks",
       "events": [
-        "premier-sticks-winter-series-2023-12-23"
+        "premier-sticks-winter-series-2023-12-23",
+        "nook-winter-series-2024-01-06"
       ],
-      "note": "Premier Sticks Winter Series, December 23, 2023, U-14: \"DE Stinger Sharks\" at the U-14 NIT that winter."
+      "note": "Premier Sticks Winter Series, December 23, 2023, and Nook Winter Series, January 6, 2024, U-14: \"DE Stinger Sharks\" at the U-14 NIT that winter."
     },
     {
       "name": "Reef Sharks",
@@ -8088,17 +8161,19 @@
       "name": "Thresher Sharks",
       "club": null,
       "events": [
-        "premier-sticks-winter-series-2023-12-09"
+        "premier-sticks-winter-series-2023-12-09",
+        "nook-winter-series-2024-01-06"
       ],
-      "note": "Premier Sticks Winter Series, December 9, 2023, U-19: as \"Coral Sharks\", no page says whose it is."
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-19: as \"Coral Sharks\", no page says whose it is. Nook Winter Series, January 6, 2024, U-19: the same."
     },
     {
       "name": "Leopard Sharks",
       "club": null,
       "events": [
-        "premier-sticks-winter-series-2023-12-09"
+        "premier-sticks-winter-series-2023-12-09",
+        "nook-winter-series-2024-01-06"
       ],
-      "note": "Premier Sticks Winter Series, December 9, 2023, U-14: Delaware Sharks names its teams for kinds of shark (\"DE Mako Sharks\", \"DE Hammerhead Sharks\", \"DE Stinger Sharks\" that winter), and \"Hammerheads\" play the same division, but no page says whose it is."
+      "note": "Premier Sticks Winter Series, December 9, 2023, U-14: Delaware Sharks names its teams for kinds of shark (\"DE Mako Sharks\", \"DE Hammerhead Sharks\", \"DE Stinger Sharks\" that winter), and \"Hammerheads\" play the same division, but no page says whose it is. Nook Winter Series, January 6, 2024, U-14: the same."
     },
     {
       "name": "Great White Sharks",
@@ -8269,9 +8344,10 @@
       "name": "Venom 3",
       "club": "pittsburgh-venom",
       "events": [
-        "nook-winter-series-2023-12-09"
+        "nook-winter-series-2023-12-09",
+        "nook-winter-series-2024-01-06"
       ],
-      "note": "Nook Winter Series, December 9, 2023: beside \"Pittsburgh Venom 1\" and \"Pittsburgh Venom 2\" that day."
+      "note": "Nook Winter Series, December 9, 2023, beside \"Pittsburgh Venom 1\" and \"Pittsburgh Venom 2\" that day, and January 6, 2024, beside \"Pittsburgh Venom 3\" and \"Pittsburgh Venom 4\"."
     },
     {
       "name": "Storm Chasers",
@@ -8392,9 +8468,10 @@
       "name": "Tigers",
       "club": null,
       "events": [
-        "nook-winter-series-2023-12-09"
+        "nook-winter-series-2023-12-09",
+        "nook-winter-series-2024-01-06"
       ],
-      "note": "Nook Winter Series, December 9, 2023: \"Alleycats Tigers\" plays the same U-19 division and Hymax has Tigers too; no page says whose."
+      "note": "Nook Winter Series, December 9, 2023: \"Alleycats Tigers\" plays the same U-19 division and Hymax has Tigers too; no page says whose. January 6, 2024, U-14 and U-19: the same, as \"Alleycats Pumas\" plays the U-19 division."
     },
     {
       "name": "Shock",
@@ -8426,9 +8503,10 @@
       "club": null,
       "events": [
         "shooting-star-jamboree-2024",
-        "shooting-star-jamboree-2025"
+        "shooting-star-jamboree-2025",
+        "surf-sand-fall-showcase-2026"
       ],
-      "note": "Shooting Star Jamboree 2024 and 2025 U-19: reads like Shore Sticks (Md.), a recreational league, but no page says whose."
+      "note": "Shooting Star Jamboree 2024 and 2025 U-19, and Surf & Sand Fall College Showcase 2026 U-14: reads like Shore Sticks (Md.), a recreational league, but no page says whose."
     },
     {
       "name": "Shore STX White",
@@ -8533,6 +8611,383 @@
         "santa-jam-2026"
       ],
       "note": "Santa Jam 2026 Open U16/U19 (7v7): no page we read says whose."
+    },
+    {
+      "name": "Surf Sea Turtles U19",
+      "club": "surf-and-sand",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-19 (11v11): the host club's own showcase, where its other teams are \"Surf & Sand\"."
+    },
+    {
+      "name": "Surf Starfish U16",
+      "club": "surf-and-sand",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-16 (11v11): as \"Surf Sea Turtles U19\"."
+    },
+    {
+      "name": "CFHC Grit U14",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: inferred. Centercourt Field Hockey calls itself \"Centercourt Field Hockey Club (CFHC)\" on its tryouts page (https://centercourtacademy.com/sports/field-hockey/tryouts/) and is in New Jersey, where the showcase is; Cleveland Field Hockey Club, which also calls itself CFHC, is in Ohio."
+    },
+    {
+      "name": "CFHC Power U14",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: as \"CFHC Grit U14\"."
+    },
+    {
+      "name": "CFHC Force U14",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: as \"CFHC Grit U14\"."
+    },
+    {
+      "name": "CFHC United U16",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-16: as \"CFHC Grit U14\"."
+    },
+    {
+      "name": "CFHC Pride U16",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-16: as \"CFHC Grit U14\"."
+    },
+    {
+      "name": "CFHC Bold U19",
+      "club": "centercourt",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-19: as \"CFHC Grit U14\"."
+    },
+    {
+      "name": "Lions Club U14",
+      "club": "lions-cub-club",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: inferred. Lions Cub Club is of Ocean County, N.J., beside the showcase's, and no other club of the name was found."
+    },
+    {
+      "name": "KROSSFIRE14",
+      "club": "krossfire",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: Krossfire's, its other teams there \"KROSSFIRE Red U14\" and \"KROSSFIRE 16\"."
+    },
+    {
+      "name": "KROSSFIRE1619",
+      "club": "krossfire",
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-19 (11v11): as \"KROSSFIRE14\"."
+    },
+    {
+      "name": "S & C U14",
+      "club": null,
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: no page says whose."
+    },
+    {
+      "name": "H3 U14",
+      "club": null,
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: no page says whose."
+    },
+    {
+      "name": "H3 U19",
+      "club": null,
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-19: as \"H3 U14\"."
+    },
+    {
+      "name": "Team Upstream FHC U14",
+      "club": null,
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-14: no page about a club of the name was found."
+    },
+    {
+      "name": "Velocity U19",
+      "club": null,
+      "events": [
+        "surf-sand-fall-showcase-2026"
+      ],
+      "note": "Surf & Sand Fall College Showcase 2026 U-19: Houston has a Velocity and Pittsburgh Venom a \"PGH Venom Velocity\", and no page says whose this is."
+    },
+    {
+      "name": "Boro Field Hockey",
+      "club": null,
+      "events": [
+        "hcrp-fall-classic-2026",
+        "hcrp-fall-fest-2026"
+      ],
+      "note": "Howard County's Fall Classic (U-14) and Fall Fest (U-16) 2026: no page says whose."
+    },
+    {
+      "name": "Toucans U14",
+      "club": null,
+      "events": [
+        "runway-rampage-2026"
+      ],
+      "note": "Runway Rampage 2026 U-14 (7v7): no page says whose."
+    },
+    {
+      "name": "NYE",
+      "club": "new-york-elite",
+      "events": [
+        "htc-winter-hardcourt-2026-12-12"
+      ],
+      "note": "HTC Winter Hardcourt Tournament I 2026, U-14, U-16 and U-19: inferred. They are New York Elite's initials, and no other club of them was found."
+    },
+    {
+      "name": "Aim",
+      "club": "aim-fh",
+      "events": [
+        "htc-winter-hardcourt-2026-12-12",
+        "ncc-2024",
+        "ncc-2025",
+        "ncc-2026",
+        "rcc-region-10-2024",
+        "rcc-region-10-2026"
+      ],
+      "clubAt": {
+        "htc-winter-hardcourt-2026-12-12": "aim-athletes"
+      },
+      "note": "St. Louis’s Aim FH at the championships, where USA Field Hockey’s pages give its town. At the HTC Winter Hardcourt Tournament I 2026, in Tolland, Conn., U-19, AIM Athletes of Newtown, Conn., as \"Aim FHC\" there is."
+    },
+    {
+      "name": "Aim FHC",
+      "club": "aim-athletes",
+      "events": [
+        "htc-winter-hardcourt-2026-12-12"
+      ],
+      "note": "HTC Winter Hardcourt Tournament I 2026, in Tolland, Conn., U-16: AIM Athletes is of Newtown, Conn., and Aim FH of St. Louis."
+    },
+    {
+      "name": "AIM Elite",
+      "club": "aim-athletes",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-14 and U-16: the host's own. AIM Athletes is of Newtown."
+    },
+    {
+      "name": "AIM Select",
+      "club": "aim-athletes",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-14 and U-16: as \"AIM Elite\"."
+    },
+    {
+      "name": "Rye",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-19: inferred. Rye Field Hockey Academy is the one club of Rye, N.Y., in USA Field Hockey’s rankings."
+    },
+    {
+      "name": "RYE Green",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-14: as \"Rye\"."
+    },
+    {
+      "name": "Rye Green",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-16: as \"Rye\"."
+    },
+    {
+      "name": "Rye Orange",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-16: as \"Rye\"."
+    },
+    {
+      "name": "Rye Purple",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-14 and U-16: as \"Rye\"."
+    },
+    {
+      "name": "Rye Yellow",
+      "club": "rye-fha",
+      "events": [
+        "aim-indoor-jamboree-2024"
+      ],
+      "note": "AIM Indoor Jamboree 2024, in Newtown, Conn., U-14: as \"Rye\"."
+    },
+    {
+      "name": "Venom U14",
+      "club": "pittsburgh-venom",
+      "events": [
+        "nook-winter-series-2024-01-06"
+      ],
+      "note": "Nook Winter Series, January 6, 2024, U-14: beside \"Pittsburgh Venom 3\" and \"Pittsburgh Venom 4\" that day, as \"Venom 3\" is."
+    },
+    {
+      "name": "Mako Sharks",
+      "club": "delaware-sharks",
+      "events": [
+        "nook-winter-series-2024-01-06"
+      ],
+      "note": "Nook Winter Series, January 6, 2024, U-16: \"DE Mako Sharks\" at the U-16 NIT that winter."
+    },
+    {
+      "name": "DE Mako Sharks U19",
+      "club": "delaware-sharks",
+      "events": [
+        "premier-sticks-winter-series-2026-12-05"
+      ],
+      "note": "Premier Sticks Winter Series, December 5, 2026, U-19: as \"DE Mako Sharks\"."
+    },
+    {
+      "name": "Panthers",
+      "club": null,
+      "events": [
+        "nook-winter-series-2026-12-06"
+      ],
+      "note": "Nook Winter Series, December 6, 2026, U-16: Hymax has \"Hymax Panthers\", and no page says whose this is."
+    },
+    {
+      "name": "SAX PACK",
+      "club": null,
+      "events": [
+        "nook-winter-series-2026-12-05"
+      ],
+      "note": "Nook Winter Series, December 5, 2026, U-14: no page says whose."
+    },
+    {
+      "name": "Newport Lady Buffs",
+      "club": null,
+      "events": [
+        "nook-winter-series-2026-12-13"
+      ],
+      "note": "Nook Winter Series, December 13, 2026, U-19: Newport (Pa.) High School's name for its teams, and no club's."
+    },
+    {
+      "name": "Souderton Strikes Black u19",
+      "club": "souderton-strikers",
+      "events": [
+        "premier-sticks-campus-series-2026-12-12"
+      ],
+      "note": "Premier Sticks Campus Series, December 12, 2026, U-19: \"Souderton Strikers\", misspelled; \"Souderton Strikers Black U19\" played Premier Sticks' Winter Series the week before."
+    },
+    {
+      "name": "Elite FHCA Blue U19",
+      "club": "elite-fhc",
+      "events": [
+        "premier-sticks-campus-series-2026-12-12"
+      ],
+      "note": "Premier Sticks Campus Series, December 12, 2026, U-19: \"ELITE FHC Blue U19\" played Premier Sticks' Winter Series the week before."
+    },
+    {
+      "name": "Freedom HKY1",
+      "club": "freedom-hky",
+      "events": [
+        "hcrp-fall-fest-2026"
+      ],
+      "note": "Howard County's Fall Fest 2026 U-16: \"Freedom HKY 1\" at its other tournaments."
+    },
+    {
+      "name": "Freedom HKY2",
+      "club": "freedom-hky",
+      "events": [
+        "hcrp-fall-fest-2026"
+      ],
+      "note": "Howard County's Fall Fest 2026 U-16: \"Freedom HKY 2\" at its other tournaments."
+    },
+    {
+      "name": "Blue Fusion",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-16 and U-19: no page says whose."
+    },
+    {
+      "name": "Marple Newtown U16",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-16: a high school's (Newtown Square, Pa.); the series is open to schools."
+    },
+    {
+      "name": "Marple Newtown U19",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-19: a high school's (Newtown Square, Pa.); the series is open to schools."
+    },
+    {
+      "name": "Octorara Braves",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-19: a high school's (Atglen, Pa.); the series is open to schools."
+    },
+    {
+      "name": "Shock U14",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-14: West Chester SHOCK, of the town beside, plays as \"WC Shock\" in 2026, and no page says this is its team."
+    },
+    {
+      "name": "Shock U16",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-16: as \"Shock U14\"."
+    },
+    {
+      "name": "Shock U19",
+      "club": null,
+      "events": [
+        "premier-sticks-winter-series-2024-01-06"
+      ],
+      "note": "Premier Sticks Winter Series, January 6, 2024, U-19: as \"Shock U14\"."
     }
   ],
   "events": {

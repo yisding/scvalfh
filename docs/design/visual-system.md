@@ -125,7 +125,7 @@ test rather than left to reviewer memory):
 |---|---|---|---|---|
 | `final` | `--sx-text` score, `--sx-text-3` label | `W`/`L`/`T` | `FINAL` | winner 600 / loser 400 |
 | `scheduled` | `--sx-text-2` | none | the time, or `TIME TBA` | — |
-| `unreported` | `--sx-text-3` | empty **outlined** chip | `SCORE NOT REPORTED` | "We'll update when MaxPreps posts it." |
+| `unreported` | `--sx-text-3` | empty **outlined** chip | `SCORE NOT REPORTED` | "We will update when MaxPreps posts it.", or the note of the source that lists the game (`rendering-rules.md`) |
 | `cancelled` | `--sx-text-3` | neutral `⊘` chip | `CANCELLED` | the *time* gets `line-through`; names never do |
 | `postponed` | `--sx-text-3` | neutral `↻` chip | `POSTPONED` | `→ new date` when known, else `→ TBD` |
 
@@ -485,7 +485,8 @@ display face anywhere.
   dark-theme reader never prints pale ink on white. The chrome (`.sx-chrome-top`,
   `.sx-chrome-bottom`), every `.sx-js-only` control, the league chip rows, the report line and the
   jump pills (`.sx-print-hide`, `.sx-jump`) are hidden; nothing is sticky; rows, small cards and
-  insets avoid a page break inside.
+  insets avoid a page break inside. A bracket prints every round, stacked where the sheet is too
+  narrow for its columns: no tab can be pressed on paper.
 
 ---
 

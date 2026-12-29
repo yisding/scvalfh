@@ -18,7 +18,7 @@ export interface UpcomingEvent {
 }
 
 const indoor = (id: string, tournamentId: string, divisions: RatedEvent['divisions']): UpcomingEvent => ({
-  event: { id, source: 'ranking', role: 'indoor', divisions },
+  event: { id, source: 'ranking', role: 'indoor', divisions, noDepth: true },
   tournamentId,
 });
 

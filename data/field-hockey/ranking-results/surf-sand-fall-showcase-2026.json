@@ -1,0 +1,3085 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P7",
+          "pool": "Shrimp",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CFHC Grit U14",
+              "seed": null,
+              "team": "cfhc-grit-u14"
+            },
+            {
+              "label": "Jersey Intensity Black U14",
+              "seed": null,
+              "team": "jersey-intensity-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P23",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H3 U14",
+              "seed": null,
+              "team": "h3-u14"
+            },
+            {
+              "label": "KROSSFIRE Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P14",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NJ Grit U14",
+              "seed": null,
+              "team": "nj-grit-u14"
+            },
+            {
+              "label": "KROSSFIRE Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P16",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            },
+            {
+              "label": "Jersey Intensity Black U14",
+              "seed": null,
+              "team": "jersey-intensity-black-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P6",
+          "pool": "Shrimp",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "S & C U14",
+              "seed": null,
+              "team": "s-and-c-u14"
+            },
+            {
+              "label": "CFHC Grit U14",
+              "seed": null,
+              "team": "cfhc-grit-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P30",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ Grit U14",
+              "seed": null,
+              "team": "nj-grit-u14"
+            },
+            {
+              "label": "H3 U14",
+              "seed": null,
+              "team": "h3-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P8",
+          "pool": "Shrimp",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            },
+            {
+              "label": "H3 U14",
+              "seed": null,
+              "team": "h3-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P24",
+          "pool": "Shrimp",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "S & C U14",
+              "seed": null,
+              "team": "s-and-c-u14"
+            },
+            {
+              "label": "KROSSFIRE Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P22",
+          "pool": "Shrimp",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CFHC Grit U14",
+              "seed": null,
+              "team": "cfhc-grit-u14"
+            },
+            {
+              "label": "NJ Grit U14",
+              "seed": null,
+              "team": "nj-grit-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:44",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P32",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Black U14",
+              "seed": null,
+              "team": "jersey-intensity-black-u14"
+            },
+            {
+              "label": "KROSSFIRE Red U14",
+              "seed": null,
+              "team": "krossfire-red-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P37",
+          "pool": "Shrimp",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            },
+            {
+              "label": "NJ Grit U14",
+              "seed": null,
+              "team": "nj-grit-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P38",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Black U14",
+              "seed": null,
+              "team": "jersey-intensity-black-u14"
+            },
+            {
+              "label": "S & C U14",
+              "seed": null,
+              "team": "s-and-c-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P15",
+          "pool": "Shrimp",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H3 U14",
+              "seed": null,
+              "team": "h3-u14"
+            },
+            {
+              "label": "S & C U14",
+              "seed": null,
+              "team": "s-and-c-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P31",
+          "pool": "Shrimp",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC U14",
+              "seed": null,
+              "team": "steel-fhc-u14"
+            },
+            {
+              "label": "CFHC Grit U14",
+              "seed": null,
+              "team": "cfhc-grit-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:36",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P34",
+          "pool": "Manta Ray",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U14",
+              "seed": null,
+              "team": "centercourt-fhc-u14"
+            },
+            {
+              "label": "Red Knots U14",
+              "seed": null,
+              "team": "red-knots-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P10",
+          "pool": "Manta Ray",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U14",
+              "seed": null,
+              "team": "surf-and-sand-u14"
+            },
+            {
+              "label": "Red Knots U14",
+              "seed": null,
+              "team": "red-knots-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P21",
+          "pool": "Seahorse",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CFHC Power U14",
+              "seed": null,
+              "team": "cfhc-power-u14"
+            },
+            {
+              "label": "Team Upstream FHC U14",
+              "seed": null,
+              "team": "team-upstream-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P17",
+          "pool": "Manta Ray",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U14",
+              "seed": null,
+              "team": "centercourt-fhc-u14"
+            },
+            {
+              "label": "Lions Club U14",
+              "seed": null,
+              "team": "lions-club-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P18",
+          "pool": "Manta Ray",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U14",
+              "seed": null,
+              "team": "surf-and-sand-u14"
+            },
+            {
+              "label": "CFHC Force U14",
+              "seed": null,
+              "team": "cfhc-force-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P1",
+          "pool": "Manta Ray",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Red Knots U14",
+              "seed": null,
+              "team": "red-knots-u14"
+            },
+            {
+              "label": "CFHC Force U14",
+              "seed": null,
+              "team": "cfhc-force-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P4",
+          "pool": "Seahorse",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Team Upstream FHC U14",
+              "seed": null,
+              "team": "team-upstream-fhc-u14"
+            },
+            {
+              "label": "KROSSFIRE14",
+              "seed": null,
+              "team": "krossfire14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P2",
+          "pool": "Manta Ray",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U14",
+              "seed": null,
+              "team": "centercourt-fhc-u14"
+            },
+            {
+              "label": "Falcon U14",
+              "seed": null,
+              "team": "falcon-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P3",
+          "pool": "Manta Ray",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U14",
+              "seed": null,
+              "team": "surf-and-sand-u14"
+            },
+            {
+              "label": "Jersey Intensity White U14",
+              "seed": null,
+              "team": "jersey-intensity-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P20",
+          "pool": "Seahorse",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Blue U14",
+              "seed": null,
+              "team": "jersey-intensity-blue-u14"
+            },
+            {
+              "label": "Shore STX Blue",
+              "seed": null,
+              "team": "shore-stx-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P25",
+          "pool": "Manta Ray",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U14",
+              "seed": null,
+              "team": "surf-and-sand-u14"
+            },
+            {
+              "label": "Lions Club U14",
+              "seed": null,
+              "team": "lions-club-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P13",
+          "pool": "Seahorse",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE14",
+              "seed": null,
+              "team": "krossfire14"
+            },
+            {
+              "label": "CFHC Power U14",
+              "seed": null,
+              "team": "cfhc-power-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P36",
+          "pool": "Seahorse",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Blue U14",
+              "seed": null,
+              "team": "jersey-intensity-blue-u14"
+            },
+            {
+              "label": "Team Upstream FHC U14",
+              "seed": null,
+              "team": "team-upstream-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P12",
+          "pool": "Seahorse",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore STX Blue",
+              "seed": null,
+              "team": "shore-stx-blue"
+            },
+            {
+              "label": "Team Upstream FHC U14",
+              "seed": null,
+              "team": "team-upstream-fhc-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P19",
+          "pool": "Manta Ray",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Red Knots U14",
+              "seed": null,
+              "team": "red-knots-u14"
+            },
+            {
+              "label": "Falcon U14",
+              "seed": null,
+              "team": "falcon-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P26",
+          "pool": "Manta Ray",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U14",
+              "seed": null,
+              "team": "centercourt-fhc-u14"
+            },
+            {
+              "label": "Jersey Intensity White U14",
+              "seed": null,
+              "team": "jersey-intensity-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P5",
+          "pool": "Seahorse",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Blue U14",
+              "seed": null,
+              "team": "jersey-intensity-blue-u14"
+            },
+            {
+              "label": "CFHC Power U14",
+              "seed": null,
+              "team": "cfhc-power-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P27",
+          "pool": "Manta Ray",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CFHC Force U14",
+              "seed": null,
+              "team": "cfhc-force-u14"
+            },
+            {
+              "label": "Falcon U14",
+              "seed": null,
+              "team": "falcon-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P33",
+          "pool": "Manta Ray",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lions Club U14",
+              "seed": null,
+              "team": "lions-club-u14"
+            },
+            {
+              "label": "Jersey Intensity White U14",
+              "seed": null,
+              "team": "jersey-intensity-white-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P28",
+          "pool": "Seahorse",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore STX Blue",
+              "seed": null,
+              "team": "shore-stx-blue"
+            },
+            {
+              "label": "CFHC Power U14",
+              "seed": null,
+              "team": "cfhc-power-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:06",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P29",
+          "pool": "Seahorse",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Blue U14",
+              "seed": null,
+              "team": "jersey-intensity-blue-u14"
+            },
+            {
+              "label": "KROSSFIRE14",
+              "seed": null,
+              "team": "krossfire14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:06",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3B",
+          "label": null,
+          "number": "P9",
+          "pool": "Manta Ray",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Lions Club U14",
+              "seed": null,
+              "team": "lions-club-u14"
+            },
+            {
+              "label": "CFHC Force U14",
+              "seed": null,
+              "team": "cfhc-force-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:32",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P11",
+          "pool": "Manta Ray",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity White U14",
+              "seed": null,
+              "team": "jersey-intensity-white-u14"
+            },
+            {
+              "label": "Falcon U14",
+              "seed": null,
+              "team": "falcon-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:32",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 3A",
+          "label": null,
+          "number": "P35",
+          "pool": "Seahorse",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore STX Blue",
+              "seed": null,
+              "team": "shore-stx-blue"
+            },
+            {
+              "label": "KROSSFIRE14",
+              "seed": null,
+              "team": "krossfire14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:32",
+          "winner": 1
+        }
+      ],
+      "name": "U-14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Manta Ray",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 19,
+              "gf": 26,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "centercourt-fhc-u14",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 9,
+              "gf": 12,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "red-knots-u14",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "lions-club-u14",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "falcon-u14",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "jersey-intensity-white-u14",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "surf-and-sand-u14",
+              "w": 0
+            },
+            {
+              "ga": 8,
+              "gd": -8,
+              "gf": 0,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "cfhc-force-u14",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Seahorse",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "krossfire14",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 11,
+              "gf": 16,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "team-upstream-fhc-u14",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "jersey-intensity-blue-u14",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "shore-stx-blue",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "cfhc-power-u14",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Shrimp",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "krossfire-red-u14",
+              "w": 4
+            },
+            {
+              "ga": 3,
+              "gd": 7,
+              "gf": 10,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "s-and-c-u14",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "steel-fhc-u14",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "h3-u14",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "cfhc-grit-u14",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -6,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "jersey-intensity-black-u14",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-grit-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "centercourt-fhc-u14",
+          "name": "Centercourt FHC U14"
+        },
+        {
+          "club": null,
+          "key": "cfhc-force-u14",
+          "name": "CFHC Force U14"
+        },
+        {
+          "club": null,
+          "key": "cfhc-grit-u14",
+          "name": "CFHC Grit U14"
+        },
+        {
+          "club": null,
+          "key": "cfhc-power-u14",
+          "name": "CFHC Power U14"
+        },
+        {
+          "club": null,
+          "key": "falcon-u14",
+          "name": "Falcon U14"
+        },
+        {
+          "club": null,
+          "key": "h3-u14",
+          "name": "H3 U14"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-black-u14",
+          "name": "Jersey Intensity Black U14"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-blue-u14",
+          "name": "Jersey Intensity Blue U14"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-white-u14",
+          "name": "Jersey Intensity White U14"
+        },
+        {
+          "club": null,
+          "key": "krossfire-red-u14",
+          "name": "KROSSFIRE Red U14"
+        },
+        {
+          "club": null,
+          "key": "krossfire14",
+          "name": "KROSSFIRE14"
+        },
+        {
+          "club": null,
+          "key": "lions-club-u14",
+          "name": "Lions Club U14"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u14",
+          "name": "NJ Grit U14"
+        },
+        {
+          "club": null,
+          "key": "red-knots-u14",
+          "name": "Red Knots U14"
+        },
+        {
+          "club": null,
+          "key": "s-and-c-u14",
+          "name": "S & C U14"
+        },
+        {
+          "club": null,
+          "key": "shore-stx-blue",
+          "name": "Shore STX Blue"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-u14",
+          "name": "Steel FHC U14"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-u14",
+          "name": "Surf & Sand U14"
+        },
+        {
+          "club": null,
+          "key": "team-upstream-fhc-u14",
+          "name": "Team Upstream FHC U14"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P10",
+          "pool": "Narwhal",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand White U16",
+              "seed": null,
+              "team": "surf-and-sand-white-u16"
+            },
+            {
+              "label": "CFHC United U16",
+              "seed": null,
+              "team": "cfhc-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:54",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P13",
+          "pool": "Narwhal",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand White U16",
+              "seed": null,
+              "team": "surf-and-sand-white-u16"
+            },
+            {
+              "label": "Falcon FHC Black U16",
+              "seed": null,
+              "team": "falcon-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P3",
+          "pool": "Narwhal",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CFHC United U16",
+              "seed": null,
+              "team": "cfhc-united-u16"
+            },
+            {
+              "label": "Falcon FHC Black U16",
+              "seed": null,
+              "team": "falcon-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:46",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P4",
+          "pool": "Narwhal",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand White U16",
+              "seed": null,
+              "team": "surf-and-sand-white-u16"
+            },
+            {
+              "label": "CFHC Pride U16",
+              "seed": null,
+              "team": "cfhc-pride-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P7",
+          "pool": "Narwhal",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand White U16",
+              "seed": null,
+              "team": "surf-and-sand-white-u16"
+            },
+            {
+              "label": "Centercourt FHC U16",
+              "seed": null,
+              "team": "centercourt-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P5",
+          "pool": "Narwhal",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Phoenix Elite U16",
+              "seed": null,
+              "team": "phoenix-elite-u16"
+            },
+            {
+              "label": "CFHC United U16",
+              "seed": null,
+              "team": "cfhc-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P6",
+          "pool": "Narwhal",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "RapidFireElite U16",
+              "seed": null,
+              "team": "rapidfireelite-u16"
+            },
+            {
+              "label": "CFHC United U16",
+              "seed": null,
+              "team": "cfhc-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P11",
+          "pool": "Narwhal",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16",
+              "seed": null,
+              "team": "centercourt-fhc-u16"
+            },
+            {
+              "label": "Falcon FHC Black U16",
+              "seed": null,
+              "team": "falcon-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P8",
+          "pool": "Narwhal",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CFHC Pride U16",
+              "seed": null,
+              "team": "cfhc-pride-u16"
+            },
+            {
+              "label": "Falcon FHC Black U16",
+              "seed": null,
+              "team": "falcon-fhc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P9",
+          "pool": "Narwhal",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "RapidFireElite U16",
+              "seed": null,
+              "team": "rapidfireelite-u16"
+            },
+            {
+              "label": "Phoenix Elite U16",
+              "seed": null,
+              "team": "phoenix-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P14",
+          "pool": "Narwhal",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16",
+              "seed": null,
+              "team": "centercourt-fhc-u16"
+            },
+            {
+              "label": "Phoenix Elite U16",
+              "seed": null,
+              "team": "phoenix-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P12",
+          "pool": "Narwhal",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CFHC Pride U16",
+              "seed": null,
+              "team": "cfhc-pride-u16"
+            },
+            {
+              "label": "RapidFireElite U16",
+              "seed": null,
+              "team": "rapidfireelite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P1",
+          "pool": "Narwhal",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CFHC Pride U16",
+              "seed": null,
+              "team": "cfhc-pride-u16"
+            },
+            {
+              "label": "Phoenix Elite U16",
+              "seed": null,
+              "team": "phoenix-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:06",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P2",
+          "pool": "Narwhal",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16",
+              "seed": null,
+              "team": "centercourt-fhc-u16"
+            },
+            {
+              "label": "RapidFireElite U16",
+              "seed": null,
+              "team": "rapidfireelite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:06",
+          "winner": 0
+        }
+      ],
+      "name": "U-16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Narwhal",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "surf-and-sand-white-u16",
+              "w": 4
+            },
+            {
+              "ga": 2,
+              "gd": 8,
+              "gf": 10,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "cfhc-united-u16",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "centercourt-fhc-u16",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "phoenix-elite-u16",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "falcon-fhc-black-u16",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "cfhc-pride-u16",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -8,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "rapidfireelite-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "centercourt-fhc-u16",
+          "name": "Centercourt FHC U16"
+        },
+        {
+          "club": null,
+          "key": "cfhc-pride-u16",
+          "name": "CFHC Pride U16"
+        },
+        {
+          "club": null,
+          "key": "cfhc-united-u16",
+          "name": "CFHC United U16"
+        },
+        {
+          "club": null,
+          "key": "falcon-fhc-black-u16",
+          "name": "Falcon FHC Black U16"
+        },
+        {
+          "club": null,
+          "key": "phoenix-elite-u16",
+          "name": "Phoenix Elite U16"
+        },
+        {
+          "club": null,
+          "key": "rapidfireelite-u16",
+          "name": "RapidFireElite U16"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-white-u16",
+          "name": "Surf & Sand White U16"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P6",
+          "pool": "Octopus",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf Starfish U16",
+              "seed": null,
+              "team": "surf-starfish-u16"
+            },
+            {
+              "label": "Raiders FH U16",
+              "seed": null,
+              "team": "raiders-fh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P2",
+          "pool": "Octopus",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf Starfish U16",
+              "seed": null,
+              "team": "surf-starfish-u16"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:46",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P8",
+          "pool": "Octopus",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Raiders FH U16",
+              "seed": null,
+              "team": "raiders-fh-u16"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P9",
+          "pool": "Octopus",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf Starfish U16",
+              "seed": null,
+              "team": "surf-starfish-u16"
+            },
+            {
+              "label": "Falcon FHC- U16",
+              "seed": null,
+              "team": "falcon-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P11",
+          "pool": "Octopus",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf Starfish U16",
+              "seed": null,
+              "team": "surf-starfish-u16"
+            },
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P10",
+          "pool": "Octopus",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand Blue U16",
+              "seed": null,
+              "team": "surf-and-sand-blue-u16"
+            },
+            {
+              "label": "Raiders FH U16",
+              "seed": null,
+              "team": "raiders-fh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P1",
+          "pool": "Octopus",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand Blue U16",
+              "seed": null,
+              "team": "surf-and-sand-blue-u16"
+            },
+            {
+              "label": "Falcon FHC- U16",
+              "seed": null,
+              "team": "falcon-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P3",
+          "pool": "Octopus",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Raiders FH U16",
+              "seed": null,
+              "team": "raiders-fh-u16"
+            },
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:22",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P7",
+          "pool": "Octopus",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand Blue U16",
+              "seed": null,
+              "team": "surf-and-sand-blue-u16"
+            },
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:48",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P4",
+          "pool": "Octopus",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand Blue U16",
+              "seed": null,
+              "team": "surf-and-sand-blue-u16"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:14",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P12",
+          "pool": "Octopus",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC- U16",
+              "seed": null,
+              "team": "falcon-fhc-u16"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P5",
+          "pool": "Octopus",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC- U16",
+              "seed": null,
+              "team": "falcon-fhc-u16"
+            },
+            {
+              "label": "KROSSFIRE 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:06",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 (11v11)",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Octopus",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "raiders-fh-u16",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 2,
+              "gf": 3,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "falcon-fhc-u16",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "jersey-intensity-u16",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "krossfire-16",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "surf-and-sand-blue-u16",
+              "w": 0
+            },
+            {
+              "ga": 3,
+              "gd": -3,
+              "gf": 0,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "surf-starfish-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-11v11",
+      "teams": [
+        {
+          "club": null,
+          "key": "falcon-fhc-u16",
+          "name": "Falcon FHC- U16"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-u16",
+          "name": "Jersey Intensity U16"
+        },
+        {
+          "club": null,
+          "key": "krossfire-16",
+          "name": "KROSSFIRE 16"
+        },
+        {
+          "club": null,
+          "key": "raiders-fh-u16",
+          "name": "Raiders FH U16"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-blue-u16",
+          "name": "Surf & Sand Blue U16"
+        },
+        {
+          "club": null,
+          "key": "surf-starfish-u16",
+          "name": "Surf Starfish U16"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P7",
+          "pool": "Sharks",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "Waypoint Field Hockey U19",
+              "seed": null,
+              "team": "waypoint-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:02",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P12",
+          "pool": "Sharks",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CFHC Bold U19",
+              "seed": null,
+              "team": "cfhc-bold-u19"
+            },
+            {
+              "label": "H3 U19",
+              "seed": null,
+              "team": "h3-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:02",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P8",
+          "pool": "Sharks",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC Black U19",
+              "seed": null,
+              "team": "falcon-fhc-black-u19"
+            },
+            {
+              "label": "H3 U19",
+              "seed": null,
+              "team": "h3-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P11",
+          "pool": "Sharks",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "ST Storm U19",
+              "seed": null,
+              "team": "st-storm-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:28",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P5",
+          "pool": "Sharks",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC Black U19",
+              "seed": null,
+              "team": "falcon-fhc-black-u19"
+            },
+            {
+              "label": "NJ Grit U19",
+              "seed": null,
+              "team": "nj-grit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:54",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P9",
+          "pool": "Sharks",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CFHC Bold U19",
+              "seed": null,
+              "team": "cfhc-bold-u19"
+            },
+            {
+              "label": "NJ Grit U19",
+              "seed": null,
+              "team": "nj-grit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P13",
+          "pool": "Sharks",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "ST Storm U19",
+              "seed": null,
+              "team": "st-storm-u19"
+            },
+            {
+              "label": "Waypoint Field Hockey U19",
+              "seed": null,
+              "team": "waypoint-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:46",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P1",
+          "pool": "Sharks",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H3 U19",
+              "seed": null,
+              "team": "h3-u19"
+            },
+            {
+              "label": "NJ Grit U19",
+              "seed": null,
+              "team": "nj-grit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:12",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P14",
+          "pool": "Sharks",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "NJ Grit U19",
+              "seed": null,
+              "team": "nj-grit-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:38",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P4",
+          "pool": "Sharks",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H3 U19",
+              "seed": null,
+              "team": "h3-u19"
+            },
+            {
+              "label": "Waypoint Field Hockey U19",
+              "seed": null,
+              "team": "waypoint-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P6",
+          "pool": "Sharks",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "ST Storm U19",
+              "seed": null,
+              "team": "st-storm-u19"
+            },
+            {
+              "label": "CFHC Bold U19",
+              "seed": null,
+              "team": "cfhc-bold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:04",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5A",
+          "label": null,
+          "number": "P2",
+          "pool": "Sharks",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U19",
+              "seed": null,
+              "team": "dynasty-u19"
+            },
+            {
+              "label": "CFHC Bold U19",
+              "seed": null,
+              "team": "cfhc-bold-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P10",
+          "pool": "Sharks",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC Black U19",
+              "seed": null,
+              "team": "falcon-fhc-black-u19"
+            },
+            {
+              "label": "Waypoint Field Hockey U19",
+              "seed": null,
+              "team": "waypoint-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 5B",
+          "label": null,
+          "number": "P3",
+          "pool": "Sharks",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Falcon FHC Black U19",
+              "seed": null,
+              "team": "falcon-fhc-black-u19"
+            },
+            {
+              "label": "ST Storm U19",
+              "seed": null,
+              "team": "st-storm-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:56",
+          "winner": 1
+        }
+      ],
+      "name": "U-19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Sharks",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "dynasty-u19",
+              "w": 4
+            },
+            {
+              "ga": 1,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "h3-u19",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "st-storm-u19",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "nj-grit-u19",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": 1,
+              "gf": 7,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "falcon-fhc-black-u19",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -10,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "cfhc-bold-u19",
+              "w": 0
+            },
+            {
+              "ga": 14,
+              "gd": -14,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "waypoint-field-hockey-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "cfhc-bold-u19",
+          "name": "CFHC Bold U19"
+        },
+        {
+          "club": null,
+          "key": "dynasty-u19",
+          "name": "Dynasty U19"
+        },
+        {
+          "club": null,
+          "key": "falcon-fhc-black-u19",
+          "name": "Falcon FHC Black U19"
+        },
+        {
+          "club": null,
+          "key": "h3-u19",
+          "name": "H3 U19"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u19",
+          "name": "NJ Grit U19"
+        },
+        {
+          "club": null,
+          "key": "st-storm-u19",
+          "name": "ST Storm U19"
+        },
+        {
+          "club": null,
+          "key": "waypoint-field-hockey-u19",
+          "name": "Waypoint Field Hockey U19"
+        }
+      ]
+    },
+    {
+      "format": "11v11",
+      "games": [
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P3",
+          "pool": "Whales",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "KROSSFIRE1619",
+              "seed": null,
+              "team": "krossfire1619"
+            },
+            {
+              "label": "Falcon FHC U19",
+              "seed": null,
+              "team": "falcon-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P8",
+          "pool": "Whales",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "Velocity U19",
+              "seed": null,
+              "team": "velocity-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:26",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P1",
+          "pool": "Whales",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "Falcon FHC U19",
+              "seed": null,
+              "team": "falcon-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:52",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P5",
+          "pool": "Whales",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Velocity U19",
+              "seed": null,
+              "team": "velocity-u19"
+            },
+            {
+              "label": "KROSSFIRE1619",
+              "seed": null,
+              "team": "krossfire1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:18",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P9",
+          "pool": "Whales",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "KROSSFIRE1619",
+              "seed": null,
+              "team": "krossfire1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:44",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P4",
+          "pool": "Whales",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf & Sand U19",
+              "seed": null,
+              "team": "surf-and-sand-u19"
+            },
+            {
+              "label": "Surf Sea Turtles U19",
+              "seed": null,
+              "team": "surf-sea-turtles-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": null
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P6",
+          "pool": "Whales",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surf Sea Turtles U19",
+              "seed": null,
+              "team": "surf-sea-turtles-u19"
+            },
+            {
+              "label": "Falcon FHC U19",
+              "seed": null,
+              "team": "falcon-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:36",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P10",
+          "pool": "Whales",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Velocity U19",
+              "seed": null,
+              "team": "velocity-u19"
+            },
+            {
+              "label": "Falcon FHC U19",
+              "seed": null,
+              "team": "falcon-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:02",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P7",
+          "pool": "Whales",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Surf Sea Turtles U19",
+              "seed": null,
+              "team": "surf-sea-turtles-u19"
+            },
+            {
+              "label": "KROSSFIRE1619",
+              "seed": null,
+              "team": "krossfire1619"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:28",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-15",
+          "field": "Monmouth Regional High School - 6A",
+          "label": null,
+          "number": "P2",
+          "pool": "Whales",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Surf Sea Turtles U19",
+              "seed": null,
+              "team": "surf-sea-turtles-u19"
+            },
+            {
+              "label": "Velocity U19",
+              "seed": null,
+              "team": "velocity-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:54",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 (11v11)",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Whales",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "krossfire1619",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "falcon-fhc-u19",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "surf-sea-turtles-u19",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "velocity-u19",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -7,
+              "gf": 0,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "surf-and-sand-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-11v11",
+      "teams": [
+        {
+          "club": null,
+          "key": "falcon-fhc-u19",
+          "name": "Falcon FHC U19"
+        },
+        {
+          "club": null,
+          "key": "krossfire1619",
+          "name": "KROSSFIRE1619"
+        },
+        {
+          "club": null,
+          "key": "surf-and-sand-u19",
+          "name": "Surf & Sand U19"
+        },
+        {
+          "club": null,
+          "key": "surf-sea-turtles-u19",
+          "name": "Surf Sea Turtles U19"
+        },
+        {
+          "club": null,
+          "key": "velocity-u19",
+          "name": "Velocity U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-15",
+  "id": "surf-sand-fall-showcase-2026",
+  "kind": "tournament",
+  "name": "2026 Surf & Sand Fall College Showcase",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Surf & Sand Field Hockey",
+  "place": "Tinton Falls, N.J.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260716124426839002451252fea4c",
+  "series": "surf-sand-fall-showcase",
+  "sources": [
+    {
+      "quote": "Surf & Sand Fall College Showcase (2026) Nov 15, 2026 Tinton Falls, NJ",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260716124426839002451252fea4c",
+      "what": "TourneyMachine’s results for the Surf & Sand Fall College Showcase (2026)"
+    },
+    {
+      "quote": "Date: November 15, 2026 … Format: 7 v 7 & 11 v 11",
+      "url": "https://www.surfandsandfieldhockey.com/copy-of-2026-fall-college-showcase",
+      "what": "Surf & Sand’s page for the showcase (its date and venue, and that it has games of seven and of eleven a side)"
+    }
+  ],
+  "start": "2026-11-15",
+  "venue": "Monmouth Regional High School"
+}

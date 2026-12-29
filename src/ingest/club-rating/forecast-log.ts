@@ -58,8 +58,8 @@ const FreezeSchema = z
     frozenOn: Day,
     /** What they were made from: the season's games the rating held, and the day of the last. */
     from: z.object({ games: z.number().int().min(0), through: Day.nullable() }),
-    /** The model's constants that day; one frozen before §76 has none of its. */
-    method: RatingFileSchema.shape.method.omit({ draws: true, seed: true }).partial({ lambdaLabel: true, lambdaMark: true, bestTeam: true, surplusCarry: true }),
+    /** The model's constants that day; one frozen before §76 or §81.8 has none of its. */
+    method: RatingFileSchema.shape.method.omit({ draws: true, seed: true }).partial({ lambdaLabel: true, lambdaMark: true, bestTeam: true, surplusCarry: true, lowerFlight: true }),
     games: z.array(FrozenGameSchema).min(1),
   })
   .refine((f) => f.games.every((g) => g.date > f.frozenOn), 'a forecast frozen on or after its game’s day');

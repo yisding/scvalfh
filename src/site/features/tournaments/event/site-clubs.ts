@@ -1,5 +1,7 @@
+import { nationalClubLogo } from '../../../../store/tournaments/club-logos';
 import { getClub } from '../../../../store/clubs/clubs';
 import { CLUB_REGION_SITE_REGION, clubDisplayName } from '../../../../domain/clubs/clubs-schema';
+import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { REGION_WORDS } from '../../../shared/clubs/region-words';
 
 /**
@@ -20,6 +22,9 @@ export interface SiteClubInfo {
   website: string | null;
   description: string | null;
 }
+
+/** The logo of an event's club (src/store/tournaments/club-logos.ts), or null: a club made from a team name has none. */
+export const eventClubLogo = (club: Pick<FestivalClub, 'page'>): string | null => (club.page === null ? null : nationalClubLogo(club.page));
 
 export type SiteClubLookup = (slug: string) => SiteClubInfo | null;
 

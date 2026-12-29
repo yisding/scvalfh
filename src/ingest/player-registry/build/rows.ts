@@ -17,6 +17,8 @@ export interface Row extends Sighting {
   curated?: boolean;
   /** Keys the row answered to before curation or the career guard changed them: only for keeping an id. */
   formerKeys: string[];
+  /** The full names of a stat line that gives only an initial, from the registry before (previous-registry.ts). */
+  knownAs?: readonly string[];
   /** True for a carried stint an earlier build already marked `gone`. */
   gone?: boolean;
 }

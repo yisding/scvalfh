@@ -33,17 +33,12 @@ export type MembershipSource =
   | { kind: 'official' }
   | { kind: 'alignment'; source: string };
 
-/** Which of the three wordings the teams `slugs` of `division` get (see listedAsMaxPrepsLists). */
+/**
+ * Which of the three wordings the teams `slugs` of `division` get (see listedAsMaxPrepsLists). Each says "team", never
+ * "member": the copy rules (scripts/checks/assert-copy.ts) forbid "Sunset member(s)".
+ */
 export function membershipSource(division: DivisionId, slugs: readonly TeamSlug[]): MembershipSource {
   if (getDivision(division).official.mode !== 'none') return { kind: 'official' };
   if (listedAsMaxPrepsLists(division, slugs)) return { kind: 'maxpreps' };
   return { kind: 'alignment', source: leagueOfDivision(division).alignmentSource };
-}
-
-/**
- * 'a' or 'an' before a division name: "an Avocado team", "a Metro South Bay team". The callers say
- * "team", never "member": the copy rules (scripts/checks/assert-copy.ts) forbid "Sunset member(s)".
- */
-export function articleFor(word: string): 'a' | 'an' {
-  return /^[aeiou]/i.test(word) ? 'an' : 'a';
 }

@@ -2,7 +2,7 @@ import type { FestivalClub } from '../../../../domain/tournaments/event-clubs';
 import { plural } from '../../../../core/words';
 import { recordString } from '../../../../domain/games/record-words';
 import { clubHref, teamRef, type EventModel, type TeamRef } from './model/event-model';
-import { siteClubInfo, type SiteClubLookup } from './site-clubs';
+import { eventClubLogo, siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
  * An event's clubs page (DESIGN §35 §6): every club with a team at it, A–Z, the California clubs first in
@@ -15,6 +15,8 @@ export interface ClubRowModel {
   /** Its page (clubHref), or null for a club made from a team name. */
   href: string | null;
   name: string;
+  /** Its logo (eventClubLogo), or null. */
+  logo: string | null;
   /**
    * 'San Francisco' (this site's club region) for a California club, else the curated hometown ('Madison, Conn.')
    * or none.
@@ -67,6 +69,7 @@ export function clubRow(m: EventModel, club: FestivalClub, site: SiteClubLookup 
     slug: club.slug,
     href: clubHref(club, m.base),
     name: club.name,
+    logo: eventClubLogo(club),
     region: club.california ? (info?.regionLabel ?? club.region) : club.region,
     teams: club.teamIds.map((id) => teamRef(m, id)),
     teamsWord: plural(club.teamIds.length, 'team'),

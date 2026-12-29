@@ -16,8 +16,9 @@ import { ClubPlacesFileSchema } from '../../src/domain/club-rating/club-places-s
 import { buildRating, DEFAULT_BUILD, rateSeason, seasonFits } from '../../src/ingest/club-rating/build';
 import { RATED_EVENTS } from '../../src/domain/club-rating/rated-events';
 import { GAME_AGES, RATING_AGES } from '../../src/domain/club-rating/rated-event';
-import { readRatedGames } from '../../src/ingest/club-rating/games';
+import { printedName, readRatedGames } from '../../src/ingest/club-rating/games';
 import { makeResolver, readIdentity } from '../../src/ingest/club-rating/identity';
+import { sideOf } from '../../src/ingest/club-rating/sides';
 import { DEFAULT_PARAMS } from '../../src/ingest/club-rating/params';
 import { expectedBest } from '../../src/ingest/club-rating/depth';
 import { predictStrength } from '../../src/ingest/club-rating/forecast';
@@ -38,7 +39,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([21011, 904, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([22438, 1077, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -73,21 +74,36 @@ describe('the rated games', () => {
     expect(new Set(waves).size).toBe(4);
   });
 
-  it('are 7v7 at the U-14s that play so and at five small-sided events, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
+  it('are 7v7 at the U-14s that play so and at eight small-sided events of the older ages, and co-ed indoor at three festivals’ U-14 (§70.2)', () => {
     const divisions = (kind: string) => RATED_EVENTS.flatMap((e) => Object.entries(e.kinds ?? {}).filter(([, k]) => k === kind).map(([d]) => `${e.id} ${d}`)).sort();
     const small = divisions('small');
-    // The older age groups are small-sided at one Infinity event and at four whole events of twelve-player rosters or 7v7 rules.
+    // The older age groups are small-sided where the organizer's page says so.
     expect(small.filter((d) => /U-?1[69]/.test(d))).toEqual([
+      'hcrp-fall-fest-2026 U16',
       'infinity-spring-fling-2026 U19 Girls',
       'limelight-showcase-2026 U16',
       'limelight-showcase-2026 U19',
       'santa-jam-2026 Open U16/U19',
       'summer-fling-2026 U16',
       'summer-fling-2026 U19',
+      'surf-sand-fall-showcase-2026 U-16',
+      'surf-sand-fall-showcase-2026 U-19',
+      'union-fall-fest-7v7-2026 U16 Pumpkin',
     ]);
     // A U-14 whose name does not say so has it from its organizer's page.
-    expect(small.filter((d) => /U-?14/.test(d) && !/7v7|co-?ed/i.test(d))).toEqual(['cal-cup-2026 U14 Girls', 'ccfhl-fall-youth-2026 U14', 'limelight-showcase-2026 U14', 'santa-jam-2026 U14 Division', 'summer-fling-2026 U14']);
-    expect(small).toHaveLength(33);
+    expect(small.filter((d) => /U-?14/.test(d) && !/7v7|co-?ed/i.test(d))).toEqual([
+      'cal-cup-2026 U14 Girls',
+      'ccfhl-fall-youth-2026 U14',
+      'hcrp-fall-classic-2026 U14',
+      'hcrp-fall-fest-2026 U14',
+      'limelight-showcase-2026 U14',
+      'runway-rampage-2026 U14 Candy',
+      'runway-rampage-2026 U14 Spell',
+      'santa-jam-2026 U14 Division',
+      'summer-fling-2026 U14',
+      'surf-sand-fall-showcase-2026 U-14',
+    ]);
+    expect(small).toHaveLength(45);
     expect(divisions('coed')).toEqual(['nif-2025 Co-Ed U-14', 'nif-2026 U14', 'nif-ocean-city-2025 U14']);
     // Every rated division that says it is 7v7 or co-ed is read as one, and none that says it is eleven a side.
     for (const e of RATED_EVENTS)
@@ -95,6 +111,40 @@ describe('the rated games', () => {
         if (/7v7|6v6|co-?ed/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeDefined();
         if (/11v11/i.test(d)) expect(e.kinds?.[d], `${e.id} ${d}`).toBeUndefined();
       }
+  });
+
+  it('name the top flight of a league that has them, and of no other event (§81.8)', () => {
+    expect(RATED_EVENTS.filter((e) => e.topFlights?.length).map((e) => [e.id, e.topFlights]).sort()).toEqual([
+      ...['jpol-2024', 'jpol-2025', 'jpol-2026'].map((id) => [id, ['U-16 Elite', 'U-19 Elite']]),
+      ['united-club-league-2026', ['UCL - Elite U14', 'UCL - Elite U16', 'UCL - Elite U19']],
+    ]);
+    for (const e of RATED_EVENTS) for (const d of Object.keys(e.divisions)) if (/elite/i.test(d)) expect(e.topFlights, `${e.id} ${d}`).toContain(d);
+    // JPOL's U-14 has no Elite, so no flights.
+    const flights = (event: string, age: string) => new Set(games.filter((g) => g.event === event && g.age === age).map((g) => g.flight));
+    expect(flights('jpol-2026', 'u14')).toEqual(new Set([undefined]));
+    expect(flights('united-club-league-2026', 'u14')).toEqual(new Set(['top', 'lower']));
+  });
+
+  it('read no division as part of what a club calls its team (§81.8)', () => {
+    const label = (event: string, team: string) => {
+      const g = games.find((x) => x.event === event && x.teams.includes(team))!;
+      return [sideOf(g, team, resolver).label, sideOf(g, team, resolver).mark];
+    };
+    for (const flight of ['Elite', 'Competitive']) expect(label('united-club-league-2026', `Freedom HKY 14 (UCL - ${flight} U14)`), flight).toEqual([null, null]);
+    expect(label('nook-winter-series-2023-12-17', 'Blue Lions FHC (U16 - B)')).toEqual([null, null]);
+    const added = games.flatMap((g) => g.teams.filter((t) => printedName(g, t) !== t));
+    expect(new Set(added).size).toBeGreaterThan(20);
+  });
+
+  it('show no depth at an indoor event a club or a company runs, and only there (§81.2)', () => {
+    // USA Field Hockey's qualifiers, National Indoor Tournament and festivals, and Junior Premier Hockey's league.
+    const shows = /^(?:nitq|nit|nif|jpil)-/;
+    for (const e of [...RATED_EVENTS, ...UPCOMING_EVENTS.map((u) => u.event)]) expect(e.noDepth ?? false, e.id).toBe(e.role === 'indoor' && !shows.test(e.id));
+    const flagged = new Set(RATED_EVENTS.filter((e) => e.noDepth).map((e) => e.id));
+    expect(flagged.size).toBe(30);
+    expect(new Set(games.filter((g) => g.noDepth).map((g) => g.event))).toEqual(flagged);
+    for (const season of ['2025-26', '2026-27'])
+      for (const { clubs } of Object.values(ratingFile(season).ages)) expect(clubs.flatMap((c) => c.deepest.map((d) => d.event)).filter((e) => flagged.has(e))).toEqual([]);
   });
 
   it('are an open division’s at the three Winter Escapes and the Santa Jam alone, one division for every high school age (§68.2)', () => {
@@ -190,7 +240,12 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('Next Level U19 (PA)')).toBe('next-level-pa');
     expect(of('Next Level u16 Grey')).toBe('next-level-md');
     expect(of('U19 Saints Hockey Rocks')).toBe('saints-fhc');
+    // "Aim" is St. Louis's but at the two events in Connecticut, where AIM Athletes is; "CFHC" is Cleveland's but in New Jersey, where it is Centercourt's.
     expect(of('AIM')).toBeNull();
+    expect(resolver.resolve('AIM', 'aim-indoor-jamboree-2024').club).toBe('aim-athletes');
+    expect([of('Aim'), resolver.resolve('Aim', 'htc-winter-hardcourt-2026-12-12').club, of('Aim FHC')]).toEqual(['aim-fh', 'aim-athletes', 'aim-athletes']);
+    expect([of('CFHC U16'), of('CFHC Pride U16')]).toEqual(['cfhc', 'centercourt']);
+    expect([of('Shock U14'), of('WC Shock Blue U16')]).toEqual([null, 'west-chester-shock']);
     // Names no word of which is the club's, each by a page or an official team count (§64.1), beside one still open.
     expect(of('UN1TEDFH')).toBe('wcufha');
     expect(of('U 19 SHR')).toBe('saints-fhc');
@@ -226,7 +281,7 @@ describe('the national club registry, as the rating reads it', () => {
     for (const t of ['Rush Devils', 'RUSH Devils', 'Rush Devils (Liberty)']) expect(resolver.resolve(t).club, t).toBe('rush-devils');
     for (const t of ['RUSH', 'Rush', 'Rush Field Hockey']) expect(resolver.resolve(t).club, t).toBe('rush');
     expect(resolver.resolve('VCRD').club).toBe('vcrd');
-    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
+    for (const t of ['Alpha/Empower Blue U16', 'Alpha-Empower Green', 'Alpha - Empower U14', 'Alpha / Empower 16']) expect(resolver.resolve(t).club, t).toBe('alpha-empower');
     for (const t of ['Alpha', 'Alpha U16 1', 'Alpha Hockey Lime']) expect(resolver.resolve(t).club, t).toBe('alpha-hockey');
     for (const t of ['Empower', 'Empower U14', 'Empower Red U19']) expect(resolver.resolve(t).club, t).toBe('empower-fha');
     expect(resolver.resolve('Breakaway Recruit - Empower').club).toBeNull();
@@ -264,7 +319,7 @@ describe('the model', () => {
 
   it('rates Alpha, Empower and Alpha/Empower each on its own teams, and a game between the first two as one between two clubs (§52.2)', () => {
     const teamsOf = (club: string) => new Set(RATING_AGES.flatMap((age) => fitOf('2025-26')[age].clubs.get(club)!.sides.flatMap((s) => s.teams)));
-    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha[/-]Empower /);
+    for (const t of teamsOf('alpha-empower')) expect(t).toMatch(/^Alpha(?:[/-]| \/ )Empower /);
     for (const t of teamsOf('alpha-hockey')) expect(t).toMatch(/^Alpha(?!.*Empower)/);
     for (const t of teamsOf('empower-fha')) expect(t).toMatch(/^Empower/);
     const met = games.filter((g) => g.event === 'rcc-region-7-u16-2024' && g.teams.includes('Alpha') && g.teams.includes('Empower'));
@@ -383,8 +438,13 @@ describe('the rating files', () => {
       'cape-ann-winter-classic-2026',
       'ccfhl-fall-youth-2026',
       'h2o-holiday-hockey-2026',
+      'hcrp-blizzard-bash-2026',
+      'hcrp-fall-classic-2026',
+      'hcrp-fall-fest-2026',
       'hcrp-holiday-hockey-2026',
       'hcrp-resolution-rumble-2026',
+      'hcrp-winterfest-2026',
+      'htc-winter-hardcourt-2026-12-12',
       'jpil-2027',
       'national-hockey-festival-2026',
       'nif-ocean-city-2026',
@@ -392,11 +452,23 @@ describe('the rating files', () => {
       'nitq-collegeville-2027',
       'nitq-downingtown-2027',
       'nitq-ithaca-2027',
+      'nook-winter-series-2026-12-05',
+      'nook-winter-series-2026-12-06',
+      'nook-winter-series-2026-12-12',
+      'nook-winter-series-2026-12-13',
       'pre-festival-2026',
+      'premier-sticks-campus-series-2026-12-12',
+      'premier-sticks-campus-series-2026-12-13',
+      'premier-sticks-winter-series-2026-12-05',
+      'premier-sticks-winter-series-2026-12-12',
       'premier-sticks-winter-series-2026-12-19',
       'pumpkin-classic-2026',
+      'runway-rampage-2026',
       'santa-jam-2026',
       'shootingstar-2026',
+      'surf-sand-fall-showcase-2026',
+      'union-fall-fest-11v11-2026',
+      'union-fall-fest-7v7-2026',
       'winter-bash-2026',
     ]);
   });

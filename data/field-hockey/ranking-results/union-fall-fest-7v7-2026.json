@@ -1,0 +1,1449 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-28",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Leaves",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Leaves",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U14 Centercourt FHC White",
+              "seed": null,
+              "team": "u14-centercourt-fhc-white"
+            },
+            {
+              "label": "MAYHEM Roar",
+              "seed": null,
+              "team": "mayhem-roar"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Leaves",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U14 SS",
+              "seed": null,
+              "team": "blue-star-u14-ss"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Leaves",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Leaves",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "U14 Centercourt FHC White",
+              "seed": null,
+              "team": "u14-centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Leaves",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U14 SS",
+              "seed": null,
+              "team": "blue-star-u14-ss"
+            },
+            {
+              "label": "MAYHEM Roar",
+              "seed": null,
+              "team": "mayhem-roar"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Leaves",
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U14 Centercourt FHC White",
+              "seed": null,
+              "team": "u14-centercourt-fhc-white"
+            },
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Leaves",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Roar",
+              "seed": null,
+              "team": "mayhem-roar"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Leaves",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U14 SS",
+              "seed": null,
+              "team": "blue-star-u14-ss"
+            },
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Leaves",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon U14 Blue",
+              "seed": null,
+              "team": "horizon-u14-blue"
+            },
+            {
+              "label": "MAYHEM Roar",
+              "seed": null,
+              "team": "mayhem-roar"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P11",
+          "pool": "U14 Leaves",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U14 Centercourt FHC White",
+              "seed": null,
+              "team": "u14-centercourt-fhc-white"
+            },
+            {
+              "label": "Blue Star U14 SS",
+              "seed": null,
+              "team": "blue-star-u14-ss"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6B",
+          "label": null,
+          "number": "P12",
+          "pool": "U14 Leaves",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Leaves",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Leaves",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 19,
+              "gf": 21,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "blue-star-u14-ss",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 5,
+              "gf": 10,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "elite-fhc-black",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "horizon-u14-blue",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": -5,
+              "gf": 6,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "mayhem-roar",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "mayhem-rage",
+              "w": 1
+            },
+            {
+              "ga": 17,
+              "gd": -12,
+              "gf": 5,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "u14-centercourt-fhc-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-leaves",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-u14-ss",
+          "name": "Blue Star U14 SS"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black",
+          "name": "Elite FHC Black"
+        },
+        {
+          "club": null,
+          "key": "horizon-u14-blue",
+          "name": "Horizon U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "mayhem-rage",
+          "name": "MAYHEM Rage"
+        },
+        {
+          "club": null,
+          "key": "mayhem-roar",
+          "name": "MAYHEM Roar"
+        },
+        {
+          "club": null,
+          "key": "u14-centercourt-fhc-white",
+          "name": "U14 Centercourt FHC White"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Maple",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            },
+            {
+              "label": "Blue Star Festival",
+              "seed": null,
+              "team": "blue-star-festival"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Maple",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            },
+            {
+              "label": "SWS Green",
+              "seed": null,
+              "team": "sws-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Maple",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Festival",
+              "seed": null,
+              "team": "blue-star-festival"
+            },
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Maple",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            },
+            {
+              "label": "SWS Green",
+              "seed": null,
+              "team": "sws-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Maple",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS Green",
+              "seed": null,
+              "team": "sws-green"
+            },
+            {
+              "label": "Blue Star Festival",
+              "seed": null,
+              "team": "blue-star-festival"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Maple",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bolts",
+              "seed": null,
+              "team": "powerhouse-bolts"
+            },
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Festival",
+              "seed": 3,
+              "team": "blue-star-festival"
+            },
+            {
+              "label": "PowerHouse Bolts",
+              "seed": 4,
+              "team": "powerhouse-bolts"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hereford Hockey Club",
+              "seed": 1,
+              "team": "hereford-hockey-club"
+            },
+            {
+              "label": "SWS Green",
+              "seed": 2,
+              "team": "sws-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Maple",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Maple",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "hereford-hockey-club",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 1,
+              "gf": 7,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "sws-green",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "blue-star-festival",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-bolts",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-maple",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-festival",
+          "name": "Blue Star Festival"
+        },
+        {
+          "club": null,
+          "key": "hereford-hockey-club",
+          "name": "Hereford Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bolts",
+          "name": "PowerHouse Bolts"
+        },
+        {
+          "club": null,
+          "key": "sws-green",
+          "name": "SWS Green"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Orchard",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            },
+            {
+              "label": "Horizon U12 Spark",
+              "seed": null,
+              "team": "horizon-u12-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze",
+              "seed": null,
+              "team": "powerhouse-bronze"
+            },
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon U12 Spark",
+              "seed": null,
+              "team": "horizon-u12-spark"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "PowerHouse Bronze",
+              "seed": null,
+              "team": "powerhouse-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4A",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Orchard",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "Horizon U12 Spark",
+              "seed": null,
+              "team": "horizon-u12-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Orchard",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze",
+              "seed": null,
+              "team": "powerhouse-bronze"
+            },
+            {
+              "label": "Horizon U12 Spark",
+              "seed": null,
+              "team": "horizon-u12-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 4B",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Orchard",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Bronze",
+              "seed": null,
+              "team": "powerhouse-bronze"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6A",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Orchard",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        }
+      ],
+      "name": "U14 Orchard",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14 Orchard",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 4
+            },
+            {
+              "ga": 4,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "sws-purple",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "horizon-u12-spark",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "powerhouse-bronze",
+              "w": 0
+            },
+            {
+              "ga": 6,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "elite-fhc-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-orchard",
+      "teams": [
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-blue",
+          "name": "Elite FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "horizon-u12-spark",
+          "name": "Horizon U12 Spark"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-bronze",
+          "name": "PowerHouse Bronze"
+        },
+        {
+          "club": null,
+          "key": "sws-purple",
+          "name": "SWS Purple"
+        }
+      ]
+    },
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Pumpkin",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Pumpkin",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Magenta",
+              "seed": null,
+              "team": "blue-star-magenta"
+            },
+            {
+              "label": "U16 Centercourt FHC White",
+              "seed": null,
+              "team": "u16-centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Pumpkin",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6A",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Centercourt FHC White",
+              "seed": null,
+              "team": "u16-centercourt-fhc-white"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 6B",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            },
+            {
+              "label": "Blue Star Magenta",
+              "seed": null,
+              "team": "blue-star-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "U16 Centercourt FHC White",
+              "seed": null,
+              "team": "u16-centercourt-fhc-white"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            },
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Pumpkin",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Magenta",
+              "seed": null,
+              "team": "blue-star-magenta"
+            },
+            {
+              "label": "Elite FHC Black",
+              "seed": null,
+              "team": "elite-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5A",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Pumpkin",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elite FHC Blue",
+              "seed": null,
+              "team": "elite-fhc-blue"
+            },
+            {
+              "label": "Blue Star Magenta",
+              "seed": null,
+              "team": "blue-star-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-11-07",
+          "field": "WSFS Bank Sportsplex - Widener Turf 5B",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Pumpkin",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Centercourt FHC White",
+              "seed": null,
+              "team": "u16-centercourt-fhc-white"
+            },
+            {
+              "label": "Elite FHC Gray",
+              "seed": null,
+              "team": "elite-fhc-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Pumpkin",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16 Pumpkin",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 23,
+              "gf": 23,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "elite-fhc-black",
+              "w": 4
+            },
+            {
+              "ga": 5,
+              "gd": 5,
+              "gf": 10,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "elite-fhc-blue",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -5,
+              "gf": 8,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "u16-centercourt-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "blue-star-magenta",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -17,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "elite-fhc-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-pumpkin",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-magenta",
+          "name": "Blue Star Magenta"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-black",
+          "name": "Elite FHC Black"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-blue",
+          "name": "Elite FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc-gray",
+          "name": "Elite FHC Gray"
+        },
+        {
+          "club": null,
+          "key": "u16-centercourt-fhc-white",
+          "name": "U16 Centercourt FHC White"
+        }
+      ]
+    }
+  ],
+  "end": "2026-11-07",
+  "id": "union-fall-fest-7v7-2026",
+  "kind": "tournament",
+  "name": "2026 Union Sports Fall Fest, 7v7",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its divisions younger than U-14 are not kept."
+  ],
+  "organizer": "Union Sports",
+  "place": "Chester, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026091714171331125d32eb06c5c42",
+  "series": "union-fall-fest-7v7",
+  "sources": [
+    {
+      "quote": "Union Sports Fall Fest - 7v7 Nov 7, 2026 Chester, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026091714171331125d32eb06c5c42",
+      "what": "TourneyMachine’s results for the Union Sports Fall Fest - 7v7"
+    },
+    {
+      "quote": "The third annual Fall Fest Field Hockey Tournament presented by Union Sports returns to the WSFS Bank Sportsplex this November 7th and 8th! … open to 7v7 (U10-U19) and 11v11 (U14, U16, U19) teams.",
+      "url": "https://www.wsfsbanksportsplex.com/fall-fest-field-hockey-tournament/",
+      "what": "The WSFS Bank Sportsplex’s page for the tournament (its dates, and the ages that play seven and eleven a side)"
+    }
+  ],
+  "start": "2026-11-07",
+  "venue": "WSFS Bank Sportsplex"
+}

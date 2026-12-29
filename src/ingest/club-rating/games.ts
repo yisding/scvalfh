@@ -32,8 +32,14 @@ export interface RatedGame {
   /** The two teams' names as the source prints them, with the division after a name two squads share (`separateDivisions`). */
   teams: [string, string];
   score: [number, number];
+  /** Its division, at an event whose divisions are separate: what `teams` has after a name two squads share. */
+  division?: string;
   /** Its event's pools were drawn by strength (RatedEvent.seededPools, §72.2). */
   seeded?: true;
+  /** Its event shows no depth (RatedEvent.noDepth, §81.2). */
+  noDepth?: true;
+  /** Its division's flight, at an event that has them in the game's age group (RatedEvent.topFlights, §81.8). */
+  flight?: 'top' | 'lower';
 }
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -43,6 +49,24 @@ function readArchived(root: string, folder: string, ev: RatedEvent): PastEdition
   const edition = PastEditionSchema.parse(JSON.parse(readFileSync(file, 'utf8')));
   if (edition.id !== ev.id) throw new Error(`club rating: ${file} holds ${edition.id}`);
   return edition;
+}
+
+/** What an event says of its every game. */
+const flags = (ev: RatedEvent) => ({ ...(ev.seededPools ? { seeded: true as const } : {}), ...(ev.noDepth ? { noDepth: true as const } : {}) });
+
+/** The flight of an event's division: none where the organizer made no top flight in its age group. */
+function flightOf(ev: RatedEvent, division: string): Pick<RatedGame, 'flight'> {
+  const tops = ev.topFlights ?? [];
+  if (tops.includes(division)) return { flight: 'top' };
+  return tops.some((d) => ev.divisions[d] === ev.divisions[division]) ? { flight: 'lower' } : {};
+}
+
+const inDivision = (name: string, division: string) => `${name} (${division})`;
+
+/** A team's name as the source prints it, the division readRatedGames put after it taken off. */
+export function printedName(game: RatedGame, team: string): string {
+  const added = game.division === undefined ? '' : inDivision('', game.division);
+  return added !== '' && team.endsWith(added) ? team.slice(0, -added.length) : team;
 }
 
 /** An edition's rated games: the scored ones, or, when `scheduled`, those with two teams and no score yet (each read as 0-0). */
@@ -62,7 +86,7 @@ function archivedGames(edition: PastEdition, ev: RatedEvent, scheduled = false):
     const age = ev.divisions[division.name];
     if (!age) continue;
     seen.add(division.name);
-    const names = new Map(division.teams.map((t) => [t.key, (fielded.get(nameKey(age, t.name)) ?? 1) > 1 ? `${t.name} (${division.name})` : t.name]));
+    const names = new Map(division.teams.map((t) => [t.key, (fielded.get(nameKey(age, t.name)) ?? 1) > 1 ? inDivision(t.name, division.name) : t.name]));
     for (const g of division.games) {
       const [a, b] = g.sides;
       if ((g.score === null) !== scheduled || !a.team || !b.team || g.label === 'Friendly') continue;
@@ -76,7 +100,9 @@ function archivedGames(edition: PastEdition, ev: RatedEvent, scheduled = false):
         date,
         teams: [names.get(a.team)!, names.get(b.team)!],
         score: [score[0], score[1]],
-        ...(ev.seededPools ? { seeded: true } : {}),
+        ...flags(ev),
+        ...(ev.separateDivisions ? { division: division.name } : {}),
+        ...flightOf(ev, division.name),
       });
     }
   }
@@ -117,7 +143,7 @@ function liveGames(root: string, ev: RatedEvent, scheduled = false): RatedGame[]
       date,
       teams: [names.get(a.teamId)!, names.get(b.teamId)!],
       score: [score[0]!, score[1]!],
-      ...(ev.seededPools ? { seeded: true } : {}),
+      ...flags(ev),
     });
   }
   return out;
@@ -128,6 +154,8 @@ function checkDivisions(ev: RatedEvent, seen: Set<string>): void {
   if (missing.length > 0) throw new Error(`club rating: ${ev.id} has no division ${missing.join(', ')}`);
   const unrated = Object.keys(ev.kinds ?? {}).filter((d) => !(d in ev.divisions));
   if (unrated.length > 0) throw new Error(`club rating: ${ev.id} names a kind for ${unrated.join(', ')}, which it does not rate`);
+  const flights = (ev.topFlights ?? []).filter((d) => !(d in ev.divisions));
+  if (flights.length > 0) throw new Error(`club rating: ${ev.id} names a top flight ${flights.join(', ')}, which it does not rate`);
 }
 
 /** Every rated game, in event-list order. Throws on a missing file, division or tournament. */

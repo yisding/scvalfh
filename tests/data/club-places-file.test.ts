@@ -127,10 +127,10 @@ describe('the clubs’ places', () => {
     }
   });
 
-  it('rest on the owner’s word for the seven towns and one area no page read names, each with a note that says so', () => {
+  it('rest on the owner’s word for the eight towns and two areas no page read names, each with a note that says so', () => {
     const given = clubs.filter((c) => 'owner' in c.source);
     // A page that names the town replaces the owner's word: then the club leaves this list.
-    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'goa-reds', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'rise-up']);
+    expect(given.map((c) => c.slug)).toEqual(['beastie', 'dragonrunners', 'goa-reds', 'kings', 'la-tigers', 'oklahoma-fhc', 'owego', 'pa-accelerated', 'rapid-fire-elite', 'rise-up']);
     for (const c of given) expect(c.note, c.slug).toMatch(/^The owner’s word\b/);
     // Instagram refuses programs, so an address there is what the owner gave, never a page read.
     for (const c of clubs) if ('url' in c.source) expect(c.source.url, c.slug).not.toContain('instagram.com');

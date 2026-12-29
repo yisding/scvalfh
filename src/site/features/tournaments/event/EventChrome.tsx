@@ -21,6 +21,8 @@ import { eventModel } from './model/build-model';
  */
 export interface EventChromeProps {
   title: string;
+  /** The logo of the club a team page's team plays for, when it has one. */
+  lead?: React.ReactNode;
   meta?: React.ReactNode;
   current: string;
   exact?: boolean;
@@ -32,12 +34,12 @@ export interface EventChromeProps {
 const pieces = (meta: React.ReactNode): React.ReactNode[] =>
   Children.toArray(isValidElement<{ children?: React.ReactNode }>(meta) && meta.type === Fragment ? meta.props.children : meta);
 
-export function EventChrome({ title, meta, current, exact = true, event }: EventChromeProps) {
+export function EventChrome({ title, lead, meta, current, exact = true, event }: EventChromeProps) {
   const m = eventModel(event);
   const chrome = buildChrome(m);
   return (
     <>
-      <PageHeader title={title} meta={current === 'overview' ? meta : [...chrome.facts.map((fact) => <span key={fact}>{fact}</span>), ...pieces(meta)]}>
+      <PageHeader title={title} lead={lead} meta={current === 'overview' ? meta : [...chrome.facts.map((fact) => <span key={fact}>{fact}</span>), ...pieces(meta)]}>
         <nav aria-label={m.event.navLabel} className="sx-print-hide">
           <ul className="sx-tabs">
             {chrome.tabs.map((tab) => (

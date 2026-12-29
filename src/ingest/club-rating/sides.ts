@@ -4,13 +4,13 @@
  * and one outing of a named team, whose level its outings share (§61). Indoor and outdoor teams of one name are two teams.
  *
  * An open team (§68.2) plays in one division for high school girls of every age, and tells half as much about each of its
- * club's U-16 and U-19. A 7v7 or co-ed team (§70) tells about the club's level at its age group, but shows no depth. A team no
- * club claims is a club of its own, rated and never ranked.
+ * club's U-16 and U-19. A 7v7 or co-ed team (§70), or one at an indoor event a club or a company runs (§81.2), tells about the
+ * club's level at its age group, but shows no depth. A team no club claims is a club of its own, rated and never ranked.
  */
 
 import type { DivisionKind, GameAge, GameRole } from '../../domain/club-rating/rated-event';
 import { OPEN_AGES } from '../../domain/club-rating/rated-event';
-import type { RatedGame } from './games';
+import { printedName, type RatedGame } from './games';
 import type { Resolver } from './identity';
 import type { RatingParams } from './params';
 
@@ -28,10 +28,14 @@ export interface SideKey {
   /** What the club calls the named team, by club, and the number or colour in it (labels.ts); null for none, and wherever `team` is. */
   label: string | null;
   mark: string | null;
-  /** Where the club's team played, for its depth; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
+  /** Where the club's team played; null for a championship side, an open, 7v7 or co-ed team or a team no club claims. */
   surface: 'outdoor' | 'indoor' | null;
+  /** Whether the team counts toward the club's depth: one with a `surface`, at an event that shows depth (RatedEvent.noDepth). */
+  showsDepth: boolean;
   /** Its division's kind, for a 7v7 or co-ed team (§70). */
   kind: DivisionKind | null;
+  /** Whether it plays in a lower flight, where the event has a top one (RatedEvent.topFlights, §81.8). */
+  lower: boolean;
 }
 
 /** A game's weight in the fit: an outdoor game's 1 (a 7v7 one's too, §70.2), or the indoor or festival weight (§53.2, §55.3). */
@@ -67,11 +71,12 @@ function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
   const name = `${kind === null ? '' : `${kind}:`}${team.trim().toLowerCase()}`;
   if (club === null) {
     const key = `team:${game.event}:${age}:${name}`;
-    return { club: key, age, side: key, event: game.event, attached: false, team: null, label: null, mark: null, surface: null, kind };
+    return { club: key, age, side: key, event: game.event, attached: false, team: null, label: null, mark: null, surface: null, showsDepth: false, kind, lower: false };
   }
-  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, label: null, mark: null, surface: null, kind };
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true, team: null, label: null, mark: null, surface: null, showsDepth: false, kind, lower: false };
   const surface = game.role === 'showcase' ? 'outdoor' : 'indoor';
-  const { own, mark } = resolver.label(team);
+  const elevenOrIndoor = age !== 'open' && kind === null;
+  const { own, mark } = resolver.label(printedName(game, team));
   return {
     club,
     age,
@@ -81,29 +86,40 @@ function readSide(game: RatedGame, team: string, resolver: Resolver): SideKey {
     team: `${club}|${age}|${kind ?? surface}|${name}`,
     label: own === '' ? null : `${club}|${own}`,
     mark: mark === '' ? null : mark,
-    surface: age === 'open' || kind !== null ? null : surface,
+    surface: elevenOrIndoor ? surface : null,
+    showsDepth: elevenOrIndoor && !game.noDepth,
     kind,
+    lower: game.flight === 'lower',
   };
 }
 
-const elevenKey = (event: string, age: GameAge, club: string) => `${event}|${age}|${club}`;
+/** What makes another team of a club's its lesser one at an event and age group: an eleven, or a team in the top flight. */
+type First = 'eleven' | 'top';
+const firstKey = (first: First, event: string, age: GameAge, club: string) => `${first}|${event}|${age}|${club}`;
 
-/** The clubs that bring an eleven to each showcase, by event and age group: where a 7v7 side of theirs is the reserve (§70.3). */
-export function elevens(games: readonly RatedGame[], resolver: Resolver): Set<string> {
+/**
+ * The clubs that bring an eleven to each showcase, by event and age group: where a 7v7 side of theirs is the reserve (§70.3);
+ * and those with a team in each top flight, where a team of theirs in a lower one is their lesser (§81.8).
+ */
+export function firstTeams(games: readonly RatedGame[], resolver: Resolver): Set<string> {
   const out = new Set<string>();
   for (const g of games) {
-    if (g.role !== 'showcase') continue;
+    if (g.role !== 'showcase' && g.flight !== 'top') continue;
     for (const team of g.teams) {
       const { club } = resolver.resolve(team, g.event);
-      if (club !== null) out.add(elevenKey(g.event, g.age, club));
+      if (club === null) continue;
+      if (g.role === 'showcase') out.add(firstKey('eleven', g.event, g.age, club));
+      if (g.flight === 'top') out.add(firstKey('top', g.event, g.age, club));
     }
   }
   return out;
 }
 
-/** How far below its club's level a side is expected to play, in goals (§70.3): `reserve` for a 7v7 side beside its club's eleven. */
-export function heldBack(s: SideKey, eleven: ReadonlySet<string>, p: RatingParams): number {
-  return s.kind === 'small' && s.attached && eleven.has(elevenKey(s.event!, s.age, s.club)) ? p.reserve : 0;
+/** How far below its club's level a side is expected to play, in goals: `reserve` for a 7v7 side beside its club's eleven (§70.3), `lowerFlight` for one a flight below another of its club's (§81.8). */
+export function heldBack(s: SideKey, firsts: ReadonlySet<string>, p: RatingParams): number {
+  if (!s.attached || s.event === null) return 0;
+  const beside = (first: First) => firsts.has(firstKey(first, s.event!, s.age, s.club));
+  return (s.kind === 'small' && beside('eleven') ? p.reserve : 0) + (s.lower && beside('top') ? p.lowerFlight : 0);
 }
 
 /**

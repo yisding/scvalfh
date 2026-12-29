@@ -43,12 +43,11 @@ import type { LeagueId, TeamSlug } from '../../model/ids';
  * with JS off; storage is never written here. The ACTIVE state is computed from the path part of
  * the base `href` (and of the league targets), so `/standings/bval` lights Standings,
  * `/playoffs/mcal` lights Playoffs, and a `#hash` target (`/playoffs#bval`, `/teams#bval`,
- * `/schedule#<date>`) never breaks `aria-current`.
+ * `/schedule/bval#<date>`) never breaks `aria-current`.
  */
 export interface NavLinkProps {
   /**
-   * The destination. It may carry a `#fragment` (the Scores tab lands on a date on /schedule);
-   * only the path part is compared with the current route.
+   * The destination. It may carry a `#fragment`; only the path part is compared with the current route.
    */
   href: string;
   /**

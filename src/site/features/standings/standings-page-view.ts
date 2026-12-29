@@ -18,7 +18,7 @@ import {
   getStandings,
 } from '../../../store/season/standings';
 import { getCrossCheck } from '../../../store/season/source-report';
-import { getFetchedAt } from '../../../store/season/snapshot';
+import { getFetchedAt, getToday } from '../../../store/season/snapshot';
 import { getGames, getLastLeagueResultDate, getNonLeagueFinalsPlayed } from '../../../store/season/games';
 import { getLeagueSummaries, getLeagueSummary, type LeagueSummary } from '../../../store/season/leagues';
 import { getTeams } from '../../../store/season/teams';
@@ -120,6 +120,22 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
 }
 
 /**
+ * The heading of an independents' notice. A group has no league play, only games against each other, and its short name
+ * is an adjective, so the sentence names the group (`standaloneName`). The config's `leaguePlay.first` is the day those
+ * games begin to count, which need not have one, so the first game's date is read from the games listed.
+ */
+function independentsNoticeHeading(leagueId: LeagueId): string {
+  const group = standaloneName(leagueId);
+  const first = getGames({ league: leagueId, leagueOnly: true })
+    .filter((g) => g.status !== 'postponed' && !g.isDateTba)
+    .map((g) => g.dateKey)
+    .sort()[0];
+  return first === undefined
+    ? `Games between two of ${group} count from ${shortDate(leaguePlayStarts(leagueId))}.`
+    : `The first counted game between two of ${group} ${first < getToday() ? 'was' : 'is'} ${shortDate(first)}.`;
+}
+
+/**
  * Before league play has produced a published result the tables are structurally complete but
  * numerically empty, and a reader deserves to be told why in a full sentence rather than left to
  * infer it from a table of em dashes (DESIGN §8, rows 1 and 2). Exported for
@@ -127,13 +143,11 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
  */
 export function buildNotice(leagueId: LeagueId, views: DivisionView[]): StandingsPageView['notice'] {
   if (views.some((v) => v.leagueFinals > 0)) return null;
-  // The start date is config's (validated, so always set) and the count is games played so far.
+  // A league's start date is config's (validated, so always set) and the count is games played so far.
   const nonLeagueFinals = getNonLeagueFinalsPlayed(leagueId);
   return {
-    // A group of independents has no league play: its games against each other start (its short name is an
-    // adjective, so the sentence names the group: standaloneName).
     heading: isIndependentLeague(leagueId)
-      ? `The first game between two of ${standaloneName(leagueId)} is ${shortDate(leaguePlayStarts(leagueId))}.`
+      ? independentsNoticeHeading(leagueId)
       : `${getLeague(leagueId).shortName} league play starts ${shortDate(leaguePlayStarts(leagueId))}.`,
     body: `These tables count league games only, so every record reads ${EMPTY_RECORD} until the first league result is published${
       nonLeagueFinals > 0
