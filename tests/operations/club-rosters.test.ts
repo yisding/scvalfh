@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { ClubRostersFile } from '../../src/ingest/club-rosters/club-rosters';
 import { REPO, TSX } from '../support/helpers';
-import { commitAll, fakeCommands, git, gitInit, put, runScriptFile, scratchDir, textOf, withRemote } from '../support/shell';
+import { commitAll, fakeCommands, fakeVitest, git, gitInit, put, runScriptFile, scratchDir, textOf, withRemote } from '../support/shell';
 
 const COPY = 'data/volleyball/club-rosters.json';
 const committed = JSON.parse(readFileSync(path.join(REPO, 'tests/fixtures/tm2sign/roster-fetch-expected.json'), 'utf8')) as ClubRostersFile;
@@ -23,11 +23,14 @@ function withPlayer(lastName: string): ClubRostersFile {
   return copy;
 }
 
-/** The suite fails on a roster with a player called Unwelcome, or beside a file that says so. */
+const TIES_TEST = 'tests/data/clubs.test.ts';
+const SUITE = 'exec vitest run';
+
+/** The suite fails on a roster with a player called Unwelcome, and on one with a new player beside a file that is against it. */
 const PNPM = `echo "$*" >> "$CALLS"
 case "$*" in
   *--write) [ -z "$CANNOT_STORE" ] || { echo 'no such tie'; exit 1; } ;;
-  test) if grep -qs Unwelcome ${COPY} ties; then echo ' FAIL  tests/data/clubs.test.ts > ties'; exit 1; fi ;;
+  *vitest*) ${fakeVitest(TIES_TEST, `grep -q Unwelcome ${COPY} || { [ -e against ] && grep -q '"New"' ${COPY}; }`)} ;;
 esac`;
 
 function repo() {
@@ -35,6 +38,7 @@ function repo() {
   const dir = path.join(root, 'repo');
   gitInit(dir);
   put(dir, COPY, textOfCopy(committed));
+  put(dir, TIES_TEST, 'a test\n');
   commitAll(dir, 'base');
   put(root, 'temp/.keep', '');
   return { dir, bin: fakeCommands(path.join(root, 'bin'), { pnpm: PNPM }), RUNNER_TEMP: path.join(root, 'temp') };
@@ -54,7 +58,7 @@ describe('check.ts', () => {
 
   it('commits new rosters, and only them, once the whole suite passes with them', () => {
     const run = check(withPlayer('Player'));
-    expect(run.calls).toEqual(['moved-club-ties:volleyball --write', 'test']);
+    expect(run.calls).toEqual(['moved-club-ties:volleyball --write', expect.stringContaining(SUITE)]);
     expect(run.output).toBe('changed=true');
     expect(run.subject).toMatch(/^data: refresh volleyball club rosters \d{4}-\d\d-\d\d · 7 teams, 8 players \(7 before\); 1 rosters changed/);
     expect([run.files, run.left]).toEqual([COPY, '?? other.txt']);
@@ -63,7 +67,7 @@ describe('check.ts', () => {
   it('runs no suite and commits nothing when only the dates differ', () => {
     const run = check({ ...committed, fetchedAt: '2026-12-22T10:31:00.000Z' });
     expect([run.verdict.kind, run.output, run.subject, run.left]).toEqual(['unchanged', 'changed=false', 'base', '?? other.txt']);
-    expect(run.calls).not.toContain('test');
+    expect(run.calls.join()).not.toContain(SUITE);
   });
 
   const short = structuredClone(committed);
@@ -73,7 +77,7 @@ describe('check.ts', () => {
     ['the fetch did not finish', withPlayer('Player'), { FETCHED: 'failure' }, 'could not all be read'],
     ['the citations could not be stored', withPlayer('Player'), { CANNOT_STORE: '1' }, 'no such tie'],
     ['a league answered short', short, {}, 'teams it listed are not listed now'],
-    ['the suite fails', withPlayer('Unwelcome'), {}, 'FAIL  tests/data/clubs.test.ts > ties'],
+    ['the suite fails', withPlayer('Unwelcome'), {}, 'tests/data/clubs.test.ts: holds'],
     ['the copy is not one', '{}', {}, 'could not be judged'],
   ])('puts the committed rosters back, and says why, when %s', (_, read, env, why) => {
     const run = check(read, env);
@@ -103,11 +107,11 @@ describe('recheck.ts, between the rebase and the push', () => {
   it('runs the whole suite again on the tree it pushes', () => {
     const run = pushOver((push) => push('ties', 'a new tie'));
     expect([run.status, run.log]).toEqual([0, ['refresh', 'meanwhile', 'base']]);
-    expect(run.calls).toEqual(['moved-club-ties:volleyball --write', 'test']);
+    expect(run.calls).toEqual(['moved-club-ties:volleyball --write', expect.stringContaining(SUITE)]);
   });
 
-  it('pushes nothing when the suite fails there, and leaves the reason for the report', () => {
-    const run = pushOver((push) => push('ties', 'Unwelcome'));
+  it('pushes nothing when the two do not go together, and leaves the reason for the report', () => {
+    const run = pushOver((push) => push('against', 'a tie to the player who left'));
     expect([run.status, run.log, run.verdict?.kind]).toEqual([1, ['meanwhile', 'base'], 'refused']);
   });
 
@@ -142,7 +146,7 @@ describe('report.ts', () => {
 
   it('keeps one issue while a report has a line for a person, which says what the run’s page does', () => {
     const run = report({ moved: ['Ann Lee: not on RAGE 17'], open: false });
-    expect([run.status, run.issue]).toEqual([0, `issue create --title ${TITLE} --body-file -`]);
+    expect([run.status, run.issue]).toEqual([0, `issue create --title ${TITLE} --assignee owner --body-file -`]);
     for (const said of ['**The rosters were refreshed:** 7 teams, 8 players.', '**Ties whose roster no longer backs them: 1**', 'Ann Lee: not on RAGE 17', 'https://github.example/runs/1']) {
       expect(run.summary).toContain(said);
       expect(run.calls.join('\n')).toContain(said);

@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { SUITE_MINUTES } from '../../../scripts/refresh/club-rosters/judge';
-import { firesOnDay, hoursOf } from '../../support/cron';
+import { firesOnDay, hoursOf } from '../../../scripts/lib/cron';
 import { cronLines, otherWorkflows, readWorkflow, stepBody, stepNames } from '../../support/workflow';
 
 const FILE = 'update-club-rosters-volleyball.yml';
@@ -24,7 +24,8 @@ describe('the weekly club roster refresh', () => {
 
   it('starts in an hour no other workflow uses: it makes a request a second for 25 minutes', () => {
     const hours = new Set(crons.flatMap((cron) => [...hoursOf(cron)]));
-    for (const other of otherWorkflows(FILE)) for (const cron of cronLines(readWorkflow(other))) expect([...hoursOf(cron)].filter((hour) => hours.has(hour)), `${other}: ${cron}`).toEqual([]);
+    // The hourly check asks no source anything.
+    for (const other of otherWorkflows(FILE, 'check-refreshes.yml')) for (const cron of cronLines(readWorkflow(other))) expect([...hoursOf(cron)].filter((hour) => hours.has(hour)), `${other}: ${cron}`).toEqual([]);
   });
 
   it('fetches, checks and commits, pushes, deploys and reports, and stops at all but a failed fetch or deploy', () => {

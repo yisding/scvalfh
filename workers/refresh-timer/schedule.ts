@@ -1,6 +1,6 @@
 /**
- * What the refresh timer starts, and when: the cron lines of each tournament refresh and of the NCVA league's, copied from
- * its workflow.
+ * What the refresh timer starts, and when: the cron lines of each tournament refresh, of the NCVA league's and of the
+ * hourly check, copied from its workflow.
  * tests/operations/refresh-timer.test.ts holds every list here to the workflow's own, so a new season's lines go in both.
  *
  * The lines carry no year, as GitHub's do not. The workflow's `window` job is what stops a run in a later year.
@@ -61,6 +61,11 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
     // The NCVA league's two reads a day: the first follows a league day's last match.
     workflow: 'update-data-ncva.yml',
     crons: ['20 13 * 1-5,12 *', '20 7 * 1-5,12 *'],
+  },
+  {
+    // The hourly look at all the workflows, which starts any other that GitHub never did.
+    workflow: 'check-refreshes.yml',
+    crons: ['47 * * * *'],
   },
 ];
 

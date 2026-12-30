@@ -1,5 +1,12 @@
 # Runbook: the scheduled refreshes
 
+## "Failing on main: …"
+
+An issue of this title, assigned to you, says that a workflow has had no good run for half an hour or longer
+([who opens it](refreshes.md#when-one-fails)). It names the step the last run failed at and links the run; the sections
+below say what that workflow's failures mean. Fix it, then start the workflow by hand, or wait for its next run: a good
+one closes the issue. `ci` or `deploy` in the title means a merge broke `main` or a site is not being updated.
+
 ## A sport's refresh
 
 What it does, when, and what a failure leaves: [the sport refreshes](refreshes.md#the-sport-refreshes).
@@ -10,7 +17,8 @@ takes three more: `leagues` reads only those and carries the others forward, `sk
 `pnpm fetch-data` ([below](#self-hosting-the-cron)).
 
 **Red** means nothing was committed, and the next scheduled run reads it all again. The log's last step says why: the
-results could not be read, the tests refuse them with everything else put back, or three pushes lost a race.
+results could not be read, they break a test with everything else put back, or three pushes lost a race. A test that fails
+without them too stops nothing: the run's page has a warning that `main` was broken before.
 
 **Green with an issue, "Data refresh held back: \<sport\> \<group\>"**: the tests or the player registry refused those files.
 The issue has the failing lines. Correct the data or the test, then start the workflow by hand; the run that commits them

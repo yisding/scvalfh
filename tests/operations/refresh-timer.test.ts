@@ -12,7 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import timer from '../../workers/refresh-timer/index';
 import { isLineTick, lastDue, LINE_TICK_MINUTES, LOOK_BACK_MINUTES, TICK_MINUTES, TIMED_REFRESHES } from '../../workers/refresh-timer/schedule';
-import { firings } from '../support/cron';
+import { firings } from '../../scripts/lib/cron';
 import { REPO } from '../support/helpers';
 import { cronLines, otherWorkflows, readWorkflow } from '../support/workflow';
 
@@ -26,20 +26,20 @@ const config = ts.parseConfigFileTextToJson('wrangler.jsonc', readFileSync(path.
 };
 const linesOf = (workflow: string) => TIMED_REFRESHES.filter((r) => r.workflow === workflow).flatMap((r) => r.crons);
 const workflows = [...new Set(TIMED_REFRESHES.map((r) => r.workflow))];
-/** The NCVA league's refresh: no tournament, so nothing watches it, and its runs take no input and have no title. */
-const LEAGUE = 'update-data-ncva.yml';
+/** The NCVA league's refresh and the hourly check: no tournament, so nothing watches them, and their runs take no input and have no title. */
+const PLAIN = ['update-data-ncva.yml', 'check-refreshes.yml'];
 
 describe('the schedule', () => {
-  it('is every tournament refresh and the NCVA league’s, each with exactly the cron lines of its workflow', () => {
+  it('is every tournament refresh, the NCVA league’s and the hourly check, each with exactly the cron lines of its workflow', () => {
     // The refreshes of an event being played: the ones update-data-tournament.yml runs, and the NITQ's.
     const tournaments = otherWorkflows('update-data-tournament.yml').filter((f) => f === 'update-data-nitq.yml' || readWorkflow(f).includes('uses: ./.github/workflows/update-data-tournament.yml'));
-    expect([...workflows].sort()).toEqual([...tournaments, LEAGUE].sort());
+    expect([...workflows].sort()).toEqual([...tournaments, ...PLAIN].sort());
     for (const file of workflows) expect([...linesOf(file)].sort(), file).toEqual([...cronLines(readWorkflow(file))].sort());
   });
 
   it('gives a run only inputs its workflow declares', () => {
     for (const { workflow, inputs = {}, title, watch } of TIMED_REFRESHES) {
-      if (workflow === LEAGUE) {
+      if (PLAIN.includes(workflow)) {
         expect([inputs, title, watch]).toEqual([{}, undefined, undefined]);
         continue;
       }
@@ -53,7 +53,7 @@ describe('the schedule', () => {
     expect(others).toEqual([]);
     const changed = `inputs.change && format(' ({0})', inputs.change) || ''`;
     const everything = `(github.event.schedule == '${daily!.crons[0]}' || inputs.daily || inputs.force) && ' ${daily!.title}' || `;
-    for (const file of workflows.filter((f) => f !== LEAGUE)) {
+    for (const file of workflows.filter((f) => !PLAIN.includes(f))) {
       const named = /^run-name: .*$/m.exec(readWorkflow(file))![0];
       expect(named).toBe(`run-name: ${file.replace('.yml', '')}\${{ ${file === daily!.workflow ? everything : ''}${changed} }}`);
     }
@@ -69,7 +69,7 @@ describe('the schedule', () => {
   });
 
   it('finds the last minute a line was due in the half hour before each tick, and misses none, over the season', () => {
-    const [from, to] = [at('2026-11-20T00:04'), at('2027-02-01T00:04')];
+    const [from, to] = [at('2026-11-20T00:34'), at('2027-02-01T00:04')];
     for (const { workflow, crons } of TIMED_REFRESHES) {
       const due = [...new Set(crons.flatMap((c) => firings(c, from + MINUTE, to + MINUTE)))].sort();
       const minute = (t: number) => new Date(t).toISOString().slice(0, 16);
@@ -93,9 +93,13 @@ describe('the schedule', () => {
 
 describe('a tick', () => {
   const env = { GITHUB_DISPATCH_TOKEN: 'secret-token' };
-  /** GitHub: the runs it lists of a refresh since a line was due, those of the watch, and how it answers a start. */
+  /**
+   * GitHub: the runs it lists of a refresh since a line was due, those of the watch, and how it answers a start. The hourly
+   * check is due all day, so it has been started, and is not among the `calls`, unless a test says otherwise.
+   */
   let runs: () => Response;
   let watches: () => Response;
+  let checked: boolean;
   const run = (display_title: string, status = 'completed') => ({ display_title, status, created_at: '2027-01-02T14:36:00Z' });
   const listed = (...titles: string[]) => () => Response.json({ workflow_runs: titles.map((title) => run(title)) });
   let start: (workflow: string) => Response;
@@ -103,6 +107,7 @@ describe('a tick', () => {
 
   beforeEach(() => {
     calls = [];
+    checked = true;
     runs = listed();
     watches = () => Response.json({ workflow_runs: [run('watch-tournaments', 'in_progress')] });
     start = () => new Response(null, { status: 204 });
@@ -110,6 +115,7 @@ describe('a tick', () => {
       const url = new URL(input);
       const workflow = /workflows\/([^/]+)\//.exec(url.pathname)![1]!;
       const method = init.method ?? 'GET';
+      if (workflow === 'check-refreshes.yml' && checked) return listed('check-refreshes')();
       calls.push({ method, workflow, url, body: init.body ? JSON.parse(init.body as string) : null, headers: init.headers as Record<string, string> });
       if (method === 'POST') return start(workflow);
       return workflow === 'watch-tournaments.yml' ? watches() : runs();
@@ -151,18 +157,24 @@ describe('a tick', () => {
     expect(started()).toEqual([]);
   });
 
+  it('starts the hourly check of all the workflows when GitHub has not', async () => {
+    checked = false;
+    await tick('2027-06-01T09:54');
+    expect(started()).toEqual([['check-refreshes.yml', { ref: 'main' }]]);
+  });
+
   it('starts the league’s night read when GitHub has not within five minutes, and looks twice more', async () => {
     await tick('2027-01-10T07:24');
-    expect(of(LEAGUE)).toEqual([]);
+    expect(of('update-data-ncva.yml')).toEqual([]);
     for (const next of ['07:34', '07:44', '07:54']) {
       calls = [];
       await tick(`2027-01-10T${next}`);
-      expect(started(), next).toEqual([[LEAGUE, { ref: 'main' }]]);
-      expect(calls.find((c) => c.workflow === LEAGUE)!.url.searchParams.get('created')).toBe('>=2027-01-10T07:20:00Z');
+      expect(started(), next).toEqual([['update-data-ncva.yml', { ref: 'main' }]]);
+      expect(calls.find((c) => c.workflow === 'update-data-ncva.yml')!.url.searchParams.get('created')).toBe('>=2027-01-10T07:20:00Z');
     }
     calls = [];
     await tick('2027-01-10T08:04');
-    expect(of(LEAGUE)).toEqual([]);
+    expect(of('update-data-ncva.yml')).toEqual([]);
     // In summer there is no league.
     await tick('2027-06-10T07:34');
     expect(calls).toEqual([]);

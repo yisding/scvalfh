@@ -19,4 +19,4 @@ told=$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --js
   --jq "map(select(.title == \"$title\" and (.state == \"OPEN\" or .closedAt > \"$since\"))) | length")
 [ "$told" = 0 ] || exit 0
 
-gh issue create --title "$title" --body "This deploy shipped $count files. At 20,000 Cloudflare refuses the upload, and the site stops updating. What the files are, and how to have fewer: docs/deployment.md, \"The file limit\"."
+gh issue create --title "$title" ${GITHUB_REPOSITORY_OWNER:+--assignee "$GITHUB_REPOSITORY_OWNER"} --body "This deploy shipped $count files. At 20,000 Cloudflare refuses the upload, and the site stops updating. What the files are, and how to have fewer: docs/deployment.md, \"The file limit\"."

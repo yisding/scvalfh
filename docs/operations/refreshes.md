@@ -20,6 +20,7 @@ Times are UTC, as cron fields are. "Held" means the committed file stays and an 
 | update-data-nitq | every 10 minutes on game days, and 11:17 daily, Dec and Jan | `fetch-nitq`, with `--official` once a day | nitq.json, nitq-qualified.json | the event's data tests | A site not read keeps its entry, the others are committed, then red |
 | watch-tournaments | while games are on, started by [the timer](#the-timer) | `scripts/refresh/watch-tournaments.ts`, for up to five hours | nothing: it starts the tournament refreshes | none | The next one starts within two minutes; the refreshes' own lines go on |
 | update-data-ncva | 7:20 and 13:20, Dec to May, up to the league's last day | `fetch-ncva` through scripts/refresh/ncva-refresh.sh | ncva-\<event\>-\<season\>.json | the whole suite and a Worker build with its checks | Held, with the issue "NCVA league refresh" |
+| check-refreshes | hourly, at :47 | [scripts/refresh/check-refreshes.ts](#when-one-fails) | nothing: it keeps the issues, and starts what never ran | none | The next one looks again |
 | update-club-rosters-volleyball | Tuesdays 10:23, mid Dec to Feb | `fetch-club-rosters:volleyball`, then two reports | club-rosters.json | the whole suite | Held, with the issue "Club roster check: volleyball" |
 
 A scheduled workflow runs only from the default branch, so a cron line does nothing until it is merged. The tournament
@@ -40,7 +41,24 @@ refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) 
   that stands between the file and the site. The one start GitHub allows such a token is one asked for by name, so the step
   after each push starts `deploy.yml`. What can only warn, such as a check of the pages' copy, comes after that. A start
   that fails is a warning: the next deploy, or the daily one, makes it up.
+- **It answers only for what it breaks.** Where a gate is tests, those that fail are run once more on the tree as it was
+  before the read (scripts/refresh/blame.ts). A test that fails there too was broken by a merge: the run warns of it, and
+  the scores go out. On December 23 and 24, 2026, one such test about one player's name kept every soccer score back.
 - **Inputs reach a script through `env`**, never interpolated into it.
+
+### When one fails
+
+Every hour check-refreshes looks at the last runs of every workflow on `main`, and does one of three things
+(scripts/refresh/check-refreshes.ts):
+
+- **One that has failed for half an hour** gets an issue, "Failing on main: \<workflow\>", assigned to the repository's owner.
+  The next good run closes it. GitHub's own notices of failed runs lie among those of every branch, and were not read.
+- **One that failed before it read anything**, at the checkout or the install, is run again, once.
+- **One that never ran**, twelve hours after a line of its schedule, is started. GitHub drops runs, and from December 14 to
+  22, 2026, it began the season refreshes hours late, so a sooner start could read a source twice for one line.
+
+It is GitHub's schedule that starts it, and [the timer](#the-timer) when that does not. What no issue tells of is a page
+or two that a green run could not read: the table on the run's page has it, and the next run asks again.
 
 ### The hours, and who waits for whom
 
@@ -62,8 +80,9 @@ succeeded. A sport's refresh, once or twice a day, can wait for the next one; a 
 NCVA league's: its night read follows a day of several hundred matches, and from December 13 to 22, 2026, GitHub started
 its two reads a day up to ten hours late, or only one of them.
 
-So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the schedule of those refreshes as well, and for the
-tournaments it keeps a job running that does better than it: it notices new scores between two lines.
+So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the schedule of those refreshes as well, and of the hourly
+[check of all the workflows](#when-one-fails), which starts any other that GitHub does not. For the tournaments it keeps a
+job running that does better than it: it notices new scores between two lines.
 
 **A change starts a run.** While an event's lines are due, `watch-tournaments.yml` looks every minute. It reads the
 committed file's version stamps and asks TourneyMachine for the stamp of each tournament playing that day or the day
@@ -119,7 +138,7 @@ ids changed, the assembled snapshot did not validate, or every source was down.
 **Nothing else costs the day's scores.** The stats, the JV and freshman games and the rosters may each fail to be read,
 team by team (src/ingest/team-files/team-scope.ts), and keep their previous rows. When the tests refuse what was read,
 `check.ts` tries without each group of files in turn (scripts/refresh/season/hold-back.ts), and holds back the one they pass
-without. Only a snapshot they refuse with every group put back stops the commit.
+without. Only a snapshot that breaks one of them with every group put back stops the commit.
 
 **The player registry goes with the rosters and the stats** it is built from (scripts/refresh/season/registry.ts):
 `check.ts` builds it again whenever one of them is new or was put back, and holds back the group it does not build from.

@@ -182,8 +182,8 @@ describe('watch-tournaments.yml', () => {
 describe('the versions a look compares', () => {
   it('are found in the committed file of every tournament the timer knows', () => {
     const watched = TIMED_REFRESHES.flatMap((r) => r.watch ?? []);
-    // All but the NCVA league's refresh, which TourneyMachine has no part in.
-    expect(watched).toHaveLength(new Set(TIMED_REFRESHES.map((r) => r.workflow)).size - 1);
+    // All but the NCVA league's refresh, which TourneyMachine has no part in, and the hourly check.
+    expect(watched).toHaveLength(new Set(TIMED_REFRESHES.map((r) => r.workflow)).size - 2);
     for (const file of watched) {
       const found = committedTournaments(readFileSync(path.join(REPO, file), 'utf8'));
       expect(found.length, file).toBeGreaterThan(0);

@@ -12,7 +12,7 @@ import type { FestivalSlot } from '../../../src/domain/tournaments/event-slots';
 import { FESTIVAL_EVENTS } from '../../../src/domain/tournaments/live-events';
 import { NITQ_SEASON } from '../../../src/domain/tournaments/nitq-season';
 import { getFestival } from '../../../src/store/tournaments/live-event-files';
-import { firings } from '../../support/cron';
+import { firings } from '../../../scripts/lib/cron';
 import { REPO } from '../../support/helpers';
 import { cronLines, ifOf, readWorkflow, runScripts, stepBody, stepNames, uncommented, withOf } from '../../support/workflow';
 

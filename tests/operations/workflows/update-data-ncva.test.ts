@@ -9,7 +9,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { firings, hoursOf } from '../../support/cron';
+import { firings, hoursOf } from '../../../scripts/lib/cron';
 import { REPO } from '../../support/helpers';
 import { commitAll, git, gitInit, put, runShell, scratchDir } from '../../support/shell';
 import { cronLines, otherWorkflows, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented } from '../../support/workflow';
@@ -52,7 +52,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect([...hours].sort((a, b) => a - b)).toEqual([7, 13]);
     for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
     const clash = (cron: string) => [...hoursOf(cron)].filter((h) => hours.has(h));
-    for (const other of OTHERS) {
+    // The hourly check asks no source anything.
+    for (const other of otherWorkflows(FILE, 'check-refreshes.yml')) {
       for (const cron of cronLines(readWorkflow(other))) expect(clash(cron), `${other}: ${cron}`).toEqual([]);
     }
     // The check catches a line of every hour, or every other one, and passes one clear of 7 and 13.

@@ -23,6 +23,7 @@ function check(read: Partial<Record<keyof typeof SOCCER, string>>, committed: ty
   const run = runScriptFile('scripts/refresh/season/check.ts', [], { cwd: dir, bin, env: { SCVAL_SPORT: 'soccer', RUNNER_TEMP: runnerTemp } });
   return {
     ...run,
+    calls: run.calls.map((call) => call.replace(/ --reporter=.*/, '')),
     /** The files left for the commit, by name. */
     left: Object.entries(SOCCER).flatMap(([name, file]) => (git(dir, 'diff', '--name-only', 'HEAD', '--', file) ? [name] : [])),
     registry: textOf(path.join(dir, SOCCER.registry)),
@@ -79,7 +80,7 @@ describe('a group the gate refuses', () => {
   it.each(['jv', 'freshman'] as const)('holds back the %s games, and builds nothing again', (group) => {
     const run = check({ jv: 'new', freshman: 'new', stats: 'new', [group]: 'breaks-gate' });
     expect([run.status, run.groups]).toEqual([0, [group]]);
-    expect(run.held(group)).toBe('the tests (tests/refresh) fail with them:\nFAIL  tests/refresh/pages.test.ts > renders\n');
+    expect(run.held(group)).toBe('the tests fail with them:\ntests/refresh/pages.test.ts: holds\n    AssertionError: it does not\n');
     expect(run.calls.filter((call) => call === BUILD)).toHaveLength(1);
     expect(run.left).toEqual([group === 'jv' ? 'freshman' : 'jv', 'stats', 'registry']);
   });
@@ -97,8 +98,14 @@ describe('a group the gate refuses', () => {
   });
 
   it('fails when it refuses the results with every group put back', () => {
-    const run = check({ jv: 'new' }, { identity: 'committed', jvRosters: 'breaks-gate' });
+    const run = check({ results: 'breaks-gate', jv: 'new' });
     expect(run.status).toBe(1);
     expect(run.stderr).toContain('nothing is committed');
+  });
+
+  it('holds back nothing for a test that fails without the refresh too, and says that main is broken', () => {
+    const run = check({ results: 'new', jv: 'new' }, { commitments: 'an earlier merge', jvRosters: 'breaks-gate' });
+    expect([run.status, run.left, run.groups]).toEqual([0, ['results', 'jv'], []]);
+    expect(run.notes).toEqual(['::warning title=main was broken before this refresh::tests/refresh/pages.test.ts: holds']);
   });
 });

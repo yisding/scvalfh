@@ -1,6 +1,6 @@
 /**
  * Whether the copy of the volleyball league's rosters on disk may be committed over the one that is. It must differ in more
- * than its dates, no league may have answered short, and the whole suite must pass with it.
+ * than its dates, no league may have answered short, and it may break nothing in the whole suite (blame.ts).
  *
  * Ties in clubs.json cite these rosters. A citation the new copy no longer backs is stored in it first, so that a player who
  * moved is a line for a person to read (report.ts) and not a failed test.
@@ -13,6 +13,7 @@ import { ClubRostersFileSchema } from '../../../src/ingest/club-rosters/club-ros
 import { verdictOn, type Verdict } from '../../../src/ingest/club-rosters/club-rosters-change';
 import { run } from '../../lib/command';
 import { git } from '../../lib/git';
+import { breaks } from '../blame';
 
 export type { Verdict };
 export const COPY = 'data/volleyball/club-rosters.json';
@@ -30,7 +31,7 @@ export function judge(base: string): Verdict {
   const verdict = verdictOn(read(git('show', `${base}:${COPY}`)), read(readFileSync(COPY, 'utf8')));
   if (verdict.kind !== 'changed') return verdict;
 
-  const failed = run('pnpm', ['test'], /^ *(FAIL|×) |^ *(Test Files|Tests) /, 'the whole suite fails with it', SUITE_MINUTES);
+  const failed = breaks(base, [], SUITE_MINUTES)();
   return failed === null ? verdict : { kind: 'refused', line: failed };
 }
 

@@ -181,7 +181,7 @@ trap 'rm -f "$body" "$comment" "$safe"' EXIT
 } > "$comment"
 
 if [ -z "$number" ]; then
-  gh issue create --title "$title" --body-file "$body" > /dev/null
+  gh issue create --title "$title" --body-file "$body" ${GITHUB_REPOSITORY_OWNER:+--assignee "$GITHUB_REPOSITORY_OWNER"} > /dev/null
   echo "ncva refresh: issue opened (${kind})"
 elif [ "$issue_state" != OPEN ]; then
   # The new kind's marker last (see the header): reopen, comment, then the body.
