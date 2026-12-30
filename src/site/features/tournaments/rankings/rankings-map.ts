@@ -2,6 +2,7 @@ import { EM_DASH } from '../../../../core/words';
 import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
 import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
 import { LARGER, clamp, dotFace, fit, frameOf, meet, outside, placeNames, pressed, spread, stopAt, type Box, type Line, type Mark, type Name, type View } from './map-layout';
+import { paced } from './paced';
 import { cells, inRange, order, sentence, type PageRankings } from './rankings-view';
 
 /**
@@ -86,6 +87,8 @@ const COAST = 227;
 /** How wide the tally's column is with the states' codes, and with their names, at that text size. */
 const CODES = 66;
 const NAMES = 152;
+/** The least time between two drawings for a scroll: what a mark takes to its new place or size (app/globals.css). */
+const PACE = 200;
 
 const SVG = 'http://www.w3.org/2000/svg';
 function svgOf<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record<string, string | number>, text?: string): SVGElementTagNameMap[K] {
@@ -166,12 +169,16 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   /** What a press on a state without clubs says, until the next press or scroll. */
   let note = '';
   let mouse = false;
-  /** A drawing that a pointer has asked for, and one that a scroll has. */
+  /** A drawing that a pointer has asked for. */
   let due = 0;
-  let frame = 0;
+  /** The page's own type is there, and what is drawn may move. */
+  let ready = false;
+  const move = (on: boolean): boolean => land.toggleAttribute('data-go', ready && on);
 
   /** Fits the country or the chosen state into the stage, and stands the tally at its edge. */
   function measure(now: MapState): void {
+    // Here too: the land is placed, and the page laid out, before the marks are drawn, and the two glide together.
+    move(true);
     stale = stage.clientHeight === 0;
     if (stale) return;
     W = stage.clientWidth;
@@ -219,10 +226,11 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     }
   }
 
-  /** Draws the state of the list. `glide`: the place on the map changed, not only the numbers. */
-  function draw(now: Drawn, glide: boolean): void {
+  /** Draws the state of the list. `glide`: the place on the map changed, not only the numbers. `still`: nothing moves on its way. */
+  function draw(now: Drawn, glide: boolean, still = false): void {
     const { ranked, rest, waiting, sel, seen, state } = now;
     clearTimeout(due);
+    move(!still);
     if (glide) {
       had.clear();
       // The names go at once, by the measuring below, and come back as the glide ends: the stylesheet has the delay.
@@ -416,8 +424,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     return [club, shape?.dataset.s ?? ''];
   }
 
-  const again = (glide = false): void => {
-    if (st) draw(st, glide);
+  const again = (glide = false, still = false): void => {
+    if (st) draw(st, glide, still);
   };
   const rows: HTMLElement[] = [];
   for (const e of root.querySelectorAll<HTMLElement>('[data-c]')) rows[Number(e.dataset.c)] = e;
@@ -451,9 +459,9 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (club === hover && state === hoverState) return;
     hover = club;
     hoverState = state;
-    // Rows that a scroll takes past the pointer ask for a drawing each; the scroll's own shows the last of them.
+    // Rows that a scroll takes past the pointer ask for a drawing each; the scroll's own, which comes first, shows the last of them.
     clearTimeout(due);
-    due = window.setTimeout(again, 30);
+    due = window.setTimeout(again, Math.max(30, scroll.rest() + 50));
   };
 
   const listen = <E extends Event>(where: EventTarget, type: string, act: (e: E) => void): void =>
@@ -493,21 +501,23 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     if (b) on.state(b.dataset.s!);
   });
 
-  /** The page has scrolled, or has another size: draws again where that changed which rows are on the screen. */
-  const scrolled = (): void => {
-    frame ||= requestAnimationFrame(() => {
-      frame = 0;
-      if (!st) return;
-      const next = look(st);
-      const { seen, moved } = st;
-      if (next.seen.from === seen.from && next.seen.to === seen.to && next.seen.rest === seen.rest && next.moved === moved) return;
-      st = next;
-      note = '';
-      again();
-    });
-  };
-  listen(window, 'scroll', scrolled);
-  listen(window, 'resize', scrolled);
+  /**
+   * The page has scrolled, or has another size: draws again where that changed which rows are on the screen. Not at every
+   * row that goes by, and without the movement where the next drawing would cut it short: Firefox scrolls on while the page
+   * is busy, and leaves white, over the map too, what the page has not painted by then (DESIGN §78.14).
+   */
+  const scroll = paced(PACE, (waited) => {
+    if (!st) return false;
+    const next = look(st);
+    const { seen, moved } = st;
+    if (next.seen.from === seen.from && next.seen.to === seen.to && next.seen.rest === seen.rest && next.moved === moved) return false;
+    st = next;
+    note = '';
+    again(false, waited);
+    return true;
+  });
+  listen(window, 'scroll', scroll.ask);
+  listen(window, 'resize', scroll.ask);
 
   const sized = new ResizeObserver(() => {
     if (!st || stage.clientHeight === 0 || (!stale && stage.clientWidth === W && stage.clientHeight === H)) return;
@@ -535,7 +545,8 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
         if (off.signal.aborted) return;
         again(true);
         requestAnimationFrame(() => {
-          land.dataset.go = '';
+          ready = true;
+          move(true);
         });
       });
     },
@@ -556,7 +567,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       off.abort();
       sized.disconnect();
       clearTimeout(due);
-      cancelAnimationFrame(frame);
+      scroll.stop();
     },
   };
 }

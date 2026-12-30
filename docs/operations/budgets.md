@@ -405,6 +405,9 @@ uses of it went behind the `import()`, as above: following the scroll, and readi
 is 494,337 B on Next, 126 B under the line. The map's script is 15,720 B there and 15,607 B on vinext, over its 15 KB, so
 that line is 16 KB (96 % used): less than the 1.12 × of the rule above, since nothing in it grows with the data.
 
+Drawing the map less often in a fast scroll (DESIGN §78.14, 2026-12-30) is all in that script: 16,065 B on Next, 98 % of its
+line. The first load does not change.
+
 The shell's client modules (the nav links, the More sheet, the theme button) are in that first load as in every page's, so
 a line added to one of them counts here first. On 2026-12-28 it is 494,426 B on Next, 37 B under the line.
 
