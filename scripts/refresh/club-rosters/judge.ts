@@ -17,6 +17,9 @@ import { git } from '../../lib/git';
 export type { Verdict };
 export const COPY = 'data/volleyball/club-rosters.json';
 
+/** Twice what the suite takes on GitHub's runners. */
+export const SUITE_MINUTES = 25;
+
 const read = (text: string) => validateData('club-rosters', ClubRostersFileSchema, JSON.parse(text));
 
 /** Judges the copy against the one at `base`, with everything else as it is on disk. */
@@ -27,7 +30,7 @@ export function judge(base: string): Verdict {
   const verdict = verdictOn(read(git('show', `${base}:${COPY}`)), read(readFileSync(COPY, 'utf8')));
   if (verdict.kind !== 'changed') return verdict;
 
-  const failed = run('pnpm', ['test'], /^ *(FAIL|×) |^ *(Test Files|Tests) /, 'the whole suite fails with it', 15);
+  const failed = run('pnpm', ['test'], /^ *(FAIL|×) |^ *(Test Files|Tests) /, 'the whole suite fails with it', SUITE_MINUTES);
   return failed === null ? verdict : { kind: 'refused', line: failed };
 }
 

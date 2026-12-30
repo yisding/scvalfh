@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { SUITE_MINUTES } from '../../../scripts/refresh/club-rosters/judge';
 import { firesOnDay, hoursOf } from '../../support/cron';
 import { cronLines, otherWorkflows, readWorkflow, stepBody, stepNames } from '../../support/workflow';
 
@@ -35,6 +36,6 @@ describe('the weekly club roster refresh', () => {
 
   it('has time for the fetch and for three runs of the suite at their longest', () => {
     const [job, fetch] = [/^ {4}timeout-minutes: (\d+)$/m, /^ {8}timeout-minutes: (\d+)$/m].map((limit) => Number(limit.exec(text)![1]));
-    expect(job).toBeGreaterThan(fetch + 3 * 15);
+    expect(job).toBeGreaterThan(fetch + 3 * SUITE_MINUTES);
   });
 });
