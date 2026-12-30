@@ -23,7 +23,8 @@ Times are UTC, as cron fields are. "Held" means the committed file stays and an 
 | update-club-rosters-volleyball | Tuesdays 10:23, mid Dec to Feb | `fetch-club-rosters:volleyball`, then two reports | club-rosters.json | the whole suite | Held, with the issue "Club roster check: volleyball" |
 
 A scheduled workflow runs only from the default branch, so a cron line does nothing until it is merged. The tournament
-refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) have a second starter, [the timer](#the-timer).
+refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) and the NCVA league's have a second starter,
+[the timer](#the-timer).
 
 ## What every refresh does
 
@@ -60,10 +61,12 @@ minute, and GitHub starts a scheduled run 5 to 15 minutes late as it is.
 
 GitHub drops scheduled runs, and says so nowhere: of the 72 the NITQ was due on each of its game days in December 2026,
 it started 3 on the 19th, 2 on the 20th and 29 on the 27th, with none from 14:09 to 18:50 UTC. Every run that did start
-succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot.
+succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot. Nor should the
+NCVA league's: its night read follows a day of several hundred matches, and from December 13 to 22, 2026, GitHub started
+its two reads a day up to ten hours late, or only one of them.
 
-So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well, and keeps a job
-running that does better than it: it notices new scores between two lines.
+So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the schedule of those refreshes as well, and for the
+tournaments it keeps a job running that does better than it: it notices new scores between two lines.
 
 **A change starts a run.** While an event's lines are due, `watch-tournaments.yml` looks every minute. It reads the
 committed file's version stamps and asks TourneyMachine for the stamp of each tournament playing that day or the day
@@ -83,14 +86,15 @@ schedule stays on: it goes first when it works, and is what is left if the timer
 
 - **It decides nothing else.** The workflow's window check, its change check, its tests and its concurrency group are the
   same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
-  every site and USA Field Hockey's lists again. In a later year it starts runs that stop at the window, and a watch that
-  finds no tournament playing.
+  every site and USA Field Hockey's lists again, and one of the NCVA league the whole league. In a later year it starts
+  runs that stop at the window, and a watch that finds no tournament playing.
 - **A start that fails is tried again**, a dropped line's at the next two looks, the watch's at the next tick, a change's a
   minute later, unless a run has appeared by then.
 - **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
   run has it on, and reads every site and USA Field Hockey's lists. Only a run that does so counts as the day's: the
   workflow puts "(daily)" in its title, since GitHub's list of runs does not give their inputs.
-- **It looks for dropped lines at :04, :14 … :54**, five to seven minutes after the lines it answers for.
+- **It looks for dropped lines at :04, :14 … :54**, and leaves GitHub five minutes to go first: a line at :09 is looked for
+  at :14, the league's at :20 at :34.
 - **When TourneyMachine gives the watch no stamp** it logs that and does nothing: the ten-minute lines still run. After half
   an hour in which GitHub answered none of its looks the watch ends in red.
 - **It has no address** and holds one secret, a GitHub token for this repository alone. Setting it up, renewing the token
@@ -181,10 +185,10 @@ run says which.
 `pnpm fetch-ncva` reads the registry's current events (src/domain/club-season/ncva-events.ts) whole from TM2Sign's public
 API, one request a second, about 250 requests for a league. An archived season is never read again.
 
-**The hours.** A league day's last match is scored near 10 PM Pacific, so the 7:20 run follows it. Both runs are clear of
-the `update-data` group's hours. The last run is the night read of the league's last
-day: the "League window" job lets nothing through after 12:00 UTC on May 24, 2027, until a person moves that date for a new
-season, and warns on every run after it.
+**The hours.** A league day's last match is scored near 10 PM Pacific, so the 7:20 run follows it. [The timer](#the-timer)
+starts a run that GitHub has not by 7:34 or 13:34. Both runs are clear of the `update-data` group's hours. The last run is
+the night read of the league's last day: the "League window" job lets nothing through after 12:00 UTC on May 24, 2027, until
+a person moves that date for a new season, and warns on every run after it.
 
 **A flag decides what may be shown.** TM2Sign has a public flag for each event's results. Before it is first turned on,
 the fetch makes one request and writes nothing. When a flag that was on is turned off, the results are withdrawn: the
@@ -234,6 +238,7 @@ One gap stays open. A pull request tested before this commit and merged after it
 on a changed roster can fail on main. `ci` on main shows it, and the next weekly run stores the citation;
 `pnpm moved-club-ties:volleyball --write` does it sooner.
 
-The copy is never bundled or rendered (tests/scripts/moved-club-ties.test.ts walks the build's imports), so the site is
-the same after the commit. The crons carry no year and fire again each winter: until the fetch's league list is rolled to
-the new season, such a run finds nothing new.
+A team's season page on the volleyball site lists its players from the copy (DESIGN §43), which is read while the page is
+drawn and never bundled. So the commit deploys that site, and sends the pages of the teams whose rosters changed. The crons
+carry no year and fire again each winter: until the fetch's league list is rolled to the new season, such a run finds
+nothing new.

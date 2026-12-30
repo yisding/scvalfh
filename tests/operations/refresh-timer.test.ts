@@ -26,17 +26,23 @@ const config = ts.parseConfigFileTextToJson('wrangler.jsonc', readFileSync(path.
 };
 const linesOf = (workflow: string) => TIMED_REFRESHES.filter((r) => r.workflow === workflow).flatMap((r) => r.crons);
 const workflows = [...new Set(TIMED_REFRESHES.map((r) => r.workflow))];
+/** The NCVA league's refresh: no tournament, so nothing watches it, and its runs take no input and have no title. */
+const LEAGUE = 'update-data-ncva.yml';
 
 describe('the schedule', () => {
-  it('is every tournament refresh, each with exactly the cron lines of its workflow', () => {
+  it('is every tournament refresh and the NCVA league’s, each with exactly the cron lines of its workflow', () => {
     // The refreshes of an event being played: the ones update-data-tournament.yml runs, and the NITQ's.
     const tournaments = otherWorkflows('update-data-tournament.yml').filter((f) => f === 'update-data-nitq.yml' || readWorkflow(f).includes('uses: ./.github/workflows/update-data-tournament.yml'));
-    expect([...workflows].sort()).toEqual(tournaments.sort());
+    expect([...workflows].sort()).toEqual([...tournaments, LEAGUE].sort());
     for (const file of workflows) expect([...linesOf(file)].sort(), file).toEqual([...cronLines(readWorkflow(file))].sort());
   });
 
   it('gives a run only inputs its workflow declares', () => {
-    for (const { workflow, inputs = {} } of TIMED_REFRESHES) {
+    for (const { workflow, inputs = {}, title, watch } of TIMED_REFRESHES) {
+      if (workflow === LEAGUE) {
+        expect([inputs, title, watch]).toEqual([{}, undefined, undefined]);
+        continue;
+      }
       const declared = [.../^ {2}workflow_dispatch:\n {4}inputs:\n((?: {6}.*\n)+)/m.exec(readWorkflow(workflow))![1]!.matchAll(/^ {6}(\w+):$/gm)].map((m) => m[1]);
       for (const name of [...Object.keys(inputs), 'change']) expect(declared, `${workflow} ${name}`).toContain(name);
     }
@@ -47,7 +53,7 @@ describe('the schedule', () => {
     expect(others).toEqual([]);
     const changed = `inputs.change && format(' ({0})', inputs.change) || ''`;
     const everything = `(github.event.schedule == '${daily!.crons[0]}' || inputs.daily || inputs.force) && ' ${daily!.title}' || `;
-    for (const file of workflows) {
+    for (const file of workflows.filter((f) => f !== LEAGUE)) {
       const named = /^run-name: .*$/m.exec(readWorkflow(file))![0];
       expect(named).toBe(`run-name: ${file.replace('.yml', '')}\${{ ${file === daily!.workflow ? everything : ''}${changed} }}`);
     }
@@ -145,6 +151,23 @@ describe('a tick', () => {
     expect(started()).toEqual([]);
   });
 
+  it('starts the league’s night read when GitHub has not within five minutes, and looks twice more', async () => {
+    await tick('2027-01-10T07:24');
+    expect(of(LEAGUE)).toEqual([]);
+    for (const next of ['07:34', '07:44', '07:54']) {
+      calls = [];
+      await tick(`2027-01-10T${next}`);
+      expect(started(), next).toEqual([[LEAGUE, { ref: 'main' }]]);
+      expect(calls.find((c) => c.workflow === LEAGUE)!.url.searchParams.get('created')).toBe('>=2027-01-10T07:20:00Z');
+    }
+    calls = [];
+    await tick('2027-01-10T08:04');
+    expect(of(LEAGUE)).toEqual([]);
+    // In summer there is no league.
+    await tick('2027-06-10T07:34');
+    expect(calls).toEqual([]);
+  });
+
   it('tries a start that failed again at the next two ticks, unless a run has appeared', async () => {
     start = () => new Response('busy', { status: 502 });
     await expect(tick('2027-01-05T11:24')).rejects.toThrow('GitHub answered 502');
@@ -160,7 +183,7 @@ describe('a tick', () => {
   });
 
   it('asks GitHub nothing when none is due', async () => {
-    for (const quiet of ['2027-01-02T13:54', '2027-01-02T13:56', '2027-01-05T18:04', '2027-06-01T14:14']) await tick(quiet);
+    for (const quiet of ['2027-01-02T12:54', '2027-01-02T13:56', '2027-01-05T18:04', '2027-06-01T14:14']) await tick(quiet);
     expect(calls).toEqual([]);
   });
 

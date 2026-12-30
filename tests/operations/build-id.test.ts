@@ -98,11 +98,11 @@ describe('the SEASON files', () => {
   const bySport = readdirSync(path.join(REPO, 'data'), { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(path.join(REPO, 'data', d.name)).map((f) => `data/${d.name}/${f}`));
   const [, others] = SEASON;
 
-  it('are those a daily refresh writes, in every sport', () => {
+  it('are those a refresh of the season writes, in every sport', () => {
     const files = (pattern: RegExp) => bySport.filter((f) => pattern.test(f));
     expect(files(SEASON[0]![0])).toHaveLength(5);
     const names = [...new Set(files(others![0]).map((f) => path.basename(f, '.json')))].sort();
-    expect(names).toEqual(['claims', 'club-player-index', 'freshman', 'freshman-rosters', 'jv', 'jv-rosters', 'player-index', 'player-stats', 'rosters', 'snapshot.meta', 'team-rosters']);
+    expect(names).toEqual(['claims', 'club-player-index', 'club-rosters', 'freshman', 'freshman-rosters', 'jv', 'jv-rosters', 'player-index', 'player-stats', 'rosters', 'snapshot.meta', 'team-rosters']);
     for (const f of files(SEASON[0]![0])) expect(SEASON[0]![1](JSON.parse(readFileSync(path.join(REPO, f), 'utf8')) as never), f).not.toEqual([]);
   });
 

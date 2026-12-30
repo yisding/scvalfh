@@ -48,13 +48,13 @@ interface Snapshot {
 }
 
 /**
- * The files a sport's daily refresh writes, each with what a layout reads of it (tests/operations/build-id.test.ts holds
- * that to the layouts' imports). The teams: the nav follows a team's league, and names the reader's own
- * (src/site/shell/RootShell.tsx).
+ * The files a sport's refresh writes, daily or weekly (the clubs' rosters), each with what a layout reads of it
+ * (tests/operations/build-id.test.ts holds that to the layouts' imports). The teams: the nav follows a team's league, and
+ * names the reader's own (src/site/shell/RootShell.tsx).
  */
 export const SEASON: readonly (readonly [file: RegExp, layoutFacts: (json: never) => unknown])[] = [
   [/^data\/[\w-]+\/snapshot\.json$/, (json: Snapshot) => json.teams.map((t) => [t.slug, t.league, t.shortName])],
-  [/^data\/[\w-]+\/(?:claims|snapshot\.meta|player-stats|player-index|club-player-index|jv|freshman|(?:team-|jv-|freshman-)?rosters)\.json$/, () => null],
+  [/^data\/[\w-]+\/(?:claims|snapshot\.meta|player-stats|player-index|club-player-index|jv|freshman|(?:team-|jv-|freshman-|club-)?rosters)\.json$/, () => null],
 ];
 
 /**

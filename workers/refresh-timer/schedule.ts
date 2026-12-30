@@ -1,5 +1,6 @@
 /**
- * What the refresh timer starts, and when: the cron lines of each tournament refresh, copied from its workflow.
+ * What the refresh timer starts, and when: the cron lines of each tournament refresh and of the NCVA league's, copied from
+ * its workflow.
  * tests/operations/refresh-timer.test.ts holds every list here to the workflow's own, so a new season's lines go in both.
  *
  * The lines carry no year, as GitHub's do not. The workflow's `window` job is what stops a run in a later year.
@@ -56,6 +57,11 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
     crons: ['7,17,27,37,47,57 16-23 15 1 *', '7,17,27,37,47,57 0-3,14-23 16 1 *', '7,17,27,37,47,57 0-3,14-19 17 1 *', '10 5 16 1 *', '10 5,21 17 1 *'],
     watch: 'data/field-hockey/winterescape.json',
   },
+  {
+    // The NCVA league's two reads a day: the first follows a league day's last match.
+    workflow: 'update-data-ncva.yml',
+    crons: ['20 13 * 1-5,12 *', '20 7 * 1-5,12 *'],
+  },
 ];
 
 /** The workflow that asks TourneyMachine for changes while a tournament is played, and that the timer keeps running. */
@@ -67,12 +73,15 @@ export const TICK_MINUTES = 2;
 /** Minutes between two ticks that also look for a line GitHub dropped: the ones at :04, :14 … :54 (`isLineTick`). */
 export const LINE_TICK_MINUTES = 10;
 
-/** How far back such a tick looks: three of them, so the next two make good a start that failed, or a tick that never came. */
+/** How long GitHub has to start a line's run itself. It is usually two to five minutes late. */
+export const GRACE_MINUTES = 5;
+
+/** How far back such a tick looks, before those: three of them, so the next two make good a start that failed, or a tick that never came. */
 export const LOOK_BACK_MINUTES = 3 * LINE_TICK_MINUTES;
 
 const MINUTE = 60_000;
 
-/** Whether a tick is one that looks for dropped lines: five to seven minutes after the workflows' own, so GitHub can go first. */
+/** Whether a tick is one that looks for dropped lines. The tournaments' own are due five to seven minutes before one. */
 export const isLineTick = (tick: number): boolean => new Date(tick).getUTCMinutes() % LINE_TICK_MINUTES === 4;
 
 /** Whether one cron field (`*`, or a list of numbers and ranges) holds `value`. */

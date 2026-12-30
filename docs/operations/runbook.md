@@ -92,8 +92,9 @@ hour after the day's last (DESIGN §54.5).
 
 ## The refresh timer
 
-`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts a tournament's refresh when GitHub drops
-a run, and keeps `watch-tournaments.yml` running, which starts one when the scores change ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
+`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts a tournament's refresh, or the NCVA
+league's, when GitHub drops a run, and keeps `watch-tournaments.yml` running, which starts one when the
+scores change ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
 
 **To set it up**, once, after its workflows' changes are on `main` (GitHub refuses an input the default branch does not have):
 
@@ -119,7 +120,8 @@ Cloudflare can take 15 minutes to start a new schedule. The free plan allows fiv
 **To see that it works**: the Worker's logs in the dashboard have a line for each refresh due, "started" or "already
 started", and one for each watch it started. A run it started is a `workflow_dispatch` in the workflow's history. The two
 looks after a day's last run find it again, and say "already started". Outside a game day the only lines are the NITQ's
-daily ones, at 11:24, 11:34 and 11:44 UTC in December and January.
+daily ones, at 11:24, 11:34 and 11:44 UTC in December and January, and the NCVA league's, at 7:34 to 7:54 and 13:34 to
+13:54 UTC from December to May.
 
 **To see that the scores are watched**: on a game day a `watch-tournaments` run is in progress, and its log has a line for
 each refresh it started; such a run has the version it saw in its title. "could not read its version" every minute means
