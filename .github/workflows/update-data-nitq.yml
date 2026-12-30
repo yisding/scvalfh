@@ -7,11 +7,11 @@
 # days and SEASON_FIRST … SEASON_LAST follow src/domain/tournaments/nitq-season.ts
 # (tests/operations/workflows/update-data-nitq.test.ts). A site that cannot be read keeps its committed entry, the
 # others are committed, and the run ends red. GitHub drops scheduled runs, so workers/refresh-timer/ starts the ones it
-# misses, and one as soon as a site's scores change: its schedule.ts repeats the crons. The reasoning: docs/operations/refreshes.md, "The indoor qualifiers
-# (NITQ)".
+# misses (its schedule.ts repeats the crons), and watch-tournaments.yml starts one as soon as a site's scores change. The
+# reasoning: docs/operations/refreshes.md, "The indoor qualifiers (NITQ)".
 
 name: update-data-nitq
-# The timer knows the day's full read, and a run it started for a change, by this title: a run's inputs are not in
+# The timer knows the day's full read, and watch-tournaments.yml a run it started, by this title: a run's inputs are not in
 # GitHub's list of runs.
 run-name: update-data-nitq${{ (github.event.schedule == '17 11 * 12,1 *' || inputs.daily || inputs.force) && ' (daily)' || inputs.change && format(' ({0})', inputs.change) || '' }}
 
@@ -33,7 +33,7 @@ on:
         type: boolean
         default: false
       change:
-        description: 'What the refresh timer saw change, for the title of the run'
+        description: 'What watch-tournaments.yml saw change, for the title of the run'
         type: string
         default: ''
 

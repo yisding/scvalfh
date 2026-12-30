@@ -1,0 +1,37 @@
+# While a tournament is played, asks TourneyMachine every minute whether its scores have changed, and starts the
+# tournament's refresh when they have (scripts/refresh/watch-tournaments.ts). One job that stays, for up to five hours, and
+# ends by itself when no tournament is played.
+#
+# The refresh timer starts it, and the next when one has ended (workers/refresh-timer/). It is here and not in the timer
+# because TourneyMachine turns away requests from Cloudflare. The reasoning: docs/operations/refreshes.md, "The timer".
+
+name: watch-tournaments
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Starts the refreshes.
+  actions: write
+
+concurrency:
+  group: watch-tournaments
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    # Longer than the script's own limit (WATCH_MINUTES), and under GitHub's six hours.
+    timeout-minutes: 320
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        uses: ./.github/actions/setup
+
+      - name: Watch the tournaments
+        run: pnpm exec tsx scripts/refresh/watch-tournaments.ts
+        env:
+          GH_TOKEN: ${{ github.token }}

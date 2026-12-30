@@ -90,8 +90,8 @@ runs `tests/refresh/` before it pushes. A build that fails leaves the last good 
 comparison. **To go back to an earlier version**, roll back on the Worker's Deployments page in Cloudflare, and revert
 the commit before anything else is pushed: the next run finds the site behind and deploys `main` again.
 
-**One Worker is not a site**: `scvalfh-refresh-timer`, which starts the tournament refreshes when scores change and when
-GitHub drops a run. It is deployed by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
+**One Worker is not a site**: `scvalfh-refresh-timer`, which sees to it that the tournament refreshes run when scores change
+and when GitHub drops a run. It is deployed by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
 
 ### The token
 

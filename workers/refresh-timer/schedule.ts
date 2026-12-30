@@ -16,7 +16,7 @@ export interface TimedRefresh {
   title?: string;
   /**
    * The committed file the workflow writes, whose tournaments are watched while the lines are due: a change of one's
-   * version stamp starts a run at once. Without it the lines alone do.
+   * version stamp starts a run at once (scripts/refresh/watch-tournaments.ts). Without it the lines alone do.
    */
   watch?: string;
 }
@@ -58,7 +58,10 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
   },
 ];
 
-/** Minutes between two ticks (wrangler.jsonc `triggers`), each of which looks for a change of scores. */
+/** The workflow that asks TourneyMachine for changes while a tournament is played, and that the timer keeps running. */
+export const WATCH = 'watch-tournaments.yml';
+
+/** Minutes between two ticks (wrangler.jsonc `triggers`), each of which looks that the watch is there when it should be. */
 export const TICK_MINUTES = 2;
 
 /** Minutes between two ticks that also look for a line GitHub dropped: the ones at :04, :14 … :54 (`isLineTick`). */
@@ -66,15 +69,6 @@ export const LINE_TICK_MINUTES = 10;
 
 /** How far back such a tick looks: three of them, so the next two make good a start that failed, or a tick that never came. */
 export const LOOK_BACK_MINUTES = 3 * LINE_TICK_MINUTES;
-
-/**
- * How long one version of a tournament is taken as read once a run was started for it. A run can bring nothing (a cached
- * copy of the feed older than the version, a version with no new score), and is then made again, but no sooner.
- */
-export const RETRY_MINUTES = 10;
-
-/** How far back a run may have been created and still be under way: its jobs' time limits, and a wait behind another. */
-export const LONGEST_RUN_MINUTES = 60;
 
 const MINUTE = 60_000;
 
@@ -105,3 +99,6 @@ export function lastDue(crons: readonly string[], tick: number, within = LOOK_BA
   }
   return null;
 }
+
+/** Whether a tournament's scores are to be watched: it has a file to compare, and one of its lines was due in the last ten minutes. */
+export const isPlaying = ({ crons, watch }: TimedRefresh, now: number): boolean => watch !== undefined && lastDue(crons, now, LINE_TICK_MINUTES) !== null;
