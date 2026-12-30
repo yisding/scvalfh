@@ -323,7 +323,7 @@ describe('/ in the volleyball build with the home forced back to the scores', ()
     expect((page.metadata.title as { absolute: string }).absolute).toBe(`${siteName} Scores & Standings`);
     expect(page.metadata.alternates?.canonical).toBe('/');
     const html = renderToStaticMarkup(await page.default());
-    expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('aria-label="Game days"');
     expect(html).toContain('id="find-your-team"');
     expect(html).not.toContain('id="high-school"');
   });
@@ -360,7 +360,7 @@ describe('/ in the field hockey build', () => {
     const { SITE_NAME } = await import('../../../../src/site/metadata/site');
     expect((page.metadata.title as { absolute: string }).absolute).toBe(`${SITE_NAME} Scores & Standings`);
     const html = renderToStaticMarkup(await page.default());
-    expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('aria-label="Game days"');
     expect(html).toContain('id="find-your-team"');
   });
 });

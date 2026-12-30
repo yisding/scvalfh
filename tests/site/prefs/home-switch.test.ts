@@ -9,16 +9,18 @@
  * (tests/support/home-build.ts), so what each state renders stays tested whichever way the switch stands; and field
  * hockey's build. Structural only: no team, count or date of a season.
  */
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { canonicalPath, homeExact, homePagePath, scoresDayHref } from '../../../src/catalog/sports/home';
 import { SPORT_IDS, type SportId } from '../../../src/catalog/sports/current';
 import { type SportHome } from '../../../src/catalog/sports/home-switch';
+import type { Snapshot } from '../../../src/model/snapshot';
 import { REPO } from '../../support/helpers';
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, mustExist, specifierBase, stripComments } from '../../support/import-graph';
@@ -160,13 +162,23 @@ function dateBarLinks(html: string) {
 
 describe.each(['club-season', 'scores'] as const)('the volleyball build with home forced to %s', (home) => {
   let r: Rendered;
+  const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-home-'));
 
   beforeAll(async () => {
+    // On the season's middle game day: once it is over the score view has no Today cell (season-over.test.ts).
+    const committed = JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/snapshot.json'), 'utf8')) as Snapshot;
+    const days = committed.games.map((g) => g.dateKey).sort();
+    const file = path.join(dir, 'snapshot.json');
+    writeFileSync(file, JSON.stringify({ ...committed, fetchedAt: `${days[Math.floor(days.length / 2)]}T20:00:00.000Z` }));
     stubBuild('volleyball', home);
+    vi.stubEnv('SCVAL_SNAPSHOT', file);
     r = await renderScoreView();
   }, 600_000);
 
-  afterAll(restoreBuild);
+  afterAll(() => {
+    restoreBuild();
+    rmSync(dir, { recursive: true, force: true });
+  });
 
   const ownAddress = home === 'scores' ? '/' : '/schedule';
 
