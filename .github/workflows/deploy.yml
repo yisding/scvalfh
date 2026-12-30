@@ -49,6 +49,8 @@ on:
 
 permissions:
   contents: read
+  # "Say that the files run out" opens one.
+  issues: write
 
 jobs:
   # Five jobs that each decide for themselves, not one that decides and hands out the rest: a job that waits for another
@@ -181,6 +183,25 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           COMMIT: ${{ steps.gate.outputs.commit }}
+
+      # Cloudflare takes 20,000 files a site and refuses an upload over that. A refresh adds games, and no pull request
+      # counts those, so each thousand passed from 18,000 on opens an issue (scripts/deploy/file-count.mjs): once, unless
+      # the last one was closed over a month ago.
+      - name: Say that the files run out
+        if: steps.gate.outputs.deploy == 'true'
+        continue-on-error: true
+        run: |
+          node scripts/deploy/file-count.mjs
+          passed=$(sed -n 's/^passed=//p' "$GITHUB_OUTPUT")
+          [ -n "$passed" ] || exit 0
+          title="The $SCVAL_SPORT site has over $passed of its 20000 files"
+          since=$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          told=$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json title,state,closedAt \
+            --jq "map(select(.title == \"$title\" and (.state == \"OPEN\" or .closedAt > \"$since\"))) | length")
+          [ "$told" = 0 ] || exit 0
+          gh issue create --title "$title" --body "This deploy shipped $(sed -n 's/^count=//p' "$GITHUB_OUTPUT") files. At 20,000 Cloudflare refuses the upload, and the site stops updating. What the files are, and how to have fewer: docs/deployment.md, \"The file limit\"."
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       # From here on the site is live. A build touches every image it uses, so one older than the checkout is no longer
       # on the site. A few new ones are not worth keeping: the next build draws them again.

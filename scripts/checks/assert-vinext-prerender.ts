@@ -26,6 +26,7 @@ import { markedTeams, otherSportsTeamsIn } from '../bundler/fold-by-sport';
 import { PLAIN_FILES } from '../bundler/plain-files';
 import { strippedProblems } from '../bundler/worker-prerender-only';
 import { imageRoutes, unrenderedImageProblems } from '../bundler/image-routes';
+import { countFiles, FAIL_FROM, keptOut, say, WARN_FROM } from '../deploy/file-count.mjs';
 import { FIXED_PAGES, NOINDEX_PAGES, SKIPPED_ROUTES } from './lib/prerender/fixed-pages';
 import { checkLeaguePages } from './lib/prerender/club-season-pages';
 import { expectedFamilies } from './lib/prerender/expected-families';
@@ -202,11 +203,11 @@ function checkCloudflare(): void {
   }
   const compressed = (fs.readdirSync(assets, { recursive: true }) as string[]).filter((f) => /\.(br|gz|zst)$/.test(f));
   if (compressed.length) fail(`precompressed copies would ship as assets: ${compressed.slice(0, 5).map((f) => path.join(assets, f)).join(', ')}`);
-  // Top-level names .assetsignore keeps out of the upload (gitignore syntax; vinext writes bare
-  // names, and the file itself is never uploaded).
-  const ignorePath = path.join(assets, '.assetsignore');
-  const ignored = new Set(['.assetsignore', ...(fs.existsSync(ignorePath) ? fs.readFileSync(ignorePath, 'utf8').split(/\r?\n/) : [])
-    .map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/|\/$/g, ''))]);
+  const count = countFiles(assets);
+  if (count >= FAIL_FROM) fail(`the Worker ships ${say(count)}, and a refresh adds more: docs/deployment.md, "The file limit"`);
+  else if (count >= WARN_FROM) console.log(`::warning title=${SPORT_ID} nears the file limit::the Worker ships ${say(count)} (docs/deployment.md, "The file limit")`);
+  else console.log(`file limit: ${say(count)}`);
+  const ignored = keptOut(assets);
   const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS, ...PLAIN_FILES.map((p) => p.split('/')[1])].includes(f));
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
   // The routes served as files of their own (scripts/bundler/plain-files.ts), at the top level or in a folder there: each

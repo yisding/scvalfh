@@ -200,6 +200,29 @@ out would need vinext to read a route's settings without importing the route.
 `scripts/checks/assert-budgets.ts` holds each Worker to these sizes plus about 10 %
 ([operations/budgets.md](operations/budgets.md) has every limit and where its number comes from).
 
+### The file limit
+
+Cloudflare's free plan takes 20,000 files a Worker, so 20,000 a site, and refuses an upload with more: the site would go on
+serving its last version. A page is two files, its HTML and the data for moving to it inside the site, and a game, a team
+and a day of scores have a preview image as well. Files in each build, 2026-12-30:
+
+| | Files |
+|---|---:|
+| volleyball | 15,533 |
+| basketball | 14,868 |
+| field hockey | 12,672 |
+| soccer | 10,378 |
+| VAL girls soccer | 4,090 |
+
+Two things watch the number (`scripts/deploy/file-count.mjs`):
+
+- `pnpm assert:vinext --cloudflare` counts every build in CI. It warns from 18,000 and fails from 19,500.
+- **A deploy opens an issue** when it passes 18,000, and one more at 19,000. A refresh adds games, three files each, and no
+  pull request counts those.
+
+When one is near: a season or a level that is over can leave out its games' preview images; a club season kept from an
+earlier year is about 1,000 files; the paid plan ($5 a month for the account) takes 100,000 files a Worker.
+
 ## The vinext patch
 
 `patches/vinext@1.4.9.patch` and `patches/@vinext__cloudflare@1.5.1.patch` are applied when pnpm installs, so
