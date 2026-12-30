@@ -10,6 +10,7 @@ import { withKeptPages } from './scripts/bundler/kept-pages';
 import { withOneFilePages } from './scripts/bundler/one-file-pages';
 import { ownSportDataPlugin } from './scripts/bundler/own-sport-data';
 import { withPlainFiles } from './scripts/bundler/plain-files';
+import { logosInPreview, withoutLogos } from './scripts/bundler/shared-logos';
 import { stripAfterPrerender } from './scripts/bundler/worker-prerender-only';
 
 /**
@@ -99,11 +100,13 @@ export default defineConfig(({ mode }) => {
                * withOneFilePages() makes the two files of a page, its HTML and its RSC payload, one
                * (scripts/bundler/one-file-pages.ts): Cloudflare counts files.
                * withPlainFiles() puts the one route polled every minute where the Worker is not asked for it.
+               * withoutLogos() leaves the logos to the one Worker that serves them for every site
+               * (scripts/bundler/shared-logos.ts).
                * withKeptPages() has a build of field hockey take the pages it can from an earlier one, where
                * SCVAL_PAGE_CACHE says that one left them (scripts/bundler/kept-pages.ts).
                */
               cache: {
-                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(withOneFilePages(staticAssetsAdapter()))), {
+                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(withoutLogos(withOneFilePages(staticAssetsAdapter())))), {
                   folder: sport === 'field-hockey' ? process.env.SCVAL_PAGE_CACHE : undefined,
                   root: import.meta.dirname,
                   builtAt: buildAt,
@@ -125,6 +128,7 @@ export default defineConfig(({ mode }) => {
       }),
       ...(workers
         ? [
+            logosInPreview(import.meta.dirname),
             cloudflare({ viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] } }),
           ]
         : []),

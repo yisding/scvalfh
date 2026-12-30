@@ -1,0 +1,57 @@
+# Uploads the logos to scvalfh-logos, the one Worker that serves them for all five sites (docs/deployment.md, "The logos").
+#
+# A merge that adds or changes a logo starts this and deploy.yml at once. This takes under a minute and a site's build
+# takes more, so a logo is up before the first page that shows it.
+#
+# It uploads a version and moves all traffic to it, and does no more: `wrangler deploy` would also set the Worker's routes
+# (workers/logos/wrangler.jsonc), which this token may not touch.
+
+name: deploy-logos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/mascots/**'
+      - 'public/club-logos/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  logos:
+    # A fork has no Worker to deploy.
+    if: github.repository == 'yisding/scvalfh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    concurrency:
+      group: deploy-logos
+      cancel-in-progress: false
+
+    # The Cloudflare token deploy.yml uses, for main alone.
+    environment:
+      name: cloudflare
+      deployment: false
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            public
+            workers/logos
+
+      - name: Deploy
+        working-directory: workers/logos
+        run: |
+          npx --yes wrangler@4.177.0 versions upload --tag "$(git rev-parse HEAD)"
+          version=$(jq -r 'select(.type == "version-upload").version_id' "$WRANGLER_OUTPUT_FILE_PATH")
+          npx --yes wrangler@4.177.0 versions deploy "$version@100%" --yes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.ndjson
+          WRANGLER_SEND_METRICS: 'false'

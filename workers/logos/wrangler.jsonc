@@ -1,0 +1,17 @@
+// The Worker that serves the school and club logos of all five sites (docs/deployment.md, "The logos"): the files of
+// public/mascots/ and public/club-logos/, and no code. A site's own Worker does not ship them.
+{
+  "name": "scvalfh-logos",
+  "compatibility_date": "2026-09-26",
+  // Its only addresses: the two folders, on every site's own origin. A route goes before a site's own Worker, so a new
+  // site under ncfh.net needs nothing here. `wrangler triggers deploy` sets them, by hand; the versions that
+  // .github/workflows/deploy-logos.yml uploads leave them as they are, since its token may not touch a zone.
+  "routes": [
+    { "pattern": "*ncfh.net/mascots/*", "zone_name": "ncfh.net" },
+    { "pattern": "*ncfh.net/club-logos/*", "zone_name": "ncfh.net" }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  // All of public/: the one other file in it, a map, has no route here and cannot be asked for.
+  "assets": { "directory": "../../public" }
+}
