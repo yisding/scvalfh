@@ -7,7 +7,6 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { names, NOT_READ_BY_ANY_BUILD } from '../../../scripts/bundler/site-paths.mjs';
 import { REPO } from '../../support/helpers';
 import { ifOf, jobsOf, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
 
@@ -44,17 +43,6 @@ describe('deploy.yml', () => {
     expect(deploy).toMatch(/^permissions: \{\}\n/m);
     expect(plan).toMatch(/^ {4}permissions:\n {6}contents: read\n {4}\w/m);
     expect(site).toMatch(/^ {4}permissions:\n {6}contents: read\n {6}issues: write/m);
-  });
-
-  it('checks out all but files no build reads', () => {
-    const [all, ...left] = stepBody(site, 'Check out').split('sparse-checkout: |\n')[1]!.trimEnd().split('\n').map((l) => l.trim());
-    expect(all).toBe('/*');
-    expect(left.length).toBeGreaterThan(2);
-    for (const line of left) {
-      const file = /^!\/(.+)$/.exec(line)![1]!;
-      expect(names(NOT_READ_BY_ANY_BUILD, file), line).toBe(true);
-      expect(existsSync(path.join(REPO, file)), line).toBe(true);
-    }
   });
 
   it('can neither fail nor stop an upload over the file limit’s warning, which comes after it', () => {

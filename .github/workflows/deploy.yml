@@ -96,14 +96,6 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-          # All but a third of the repository that no build reads (scripts/bundler/site-paths.mjs).
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/docs/
-            !/tests/
-            !/data/players.json
-            !/data/player-accounts.json
 
       - name: Install dependencies
         uses: ./.github/actions/setup
