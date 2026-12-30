@@ -18,7 +18,7 @@ import {
   getStandings,
 } from '../../../store/season/standings';
 import { getCrossCheck } from '../../../store/season/source-report';
-import { getFetchedAt, getToday } from '../../../store/season/snapshot';
+import { getToday } from '../../../store/season/snapshot';
 import { getGames, getLastLeagueResultDate, getNonLeagueFinalsPlayed } from '../../../store/season/games';
 import { getLeagueSummaries, getLeagueSummary, type LeagueSummary } from '../../../store/season/leagues';
 import { getTeams } from '../../../store/season/teams';
@@ -37,7 +37,6 @@ import type { LeaderLine } from './leader-lines';
 import { unevenGpFootnote } from './page-footnotes';
 
 export interface StandingsPageView {
-  asOf: string;
   /** `LeagueConfig.membershipNote`, printed under the page header (EAL); null for most leagues. */
   membershipNote: string | null;
   views: DivisionView[];
@@ -110,7 +109,6 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
   }
 
   return {
-    asOf: getFetchedAt(),
     membershipNote: getLeague(leagueId).membershipNote,
     views,
     leaders: league.divisions.map((d) => leaderLine(d.id, d.heading)),
@@ -168,7 +166,6 @@ export interface StandingsOverviewRegion {
 }
 
 export interface StandingsOverviewView {
-  asOf: string;
   /** NorCal, then SoCal: the same sections, split by region for the page's region wrappers. */
   regions: StandingsOverviewRegion[];
   /** Per league, each table's leaders (OG card, metadata); the LA independents' table included. */
@@ -191,7 +188,6 @@ export function buildStandingsOverviewView(): StandingsOverviewView {
       }),
   );
   return {
-    asOf: getFetchedAt(),
     regions: REGIONS.map((region) => {
       const ids = new Set<string>(leagues.filter((l) => l.region === region.id).map((l) => l.section.id));
       return { id: region.id, sections: sections.filter((s) => ids.has(s.id)) };

@@ -405,7 +405,8 @@ or tile, with an sr-only "tied for 7th", or a dash and "not ranked" before any r
 `placeMark` / `placeWords` are the same notation as strings) · `Arrow` (a link's direction arrow, `→` `←` `↑` `↓`, aria-hidden so the link's name is its
 words alone; never baked into a data string) · `OverviewDivisionBlock` (one division of the
 /standings and /teams overviews: its h4, its `CompactStandingsTable` and its `Full <division>
-table →` link, §18.1) · `BottomTabBar` · `TopNav` · `LastUpdated` (`<time dateTime>`, formatted
+table →` link, §18.1) · `BottomTabBar` · `TopNav` · `UpdatedTime` (the time of the last update,
+put into a kept place from `/updated.json`) · `LastUpdated` (the stale notice's date, `<time dateTime>`, formatted
 server-side in `America/Los_Angeles` so it never hydration-mismatches).
 
 ---

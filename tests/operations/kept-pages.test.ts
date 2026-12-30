@@ -129,6 +129,8 @@ describe('a build that keeps its pages', () => {
     put(root, 'public/logo.webp', '1');
     for (const name of ['festival', 'shootingstar', 'winterescape']) put(root, `data/field-hockey/${name}.json`, JSON.stringify(EVENT));
     put(root, 'data/field-hockey/nitq.json', nitq());
+    put(root, 'data/field-hockey/jv.json', '1');
+    put(root, 'data/field-hockey/clubs.json', '1');
     commitAll(root, 'first');
     return { root, folder: path.join(root, '..', 'kept') };
   }
@@ -212,6 +214,14 @@ describe('a build that keeps its pages', () => {
     put(at.root, 'data/field-hockey/nitq.json', nitq({ teams: [{ ...EVENT.teams[0], name: 'B', record: { w: 1 } }] }));
     commitAll(at.root, 'a score');
     expect((await build(at, 'x')).drawn).not.toEqual(EVERY);
+  });
+
+  it('draws all of them after a refresh of the season, which leaves the build ID as it was', async () => {
+    const at = site();
+    await build(at, 'first');
+    put(at.root, 'data/field-hockey/jv.json', '2');
+    commitAll(at.root, 'a refresh');
+    expect((await build(at, 'x')).drawn).toEqual(EVERY);
   });
 
   it('draws all of them when what was kept was not finished', async () => {

@@ -4,9 +4,7 @@ import { Fragment } from 'react';
 
 import { SPORT, SPORT_AUDIENCE } from '../../../../catalog/sports/current';
 import { LISTS_PLAYERS } from '../../../../catalog/sports/features';
-import { getFetchedAt } from '../../../../store/season/snapshot';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../../metadata/site';
 import ScopeBar from '../../../prefs/ScopeBar';
@@ -60,7 +58,7 @@ export function LeadersPage() {
 
       {/* The region switch and the short stamp, as on Standings, Teams and Playoffs: every board below
           is one region's. A one-region build draws the stamp alone. */}
-      <ScopeBar stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />} />
+      <ScopeBar stamp={<UpdatedTime />} />
 
       {/* One tab row: the sticky bar on a phone, the static row from 768 (only one is displayed). */}
       <DivisionTabs variant="bar" tabs={tabs} label="Leaders" />

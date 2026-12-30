@@ -3,9 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { LEAGUE_IDS, getLeague, regionOf } from '../../../../catalog/leagues/leagues';
-import { getFetchedAt } from '../../../../store/season/snapshot';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
 import ScopeBar from '../../../prefs/ScopeBar';
@@ -45,7 +43,7 @@ export function JvCalendarPage({ league }: { league: string }) {
           current: league,
           hrefs: leagueHrefs('/jv', region),
         }}
-        stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
+        stamp={<UpdatedTime />}
       />
       <CalendarJumpLinks view={view} />
       <div className="mt-4">

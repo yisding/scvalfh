@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
 import ScopeBar from '../../../prefs/ScopeBar';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
 import { OG_BASE } from '../../../metadata/site';
+import DayAhead from '../DayAhead';
 import OfficialFixtures from '../OfficialFixtures';
 import ScheduleFilters, { ScheduleFiltersFallback } from '../ScheduleFilters';
 import ScheduleList from '../ScheduleList';
@@ -17,7 +17,7 @@ import { countGames } from '../../../shared/game-list/filter-data';
 import { scheduleFilterProps } from '../../../shared/game-list/filter-data-server';
 import LeagueHealthNote from '../../../ui/LeagueHealthNote';
 import SectionHeader from '../../../ui/SectionHeader';
-import { getFetchedAt, getToday } from '../../../../store/season/snapshot';
+import { getToday } from '../../../../store/season/snapshot';
 import { getGamesByDate, getOfficialFixtures } from '../../../../store/season/games';
 import { getLeagueSummary } from '../../../../store/season/leagues';
 import { getTeams } from '../../../../store/season/teams';
@@ -81,9 +81,10 @@ export function LeagueSchedulePage({ league }: { league: string }) {
     // anchor renders the `content-visibility` groups it passes, their real heights replace the
     // estimates mid-flight, and the target slid out of view. An instant jump lands exactly.
     <div className="pb-section-lg [html:has(&)]:[scroll-behavior:auto]">
+      <DayAhead />
       <PageHeader
         title={`${summary.shortName} schedule`}
-        end={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
+        end={<UpdatedTime />}
       />
 
       {/* The page league's region only, plus All → the Scores page (DESIGN §24.3); then the

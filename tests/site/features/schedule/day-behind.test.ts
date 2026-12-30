@@ -15,6 +15,8 @@ import {
   aheadMidnights,
   aheadOf,
   aheadTargets,
+  dayAheadCall,
+  dayAheadData,
   dayAheadScript,
   dayEndsAt,
 } from '../../../../src/site/features/schedule/day-behind';
@@ -25,7 +27,9 @@ const S = '2026-12-01';
 // Game days around the snapshot's (Tue Dec 1): Wed Dec 2, Thu Dec 3, then nothing until Mon Dec 7.
 const DATES = ['2026-11-28', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-07', '2026-12-20'];
 const M = aheadMidnights(S);
-const SCRIPT = dayAheadScript(M, aheadTargets(S, DATES));
+const SCRIPT = dayAheadScript();
+/** The days a page of the snapshot's hands the head script (DayAhead.tsx). */
+const DAYS = dayAheadData(M, aheadTargets(S, DATES));
 
 interface FakeAnchor {
   href: string;
@@ -39,6 +43,9 @@ interface Page {
   assigned: string[];
   timers: Array<{ fn: () => void; ms: number }>;
   clock: { now: number | 'throws' };
+  location: { pathname: string };
+  /** A client-side navigation to a page that shows a day (DayAheadNow.tsx). */
+  open: (pathname: string, days?: string) => void;
   fire: (type: string) => void;
   click: (a: FakeAnchor | null, init?: Partial<Record<'button' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey' | 'defaultPrevented', number | boolean>>) => {
     prevented: boolean;
@@ -46,18 +53,17 @@ interface Page {
   };
 }
 
-function load(now: number | 'throws', pathname = '/', script = SCRIPT): Page {
+/** A document at `pathname`: the head script, then the page's own days, `null` on a page that shows no day. */
+function load(now: number | 'throws', pathname = '/', { script = SCRIPT, days = DAYS as string | null } = {}): Page {
   const attrs = new Map<string, string>();
   const replaced: string[] = [];
   const assigned: string[] = [];
   const timers: Page['timers'] = [];
   const listeners = new Map<string, Array<(e: unknown) => void>>();
   const clock: Page['clock'] = { now };
-  const documentElement = { setAttribute: (name: string, value: string) => void attrs.set(name, value) };
-  const document = {
-    documentElement,
-    addEventListener: (type: string, fn: (e: unknown) => void) => listeners.set(type, [...(listeners.get(type) ?? []), fn]),
-  };
+  const documentElement = { setAttribute: (name: string, value: string) => void attrs.set(name, value), removeAttribute: (name: string) => void attrs.delete(name) };
+  const addEventListener = (type: string, fn: (e: unknown) => void) => void listeners.set(type, [...(listeners.get(type) ?? []), fn]);
+  const document = { documentElement, addEventListener };
   const DateStub = {
     now: () => {
       if (clock.now === 'throws') throw new Error('no clock');
@@ -75,13 +81,20 @@ function load(now: number | 'throws', pathname = '/', script = SCRIPT): Page {
     return timers.length;
   };
   const clearTimeout = () => {};
-  vm.runInNewContext(script, { document, Date: DateStub, location, setTimeout, clearTimeout });
+  const window: Record<string, unknown> = { document, addEventListener, Date: DateStub, location, setTimeout, clearTimeout };
+  window.window = window;
+  vm.runInNewContext(days === null ? script : `${script}${dayAheadCall(days)}`, window);
   return {
     attrs,
     replaced,
     assigned,
     timers,
     clock,
+    location,
+    open: (to, next = DAYS) => {
+      location.pathname = to;
+      vm.runInContext(dayAheadCall(next), window as vm.Context);
+    },
     fire: (type) => (listeners.get(type) ?? []).forEach((fn) => fn({})),
     click: (a, init = {}) => {
       const state = { prevented: Boolean(init.defaultPrevented), stopped: false };
@@ -199,8 +212,8 @@ describe('the head script', () => {
   });
 
   it('stays on / with no game day since the snapshot’s, and past a week stamps 8 and sends nowhere', () => {
-    const quiet = dayAheadScript(aheadMidnights('2026-12-03'), aheadTargets('2026-12-03', DATES));
-    const off = load(aheadMidnights('2026-12-03')[0] + 3_600_000, '/', quiet);
+    const days = dayAheadData(aheadMidnights('2026-12-03'), aheadTargets('2026-12-03', DATES));
+    const off = load(aheadMidnights('2026-12-03')[0] + 3_600_000, '/', { days });
     expect(off.attrs.get('data-day-ahead')).toBe('1');
     expect(off.replaced).toEqual([]);
     expect(off.click({ href: '/' }).prevented).toBe(false);
@@ -264,19 +277,60 @@ describe('the head script', () => {
   });
 
   it('interpolates nothing but whole numbers and date keys, and writes no `<`', () => {
-    expect(() => dayAheadScript([Number.NaN], [])).toThrow();
-    expect(() => dayAheadScript([1.5], [])).toThrow();
-    expect(() => dayAheadScript([1], ["2026-12-02');alert(1)//"])).toThrow();
-    expect(SCRIPT).not.toContain('<');
-    expect(SCRIPT.length).toBeLessThan(1400);
+    expect(() => dayAheadData([Number.NaN], [])).toThrow();
+    expect(() => dayAheadData([1.5], [])).toThrow();
+    expect(() => dayAheadData([1], ["2026-12-02');alert(1)//"])).toThrow();
+    expect(DAYS).toBe(`[[${M.join(',')}],["2026-12-02","2026-12-03","2026-12-03","2026-12-03","2026-12-03","2026-12-07","2026-12-07"]]`);
+    for (const script of [SCRIPT, dayAheadCall(DAYS)]) expect(script).not.toContain('<');
+    expect(SCRIPT.length).toBeLessThan(1500);
+  });
+
+  it('knows no day on a page that shows none, and says nothing there', () => {
+    const page = load(noonAfter(1), '/standings', { days: null });
+    expect([page.attrs.size, page.replaced, page.timers]).toEqual([0, [], []]);
+    expect(page.click({ href: '/schedule' })).toEqual({ prevented: false, stopped: false });
+    // Today's view, opened from there, goes to the reader's day itself.
+    page.open('/schedule');
+    expect(page.attrs.get('data-day-ahead')).toBe('1');
+    expect(page.replaced).toEqual(['/scores/2026-12-02']);
+  });
+
+  it('keeps today’s view for a link that means the snapshot’s own day, and for Back', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-02');
+    page.click({ href: '/schedule', keep: true });
+    page.open('/schedule');
+    expect(page.replaced).toEqual([]);
+    page.click({ href: '/teams' });
+    page.fire('popstate');
+    page.open('/schedule');
+    expect(page.replaced).toEqual([]);
+  });
+
+  it('forgets the days with the page that had them (DayAheadNow.tsx)', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-01');
+    page.open('/standings', dayAheadData([], []));
+    expect([page.attrs.size, page.replaced]).toEqual([0, []]);
+    expect(page.click({ href: '/schedule' })).toEqual({ prevented: false, stopped: false });
+    page.clock.now = noonAfter(2);
+    page.fire('visibilitychange');
+    expect(page.attrs.size).toBe(0);
+  });
+
+  it('goes by the days of the page now open, which can be of a newer build than the document', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-01');
+    expect(page.attrs.get('data-day-ahead')).toBe('1');
+    // A refresh has landed: the page's own day is the reader's.
+    page.open('/schedule', dayAheadData(aheadMidnights('2026-12-02'), aheadTargets('2026-12-02', DATES)));
+    expect(page.attrs.size).toBe(0);
+    expect(page.replaced).toEqual([]);
   });
 });
 
 describe('the head script while `/` is the club season’s home (homeIsScores false)', () => {
-  const CLUB = dayAheadScript(M, aheadTargets(S, DATES), false);
+  const CLUB = dayAheadScript(false);
 
   it('is the script of a build whose home is Scores, byte for byte, when homeIsScores is true or left out', () => {
-    expect(dayAheadScript(M, aheadTargets(S, DATES), true)).toBe(SCRIPT);
+    expect(dayAheadScript(true)).toBe(SCRIPT);
   });
 
   it('is that script with its two `/` terms dropped, and nothing else changed', () => {
@@ -288,15 +342,15 @@ describe('the head script while `/` is the club season’s home (homeIsScores fa
   });
 
   it('leaves `/` where it is, and still opens /schedule on the reader’s day', () => {
-    const home = load(noonAfter(1), '/', CLUB);
+    const home = load(noonAfter(1), '/', { script: CLUB });
     expect(Object.fromEntries(home.attrs)).toEqual({ 'data-day-behind': '', 'data-day-ahead': '1' });
     expect(home.replaced).toEqual([]);
-    expect(load(noonAfter(1), '/schedule', CLUB).replaced).toEqual(['/scores/2026-12-02']);
-    expect(load(noonAfter(1), '/schedule/', CLUB).replaced).toEqual(['/scores/2026-12-02']);
+    expect(load(noonAfter(1), '/schedule', { script: CLUB }).replaced).toEqual(['/scores/2026-12-02']);
+    expect(load(noonAfter(1), '/schedule/', { script: CLUB }).replaced).toEqual(['/scores/2026-12-02']);
   });
 
   it('lets a click on a link to `/` through, and still sends one to /schedule to the same day', () => {
-    const page = load(noonAfter(1), '/scores/2026-12-02', CLUB);
+    const page = load(noonAfter(1), '/scores/2026-12-02', { script: CLUB });
     expect(page.click({ href: '/' })).toEqual({ prevented: false, stopped: false });
     expect(page.click({ href: '/schedule' })).toEqual({ prevented: true, stopped: true });
     expect(page.click({ href: '/schedule#2026-12-01' })).toEqual({ prevented: true, stopped: true });
@@ -311,7 +365,7 @@ describe('the head script while `/` is the club season’s home (homeIsScores fa
   it('is given the build’s home by src/site/shell/RootShell.tsx', () => {
     const layout = readFileSync(path.join(REPO, 'src', 'site', 'shell', 'RootShell.tsx'), 'utf8');
     expect(layout).toContain("import { HOME_IS_SCORES } from '../../catalog/sports/home';");
-    expect(layout).toContain('dayAheadScript(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()), HOME_IS_SCORES)');
+    expect(layout).toContain('dayAheadScript(HOME_IS_SCORES)');
   });
 });
 

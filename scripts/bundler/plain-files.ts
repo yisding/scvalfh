@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /** Each a Route Handler with `force-static`, at an address with the extension of what it answers. */
-export const PLAIN_FILES = ['/tournaments/stamps.json'] as const;
+export const PLAIN_FILES = ['/tournaments/stamps.json', '/updated.json'] as const;
 
 interface PrerenderOutput {
   root: string;

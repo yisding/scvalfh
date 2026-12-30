@@ -1,20 +1,22 @@
 /**
- * scripts/bundler/build-id.ts, the build ID next.config.ts gives a build: the same for two builds that differ only in a
- * tournament's results, another one whenever a script or a layout could differ, and none where git cannot tell.
+ * scripts/bundler/build-id.ts, the build ID next.config.ts gives a build: the same for two builds that differ only in what
+ * a refresh brings, another one whenever a script or a layout could differ, and none where git cannot tell.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildId, RESULTS } from '../../scripts/bundler/build-id';
+import { buildId, RESULTS, SEASON } from '../../scripts/bundler/build-id';
 import { REPO } from '../support/helpers';
+import { bannedChain, modulesUnder, repoPath, resolveFile, specifierBase, SRC_ROOTS, type Target } from '../support/import-graph';
 import { commitAll, gitInit, put, scratchDir } from '../support/shell';
 
 const ORIGIN = 'https://ncfh.example';
 const event = (score: number, over: object = {}) => ({ tournament: { endDate: '2026-12-20' }, teams: [{ slug: 'a', name: 'A' }], games: [{ score }], fetchedAt: `t${score}`, ...over });
 const NOW = '2026-12-20T12:00:00Z';
-const snapshot = (fetchedAt: string) => JSON.stringify({ fetchedAt });
+const TEAMS = [{ slug: 'a', league: 'scval', shortName: 'A', record: 1 }];
+const snapshot = (fetchedAt: string, over: object = {}) => JSON.stringify({ fetchedAt, teams: TEAMS, games: [1], ...over });
 const NITQ = 'data/field-hockey/nitq.json';
 
 function repository(): string {
@@ -43,11 +45,29 @@ describe('buildId', () => {
     for (const file of ['data/soccer/snapshot.json', 'docs/x.md', 'public/logo.webp']) expect(idAfter(dir, file, '2'), file).toBe(id);
   });
 
-  it('is another one after a change of code, of a dependency, of the snapshot, or of what a layout reads of an event', () => {
+  it('is the same after a daily refresh: its scores, its time and its other files', () => {
+    const dir = repository();
+    for (const file of ['jv', 'claims']) put(dir, `data/field-hockey/${file}.json`, '1');
+    commitAll(dir, 'more files');
+    const id = buildId(dir, 'field-hockey', ORIGIN, NOW);
+    expect(idAfter(dir, 'data/field-hockey/snapshot.json', snapshot('2026-12-20T10:00:00Z', { games: [2], teams: [{ ...TEAMS[0], record: 2 }] }))).toBe(id);
+    for (const file of ['jv', 'claims']) expect(idAfter(dir, `data/field-hockey/${file}.json`, '2'), file).toBe(id);
+  });
+
+  it('is another one with each snapshot that the root layout says is old, since it says when that was read', () => {
+    const dir = repository();
+    const later = '2026-12-25T00:00:00Z';
+    const id = buildId(dir, 'field-hockey', ORIGIN, later);
+    put(dir, 'data/field-hockey/snapshot.json', snapshot('2026-12-20T10:00:00Z'));
+    commitAll(dir, 'still old');
+    expect(buildId(dir, 'field-hockey', ORIGIN, later)).not.toBe(id);
+  });
+
+  it('is another one after a change of code, of a dependency, of a team, or of what a layout reads of an event', () => {
     const dir = repository();
     const ids = [buildId(dir, 'field-hockey', ORIGIN, NOW), buildId(dir, 'soccer', ORIGIN, NOW), buildId(dir, 'field-hockey', 'https://other.example', NOW)];
     for (const file of ['src/a.ts', 'pnpm-lock.yaml', 'patches/x.patch', 'data/commitments.json', 'a-new-folder/x.ts']) ids.push(idAfter(dir, file, '2'));
-    ids.push(idAfter(dir, 'data/field-hockey/snapshot.json', snapshot('2026-12-20T10:00:00Z')));
+    for (const over of [{ slug: 'b' }, { league: 'bval' }, { shortName: 'B' }]) ids.push(idAfter(dir, 'data/field-hockey/snapshot.json', snapshot('2026-12-20T09:00:00Z', { teams: [{ ...TEAMS[0], ...over }] })));
     ids.push(idAfter(dir, NITQ, JSON.stringify({ sites: { brighton: event(1, { teams: [{ slug: 'b' }] }) } })));
     ids.push(idAfter(dir, NITQ, JSON.stringify({ sites: { brighton: event(1), ithaca: event(1) } })));
     ids.push(idAfter(dir, 'data/field-hockey/festival.json', JSON.stringify(event(1, { tournament: { endDate: '2026-12-21' } }))));
@@ -71,6 +91,47 @@ describe('buildId', () => {
     put(added, 'src/b.ts', '1');
     expect(buildId(added, 'field-hockey', ORIGIN, NOW)).toBeNull();
     expect(buildId(path.join(scratchDir(), 'none'), 'field-hockey', ORIGIN, NOW)).toBeNull();
+  });
+});
+
+describe('the SEASON files', () => {
+  const bySport = readdirSync(path.join(REPO, 'data'), { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(path.join(REPO, 'data', d.name)).map((f) => `data/${d.name}/${f}`));
+  const [, others] = SEASON;
+
+  it('are those a daily refresh writes, in every sport', () => {
+    const files = (pattern: RegExp) => bySport.filter((f) => pattern.test(f));
+    expect(files(SEASON[0]![0])).toHaveLength(5);
+    const names = [...new Set(files(others![0]).map((f) => path.basename(f, '.json')))].sort();
+    expect(names).toEqual(['claims', 'club-player-index', 'freshman', 'freshman-rosters', 'jv', 'jv-rosters', 'player-index', 'player-stats', 'rosters', 'snapshot.meta', 'team-rosters']);
+    for (const f of files(SEASON[0]![0])) expect(SEASON[0]![1](JSON.parse(readFileSync(path.join(REPO, f), 'utf8')) as never), f).not.toEqual([]);
+  });
+
+  it('give the root layout the teams, and when it is old the snapshot’s time and whether the season is over', () => {
+    // By name: through its imports the layout reaches most of the data. frame-after-refresh.test.ts renders it.
+    const read = modulesUnder(['src/site/shell'])
+      .filter((f) => !f.includes('sitemap'))
+      .flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/import \{([^}]+)\} from '[^']*\/store\/[^']*'/g)].map((m) => [path.basename(f), m[1]!.trim()]));
+    expect(read.sort()).toEqual([
+      ['RootShell.tsx', 'getFestival'],
+      ['RootShell.tsx', 'getFetchedAt'],
+      ['RootShell.tsx', 'getTeams'],
+      ['SiteHeader.tsx', 'getSitePhase'],
+    ]);
+  });
+
+  it('but the snapshot reach no script, through its imports', () => {
+    const toOthers = (spec: string, from: string): Target => {
+      const base = specifierBase(spec, from, REPO);
+      if (base === null) return { kind: 'external' };
+      const file = repoPath(base, REPO);
+      if (others![0].test(file)) return { kind: 'banned', name: file };
+      const found = resolveFile(base);
+      return found ? { kind: 'file', file: found } : { kind: 'external' };
+    };
+    const scripts = modulesUnder(SRC_ROOTS).filter((f) => /^'use client';/m.test(readFileSync(f, 'utf8')));
+    expect(scripts.length).toBeGreaterThan(20);
+    for (const entry of scripts) expect(bannedChain(entry, REPO, toOthers), 'say in SEASON what is read of it').toBeNull();
+    expect(bannedChain(path.join(REPO, 'app/jv/page.tsx'), REPO, toOthers), 'the walk finds them where they are').not.toBeNull();
   });
 });
 

@@ -1,11 +1,10 @@
 import Link from 'next/link';
 
 import ExternalLink from '../ui/ExternalLink';
-import { getSitePhase } from '../../store/season/phase';
 import { RegionSwitcher } from '../prefs/LeagueSwitcher';
 import ThemeToggle from '../prefs/ThemeToggle';
 
-import LastUpdated from '../layout/LastUpdated';
+import UpdatedTime from '../layout/UpdatedTime';
 import { SOURCE_LINE } from '../metadata/site';
 import { OTHER_SPORT_SITES } from '../../catalog/sports/sites';
 import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
@@ -14,8 +13,8 @@ import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
  * The footer that ends EVERY page (DESIGN §33; docs/legal.md): the same navy band as the header. A site
  * index in the header's own words, the other sport sites ("Other sports": each sport is its own build on its
  * own origin, src/catalog/sports/sites.ts), the two preferences as plain text buttons ("Dark mode",
- * "Switch to SoCal": not switches), then two lines: when the data was last updated (the long form of
- * the stamp, linked to how updates work), and where the scores come from and that the site is
+ * "Switch to SoCal": not switches), then two lines: whose times these are and when the data was last updated (the
+ * long form of the stamp, linked to how updates work), and where the scores come from and that the site is
  * unofficial. Nothing decorative.
  *
  * The long forms (every source and league rules link, the scope note, the full not-affiliated line)
@@ -26,14 +25,7 @@ import { FOOTER_LINKS, REPORT_LINK } from './nav-links';
  * Every link carries `prefetch={false}` like the nav (src/site/shell/NavLink.tsx): the footer is
  * in the first viewport on short pages, so Next 16's `auto` would download each route in full.
  */
-export interface AttributionProps {
-  /** ISO UTC instant — `snapshot.fetchedAt`. */
-  snapshotAt: string;
-  /** The instant staleness is measured against (the build instant). */
-  now?: string;
-}
-
-export function Attribution({ snapshotAt, now }: AttributionProps) {
+export function Attribution() {
   return (
     <footer className="sx-foot sx-print-hide">
       <div className="sx-foot-inner">
@@ -67,8 +59,7 @@ export function Attribution({ snapshotAt, now }: AttributionProps) {
           <RegionSwitcher face="text" className="sx-textbtn" />
         </div>
         <p className="sx-foot-line">
-          <LastUpdated variant="stamp" at={snapshotAt} now={now} seasonComplete={getSitePhase() === 'complete'} />. All
-          times Pacific.
+          All times Pacific. <UpdatedTime long href="/about#updates" />
         </p>
         <p className="sx-foot-line">{SOURCE_LINE}</p>
       </div>

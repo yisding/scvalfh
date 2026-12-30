@@ -432,6 +432,17 @@ stamps=$(node -e '
   const bad = all.filter(([at, stamp]) => !at.startsWith("/tournaments/") || !/^[0-9a-f]{8}$/.test(stamp));
   console.log(bad.length ? "odd entries: " + JSON.stringify(bad) : (process.env.SCVAL_SPORT || "field-hockey") === "field-hockey" && !all.length ? "empty" : "");' "$tmp/b" 2>&1 || echo "not JSON")
 [ -z "$stamps" ] || fail /tournaments/stamps.json "$stamps"
+# When the scores were read, which every page asks for (app/updated.json/route.ts): served the same way.
+expect /updated.json 200 application/json "$public"
+if [ "$target" = workers ]; then
+  [ -z "$(header x-nextjs-cache)" ] || fail /updated.json "answered by the Worker, expected a plain file"
+else
+  from_build /updated.json
+fi
+updated=$(node -e '
+  const u = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+  console.log(!isNaN(Date.parse(u.at)) && /^([A-Z][a-z]{2} )?\d{1,2}:\d\d [AP]M$/.test(u.short) && /^[A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d\d [AP]M PT$/.test(u.long) ? "" : "odd: " + JSON.stringify(u));' "$tmp/b" 2>&1 || echo "not JSON")
+[ -z "$updated" ] || fail /updated.json "$updated"
 expect /manifest.webmanifest 200 application/manifest+json "$public"
 from_build /manifest.webmanifest
 # app/manifest.ts: a name and the four icon routes checked above, or Chromium's install prompt has

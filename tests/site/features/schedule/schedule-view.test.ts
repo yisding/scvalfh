@@ -106,6 +106,9 @@ describe('league scoping (/schedule/<league>)', () => {
       expect(landing, `src/store/season/games.ts getScoresLandingDate(${id})`).toBe(data.getLatestResultsDate({ league: id }));
       const html = await renderLeague(id);
       expect(html, `src/site/features/schedule/ScheduleList.tsx ${id}: #${landing}`).toContain(`id="${landing}"`);
+      // What the tab links is the mark in that group, once.
+      expect(html.split('id="latest"').length, id).toBe(2);
+      expect(html.slice(0, html.indexOf('id="latest"')).match(/data-dategroup="([^"]+)"/g)!.at(-1), id).toBe(`data-dategroup="${landing}"`);
     }
   });
 });

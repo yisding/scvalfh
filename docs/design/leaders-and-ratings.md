@@ -67,7 +67,7 @@ back to what it was.)
 
 `/leaders` HTML gzip at most 1.0 x the `standings` baseline (about 28 KB on 2026-10-03; nine boards
 of at most 15 rows cannot grow with the season), and its first-load JS at most the `standings`
-baseline + 20 KB (24 KB since 2026-11-10). The page ships no client component of its own. (The HTML line is 1.2 x since §23.)
+baseline + 20 KB (24 KB since 2026-11-10, 25 KB since 2026-12-29). The page ships no client component of its own. (The HTML line is 1.2 x since §23.)
 
 The home page's budget moved from 2.0 x to 2.2 x its baseline the same day. The 2026-10-03 data
 refresh had taken `/` to 51.2 KB HTML gzip, over the 49.9 KB line, before any of this. Two savings

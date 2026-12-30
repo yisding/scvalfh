@@ -23,6 +23,7 @@ import path from 'node:path';
 
 import { localDateKey } from '../../src/core/dates';
 import { editionOfFestivalKey } from '../../src/domain/tournaments/editions';
+import { SEASON } from './build-id';
 
 /** The page routes, by folder under app/, from which no import reaches a tournament's results. */
 export const NO_RESULTS: readonly string[] = [
@@ -97,12 +98,14 @@ export function resultsOf(root: string): Record<string, string> {
 }
 
 /**
- * What two builds must share for one to take the other's pages: the build ID; the files in public/, which are not in it;
- * the day, Pacific, that they are built on, since a game page says when it was updated on the day of its game; and what one
- * event's file says on another's pages.
+ * What two builds must share for one to take the other's pages: the build ID; the files in public/ and the season's
+ * (build-id.ts SEASON), which are not in it, or not whole; the day, Pacific, that they are built on, since a game page says
+ * when it was updated on the day of its game; and what one event's file says on another's pages.
  */
 export function keptPagesKey(root: string, buildId: string, builtAt: string): string {
-  const files = execFileSync('git', ['rev-parse', 'HEAD:public'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const season = git('ls-tree', 'HEAD', 'data/field-hockey/').split('\n').filter((line) => SEASON.some(([file]) => file.test(line.slice(line.indexOf('\t') + 1))));
+  const files = [git('rev-parse', 'HEAD:public'), ...season].join('\n');
   return sha([buildId, files, localDateKey(builtAt), sharedFacts(eventsIn(root))].join('\n'));
 }
 

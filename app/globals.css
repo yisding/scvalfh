@@ -413,6 +413,10 @@
   .sx-linkrow { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
   /* "Updated 3:42 PM": plain text, once per page, beside the scores (the end of the league row). */
   .sx-stamp { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--sx-text-2); white-space: nowrap; }
+  /* The time comes after the page (src/site/layout/UpdatedTime.tsx). Its place is kept, about as wide as its words. */
+  .sx-stamp[data-wait] { visibility: hidden; }
+  .sx-stamp[data-wait] time { display: inline-block; min-width: 4.25em; }
+  .sx-stamp[data-wait="long"] time { min-width: 11.5em; }
 
   /* ── Header: a solid navy band ────────────────────────────────────────────── */
   .sx-mast { position: sticky; top: 0; z-index: 20; box-sizing: border-box; height: var(--spacing-topbar); /* edge included, so every sticky offset stays 48/64 */
@@ -1284,6 +1288,8 @@
      (src/site/features/schedule/ScheduleList.tsx): a 2.25rem strip, then one 4.5rem row per game on a
      phone, per row of two from 768px and per row of three from 1184px (a long schedule has no
      rail, so its list reaches three 21rem columns there). */
+  /* Where the league's latest results start (ScheduleList.tsx): it lands as its group would. */
+  .sx-latest { display: block; scroll-margin-top: -3rem; }
   .sx-dategroup.sx-dategroup-est {
     margin-top: 0;
     contain-intrinsic-size: auto calc(var(--sx-n) * var(--sx-rh, 4.5rem) + 2.25rem);

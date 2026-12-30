@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 
-import { getFetchedAt } from '../../../../store/season/snapshot';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import ScopeBar from '../../../prefs/ScopeBar';
@@ -52,7 +50,7 @@ function LeagueRow({ hrefs }: { hrefs: PlayoffsPageModel['hrefs'] }) {
   return (
     <ScopeBar
       league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs }}
-      stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
+      stamp={<UpdatedTime />}
     />
   );
 }

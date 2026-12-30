@@ -152,7 +152,7 @@ export function ScoreBoard({ game, home, away }: ScoreBoardProps) {
 
 export interface GameFactsProps {
   game: Game;
-  /** `<LastUpdated variant="time" … />` while the game is today's and still to play; omitted otherwise. */
+  /** `<UpdatedTime />` while the game is today's and still to play; omitted otherwise. */
   stamp?: React.ReactNode;
   /**
    * Where the date links: `/scores/<date>` by default; a JV game on a date with no varsity game links its league's JV

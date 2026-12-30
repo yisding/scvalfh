@@ -52,10 +52,14 @@ registry) and the other sports' data folders. So one sport's scores rebuild one 
 list, and `tests/operations/site-paths.test.ts` fails if a build reaches a path it leaves out.
 
 **What a deploy uploads** is the files Cloudflare does not have yet. Every page carries the build's ID
-(`scripts/bundler/build-id.ts`), which stays the same when only a tournament's results changed, so on its days a deploy sends
-just the pages the new scores are on. Any other change makes a new ID and sends every page; a snapshot's would anyway, as
-each page says when it was read. A build with something not committed gets a random ID. Eight batches of files go up at
-once, where `cf` alone sends three ([the patch](operations/vinext-patch.md#the-one-setting-added-to-cf)).
+(`scripts/bundler/build-id.ts`), which stays the same when a refresh brings only new results, of the season or of a
+tournament, so a deploy sends just the pages the results are on. For that, nothing on every page may change with a refresh:
+"Updated 3:42 PM" comes from `/updated.json` after the page has loaded, and the phone's Scores tab links to `#latest`, not to
+a date. `tests/site/shell/frame-after-refresh.test.ts` draws the frame of every page before and after a refresh and fails if
+the two differ. Any other change makes a new ID and sends every page. So does each refresh whose snapshot is over 36 hours
+old while the season is on, as every page then says when it was read. A build with something not committed gets a random ID.
+Eight batches of files go up at once, where `cf` alone sends three
+([the patch](operations/vinext-patch.md#the-one-setting-added-to-cf)).
 
 **What a deploy draws** is what no earlier build has drawn. GitHub's Actions cache holds both kinds between deploys, and `ci`
 draws everything.
@@ -63,7 +67,7 @@ draws everything.
 - **Preview images**, nearly half of a build's rendering. `src/site/metadata/draw-image.ts` keeps each under a hash of what
   is on it, one folder per site. A new version of the renderer starts it afresh.
 - **Field hockey's pages**, when only a tournament's results changed. A full build leaves its pages behind, and a later one
-  with the same build ID, the same files in `public/` and the same Pacific day takes them back, all but the ones that can
+  with the same build ID, the same season files, the same files in `public/` and the same Pacific day takes them back, all but the ones that can
   show the new results: the changed event's own, the clubs', the tournament lists, the home page and a few more.
   `scripts/bundler/kept-pages.ts` has the rules.
 
@@ -140,9 +144,9 @@ A Worker has no filesystem, so the prerendered pages are packed into the static 
 is served without touching the Worker. A page's address always reaches the Worker, which looks it up in the index and
 answers with the stored bytes. The raw stored files cannot be fetched directly.
 
-One route is a file at its own address, which the Worker never sees: `/tournaments/stamps.json`
-(`scripts/bundler/plain-files.ts`). Every open tournament page asks for it once a minute, and a request that reaches a Worker
-counts against the free plan's 100,000 a day, which the five sites share.
+Two routes are files at their own addresses, which the Worker never sees (`scripts/bundler/plain-files.ts`):
+`/tournaments/stamps.json`, which every open tournament page asks for once a minute, and `/updated.json`, which every page asks
+for once. A request that reaches a Worker counts against the free plan's 100,000 a day, which the five sites share.
 
 `pnpm preview:cloudflare` serves that output in workerd, the runtime Cloudflare runs. It differs from the Node servers
 only here:

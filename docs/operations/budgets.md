@@ -18,8 +18,10 @@ file a subject, each beside its current number. This page says how a limit is se
   in every case so far).
 - **A live event's lines** come from the larger of two builds: its file as committed, and the same file with every game
   final and every placement side named.
-- **First-load JS** may be 24 KB over the baseline page nearest in size, and 52 KB more on vinext, whose client runtime
-  weighs that over Next's. A config, the registry or zod reaching the browser is tens of KB, which is what the line is for.
+- **First-load JS** may be 25 KB over the baseline page nearest in size, and 52 KB more on vinext, whose client runtime
+  weighs that over Next's. It was 24 KB until 2026-12-29, when the "Updated" stamp became a script of 0.8 KB on every
+  page and `/rankings`, 0.1 KB under its line, went over it. A config, the registry or zod reaching the browser is tens of
+  KB, which is what the line is for.
 - **The Worker's gzip** is the measured bytes plus about 10 %, rounded up to 100 KB over the baseline, a sport at a time.
   **Its start-up JS** has one line for every sport, 1600 KB.
 - **Warning or failure.** A page's weight and the snapshot's grow with the season's data, so since 2026-12-01 one over its
@@ -53,9 +55,9 @@ same change: the drawn brackets add about 8 KB.
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
-| first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 24 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 24 KB |
-| first-load JS of `/schedule` (DESIGN §40) | `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
+| first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 25 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 25 KB |
+| first-load JS of `/schedule` (DESIGN §40) | `standings` + 25 KB where home is Scores, `index` + 25 KB where it is the club season |
 | the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 16 KB |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 100 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
@@ -390,7 +392,7 @@ vinext upgrade that grows its runtime moves this number, measured the same way, 
 moved the Next lines' allowance.
 
 `/rankings` (DESIGN §78) has a line of two parts since 2026-12-25. Its first-load JS is 494,413 B on Next, 50 B under
-`standings` + 24 KB (494,463 B), and 513.9 KB of 515.9 on vinext: the list, the search and the switch are one client
+`standings` + 24 KB (494,463 B) as it then was, and 513.9 KB of 515.9 on vinext: the list, the search and the switch are one client
 module, `src/site/features/tournaments/rankings/rankings-list.ts`. The next line of code there has to go behind the
 `import()` with the map's, or take another's place. The map's script, `rankings-map.ts` with what it imports, comes by
 that `import()` after the page is drawn, so neither first-load number counts it: 14,655 B on Next and 14,491 B on

@@ -6,7 +6,6 @@ import { LEAGUE_IDS, getLeague } from '../../../../catalog/leagues/leagues';
 import { GENDER_NAME, SPORT } from '../../../../catalog/sports/current';
 import type { LeagueId } from '../../../../model/ids';
 import { getFreshmanFetchedAt, hasFreshmanLevel } from '../../../../store/levels/freshman';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
 import LastUpdated from '../../../layout/LastUpdated';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
@@ -55,7 +54,8 @@ export function FreshmanHubPage() {
         </ul>
         {fetchedAt ? (
           <p className="sx-note">
-            <LastUpdated at={fetchedAt} now={BUILD_INSTANT} variant="time" />
+            {/* Its own time: the freshman games are read apart, and can be days older than the rest. */}
+            <LastUpdated at={fetchedAt} variant="dateline" />
           </p>
         ) : null}
       </section>

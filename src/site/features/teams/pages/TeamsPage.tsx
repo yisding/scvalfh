@@ -4,10 +4,9 @@ import Link from 'next/link';
 import { SPORT_AUDIENCE } from '../../../../catalog/sports/current';
 import { HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING } from '../../../../catalog/sports/features';
 import { recordString } from '../../../../domain/games/record-words';
-import { getCounts, getFetchedAt } from '../../../../store/season/snapshot';
+import { getCounts } from '../../../../store/season/snapshot';
 import { getTeamSearchIndex } from '../../../../store/season/teams';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE, leaguesBySectionWords } from '../../../metadata/site';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
@@ -144,7 +143,7 @@ export function TeamsPage() {
       <div id="team-league-switcher" className="mt-3">
         <ScopeBar
           league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs: leagueHrefs(null) }}
-          stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
+          stamp={<UpdatedTime />}
         />
       </div>
 

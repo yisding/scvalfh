@@ -21,7 +21,7 @@ export interface ScopeBarProps {
   region?: boolean;
   /** The league tabs' props, or none. A list of fewer than two leagues is not a choice and is dropped. */
   league?: LeagueSwitcherProps | null;
-  /** `<LastUpdated variant="time" … />`. Every page that renders a ScopeBar passes it. */
+  /** `<UpdatedTime />`. Every page that renders a ScopeBar passes it. */
   stamp?: React.ReactNode;
   /** A row of native selects (team, division), under everything. */
   end?: React.ReactNode;

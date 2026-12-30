@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import UpdatedTime from '../layout/UpdatedTime';
 import { RegionSwitcher } from '../prefs/LeagueSwitcher';
 import ThemeToggle from '../prefs/ThemeToggle';
 import { useIsHydrated, useStoredValue } from '../prefs/local-store';
@@ -19,7 +20,7 @@ import { PINNED_TEAM_KEY } from '../prefs/pinned-team-script';
  * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on a press on the row of
  * the page itself, on Escape (focus returns to the summary), on Close and on a press on the scrim or anywhere outside it.
  *
- * It imports nothing but React, next and the prefs controls: the links, the names and the stamp
+ * It imports nothing but React, next, the prefs controls and the stamp: the links and the names
  * arrive as props from the server bar (tests/architecture/client-boundary.test.ts).
  */
 export interface MoreMenuLink {
@@ -38,8 +39,6 @@ export interface MoreMenuProps {
   /** A row above the reader's team: the club season's, in the build whose home it is (nav-links.ts MORE_LEAD). */
   lead?: MoreMenuLink;
   links: readonly MoreMenuLink[];
-  /** 'Updated Wed Nov 11, 1:03 PM PT' — formatted on the server. */
-  stamp?: string;
   /** `{ slug: short name }` for every team, to name the pinned one. */
   teamNames?: Readonly<Record<string, string>>;
   /** Where the logo files live ('/mascots/'): the pinned row's logo is `<mascotBase><slug>-24.webp`. */
@@ -69,7 +68,7 @@ export function moreRowCurrent(pathname: string, link: Pick<MoreMenuLink, 'href'
   return under(pathname, link.href) ? 'true' : undefined;
 }
 
-export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots/' }: MoreMenuProps) {
+export function MoreMenu({ lead, links, teamNames, mascotBase = '/mascots/' }: MoreMenuProps) {
   const pathname = usePathname() ?? '/';
   const details = useRef<HTMLDetailsElement>(null);
   const onMoreRoute = moreIsCurrent(pathname, lead);
@@ -191,7 +190,9 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
             <RegionSwitcher face="text" />
           </li>
         </ul>
-        {stamp ? <p>{stamp}</p> : null}
+        <p>
+          <UpdatedTime long />
+        </p>
       </div>
     </details>
   );

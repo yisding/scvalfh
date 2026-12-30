@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getFetchedAt } from '../../../../store/season/snapshot';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import JsonLd from '../../../metadata/JsonLd';
 import SectionHeader from '../../../ui/SectionHeader';
 import FormGoingIn from '../FormGoingIn';
@@ -60,7 +58,7 @@ export function GamePage({ id }: { id: string }) {
           />
           <GameFacts
             game={game}
-            stamp={fresh ? <LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" /> : undefined}
+            stamp={fresh ? <UpdatedTime /> : undefined}
           />
           {notes.map((note) => (
             <p key={note} className="sx-note">

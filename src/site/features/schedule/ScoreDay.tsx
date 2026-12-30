@@ -4,16 +4,15 @@ import { Fragment } from 'react';
 import { buildDayJvView } from '../levels/jv-view';
 import { FreshmanDayGames, JvDayGames } from '../levels/LevelDayGames';
 import { buildDayFreshmanView } from '../levels/freshman-view';
-import LastUpdated from '../../layout/LastUpdated';
+import UpdatedTime from '../../layout/UpdatedTime';
 import PageHeader from '../../layout/PageHeader';
-import { BUILD_INSTANT } from '../../layout/build-instant';
 import { leagueChips } from '../../prefs/league-chips';
 import { SITE_NAME } from '../../metadata/site';
 import { regionIdSuffix } from '../../words/league-words';
 import ScopeBar from '../../prefs/ScopeBar';
 import SectionHeader from '../../ui/SectionHeader';
 import { gameWord } from '../../words/form-words';
-import { getFetchedAt, getToday } from '../../../store/season/snapshot';
+import { getToday } from '../../../store/season/snapshot';
 import { getGameDates, getGames, getOfficialFixtures } from '../../../store/season/games';
 import { getLeagueSummaries } from '../../../store/season/leagues';
 import { longDate } from '../../../core/dates';
@@ -23,6 +22,7 @@ import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { regionOf } from '../../../catalog/leagues/leagues';
 import type { Game } from '../../../model/game';
 import type { LeagueId, RegionId } from '../../../model/ids';
+import DayAhead from './DayAhead';
 import DateBar from './DayNav';
 import GameList from '../../shared/game-list/GameList';
 import { MyTeamLine } from './MyTeamLine';
@@ -116,7 +116,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const { regions, between } = dayRegions(games);
 
   /* The stamp is beside the scores once: at the end of the league row. */
-  const stamp = <LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />;
+  const stamp = <UpdatedTime />;
 
   const fixtures = getOfficialFixtures().filter((fixture) => fixture.dateKey === date);
   const leagues = getLeagueSummaries();
@@ -150,6 +150,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
 
   return (
     <div className="pb-section-lg">
+      <DayAhead />
       <PageHeader title={home ? `${SITE_NAME}, scores` : `Scores, ${longDate(date)}`} titleHidden />
 
       <ScopeBar league={{ mode: 'scope', includeAll: true, label: 'Your league', leagues: leagueChips() }} stamp={stamp} />

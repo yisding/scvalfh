@@ -1,22 +1,16 @@
 import Link from 'next/link';
 
 import ExternalLink from '../ui/ExternalLink';
-import { formatStamp, localDateKey } from '../../core/dates';
+import { formatStamp } from '../../core/dates';
 
 import { DATA_CORRECTIONS_URL } from '../metadata/site';
 import { isStale } from './stale';
 
 /**
- * The freshness stamp (DESIGN §33). Formatted server-side in America/Los_Angeles so it can never
- * hydration-mismatch and no client ever reformats a date. It is never in the header.
+ * The freshness stamp's two forms that are in the page itself (DESIGN §33). The others, "Updated 3:42 PM" beside the
+ * scores and the footer's, come after it: UpdatedTime.tsx. Formatted server-side in America/Los_Angeles.
  *
- * Four forms:
- *  - `time`: the short one, "Updated 3:42 PM", shown ONCE per page beside the scores (the
- *    league row through ScopeBar's `stamp`, else PageHeader's `end` slot).
- *    The time alone when the snapshot was taken on the current Pacific date (`now`, the build
- *    instant), with the weekday in front otherwise: "Updated Tue 9:12 PM". Plain text, never wraps.
- *  - `dateline`: the long one, "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx).
- *  - `stamp`: the long one in the footer, linked to /about#updates.
+ *  - `dateline`: "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx; /freshman, whose games are read apart).
  *  - `strip`: the alarm. Past 36 hours, while some league is still playing, SiteHeader renders a
  *    bordered notice under the band that says what the reader loses ("so newer scores may be
  *    missing") with the way to the explanation and to the corrections thread. Otherwise it renders
@@ -34,24 +28,12 @@ export interface LastUpdatedProps {
   at: string;
   /** ISO UTC instant to measure staleness against. Omit to never show the stale strip. */
   now?: string;
-  variant?: 'dateline' | 'stamp' | 'strip' | 'time';
+  variant: 'dateline' | 'strip';
   /** Every league's season is over: an old stamp is the final update, not a failing one. */
   seasonComplete?: boolean;
 }
 
-
-/**
- * '3:42 PM' when `at` is on `now`'s Pacific date (or `now` is unknown), else 'Tue 9:12 PM'. Cut from
- * formatStamp's 'Tue Sep 29, 4:00 PM PT', so the two forms can never disagree.
- */
-export function shortStamp(at: string, now?: string): string {
-  const long = formatStamp(at);
-  const time = long.slice(long.indexOf(', ') + 2).replace(/ PT$/, '');
-  if (!now || localDateKey(at) === localDateKey(now)) return time;
-  return `${long.slice(0, long.indexOf(' '))} ${time}`;
-}
-
-export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false }: LastUpdatedProps) {
+export function LastUpdated({ at, now, variant, seasonComplete = false }: LastUpdatedProps) {
   const time = <time dateTime={at}>{formatStamp(at)}</time>;
 
   if (variant === 'strip') {
@@ -71,29 +53,7 @@ export function LastUpdated({ at, now, variant = 'stamp', seasonComplete = false
     );
   }
 
-  if (variant === 'time') {
-    return (
-      <span className="sx-stamp">
-        Updated <time dateTime={at}>{shortStamp(at, now)}</time>
-      </span>
-    );
-  }
-
-  if (variant === 'stamp') {
-    return (
-      <span className="sx-stamp">
-        <Link href="/about#updates" prefetch={false}>
-          Updated {time}
-        </Link>
-      </span>
-    );
-  }
-
-  return (
-    <span className="sx-stamp">
-      Updated {time}
-    </span>
-  );
+  return <span className="sx-stamp">Updated {time}</span>;
 }
 
 export default LastUpdated;
