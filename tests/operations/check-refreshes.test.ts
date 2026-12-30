@@ -76,7 +76,7 @@ case "$*" in
   'issue list'*) cat issues.json ;;
   'issue create'* | 'issue edit'*) sed 's/^/> /' >> "$CALLS" ;;
 esac`;
-  const done = runScriptFile('scripts/refresh/check-refreshes.ts', [], { cwd: dir, bin: fakeCommands(path.join(dir, 'bin'), { gh }), env: { GITHUB_REPOSITORY_OWNER: 'owner' } });
+  const done = runScriptFile('scripts/refresh/check-refreshes.ts', [], { cwd: dir, bin: fakeCommands(path.join(dir, 'bin'), { gh }) });
   expect(done.status, done.stderr).toBe(0);
   return { ...done, did: done.calls.filter((call) => !/^(api|issue list|> )/.test(call)), said: done.calls.filter((call) => call.startsWith('> ')).join('\n') };
 }

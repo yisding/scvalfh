@@ -69,7 +69,7 @@ describe('the report of a run', () => {
 
   it('opens an issue for a group held back, with the reason and the run', () => {
     const run = report({ held: { rosters: 'the tests fail with them:\nFAIL one' } });
-    expect(run.calls[0]).toBe(`issue create --title ${TITLE} --body-file -`);
+    expect(run.calls[0]).toBe(`issue create --title ${TITLE} --assignee owner --body-file -`);
     expect(run.calls).toEqual(expect.arrayContaining(['the tests fail with them:', 'FAIL one', expect.stringContaining('https://github.example/runs/1')]));
   });
 

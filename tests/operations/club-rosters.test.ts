@@ -146,7 +146,7 @@ describe('report.ts', () => {
 
   it('keeps one issue while a report has a line for a person, which says what the run’s page does', () => {
     const run = report({ moved: ['Ann Lee: not on RAGE 17'], open: false });
-    expect([run.status, run.issue]).toEqual([0, `issue create --title ${TITLE} --body-file -`]);
+    expect([run.status, run.issue]).toEqual([0, `issue create --title ${TITLE} --assignee owner --body-file -`]);
     for (const said of ['**The rosters were refreshed:** 7 teams, 8 players.', '**Ties whose roster no longer backs them: 1**', 'Ann Lee: not on RAGE 17', 'https://github.example/runs/1']) {
       expect(run.summary).toContain(said);
       expect(run.calls.join('\n')).toContain(said);
