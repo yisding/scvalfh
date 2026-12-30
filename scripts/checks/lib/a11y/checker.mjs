@@ -2,36 +2,16 @@
  * The browser and what is done to a page in it: open it with a theme, a size and a stored preference, run axe-core and
  * the standalone-target probe on it, and count what fails. Every line is printed through a log, so runs side by side
  * can each hold their own (pool.mjs).
- *
- * axe-core and playwright are not dependencies of this repository: the site is checked with them, not built or shipped
- * with them. `loadTools` finds them through NODE_PATH, and exits 2 ("not run") with what to install when they are
- * missing.
  */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+import { chromium } from 'playwright';
+
 import { BASE, snapshot } from './build.mjs';
 import { STANDALONE_TARGET_PROBE } from './standalone-targets.mjs';
 
-const require = createRequire(import.meta.url);
-
-export function loadTools() {
-  try {
-    return {
-      axeSource: readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'),
-      chromium: require('playwright').chromium,
-    };
-  } catch {
-    console.error(
-      'scripts/checks/a11y-axe.mjs needs axe-core and playwright. Install them outside this pnpm tree\n' +
-        'and point NODE_PATH at them:\n' +
-        '  (mkdir -p /tmp/axe && cd /tmp/axe && npm init -y >/dev/null &&\n' +
-        '    npm install --no-save axe-core playwright && npx playwright install --with-deps chromium)\n' +
-        '  NODE_PATH=/tmp/axe/node_modules node scripts/checks/a11y-axe.mjs',
-    );
-    process.exit(2);
-  }
-}
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 /** Where a check prints: straight to the console, or into a job's buffer (pool.mjs). */
 export const direct = { out: (line) => console.log(line), err: (line) => console.error(line) };
@@ -46,12 +26,10 @@ export function failRun(label, why, log = direct) {
   totals.serious += 1;
 }
 
-let tools = null;
 let browser = null;
 
-export async function startBrowser(loaded) {
-  tools = loaded;
-  browser = await tools.chromium.launch({ args: ['--no-sandbox'] });
+export async function startBrowser() {
+  browser = await chromium.launch({ args: ['--no-sandbox'] });
 }
 
 export const closeBrowser = () => browser.close();
@@ -97,7 +75,7 @@ const LAY_OUT_DATE_GROUPS = '.sx-dategroup{content-visibility:visible!important}
 /** axe (serious and critical violations fail) and the standalone-target probe on the page as it is now. */
 export async function check(page, label, log = direct) {
   await page.addStyleTag({ content: LAY_OUT_DATE_GROUPS });
-  await page.addScriptTag({ content: tools.axeSource });
+  await page.addScriptTag({ content: axeSource });
   await page.addScriptTag({ content: STANDALONE_TARGET_PROBE });
   const violations = await page.evaluate(async () => {
     // `target-size` (WCAG 2.2 SC 2.5.8) is off by default in axe-core. Enabled here rather than through `runOnly`,

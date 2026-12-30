@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   /**
-   * `next build` type-checks the project before it prerenders (some 20 s), which ci.yml's gates job already does
+   * `next build` type-checks the project before it prerenders (some 20 s), which ci.yml's check job already does
    * over the whole tree (`pnpm typecheck`: `next typegen && tsc --noEmit`, tests and scripts included). Its other
    * builds set SCVAL_SKIP_BUILD_TYPECHECK=1 so the check runs once per commit, not once per build; nothing else
    * sets it, so a build anywhere else still refuses a type error.

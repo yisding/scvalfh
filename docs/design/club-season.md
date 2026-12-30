@@ -136,8 +136,8 @@ Scores" and its Chrome line in the volleyball build; the other four builds keep 
   `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
   weigh the hub in volleyball. No multiplier moved.
 - The smoke run reads which page is canonically `/` from src/catalog/sports/home.ts (`HOME_PAGE_PATH`) and whether the
-  hub exists from src/catalog/sports/features.ts (`HAS_CLUB_HUB`); the axe run aims its score-view probes at
-  `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs were unchanged by this section.
+  hub exists from src/catalog/sports/features.ts (`HAS_CLUB_HUB`); the axe run aims its score-view probes at the same
+  file's `TODAY_SCORES_PATH`. Field hockey's runs were unchanged by this section.
   (Corrected 2026-12-12: this said field hockey's runs were the only ones CI makes; CI has run both on the volleyball
   build too since item 5a, §41.5.)
 

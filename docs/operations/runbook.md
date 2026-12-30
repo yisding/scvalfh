@@ -317,7 +317,7 @@ the branch may be red until a person fixes it. A failed, empty or cut answer, a 
 (the flag is read as a strict boolean), so it is never taken for a withdrawal. If the volleyball build itself fails, the
 deploy fails and the site keeps the old pages until that is fixed.
 
-**What is not gated.** The typecheck and the lint (ci's gates job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
+**What is not gated.** The typecheck and the lint (ci's `check` job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
 a failed `deploy` run in the Actions tab; nothing else reports it.
 
 | The run finds | It writes | The run ends | The issue |
