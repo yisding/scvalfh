@@ -134,7 +134,7 @@ function asRunner({ cwd, bin, env }: ShellOptions, start: (options: SpawnSyncOpt
   const files = { GITHUB_OUTPUT: path.join(dir, 'output'), GITHUB_STEP_SUMMARY: path.join(dir, 'summary'), CALLS: path.join(dir, 'calls') };
   for (const file of Object.values(files)) writeFileSync(file, '');
   const PATH = bin === undefined ? process.env.PATH : `${bin}:${process.env.PATH}`;
-  const r = start({ cwd, encoding: 'utf8', env: { ...process.env, PATH, GITHUB_REF_NAME: 'main', ...files, ...env } });
+  const r = start({ cwd, encoding: 'utf8', env: { ...process.env, PATH, GITHUB_REF_NAME: 'main', GITHUB_REPOSITORY_OWNER: 'owner', ...files, ...env } });
   const output = readFileSync(files.GITHUB_OUTPUT, 'utf8').trim();
   const lines = (text: string) => text.split('\n').filter(Boolean);
   return {
