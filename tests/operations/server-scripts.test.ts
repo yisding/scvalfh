@@ -81,6 +81,16 @@ describe('scripts/checks/site.sh', () => {
     expect(site('read', 'node').calls).toEqual(['assert:vinext']);
   });
 
+  it('starts no server on a port that is taken: what listens there would be tested in its place', async () => {
+    // Taken already by something else is as good.
+    const other = createServer();
+    await new Promise<void>((done) => other.once('listening', done).once('error', () => done()).listen(3118, '127.0.0.1'));
+    const run = site('serve', 'node');
+    other.close();
+    expect([run.status, run.calls]).toEqual([1, []]);
+    expect(run.stderr).toContain('port 3118 is taken');
+  });
+
   it('points axe at the server its step started', () => {
     for (const [server, port] of [['next', 3117], ['node', 3118], ['workers', 3119]] as const) {
       expect(site('axe', server).calls).toEqual([`exec tsx scripts/checks/a11y-axe.mjs at http://127.0.0.1:${port}`]);

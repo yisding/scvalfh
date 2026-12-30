@@ -59,6 +59,11 @@ read_pages() {
 
 serve() {
   local log command
+  # A server left over from an earlier build would answer in place of this one's.
+  if (exec 3<> "/dev/tcp/127.0.0.1/$port") 2> /dev/null; then
+    echo "port $port is taken: stop what listens there, then try again" >&2
+    exit 1
+  fi
   log=${RUNNER_TEMP:-${TMPDIR:-/tmp}}/site-$server.log
   case "$server" in
     next) command=(next start -p "$port") ;;
