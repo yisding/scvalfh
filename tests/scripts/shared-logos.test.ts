@@ -18,7 +18,9 @@ import { readWorkflow, runBlock, stepBody, uncommented } from '../support/workfl
 describe('a site’s build', () => {
   it('drops the logos once the pages are packed, and nothing else', async () => {
     const clientOutDir = scratchDir();
-    const packed = () => ['mascots/a-24.webp', 'club-logos/b-32.webp', 'maps/us-states.svg'].forEach((file) => put(clientOutDir, file, ''));
+    const packed = (output: { root: string; clientOutDir: string }) => {
+      for (const file of ['mascots/a-24.webp', 'club-logos/b-32.webp', 'maps/us-states.svg']) put(output.clientOutDir, file, '');
+    };
     const wrapped = withoutLogos({ name: 'x', output: { finalizePrerenderOutput: packed } });
     expect(wrapped.name).toBe('x');
     await wrapped.output.finalizePrerenderOutput({ root: REPO, clientOutDir });
