@@ -239,6 +239,6 @@ on a changed roster can fail on main. `ci` on main shows it, and the next weekly
 `pnpm moved-club-ties:volleyball --write` does it sooner.
 
 A team's season page on the volleyball site lists its players from the copy (DESIGN §43), which is read while the page is
-drawn and never bundled. So the commit deploys that site, and sends the pages of the teams whose rosters changed. The crons
-carry no year and fire again each winter: until the fetch's league list is rolled to the new season, such a run finds
-nothing new.
+drawn and never bundled. So the commit deploys that site, and sends every team's page, since each says when its roster was
+read. The crons carry no year and fire again each winter: until the fetch's league list is rolled to the new season, such
+a run finds nothing new.
