@@ -549,7 +549,7 @@ for path in /.vite/manifest.json /vinext-client-entry-manifest.json; do expect "
 if [ "$target" = workers ]; then
   expect /_vinext/static-cache/index.json 404 '' ''
   # And a file that is really there, when this tree holds the build being served.
-  cached=$(find .cloudflare/output -path '*/_vinext/static-cache/*.html' 2>/dev/null | sed -n 1p || true)
+  cached=$(find .cloudflare/output -path '*/_vinext/static-cache/*.page' 2>/dev/null | sed -n 1p || true)
   if [ -n "$cached" ]; then expect "/_vinext/static-cache/${cached##*/}" 404 '' ''; fi
   # The Worker config the build emitted from cloudflare.config.ts, when this tree holds it: the
   # typed config is only proven parsed here (`vinext-cloudflare deploy --dry-run` echoes nothing

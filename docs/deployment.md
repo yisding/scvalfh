@@ -144,6 +144,12 @@ A Worker has no filesystem, so the prerendered pages are packed into the static 
 is served without touching the Worker. A page's address always reaches the Worker, which looks it up in the index and
 answers with the stored bytes. The raw stored files cannot be fetched directly.
 
+A page is stored as one file: its HTML, then the data for moving to it inside the site, which vinext itself would pack as
+two. Cloudflare counts files, 20,000 a Worker on the free plan. `scripts/bundler/one-file-pages.ts` puts the halves together
+once vinext has packed them, and `one-file-pages-worker.ts` takes them apart when a page is asked for. With a new vinext that
+packs or names its files another way the build stops, or `tests/scripts/one-file-pages.test.ts` fails: it holds the two to
+vinext's own answers.
+
 Two routes are files at their own addresses, which the Worker never sees (`scripts/bundler/plain-files.ts`):
 `/tournaments/stamps.json`, which every open tournament page asks for once a minute, and `/updated.json`, which every page asks
 for once. A request that reaches a Worker counts against the free plan's 100,000 a day, which the five sites share.
