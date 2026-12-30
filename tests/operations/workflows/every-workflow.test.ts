@@ -47,13 +47,14 @@ describe('every workflow', () => {
     for (const text of [...WORKFLOWS.map(readWorkflow), ...localActions().map(readAction)]) {
       for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
     }
-    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'docker://rhysd/actionlint:1.7.12', 'pnpm/action-setup', 'zizmorcore/zizmor-action']);
+    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'docker://rhysd/actionlint:1.7.12', 'github/codeql-action/analyze', 'github/codeql-action/init', 'pnpm/action-setup', 'zizmorcore/zizmor-action']);
     for (const [action, versions] of pins) {
       expect([...versions], action).toHaveLength(1);
       // A tag can be moved to other code; a commit cannot, nor an image's digest. The version is for people, and for Dependabot.
       expect([...versions][0], action).toMatch(action.startsWith('docker://') ? /^sha256:[0-9a-f]{64}$/ : /^[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
     }
     expect(pins.get('actions/cache/save')).toEqual(pins.get('actions/cache/restore'));
+    expect(pins.get('github/codeql-action/analyze')).toEqual(pins.get('github/codeql-action/init'));
   });
 
   it('calls only local actions and workflows that exist', () => {
