@@ -18,6 +18,7 @@ Times are UTC, as cron fields are. "Held" means the committed file stays and an 
 | update-data-val-soccer | 6:30 and 15:30, Nov to Feb | `fetch-data`, `fetch-jv` | snapshot, its meta and claims files, jv | the same | the same (snapshot red, JV held) |
 | update-data-festival, -shootingstar, -winterescape | every 10 minutes while games are on | update-data-tournament: `fetch-festival --event …` | that event's file | the event's data tests | Red, nothing committed; the next run reads it all again |
 | update-data-nitq | every 10 minutes on game days, and 11:17 daily, Dec and Jan | `fetch-nitq`, with `--official` once a day | nitq.json, nitq-qualified.json | the event's data tests | A site not read keeps its entry, the others are committed, then red |
+| watch-tournaments | while games are on, started by [the timer](#the-timer) | `scripts/refresh/watch-tournaments.ts`, for up to five hours | nothing: it starts the tournament refreshes | none | The next one starts within two minutes; the refreshes' own lines go on |
 | update-data-ncva | 7:20 and 13:20, Dec to May, up to the league's last day | `fetch-ncva` through scripts/refresh/ncva-refresh.sh | ncva-\<event\>-\<season\>.json | the whole suite and a Worker build with its checks | Held, with the issue "NCVA league refresh" |
 | update-club-rosters-volleyball | Tuesdays 10:23, mid Dec to Feb | `fetch-club-rosters:volleyball`, then two reports | club-rosters.json | the whole suite | Held, with the issue "Club roster check: volleyball" |
 
@@ -61,30 +62,37 @@ GitHub drops scheduled runs, and says so nowhere: of the 72 the NITQ was due on 
 it started 3 on the 19th, 2 on the 20th and 29 on the 27th, with none from 14:09 to 18:50 UTC. Every run that did start
 succeeded. A sport's refresh, once or twice a day, can wait for the next one; a tournament's scores cannot.
 
-So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well, and does better
-than it: it notices new scores between two lines.
+So a small Cloudflare Worker, `workers/refresh-timer/`, keeps the tournament refreshes' schedule as well, and keeps a job
+running that does better than it: it notices new scores between two lines.
 
-**A change starts a run.** Every two minutes while an event's lines are due, it reads the committed file's version stamps
-from GitHub and asks TourneyMachine for the stamp of each tournament playing that day or the day before, some 30 bytes.
-One that differs starts the refresh, with the stamp in the run's title (the `change` input). It does not start another
-while a run is under way, nor for the same stamp within ten minutes: a run can bring nothing new, since TourneyMachine
-moves a stamp about hourly with no new score and can answer with a copy of the feed older than its stamp.
+**A change starts a run.** While an event's lines are due, `watch-tournaments.yml` looks every minute. It reads the
+committed file's version stamps and asks TourneyMachine for the stamp of each tournament playing that day or the day
+before, some 30 bytes. One that differs starts the refresh, with the stamp in the run's title (the `change` input). It
+does not start another while a run is under way, nor for the same stamp within ten minutes: a run can bring nothing new,
+since TourneyMachine moves a stamp about hourly with no new score and can answer with a copy of the feed older than its
+stamp. The job ends when no lines are due, or after five hours, since GitHub allows a job six.
 
-**A dropped line is made good.** Every ten minutes it looks for the latest cron line due in the last half hour (`schedule.ts`, a copy of the workflows' own that
-tests/operations/refresh-timer.test.ts holds to them). It asks GitHub whether a run has been created on `main` since, and
-starts one if not, as the **Run workflow** button would. GitHub's own schedule stays on: it goes first when it works, and
-is what is left if the timer stops.
+**The timer keeps that job running.** Every two minutes while an event's lines are due, it asks GitHub whether the watch is
+under way, and starts one if not. It does not look for changes itself, because TourneyMachine turns away requests from
+Cloudflare (403, "you have been blocked", 2026-12-29), and answers the same ones from GitHub.
 
-- **It decides nothing else.** The workflow's `window` job, its change check, its tests and its concurrency group are
-  the same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
-  every site and USA Field Hockey's lists again. In a later year it starts runs that stop at the window.
-- **A start that fails is tried again**, a dropped line's at the next two looks, a change's at the next tick, unless a run
-  has appeared by then.
+**A dropped line is made good.** Every ten minutes the timer looks for the latest cron line due in the last half hour
+(`schedule.ts`, a copy of the workflows' own that tests/operations/refresh-timer.test.ts holds to them). It asks GitHub
+whether a run has been created on `main` since, and starts one if not, as the **Run workflow** button would. GitHub's own
+schedule stays on: it goes first when it works, and is what is left if the timer stops.
+
+- **It decides nothing else.** The workflow's window check, its change check, its tests and its concurrency group are the
+  same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
+  every site and USA Field Hockey's lists again. In a later year it starts runs that stop at the window, and a watch that
+  finds no tournament playing.
+- **A start that fails is tried again**, a dropped line's at the next two looks, the watch's at the next tick, a change's a
+  minute later, unless a run has appeared by then.
 - **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
   run has it on, and reads every site and USA Field Hockey's lists. Only a run that does so counts as the day's: the
   workflow puts "(daily)" in its title, since GitHub's list of runs does not give their inputs.
 - **It looks for dropped lines at :04, :14 … :54**, five to seven minutes after the lines it answers for.
-- **When TourneyMachine gives it no stamp** it logs that and does nothing: the ten-minute lines still run.
+- **When TourneyMachine gives the watch no stamp** it logs that and does nothing: the ten-minute lines still run. After half
+  an hour in which GitHub answered none of its looks the watch ends in red.
 - **It has no address** and holds one secret, a GitHub token for this repository alone. Setting it up, renewing the token
   and reading its failures: [the runbook](runbook.md#the-refresh-timer).
 - **A cron line that changes** changes in the workflow and in `schedule.ts`, and the Worker is deployed again.

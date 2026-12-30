@@ -255,7 +255,7 @@ lines and leaves a warning (never a failure) on the run when they differ, the cu
 and stops when it equals the committed `sourceVersion`: no install, no download, no commit, no deploy. Only a
 changed stamp downloads the ~275 KB feed, runs the festival tests and commits on a content change; `deploy.yml`
 then redeploys the site, in two to three minutes. So a score entered at the field appears here a few minutes
-after the check that finds it (since 2026-12-29 the refresh timer checks every two minutes, docs/operations/refreshes.md); score entry itself lags the games by 10–30 minutes.
+after the check that finds it (since 2026-12-29 watch-tournaments.yml checks every minute, docs/operations/refreshes.md); score entry itself lags the games by 10–30 minutes.
 
 ### 35.7 Following teams, and the freshness notice
 

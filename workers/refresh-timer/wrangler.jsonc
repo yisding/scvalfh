@@ -7,7 +7,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
-  // Every two minutes (schedule.ts TICK_MINUTES): a look for new scores while a tournament plays, and at :04, :14 … :54 one
-  // for the runs GitHub dropped.
+  // Every two minutes (schedule.ts TICK_MINUTES): while a tournament plays, a look that its scores are being watched, and at
+  // :04, :14 … :54 one for the runs GitHub dropped.
   "triggers": { "crons": ["*/2 * * * *"] }
 }

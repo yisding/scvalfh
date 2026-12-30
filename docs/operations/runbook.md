@@ -92,8 +92,8 @@ hour after the day's last (DESIGN §54.5).
 
 ## The refresh timer
 
-`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts a tournament's refresh when its scores
-change, and when GitHub drops a run ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
+`workers/refresh-timer/` is a Cloudflare Worker, `scvalfh-refresh-timer`, that starts a tournament's refresh when GitHub drops
+a run, and keeps `watch-tournaments.yml` running, which starts one when the scores change ([why, and what it does](refreshes.md#the-timer)). A site's build neither contains nor deploys it.
 
 **To set it up**, once, after its workflows' changes are on `main` (GitHub refuses an input the default branch does not have):
 
@@ -116,12 +116,14 @@ change, and when GitHub drops a run ([why, and what it does](refreshes.md#the-ti
 
 Cloudflare can take 15 minutes to start a new schedule. The free plan allows five schedules an account; this is one.
 
-**To see that it works**: the Worker's logs in the dashboard have a line for each refresh due and for each change it saw,
-"started" or "already started", and a run it started is a `workflow_dispatch` in the workflow's history, with the version
-it saw in its title when it was a change. "could not read its version" on every tick of a game day means TourneyMachine
-does not answer the Worker: then only the ten-minute lines start runs. The two looks after a day's last run
-find it again, and say "already started". Outside a game day the only lines are the NITQ's daily ones, at 11:24, 11:34
-and 11:44 UTC in December and January.
+**To see that it works**: the Worker's logs in the dashboard have a line for each refresh due, "started" or "already
+started", and one for each watch it started. A run it started is a `workflow_dispatch` in the workflow's history. The two
+looks after a day's last run find it again, and say "already started". Outside a game day the only lines are the NITQ's
+daily ones, at 11:24, 11:34 and 11:44 UTC in December and January.
+
+**To see that the scores are watched**: on a game day a `watch-tournaments` run is in progress, and its log has a line for
+each refresh it started; such a run has the version it saw in its title. "could not read its version" every minute means
+TourneyMachine does not answer it: then only the ten-minute lines start runs.
 
 **When it fails**, the tick is an error in the dashboard with GitHub's answer in it. The next ones try again, and GitHub's
 own schedule goes on. An error that stays:
@@ -133,7 +135,8 @@ own schedule goes on. An error that stays:
 | 403 or 404 | the token lacks Actions: Read and write, or is not for this repository: steps 1 and 3 |
 | 422, "Unexpected inputs" | `schedule.ts` sends an input that the workflow on `main` does not take: merge it, or deploy `main` |
 
-**After a change to `schedule.ts`**, a new season's lines above all, deploy again (step 2). The token stays. **To stop it**,
+**After a change to `schedule.ts`**, a new season's lines above all, deploy again (step 2). The token stays. The watch reads
+the same file from `main`, and needs nothing. **To stop it**,
 delete the Worker in the dashboard, or take the crons out of `wrangler.jsonc` and deploy.
 
 ## The weekly volleyball roster check
