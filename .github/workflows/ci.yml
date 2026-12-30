@@ -47,6 +47,22 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Lint the shell scripts
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
+
+      - name: Lint the workflows
+        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        env:
+          SHELLCHECK_OPTS: --severity=warning
+
+      # What a workflow could be made to do: a token it need not hold, an input that reaches a shell, an action not pinned.
+      - name: Audit the workflows
+        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38 # v0.10.0
+        with:
+          online-audits: false
+          advanced-security: false
+          annotations: true
+
       # A record on a player no roster lists any more is left out of the build, so a roster refresh never breaks one. That
       # would hide a mistyped id too: drift on a record this pull request wrote fails; any other is a warning.
       - name: Roster drift

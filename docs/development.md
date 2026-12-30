@@ -123,7 +123,7 @@ file.
 
 | Job | What it proves |
 |---|---|
-| `check` | types, lint, roster drift, stale citations, and that a deploy by hand would start |
+| `check` | types, lint, the shell scripts (shellcheck) and the workflows (actionlint; zizmor for their security), roster drift, stale citations, and that a deploy by hand would start |
 | `test` | the whole suite, in two halves |
 | `soccer (workers)` and the like | each site's Worker, as it ships: built; every page read for its route, weight and copy; then served in workerd and held to the response contract and axe |
 | `field-hockey (next)`, `field-hockey (node)` | the same for the two other ways to host the app: `next start`, and vinext's Node server |

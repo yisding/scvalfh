@@ -1,0 +1,10 @@
+# What actionlint 1.7.12 does not know yet of GitHub's syntax. Take a line out when a version of it does.
+paths:
+  .github/workflows/ci.yml:
+    ignore:
+      # Steps side by side (`parallel:`).
+      - 'step must run script with "run" section or run action with "uses" section'
+  .github/workflows/update-data-sport.yml:
+    ignore:
+      # A line of runs in which none is dropped (`queue: max`).
+      - 'unexpected key "queue" for "concurrency" section'

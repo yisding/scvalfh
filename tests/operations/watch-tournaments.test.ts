@@ -170,8 +170,8 @@ describe('watch-tournaments.yml', () => {
 
   it('runs the watch, one at a time, with the workflow’s own token, which can start a workflow and write nothing', () => {
     expect(stepBody(text, 'Watch the tournaments')).toContain('run: pnpm exec tsx scripts/refresh/watch-tournaments.ts\n        env:\n          GH_TOKEN: ${{ github.token }}');
-    expect(text).toMatch(/^permissions:\n {2}contents: read\n(?: {2}#.*\n)* {2}actions: write\n\n/m);
-    expect(text).toContain('concurrency:\n  group: watch-tournaments\n  cancel-in-progress: false\n');
+    expect(text).toMatch(/^ {4}permissions:\n {6}contents: read\n {6}actions: write .*\n\n/m);
+    expect(text).toContain('concurrency:\n  group: watch-tournaments\n\n');
   });
 
   it('is started by the timer alone: GitHub’s own schedule drops runs', () => {

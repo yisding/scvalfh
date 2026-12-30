@@ -1,0 +1,15 @@
+# The security check of the workflows (https://docs.zizmor.sh), run by ci.yml's `check` job.
+
+rules:
+  # It asks for `$/.github/actions/…` in place of `./.github/actions/…`. That form downloads the whole repository, data and
+  # all, before a job's first step: ten seconds a job, for actions each job has checked out anyway.
+  self-repository:
+    disable: true
+  # A checkout leaves the job's token behind only where the job pushes with it. every-workflow.test.ts holds the rest to
+  # `persist-credentials: false`.
+  artipacked:
+    ignore:
+      - update-club-rosters-volleyball.yml
+      - update-data-ncva.yml
+      - update-data-sport.yml
+      - update-data-tournament.yml
