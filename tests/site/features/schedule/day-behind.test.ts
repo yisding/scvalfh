@@ -306,6 +306,16 @@ describe('the head script', () => {
     expect(page.replaced).toEqual([]);
   });
 
+  it('forgets the days with the page that had them (DayAheadNow.tsx)', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-01');
+    page.open('/standings', dayAheadData([], []));
+    expect([page.attrs.size, page.replaced]).toEqual([0, []]);
+    expect(page.click({ href: '/schedule' })).toEqual({ prevented: false, stopped: false });
+    page.clock.now = noonAfter(2);
+    page.fire('visibilitychange');
+    expect(page.attrs.size).toBe(0);
+  });
+
   it('goes by the days of the page now open, which can be of a newer build than the document', () => {
     const page = load(noonAfter(1), '/scores/2026-12-01');
     expect(page.attrs.get('data-day-ahead')).toBe('1');

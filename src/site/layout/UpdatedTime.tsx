@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { askUpdated, notYet, onUpdated, updatedNow } from './updated-store';
@@ -16,7 +17,9 @@ import { askUpdated, notYet, onUpdated, updatedNow } from './updated-store';
  */
 export default function UpdatedTime({ long = false, href }: { long?: boolean; href?: string }) {
   const stamp = useSyncExternalStore(onUpdated, updatedNow, notYet);
-  useEffect(askUpdated, []);
+  // For every page, not once: the footer's stamp stays while the page above it changes, perhaps to a newer build's.
+  const page = usePathname();
+  useEffect(askUpdated, [page]);
   const words = (
     <>
       Updated <time dateTime={stamp?.at}>{stamp ? (long ? stamp.long : stamp.short) : null}</time>

@@ -209,9 +209,14 @@ function checkCloudflare(): void {
     .map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\/|\/$/g, ''))]);
   const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS, ...PLAIN_FILES.map((p) => p.split('/')[1])].includes(f));
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
-  // The routes served as files of their own (scripts/bundler/plain-files.ts): each its prerendered body, and nothing beside.
-  const plain = [...new Set(PLAIN_FILES.map((p) => p.split('/')[1]!))].flatMap((top) =>
-    (fs.readdirSync(path.join(assets, top), { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `/${path.relative(assets, path.join(f.parentPath, f.name))}`));
+  // The routes served as files of their own (scripts/bundler/plain-files.ts), at the top level or in a folder there: each
+  // its prerendered body, and nothing beside.
+  const plain = [...new Set(PLAIN_FILES.map((p) => p.split('/')[1]!))].flatMap((top) => {
+    const at = path.join(assets, top);
+    if (!fs.existsSync(at)) return [];
+    if (fs.statSync(at).isFile()) return [`/${top}`];
+    return fs.readdirSync(at, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => `/${path.relative(assets, path.join(f.parentPath, f.name))}`);
+  });
   if ([...plain].sort().join() !== [...PLAIN_FILES].sort().join()) fail(`plain files in ${assets}: ${plain.join(', ') || 'none'}, expected ${PLAIN_FILES.join(', ')}`);
   for (const file of PLAIN_FILES) {
     if (plain.includes(file) && !fs.readFileSync(path.join(assets, file)).equals(fs.readFileSync(path.join(dir, `${file}.route`)))) fail(`${file} is not the body the build prerendered`);

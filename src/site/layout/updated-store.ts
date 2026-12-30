@@ -2,9 +2,9 @@
  * When the scores were last read, from `/updated.json` (app/updated.json), for the page's stamps (UpdatedTime.tsx). An
  * import-free leaf, so a test can drive it without a browser.
  *
- * Asked for whenever a page with a stamp appears, not once for a tab: after a refresh the next page comes from the new
- * build while the document around it stays (scripts/bundler/build-id.ts). Never while a page just sits there, whose
- * scores are still the old ones.
+ * Asked for with every page, not once for a tab: after a refresh the next page comes from the new build while the
+ * document around it stays (scripts/bundler/build-id.ts). Never while a page just sits there, whose scores are still the
+ * old ones.
  */
 export interface Updated {
   /** ISO UTC instant: `snapshot.fetchedAt`. */
