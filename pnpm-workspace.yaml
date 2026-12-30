@@ -32,14 +32,17 @@ allowBuilds:
 #    release and the version the site itself depends on).
 #  - @cloudflare/config 0.20.0 (cloudflare.config.ts's schema, via cf and the Vite plugin) pins zod
 #    4.4.3 (GHSA-mrhx-c7xc-m3w5, high, fixed in 4.6.6); it shares the site's own zod.
+#  - miniflare pins ws 8.21.0 as well (high: unbounded pong replies fill the memory), fixed in 8.23.0. It is the local
+#    preview's socket; the deployed Worker has none.
 #  - typescript-eslint (via eslint-config-next) takes minimatch 10 (GHSA-g3hv-75wg-m249, moderate:
-#    a slow match on a crafted glob), fixed only on the 11 line. Lint-time only, on this repo's own
-#    globs; `pnpm lint` and tests/architecture/lint-boundaries.test.ts pass on it.
+#    a slow match on a crafted glob), fixed only on the 11 line, whose own three (one high) are fixed in
+#    11.0.25. Lint-time only, on this repo's own globs; `pnpm lint` and tests/architecture/lint-boundaries.test.ts pass on it.
 overrides:
   'fflate@<0.7.5': 0.7.5
-  'minimatch@>=10.0.0 <11.0.1': 11.0.5
+  'minimatch@>=10.0.0 <11.0.25': 11.0.25
   'sharp@<0.35.5': 0.35.5
   'undici@<7.30.1': 7.30.1
+  'ws@>=8.0.0 <8.23.0': 8.23.4
   'zod@>=4.0.0 <4.6.6': 4.6.7
 patchedDependencies:
   '@vinext/cloudflare@1.5.1': patches/@vinext__cloudflare@1.5.1.patch
