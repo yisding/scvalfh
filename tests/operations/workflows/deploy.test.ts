@@ -53,6 +53,7 @@ describe('deploy.yml', () => {
       'Fetch the pages already drawn',
       'Build the Worker',
       'Deploy',
+      'Say that the files run out',
       'Sort out the images',
       'Keep the images',
       'Keep the pages',
@@ -68,7 +69,7 @@ describe('deploy.yml', () => {
     expect(holding).toEqual(['Compare with the live site', 'Deploy']);
     expect([...deploy.matchAll(/secrets\.\w+/g)].map((m) => m[0])).toEqual(Array(2).fill('secrets.CLOUDFLARE_API_TOKEN'));
     expect(deploy).toMatch(/^ {4}environment:\n {6}name: cloudflare\n/m);
-    expect(deploy).toMatch(/^permissions:\n {2}contents: read\n/m);
+    expect(deploy).toMatch(/^permissions:\n {2}contents: read\n {2}issues: write\n\n/m);
   });
 
   it('tags the version with the commit it was built from, for the next run to compare with', () => {
