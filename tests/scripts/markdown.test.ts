@@ -15,7 +15,7 @@ describe('codeBlock', () => {
 
   it('keeps the whole lines that fit, counts the rest, and fences what it kept', () => {
     const text = ['é'.repeat(4), 'two', '`````', 'four'].join('\n');
-    expect(codeBlock(text, 13)).toBe(`\`\`\`\n${'é'.repeat(4)}\ntwo\n(2 more lines: see the run)\n\`\`\``);
+    expect(codeBlock(text, 13)).toBe(`\`\`\`\n${'é'.repeat(4)}\ntwo\n(2 more lines: see the run's log)\n\`\`\``);
     expect(codeBlock(text, 100)).toContain('``````\n');
   });
 });

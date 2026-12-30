@@ -13,7 +13,10 @@ function gh(args: readonly string[], input?: string): string {
 }
 
 /** Whether a run speaks for the site: one on another branch is a rehearsal. */
-const onMain = () => (process.env.GITHUB_REF_NAME ?? 'main') === 'main';
+function onMain(): boolean {
+  const { GITHUB_REF_NAME = 'main' } = process.env;
+  return GITHUB_REF_NAME === 'main';
+}
 
 /** The number of the open issue with exactly this title, or null. */
 export function openIssue(title: string): number | null {

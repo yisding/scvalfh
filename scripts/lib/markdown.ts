@@ -7,7 +7,7 @@ export function codeBlock(text: string, maxBytes = Infinity): string {
   const lines = text.replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g, '').trimEnd().split('\n');
   let bytes = 0;
   const over = lines.findIndex((line) => (bytes += Buffer.byteLength(line) + 1) > maxBytes);
-  const kept = over === -1 ? lines : [...lines.slice(0, over), `(${lines.length - over} more lines: see the run)`];
+  const kept = over === -1 ? lines : [...lines.slice(0, over), `(${lines.length - over} more lines: see the run's log)`];
   const longest = Math.max(2, ...kept.flatMap((line) => (line.match(/`+/g) ?? []).map((run) => run.length)));
   const fence = '`'.repeat(longest + 1);
   return [fence, ...kept, fence].join('\n');

@@ -165,6 +165,14 @@ describe('report.ts', () => {
     expect([run.issue, run.summary]).toEqual(['issue edit 371 --body-file -', expect.stringContaining(said)]);
   });
 
+  it('cuts a long report for the issue, and leaves all of it in the log', () => {
+    const moved = Array.from({ length: 900 }, (_, i) => `Player ${i}: not on the roster of her club`);
+    const run = report({ moved });
+    expect(run.summary).toMatch(/\(\d+ more lines: see the run's log\)/);
+    expect(run.summary).not.toContain('Player 899:');
+    expect(run.stdout).toContain('Player 899:');
+  });
+
   it('fails, and closes nothing, when a report did not run', () => {
     const run = report({ moved: null });
     expect([run.status, run.issue]).toEqual([1, undefined]);
