@@ -74,7 +74,7 @@ Scores" and its Chrome line in the volleyball build; the other four builds keep 
   `TODAY_SCORES_PATH`, the same address. Each points at `/` where home is Scores and at `/schedule` here.
 - **What read `/` as Scores.** NavLink's `SECTION_EXACT` is gone: the server bars pass `exact={['/']}` to the link
   whose page the home page is (`homeExact`). The stale-day head script (src/site/features/schedule/day-behind.ts, §8) acts on
-  `/schedule` alone (`dayAheadScript(…, homeIsScores)`; byte-for-byte as before where it is `true`); the volleyball
+  `/schedule` alone (`dayAheadScript(homeIsScores)`); the volleyball
   build emits none while its season is complete. /about's Privacy paragraph says the league choice is seen "on the
   scores pages", not "on the home page".
 - **What this changed in the other four builds**, whose pages show what they showed:

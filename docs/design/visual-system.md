@@ -37,7 +37,8 @@
 >   Leaders, JV (and, in the volleyball build while the club season is home, Club season: §40) and a team search (a field from 1024, a magnifier link to /teams below). The freshness
 >   stamp, the "Report an error" pill, the theme button and the phone "See something missing?" bar left the
 >   header (§1.3, §7.15 superseded). "Updated 3:42 PM" is plain text beside the scores (the live board's
->   head, else the league row); the long form is in the footer; a bordered notice under the bar appears
+>   head, else the league row); the long form is in the footer; the time appears a moment after the page, in a
+>   place kept for it, and not without JavaScript (`/updated.json`); a bordered notice under the bar appears
 >   only when the data is stale. Region is one segmented switch in the league row at every width, plus a
 >   text button in the footer and the More sheet. The theme follows the device, with one text button
 >   ("Dark mode" / "Light mode") in the footer and the More sheet. tests/site/shell/header-fit.test.ts proves the
@@ -1001,7 +1002,8 @@ restores R-12 (§1.2, §5.2 row 7) and reverses §33's live board.
   but it would be a guess (a game length per sport, no late starts, no postponements, no time-TBA games) for a site
   that has no score to show beside it: the refreshes are twice a day at most. The start time already says it.
 - **The stamp.** "Updated 3:42 PM" is at the end of the league row on every Scores page (it sat in the board's head
-  while a board showed). The navy band is the header and the footer only.
+  while a board showed). The page keeps its place and the time comes from `/updated.json` (`UpdatedTime`), so that a
+  refresh leaves the pages it brings nothing new to as they were. The navy band is the header and the footer only.
 
 ### 39.2 The tournament pages (§35, §37)
 

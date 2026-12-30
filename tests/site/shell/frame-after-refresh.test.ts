@@ -22,7 +22,7 @@ async function frameOf(snap: Snapshot): Promise<{ html: string; at: string; game
   const { default: RootShell } = await import('../../../src/site/shell/RootShell');
   const store = await import('../../../src/store/season/snapshot');
   const { getGames: games } = await import('../../../src/store/season/games');
-  return { html: renderToStaticMarkup(createElement(RootShell, { fontVariables: 'f', children: 'page' })), at: store.getFetchedAt(), games: games().length };
+  return { html: renderToStaticMarkup(createElement(RootShell, { fontVariables: 'f' } as Parameters<typeof RootShell>[0], 'page')), at: store.getFetchedAt(), games: games().length };
 }
 
 describe('the frame around every page', () => {
