@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "547970b016ebe0a7b26fa55d3ee113ec169ce46245966733d784635dafdd9761",
+  "contentHash": "f90aebce8a7cfe8fa719f9c3c3313a8b188c7bd23403d0c5124b645f72163c73",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -41,7 +41,7 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 248,
+        "games": 249,
         "leagueGames": 133,
         "teams": 27
       },
@@ -69,21 +69,21 @@
       "wbal": {
         "backfilled": 2,
         "finals": 73,
-        "games": 145,
-        "leagueGames": 62,
+        "games": 148,
+        "leagueGames": 64,
         "teams": 13
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 35,
-        "games": 67,
+        "finals": 36,
+        "games": 68,
         "leagueGames": 23,
         "teams": 6
       }
     },
-    "finals": 362,
-    "games": 1117,
-    "leagueGames": 757,
+    "finals": 363,
+    "games": 1121,
+    "leagueGames": 759,
     "mismatches": 10,
     "pending": 10,
     "teams": 138
@@ -95,7 +95,7 @@
     "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-29T14:37:18.676Z",
+  "fetchedAt": "2026-12-30T05:37:12.562Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -538,7 +538,7 @@
     },
     {
       "label": "st-ignatius schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -578,12 +578,12 @@
     },
     {
       "label": "kings-academy schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
       "label": "menlo schedule",
-      "rowCount": 17,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -598,7 +598,7 @@
     },
     {
       "label": "sacred-heart-prep schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -853,7 +853,7 @@
     },
     {
       "label": "carmel schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
