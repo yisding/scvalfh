@@ -13,7 +13,8 @@ import { commitStaged, git } from '../../lib/git';
 import { COPY, judge, noteVerdict, type Verdict } from './judge';
 
 function verdictOnTheRead(): Verdict {
-  if (process.env.FETCHED !== 'success') return { kind: 'refused', line: 'the rosters could not all be read: the log of the fetch says which' };
+  const { FETCHED } = process.env;
+  if (FETCHED !== 'success') return { kind: 'refused', line: 'the rosters could not all be read: the log of the fetch says which' };
   try {
     return judge('HEAD');
   } catch (error) {

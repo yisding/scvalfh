@@ -25,12 +25,13 @@ interface Findings {
   count: number | null;
 }
 
-/** Runs one of the reports, and counts what it wrote as JSON. */
+/** Runs one of the reports, and counts what it wrote as JSON. The log has all of it: an issue has room for so much. */
 function report<Json>(script: string, countOf: (json: Json) => number): Findings {
   const dir = mkdtempSync(path.join(tmpdir(), 'club-rosters-'));
   try {
     const file = path.join(dir, 'report.json');
     const { status, stdout, stderr } = spawnSync('pnpm', ['--silent', script, '--json', file], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    console.log(stdout);
     if (status === 0) return { text: stdout, count: countOf(JSON.parse(readFileSync(file, 'utf8')) as Json) };
     console.log(`::error::${script} did not run`);
     console.log(stderr);
@@ -77,7 +78,7 @@ ${codeBlock(untied.text, 25_000)}
 
 Each weekly run rewrites this issue, and the first that finds nothing closes it.
 `;
-  console.log(body);
+  console.log(copy.said);
   if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, body);
 
   if (copy.trouble || (moved.count ?? 0) + (untied.count ?? 0) > 0) writeIssue(TITLE, body);
