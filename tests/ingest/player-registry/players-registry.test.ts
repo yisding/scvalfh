@@ -2,7 +2,7 @@
  * The committed data/players.json against the files it was built from, and the files `pnpm build-players` writes
  * from it (each sport's player index and published rosters, the files filed by person).
  *
- * A data refresh runs this file on the registry it just rebuilt (scripts/refresh/refresh-player-registry.sh), so it holds
+ * A data refresh runs this file on the registry it just rebuilt (scripts/refresh/season/registry.ts), so it holds
  * only what a rebuild must keep whatever the rosters posted: ids, a rebuild that changes nothing, generated files
  * in step. The resolver's rules on made-up rows are tests/ingest/player-registry/build; the overlays' stamped player ids,
  * which a refresh cannot rewrite, are tests/ingest/player-registry/overlay-stamps.test.ts; the import scan is tests/architecture/registry-internal.test.ts.

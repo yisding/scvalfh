@@ -5,7 +5,7 @@
 
 ```bash
 SCVAL_SPORT=basketball pnpm build-scval-basketball-fixtures     # data/basketball/official/scval-2026.json, from the two schedule texts
-SCVAL_SPORT=basketball pnpm fetch-data --no-vnn                 # data/basketball/snapshot.json
+SCVAL_SPORT=basketball pnpm fetch-data                          # data/basketball/snapshot.json
 SCVAL_SPORT=basketball pnpm fetch-rosters                        # data/basketball/rosters.json
 SCVAL_SPORT=basketball pnpm fetch-rosters --level jv             # data/basketball/jv-rosters.json
 SCVAL_SPORT=basketball pnpm fetch-rosters --level freshman       # data/basketball/freshman-rosters.json

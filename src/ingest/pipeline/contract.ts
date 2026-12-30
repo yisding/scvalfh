@@ -254,11 +254,10 @@ export interface SecondaryStepResult {
 export interface PipelineSteps { official: OfficialStep; sblive: SbliveStep }
 
 /**
- * The data/field-hockey/snapshot.meta.json object, written by src/ingest/pipeline/steps/assemble-step.ts. Besides the
- * tests, .github/workflows/update-data.yml reads it: `contentHash` (commit only when it changes),
- * `today`, `counts` and `commitSummary` (the commit message), so a field renamed here must be renamed
- * there too; scripts/refresh/data-issues.ts reads `fetchedAt` and the previous run's `leagues` (the issues)
- * through this type.
+ * A sport's snapshot.meta.json, written by src/ingest/pipeline/steps/assemble-step.ts. Besides the tests, two scripts of
+ * the refresh read it through this type: scripts/refresh/season/commit.ts, whether the results changed (`contentHash`,
+ * `today`) and what the commit says of them (`counts`, `commitSummary`), and scripts/refresh/data-issues.ts (`fetchedAt`,
+ * and the previous run's `leagues`).
  */
 export interface SnapshotMeta {
   fetchedAt: string;

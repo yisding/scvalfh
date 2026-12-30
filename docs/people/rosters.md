@@ -203,6 +203,8 @@ pnpm fetch-rosters --fixtures tests/fixtures/maxpreps   # offline, from the capt
 pnpm fetch-rosters --capture <dir>                      # live, and save each page read as <dir>/roster-<slug>.html
 pnpm fetch-rosters --dry-run                            # parse and report, write nothing
 pnpm fetch-rosters --level jv                           # the 102 MaxPreps JV roster pages → data/field-hockey/jv-rosters.json
+pnpm fetch-rosters --level all                          # each level's, one after another
+pnpm fetch-rosters --force                              # out of season too, when it otherwise reads nothing
 ```
 
 ## JV rosters

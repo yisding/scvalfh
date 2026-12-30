@@ -52,14 +52,14 @@ describe('scripts/fetch-jv.ts --level freshman, offline over the WCAL captures',
   });
 
   // The one spawned run of the freshman flag: the script as the workflow starts it, with its exit code.
-  it('refuses the flag in a build that does not cover the freshman level', () => {
+  it('has nothing to read in a build that does not cover the freshman level', () => {
     const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-')), 'freshman.json');
     const r = runScript(
       'scripts/refresh/fetch-jv.ts',
       ['--level', 'freshman', '--fixtures', FIXTURES, '--out', out, '--fetched-at', '2026-10-05T19:00:00.000Z'],
       { env: { ...process.env, SCVAL_SPORT: 'field-hockey' } },
     );
-    expect(r.status).toBe(1);
+    expect(r.status, r.output).toBe(0);
     expect(r.stdout).toContain('this build covers no freshman level');
     expect(() => readFileSync(out)).toThrow();
   });

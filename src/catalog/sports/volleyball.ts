@@ -117,6 +117,11 @@ export const VOLLEYBALL_GIRLS_SEASON = {
   sport: VOLLEYBALL,
   gender: 'girls',
   primary: 'maxpreps',
+  /**
+   * si.com's pages and the schools' calendars that are read are field hockey's. cifsshome.org lists more girls
+   * volleyball in either Section than the 60 pages a run may read, so a comparison with it would never be complete.
+   */
+  secondary: [],
   level: 'Varsity',
   /** [V] the hub's `__NEXT_DATA__.query.gendersport` */
   genderSport: 'girls,volleyball',

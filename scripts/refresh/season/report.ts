@@ -1,0 +1,69 @@
+/**
+ * What became of a refresh: a table on the run's page, and an issue for each group of files it held back. A refresh ends
+ * green over a group it held back, since a red one would push nothing; the issue is how a person hears of it. It is
+ * closed by the first run that commits the group again, or reads it and finds nothing new.
+ *
+ *   SCVAL_SPORT=soccer STEPS='{…}' tsx scripts/refresh/season/report.ts
+ *
+ * STEPS is the workflow's `steps`, as JSON: a group is read by the step of its name.
+ */
+import { appendFileSync } from 'node:fs';
+
+import { localDateKey } from '../../../src/core/dates';
+import { SPORT_ID } from '../../../src/catalog/sports/current';
+import { inSeasonWindow } from '../../../src/ingest/pipeline/steps/window-step';
+import { runCliIfMain } from '../../lib/cli';
+import { closeIssue, writeIssue } from '../../lib/issues';
+import { changedGroups, filesOf, GROUPS, WORDS, type Group } from './files';
+import { heldBack } from './hold-back';
+
+type Steps = Readonly<Record<string, { outcome: string; outputs: Readonly<Record<string, string>> } | undefined>>;
+
+/** What a run did with a group. `not read`: this run did not ask, or it is out of season. `not all read`: a page failed. */
+export type Fate = 'committed' | 'held back' | 'nothing new' | 'not read' | 'not all read' | 'not pushed';
+
+export function fateOf(group: Group, steps: Steps, { committed, held, inSeason }: { committed: readonly Group[]; held: boolean; inSeason: boolean }): Fate {
+  if (held) return 'held back';
+  if (committed.includes(group)) return steps.push?.outcome === 'success' ? 'committed' : 'not pushed';
+  if (steps[group]?.outcome === 'failure') return 'not all read';
+  return steps[group]?.outcome === 'success' && inSeason ? 'nothing new' : 'not read';
+}
+
+const titleOf = (group: Group) => `Data refresh held back: ${SPORT_ID} ${WORDS[group]}`;
+
+function heldBackIssue(group: Group, why: string, run: string): string {
+  return `The ${SPORT_ID} refresh read new ${WORDS[group]}, and the tests or the player registry refused them. The site keeps showing the last ones committed. The rest of the refresh was committed as usual.
+
+**The last run that held them back:** ${run}
+
+\`\`\`
+${why.slice(0, 6000)}
+\`\`\`
+
+Correct the data, or the test that refuses it. The next refresh that commits the ${WORDS[group]} closes this issue; starting the workflow by hand is the quickest.
+`;
+}
+
+export function main(): number {
+  const { STEPS = '{}', FORCED, RUN_URL = 'this run', GITHUB_STEP_SUMMARY } = process.env;
+  const steps = JSON.parse(STEPS) as Steps;
+  const committedAny = steps.commit?.outputs.changed === 'true';
+  const committed = committedAny ? changedGroups('HEAD~1') : [];
+  const inSeason = FORCED === 'true' || inSeasonWindow(localDateKey(new Date().toISOString()));
+  const fates = GROUPS.filter((group) => filesOf(group).length > 0).map((group) => ({ group, why: heldBack(group), fate: fateOf(group, steps, { committed, held: heldBack(group) !== null, inSeason }) }));
+
+  const rows = fates.map(({ group, fate }) => `| ${WORDS[group]} | ${steps[group]?.outcome ?? 'skipped'} | ${fate} |`);
+  const table = [`### ${SPORT_ID}`, '', `Committed: ${committedAny ? 'yes' : 'nothing'}`, '', '| | Read | Result |', '| --- | --- | --- |', ...rows, ''].join('\n');
+  console.log(table);
+  if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, table);
+
+  // A run that ended before its commit held nothing back and accepted nothing.
+  if (steps.commit?.outcome !== 'success') return 0;
+  for (const { group, why, fate } of fates) {
+    if (why !== null) writeIssue(titleOf(group), heldBackIssue(group, why, RUN_URL));
+    else if (fate === 'committed' || fate === 'nothing new') closeIssue(titleOf(group), `Flowing again: ${RUN_URL} (${fate}).`);
+  }
+  return 0;
+}
+
+runCliIfMain(import.meta.url, main);

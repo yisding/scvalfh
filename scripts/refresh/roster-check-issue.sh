@@ -2,7 +2,7 @@
 # The weekly roster check's last word (.github/workflows/update-club-rosters-volleyball.yml): ONE GitHub issue, open
 # while the check has something for a person, edited in place on every run that still has it, closed with a comment when
 # a run finds nothing, and reopened (the same issue, never a second one) by the next run that has something again. The
-# pattern of scripts/refresh/held-back-issues.sh (an edit sends no notification, so a finding that stays for a month
+# pattern of scripts/refresh/season/report.ts (an edit sends no notification, so a finding that stays for a month
 # mails once; the close comment mails once more), for the two reports of the check:
 #
 #   scripts/refresh/roster-check-issue.sh <sport>

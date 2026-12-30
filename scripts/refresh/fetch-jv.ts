@@ -31,7 +31,7 @@
  * `jv-game-stats-<slug>.json` and `jv-box-<slug>-<contest id>.json`. A failure here never fails the school or the
  * run (readJvBoxScores). The freshman level reads none.
  *
- * .github/workflows/update-data.yml runs this after `pnpm fetch-data` and `pnpm fetch-player-stats`,
+ * .github/workflows/update-data-sport.yml runs this after `pnpm fetch-data` and `pnpm fetch-player-stats`,
  * twice a day in season, and a failure here never costs the day's snapshot. The guards are the
  * player-stats script's: outside the season window nothing is fetched or written, and a file that
  * differs from the previous one only in its `fetchedAt` stamps is not rewritten (jvContentKey).
@@ -84,7 +84,7 @@ import { TEAMS, getTeamBySlug } from '../../src/catalog/teams/teams';
 import type { LeagueId } from '../../src/model/ids';
 import type { Team } from '../../src/model/team';
 import { runCliIfMain } from '../lib/cli';
-import { DATA_DIR, PRIMARY_SOURCE, SPORT } from '../../src/catalog/sports/current';
+import { DATA_DIR, PRIMARY_SOURCE, SECONDARY_SOURCES, SPORT } from '../../src/catalog/sports/current';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
 import { readJvBoxScores } from '../../src/ingest/levels/jv-box-scores';
 import type { TeamStats } from '../../src/ingest/levels/jv-box-scores';
@@ -135,7 +135,7 @@ function asLevel(level: string): FetchLevel {
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const defaults: Args = { level: 'jv', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, fetchedAt: null, force: false, sblive: true, allBoxScores: false };
+  const defaults: Args = { level: 'jv', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, fetchedAt: null, force: false, sblive: SECONDARY_SOURCES.includes('sblive'), allBoxScores: false };
   const args = readFlags(argv, defaults, FLAGS);
   if (!args.out) args.out = path.join(process.cwd(), DATA_DIR, args.level === 'freshman' ? 'freshman.json' : 'jv.json');
   if (args.fixtures && args.capture) throw new Error('--capture records live responses; it cannot be combined with --fixtures');
@@ -215,7 +215,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   const freshman = args.level === 'freshman';
   if (seasonId === null || (freshman && PRIMARY_SOURCE !== 'maxpreps')) {
     console.log(`fetch-jv: this build covers no ${args.level} level (src/catalog/sports/shape.ts freshmanSportSeasonId). Nothing written.`);
-    return 1;
+    return 0;
   }
   // A build whose primary source is the league's own site reads its second level from there (the VAL).
   if (PRIMARY_SOURCE === 'teamsideline') return fetchJvFromTeamsideline(args, fetchedAt);

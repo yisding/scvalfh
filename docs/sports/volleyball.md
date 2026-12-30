@@ -6,10 +6,10 @@
 ```bash
 SCVAL_SPORT=volleyball pnpm build-scval-volleyball-fixtures     # data/volleyball/official/scval-2026.json, from the two schedule texts
 SCVAL_SPORT=volleyball pnpm build-bval-winter-fixtures          # data/volleyball/official/bval-2026.json, from the four division texts
-SCVAL_SPORT=volleyball pnpm fetch-data --no-sblive --no-vnn --no-cifss   # data/volleyball/snapshot.json
+SCVAL_SPORT=volleyball pnpm fetch-data                           # data/volleyball/snapshot.json
 SCVAL_SPORT=volleyball pnpm fetch-rosters                        # data/volleyball/rosters.json
 SCVAL_SPORT=volleyball pnpm fetch-rosters --level jv             # data/volleyball/jv-rosters.json
-SCVAL_SPORT=volleyball pnpm fetch-jv --no-sblive                 # data/volleyball/jv.json
+SCVAL_SPORT=volleyball pnpm fetch-jv                             # data/volleyball/jv.json
 SCVAL_SPORT=volleyball pnpm fetch-player-stats                   # data/volleyball/player-stats.json
 SCVAL_SPORT=volleyball pnpm fetch-prior-season                   # data/volleyball/prior-season.json (2025, seeds the ratings)
 SCVAL_SPORT=volleyball pnpm fetch-prior-players                  # data/volleyball/prior-players.json
@@ -75,7 +75,8 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **A forfeit entered 0-0 with the winner marked** is that side's win, in every sport (`sideOutcome` in
   `src/domain/games/score.ts`): Andrew Hill v KIPP San Jose Collegiate, Oct 16, was the first one any build held.
 - **No cifsshome.org cross-check**: a girls volleyball season is past the listing's 60-page cap in every
-  Section it reads, so the refresh runs with `--no-cifss` and /about says no comparison has been made.
+  Section it reads, so no refresh reads it (`secondary` in `src/catalog/sports/volleyball.ts`) and /about says no
+  comparison has been made.
 - **Last season**: /history/2025-26 has SCVAL's 2025-26 final standings and all-league teams from scval.com's
   PDFs (`data/volleyball/official/scval-all-league-2025-26.json`; the De Anza documents print a graduating class
   for a grade, and one El Camino JV row prints "7", stored with no grade), and the WCAL's and the WBAL's from

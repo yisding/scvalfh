@@ -324,9 +324,8 @@ not reach `src/ingest/claims/`; and `tests/refresh/claims-committed.test.ts`, wh
 committed claims file parses, is written as the pipeline writes it and is for its sport, and, when its `fetchedAt` is
 its snapshot's, gives every MaxPreps game of the snapshot a claim.
 
-**In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)
-commit the sport's claims file with its snapshot, and when only the run's timestamp moved they revert it with the
-snapshot (`git checkout`, or `rm` when it is new and untracked).
+**In the workflows.** A refresh commits the sport's claims file with its snapshot, and when only the run's timestamp moved
+puts it back with the snapshot (`scripts/refresh/season/commit.ts`).
 
 ### 4.3 The off-campus table: where a game its host plays elsewhere is
 

@@ -13,6 +13,7 @@
 
 import { BASKETBALL_BOYS_SEASON } from './basketball';
 import { FIELD_HOCKEY_GIRLS_SEASON } from './field-hockey';
+import type { SecondarySourceId } from './shape';
 import { SOCCER_GIRLS_SEASON } from './soccer';
 import { VAL_SOCCER_GIRLS_SEASON } from './val-soccer';
 import { VOLLEYBALL_GIRLS_SEASON } from './volleyball';
@@ -86,6 +87,9 @@ export const PRIMARY_SOURCE = SPORT_SEASON.primary;
  * Whether MaxPreps carries this build's season at all: false for the VAL, whose middle schools MaxPreps does not list.
  */
 export const HAS_MAXPREPS = PRIMARY_SOURCE === 'maxpreps';
+
+/** The other sources that cover the season (src/catalog/sports/shape.ts SecondarySourceId). */
+export const SECONDARY_SOURCES: readonly SecondarySourceId[] = SPORT_SEASON.secondary;
 
 /**
  * The season with its MaxPreps ids (src/catalog/sports/shape.ts MaxprepsSportSeason), or null in a build MaxPreps does

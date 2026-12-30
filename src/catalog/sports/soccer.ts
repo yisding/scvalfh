@@ -94,6 +94,8 @@ export const SOCCER_GIRLS_SEASON = {
   sport: SOCCER,
   gender: 'girls',
   primary: 'maxpreps',
+  /** The schools' calendars that are read are field hockey's. */
+  secondary: ['sblive', 'cifss'],
   level: 'Varsity',
   /** [V] the girls hub's `__NEXT_DATA__.query.gendersport` */
   genderSport: 'girls,soccer',

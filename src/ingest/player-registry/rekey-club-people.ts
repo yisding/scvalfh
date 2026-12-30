@@ -28,7 +28,7 @@ export function mergeClubPersonRecords(had: ClubPlayerRecord, rec: ClubPlayerRec
 
 /**
  * data/volleyball/club-people.json's records keyed to the registry as it now is, never failing the build (a refresh
- * runs it: scripts/refresh/refresh-player-registry.sh). One record a club person: two that became one person's are merged
+ * runs it: scripts/refresh/season/registry.ts). One record a club person: two that became one person's are merged
  * (`mergeClubPersonRecords`). A record is set aside in `toMove`, with a line in `moved` saying why, when its person
  * is a school player's now (a club tie took her rows), or when it is the second of two of one person's that disagree;
  * that second one's `alsoOn` joins stay on the kept record as well, so the next build still joins her rows.

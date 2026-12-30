@@ -83,26 +83,20 @@ refresh commits it with the rosters and warns which moved (since 2026-12-01; it 
 sport back instead). Previous schools are not shown on any page (owner's decision, 2026-11-26); previous
 clubs are, as before.
 
-**A refresh never holds data back silently.** Each refresh (`update-data.yml`, `update-data-<sport>.yml`) puts back
-the committed copy of a file group its tests refuse (`scripts/refresh/restore-refused-files.sh`) or its registry rebuild refuses
-(`scripts/refresh/refresh-player-registry.sh`), and commits the rest. That committed copy is the known-good one the site
-keeps serving (git history holds every older one), and the run stays green so the rest still deploys. What tells a
-person is an issue: `scripts/refresh/held-back-issues.sh` opens "Data refresh held back: <sport> <group>" with the failing
-tests and the run, edits it while the group stays held back, and closes it with a comment once a run commits the group
-again (since 2026-12-01; before, a green run with a warning annotation held the soccer rosters back for a week).
+**A refresh never holds data back silently.** Each sport's refresh puts back the committed copy of a group of files its
+tests or its registry refuse, commits the rest, and opens an issue that stays until the group is committed again
+([the sport refreshes](../operations/refreshes.md#the-sport-refreshes)). Until 2026-12-01 a green run with a warning held
+the soccer rosters back for a week.
 
-**The committed registry is the one the committed rosters and player stats build.** The soccer, basketball and
-volleyball refreshes (`update-data-sport.yml`) rebuild `data/players.json` and the files written with it
-(`scripts/refresh/refresh-player-registry.sh`) whenever a fetch changed a roster file or `data/<sport>/player-stats.json`: a
-stat line can name a player no roster lists, and the build makes that player a record. Until 2026-12-20 only a roster
-change rebuilt it (the Monday roster read), so a stats refresh that added a player left `main`'s registry behind its
-stats, and every check that builds the registry and compares was red until the next roster change (basketball,
-2026-12-20: three players, `tests/ingest/player-registry/club-people.test.ts`). When the registry is refused, the one group it is refused
-over waits (the rosters, or the stats; both only when neither alone is the reason), and the registry committed is the
-one built over what is left. The same holds when the refresh gate puts a group back (`scripts/refresh/restore-refused-files.sh` makes
-the registry the one the files left build, `--sync`) and when `main`'s curation changed under the run (the Push
-step). Field hockey's refresh (`update-data.yml`) has its own steps and does not rebuild the registry; its stats are
-out of season until August 2027, and its rosters are read by hand (`pnpm fetch-rosters`, then `pnpm build-players`).
+**The committed registry is the one the committed rosters and player stats build.** Every sport's refresh builds
+`data/players.json`, and the files written with it, again (`scripts/refresh/season/registry.ts`) whenever it read a new
+roster file or `player-stats.json`: a stat line can name a player no roster lists, and the build makes that player a
+record. Until 2026-12-20 only a roster change rebuilt it, so a stats refresh that added a player left `main`'s registry
+behind its stats, and every check that builds the registry and compares was red until the next roster change (basketball:
+three players, `tests/ingest/player-registry/club-people.test.ts`). When the registry is refused, the one group it is
+refused over waits (the rosters, or the stats; both only when neither alone is the reason), and the registry committed is
+the one built from what is left. Field hockey's rosters are read by hand (`pnpm fetch-rosters`, with `--force` out of
+season, then `pnpm build-players`).
 
 **Every high school player is a person.** Since 2026-11-26 a school's own varsity list (otherRosters `listed`:
 Marina, Newport Harbor) is read into the registry too, so a listed player has an id like any other. Players on

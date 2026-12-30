@@ -10,7 +10,7 @@ import path from 'node:path';
 
 import { onTestFinished } from 'vitest';
 
-import { REPO } from './helpers';
+import { REPO, TSX } from './helpers';
 
 /** A scratch directory of the running test, removed when the test is done. */
 export function scratchDir(): string {
@@ -124,5 +124,5 @@ export function runShell(script: string, options: ShellOptions = {}): ShellRun {
 
 /** Runs one of the repo's scripts, by its repo path, as a step that names it does. */
 export function runScriptFile(file: string, args: string[] = [], options: ShellOptions = {}): ShellRun {
-  return asRunner(options, (spawn) => spawnSync('bash', [path.join(REPO, file), ...args], spawn));
+  return asRunner(options, (spawn) => spawnSync(file.endsWith('.ts') ? TSX : 'bash', [path.join(REPO, file), ...args], spawn));
 }

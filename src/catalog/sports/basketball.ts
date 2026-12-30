@@ -120,6 +120,8 @@ export const BASKETBALL_BOYS_SEASON = {
   sport: BASKETBALL,
   gender: 'boys',
   primary: 'maxpreps',
+  /** The schools' calendars that are read are field hockey's. */
+  secondary: ['sblive', 'cifss'],
   level: 'Varsity',
   /** [V] the boys hub's `__NEXT_DATA__.query.gendersport` */
   genderSport: 'boys,basketball',

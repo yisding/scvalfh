@@ -332,7 +332,7 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
 `src/store/levels/jv.ts` is the read API; `src/site/features/levels/jv-view.ts` builds both lists
 (`src/site/features/levels/TeamJvGames.tsx`, `src/site/features/levels/LevelDayGames.tsx`).
 
-`update-data.yml` runs it after `fetch-player-stats`, on the same terms: it may fail without
+`update-data-sport.yml` runs it after `fetch-player-stats`, on the same terms: it may fail without
 stopping the run, writes nothing outside the season window unless `--force`, leaves the file alone
 when only its stamps would change, takes `--leagues`, and scopes failures to the team and the
 source (a failed MaxPreps feed or si.com page keeps that school's previous rows, `carried-forward`).
@@ -481,7 +481,7 @@ its own games and its own row builder:
   `src/domain/levels/level-rows.ts`; Westmoor's three basketball rows of Dec 28-30 on 2026-11-25).
 - **Field hockey and girls volleyball** have no freshman level yet: their 2026 seasons were over when it was added,
   and they get it from the 2027 season. Their freshman season ids are noted beside `freshmanSportSeasonId: null`, and
-  `--level freshman` refuses to run in those builds (and in the VAL's).
+  `--level freshman` reads nothing in those builds (nor in the VAL's).
 
 ```bash
 SCVAL_SPORT=soccer pnpm fetch-jv --level freshman                 # live: 123 MaxPreps freshman feeds → data/soccer/freshman.json

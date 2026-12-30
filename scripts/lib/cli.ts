@@ -1,7 +1,7 @@
 /**
  * How the data, fetch and build CLIs in scripts/ end: `runCli(main)` awaits `main(argv)`, turns a
  * thrown error into a `FAILED: <message>` line on stderr and exit code 1, and exits with the code
- * `main` returned otherwise. Exit codes are the contract with the cron (update-data.yml), CI and the
+ * `main` returned otherwise. Exit codes are the contract with the refreshes (.github/workflows/), CI and the
  * tests that spawn these scripts, so `main` decides every other code by returning it (0 ok, 1
  * failed) — never by calling process.exit itself, which would skip whatever the caller still had
  * to log.

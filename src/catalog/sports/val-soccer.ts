@@ -20,6 +20,8 @@ export const VAL_SOCCER_GIRLS_SEASON = {
   sport: SOCCER,
   gender: 'girls',
   primary: 'teamsideline',
+  /** They cover high schools. */
+  secondary: [],
   /** The program as MaxPreps would name it (src/catalog/sports/shape.ts): girls soccer. */
   genderSport: 'girls,soccer',
   /** valleyal.org's own heading for each level: "7th/8th Grade". */
