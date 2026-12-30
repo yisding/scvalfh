@@ -49,6 +49,8 @@ export interface DateBarProps {
   today: string;
   /** A day's games (src/store/season/games `getGames({ date })`). */
   gamesOn: (date: string) => readonly Game[];
+  /** Today's view once the season is over: `date` is no game day and no today, so it has no cell (`dateBarView`). */
+  seasonOver?: boolean;
 }
 
 function Step({ to, today, next, region }: { to: string | null; today: string; next?: boolean; region?: RegionId }) {
@@ -82,7 +84,7 @@ function Step({ to, today, next, region }: { to: string | null; today: string; n
   );
 }
 
-export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
+export function DateBar({ date, dates, today, gamesOn, seasonOver }: DateBarProps) {
   const scoped = REGIONS.length > 1;
   /** A day's games with a side in the region (every game in a one-region build). */
   const inRegion = (d: string, region: RegionId): readonly Game[] =>
@@ -97,6 +99,7 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
       dates.filter((d) => inRegion(d, region.id).length > 0),
       date,
       today,
+      seasonOver,
     ),
   }));
   return (

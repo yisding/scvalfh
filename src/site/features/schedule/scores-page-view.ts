@@ -28,9 +28,19 @@ export interface DateBarView {
 /**
  * The selected day and the SIX game days nearest to it: three each side, sliding toward the side
  * that has days left at either end of the season, in date order. The selected day is always a cell,
- * game day or not (today on an off day). Pure: `dates` is every date with a contest, ascending.
+ * game day or not (today on an off day). Today's view once the season is over has no selected day: the last seven game
+ * days, the nearest three on a phone. Pure: `dates` is every date with a contest, ascending.
  */
-export function dateBarView(dates: readonly string[], selected: string, today: string): DateBarView {
+export function dateBarView(dates: readonly string[], selected: string, today: string, seasonOver = false): DateBarView {
+  if (seasonOver) {
+    const last = dates.slice(-7);
+    const rank = (i: number) => last.length - 1 - i;
+    return {
+      cells: last.map((date, i) => ({ date, current: false, today: false, far: rank(i) < 3 ? null : rank(i) < 5 ? 1 : 2 })),
+      previous: last.at(-1) ?? null,
+      next: null,
+    };
+  }
   const before = dates.filter((d) => d < selected);
   const after = dates.filter((d) => d > selected);
   let left = Math.min(3, before.length);

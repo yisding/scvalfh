@@ -34,6 +34,14 @@ describe('the date bar’s cells (dateBarView, DESIGN §33)', () => {
     expect(view.cells.find((c) => c.current)).toMatchObject({ date: '2026-09-11', today: true, far: null });
   });
 
+  it('is the last seven game days once the season is over, with none selected and the arrow back to the last', () => {
+    const view = dateBarView(DATES, '2026-09-28', '2026-09-28', true);
+    expect(view.cells.map((c) => c.date)).toEqual(DATES.slice(2));
+    expect(view.cells.some((c) => c.current || c.today)).toBe(false);
+    expect(view.cells.map((c) => c.far)).toEqual([2, 2, 1, 1, null, null, null]);
+    expect([view.previous, view.next]).toEqual(['2026-09-19', null]);
+  });
+
   it('counts a day’s games in words, a game in progress at the last refresh among them (there is no live count)', () => {
     expect(dayCountWords([])).toBe('No games');
     expect(dayCountWords([{ status: 'final' }])).toBe('1 game');
