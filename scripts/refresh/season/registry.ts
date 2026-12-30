@@ -3,8 +3,8 @@
  * them, every check of main that builds the registry and compares would be red.
  */
 import { SPORT_ID } from '../../../src/catalog/sports/current';
+import { run } from '../../lib/command';
 import { git } from '../../lib/git';
-import { run } from './command';
 import { builtFiles, changedGroups, differs, filedByPerson, IDENTITY_FILE, putBack, REGISTRY_GROUPS } from './files';
 import { annotate, type Check } from './hold-back';
 

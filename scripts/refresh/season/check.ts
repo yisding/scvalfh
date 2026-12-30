@@ -7,7 +7,7 @@
  *   SCVAL_SPORT=soccer tsx scripts/refresh/season/check.ts
  */
 import { runCliIfMain } from '../../lib/cli';
-import { run } from './command';
+import { run } from '../../lib/command';
 import { GROUPS, REGISTRY_GROUPS } from './files';
 import { holdBackRefused } from './hold-back';
 import { registryFollows, warnOfRekeyed } from './registry';

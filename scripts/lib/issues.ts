@@ -1,5 +1,7 @@
 /**
  * The issues a workflow keeps: one open issue a title, edited while what it says stays true, since an edit sends no mail.
+ * Only a run on main writes them, and only over an issue a workflow opened: anyone can open one with the same title.
+ *
  * Through `gh`, which reads GH_TOKEN and finds the repository in the checkout.
  */
 import { spawnSync } from 'node:child_process';
@@ -10,14 +12,18 @@ function gh(args: readonly string[], input?: string): string {
   return stdout;
 }
 
+/** Whether a run speaks for the site: one on another branch is a rehearsal. */
+const onMain = () => (process.env.GITHUB_REF_NAME ?? 'main') === 'main';
+
 /** The number of the open issue with exactly this title, or null. */
 export function openIssue(title: string): number | null {
-  const found = JSON.parse(gh(['issue', 'list', '--state', 'open', '--limit', '100', '--search', `in:title "${title}"`, '--json', 'number,title'])) as { number: number; title: string }[];
+  const found = JSON.parse(gh(['issue', 'list', '--state', 'open', '--author', 'app/github-actions', '--limit', '100', '--search', `in:title "${title}"`, '--json', 'number,title'])) as { number: number; title: string }[];
   return found.find((issue) => issue.title === title)?.number ?? null;
 }
 
 /** Opens the issue, or gives the open one this body. */
 export function writeIssue(title: string, body: string): void {
+  if (!onMain()) return console.log(`not on main, so not written: ${title}`);
   const number = openIssue(title);
   if (number === null) gh(['issue', 'create', '--title', title, '--body-file', '-'], body);
   else gh(['issue', 'edit', String(number), '--body-file', '-'], body);
@@ -26,6 +32,7 @@ export function writeIssue(title: string, body: string): void {
 
 /** Closes the issue with a comment, if one is open. */
 export function closeIssue(title: string, comment: string): void {
+  if (!onMain()) return;
   const number = openIssue(title);
   if (number === null) return;
   gh(['issue', 'close', String(number), '--comment', comment]);

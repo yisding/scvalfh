@@ -136,3 +136,17 @@ export function changeLine(c: CopyChange): string {
     (c.clubs.unmapped.length > 0 ? `; ${c.clubs.unmapped.length} new club names with no record mapped: ${names(c.clubs.unmapped)}` : '')
   );
 }
+
+/** What becomes of a refetched copy: `refused` is a league that answered short, which is not committed. */
+export interface Verdict {
+  kind: 'changed' | 'unchanged' | 'refused';
+  /** Why, on one line whatever the source's names hold: it goes in a commit's subject and a workflow's outputs. */
+  line: string;
+}
+
+export function verdictOn(before: CopyShape, after: CopyShape): Verdict {
+  const change = describeChange(before, after);
+  if (change.shrunk.length > 0) return { kind: 'refused', line: oneLine(`${change.shrunk.join('; ')} (more than a tenth of a league's listed teams not listed now: a short answer; ${changeLine(change)})`) };
+  if (change.changed) return { kind: 'changed', line: oneLine(changeLine(change)) };
+  return { kind: 'unchanged', line: 'only the read\'s time and the notes\' dates differ' };
+}

@@ -6,28 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { heldBack, seasonRepo, SOCCER } from '../support/season-repo';
-import { commitAll, fakeCommands, git, gitInit, gitUser, put, realCommand, runScriptFile, scratchDir } from '../support/shell';
-
-/** A repository `dir` with a remote it has pushed `main` to, and `meanwhile`, which has someone else push a file there. */
-function withRemote(dir: string) {
-  const root = scratchDir();
-  const remote = path.join(root, 'remote.git');
-  const other = path.join(root, 'other');
-  git(root, 'init', '-q', '--bare', '-b', 'main', remote);
-  git(dir, 'remote', 'add', 'origin', remote);
-  git(dir, 'push', '-q', 'origin', 'main');
-  git(root, 'clone', '-q', remote, other);
-  gitUser(other);
-  return {
-    meanwhile: (file: string, text: string) => {
-      put(other, file, text);
-      commitAll(other, 'meanwhile');
-      git(other, 'push', '-q', 'origin', 'main');
-    },
-    onMain: (file: string) => git(remote, 'show', `main:${file}`),
-    log: () => git(remote, 'log', '--format=%s', 'main').split('\n'),
-  };
-}
+import { commitAll, fakeCommands, git, gitInit, put, realCommand, runScriptFile, scratchDir, withRemote } from '../support/shell';
 
 describe('scripts/refresh/push.sh', () => {
   /** A run that committed `scores`. */
