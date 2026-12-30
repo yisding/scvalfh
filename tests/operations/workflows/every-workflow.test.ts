@@ -1,6 +1,7 @@
 /**
  * What holds for every workflow: a job installs in one way (.github/actions/setup), after a checkout of its own; an
- * action is pinned alike wherever it is used; and a local action a step names is there.
+ * action is pinned to one commit wherever it is used; only a job that pushes keeps the checkout's credentials; and a
+ * local action a step names is there.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -41,7 +42,11 @@ describe('every workflow', () => {
       for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
     }
     expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
-    for (const [action, versions] of pins) expect([...versions], action).toHaveLength(1);
+    for (const [action, versions] of pins) {
+      expect([...versions], action).toHaveLength(1);
+      // A tag can be moved to other code; a commit cannot. The version beside it is for people, and for Dependabot.
+      expect([...versions][0], action).toMatch(/^[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+    }
     expect(pins.get('actions/cache/save')).toEqual(pins.get('actions/cache/restore'));
   });
 
@@ -59,6 +64,15 @@ describe('every workflow', () => {
     const pushing = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
     expect(pushing.length).toBeGreaterThanOrEqual(7);
     for (const { file, job } of pushing) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
+  });
+
+  it('a job that does not push leaves no credentials behind its checkout', () => {
+    for (const file of WORKFLOWS) {
+      for (const job of jobsOf(file)) {
+        const checkout = stepBody(job, 'Check out');
+        if (checkout) expect(checkout.includes('persist-credentials: false'), file).toBe(!stepNames(job).includes('Push'));
+      }
+    }
   });
 
   it('names no shell, so tests/support/shell.ts runs a step as the runner does', () => {

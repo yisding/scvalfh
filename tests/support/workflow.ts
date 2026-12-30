@@ -34,9 +34,9 @@ export function inlineActions(text: string): string {
   });
 }
 
-/** Each published action a text calls, as [name, pin]. */
+/** Each published action a text calls, as [name, pin]: the pin is all that follows the @, the version comment too. */
 export function pinnedActions(text: string): (readonly [string, string])[] {
-  return [...uncommented(text).matchAll(/^\s*(?:- )?uses: ([^\s@]+)@(\S+)$/gm)].map((m) => [m[1], m[2]] as const);
+  return [...uncommented(text).matchAll(/^\s*(?:- )?uses: ([^\s@]+)@(.+)$/gm)].map((m) => [m[1], m[2]] as const);
 }
 
 /** The body of one named step: from its `- name:` line to the next step (or the file's end). */
