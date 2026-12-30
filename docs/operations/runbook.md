@@ -91,66 +91,20 @@ delete the Worker in the dashboard, or take the crons out of `wrangler.jsonc` an
 
 ## The weekly volleyball roster check
 
-`.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; [the plan](../design/club-season-plan.md), item 2b) re-reads
-the NCVA Girls Power League's rosters while the 2027 league's fill, and tells a person what the new copy turned up. It runs
-Tuesdays at 10:23 UTC (2:23 AM Pacific): December 15, 22 and 29 and every Tuesday of January and February, 11 runs from
-Dec 15 2026 to Feb 23 2027, and no other month in any year (the lines carry no year, so a later winter fires the same
-dates until the fetch's league list is rolled, and finds nothing new). Its steps:
+What it does, when, and what a failure leaves: [the volleyball club rosters](refreshes.md#the-volleyball-club-rosters). It
+commits the rosters and changes no tie: a person adds or moves each one in `data/volleyball/clubs.json`.
 
-- `pnpm fetch-club-rosters:volleyball` (about 1,190 requests, a second apart: 20 to 25 minutes) rewrites
-  `data/volleyball/club-rosters.json`;
-- `pnpm moved-club-ties:volleyball --write` stores in the copy, as `staleCitations`, every problem that
-  `src/ingest/club-rosters/moved-ties.ts` `checkCitations` (the one rule for "the copy backs this citation") finds with a citation of
-  one of its rosters, by a tie of any status, kind for kind (the key is left out when there are none, so today's file is
-  unchanged). The fetch writes no such list, so **run `--write` after a fetch you run by hand too**. It is for after a
-  fetch (and for the pull-request skew below), never after a hand edit of `clubs.json`: it prints each entry it adds under
-  a warning, and `ci` fails a pull request that stores an entry for a tie it adds or edits (below);
-- `pnpm club-rosters-changed <committed> <refetched>` decides whether the copy changed. The fetch dates the read, so a
-  week with no roster change still writes different bytes: the copy is judged by its content key (everything but
-  `fetchedAt` and the dates in the notes, so the stored list and each team's `carriedForward` are in it: a team newly
-  carried is a change, the same team carried the next week with the same `lastListed` and `since` is not,
-  `src/ingest/club-rosters/club-rosters-change.ts`, as the festival fetch's key leaves out its read's time), and when only the dates
-  differ the committed bytes are put back and nothing is committed. A league the source answered short for is refused:
-  more than a tenth of the teams it listed in the committed copy (not counting those already carried there) are not
-  listed now, absent or carried forward as `gone` (the fetch carries a dropped team that had players, so the count of
-  teams would hardly move). A wave of rosters the source lists with nobody on them is not refused: that is clubs emptying
-  their rosters for a new season, which the carry rule is for (owner decision, 2026-12-12); the commit line says how many
-  were newly carried and why;
-- **the gate is the whole suite**, `pnpm test`, on exactly the tree to be committed (the branch's tip and the new copy;
-  3 to 5 minutes). Only a copy that passes is committed, so a commit by this workflow cannot turn `pnpm test` red on
-  `main`. `tests/data/club-rosters-file.test.ts` asks the copy for every problem `checkCitations` finds to be stored, so a player
-  who moved, a roster that spells her name otherwise, a team renamed or now another club's are recorded and committed,
-  never refused; a tie a person adds that the copy does not back still fails, a stored citation excuses only its own kind
-  (a stored `not-listed` never excuses a wrong club) and never the tie's own quote and fields, and a person who moves a tie
-  runs nothing (a stored entry that is no longer a finding is allowed; the next weekly run drops it). Every test that reads
-  the live copy asks only what holds of any copy the run can commit (`tests/support/club-rosters-expectations.ts`, which
-  `tests/scripts/moved-club-ties.test.ts` also runs on copies built the way the run builds them). A red suite holds the copy, and
-  the issue names the tests that failed;
-- the two reports: `pnpm compare-club-rosters:volleyball` (a high school player a league roster lists who has no tie
-  to that club yet) and `pnpm moved-club-ties:volleyball` (below), both written to the run's summary;
-- the copy is committed (`data: refresh volleyball club rosters <day> · <teams and players, rosters changed>`) and
-  pushed with the festival's retried push (pull with rebase, three tries) only when it changed and passed. A person or a
-  merged pull request can change the ties during the half hour a run takes, so after a rebase that moved the base the
-  run writes the stored list again (amending its commit when it changed), compares the copy with the new base's again (a
-  refusal, or no change left, holds it: nothing to push) and runs the whole suite again: what is pushed has passed on
-  exactly the tree pushed, and if the suite fails there nothing is pushed and the copy is held. Both reports then run
-  again on that tree, for the summary and the issue. If the rebase dropped the run's commit because the branch already
-  held the same change, the refresh counts as pushed and the summary and the issue say so (a stored list that then
-  changed is a commit of its own, never an amend of the branch's commit);
-- one issue, "Club roster check: volleyball" (`scripts/refresh/roster-check-issue.sh`, after `scripts/refresh/season/report.ts`),
-  found by its exact title in any state, is opened when a current tie's citation is not backed or a match waits for a tie
-  (not for the ties resting on carried rosters, nor for past ties' stored citations), or when the copy was not refreshed,
-  committed or pushed; only a run on the default branch writes it (a manual run on another branch reports in its summary
-  alone); it is edited in place by every later run, closed with a comment by the first run that finds both reports
-  empty, and reopened, never opened a second time, by the next run that finds something. The reports carry names from a
-  public site, so the issue and the summary fence them with `scripts/refresh/fenced-block.sh` (a fence longer than any run of
-  backticks in the text, control characters stripped, a long report cut on a line boundary, saying so).
+**The issue, "Club roster check: volleyball",** has what is for a person:
 
-When the fetch fails, the list cannot be written, the copy is refused as short, or the whole suite fails on it, the
-committed copy is put back, nothing is committed, and the summary and the issue say why; the run stays green, as the
-held-back refreshes do. It ends red only for a push that fails three times (the issue then says the refresh was committed
-in the run but not pushed, shows the unpushed copy's reports, and does not close), a `git commit` that fails (said in the
-issue the same way; it never closes it), a report that crashed, or an issue that could not be written. One skew this workflow cannot close: a pull request whose checks ran before the weekly commit and
+- *Ties whose roster no longer backs them.* The player left the roster, or it spells her name otherwise, or the team is
+  another club's now. Move the tie, or correct its quote. Until then it stays stored in the copy, so the tests pass.
+- *Players on a roster with no tie to its club.* Read the page again, and add the tie.
+- *The rosters were not refreshed*, or not pushed, and why. What to do about each: "When a refresh is refused", below.
+
+**`pnpm moved-club-ties:volleyball --write`** stores in the copy every citation it does not back. Run it after a fetch by
+hand, which stores none, and never after a hand edit of `clubs.json`.
+
+**A pull request can still turn `main` red.** One whose checks ran before the weekly commit and
 that merges after it is a tree nobody tested. If it adds or edits a tie on a roster the commit changed, `ci` on `main`
 goes red on `tests/data/club-rosters-file.test.ts` ("… not in staleCitations"); a person runs `pnpm moved-club-ties:volleyball
 --write` and commits the copy (or fixes the tie), or waits for the next weekly run, which stores the citation.
@@ -167,7 +121,7 @@ commit, so a tie edited on `main` meanwhile is not put on the pull request. An e
 was is allowed: that is the skew above, the copy moved under the tie; so is an entry that excuses nothing now. After a
 hand edit, fix the tie until the suite passes; never store its citation.
 
-**When a refresh is refused, or fails every week.** The issue's first block says why and what to do:
+**When a refresh is refused, or fails every week.** The issue says why:
 
 - *Refused as short* ("… not listed now"). A short answer from the source, a list cut off for a week: do nothing; the
   next weekly run reads again. If it repeats because the league's event is really gone, or because the fetch's `LEAGUES`
@@ -195,16 +149,6 @@ the league: …; M new club names with no record mapped: …". The ties on the r
 or a new club) or to another record. The remedy is a hand edit: add the new name (`"tm2-<club name>": "<slug>"`) to
 `clubSlugs` in `data/volleyball/club-rosters.json` and commit it; the copy then holds a team of that name, so the suite
 passes, the next fetch keeps the entry, and the next `--write` drops the stored `club-differs` entries the map now backs.
-
-**The first weekly run commits once** even if no roster changed: the 2026 league's note in the committed copy was edited
-by hand (its count of second rows), and the fetch writes the note again. The content key keeps the notes' words (only
-their read dates are left out), so that one week reads as a change; every week after that with no roster change commits
-nothing.
-
-The workflow writes no tie: a person adds or moves each one in `data/volleyball/clubs.json`. It has its own concurrency
-group (`update-club-rosters-volleyball`), `contents: write` and `issues: write`, and needs no secret but the default token.
-The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
-reads it, so the site it builds is the one already live.
 
 ## The NCVA league refresh
 

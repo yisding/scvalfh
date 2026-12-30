@@ -14,6 +14,7 @@ import { SPORT_ID } from '../../../src/catalog/sports/current';
 import { inSeasonWindow } from '../../../src/ingest/pipeline/steps/window-step';
 import { runCliIfMain } from '../../lib/cli';
 import { closeIssue, writeIssue } from '../../lib/issues';
+import { codeBlock } from '../../lib/markdown';
 import { changedGroups, filesOf, GROUPS, WORDS, type Group } from './files';
 import { heldBack } from './hold-back';
 
@@ -36,9 +37,7 @@ function heldBackIssue(group: Group, why: string, run: string): string {
 
 **The last run that held them back:** ${run}
 
-\`\`\`
-${why.slice(0, 6000)}
-\`\`\`
+${codeBlock(why, 6000)}
 
 Correct the data, or the test that refuses it. The next refresh that commits the ${WORDS[group]} closes this issue; starting the workflow by hand is the quickest.
 `;

@@ -233,22 +233,23 @@ Once a week, while the league's rosters fill, the job reads them again (about 1,
 minutes) and reports what a person should look at. **It writes no tie between a player and a club.** That is a person's
 decision.
 
+The scripts are in scripts/refresh/club-rosters/.
+
 1. **Fetch.** The copy is written only when every roster was read.
-2. **Record the stale citations.** A tie in clubs.json cites the roster it came from. A citation the new copy no longer
-   backs (she left, her name is spelled otherwise, the team was renamed) is stored in the copy as `staleCitations`, so it is
-   written down, never refused. tests/data/club-rosters-file.test.ts fails on one that is not stored, which is how a wrong
-   tie added by hand still fails.
-3. **Decide.** The copy counts as changed by its content key, which leaves out the dates. A league that answers short is
-   refused: more than a tenth of its teams not listed any more. A team whose source emptied or dropped its roster is
-   carried forward (owner decision, 2026-12-12), so a wave of emptied rosters is not a short answer. A changed copy must
-   then pass the whole suite.
-4. **Report.** `compare-club-rosters` lists players a league roster names who have no tie to that club. `moved-club-ties`
-   lists ties whose roster no longer backs them. Both go to the summary, and one issue holds them while either has rows. It
-   is edited in place (which sends no mail), closed by the first run that finds both empty, and reopened by the next that
-   does not.
-5. **Commit and push.** A rebase can bring in new ties, so after one that moved the base the citations, the comparison and
-   the suite run again: what is pushed is always a tree that passed. When upstream already held the same change, the
-   refresh counts as pushed.
+2. **Check and commit** (check.ts, by the rules of judge.ts).
+   - A tie in clubs.json cites the roster it came from. A citation the new copy no longer backs (she left, her name is
+     spelled otherwise, the team was renamed) is stored in the copy as `staleCitations`, so it is written down, never
+     refused. tests/data/club-rosters-file.test.ts fails on one that is not stored, which is how a wrong tie added by hand
+     still fails.
+   - The copy counts as changed by its content key, which leaves out the dates. A league that answers short is refused: more
+     than a tenth of its teams not listed any more. A team whose source emptied or dropped its roster is carried forward
+     (owner decision, 2026-12-12), so a wave of emptied rosters is not a short answer.
+   - A changed copy must then pass the whole suite.
+3. **Push** (push.sh, as every refresh). A rebase can bring in new ties, so after one the copy is judged again, suite and
+   all, on the tree about to be pushed (recheck.ts). Refused there, nothing is pushed and the run ends red.
+4. **Report** (report.ts). `moved-club-ties` lists the ties whose roster no longer backs them. `compare-club-rosters` lists
+   the players a league roster names who have no tie to that club. Both go on the run's page and in one issue, which is
+   edited in place (that sends no mail) and closed by the first run that finds nothing.
 
 One gap stays open. A pull request tested before this commit and merged after it is a tree nobody tested, and a tie it adds
 on a changed roster can fail on main. `ci` on main shows it, and the next weekly run stores the citation;

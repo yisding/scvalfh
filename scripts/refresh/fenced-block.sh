@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Print a text file as a Markdown code block that the text itself cannot close, for a GitHub issue's body or a run's
-# summary (scripts/refresh/roster-check-issue.sh, .github/workflows/update-club-rosters-volleyball.yml). The weekly
-# roster check's reports carry team and player names from a public site, and a name holding a run of backticks would end
-# a fixed ``` fence and turn the rest of the report into Markdown:
+# summary (scripts/refresh/ncva-refresh-issue.sh, .github/workflows/update-data-ncva.yml). The league's reports carry
+# names from a public site, and a name holding a run of backticks would end a fixed ``` fence and turn the rest of the
+# report into Markdown (scripts/lib/markdown.ts does the same for the TypeScript reports):
 #
 #   scripts/refresh/fenced-block.sh <file> [max bytes] [what to say when the file is missing or empty]
 #

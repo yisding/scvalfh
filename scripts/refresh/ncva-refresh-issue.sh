@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The NCVA league refresh's last word (.github/workflows/update-data-ncva.yml): ONE GitHub issue, "NCVA league refresh",
 # open while the refresh has something for a person, closed with a comment by the first run that has nothing, reopened,
-# never opened twice, by a later run that has something new (the pattern of scripts/refresh/roster-check-issue.sh).
+# never opened twice, by a later run that has something new.
 #
 #   scripts/refresh/ncva-refresh-issue.sh
 #
