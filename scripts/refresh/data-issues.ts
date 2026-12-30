@@ -1,19 +1,13 @@
 /**
- * The cron's bookkeeping issues (update-data.yml, "Open or update issues"): one per official
- * schedule revised upstream (a stale `official-revision-check` source row) and one per league frozen
- * in this run AND the previous one, each with the published reasons as its body.
+ * What a refresh read that needs a person, one issue each: an official schedule revised upstream (a stale
+ * `official-revision-check` source row), and a league frozen in this run AND the previous one, with the published reasons.
  *
- *   pnpm exec tsx scripts/refresh/data-issues.ts <previous-meta.json> <out-dir>
+ *   GH_TOKEN=… pnpm exec tsx scripts/refresh/data-issues.ts     after the fetch, before the commit
  *
- * Reads data/field-hockey/snapshot.json (through `loadSnapshot`, so a renamed field fails the type check, not the
- * 05:00 run) and data/field-hockey/snapshot.meta.json, and writes `<n>.title` and `<n>.body` into <out-dir> for
- * the workflow's `gh issue` loop, which edits the open issue of the same title or creates one. The
- * previous run's meta is `git show HEAD:data/field-hockey/snapshot.meta.json`; a missing or unreadable one counts
- * as no league frozen before, so a first run opens no frozen-league issue.
+ * Compares the results just read with the committed ones. No committed ones count as no league frozen before.
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 import { plural } from '../../src/core/words';
 import type { SnapshotMeta } from '../../src/ingest/pipeline/contract';
@@ -21,9 +15,9 @@ import { TIME_ZONE } from '../../src/core/time-zone';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
 import type { Snapshot } from '../../src/model/snapshot';
 import { runCliIfMain } from '../lib/cli';
+import { git } from '../lib/git';
+import { writeIssue } from '../lib/issues';
 import { DATA_DIR } from '../../src/catalog/sports/current';
-
-const REPO = path.resolve(import.meta.dirname, '..', '..');
 
 export interface DataIssue {
   title: string;
@@ -69,8 +63,8 @@ export function buildDataIssues(
 }
 
 /**
- * The frozen-league title's stamp, e.g. "Oct 1, 8:00 PM" in Pacific time. The title is the key the
- * workflow's `gh` loop finds an open issue by, so it keeps the exact format the issues have always
+ * The frozen-league title's stamp, e.g. "Oct 1, 8:00 PM" in Pacific time. The title is the key an
+ * open issue is found by, so it keeps the exact format the issues have always
  * been opened with, not src/core/dates's formatStamp: a new format would miss every issue already open
  * and open a duplicate beside it.
  */
@@ -84,11 +78,11 @@ function frozenSince(lastFreshAt: string): string {
   });
 }
 
-/** The previous meta file's league states, or null when it is missing, unreadable or has none. */
-export function readPreviousMeta(file: string): PreviousMeta | null {
+/** The league states of a meta file's text, or null when it is unreadable or has none. */
+export function readPreviousMeta(text: string): PreviousMeta | null {
   let raw: unknown;
   try {
-    raw = JSON.parse(readFileSync(file, 'utf8'));
+    raw = JSON.parse(text);
   } catch {
     return null;
   }
@@ -96,21 +90,14 @@ export function readPreviousMeta(file: string): PreviousMeta | null {
   return Array.isArray(leagues) ? { leagues: leagues as PreviousMeta['leagues'] } : null;
 }
 
-export function main(argv: readonly string[]): number {
-  const [prevPath, outDir] = argv;
-  if (!prevPath || !outDir) {
-    console.error('usage: pnpm exec tsx scripts/refresh/data-issues.ts <previous-meta.json> <out-dir>');
-    return 1;
-  }
-  const snapshot = loadSnapshot(JSON.parse(readFileSync(path.join(REPO, DATA_DIR, 'snapshot.json'), 'utf8')));
-  const meta = JSON.parse(readFileSync(path.join(REPO, DATA_DIR, 'snapshot.meta.json'), 'utf8')) as SnapshotMeta;
-  const issues = buildDataIssues(snapshot, meta, readPreviousMeta(prevPath));
-  mkdirSync(outDir, { recursive: true });
-  issues.forEach((issue, i) => {
-    writeFileSync(path.join(outDir, `${i}.title`), issue.title);
-    writeFileSync(path.join(outDir, `${i}.body`), issue.body);
-  });
-  console.log(`${plural(issues.length, 'issue')} to open or update`);
+export function main(): number {
+  const metaFile = `${DATA_DIR}/snapshot.meta.json`;
+  const committed = git('ls-files', '--', metaFile) ? git('show', `HEAD:${metaFile}`) : '';
+  const snapshot = loadSnapshot(JSON.parse(readFileSync(`${DATA_DIR}/snapshot.json`, 'utf8')));
+  const meta = JSON.parse(readFileSync(metaFile, 'utf8')) as SnapshotMeta;
+  const issues = buildDataIssues(snapshot, meta, readPreviousMeta(committed));
+  for (const { title, body } of issues) writeIssue(title, body);
+  console.log(`${plural(issues.length, 'issue')} opened or updated`);
   return 0;
 }
 

@@ -1,46 +1,20 @@
 # Runbook: the scheduled refreshes
 
-## The cron
+## A sport's refresh
 
-`.github/workflows/update-data.yml` runs `pnpm fetch-data` on a schedule, **only in season**: twice
-a day through the season (cron `0 14 * 8-11 *` and `0 5 * 8-11 *` — 7:00 AM and 10:00 PM Pacific
-during PDT), and **once a week** since 2026-11-21, with the season over (cron `0 14 * 8-11 6`, Saturday
-6:00 AM Pacific; owner decision: one more run, Nov 28, then the window closes). The crons are restricted
-to Aug-Nov so they rarely fire out of season; the cron's months are UTC, and the last in-window run,
-Nov 28 6:00 AM Pacific, is still November in UTC. A new season restores the two daily crons. A fire
-outside the window stops at the workflow's own `window` job, before the checkout, the install and the
-tests; its `SEASON_START` and `SEASON_END` are held to the sections' windows by
-`tests/operations/workflows/`. The season itself is bounded by the scripts' own Aug 1 - Nov 28 Pacific window guard
-(`inSeasonWindow` in `src/ingest/pipeline/steps/window-step.ts`, over the sections' season windows in
-`src/catalog/leagues/config/sections.ts`; `fetch-player-stats` imports the same function): a run outside it exits without
-writing anything. Right after `fetch-data` it runs `pnpm fetch-player-stats` (all 102 teams; see
-[Player stats](../people/player-stats.md#player-stats)) and then `pnpm fetch-jv` (see [JV games](../jv-and-freshman.md#jv-games)), each allowed to fail without
-stopping the run. It runs the refresh tests (`tests/refresh`; see [Tests](../development.md#tests)) against what it just wrote; if they fail, it tests
-again without this run's `data/field-hockey/jv.json`, then (keeping the new JV file) without this run's
-`data/field-hockey/player-stats.json`, and only then without either, so a JV or stats file the tests refuse never
-blocks the snapshot commit and never costs the other file's refresh (the job Summary says when a file
-was restored). It then commits `data/field-hockey/snapshot.json` +
-`data/field-hockey/snapshot.meta.json`, `data/field-hockey/player-stats.json` and `data/field-hockey/jv.json` **only where they changed**,
-in one commit; `data/field-hockey/claims.json` goes with the snapshot, and when only the run's timestamp moved it is
-reverted with it. The commit is what triggers
-your hosting provider's rebuild — that's the entire point of the job, so it deliberately does not
-carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the refresh tests still
-fails after this run's JV and stats files are restored; a frozen or partial
-league still publishes (with its reasons on the site). After a successful run it opens or updates
-one issue per official schedule revised upstream and one per league frozen in this run and the
-previous one, never more than one open issue per title.
+What it does, when, and what a failure leaves: [the sport refreshes](refreshes.md#the-sport-refreshes).
 
-A manual **Run workflow** (`workflow_dispatch`) takes the same switches as inputs: `force` (run
-outside the season window), `skip_sblive` (`--no-sblive`), `leagues` (`--leagues`) and
-`accept_regression` (`--accept-regression`, for a finals drop you have checked is real).
+**Run workflow** starts one by hand, and reads the rosters too. `force` reads outside the season window. Field hockey's
+takes three more: `leagues` reads only those and carries the others forward, `skip_sblive` leaves si.com out, and
+`accept_regression` lets a league have fewer finals than before, for a drop you have checked is real. The same are flags of
+`pnpm fetch-data` ([below](#self-hosting-the-cron)).
 
-For this to work on a deployed copy of this repo:
-1. **Push the repo to GitHub** with Actions enabled.
-2. Under **Settings → Actions → General → Workflow permissions**, select **"Read and write
-   permissions"** (the job needs `contents: write` to commit the refreshed snapshot back to the
-   branch — already declared in the workflow, but the repo-level default must allow it).
-3. Connect your host (see [Deploy notes](../deployment.md#building-and-deploying)) to redeploy automatically on push to `main` — most
-   static hosts do this without any extra configuration once the repo is linked.
+**Red** means nothing was committed, and the next scheduled run reads it all again. The log's last step says why: the
+results could not be read, the tests refuse them with everything else put back, or three pushes lost a race.
+
+**Green with an issue, "Data refresh held back: \<sport\> \<group\>"**: the tests or the player registry refused those files.
+The issue has the failing lines. Correct the data or the test, then start the workflow by hand; the run that commits them
+closes it.
 
 ## The festival refresh
 

@@ -4,7 +4,7 @@ One sport per build ([why](one-build-per-sport.md)). `SCVAL_SPORT` picks it: uns
 site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from `data/soccer/`. Every command takes it:
 
 ```bash
-SCVAL_SPORT=soccer pnpm fetch-data --no-vnn               # data/soccer/snapshot.json (VNN is field hockey's)
+SCVAL_SPORT=soccer pnpm fetch-data                        # data/soccer/snapshot.json
 SCVAL_SPORT=soccer pnpm fetch-rosters                      # data/soccer/rosters.json
 SCVAL_SPORT=soccer pnpm fetch-rosters --level freshman     # data/soccer/freshman-rosters.json
 SCVAL_SPORT=soccer pnpm fetch-jv                          # data/soccer/jv.json (MaxPreps and si.com JV pages)

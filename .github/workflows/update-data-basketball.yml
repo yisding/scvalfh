@@ -1,45 +1,30 @@
-# The boys basketball site's data refresh (SCVAL_SPORT=basketball): twice a day, after soccer's (a quad day's varsity
-# game tips at 7:45 PM), in the months of the basketball window (src/catalog/leagues/config/basketball/sections.ts: Nov
-# 1 to Mar 11, Pacific), which the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is
-# this sport's own: its crons, its manual input, the group and what it tells the job. The reasoning, and what a red run
-# leaves: docs/operations/refreshes.md, "The sport refreshes".
+# Boys basketball, twice a day in the months of its season, the night run late enough for a varsity game that tips off at
+# 7:45 PM. The scripts hold the season's days, and update-data-sport.yml the job. The roster pages are read once a week,
+# on Monday morning.
 
 name: update-data-basketball
 
 on:
   schedule:
-    - cron: '7 15 * 1-3,11-12 *'
     - cron: '7 6 * 1-3,11-12 *'
+    - cron: '7 15 * 1-3,11-12 0,2-6'
+    - cron: '7 15 * 1-3,11-12 1' # Mondays, with the rosters
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside the Nov 1 - Mar 11 basketball season window'
+        description: 'Read even outside the season window'
         type: boolean
         default: false
 
-# What the called job may do: it can be given no more than this (a called workflow's token is its caller's).
 permissions:
-  contents: write
-  # update-data-sport.yml starts deploy.yml.
-  actions: write
-  # One issue per file group a run held back (update-data-sport.yml "Held-back issues").
-  issues: write
-
-# Shared with update-data.yml: one refresh at a time on main, whichever sport.
-concurrency:
-  group: update-data
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
+  issues: write # opens an issue for what it held back
 
 jobs:
   refresh:
-    # 79 schedule feeds and eleven league tables, the official revision checks, the CCS calendar and the
-    # cifsshome.org listings; then 79 stats rollups (and a box score per new final) and 79 JV feeds.
     uses: ./.github/workflows/update-data-sport.yml
     with:
       sport: basketball
-      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
-      # si.com (scores and JV team pages) is read; no school calendar is, the VNN calendars being field hockey's.
-      fetch_args: --no-vnn
-      freshman: true
-      # The Monday morning run reads the roster pages (owner decision, 2026-11-13): the first cron above.
-      rosters_cron: '7 15 * 1-3,11-12 *'
+      rosters: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '7 15 * 1-3,11-12 1' }}
+      force: ${{ inputs.force || false }}

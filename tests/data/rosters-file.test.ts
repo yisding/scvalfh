@@ -6,7 +6,7 @@
  * (tests/fixtures/maxpreps/rosters-from-captures.json), never to what the committed file holds today.
  */
 
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -251,24 +251,17 @@ describe('scripts/refresh/fetch-rosters.ts --leagues, and failures scoped to a t
     }
   });
 
-  it('--in-season reads nothing outside the season window, and exits 3; a read by hand has no window', () => {
-    const out = tmpOut();
-    // The window's last day is Nov 28, Pacific: 05:00 UTC on the 29th is on it, on the 30th past it.
-    for (const level of ['varsity', 'jv']) {
-      const closed = fetchRosters(out, '--leagues', 'scval', '--level', level, '--in-season', '--fetched-at', '2026-11-30T05:00:00.000Z');
-      expect(closed.status, closed.output).toBe(3);
-      expect(closed.stdout, level).toContain('out of season: 2026-11-29 is outside');
-      expect(existsSync(out), level).toBe(false);
-    }
-    for (const read of [
-      ['--in-season', '--fetched-at', '2026-11-29T05:00:00.000Z'],
-      ['--fetched-at', '2026-11-30T05:00:00.000Z'],
-    ]) {
-      const { status, output } = fetchRosters(out, '--leagues', 'scval', ...read);
-      expect(status, output).toBe(0);
-      expect(existsSync(out), read.join(' ')).toBe(true);
-      rmSync(out);
-    }
+  it('reads nothing outside the season window, at any level', () => {
+    // The window's last day is Nov 28, Pacific: 05:00 UTC on the 30th is the 29th there. Read live, or it would fail.
+    const closed = runScript('scripts/refresh/fetch-rosters.ts', ['--level', 'all', '--dry-run', '--fetched-at', '2026-11-30T05:00:00.000Z']);
+    expect(closed.status, closed.output).toBe(0);
+    expect(closed.stdout.match(/out of season: 2026-11-29 is outside/g)).toHaveLength(2);
+    expect(closed.stdout).toContain('this build covers no freshman level');
+  });
+
+  it('writes a file a level, so --level all takes no --out', () => {
+    const run = runScript('scripts/refresh/fetch-rosters.ts', ['--level', 'all', '--out', tmpOut()]);
+    expect([run.status, run.stderr]).toEqual([1, expect.stringContaining('--level all')]);
   });
 
   it('a league that fails never stops another, and a failed team carries its own rows forward', () => {

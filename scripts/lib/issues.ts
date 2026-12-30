@@ -1,0 +1,33 @@
+/**
+ * The issues a workflow keeps: one open issue a title, edited while what it says stays true, since an edit sends no mail.
+ * Through `gh`, which reads GH_TOKEN and finds the repository in the checkout.
+ */
+import { spawnSync } from 'node:child_process';
+
+function gh(args: readonly string[], input?: string): string {
+  const { status, stdout, stderr } = spawnSync('gh', args, { encoding: 'utf8', input });
+  if (status !== 0) throw new Error(`gh ${args.slice(0, 2).join(' ')}: ${stderr.trim()}`);
+  return stdout;
+}
+
+/** The number of the open issue with exactly this title, or null. */
+export function openIssue(title: string): number | null {
+  const found = JSON.parse(gh(['issue', 'list', '--state', 'open', '--limit', '100', '--search', `in:title "${title}"`, '--json', 'number,title'])) as { number: number; title: string }[];
+  return found.find((issue) => issue.title === title)?.number ?? null;
+}
+
+/** Opens the issue, or gives the open one this body. */
+export function writeIssue(title: string, body: string): void {
+  const number = openIssue(title);
+  if (number === null) gh(['issue', 'create', '--title', title, '--body-file', '-'], body);
+  else gh(['issue', 'edit', String(number), '--body-file', '-'], body);
+  console.log(`${number === null ? 'opened' : `updated #${number}`}: ${title}`);
+}
+
+/** Closes the issue with a comment, if one is open. */
+export function closeIssue(title: string, comment: string): void {
+  const number = openIssue(title);
+  if (number === null) return;
+  gh(['issue', 'close', String(number), '--comment', comment]);
+  console.log(`closed #${number}: ${title}`);
+}

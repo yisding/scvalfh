@@ -332,7 +332,7 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
 `src/store/levels/jv.ts` is the read API; `src/site/features/levels/jv-view.ts` builds both lists
 (`src/site/features/levels/TeamJvGames.tsx`, `src/site/features/levels/LevelDayGames.tsx`).
 
-`update-data.yml` runs it after `fetch-player-stats`, on the same terms: it may fail without
+`update-data-sport.yml` runs it after `fetch-player-stats`, on the same terms: it may fail without
 stopping the run, writes nothing outside the season window unless `--force`, leaves the file alone
 when only its stamps would change, takes `--leagues`, and scopes failures to the team and the
 source (a failed MaxPreps feed or si.com page keeps that school's previous rows, `carried-forward`).

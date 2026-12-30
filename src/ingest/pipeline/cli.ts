@@ -8,7 +8,7 @@ import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 import { isLeagueId, LEAGUE_IDS } from '../../catalog/leagues/leagues';
-import { DATA_DIR, HAS_MAXPREPS } from '../../catalog/sports/current';
+import { DATA_DIR, SECONDARY_SOURCES } from '../../catalog/sports/current';
 import { localDateKey } from '../../core/dates';
 import { claimsPathOf } from '../claims/file';
 import { parseFetchedAtFlag, parseLeaguesFlag } from './cli-flags';
@@ -30,7 +30,8 @@ export const USAGE = `Usage: pnpm fetch-data [flags]
   --leagues <a,b>              fetch only these leagues; the others are carried forward, frozen
   --accept-regression <a,b>    skip the finals-regression guard for these leagues, this run only
   --discard-previous           start from nothing when the previous snapshot cannot be loaded (a run stops otherwise)
-  --no-sblive                  skip si.com
+  --no-sblive                  skip si.com (this and the flags below: a sport's build reads only the sources that
+                               cover it, src/catalog/sports/<sport>.ts \`secondary\`)
   --sblive-full                also read every si.com team page (manual, never the cron default)
   --no-official                skip the official schedule sources (alias: --no-scval)
   --no-ccs                     skip the CCS calendar and bracket poll
@@ -59,14 +60,12 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
     leagues: null,
     acceptRegression: [],
     discardPrevious: false,
-    // si.com and cifsshome.org cover high schools only: a build MaxPreps does not carry (the VAL's middle schools)
-    // reads neither, whatever the flags say (below).
-    sblive: HAS_MAXPREPS,
+    sblive: SECONDARY_SOURCES.includes('sblive'),
     sbliveFull: false,
     official: true,
     ccs: true,
-    vnn: true,
-    cifss: HAS_MAXPREPS,
+    vnn: SECONDARY_SOURCES.includes('vnn'),
+    cifss: SECONDARY_SOURCES.includes('cifss'),
     help: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -99,11 +98,6 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
       case '-h': args.help = true; break;
       default: throw new Error(`unknown flag: ${arg}`);
     }
-  }
-  if (!HAS_MAXPREPS) {
-    args.sblive = false;
-    args.sbliveFull = false;
-    args.cifss = false;
   }
   if (args.variants.length > 0 && args.fixtures === null) throw new Error('--variant needs --fixtures');
   if (args.capture !== null && args.fixtures !== null) throw new Error('--capture records a live run; it cannot be combined with --fixtures');
