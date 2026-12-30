@@ -8,7 +8,8 @@ import { leaguePlayEnds } from '../../catalog/leagues/league-rules';
 import { isoDateKey, localDateKey } from '../../core/dates';
 import type { LeagueId, RegionId } from '../../model/ids';
 import type { SeasonPhase } from '../../model/season';
-import { snapshot } from './snapshot';
+import { getGameDates } from './games';
+import { getToday, snapshot } from './snapshot';
 
 /** A league's phase on the day of `asOf` (default: the snapshot stamp). */
 export function getSeasonPhase(leagueId: LeagueId, asOf: string = snapshot.fetchedAt): SeasonPhase {
@@ -81,4 +82,12 @@ export function getSitePhase(asOf: string = snapshot.fetchedAt): SeasonPhase {
 /** One region's phase (`combinedPhase` over the region's leagues): NorCal and SoCal run on different calendars. */
 export function getRegionPhase(region: RegionId, asOf: string = snapshot.fetchedAt): SeasonPhase {
   return combinedPhase(leaguesInRegion(region), asOf);
+}
+
+/**
+ * Whether the season is over: every league is done and no game is left. The refreshes stop then, so the snapshot's day
+ * (getToday) is the day they stopped, and no page may call it today.
+ */
+export function isSeasonOver(): boolean {
+  return getSitePhase() === 'complete' && !getGameDates().some((date) => date >= getToday());
 }

@@ -14,9 +14,11 @@ import SectionHeader from '../../ui/SectionHeader';
 import { gameWord } from '../../words/form-words';
 import { getToday } from '../../../store/season/snapshot';
 import { getGameDates, getGames, getOfficialFixtures } from '../../../store/season/games';
+import { isSeasonOver } from '../../../store/season/phase';
 import { getLeagueSummaries } from '../../../store/season/leagues';
 import { longDate } from '../../../core/dates';
 import { plural } from '../../../core/words';
+import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';
 import { scoresDayHref } from '../../../catalog/sports/home';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { regionOf } from '../../../catalog/leagues/leagues';
@@ -46,7 +48,9 @@ import { teamLines } from './my-team-lines';
  *
  * A day with no games at all: any day but today says so with the next game day linked; today (home
  * on an off day) says "No games today." and then lists the latest results and the next games, the
- * only place those two sections exist.
+ * only place those two sections exist. Once the season is over (src/store/season/phase.ts isSeasonOver) it says that
+ * instead, over the latest results, and the date bar has the last game days and no "Today": no refresh moves the
+ * snapshot's day any more, and a reader comes weeks after it.
  *
  * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
  * day-behind.ts) today's view opens on the latest game day up to the reader's, the date bar calls the reader's day
@@ -112,6 +116,8 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const today = getToday();
   const dates = getGameDates();
   const isToday = date === today;
+  /** Today's view once the season is over, when the snapshot's day is only the day the refreshes stopped. */
+  const over = isToday && isSeasonOver();
   const games = [...getGames({ date })].sort((a, b) => a.dateLocal.localeCompare(b.dateLocal));
   const { regions, between } = dayRegions(games);
 
@@ -151,13 +157,13 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   return (
     <div className="pb-section-lg">
       <DayAhead />
-      <PageHeader title={home ? `${SITE_NAME}, scores` : `Scores, ${longDate(date)}`} titleHidden />
+      <PageHeader title={home ? `${SITE_NAME}, scores` : over ? 'Final scores' : `Scores, ${longDate(date)}`} titleHidden />
 
       <ScopeBar league={{ mode: 'scope', includeAll: true, label: 'Your league', leagues: leagueChips() }} stamp={stamp} />
 
       <div className="sx-cols">
         <div className="min-w-0">
-          <DateBar date={date} dates={dates} today={today} gamesOn={(d) => getGames({ date: d })} />
+          <DateBar date={date} dates={dates} today={today} gamesOn={(d) => getGames({ date: d })} seasonOver={over} />
 
           {before}
 
@@ -167,7 +173,9 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
             <>
               <section className="sx-section" data-first="">
                 <p className="sx-empty">
-                  {isToday ? (
+                  {over ? (
+                    `The ${SEASON_DISPLAY} season is over.`
+                  ) : isToday ? (
                     <>
                       <span data-day-current-only="">No games today.</span>{' '}
                       <span data-day-behind-only="">No games on {dayWords(date)}.</span>
