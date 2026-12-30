@@ -4,8 +4,8 @@
   "name": "scvalfh-logos",
   "compatibility_date": "2026-09-26",
   // Its only addresses: the two folders, on every site's own origin. A route goes before a site's own Worker, so a new
-  // site under ncfh.net needs nothing here. `wrangler triggers deploy` sets them, by hand; the versions that
-  // .github/workflows/deploy-logos.yml uploads leave them as they are, since its token may not touch a zone.
+  // site under ncfh.net needs nothing here. `wrangler triggers deploy` sets them, by hand; what
+  // .github/workflows/deploy-logos.yml runs, `versions upload` and `versions deploy`, leaves them as they are.
   "routes": [
     { "pattern": "*ncfh.net/mascots/*", "zone_name": "ncfh.net" },
     { "pattern": "*ncfh.net/club-logos/*", "zone_name": "ncfh.net" }

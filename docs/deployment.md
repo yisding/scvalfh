@@ -105,12 +105,13 @@ and when GitHub drops a run. The timer is deployed by hand from `workers/refresh
 One Cloudflare token deploys every site, and the logos. It is in the repository's `cloudflare` environment (Settings, Environments), which only
 `main` can use, so no pull request can read it:
 
-- secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens) with one policy, scope
-  **Specified Workers**, the five sites' Workers and `scvalfh-logos`, role **Editor**. That role updates Workers that exist; it cannot make or
-  delete one, or touch a domain;
+- secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens). A deploy needs it to
+  edit six Workers that exist, the five sites' and `scvalfh-logos`, and nothing else. The one in use covers more, the
+  ncfh.net zone among it, so handle it as the key to the domain too. No workflow uses the rest: each uploads a version and
+  moves the traffic to it, and leaves routes and domains as they are;
 - variable `CLOUDFLARE_ACCOUNT_ID`: the account they are in. It is not a secret.
 
-A new sport's Worker is made by hand once (below), then added to the token's policy. When the token has expired or been
+A new sport's Worker is made by hand once (below); see that the token's policy covers it. When the token has expired or been
 revoked, each job fails in its first seconds with Cloudflare's answer.
 
 ### From your machine

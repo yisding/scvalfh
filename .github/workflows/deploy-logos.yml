@@ -4,7 +4,7 @@
 # takes more, so a logo is up before the first page that shows it.
 #
 # It uploads a version and moves all traffic to it, and does no more: `wrangler deploy` would also set the Worker's routes
-# (workers/logos/wrangler.jsonc), which this token may not touch.
+# (workers/logos/wrangler.jsonc), and which addresses a Worker answers is not for a merge that adds a logo to change.
 
 name: deploy-logos
 
@@ -37,8 +37,9 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: main
           sparse-checkout: |
             public

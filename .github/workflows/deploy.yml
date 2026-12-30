@@ -95,8 +95,9 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: main
           # All but the largest of what no build reads (scripts/bundler/site-paths.mjs), about a third of the bytes.
           sparse-checkout-cone-mode: false
@@ -124,7 +125,7 @@ jobs:
       # draw-image.ts). They are kept by what draws them, so a new version of the renderer starts over.
       - name: Fetch the images already drawn
         if: steps.gate.outputs.deploy == 'true'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/images
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
@@ -137,7 +138,7 @@ jobs:
       - name: See whether kept pages are turned off
         id: off
         if: steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages-off
           key: pages-off-${{ hashFiles('scripts/bundler/kept-pages.ts') }}
@@ -153,7 +154,7 @@ jobs:
       - name: Fetch the pages already drawn
         id: kept
         if: steps.pages.outputs.key != ''
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages
           key: pages-field-hockey-${{ steps.pages.outputs.key }}
@@ -217,7 +218,7 @@ jobs:
 
       - name: Keep the images
         if: steps.images.outputs.keep == 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/images
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
@@ -226,7 +227,7 @@ jobs:
       # by then, since what they draw is judged against them.
       - name: Keep the pages
         if: steps.pages.outputs.key != '' && steps.kept.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages
           key: pages-field-hockey-${{ steps.pages.outputs.key }}

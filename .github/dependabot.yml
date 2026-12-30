@@ -1,0 +1,19 @@
+# One pull request a month that brings the actions the workflows are pinned to up to date, commit and version comment alike.
+#
+# The npm packages are not here. The Cloudflare tooling is pre-release, pinned to versions that go together, and patched
+# (pnpm-workspace.yaml), so a new version is a person's work. Dependabot still warns of their security fixes.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    # A version is a week old before it is proposed: a bad release is usually found and withdrawn by then.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
