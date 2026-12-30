@@ -57,8 +57,6 @@ export interface FestivalEventInfo {
   dataName: string;
   /** The refresh workflow's file name under .github/workflows. */
   workflow: string;
-  /** The refresh commit's message prefix ("data: refresh festival"), which the deploy gate accepts. */
-  commitPrefix: string;
   /**
    * A game's length as the organizer states it, printed on the division pages; null when no source states one.
    * The National Hockey Festival: "The format is 55-minute games". Shooting Star's club packet: "55 minute games
@@ -176,7 +174,6 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     infoLabel: 'USA Field Hockey’s site',
     dataName: 'festival',
     workflow: 'update-data-festival.yml',
-    commitPrefix: 'data: refresh festival',
     statedGameMinutes: 55,
     scheduleGameMinutes: 55,
     tiebreak: 'usafh',
@@ -207,7 +204,6 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     infoLabel: 'Performance Sport Events’ site',
     dataName: 'shootingstar',
     workflow: 'update-data-shootingstar.yml',
-    commitPrefix: 'data: refresh shootingstar',
     statedGameMinutes: 55,
     scheduleGameMinutes: 55,
     tiebreak: 'shootingstar',
@@ -242,7 +238,6 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     infoLabel: 'USA Field Hockey’s site',
     dataName: 'nitq',
     workflow: 'update-data-nitq.yml',
-    commitPrefix: 'data: refresh nitq',
     // Indoor regulations E.b: "two 12.5-minute halves with a 2-minute halftime"; games start every 30 minutes.
     statedGameMinutes: null,
     statedGameWords: 'two 12.5-minute halves',
@@ -279,7 +274,6 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     infoLabel: 'the NFHCA’s site',
     dataName: 'winterescape',
     workflow: 'update-data-winterescape.yml',
-    commitPrefix: 'data: refresh winterescape',
     // The club packet: "55 minute games (2 x 25 min halves) · 5 minute half time · 5 minutes between games".
     statedGameMinutes: 55,
     statedGameWords: null,

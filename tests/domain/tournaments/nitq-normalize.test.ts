@@ -278,10 +278,22 @@ describe('pnpm fetch-nitq', () => {
   });
 
   it('with --official, also reads USA Field Hockey’s lists into their own file', async () => {
-    const { code, official } = await run(['--today', '2026-11-01', '--official']);
+    const { code, official } = await run(['--today', '2026-12-18', '--official']);
     expect(code).toBe(0);
     const lists = NitqOfficialFileSchema.parse(official).lists;
     expect(lists.map((l) => l.age)).toEqual(['U16', 'U19']);
+  });
+
+  it('asks nothing of anyone when there is no site to read', async () => {
+    for (const argv of [['--today', '2026-11-01', '--official'], ['--today', '2026-12-18', '--playing']]) {
+      const { code, asked } = await run(argv);
+      expect([code, asked], argv.join(' ')).toEqual([0, []]);
+    }
+  });
+
+  it('with --playing, reads the sites that play today or played yesterday', async () => {
+    // Brighton and Ithaca play Dec 19 and 20; Ithaca has no hit in this search.
+    for (const today of ['2026-12-19', '2026-12-21']) expect(Object.keys(NitqSeasonFileSchema.parse((await run(['--today', today, '--playing'])).season).sites), today).toEqual(['brighton']);
   });
 
   it('keeps the committed entry of a site that cannot be read, and exits 1', async () => {

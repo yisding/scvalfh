@@ -1,15 +1,11 @@
-# The NFHCA Winter Escape Showcase (Jan 15-17, 2027, Boombah Sports Complex, Sanford, Fla.;
-# /tournaments/winter-escape/2027): refreshes data/field-hockey/winterescape.json while the event is on, and the push
-# deploys the field hockey Worker. TourneyMachine's feed is closed for this event, so `pnpm fetch-festival` reads its
-# pages, five requests in all. The job is update-data-tournament.yml's.
+# The NFHCA Winter Escape Showcase (Jan 15-17, 2027, Sanford, Fla.), every ten minutes while games are on. The job is
+# update-data-tournament.yml's.
 #
-# The cron lines are exactly what `pnpm festival-crons --event winterescape` derives from the slots as first published:
-# six runs after each slot's end and one late each day, in UTC (Florida is on EST), none in hour 13, the NCVA refresh's.
-# A run warns when TourneyMachine has moved a slot: paste the lines it prints here. The reasoning, and what a red run
-# leaves: docs/operations/refreshes.md, "The TourneyMachine events".
+# The lines are what `pnpm festival-crons --event winterescape` derives from the slots, less the NCVA refresh's hour, 13. A
+# run warns when TourneyMachine moves a slot, and prints the lines to paste.
 
 name: update-data-winterescape
-# watch-tournaments.yml knows a run it started for a change by this title: a run's inputs are not in GitHub's list of runs.
+# watch-tournaments.yml knows a run it started by this title: GitHub's list of runs does not give their inputs.
 run-name: update-data-winterescape${{ inputs.change && format(' ({0})', inputs.change) || '' }}
 
 on:
@@ -22,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside Jan 15-17 (Eastern), and read the whole feed even when its version is the committed one'
+        description: 'Read it on any day, and even when TourneyMachine says nothing changed'
         type: boolean
         default: false
       change:
@@ -31,27 +27,13 @@ on:
         default: ''
 
 permissions:
-  contents: write
-  # update-data-tournament.yml starts deploy.yml.
-  actions: write
-
-# Its own group, not the other refreshes' `update-data`: GitHub keeps one pending run a group, and that one is busy in
-# the event's hours. One Winter Escape refresh at a time, never cancelled.
-concurrency:
-  group: update-data-winterescape
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
 
 jobs:
   refresh:
     uses: ./.github/workflows/update-data-tournament.yml
     with:
       event: winterescape
-      label: Winter Escape
-      tournament_id: h202612141629277157413823fd9174a
-      first_day: '2027-01-15'
-      last_day: '2027-01-17'
-      test_files: tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts tests/data/winterescape-file.test.ts
-      # What the pages say of the event: five games a team in the Open division, the 7v7 placement games, the names they
-      # print.
-      copy_test: tests/site/features/tournaments/winterescape-pages.test.ts
-      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      fetch: fetch-festival --event winterescape ${{ inputs.force && '--force' || '--playing' }}
+      copy_tests: tests/site/features/tournaments/winterescape-copy.test.ts

@@ -9,6 +9,7 @@
  *                                             TourneyMachine's HTML pages: its JSON feed is closed
  *                                             (src/ingest/sources/tourneymachine/pages-event.ts, DATA-SOURCES §1.16d, §1.16i).
  *                                             The NITQ's sites are read by scripts/refresh/fetch-nitq.ts (DESIGN §49.8).
+ *   pnpm fetch-festival --playing             the same, on the event's days alone (the scheduled runs)
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -59,13 +60,15 @@ import {
 } from '../../src/ingest/sources/tourneymachine/requests';
 import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
 import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
+import { isOn } from './tournament-versions';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--event festival|shootingstar|winterescape] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar|winterescape] [--playing] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
   event: FestivalEventInfo;
   out: string;
+  playing: boolean;
   force: boolean;
   dryRun: boolean;
   fetchedAt: string | null;
@@ -77,6 +80,7 @@ interface Args {
 const FLAGS: FlagTable<Args> = {
   '--event': { to: 'event', read: asEvent },
   '--out': { to: 'out', read: asPath },
+  '--playing': { to: 'playing', is: true },
   '--force': { to: 'force', is: true },
   '--dry-run': { to: 'dryRun', is: true },
   '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
@@ -91,7 +95,7 @@ function asEvent(id: string): FestivalEventInfo {
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const defaults: Args = { event: festivalEvent('festival'), out: '', force: false, dryRun: false, fetchedAt: null, capture: null, help: false };
+  const defaults: Args = { event: festivalEvent('festival'), out: '', playing: false, force: false, dryRun: false, fetchedAt: null, capture: null, help: false };
   const args = readFlags(argv, defaults, FLAGS, USAGE);
   if (!args.out) args.out = path.resolve(import.meta.dirname, '..', '..', 'data', 'field-hockey', `${args.event.dataName}.json`);
   return args;
@@ -130,6 +134,12 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   }
   const capture = prepareCapture(args);
   const previous = readPrevious(args.out);
+  const fetchedAt = args.fetchedAt ?? new Date().toISOString();
+  if (args.playing && previous !== null && !isOn(previous.tournament, Date.parse(fetchedAt))) {
+    const { startDate, endDate } = previous.tournament;
+    console.log(`fetch-festival: not being played (${startDate} to ${endDate}); nothing fetched, nothing written`);
+    return 0;
+  }
   // HttpClient returns no headers; the feed's Last-Modified is read on the way through.
   const lastModified = new Map<string, string | null>();
   const http = new HttpClient({
@@ -168,7 +178,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     const file = normalizeFestivalPages(
       { tournamentId: id, tournamentHtml, divisionHtml },
       {
-        fetchedAt: args.fetchedAt ?? new Date().toISOString(),
+        fetchedAt,
         sourceVersion: version,
         infoUrl: args.event.infoUrl,
         venue,
@@ -203,7 +213,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     );
   }
   const file = normalizeFestival(JSON.parse(feed.body) as unknown, {
-    fetchedAt: args.fetchedAt ?? new Date().toISOString(),
+    fetchedAt,
     sourceVersion: current ? version : (cachedCopyVersion(made) ?? previous?.sourceVersion ?? 'unverified'),
     infoUrl: args.event.infoUrl,
     skipDivisions: args.event.skipDivisions,

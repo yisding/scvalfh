@@ -16,53 +16,27 @@ results could not be read, the tests refuse them with everything else put back, 
 The issue has the failing lines. Correct the data or the test, then start the workflow by hand; the run that commits them
 closes it.
 
-## The festival refresh
+## A tournament's refresh
 
-`.github/workflows/update-data-festival.yml` keeps `/tournaments/festival/2026` (the 2026 National Hockey Festival, Nov 26-28, Naples,
-Fla.) current while games are on: `pnpm fetch-festival` reads TourneyMachine into `data/field-hockey/festival.json`,
-`tests/data/festival-file.test.ts`, `tests/ingest/sources/tourneymachine/` and `tests/store/tournaments/festival-clubs.test.ts` run on it, and the
-file is committed (`data: refresh festival <day> · <finals> of <games> games final`) only when its content changed.
-Games start on the hour and last 55 minutes, so it runs every 10 minutes from 12 to 62 minutes after each slot ends
-(:07, :17, :27, :37, :47 and :57 past the next hour, UTC crons; each run stops after a ~30-byte version check when
-nothing changed upstream) and once more 2 h 15 min after each day's last slot. The crons are derived from the
-festival's slots: `pnpm festival-crons` prints them for the committed file (`src/domain/tournaments/event-crons.ts`).
-`tests/operations/workflows/` holds the workflow's lines to the derivation over a frozen copy of the slots as first
-published (`tests/fixtures/festival/slots-2026.json`), so a slot TourneyMachine moves never fails the suite (which
-also gates field hockey's Saturday refresh, ci and the deploy); instead the job's "Schedule drift check" step warns
-on the run, with the lines to paste, when the fetched file's crons differ from the workflow's.
+What it does, when, and what a failure leaves: [the TourneyMachine events](refreshes.md#the-tourneymachine-events) and
+[the indoor qualifiers](refreshes.md#the-indoor-qualifiers-nitq).
 
-Each run first checks, with nothing checked out, that the Eastern date is Nov 26-28 and that TourneyMachine's
-~30-byte version stamp differs from the committed file's `sourceVersion`; when they are equal the refresh job is
-skipped, so a quiet run costs one tiny request. Any error in that check refreshes anyway. The job has its own
-concurrency group, `update-data-festival`, so it never waits behind the other refreshes. A manual **Run workflow**
-with `force` runs outside the dates and reads the whole feed whatever its version. Schedules run only from the
-default branch.
+| Workflow | Event | Its file, in `data/field-hockey/` |
+| --- | --- | --- |
+| update-data-festival | National Hockey Festival, Nov 26-28, 2026 | `festival.json` |
+| update-data-shootingstar | Shooting Star Thanksgiving, Nov 27-29, 2026 | `shootingstar.json` |
+| update-data-winterescape | NFHCA Winter Escape Showcase, Jan 15-17, 2027 | `winterescape.json` |
+| update-data-nitq | the indoor qualifiers, Dec 12, 2026 to Jan 18, 2027 | `nitq.json`, `nitq-qualified.json` |
 
+**Run workflow** starts one by hand, which reads the event only while it is played. `force` reads it on any day, and when
+TourneyMachine says nothing changed. The qualifiers' run reads every site near its days and USA Field Hockey's lists, or with
+`daily` off the sites being played; its `force` does not reach past those days.
 
-## The Shooting Star refresh
+**Red** at "Fail when not everything could be read" means the fetch gave up on something: the event, or one of the qualifiers'
+sites. What it did read is on the site, and the next run tries again. Red at the tests means nothing was pushed.
 
-`.github/workflows/update-data-shootingstar.yml` does the same for `/tournaments/shootingstar/2026` (Shooting Star Thanksgiving 2026,
-Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootingstar` writes
-`data/field-hockey/shootingstar.json`, the festival's tests plus `tests/data/shootingstar-file.test.ts` run on it, and it
-commits `data: refresh shootingstar <day> · <finals> of <games> games final` only on a content change, in its own
-concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
-(`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
-
-`.github/workflows/update-data-nitq.yml` keeps `/tournaments/nitq/2026-27` and its sites current through the qualifier season (DESIGN §49.8):
-`pnpm fetch-nitq` reads each site playing within a fortnight from TourneyMachine's HTML pages, since the JSON feed is
-closed for these tournaments (DATA-SOURCES §1.16d), into its entry in `data/field-hockey/nitq.json`, finding a site new
-to the file in TourneyMachine's search; `--official` also reads USA Field Hockey's qualified-teams page into
-`data/field-hockey/nitq-qualified.json` (DATA-SOURCES §1.16j). It runs every 10 minutes through each game day, reading only when a
-playing site's version stamp moved, and daily through December and January to find newly posted sites and lists.
-`tests/data/nitq-file.test.ts` runs on what it read, and it commits `data: refresh nitq …` only on a content change.
-
-`.github/workflows/update-data-winterescape.yml` does the same for `/tournaments/winter-escape/2027` (the NFHCA Winter Escape Showcase,
-Jan 15-17, 2027, Sanford, Fla.): `pnpm fetch-festival --event winterescape` reads TourneyMachine's HTML pages (the
-tournament page and the four divisions shown; the showcase divisions are skipped; DATA-SOURCES §1.16i) into
-`data/field-hockey/winterescape.json`; `tests/data/winterescape-file.test.ts` runs on it, and it commits `data: refresh
-winterescape …` only on a content change. Its crons are `pnpm festival-crons --event winterescape` over the slots as
-first published (`tests/fixtures/winterescape/slots-2027.json`): every 10 minutes from the first game's end to about an
-hour after the day's last (DESIGN §54.5).
+**A warning that TourneyMachine moved a slot** comes with the workflow's new schedule. Paste it into the workflow and into
+`workers/refresh-timer/schedule.ts`, and deploy [the timer](#the-refresh-timer) again.
 
 ## The refresh timer
 
