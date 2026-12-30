@@ -122,8 +122,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     // What a step runs: its block, or its one-line `run:`, without comments.
     const command = (name: string) => uncommented(runBlock(stepBody(yml, name)) || (/^\s*run: (.+)$/m.exec(stepBody(yml, name))?.[1] ?? ''));
     const ghSteps = steps.filter((name) => /(^|[\s;(|&])gh /m.test(command(name)) || /ncva-refresh-issue\.sh/.test(command(name)));
-    expect(ghSteps).toEqual(['NCVA refresh issue']);
-    for (const name of ghSteps) expect(stepBody(yml, name), name).toContain('GH_REPO: ${{ github.repository }}');
+    expect(ghSteps).toEqual(['Start the deploy', 'NCVA refresh issue']);
+    // The deploy's start finds it in the checkout it has just pushed from.
+    expect(stepBody(yml, 'NCVA refresh issue')).toContain('GH_REPO: ${{ github.repository }}');
   });
 
   it('runs only on the default branch: a scheduled run, or a manual run there; the refresh job only inside the window', () => {
@@ -145,12 +146,12 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   it('holds the least permissions it needs, and needs no secret but the default token', () => {
-    expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
+    expect(code).toMatch(/^permissions:\n {2}contents: write\n {2}actions: write\n {2}issues: write\n\n/m);
     // The window job reads the clock and needs no token; no other job or step widens the workflow's.
     expect([...yml.matchAll(/^\s*permissions:.*$/gm)].map((m) => m[0].trim())).toEqual(['permissions:', 'permissions: {}']);
     expect(yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions: \{\}$/m);
     expect(code).not.toMatch(/\bsecrets\./);
-    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
+    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token', 'github.token']);
   });
 
   it('refreshes, commits, pushes, then summarises, files the issue and gives its verdict, and is red only when nobody would hear of it', () => {
@@ -163,9 +164,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     for (const s of ['Commit the data that changed', 'Push']) expect(stepBody(yml, s), s).toContain("if: steps.refresh.outputs.commit == 'true'");
     for (const s of ['Summary']) expect(stepBody(yml, s), s).toMatch(/^\s+if: always\(\)$/m);
     for (const s of ['NCVA refresh issue', 'Fail the run if the refresh did not finish']) expect(stepBody(yml, s), s).toContain("if: always() && steps.refresh.outcome != 'skipped'");
-    // Only the issue may fail quietly; the last step says so when it did.
-    expect([...code.matchAll(/continue-on-error: true/g)]).toHaveLength(1);
-    expect(stepBody(yml, 'NCVA refresh issue')).toMatch(/^\s+continue-on-error: true$/m);
+    // Only the deploy's start and the issue may fail quietly; the last step says so when the issue did.
+    expect(steps.filter((s) => /^\s+continue-on-error: true$/m.test(stepBody(code, s)))).toEqual(['Start the deploy', 'NCVA refresh issue']);
     const final = (env: Record<string, string>) => {
       const r = runShell(runBlock(stepBody(yml, 'Fail the run if the refresh did not finish')), { env: { STATE: 'unchanged', COMMIT: 'skipped', ISSUE: 'success', ...env } });
       return { status: r.status, out: r.stdout };

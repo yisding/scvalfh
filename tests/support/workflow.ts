@@ -18,6 +18,13 @@ export const readWorkflow = (file: string): string => readFileSync(path.join(WOR
 /** Every workflow but the ones named: what a rule about "every other workflow" loops over. */
 export const otherWorkflows = (...except: string[]): string[] => readdirSync(WORKFLOWS).filter((f) => f.endsWith('.yml') && !except.includes(f));
 
+/** A workflow's jobs, each its own text. */
+export const jobsOf = (file: string): string[] =>
+  readWorkflow(file)
+    .split(/^jobs:$/m)[1]!
+    .split(/^ {2}(?=[\w-]+:$)/m)
+    .slice(1);
+
 /** A local action's text, by folder name (`setup`). */
 export const readAction = (name: string): string => readFileSync(path.join(ACTIONS, name, 'action.yml'), 'utf8');
 export const localActions = (): string[] => readdirSync(ACTIONS);

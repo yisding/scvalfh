@@ -1,7 +1,7 @@
 # The scheduled refreshes
 
 Each refresh is a GitHub workflow that reads a public source, tests what it wrote, and commits the files whose content
-changed. The commit is the deploy: when the refresh ends, `deploy.yml` rebuilds the site whose
+changed. The commit is the deploy: once it is pushed, the refresh starts `deploy.yml`, which rebuilds the site whose
 `data/<sport>/` it touched ([deployment](../deployment.md#how-the-sites-deploy)). `ci` is apart from all of this: it
 gates what a person changes, and never runs on a refresh's push.
 
@@ -37,9 +37,9 @@ refreshes (the festival's, Shooting Star's, the Winter Escape's and the NITQ's) 
   conflict unless a person commits the same file by hand.
 - **The push has no `[skip ci]`.** `deploy.yml` compares commits, whatever their message.
 - **A push made with a workflow's token starts no other workflow.** `ci` does not run on it, so the job's own gate is all
-  that stands between the file and the site. `deploy.yml` follows the end of each run instead. A tournament's refresh does
-  not wait for its end: it starts the deploy itself once it has pushed, and only then checks the pages' copy and the cron
-  lines, which can only warn.
+  that stands between the file and the site. The one start GitHub allows such a token is one asked for by name, so the step
+  after each push starts `deploy.yml`. What can only warn, such as a check of the pages' copy, comes after that. A start
+  that fails is a warning: the next deploy, or the daily one, makes it up.
 - **Inputs reach a script through `env`**, never interpolated into it.
 
 ### The hours, and who waits for whom

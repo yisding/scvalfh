@@ -20,6 +20,8 @@ on:
 # What the called job may do: it can be given no more than this (a called workflow's token is its caller's).
 permissions:
   contents: write
+  # update-data-sport.yml starts deploy.yml.
+  actions: write
   # One issue per file group a run held back (update-data-sport.yml "Held-back issues").
   issues: write
 

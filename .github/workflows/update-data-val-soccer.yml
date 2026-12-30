@@ -22,6 +22,8 @@ on:
 
 permissions:
   contents: write
+  # Starts deploy.yml.
+  actions: write
   # One issue per file group a run held back (see "Held-back issues").
   issues: write
 
@@ -165,6 +167,13 @@ jobs:
           set -euo pipefail
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Start the deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
