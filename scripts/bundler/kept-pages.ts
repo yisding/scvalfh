@@ -99,8 +99,8 @@ export function resultsOf(root: string): Record<string, string> {
 
 /**
  * What two builds must share for one to take the other's pages: the build ID; the files in public/ and the season's
- * (build-id.ts SEASON), which are not in it, or not whole; the day, Pacific, that they are built on, since a game page says when it was updated on the day of its game; and what one
- * event's file says on another's pages.
+ * (build-id.ts SEASON), which are not in it, or not whole; the day, Pacific, that they are built on, since a game page says
+ * when it was updated on the day of its game; and what one event's file says on another's pages.
  */
 export function keptPagesKey(root: string, buildId: string, builtAt: string): string {
   const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();

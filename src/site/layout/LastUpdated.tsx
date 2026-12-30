@@ -10,7 +10,7 @@ import { isStale } from './stale';
  * The freshness stamp's two forms that are in the page itself (DESIGN §33). The others, "Updated 3:42 PM" beside the
  * scores and the footer's, come after it: UpdatedTime.tsx. Formatted server-side in America/Los_Angeles.
  *
- *  - `dateline`: "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx).
+ *  - `dateline`: "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx; /freshman, whose games are read apart).
  *  - `strip`: the alarm. Past 36 hours, while some league is still playing, SiteHeader renders a
  *    bordered notice under the band that says what the reader loses ("so newer scores may be
  *    missing") with the way to the explanation and to the corrections thread. Otherwise it renders
