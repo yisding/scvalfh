@@ -128,6 +128,9 @@ file.
 | `soccer (workers)` and the like | each site's Worker, as it ships: built; every page read for its route, weight and copy; then served in workerd and held to the response contract and axe |
 | `field-hockey (next)`, `field-hockey (node)` | the same for the two other ways to host the app: `next start`, and vinext's Node server |
 
+`.github/workflows/codeql.yml` is apart from it: GitHub's security analysis, on a pull request that changes code and of
+`main` once a week.
+
 The steps of a site are `scripts/checks/site.sh`'s, so each can be run alone on your machine. On a pull request axe checks
 half the pairs of theme and width; on `main`, all of them. A site's deploy is not CI's job
 ([deployment.md](deployment.md)).
