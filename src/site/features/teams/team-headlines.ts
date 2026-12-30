@@ -1,6 +1,7 @@
 /** The one-line headlines of a team's shared link: the place and the games its OG card prints (team-og-card.tsx). */
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { gameWhen } from '../../words/game-when';
+import { getLastLeagueResultDate } from '../../../store/season/games';
 import { shortDate } from '../../../core/dates';
 import { ordinal } from '../../../core/words';
 import { getLeague } from '../../../catalog/leagues/leagues';
@@ -27,6 +28,16 @@ export function placeHeadline(view: TeamPageView): string {
   const { standing, hasResults } = view;
   if (!standing || !hasResults) return missingResults(view);
   return `${ordinal(standing.computed.place)} ${placeSub(view)}${standing.tiebreak.shared ? ' (tied)' : ''}`;
+}
+
+/**
+ * The day of the last result a team's card counts: its own last final, or its division's last league result where that is
+ * later, since the place in the table moves with the others' games. Null before either.
+ */
+export function resultsThrough(view: TeamPageView): string | null {
+  const own = [...view.leagueLog, ...view.nonLeagueLog].filter((g) => g.status === 'final' && g.dateKey <= view.today).map((g) => g.dateKey);
+  const division = getLastLeagueResultDate({ division: view.team.division });
+  return [...own, ...(division ? [division] : [])].sort().at(-1) ?? null;
 }
 
 /**

@@ -4,12 +4,11 @@ import { getLeague } from '../../../catalog/leagues/leagues';
 import { orderValueShort } from '../../../domain/standings/order';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_WORDMARK } from '../../metadata/site';
-import { getFetchedAt } from '../../../store/season/snapshot';
 import { getLastLeagueResultDate } from '../../../store/season/games';
 import { getLeagueSummary } from '../../../store/season/leagues';
 import { getStandings } from '../../../store/season/standings';
 import { getTeams } from '../../../store/season/teams';
-import { formatStamp, shortDate } from '../../../core/dates';
+import { shortDate } from '../../../core/dates';
 import { placeMark } from '../../words/place-words';
 import { recordString } from '../../../domain/games/record-words';
 
@@ -57,7 +56,8 @@ function rowTracks(divisions: number) {
  * The league standings card, shared by `/standings/<league>` and
  * `/schedule/<league>`: `<SHORT> standings · through <date>`, then each division's top 4 with PTS
  * and W-L-T (a single-division league: one column, top 6; three or more divisions: each name over
- * its PTS and W-L-T, see `rowTracks`), or `No league results yet`.
+ * its PTS and W-L-T, see `rowTracks`), or `No league results yet`. The title's date is the only one: when the scores
+ * were last read would make a new image of every league at every refresh.
  *
  * TEXT ONLY, like every card on this site: no logo file, no school colors and no third-party image
  * request (DESIGN §12.4). A shared place prints as `T3`, the US sports-page mark the tables use:
@@ -208,7 +208,7 @@ export function leagueStandingsCard(leagueId: string): Response | Promise<Respon
         </div>
 
         <div style={{ display: 'flex', fontSize: 20, color: OG.TEXT_3 }}>
-          As of {formatStamp(getFetchedAt())} &middot; league games only &middot; unofficial
+          League games only &middot; unofficial
         </div>
       </div>
     ),
