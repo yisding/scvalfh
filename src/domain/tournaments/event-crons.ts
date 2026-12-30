@@ -1,10 +1,9 @@
 /**
  * The National Hockey Festival refresh's schedule (.github/workflows/update-data-festival.yml), derived from the game
  * slots of data/field-hockey/festival.json: the cron lines that workflow must carry.
- * tests/operations/workflows/update-data-tournament.test.ts holds the workflow's crons to `festivalCrons` over a frozen
+ * tests/operations/workflows/tournament-refreshes.test.ts holds the workflow's crons to `festivalCrons` over a frozen
  * copy of the slots as first published (tests/fixtures/festival/slots-2026.json), never the live file, so a moved slot
- * fails no gate; the refresh job's "Schedule drift check" step compares `pnpm festival-crons` with the workflow and
- * warns, and its lines are the ones to paste.
+ * fails no gate; the refresh compares the two itself (`pnpm festival-crons --check`) and warns, with the lines to paste.
  *
  * The rule: every game lasts 55 minutes (FESTIVAL_GAME_MINUTES), so a slot starting on the hour ends at :55. Six runs
  * follow each slot's end, FESTIVAL_REFRESH_OFFSETS minutes after it: :07, :17, :27, :37, :47 and :57 past the next hour

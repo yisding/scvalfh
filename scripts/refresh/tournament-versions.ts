@@ -25,8 +25,8 @@ export function committedTournaments(text: string): PlayedTournament[] {
 
 const day = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(ms);
 
-/** Whether a tournament plays today or played yesterday, Eastern: the workflows' own rule (their "Upstream change check"). */
-export const isOn = ({ startDate, endDate }: PlayedTournament, now: number): boolean =>
+/** Whether a tournament plays today or played yesterday, Eastern: when the watch looks at it, and `--playing` reads it. */
+export const isOn = ({ startDate, endDate }: Pick<PlayedTournament, 'startDate' | 'endDate'>, now: number): boolean =>
   startDate <= day(now) && endDate >= day(now - 24 * 60 * 60_000);
 
 export const lastUpdatedUrl = (id: string): string =>

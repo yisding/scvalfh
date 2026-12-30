@@ -81,10 +81,10 @@ Cloudflare (403, "you have been blocked", 2026-12-29), and answers the same ones
 whether a run has been created on `main` since, and starts one if not, as the **Run workflow** button would. GitHub's own
 schedule stays on: it goes first when it works, and is what is left if the timer stops.
 
-- **It decides nothing else.** The workflow's window check, its change check, its tests and its concurrency group are the
+- **It decides nothing else.** What the workflow reads, its tests and its concurrency group are the
   same whoever starts it, so a game-day run too many costs a few small requests. A second daily run of the NITQ reads
   every site and USA Field Hockey's lists again, and one of the NCVA league the whole league. In a later year it starts
-  runs that stop at the window, and a watch that finds no tournament playing.
+  runs that find nothing being played, and a watch that finds the same.
 - **A start that fails is tried again**, a dropped line's at the next two looks, the watch's at the next tick, a change's a
   minute later, unless a run has appeared by then.
 - **The NITQ's game-day runs** are started with `daily` off, so they read a site only when its version moved. A manual
@@ -151,8 +151,16 @@ issue per official schedule revised upstream and per league frozen twice running
 
 ## The TourneyMachine events
 
-The festival, Shooting Star Thanksgiving and the Winter Escape share one job, update-data-tournament.yml; each caller
-holds its crons, its days and its tournament id.
+The festival, Shooting Star Thanksgiving, the Winter Escape and the [indoor qualifiers](#the-indoor-qualifiers-nitq) share one
+job, update-data-tournament.yml. An event's own workflow says when it runs and what reads it.
+
+| Step | What it does |
+| --- | --- |
+| Fetch the event | `fetch-festival` or `fetch-nitq`, with `--playing`: it asks nothing of anyone unless the event plays today or played yesterday, Eastern |
+| Commit | scripts/refresh/commit-tournament.ts. With nothing new the run ends here, some 40 seconds after it started |
+| Test what was committed | the event's own file test, and those of what the events share. A failure pushes nothing |
+| Push, Start the deploy | as [every refresh](#what-every-refresh-does) |
+| Two warnings | a page whose words no longer fit the event (tests/site/, the caller's `copy_tests`), and a schedule that no longer follows the games |
 
 **The crons** are derived, not chosen: `pnpm festival-crons --event <event>` (src/domain/tournaments/event-crons.ts).
 Games start on the hour and last 55 minutes. Six runs follow each slot's end, 12 to 62 minutes after it (:07 to :57), and
@@ -162,17 +170,15 @@ later ones the rest. Every run reads the whole feed, so a late score is caught b
 cron fires on either day field when both are restricted.
 
 The lines are the derivation over the slots as first published, frozen in tests/fixtures/\<event\>/slots-\<year\>.json, and
-update-data-tournament.test.ts holds them to that copy, never to the live file: the suite also gates other refreshes and
-`ci`, and a slot TourneyMachine moves must fail none of them. When one moves, the "Schedule drift check" step leaves a
-warning on the run with the lines to paste.
+tournament-refreshes.test.ts holds them to that copy, never to the live file: the suite also gates other refreshes and
+`ci`, and a slot TourneyMachine moves must fail none of them. When one moves, the refresh warns, and prints the lines to
+paste (`pnpm festival-crons --event <event> --check`).
 
-**The load.** The job looks before it checks anything out. Inside the event's Eastern dates it asks TourneyMachine for a version
-stamp of some 30 bytes (`TournamentResultsLastUpdated`, which its own web app polls), and compares it with the committed
-file's `sourceVersion`. Equal, and the rest of its steps are skipped: no install, no download, no commit. So the source sees about 36
+**The load.** The fetch first asks TourneyMachine for a version stamp of some 30 bytes (`TournamentResultsLastUpdated`, which
+its own web app polls), and reads nothing more when it is the committed file's `sourceVersion`. So the source sees about 36
 tiny requests an hour for a tournament being played, six of them these runs' and thirty the timer's, and the whole feed
-only when its stamp has moved. When the check itself fails the refresh runs: a
-missed score costs more than one read. The fetch script checks again against its checkout, which is what a manual run
-relies on. The dates carry the year the crons cannot, so the lines do nothing in a later year. `force` skips both.
+only when its stamp has moved. The event's days carry the year the crons cannot, so the lines do nothing in a later year.
+`force` reads the event on any day, whatever its stamp.
 
 **The Winter Escape** has no JSON feed (it answers a redirect to an error page, as the NITQ's do), so its job reads the
 tournament's HTML pages, one a division. The showcase divisions are not read (live-events.ts `skipDivisions`).
@@ -183,8 +189,9 @@ Fourteen sites from Dec 12 to Jan 18, each a TourneyMachine tournament of its ow
 is played. So the crons are not derived from slots. They run every ten minutes on the host table's game days, from 9:09 AM
 to 8:59 PM Eastern, and once a day at 6:17 AM. The daily run reads every site in its window whatever its version, finds a
 newly posted one in TourneyMachine's search, and reads USA Field Hockey's "NIT Qualified Teams" page. A site's window is
-from 14 days before its first day to the day after its last (src/domain/tournaments/nitq-season.ts `nitqSiteActive`). On a
-game day the change check looks only at the sites playing that day or the day before.
+from 14 days before its first day to the day after its last (src/domain/tournaments/nitq-season.ts `nitqSiteActive`). With no
+site in its window the run reads nothing. On a game day the runs ask only after the sites playing that day or the day
+before.
 
 A site that cannot be read keeps its committed entry. The others are committed first, and the job then ends red, so the
 run says which.

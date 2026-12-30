@@ -1,6 +1,6 @@
 /**
  * src/domain/tournaments/event-crons.ts: the festival refresh's cron lines from the game slots (spec §5). Slots built
- * in memory, so these hold the rule itself; tests/operations/workflows/update-data-tournament.test.ts holds the
+ * in memory, so these hold the rule itself; tests/operations/workflows/tournament-refreshes.test.ts holds the
  * workflow to the lines for the festival's slots as first published (tests/fixtures/festival/slots-2026.json, frozen).
  */
 
@@ -15,7 +15,8 @@ import {
   festivalRuns,
   shortRefreshWindows,
 } from '../../../src/domain/tournaments/event-crons';
-import { main } from '../../../scripts/refresh/festival-crons';
+import { main, runsOn } from '../../../scripts/refresh/festival-crons';
+import { readWorkflow } from '../../support/workflow';
 
 /** Games on the hour from `first` to `last` (Eastern, EST: UTC-5) on `day`, one per slot. */
 function day(date: string, first: number, last: number) {
@@ -178,27 +179,40 @@ describe('shortRefreshWindows: when the 10-minute refreshes run (the only time a
 });
 
 describe('pnpm festival-crons', () => {
-  it('prints the committed file’s lines as YAML, and refuses an argument', () => {
+  /** The exit code, and what it printed. */
+  function run(...argv: string[]) {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
-      expect(main([])).toBe(0);
-      expect(main(['--bogus'])).toBe(1);
-      const lines = log.mock.calls.map((c) => String(c[0]));
-      expect(lines.length).toBeGreaterThan(0);
-      for (const line of lines) expect(line).toMatch(/^ {4}- cron: '[\d,-]+ [\d,-]+ \d{1,2} \d{1,2} \*'$/);
-      expect(error).toHaveBeenCalledWith('Usage: pnpm festival-crons [--event festival|shootingstar|winterescape]');
-      // Shooting Star Thanksgiving's lines (DESIGN §37), from its own file.
-      log.mockClear();
-      expect(main(['--event', 'shootingstar'])).toBe(0);
-      const star = log.mock.calls.map((c) => String(c[0]));
-      expect(star.length).toBeGreaterThan(0);
-      for (const line of star) expect(line).toMatch(/^ {4}- cron: '[\d,-]+ [\d,-]+ \d{1,2} \d{1,2} \*'$/);
-      expect(star).not.toEqual(lines);
-      expect(main(['--event', 'nope'])).toBe(1);
+      return { code: main(argv), printed: log.mock.calls.map((c) => String(c[0])).join('\n') };
     } finally {
       log.mockRestore();
-      error.mockRestore();
     }
+  }
+
+  it('prints the committed file’s lines as YAML, an event at a time', () => {
+    const [festival, star] = [run(), run('--event', 'shootingstar')];
+    for (const { code, printed } of [festival, star]) {
+      expect(code).toBe(0);
+      expect(printed).toMatch(/^( {4}- cron: '[\d,-]+ [\d,-]+ \d{1,2} \d{1,2} \*'\n)+$/);
+    }
+    expect(star.printed).not.toBe(festival.printed);
+    expect(() => run('--bogus')).toThrow('Usage: pnpm festival-crons');
+    expect(() => run('--event', 'nitq')).toThrow('unknown event nitq');
+  });
+
+  it('knows a schedule that lacks a line, or has one too many', () => {
+    const line = (cron: string) => `    - cron: '${cron}'\n`;
+    const [one, two] = [line('7 17 26 11 *'), line('10 5 27 11 *')];
+    const workflow = `on:\n  schedule:\n${one}${two}  workflow_dispatch:\n`;
+    expect([one + two, one, two, one + two + two].map((lines) => runsOn(workflow, lines))).toEqual([true, false, false, false]);
+  });
+
+  it('with --check, fails on a schedule that no longer follows the games, and prints the lines to paste', () => {
+    // Whichever it is today: a slot TourneyMachine moves must not fail this suite.
+    const lines = run().printed;
+    const follows = runsOn(readWorkflow('update-data-festival.yml'), lines);
+    const checked = run('--check');
+    expect(checked.code).toBe(follows ? 0 : 1);
+    expect(checked.printed.includes(lines)).toBe(!follows);
   });
 });
