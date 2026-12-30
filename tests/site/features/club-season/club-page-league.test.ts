@@ -312,12 +312,12 @@ describe('the club pages with their league teams in the volleyball build', () =>
   });
 
   it('gives a team’s next day of play from the days its own page lists, on or after the build’s day', () => {
-    // The archived 2025-26 season has no day to come at the build's instant; the view takes the day as an argument.
+    // The view takes the day as an argument. A code is a team's in every season, so a page is its season's and its slug's.
     let some = 0;
     let onTheDay = 0;
     for (const slug of ['mountain-view-volleyball-club', 'red-rock-volleyball', 'vision-volleyball-club']) {
       const r = rawTeams(slug);
-      const pages = new Map(r.map((x) => [x.slug, buildTeamView(slug, x.season, x.slug, 'x')!]));
+      const pages = new Map(r.map((x) => [`${x.season}/${x.slug}`, buildTeamView(slug, x.season, x.slug, 'x')!]));
       const allDays = [...new Set([...pages.values()].flatMap((p) => p.events.flatMap((e) => e.days.map((d) => d.day))))].sort();
       // A day some team plays on (so `>` and `>=` differ), one before every day, one after.
       const probes = [allDays[Math.floor(allDays.length / 2)], allDays[0], '2025-01-01', '2027-01-01'];
@@ -326,15 +326,15 @@ describe('the club pages with their league teams in the volleyball build', () =>
         for (const s of view.seasons) {
           for (const ag of s.ageGroups) {
             for (const t of ag.teams) {
-              const days = pages.get(t.key)!.events.flatMap((e) => e.days.map((d) => d.day)).filter((d) => d >= day).sort();
+              const days = pages.get(`${s.heading.slice(0, 7)}/${t.key}`)!.events.flatMap((e) => e.days.map((d) => d.day)).filter((d) => d >= day).sort();
               const want = days.length === 0 ? null : days[0];
-              if (want === null) expect(t.next, `${slug} ${t.key} ${day}`).toBeNull();
+              if (want === null) expect(t.next, `${slug} ${s.heading} ${t.key} ${day}`).toBeNull();
               else {
                 some += 1;
                 if (want === day) onTheDay += 1;
                 const [y, m, d] = want.split('-').map(Number);
                 const words = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-                expect(t.next, `${slug} ${t.key} ${day}`).toBe(`Next day of play: ${words}`);
+                expect(t.next, `${slug} ${s.heading} ${t.key} ${day}`).toBe(`Next day of play: ${words}`);
               }
             }
           }
@@ -343,8 +343,12 @@ describe('the club pages with their league teams in the volleyball build', () =>
     }
     expect(some).toBeGreaterThan(0);
     expect(onTheDay).toBeGreaterThan(0);
-    // At the build's instant the season is over: no page says a day is to come.
-    for (const c of clubs) expect(rules.visibleText(c.html), c.slug).not.toContain('Next day of play');
+    // At the build's instant a page says a day is to come where the view has one, which is in no archived season.
+    for (const c of clubs) {
+      const coming = (c.view?.seasons ?? []).filter((s) => s.ageGroups.some((ag) => ag.teams.some((t) => t.next !== null))).map((s) => s.heading);
+      expect(rules.visibleText(c.html).includes('Next day of play'), c.slug).toBe(coming.length > 0);
+      expect(coming, c.slug).not.toContain('2025-26 teams');
+    }
   });
 
   it('lists a season’s teams by their page’s title, by name within an age group, age groups oldest first then in the file’s order', () => {
@@ -439,8 +443,11 @@ describe('the club pages with their league teams in the volleyball build', () =>
       const counts = [...text(entry).matchAll(/(\d+) teams? in the NCVA/g)].map((m) => Number(m[1]));
       if (r.length === 0) expect(counts, c.slug).toEqual([]);
       else {
-        expect(counts, c.slug).toEqual([r.length]);
-        expect(text(entry), c.slug).toContain(`${r.length} ${r.length === 1 ? 'team' : 'teams'} in the NCVA ${r[0].teams[0].entry.info.title} ${r[0].season}`);
+        // One line a season, newest first.
+        const seasons = [...new Set(r.map((x) => x.season))].sort().reverse().map((season) => r.filter((x) => x.season === season));
+        expect(counts, c.slug).toEqual(seasons.map((teams) => teams.length));
+        for (const teams of seasons)
+          expect(text(entry), c.slug).toContain(`${teams.length} ${teams.length === 1 ? 'team' : 'teams'} in the NCVA ${teams[0].teams[0].entry.info.title} ${teams[0].season}`);
         checked += 1;
       }
     }
