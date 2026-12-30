@@ -9,6 +9,7 @@ import { foldBySportPlugin } from './scripts/bundler/fold-by-sport';
 import { withKeptPages } from './scripts/bundler/kept-pages';
 import { ownSportDataPlugin } from './scripts/bundler/own-sport-data';
 import { withPlainFiles } from './scripts/bundler/plain-files';
+import { logosInPreview, withoutLogos } from './scripts/bundler/shared-logos';
 import { stripAfterPrerender } from './scripts/bundler/worker-prerender-only';
 
 /**
@@ -96,11 +97,13 @@ export default defineConfig(({ mode }) => {
                * and its resvg, harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker:
                * stripAfterPrerender() swaps it for a stub that throws (scripts/bundler/worker-prerender-only.ts).
                * withPlainFiles() puts the one route polled every minute where the Worker is not asked for it.
+               * withoutLogos() leaves the logos to the one Worker that serves them for every site
+               * (scripts/bundler/shared-logos.ts).
                * withKeptPages() has a build of field hockey take the pages it can from an earlier one, where
                * SCVAL_PAGE_CACHE says that one left them (scripts/bundler/kept-pages.ts).
                */
               cache: {
-                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(staticAssetsAdapter())), {
+                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(withoutLogos(staticAssetsAdapter()))), {
                   folder: sport === 'field-hockey' ? process.env.SCVAL_PAGE_CACHE : undefined,
                   root: import.meta.dirname,
                   builtAt: buildAt,
@@ -122,6 +125,7 @@ export default defineConfig(({ mode }) => {
       }),
       ...(workers
         ? [
+            logosInPreview(import.meta.dirname),
             cloudflare({ viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] } }),
           ]
         : []),
