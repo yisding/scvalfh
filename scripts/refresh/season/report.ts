@@ -19,12 +19,13 @@ import { heldBack } from './hold-back';
 
 type Steps = Readonly<Record<string, { outcome: string; outputs: Readonly<Record<string, string>> } | undefined>>;
 
-/** What a run did with a group. `not read`: this run did not ask, it is out of season, or the source did not answer. */
-export type Fate = 'committed' | 'held back' | 'nothing new' | 'not read' | 'not pushed';
+/** What a run did with a group. `not read`: this run did not ask, or it is out of season. `not all read`: a page failed. */
+export type Fate = 'committed' | 'held back' | 'nothing new' | 'not read' | 'not all read' | 'not pushed';
 
 export function fateOf(group: Group, steps: Steps, { committed, held, inSeason }: { committed: readonly Group[]; held: boolean; inSeason: boolean }): Fate {
   if (held) return 'held back';
   if (committed.includes(group)) return steps.push?.outcome === 'success' ? 'committed' : 'not pushed';
+  if (steps[group]?.outcome === 'failure') return 'not all read';
   return steps[group]?.outcome === 'success' && inSeason ? 'nothing new' : 'not read';
 }
 

@@ -163,7 +163,7 @@ dates until the fetch's league list is rolled, and finds nothing new). Its steps
   again on that tree, for the summary and the issue. If the rebase dropped the run's commit because the branch already
   held the same change, the refresh counts as pushed and the summary and the issue say so (a stored list that then
   changed is a commit of its own, never an amend of the branch's commit);
-- one issue, "Club roster check: volleyball" (`scripts/refresh/roster-check-issue.sh`, after `scripts/refresh/held-back-issues.sh`),
+- one issue, "Club roster check: volleyball" (`scripts/refresh/roster-check-issue.sh`, after `scripts/refresh/season/report.ts`),
   found by its exact title in any state, is opened when a current tie's citation is not backed or a match waits for a tie
   (not for the ties resting on carried rosters, nor for past ties' stored citations), or when the copy was not refreshed,
   committed or pushed; only a run on the default branch writes it (a manual run on another branch reports in its summary

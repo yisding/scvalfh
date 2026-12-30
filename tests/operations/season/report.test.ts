@@ -22,7 +22,7 @@ describe('what became of a group', () => {
     ['committed', STEPS, { ...run, committed: ['rosters'] }],
     ['not pushed', { ...STEPS, push: step('failure') }, { ...run, committed: ['rosters'] }],
     ['nothing new', STEPS, run],
-    ['not read', { ...STEPS, rosters: step('failure') }, run],
+    ['not all read', { ...STEPS, rosters: step('failure') }, run],
     ['not read', { ...STEPS, rosters: step('skipped') }, run],
     ['not read', STEPS, { ...run, inSeason: false }],
   ] as const)('%s', (fate, steps, result) => {
@@ -62,7 +62,7 @@ describe('the report of a run', () => {
       '| --- | --- | --- |',
       '| JV games | success | committed |',
       '| freshman games | success | nothing new |',
-      '| player stats | failure | not read |',
+      '| player stats | failure | not all read |',
       '| rosters | success | held back |',
     ]);
   });

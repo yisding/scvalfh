@@ -481,7 +481,7 @@ its own games and its own row builder:
   `src/domain/levels/level-rows.ts`; Westmoor's three basketball rows of Dec 28-30 on 2026-11-25).
 - **Field hockey and girls volleyball** have no freshman level yet: their 2026 seasons were over when it was added,
   and they get it from the 2027 season. Their freshman season ids are noted beside `freshmanSportSeasonId: null`, and
-  `--level freshman` refuses to run in those builds (and in the VAL's).
+  `--level freshman` reads nothing in those builds (nor in the VAL's).
 
 ```bash
 SCVAL_SPORT=soccer pnpm fetch-jv --level freshman                 # live: 123 MaxPreps freshman feeds → data/soccer/freshman.json

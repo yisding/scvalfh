@@ -215,7 +215,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   const freshman = args.level === 'freshman';
   if (seasonId === null || (freshman && PRIMARY_SOURCE !== 'maxpreps')) {
     console.log(`fetch-jv: this build covers no ${args.level} level (src/catalog/sports/shape.ts freshmanSportSeasonId). Nothing written.`);
-    return 1;
+    return 0;
   }
   // A build whose primary source is the league's own site reads its second level from there (the VAL).
   if (PRIMARY_SOURCE === 'teamsideline') return fetchJvFromTeamsideline(args, fetchedAt);
