@@ -65,7 +65,9 @@ Eight batches of files go up at once, where `cf` alone sends three
 draws everything.
 
 - **Preview images**, nearly half of a build's rendering. `src/site/metadata/draw-image.ts` keeps each under a hash of what
-  is on it, one folder per site. A new version of the renderer starts it afresh.
+  is on it, one folder per site. A new version of the renderer starts it afresh. A card therefore prints the day of the last
+  result on it, never when the scores were read, or a refresh with nothing new would draw and upload one for every team and
+  league. `tests/site/metadata/cards-after-refresh.test.ts` holds every kind of card to that.
 - **Field hockey's pages**, when only a tournament's results changed. A full build leaves its pages behind, and a later one
   with the same build ID, the same season files, the same files in `public/` and the same Pacific day takes them back, all but the ones that can
   show the new results: the changed event's own, the clubs', the tournament lists, the home page and a few more.

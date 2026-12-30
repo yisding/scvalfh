@@ -5,15 +5,14 @@ import { SCORE_UNITS_TITLE } from '../../words/score-words';
 import { capitalized } from '../../words/capitalized';
 import { drawImage } from '../../metadata/draw-image';
 
-import { gameHeadline, officialFixtureHeadline, placeHeadline } from './team-headlines';
+import { gameHeadline, officialFixtureHeadline, placeHeadline, resultsThrough } from './team-headlines';
 import { nextOfficialFixture } from './team-schedule';
 import { buildTeamPageView } from './team-view';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
 import { SITE_NAME } from '../../metadata/site';
-import { getFetchedAt } from '../../../store/season/snapshot';
 import { getTeamSlugs } from '../../../store/season/teams';
 import { EM_DASH, signedGd } from '../../../core/words';
-import { formatStamp } from '../../../core/dates';
+import { shortDate } from '../../../core/dates';
 import { recordString } from '../../../domain/games/record-words';
 import { streakString } from '../../words/form-words';
 
@@ -30,6 +29,9 @@ import { streakString } from '../../words/form-words';
  * showing `0-0-0` — a shared link is the most damaging place to get the never-0-0 rule wrong
  * (DESIGN §5.3). Both game lines come from `gameHeadline`, which is built on `describeGame`, so
  * this image cannot disagree with the page it belongs to.
+ *
+ * Its date is the last result's (`resultsThrough`), never when the scores were read: that would make a new image of
+ * every team at every refresh, to be drawn and uploaded with nothing new on it.
  *
  * Its `alt` (app/teams/[slug]/opengraph-image.tsx) is a static export, so it describes what every card CONTAINS rather
  * than naming one team: a per-team alt would need `generateImageMetadata`, which changes the image URL shape. The
@@ -91,6 +93,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     : upcomingFixture
       ? officialFixtureHeadline(upcomingFixture, team)
       : 'No games left on the published schedule';
+  const through = resultsThrough(view);
 
   return drawImage(
     (
@@ -150,8 +153,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
         {/* Separate facts, set apart by space (DESIGN §33), not a dotted string. */}
         <div style={{ display: 'flex', gap: 32, fontSize: 22, color: OG.TEXT_3 }}>
-          <div style={{ display: 'flex' }}>As of {formatStamp(getFetchedAt())}</div>
-          <div style={{ display: 'flex' }}>League games only</div>
+          {through ? <div style={{ display: 'flex' }}>Results through {shortDate(through)}</div> : null}
+          <div style={{ display: 'flex' }}>League stats only</div>
           <div style={{ display: 'flex' }}>Unofficial</div>
           <div style={{ display: 'flex' }}>{SITE_NAME}</div>
         </div>
