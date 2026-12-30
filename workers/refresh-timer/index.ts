@@ -1,5 +1,6 @@
 /**
- * The refresh timer: a Cloudflare Worker that sees to it that the tournament refreshes run, for two reasons.
+ * The refresh timer: a Cloudflare Worker that sees to it that the tournament refreshes and the NCVA league's run, for two
+ * reasons.
  *
  * - **GitHub drops scheduled runs.** On the qualifiers' game days of December 2026 it started 3, 2 and 29 of the 72 due.
  *   Every ten minutes the timer asks which were due in the last half hour (schedule.ts), and starts one that has not
@@ -17,7 +18,7 @@
  */
 
 import { each, isUnderWay, runsSince, start } from './github';
-import { isLineTick, isPlaying, lastDue, TIMED_REFRESHES, WATCH, type TimedRefresh } from './schedule';
+import { GRACE_MINUTES, isLineTick, isPlaying, lastDue, TIMED_REFRESHES, WATCH, type TimedRefresh } from './schedule';
 
 export interface Env {
   /** A fine-grained GitHub token for this repository alone, with Actions read and write. Set in Cloudflare, never here. */
@@ -29,7 +30,7 @@ export interface Env {
  * missed one.
  */
 async function startDropped({ workflow, crons, inputs, title = '' }: TimedRefresh, tick: number, token: string): Promise<void> {
-  const due = lastDue(crons, tick);
+  const due = lastDue(crons, tick - GRACE_MINUTES * 60_000);
   if (!due) return;
   const at = due.toISOString().slice(0, 16);
   const runs = await runsSince(workflow, due, token).catch((e: unknown) => {
