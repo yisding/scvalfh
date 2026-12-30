@@ -50,8 +50,6 @@ const cloudflare = process.argv.includes('--cloudflare');
 
 const dir = 'dist/server/prerendered-routes';
 const PRERENDER = 'dist/server/vinext-prerender.json';
-/** public/'s folders of WebP tiles: the schools' logos (DESIGN §12.4) and the clubs' (§80), in every sport's build. */
-const TILE_FOLDERS = ['mascots', 'club-logos'];
 if (!fs.existsSync(PRERENDER)) {
   console.error(`assert-vinext-prerender: ${PRERENDER} does not exist; run \`pnpm build:vinext\` (or \`pnpm build:cloudflare\`) first`);
   process.exit(1);
@@ -208,7 +206,8 @@ function checkCloudflare(): void {
   else if (count >= WARN_FROM) console.log(`::warning title=${SPORT_ID} nears the file limit::the Worker ships ${say(count)} (docs/deployment.md, "The file limit")`);
   else console.log(`file limit: ${say(count)}`);
   const ignored = keptOut(assets);
-  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...TILE_FOLDERS, ...PLAIN_FILES.map((p) => p.split('/')[1])].includes(f));
+  const shipped = fs.readdirSync(assets).filter((f) => !ignored.has(f) && !['_headers', '_next', '_vinext', 'maps', ...PLAIN_FILES.map((p) => p.split('/')[1])].includes(f));
+  // The logos are another Worker's (scripts/bundler/shared-logos.ts): here they would only count against this site's files.
   if (shipped.length) fail(`would be served publicly from the top level of ${assets}: ${shipped.join(', ')}`);
   // The routes served as files of their own (scripts/bundler/plain-files.ts), at the top level or in a folder there: each
   // its prerendered body, and nothing beside.
@@ -221,16 +220,6 @@ function checkCloudflare(): void {
   if ([...plain].sort().join() !== [...PLAIN_FILES].sort().join()) fail(`plain files in ${assets}: ${plain.join(', ') || 'none'}, expected ${PLAIN_FILES.join(', ')}`);
   for (const file of PLAIN_FILES) {
     if (plain.includes(file) && !fs.readFileSync(path.join(assets, file)).equals(fs.readFileSync(path.join(dir, `${file}.route`)))) fail(`${file} is not the body the build prerendered`);
-  }
-  // Each is its folder in public/ copied as is: the same .webp tiles, no subfolder, nothing extra.
-  for (const folder of TILE_FOLDERS) {
-    const out = path.join(assets, folder);
-    const tiles = (fs.readdirSync(path.join('public', folder)) as string[]).filter((f) => f.endsWith('.webp')).sort();
-    const shippedTiles = fs.existsSync(out) ? (fs.readdirSync(out) as string[]).sort() : [];
-    const extra = shippedTiles.filter((f) => !tiles.includes(f));
-    const missing = tiles.filter((f) => !shippedTiles.includes(f));
-    if (extra.length) fail(`${out} holds files that are not tiles in public/${folder}: ${extra.slice(0, 5).join(', ')}`);
-    if (missing.length) fail(`${missing.length} tiles are missing from ${out}: ${missing.slice(0, 5).join(', ')}`);
   }
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
   if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();

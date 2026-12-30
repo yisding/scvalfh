@@ -108,7 +108,8 @@ Instagram, whose image addresses expire, so it is kept in `scripts/season/mascot
 Chartwell's and Monterey Bay Academy's, which MaxPreps and si.com have no logo for, are from the schools' own sites:
 Chartwell's athletics roundel, and Monterey Bay Academy's seal, an all-white SVG the override draws on the site's
 navy (`#003349`, its `background`).
-The files are committed, not refreshed by the cron. Run `pnpm fetch-mascots` when a team joins a
+The files are committed, not refreshed by the cron. One Worker serves them for every site, and merging a change uploads
+them ([deployment.md](deployment.md#the-logos)). Run `pnpm fetch-mascots` when a team joins a
 registry (`tests/catalog/schools/mascots.test.ts` fails until its tiles exist, for every sport's registry) or a school
 changes its logo:
 
@@ -123,7 +124,7 @@ SCVAL_SPORT=soccer pnpm fetch-mascots --only gunn   # a school only the soccer a
 
 Field hockey's clubs have their logos in `public/club-logos/`, a square WebP each at 32, 64 and 128px (DESIGN §80), drawn from
 `data/field-hockey/club-logos.json`: one line a club, with the page its logo was found on and the image's address. The
-file's `without` list has the clubs with a website and no logo, and why. The files are committed, and nothing refreshes them.
+file's `without` list has the clubs with a website and no logo, and why. The files are committed, and nothing refreshes them. They are served and uploaded as [the mascots](#school-mascots) are.
 
 To add a logo, or change one:
 

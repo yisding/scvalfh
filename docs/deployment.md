@@ -94,16 +94,17 @@ runs `tests/refresh/` before it pushes. A build that fails leaves the last good 
 comparison. **To go back to an earlier version**, roll back on the Worker's Deployments page in Cloudflare, and revert
 the commit before anything else is pushed: the next run finds the site behind and deploys `main` again.
 
-**One Worker is not a site**: `scvalfh-refresh-timer`, which sees to it that the tournament refreshes run when scores change
-and when GitHub drops a run. It is deployed by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
+**Two Workers are not sites**: `scvalfh-logos` serves [the logos](#the-logos) of all five, and a merge that changes one deploys
+it; and `scvalfh-refresh-timer`, which sees to it that the tournament refreshes run when scores change
+and when GitHub drops a run. The timer is deployed by hand from `workers/refresh-timer/` ([runbook](operations/runbook.md#the-refresh-timer)), and no push deploys it.
 
 ### The token
 
-One Cloudflare token deploys every site. It is in the repository's `cloudflare` environment (Settings, Environments), which only
+One Cloudflare token deploys every site, and the logos. It is in the repository's `cloudflare` environment (Settings, Environments), which only
 `main` can use, so no pull request can read it:
 
 - secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens) with one policy, scope
-  **Specified Workers**, the five sites' Workers, role **Editor**. That role updates Workers that exist; it cannot make or
+  **Specified Workers**, the five sites' Workers and `scvalfh-logos`, role **Editor**. That role updates Workers that exist; it cannot make or
   delete one, or touch a domain;
 - variable `CLOUDFLARE_ACCOUNT_ID`: the account they are in. It is not a secret.
 
@@ -155,6 +156,28 @@ only here:
 - **A conditional request needs a `Cache-Control` header** to get a 304 through the preview's proxy. A browser sends one.
 - **Images are not byte-identical** to the Node builds': another build of the same renderer, 1 to 2 % of pixels.
 
+### The logos
+
+`scvalfh-logos` is one Worker with the school and club logos of all five sites: `public/mascots/` and `public/club-logos/`,
+3,552 files and no code. Two routes give it `/mascots/*` and `/club-logos/*` on every site's own origin, and a route goes
+before the site's own Worker, so a page names a logo as it always did. A site's build drops its copy
+(`scripts/bundler/shared-logos.ts`), which leaves room under Cloudflare's 20,000 files a Worker. The Node servers and
+`pnpm dev` serve the logos from `public/`, and `pnpm preview:cloudflare` does the same in the shared Worker's place. A
+site's `workers.dev` address has no route, so its pages show no logos.
+
+**A merge that changes a logo uploads them all** (`.github/workflows/deploy-logos.yml`), in less time than a site takes to
+build. If that run fails, a page can show a logo that is not up yet: run it again from the Actions tab.
+
+**The routes are set by hand**, from `workers/logos/`, signed in to the Cloudflare account that has the sites; a new site
+under ncfh.net needs nothing. This is also how the Worker is made again if it is ever deleted (`deploy`, which sets the
+routes too):
+
+```bash
+cd workers/logos
+npx wrangler@4.177.0 deploy            # the logos and the routes
+npx wrangler@4.177.0 triggers deploy   # the routes alone
+```
+
 ### Start-up
 
 Cloudflare refuses a Worker that takes more than one second of CPU to start (code 10021; its limits page, read
@@ -204,15 +227,16 @@ out would need vinext to read a route's settings without importing the route.
 
 Cloudflare's free plan takes 20,000 files a Worker, so 20,000 a site, and refuses an upload with more: the site would go on
 serving its last version. A page is two files, its HTML and the data for moving to it inside the site, and a game, a team
-and a day of scores have a preview image as well. Files in each build, 2026-12-30:
+and a day of scores have a preview image as well. The 3,552 logos are on [a Worker of their own](#the-logos). Files in each
+build, 2026-12-30:
 
 | | Files |
 |---|---:|
-| volleyball | 15,533 |
-| basketball | 14,868 |
-| field hockey | 12,672 |
-| soccer | 10,378 |
-| VAL girls soccer | 4,090 |
+| volleyball | 11,981 |
+| basketball | 11,316 |
+| field hockey | 9,120 |
+| soccer | 6,826 |
+| VAL girls soccer | 538 |
 
 Two things watch the number (`scripts/deploy/file-count.mjs`):
 
