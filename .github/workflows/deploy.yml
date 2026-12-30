@@ -157,7 +157,8 @@ jobs:
           key: pages-field-hockey-${{ steps.pages.outputs.key }}
 
       # The build ci checks on every pull request. SCVAL_BUILD_AT is not pinned as it is there: the pages measure their
-      # data's age against the moment they were really built.
+      # data's age against the moment they were really built, or against the one their name was made from, seconds before
+      # (scripts/deploy/kept-pages-key.ts).
       - name: Build the Worker
         if: steps.gate.outputs.deploy == 'true'
         run: |

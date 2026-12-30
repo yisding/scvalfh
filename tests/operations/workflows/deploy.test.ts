@@ -139,6 +139,9 @@ describe('deploy.yml', () => {
     expect(stepBody(deploy, 'See whether kept pages are turned off')).toContain('lookup-only: true');
     // An empty one where there is no key: the build then draws every page and leaves none.
     expect(stepBody(deploy, 'Build the Worker')).toContain("SCVAL_PAGE_CACHE: ${{ steps.pages.outputs.key != '' && format('{0}/pages', runner.temp) || '' }}");
+    // The step that names them hands the build its time (kept-pages-key.ts). Set here it would be empty for the other sites,
+    // and an empty one counts.
+    expect(deploy).not.toMatch(/^ +SCVAL_BUILD_AT:/m);
     const key = (step: string) => /^ +key: (.+)$/m.exec(stepBody(deploy, step))![1]!;
     expect(key('Fetch the pages already drawn')).toBe('pages-field-hockey-${{ steps.pages.outputs.key }}');
     expect(key('Keep the pages')).toBe(key('Fetch the pages already drawn'));

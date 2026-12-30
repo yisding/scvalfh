@@ -5,10 +5,11 @@
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { RESULTS } from '../../scripts/bundler/build-id';
-import { NO_RESULTS, resultsOf, showsResults, withKeptPages } from '../../scripts/bundler/kept-pages';
+import { buildId, RESULTS } from '../../scripts/bundler/build-id';
+import { keptPagesKey, NO_RESULTS, resultsOf, showsResults, withKeptPages } from '../../scripts/bundler/kept-pages';
+import { main as nameThePages } from '../../scripts/deploy/kept-pages-key';
 import { FESTIVAL_EVENTS, nitqSiteEvent } from '../../src/domain/tournaments/live-events';
 import { nitqSites } from '../../src/store/tournaments/live-event-files';
 import { REPO } from '../support/helpers';
@@ -44,6 +45,31 @@ describe('the pages with no results on them', () => {
     expect(readers.map((f) => repoPath(f, REPO)).filter((f) => !f.startsWith('src/ingest/'))).toEqual(expect.arrayContaining(['src/store/tournaments/live-event-files.ts']));
     const byPath = modulesUnder(SRC_ROOTS).filter((f) => /(?:readBuildJson|readFileSync|jsonNamesIn)\([^)]*(?:festival|shootingstar|winterescape|nitq)\b/.test(readFileSync(f, 'utf8')));
     expect(byPath.map((f) => repoPath(f, REPO)).filter((f) => !f.startsWith('src/ingest/'))).toEqual([]);
+  });
+});
+
+describe('scripts/deploy/kept-pages-key.ts', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it('hands the build the moment its name was made from, so a deploy over midnight files its pages under their own day', () => {
+    const dir = scratchDir('pages-key-');
+    const [output, env] = [path.join(dir, 'output'), path.join(dir, 'env')];
+    vi.stubEnv('SITE_URL', 'https://ncfh.net');
+    vi.stubEnv('GITHUB_OUTPUT', output);
+    vi.stubEnv('GITHUB_ENV', env);
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    // A second before midnight, Pacific.
+    const at = '2027-01-03T07:59:59.000Z';
+    vi.useFakeTimers({ now: new Date(at), toFake: ['Date'] });
+    expect(nameThePages()).toBe(0);
+    expect(readFileSync(env, 'utf8')).toBe(`SCVAL_BUILD_AT=${at}\n`);
+    // No ID, and an empty name, where something here is not committed.
+    const id = buildId(REPO, 'field-hockey', 'https://ncfh.net', at);
+    expect(readFileSync(output, 'utf8')).toBe(`key=${id === null ? '' : keptPagesKey(REPO, id, at)}\n`);
   });
 });
 
