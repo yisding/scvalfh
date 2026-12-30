@@ -44,7 +44,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(firings(crons[1], Date.parse('2027-01-09T00:00:00Z'), Date.parse('2027-01-10T00:00:00Z'))).toEqual(['2027-01-09T07:20']);
     // No run June to November.
     expect(crons.flatMap((c) => firings(c, Date.parse('2027-06-01T00:00:00Z'), Date.parse('2027-12-01T00:00:00Z')))).toEqual([]);
-    expect(yml).toMatch(/^ {2}workflow_dispatch:\n\npermissions:/m);
+    expect(yml).toMatch(/^ {2}workflow_dispatch:\n\npermissions: \{\}$/m);
   });
 
   it('starts on no :00 minute, in hours no other workflow\'s cron uses (clear of the shared update-data group\'s hours)', () => {
@@ -140,16 +140,16 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   it('has its own concurrency group, update-data-ncva, never cancelled, which no other workflow takes', () => {
-    expect(yml).toMatch(/^concurrency:\n {2}group: update-data-ncva\n {2}cancel-in-progress: false$/m);
+    expect(yml).toMatch(/^concurrency:\n {2}group: update-data-ncva\n\n/m);
     expect(code).not.toMatch(/group: update-data\b(?!-ncva)/);
     for (const other of OTHERS) expect(readWorkflow(other), other).not.toMatch(/group: update-data-ncva\b/);
   });
 
   it('holds the least permissions it needs, and needs no secret but the default token', () => {
-    expect(code).toMatch(/^permissions:\n {2}contents: write\n {2}actions: write\n {2}issues: write\n\n/m);
-    // The window job reads the clock and needs no token; no other job or step widens the workflow's.
-    expect([...yml.matchAll(/^\s*permissions:.*$/gm)].map((m) => m[0].trim())).toEqual(['permissions:', 'permissions: {}']);
-    expect(yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions: \{\}$/m);
+    // The window job reads the clock: it has no token. The other has what it writes with.
+    expect(code).toMatch(/^permissions: \{\}$/m);
+    expect(code.match(/^ +permissions:$/gm)).toHaveLength(1);
+    expect(code.slice(code.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions:\n {6}contents: write .*\n {6}actions: write .*\n {6}issues: write .*\n\n?/m);
     expect(code).not.toMatch(/\bsecrets\./);
     expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token', 'github.token']);
   });

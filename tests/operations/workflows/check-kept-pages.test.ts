@@ -24,7 +24,7 @@ describe('check-kept-pages.yml', () => {
     expect(stepNames(check).slice(2, 6)).toEqual(['Put one tournament\'s results back', 'Build with the earlier results, and leave the pages', 'Build as main is, and draw every page', 'Compare the pages']);
     expect(check).toMatch(/^ {6}SCVAL_PAGE_CACHE: \S/m);
     expect(stepBody(check, 'Build with the earlier results, and leave the pages')).toContain('run: pnpm build:cloudflare');
-    expect(runBlock(stepBody(check, 'Build as main is, and draw every page'))).toBe('git reset -q --hard HEAD~1\nSCVAL_PAGE_CACHE= pnpm build:cloudflare\n');
+    expect(runBlock(stepBody(check, 'Build as main is, and draw every page'))).toBe('git reset -q --hard HEAD~1\nSCVAL_PAGE_CACHE=\'\' pnpm build:cloudflare\n');
     expect(check).toContain(`SITE_URL: ${SPORT_SITE_ORIGINS['field-hockey']}\n`);
     expect(check).toContain('SCVAL_SPORT: field-hockey\n');
   });

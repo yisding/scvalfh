@@ -71,7 +71,7 @@ jobs:
       - name: Build as main is, and draw every page
         run: |
           git reset -q --hard HEAD~1
-          SCVAL_PAGE_CACHE= pnpm build:cloudflare
+          SCVAL_PAGE_CACHE='' pnpm build:cloudflare
 
       - name: Compare the pages
         id: compare

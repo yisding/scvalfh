@@ -32,16 +32,26 @@ describe('every workflow', () => {
     expect(installing.length).toBeGreaterThanOrEqual(9);
   });
 
+  it('gives a job the permissions it uses, and none to the workflow around it', () => {
+    for (const file of WORKFLOWS) {
+      const text = uncommented(readWorkflow(file));
+      // A caller has one job, another workflow's: what it writes here is what it passes on. Reading needs no such care.
+      const own = /^permissions: ?(\{\})?\n((?: {2}.+\n)*)/m.exec(text);
+      expect(own, file).not.toBeNull();
+      if (!text.includes('uses: ./.github/workflows/')) expect(own![2], file).not.toContain('write');
+    }
+  });
+
   it('pins each published action to one version, in the workflows and in the local actions', () => {
     const pins = new Map<string, Set<string>>();
     for (const text of [...WORKFLOWS.map(readWorkflow), ...localActions().map(readAction)]) {
       for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
     }
-    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
+    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'docker://rhysd/actionlint:1.7.12', 'pnpm/action-setup', 'zizmorcore/zizmor-action']);
     for (const [action, versions] of pins) {
       expect([...versions], action).toHaveLength(1);
-      // A tag can be moved to other code; a commit cannot. The version beside it is for people, and for Dependabot.
-      expect([...versions][0], action).toMatch(/^[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+      // A tag can be moved to other code; a commit cannot, nor an image's digest. The version is for people, and for Dependabot.
+      expect([...versions][0], action).toMatch(action.startsWith('docker://') ? /^sha256:[0-9a-f]{64}$/ : /^[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
     }
     expect(pins.get('actions/cache/save')).toEqual(pins.get('actions/cache/restore'));
   });
