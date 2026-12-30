@@ -44,5 +44,6 @@ export const say = (count) => `${count.toLocaleString('en-US')} of the ${FILE_LI
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const count = countFiles(ASSETS);
   console.log(say(count));
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${count}\npassed=${passed(count) ?? ''}\n`);
+  const { GITHUB_OUTPUT } = process.env;
+  if (GITHUB_OUTPUT) fs.appendFileSync(GITHUB_OUTPUT, `count=${count}\npassed=${passed(count) ?? ''}\n`);
 }
