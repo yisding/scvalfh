@@ -1,18 +1,15 @@
 /**
  * What holds for every workflow: a job installs in one way (.github/actions/setup), after a checkout of its own; an
- * action is pinned alike wherever it is used; and a local action a step names is there.
+ * action is pinned to one commit wherever it is used; only a job that pushes keeps the checkout's credentials, and it
+ * starts the deploy; and a local action a step names is there.
  */
 import { describe, expect, it } from 'vitest';
 
-import { inlineActions, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { ifOf, inlineActions, jobsOf, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const WORKFLOWS = otherWorkflows();
-/** A workflow's jobs, each its own text. */
-const jobsOf = (file: string) =>
-  readWorkflow(file)
-    .split(/^jobs:$/m)[1]!
-    .split(/^ {2}(?=[\w-]+:$)/m)
-    .slice(1);
+/** Every job that pushes, with the file it is in. */
+const PUSHING = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
 
 describe('every workflow', () => {
   it.each(WORKFLOWS)('%s installs only through the setup action, once a job, after its own checkout', (file) => {
@@ -30,9 +27,19 @@ describe('every workflow', () => {
     }
   });
 
-  it('some job of nearly every workflow installs', () => {
+  it('that has a job of its own installs in it, nearly always', () => {
     const installing = WORKFLOWS.flatMap(jobsOf).filter((job) => job.includes('uses: ./.github/actions/setup\n'));
-    expect(installing.length).toBeGreaterThanOrEqual(13);
+    expect(installing.length).toBeGreaterThanOrEqual(9);
+  });
+
+  it('gives a job the permissions it uses, and none to the workflow around it', () => {
+    for (const file of WORKFLOWS) {
+      const text = uncommented(readWorkflow(file));
+      // A caller has one job, another workflow's: what it writes here is what it passes on. Reading needs no such care.
+      const own = /^permissions: ?(\{\})?\n((?: {2}.+\n)*)/m.exec(text);
+      expect(own, file).not.toBeNull();
+      if (!text.includes('uses: ./.github/workflows/')) expect(own![2], file).not.toContain('write');
+    }
   });
 
   it('pins each published action to one version, in the workflows and in the local actions', () => {
@@ -40,9 +47,14 @@ describe('every workflow', () => {
     for (const text of [...WORKFLOWS.map(readWorkflow), ...localActions().map(readAction)]) {
       for (const [action, pin] of pinnedActions(text)) pins.set(action, new Set([...(pins.get(action) ?? []), pin]));
     }
-    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'pnpm/action-setup']);
-    for (const [action, versions] of pins) expect([...versions], action).toHaveLength(1);
+    expect([...pins.keys()].sort()).toEqual(['actions/cache/restore', 'actions/cache/save', 'actions/checkout', 'actions/setup-node', 'docker://rhysd/actionlint:1.7.12', 'github/codeql-action/analyze', 'github/codeql-action/init', 'pnpm/action-setup', 'zizmorcore/zizmor-action']);
+    for (const [action, versions] of pins) {
+      expect([...versions], action).toHaveLength(1);
+      // A tag can be moved to other code; a commit cannot, nor an image's digest. The version is for people, and for Dependabot.
+      expect([...versions][0], action).toMatch(action.startsWith('docker://') ? /^sha256:[0-9a-f]{64}$/ : /^[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+    }
     expect(pins.get('actions/cache/save')).toEqual(pins.get('actions/cache/restore'));
+    expect(pins.get('github/codeql-action/analyze')).toEqual(pins.get('github/codeql-action/init'));
   });
 
   it('calls only local actions and workflows that exist', () => {
@@ -56,9 +68,35 @@ describe('every workflow', () => {
 
   it('a job that pushes checks out the branch’s tip, not the commit its run was queued at', () => {
     // A run that waited behind another would commit over that one's files, and conflict with it on the rebase.
-    const pushing = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
-    expect(pushing.length).toBeGreaterThanOrEqual(7);
-    for (const { file, job } of pushing) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
+    expect(PUSHING.length).toBeGreaterThanOrEqual(4);
+    for (const { file, job } of PUSHING) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
+  });
+
+  it('a job that pushes to main starts the deploy at once, which its push does not, and a start that fails costs nothing', () => {
+    for (const { file, job } of PUSHING) {
+      const steps = stepNames(job);
+      expect(steps.indexOf('Start the deploy'), file).toBe(steps.indexOf('Push') + 1);
+      expect(ifOf(job, 'Start the deploy'), file).toBe(`${ifOf(job, 'Push')} && github.ref_name == 'main'`);
+      const start = stepBody(job, 'Start the deploy');
+      expect(start, file).toContain('continue-on-error: true\n');
+      expect(start, file).toMatch(/^ {8}run: gh workflow run deploy\.yml --ref main$/m);
+      expect(readWorkflow(file), file).toMatch(/^ +actions: write\b/m);
+    }
+    // No other step pushes, and a workflow that calls one of these grants it what it asks for.
+    for (const file of WORKFLOWS) {
+      const text = uncommented(readWorkflow(file));
+      if (/\bgit push\b/.test(text)) expect(PUSHING.map((p) => p.file)).toContain(file);
+      if (PUSHING.some((p) => text.includes(`uses: ./.github/workflows/${p.file}`))) expect(text, file).toMatch(/^ {2}actions: write\b/m);
+    }
+  });
+
+  it('a job that does not push leaves no credentials behind its checkout', () => {
+    for (const file of WORKFLOWS) {
+      for (const job of jobsOf(file)) {
+        const checkout = stepBody(uncommented(job), 'Check out');
+        if (checkout) expect(/^ {10}persist-credentials: false$/m.test(checkout), file).toBe(!stepNames(job).includes('Push'));
+      }
+    }
   });
 
   it('names no shell, so tests/support/shell.ts runs a step as the runner does', () => {

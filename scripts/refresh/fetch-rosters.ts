@@ -8,13 +8,13 @@
  *   pnpm fetch-rosters --leagues scval,bval  only these leagues; the others keep their previous rows
  *   pnpm fetch-rosters --level jv            the JV pages (<team URL>jv/roster/, the JV sport season)
  *   pnpm fetch-rosters --level freshman      the freshman pages (<freshman team URL>roster/)
+ *   pnpm fetch-rosters --level all           each level's pages, one after another
  *   pnpm fetch-rosters --fixtures <dir>      offline, from the captures --capture saves
  *   pnpm fetch-rosters --capture <dir>       live, and save each page as <dir>/roster-<slug>.html (jv-roster-, freshman-roster-;
  *                                            a freshman page answered 404 as <slug>.404, its URL inside)
  *   pnpm fetch-rosters --out <path>          write somewhere else
  *   pnpm fetch-rosters --dry-run             parse and report, write nothing (captures included)
- *   pnpm fetch-rosters --in-season           outside the season window, read nothing and exit 3 (the scheduled runs; a person
- *                                            may read rosters on any day)
+ *   pnpm fetch-rosters --force               even outside the season window, when a live run otherwise reads nothing
  *   pnpm fetch-rosters --fetched-at <iso>    pin the stamp (reproducible fixture builds)
  *
  * A failure is one team's (scripts/lib/team-sweep.ts): it keeps its previous rows, or is an `error` when there are none, and
@@ -66,19 +66,17 @@ import { requireMaxpreps } from '../../src/ingest/team-files/require-maxpreps';
 import { DATA_DIR } from '../../src/catalog/sports/current';
 import { BUILT_BY } from '../../src/ingest/pipeline/built-by';
 
-/** The exit code of a run the window stopped: 0 says that every page was read (update-data-sport.yml "Fetch rosters"). */
-const OUT_OF_SEASON = 3;
-
-type Level = 'varsity' | 'jv' | 'freshman';
+const ALL_LEVELS = ['varsity', 'jv', 'freshman'] as const;
+type Level = (typeof ALL_LEVELS)[number];
 
 interface Args {
-  level: Level;
+  level: Level | 'all';
   fixtures: string | null;
   capture: string | null;
   leagues: LeagueId[] | null;
   out: string;
   dryRun: boolean;
-  inSeason: boolean;
+  force: boolean;
   fetchedAt: string | null;
 }
 
@@ -89,20 +87,21 @@ const FLAGS: FlagTable<Args> = {
   '--leagues': { to: 'leagues', read: parseLeaguesFlag },
   '--out': { to: 'out', read: asPath },
   '--dry-run': { to: 'dryRun', is: true },
-  '--in-season': { to: 'inSeason', is: true },
+  '--force': { to: 'force', is: true },
   '--fetched-at': { to: 'fetchedAt', read: parseFetchedAtFlag },
 };
 
-function asLevel(level: string): Level {
-  if (level !== 'varsity' && level !== 'jv' && level !== 'freshman') throw new Error(`--level must be varsity, jv or freshman, not ${level}`);
-  return level;
+function asLevel(level: string): Args['level'] {
+  const known = ([...ALL_LEVELS, 'all'] as const).find((l) => l === level);
+  if (!known) throw new Error(`--level must be varsity, jv, freshman or all, not ${level}`);
+  return known;
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const defaults: Args = { level: 'varsity', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, inSeason: false, fetchedAt: null };
+  const defaults: Args = { level: 'varsity', fixtures: null, capture: null, leagues: null, out: '', dryRun: false, force: false, fetchedAt: null };
   const args = readFlags(argv, defaults, FLAGS);
   if (args.fixtures && args.capture) throw new Error('--capture records live pages; it cannot be combined with --fixtures');
-  if (!args.out) args.out = path.join(process.cwd(), DATA_DIR, LEVELS[args.level].file);
+  if (args.level === 'all' && args.out) throw new Error('--out names one file; it cannot be combined with --level all');
   return args;
 }
 
@@ -256,22 +255,31 @@ export async function main(argv: readonly string[]): Promise<number> {
   const notMaxpreps = requireMaxpreps('fetch-rosters');
   if (notMaxpreps !== null) return notMaxpreps;
   const args = parseArgs(argv);
-  const { prefix, words, sportSeasonId, pageUrl, notes } = LEVELS[args.level];
+  if (args.level !== 'all') return fetchLevel(args, args.level);
+  let failed = 0;
+  // A page that fails at one level is no reason not to read the next.
+  for (const level of ALL_LEVELS) failed = Math.max(failed, await fetchLevel(args, level));
+  return failed;
+}
+
+async function fetchLevel(args: Args, level: Level): Promise<number> {
+  const { prefix, words, sportSeasonId, pageUrl, notes } = LEVELS[level];
+  const out = args.out || path.join(process.cwd(), DATA_DIR, LEVELS[level].file);
   if (sportSeasonId === null) {
     console.log('fetch-rosters: this build covers no freshman level (src/catalog/sports/shape.ts freshmanSportSeasonId). Nothing written.');
     return 0;
   }
   const fetchedAt = args.fetchedAt ?? new Date().toISOString();
   const today = localDateKey(fetchedAt);
-  if (args.inSeason && !inSeasonWindow(today)) {
+  if (!args.force && !args.fixtures && !inSeasonWindow(today)) {
     const { start, end } = seasonWindowBounds();
     console.log(
       `out of season: ${today} is outside ${monthDay(start)} – ${monthDay(end)} Pacific. ` +
-        'Nothing fetched, nothing written. Re-run without --in-season to override.',
+        'Nothing fetched, nothing written. Re-run with --force to override.',
     );
-    return OUT_OF_SEASON;
+    return 0;
   }
-  const loaded = loadPreviousOrFail(args.out, readPrevious, 'Nothing written: fix or remove it, then re-run.');
+  const loaded = loadPreviousOrFail(out, readPrevious, 'Nothing written: fix or remove it, then re-run.');
   if (!loaded.ok) return 1;
   const previous = loaded.previous;
   const scope: SweepScope<TeamRoster> = { leagues: args.leagues, previous, dropped: droppedTeams(previous) };
@@ -314,7 +322,7 @@ export async function main(argv: readonly string[]): Promise<number> {
       } catch (err) {
         // A previous row that was dropped as invalid may have held players: what it held is unknown.
         const readBefore = (previous?.rows.get(team.slug)?.players.length ?? 0) > 0 || scope.dropped.has(team.slug);
-        const none = readBefore ? null : noPageRow(err, base, args.level, fetchedAt);
+        const none = readBefore ? null : noPageRow(err, base, level, fetchedAt);
         if (none) return none;
         throw err;
       }
@@ -333,10 +341,10 @@ export async function main(argv: readonly string[]): Promise<number> {
 
   reportTeams(teams);
   const outcome = reportLeagues(teams, scope);
-  // The refresh's roster step never fails the job (a roster outage must not cost the day's scores), so without these a
-  // failure is seen only by whoever opens the step's log.
+  // The refresh goes on over a failure here (a roster outage must not cost the day's scores), so without these it is
+  // seen only by whoever opens the step's log.
   if (process.env.GITHUB_ACTIONS === 'true') {
-    for (const line of rosterFailureAnnotations(teams, args.leagues, args.level)) console.log(line);
+    for (const line of rosterFailureAnnotations(teams, args.leagues, level)) console.log(line);
   }
   const c = rosters.counts;
   console.log(
@@ -346,7 +354,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   );
 
   return writeIfChanged({
-    out: args.out,
+    out,
     dryRun: args.dryRun,
     whole: previous?.whole,
     contentKey: rostersContentKey,

@@ -9,10 +9,10 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { firings, hoursOf } from '../../support/cron';
+import { firings, hoursOf } from '../../../scripts/lib/cron';
 import { REPO } from '../../support/helpers';
 import { commitAll, git, gitInit, put, runShell, scratchDir } from '../../support/shell';
-import { cronLines, inlineActions, otherWorkflows, pinnedActions, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { cronLines, otherWorkflows, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   const FILE = 'update-data-ncva.yml';
@@ -44,7 +44,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(firings(crons[1], Date.parse('2027-01-09T00:00:00Z'), Date.parse('2027-01-10T00:00:00Z'))).toEqual(['2027-01-09T07:20']);
     // No run June to November.
     expect(crons.flatMap((c) => firings(c, Date.parse('2027-06-01T00:00:00Z'), Date.parse('2027-12-01T00:00:00Z')))).toEqual([]);
-    expect(yml).toMatch(/^ {2}workflow_dispatch:\n\npermissions:/m);
+    expect(yml).toMatch(/^ {2}workflow_dispatch:\n\npermissions: \{\}$/m);
   });
 
   it('starts on no :00 minute, in hours no other workflow\'s cron uses (clear of the shared update-data group\'s hours)', () => {
@@ -52,7 +52,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect([...hours].sort((a, b) => a - b)).toEqual([7, 13]);
     for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
     const clash = (cron: string) => [...hoursOf(cron)].filter((h) => hours.has(h));
-    for (const other of OTHERS) {
+    // The hourly check asks no source anything.
+    for (const other of otherWorkflows(FILE, 'check-refreshes.yml')) {
       for (const cron of cronLines(readWorkflow(other))) expect(clash(cron), `${other}: ${cron}`).toEqual([]);
     }
     // The check catches a line of every hour, or every other one, and passes one clear of 7 and 13.
@@ -122,8 +123,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     // What a step runs: its block, or its one-line `run:`, without comments.
     const command = (name: string) => uncommented(runBlock(stepBody(yml, name)) || (/^\s*run: (.+)$/m.exec(stepBody(yml, name))?.[1] ?? ''));
     const ghSteps = steps.filter((name) => /(^|[\s;(|&])gh /m.test(command(name)) || /ncva-refresh-issue\.sh/.test(command(name)));
-    expect(ghSteps).toEqual(['NCVA refresh issue']);
-    for (const name of ghSteps) expect(stepBody(yml, name), name).toContain('GH_REPO: ${{ github.repository }}');
+    expect(ghSteps).toEqual(['Start the deploy', 'NCVA refresh issue']);
+    // The deploy's start finds it in the checkout it has just pushed from.
+    expect(stepBody(yml, 'NCVA refresh issue')).toContain('GH_REPO: ${{ github.repository }}');
   });
 
   it('runs only on the default branch: a scheduled run, or a manual run there; the refresh job only inside the window', () => {
@@ -139,35 +141,18 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   it('has its own concurrency group, update-data-ncva, never cancelled, which no other workflow takes', () => {
-    expect(yml).toMatch(/^concurrency:\n {2}group: update-data-ncva\n {2}cancel-in-progress: false$/m);
+    expect(yml).toMatch(/^concurrency:\n {2}group: update-data-ncva\n\n/m);
     expect(code).not.toMatch(/group: update-data\b(?!-ncva)/);
     for (const other of OTHERS) expect(readWorkflow(other), other).not.toMatch(/group: update-data-ncva\b/);
   });
 
   it('holds the least permissions it needs, and needs no secret but the default token', () => {
-    expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
-    // The window job reads the clock and needs no token; no other job or step widens the workflow's.
-    expect([...yml.matchAll(/^\s*permissions:.*$/gm)].map((m) => m[0].trim())).toEqual(['permissions:', 'permissions: {}']);
-    expect(yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions: \{\}$/m);
+    // The window job reads the clock: it has no token. The other has what it writes with.
+    expect(code).toMatch(/^permissions: \{\}$/m);
+    expect(code.match(/^ +permissions:$/gm)).toHaveLength(1);
+    expect(code.slice(code.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions:\n {6}contents: write .*\n {6}actions: write .*\n {6}issues: write .*\n\n?/m);
     expect(code).not.toMatch(/\bsecrets\./);
-    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
-  });
-
-  it('pins each action as every other workflow pins it', () => {
-    const run = inlineActions(yml);
-    const mine = pinnedActions(run);
-    expect(mine).toEqual([
-      ['actions/checkout', 'v7'],
-      ['pnpm/action-setup', 'v6'],
-      ['actions/setup-node', 'v7'],
-    ]);
-    const theirs = new Map<string, Set<string>>();
-    for (const other of OTHERS) for (const [action, pin] of pinnedActions(inlineActions(readWorkflow(other)))) theirs.set(action, new Set([...(theirs.get(action) ?? []), pin]));
-    for (const [action, pin] of mine) expect([...(theirs.get(action) ?? [])], action).toEqual([pin]);
-    expect(stepBody(run, 'Set up Node')).toContain("node-version-file: '.nvmrc'");
-    const names = stepNames(run);
-    expect(names).toContain('Set up pnpm');
-    expect(names.indexOf('Set up pnpm')).toBeLessThan(names.indexOf('Set up Node'));
+    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token', 'github.token']);
   });
 
   it('refreshes, commits, pushes, then summarises, files the issue and gives its verdict, and is red only when nobody would hear of it', () => {
@@ -180,9 +165,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     for (const s of ['Commit the data that changed', 'Push']) expect(stepBody(yml, s), s).toContain("if: steps.refresh.outputs.commit == 'true'");
     for (const s of ['Summary']) expect(stepBody(yml, s), s).toMatch(/^\s+if: always\(\)$/m);
     for (const s of ['NCVA refresh issue', 'Fail the run if the refresh did not finish']) expect(stepBody(yml, s), s).toContain("if: always() && steps.refresh.outcome != 'skipped'");
-    // Only the issue may fail quietly; the last step says so when it did.
-    expect([...code.matchAll(/continue-on-error: true/g)]).toHaveLength(1);
-    expect(stepBody(yml, 'NCVA refresh issue')).toMatch(/^\s+continue-on-error: true$/m);
+    // Only the deploy's start and the issue may fail quietly; the last step says so when the issue did.
+    expect(steps.filter((s) => /^\s+continue-on-error: true$/m.test(stepBody(code, s)))).toEqual(['Start the deploy', 'NCVA refresh issue']);
     const final = (env: Record<string, string>) => {
       const r = runShell(runBlock(stepBody(yml, 'Fail the run if the refresh did not finish')), { env: { STATE: 'unchanged', COMMIT: 'skipped', ISSUE: 'success', ...env } });
       return { status: r.status, out: r.stdout };

@@ -10,23 +10,25 @@ name: watch-tournaments
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  # Starts the refreshes.
-  actions: write
+permissions: {}
 
 concurrency:
   group: watch-tournaments
-  cancel-in-progress: false
 
 jobs:
   watch:
     runs-on: ubuntu-latest
     # Longer than the script's own limit (WATCH_MINUTES), and under GitHub's six hours.
     timeout-minutes: 320
+    permissions:
+      contents: read
+      actions: write # starts the refreshes
+
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         uses: ./.github/actions/setup

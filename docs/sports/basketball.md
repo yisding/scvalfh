@@ -5,7 +5,7 @@
 
 ```bash
 SCVAL_SPORT=basketball pnpm build-scval-basketball-fixtures     # data/basketball/official/scval-2026.json, from the two schedule texts
-SCVAL_SPORT=basketball pnpm fetch-data --no-vnn                 # data/basketball/snapshot.json
+SCVAL_SPORT=basketball pnpm fetch-data                          # data/basketball/snapshot.json
 SCVAL_SPORT=basketball pnpm fetch-rosters                        # data/basketball/rosters.json
 SCVAL_SPORT=basketball pnpm fetch-rosters --level jv             # data/basketball/jv-rosters.json
 SCVAL_SPORT=basketball pnpm fetch-rosters --level freshman       # data/basketball/freshman-rosters.json
@@ -93,7 +93,7 @@ where soccer could reuse field hockey's rules, basketball could not, so parts of
 - **Data.** Under `data/basketball/`, from the usual fetchers; the roster parser accepts the Weight column
   basketball roster tables carry (and never stores it), and a deleted contest with no date is dropped before
   a schedule feed is held to its schema.
-- **Deploy.** `update-data-basketball.yml`, ci's `basketball` job, the deploy gate and
+- **Deploy.** `update-data-basketball.yml`, ci's `basketball (workers)` job, the deploy gate and
   `scripts/vercel-ignore-build.sh` know the third sport. The hosting project and its domain are the owner's
   to create ([Deploy notes](../deployment.md#building-and-deploying)).
 
@@ -144,8 +144,7 @@ build's teams often, so the ratings now count those games ([CCS independents in 
 
 Not done yet: a refit of the rating constants on a finished basketball season; the new leagues' 2025-26 all-league
 teams; the CCS Basketball Bylaws'
-allocation and MaxPreps' 2027 tournament page; the smoke and axe passes on the
-basketball build. MaxPreps' freshman season is read since 2026-11-25, in this build and the soccer one ([Freshman games](../jv-and-freshman.md#freshman-games)).
+allocation and MaxPreps' 2027 tournament page. MaxPreps' freshman season is read since 2026-11-25, in this build and the soccer one ([Freshman games](../jv-and-freshman.md#freshman-games)).
 
 **Mascot tiles (2026-11-11).** The five schools the winter registries added (Gunn, Mountain View, MacDonald,
 Milpitas and Wilcox) have their tiles in `public/mascots/`, fetched with `SCVAL_SPORT=soccer pnpm fetch-mascots

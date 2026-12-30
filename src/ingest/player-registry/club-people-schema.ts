@@ -97,7 +97,7 @@ export const ClubPeopleFileSchema = z
      * person a school player's club tie has since taken (her rows are his: its commitment belongs in
      * data/commitments.json, its sources with the tie in clubs.json), or one of two records that became one person's
      * and disagree on her school or commitment. Never read by the pages, and never a reason to fail a build: a refresh
-     * commits the file with them (scripts/refresh/refresh-player-registry.sh, the owner's 2026-12-01 rule that refreshes are
+     * commits the file with them (scripts/refresh/season/registry.ts, the owner's 2026-12-01 rule that refreshes are
      * never blocked). Ordered by player id; a person may have more than one.
      */
     toMove: z.array(ClubPlayerRecordSchema).optional(),

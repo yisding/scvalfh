@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The NCVA league refresh's last word (.github/workflows/update-data-ncva.yml): ONE GitHub issue, "NCVA league refresh",
 # open while the refresh has something for a person, closed with a comment by the first run that has nothing, reopened,
-# never opened twice, by a later run that has something new (the pattern of scripts/refresh/roster-check-issue.sh).
+# never opened twice, by a later run that has something new.
 #
 #   scripts/refresh/ncva-refresh-issue.sh
 #
@@ -181,7 +181,7 @@ trap 'rm -f "$body" "$comment" "$safe"' EXIT
 } > "$comment"
 
 if [ -z "$number" ]; then
-  gh issue create --title "$title" --body-file "$body" > /dev/null
+  gh issue create --title "$title" --body-file "$body" ${GITHUB_REPOSITORY_OWNER:+--assignee "$GITHUB_REPOSITORY_OWNER"} > /dev/null
   echo "ncva refresh: issue opened (${kind})"
 elif [ "$issue_state" != OPEN ]; then
   # The new kind's marker last (see the header): reopen, comment, then the body.

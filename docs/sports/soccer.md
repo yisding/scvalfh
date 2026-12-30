@@ -4,7 +4,7 @@ One sport per build ([why](one-build-per-sport.md)). `SCVAL_SPORT` picks it: uns
 site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from `data/soccer/`. Every command takes it:
 
 ```bash
-SCVAL_SPORT=soccer pnpm fetch-data --no-vnn               # data/soccer/snapshot.json (VNN is field hockey's)
+SCVAL_SPORT=soccer pnpm fetch-data                        # data/soccer/snapshot.json
 SCVAL_SPORT=soccer pnpm fetch-rosters                      # data/soccer/rosters.json
 SCVAL_SPORT=soccer pnpm fetch-rosters --level freshman     # data/soccer/freshman-rosters.json
 SCVAL_SPORT=soccer pnpm fetch-jv                          # data/soccer/jv.json (MaxPreps and si.com JV pages)
@@ -75,13 +75,11 @@ Not done yet, for the owner to decide or schedule:
 
 - **Deploy.** The soccer site is a second Vercel project on soccer.ncfh.net ([Deploy notes](../deployment.md#building-and-deploying)):
   `SCVAL_SPORT=soccer`, its own `SITE_URL`, and `scripts/vercel-ignore-build.sh` as each project's Ignored
-  Build Step. `update-data-soccer.yml` refreshes `data/soccer/` Nov–Mar, and ci's `soccer` job builds and
+  Build Step. `update-data-soccer.yml` refreshes `data/soccer/` Nov–Mar, and ci's `soccer (workers)` job builds and
   asserts it. Each sport also has its own Cloudflare Worker (`cloudflare.config.ts` names it from
   `SCVAL_SPORT`: `scvalfh`, `scvalfh-soccer`, `scvalfh-basketball`), built and deployed by Cloudflare Workers
-  Builds on every push to `main` ([Cloudflare Workers](../deployment.md#cloudflare-workers)), and ci's `soccer` and `basketball` jobs build
-  and package it. Not done: the
-  smoke and axe passes on the soccer build (`scripts/checks/smoke-server.sh` and `scripts/checks/a11y-axe.mjs` name field
-  hockey's leagues and regions).
+  Builds on every push to `main` ([Cloudflare Workers](../deployment.md#cloudflare-workers)), and ci builds, serves and checks it
+  (`soccer (workers)`), smoke and axe included since 2026-12-30.
 - **The CCS Soccer Bylaws' allocation and hosting rule**, read by a person, to fill the nulls above, and
   MaxPreps' 2027 CCS tournament page once it exists.
 - **Steps 2-5 below** still stand; the soccer build's per-module switches are what they would replace.

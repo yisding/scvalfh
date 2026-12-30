@@ -5,9 +5,10 @@
  * Hockey's own lists of the qualified teams into data/field-hockey/nitq-qualified.json. Field hockey's alone.
  *
  *   pnpm fetch-nitq                    the sites in their refresh window today, Eastern (nitqSiteActive)
+ *   pnpm fetch-nitq --playing          the sites that play today or played yesterday (the runs of a game day)
  *   pnpm fetch-nitq --site brighton    one site (repeatable), whatever the date
  *   pnpm fetch-nitq --all              every site of the season
- *   pnpm fetch-nitq --official         also read USA Field Hockey's "NIT Qualified Teams" page
+ *   pnpm fetch-nitq --official         also read USA Field Hockey's "NIT Qualified Teams" page, while there are sites to read
  *   pnpm fetch-nitq --force            read a site's pages even when its version is the committed one
  *   pnpm fetch-nitq --dry-run          fetch and report, write nothing
  *   pnpm fetch-nitq --today <date>     take this Eastern date as today (tests)
@@ -59,9 +60,10 @@ import {
 import { parseLastUpdated } from '../../src/ingest/sources/tourneymachine/feed-version';
 import { parseTmTournamentPage } from '../../src/ingest/sources/tourneymachine/pages';
 import { normalizeFestivalPages } from '../../src/ingest/sources/tourneymachine/pages-event';
+import { isOn } from './tournament-versions';
 
 const USAGE =
-  'Usage: pnpm fetch-nitq [--site <slug>]… [--all] [--official] [--force] [--dry-run] [--today <YYYY-MM-DD>] [--fetched-at <iso>] [--out <path>] [--official-out <path>]';
+  'Usage: pnpm fetch-nitq [--playing] [--site <slug>]… [--all] [--official] [--force] [--dry-run] [--today <YYYY-MM-DD>] [--fetched-at <iso>] [--out <path>] [--official-out <path>]';
 
 const DATA = path.resolve(import.meta.dirname, '..', '..', 'data', 'field-hockey');
 
@@ -69,6 +71,7 @@ const DATA = path.resolve(import.meta.dirname, '..', '..', 'data', 'field-hockey
 export const TM_SEARCH_URL = 'https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ&per_page=100';
 
 interface Args {
+  playing: boolean;
   sites: string[];
   all: boolean;
   official: boolean;
@@ -82,6 +85,7 @@ interface Args {
 }
 
 const FLAGS: FlagTable<Args> = {
+  '--playing': { to: 'playing', is: true },
   '--site': { to: 'sites', read: (slug, _flag, args) => [...args.sites, asSite(slug)] },
   '--all': { to: 'all', is: true },
   '--official': { to: 'official', is: true },
@@ -108,6 +112,7 @@ const parseArgs = (argv: readonly string[]): Args =>
   readFlags<Args>(
     argv,
     {
+      playing: false,
       sites: [],
       all: false,
       official: false,
@@ -172,9 +177,11 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   const fetchedAt = args.fetchedAt ?? new Date().toISOString();
   const today = args.today ?? easternToday();
   const previous = readJson(args.out, (raw) => NitqSeasonFileSchema.parse(raw));
-  const sites = NITQ_SEASON.sites.filter((s) =>
-    args.sites.length > 0 ? args.sites.includes(s.slug) : args.all || nitqSiteActive(s, today),
-  );
+  const sites = NITQ_SEASON.sites.filter((s) => {
+    if (args.sites.length > 0) return args.sites.includes(s.slug);
+    if (args.playing) return isOn(s, Date.parse(`${today}T17:00:00Z`));
+    return args.all || nitqSiteActive(s, today);
+  });
   console.log(`fetch-nitq: ${today} Eastern; sites to read: ${sites.map((s) => s.slug).join(', ') || 'none'}`);
 
   let failed = 0;
@@ -250,7 +257,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     exitCode: 0,
   });
 
-  if (args.official) {
+  if (args.official && sites.length > 0) {
     try {
       const html = (await http.text(NITQ_SEASON.qualifiedUrl, 'text/html')).body;
       const official: NitqOfficialFile = { fetchedAt, url: NITQ_SEASON.qualifiedUrl, lists: parseNitQualified(html) };

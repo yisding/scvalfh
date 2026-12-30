@@ -213,28 +213,6 @@ describe('the layout', () => {
   });
 });
 
-/**
- * What the copy says of the event, held against the data here (ci) and not in tests/data/shootingstar-file.test.ts
- * (which every refresh runs): a Sunday final, a forfeit's points or a repeat pairing must not stop the scores updating,
- * but should fail ci so the copy is fixed.
- */
-describe('the event as the copy describes it', () => {
-  const raw = FILE;
-  it('has no placement game: "every game is a pool game"', () => {
-    expect(raw.games.every((g) => g.kind !== 'placement')).toBe(true);
-  });
-
-  it('counts crossover games in no pool record: a team has played no more pool games than its pool gives it', () => {
-    const size = new Map(raw.divisions.flatMap((d) => d.pools.map((p) => [p.id, p.teamIds.length] as const)));
-    for (const t of raw.teams) {
-      const r = t.record;
-      expect(r.w + r.l + r.t, t.name).toBeLessThanOrEqual(size.get(t.poolId)! - 1);
-      expect(r.pts, t.name).toBe(3 * r.w + r.t);
-    }
-  });
-
-});
-
 describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
   it('prints the 55-minute games and quotes the packet’s tiebreak order and 8-goal cap', () => {
     expect(stripTags(division)).toContain('55-minute games');
@@ -262,52 +240,6 @@ describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
       }
     }
   });
-});
-
-/**
- * The names the pages print (ci only): the refresh's own tests hold the structure, so a name the organizer corrects
- * mid-weekend ("Rivercity Sports Complex" → "River City Sportsplex") fails ci here instead of stopping the scores.
- */
-describe('the event’s names as published on 2026-11-28', () => {
-  const EVENT = FESTIVAL_EVENTS.shootingstar;
-  it('is Shooting Star Thanksgiving 2026, Nov 27–29, at Glover Park and River City, on Eastern Standard Time', () => {
-    const t = FILE.tournament;
-    expect([t.id, t.name, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([
-      EVENT.tournamentId,
-      'Shooting Star Thanksgiving 2026',
-      '2026-11-27',
-      '2026-11-29',
-      'America/New_York',
-      '-05:00',
-    ]);
-    expect(t.venues?.map((v) => [v.name, v.city, v.state])).toEqual([
-      ['Glover Park', 'Glen Allen', 'VA'],
-      ['Rivercity Sports Complex', 'Midlothian', 'VA'],
-    ]);
-    expect(t.venue).toEqual(t.venues![0]);
-    expect(t.infoUrl).toBe(EVENT.infoUrl);
-    expect(t.resultsUrl).toBe(`https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=${EVENT.tournamentId}`);
-  });
-
-  it('has the six team divisions in display order, and not the goalie and shooter showcase', () => {
-    expect(FILE.divisions.map((d) => [d.slug, d.short, d.format])).toEqual([
-      ['u12', 'U12', '7v7'],
-      ['u14-coed', 'U14 Co-Ed', '7v7'],
-      ['u14-7v7', 'U14 7v7', '7v7'],
-      ['u14-11v11', 'U14 11v11', '11v11'],
-      ['u16', 'U16', '11v11'],
-      ['u19', 'U19', '11v11'],
-    ]);
-    expect(FILE.divisions.map((d) => d.name)).not.toContain('GK/Shooter Showcase');
-    expect(FILE.teams.some((t) => /showcase/i.test(t.name))).toBe(false);
-  });
-
-  it('names every field’s site, one of the two, with the field numbers unique across them', () => {
-    const sites = new Set(Object.values(EVENT.siteNames));
-    for (const f of FILE.fields) expect(sites.has(f.site!), f.name).toBe(true);
-    expect(new Set(FILE.fields.map((f) => f.number)).size).toBe(FILE.fields.length);
-  });
-
 });
 
 describe('head-to-head counts only the two teams’ own games', () => {

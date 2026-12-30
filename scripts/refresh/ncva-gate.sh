@@ -5,7 +5,8 @@
 # so what CI would have caught must be caught here:
 #
 #   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's test job runs it in two halves, each a 20-minute
-#      job; its gates job runs the typecheck and lint);
+#      job; its check job runs the typecheck and lint). A test that fails holds the file only when it passes without it
+#      (scripts/refresh/blame.ts);
 #   2. the volleyball Worker, the build deploy.yml uploads, and the four checks ci's volleyball job runs on it, with
 #      ci's env (SCVAL_SPORT=volleyball, SCVAL_BUILD_AT): `pnpm build:cloudflare`, `pnpm assert:vinext --cloudflare`
 #      (every route prerendered and packaged), then `pnpm assert:budgets --vinext`, `pnpm assert:copy --vinext` and
@@ -42,6 +43,17 @@ show() {
 status=0
 timeout -k 30s "$suite_timeout" pnpm test > "$tmp/ncva-test.log" 2>&1 || status=$?
 show "$tmp/ncva-test.log"
+
+# A test that fails without this read too was broken by a merge, and holds nothing back.
+failed="$(sed 's/\x1b\[[0-9;]*m//g' "$tmp/ncva-test.log" | awk '$1 == "FAIL" { print $2 }' | sort -u)"
+if [ "$status" = 1 ] && [ -n "$failed" ]; then
+  before=HEAD~1
+  [ -z "$(git status --porcelain -- data)" ] || before=HEAD
+  # shellcheck disable=SC2086 # a list of test files
+  if pnpm exec tsx scripts/refresh/blame.ts "$before" $failed > "$tmp/ncva-blame.log" 2>&1; then status=0; fi
+  show "$tmp/ncva-blame.log"
+fi
+
 if [ "$status" != 0 ]; then
   {
     if [ "$status" = 124 ] || [ "$status" = 137 ]; then

@@ -23,7 +23,8 @@ hockey.
 | `pnpm build:cloudflare`, `pnpm preview:cloudflare` | the Worker, and that Worker run locally in workerd (port 4173). It empties `dist/`, so run `pnpm build:vinext` again before `pnpm start:vinext` |
 | `pnpm assert:prerender`, `pnpm assert:budgets`, `pnpm assert:copy`, `pnpm assert:text-runs` | after `pnpm build`: every route prerendered in the right number, the size limits, the copy rules |
 | `pnpm assert:vinext` | the prerender check of a vinext build (`--cloudflare` for a Worker's) |
-| `pnpm gate:d` | all three builds with every check, on one machine |
+| `scripts/checks/site.sh <build\|read\|serve\|smoke\|axe> <next\|node\|workers>` | one step of what CI does to a site, on one of the servers it can run on. `SCVAL_SPORT` names the site; axe needs `pnpm exec playwright install chromium` once |
+| `pnpm gate:d` | all of those steps, on every server |
 | `pnpm typecheck:scope 'src/domain/**'` | the same typecheck, failing only on errors inside the globs. Not a CI gate |
 
 A refresh can be run on recorded responses, offline. What it writes goes beside `--out`:
@@ -47,8 +48,8 @@ None is a secret and none is needed to develop.
 | `SITE_URL` | build | the site's own origin, for canonical links, the sitemap and link previews. Unset, `http://localhost:3000`: set it before a production build |
 | `SCVAL_BUILD_AT` | build | the instant the "data is old" notice is measured against. Pin it and two builds of a commit are the same bytes |
 | `SCVAL_SNAPSHOT`, `SCVAL_HISTORY`, `SCVAL_PLAYER_STATS`, `SCVAL_JV`, `SCVAL_FRESHMAN`, `SCVAL_TEAM_ROSTERS`, `SCVAL_ROSTERS_ENRICHMENT`, `SCVAL_PLAYER_INDEX` | module load | a path to read in place of the committed file of that name. Never on a Worker, which has no filesystem |
-| `SCVAL_SKIP_BUILD_TYPECHECK` | `next build` | `1` skips Next's own typecheck. CI sets it because its `gates` job runs one over the whole tree |
-| `SCVAL_BASE_URL`, `SCVAL_A11Y_SAMPLE`, `SCVAL_A11Y_ROUTES`, `SCVAL_A11Y_SCORE_VIEW`, `SCVAL_A11Y_CONCURRENCY` | `scripts/checks/a11y-axe.mjs` | which server, how many pages, which ones, and how many at once |
+| `SCVAL_SKIP_BUILD_TYPECHECK` | `next build` | `1` skips Next's own typecheck. CI sets it because its `check` job runs one over the whole tree |
+| `SCVAL_BASE_URL`, `SCVAL_A11Y_SAMPLE`, `SCVAL_A11Y_ROUTES`, `SCVAL_A11Y_CONCURRENCY` | `scripts/checks/a11y-axe.mjs` | which server, how many pages, which ones, and how many at once |
 | `SCVAL_STAGE_TRACE` | the pipeline | records each stage's games; the tests use it |
 | `SCVAL_CONTACT` | the live readers | the contact address a reader sends with its requests |
 | `CHROME_BIN`, `CHROME_NO_SANDBOX` | `scripts/by-hand/` | the browser one club-roster reader drives |
@@ -103,7 +104,7 @@ A test file is one of three kinds. Decide which before you write it.
   fail them. A test that needs a finished season reads `tests/fixtures/field-hockey-2026-final/`.
 - **The refresh gate, `tests/refresh/`.** What must be true of a committed file whatever the sources posted: it loads,
   its joins hold, its pages render. It names no player, count or date. This is all a refresh runs before it commits.
-  A full run renders field hockey's pages only, so each other sport's CI job runs it as that sport.
+  A full run renders field hockey's pages only, so CI also runs it as each sport, beside the sport's build.
 - **Checks of hand-kept files.** The curated files are held to rules their schemas cannot state. They run in CI, on the
   pull request that edits the file. A record that a roster refresh made stale is not a failure: `pnpm roster-drift`
   reports it, `pnpm off-campus` an entry of the off-campus table that no game answers to, and `pnpm squad-levels` a player
@@ -122,15 +123,16 @@ file.
 
 | Job | What it proves |
 |---|---|
-| `gates` | types, lint, roster drift, stale citations |
+| `check` | types, lint, the shell scripts (shellcheck) and the workflows (actionlint; zizmor for their security), roster drift, stale citations, and that a deploy by hand would start |
 | `test` | the whole suite, in two halves |
-| `a11y` | field hockey's `next build`: routes, sizes and copy; then `next start` under the response contract and axe |
-| `vinext` | the same app on vinext's Node server, under the same contract, and axe |
-| `cloudflare` | field hockey's Worker: a dry-run deploy, the packaged pages, and the contract in workerd |
-| `sport` | each other sport's Worker, with the same checks on its prerender. Volleyball's is then served in workerd for the contract and axe, the VAL's for axe alone; soccer's and basketball's are not served |
+| `soccer (workers)` and the like | each site's Worker, as it ships: built; every page read for its route, weight and copy; then served in workerd and held to the response contract and axe |
+| `field-hockey (next)`, `field-hockey (node)` | the same for the two other ways to host the app: `next start`, and vinext's Node server |
 
-On a pull request the accessibility pass runs once, against vinext's Node server and on a sample of the theme and width
-pairs; a push to `main` runs it on all three servers and every pair. A site's deploy is not CI's job
+`.github/workflows/codeql.yml` is apart from it: GitHub's security analysis, on a pull request that changes code and of
+`main` once a week.
+
+The steps of a site are `scripts/checks/site.sh`'s, so each can be run alone on your machine. On a pull request axe checks
+half the pairs of theme and width; on `main`, all of them. A site's deploy is not CI's job
 ([deployment.md](deployment.md)).
 
 ## Comments

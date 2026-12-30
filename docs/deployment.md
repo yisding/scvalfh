@@ -42,10 +42,13 @@ Cloudflare build reads `.env.cloudflare` and never `.env.production`. The produc
 `cloudflare.config.ts` picks the name from `SCVAL_SPORT`. Cloudflare builds nothing itself, so no build uses its build
 minutes, and GitHub's runners are free for a public repository.
 
-**What starts it**: a push to `main`, the end of any workflow that pushes data (GitHub starts nothing for a push made with a
-workflow's own token), a tournament's refresh as soon as it has pushed, and once a day a schedule. Each run has a job per site, and every job does the same: check out
-`main`'s tip, ask Cloudflare which commit the site is serving, and deploy only if a file the site is built from has
-changed since. The run's summary says why each site was deployed or left.
+**What starts it**: a push to `main`; a refresh, as soon as it has pushed (GitHub starts nothing by itself for a push made
+with a workflow's own token); and once a day a schedule. The first job, `plan`, asks Cloudflare which commit each site is
+serving, and names the sites that a file they are built from has changed for since. Each of those has a job of its own,
+which builds `main`'s tip and uploads it. The run's summary says why each site was deployed or left.
+
+One site has one deploy at a time, and one more waiting. A push that lands during a deploy finds that site still behind, so
+now and then a site is deployed twice where once would do.
 
 **What a site is built from** is everything but what no build reads (the docs, the tests, the refreshes' code, the player
 registry) and the other sports' data folders. So one sport's scores rebuild one site. `scripts/bundler/site-paths.mjs` is the
@@ -82,7 +85,7 @@ site, changed or not". **To turn kept pages back on** after a fault that was not
 under Actions, Caches.
 
 **The comparison is with what is live**, not with the push before: each version is tagged with its commit, and
-`scripts/deploy/deploy-gate.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
+`scripts/deploy/plan.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
 the next run. A version uploaded by hand has no tag, so the next run deploys that site again.
 
 **The daily run** also deploys a site built more than 20 hours ago. Some pages go by the day they are built: the home page's
@@ -105,13 +108,14 @@ and when GitHub drops a run. The timer is deployed by hand from `workers/refresh
 One Cloudflare token deploys every site, and the logos. It is in the repository's `cloudflare` environment (Settings, Environments), which only
 `main` can use, so no pull request can read it:
 
-- secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens) with one policy, scope
-  **Specified Workers**, the five sites' Workers and `scvalfh-logos`, role **Editor**. That role updates Workers that exist; it cannot make or
-  delete one, or touch a domain;
+- secret `CLOUDFLARE_API_TOKEN`: an account API token (Cloudflare: Manage account, Account API tokens). A deploy needs it to
+  edit six Workers that exist, the five sites' and `scvalfh-logos`, and nothing else. The one in use covers more, the
+  ncfh.net zone among it, so handle it as the key to the domain too. No workflow uses the rest: each uploads a version and
+  moves the traffic to it, and leaves routes and domains as they are;
 - variable `CLOUDFLARE_ACCOUNT_ID`: the account they are in. It is not a secret.
 
-A new sport's Worker is made by hand once (below), then added to the token's policy. When the token has expired or been
-revoked, each job fails in its first seconds with Cloudflare's answer.
+A new sport's Worker is made by hand once (below); see that the token's policy covers it. When the token has expired or been
+revoked, `plan` fails in its first seconds with Cloudflare's answer.
 
 ### From your machine
 

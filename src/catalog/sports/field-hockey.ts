@@ -82,6 +82,7 @@ export const FIELD_HOCKEY_GIRLS_SEASON = {
   sport: FIELD_HOCKEY,
   gender: 'girls',
   primary: 'maxpreps',
+  secondary: ['sblive', 'vnn', 'cifss'],
   /** [V] only Varsity is verified end to end */
   level: 'Varsity',
   /** [V] the bootstrap page's gendersport */

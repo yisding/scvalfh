@@ -1,0 +1,59 @@
+# GitHub's own security analysis of the code and of these workflows: on each pull request that changes any, and of main once
+# a week. Its findings are in the repository's Security tab.
+#
+# It is a file and not GitHub's default setup because that also ran on every push to main, the refreshes' data too, and
+# kept a database of 350 MB from each: most of the cache the deploys share.
+
+name: codeql
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'data/**'
+      - 'docs/**'
+      - 'public/**'
+  schedule:
+    # Mondays at 1:35 AM Pacific (2:35 in summer), in an hour no refresh uses.
+    - cron: '35 9 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    # A fork has its own settings for this.
+    if: github.repository == 'yisding/scvalfh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # hands in the findings
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The fixtures are pages other sites served, kept as they came.
+      - name: Start CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config: |
+            paths-ignore:
+              - tests/fixtures
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

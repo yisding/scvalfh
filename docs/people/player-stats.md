@@ -123,7 +123,7 @@ record or a rate needs at least half the median team's number of results (the te
 are named). Boards rank 1, 2, 2, 4 and list up to 10th place with every row tied for it; a player
 board opens to 25th the same way.
 
-Stats change after every game, so `update-data.yml` runs this twice a day in season, right after
+Stats change after every game, so `update-data-sport.yml` runs this twice a day in season, right after
 `fetch-data`, and commits the file with the snapshot when it changed. A failed stats fetch never
 stops the score refresh: the step may fail, and a team whose call failed keeps its previous rows
 (`carried-forward`). When nothing but the run's stamp would change, the script leaves the file

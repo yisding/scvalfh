@@ -17,7 +17,7 @@
  *   pnpm fetch-player-stats --fetched-at <iso>    pin the stamp (reproducible fixture builds)
  *   pnpm fetch-player-stats --force               run even outside the season window
  *
- * Stats move after every game, so .github/workflows/update-data.yml runs this right after
+ * Stats move after every game, so .github/workflows/update-data-sport.yml runs this right after
  * `pnpm fetch-data`, twice a day in season; each call is 0.2–35 KB. The budget is the MaxPreps
  * client's own (concurrency <= 3, 500 ms between request starts, 15 s timeout, retry 429/5xx only).
  * Run `pnpm fetch-rosters` first when the rosters have changed: a stats row whose player is not on

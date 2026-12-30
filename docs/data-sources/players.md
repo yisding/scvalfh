@@ -675,7 +675,7 @@ Gotchas, all **[V]**:
   "no stats" case as the five teams above), and 0 teams failed.
 - Budget: 102 calls of 0.2–35 KB (one per registry team; 99, 49 and 43 at earlier measurements, 43 at about 25 s), at
   the primary client's courtesy ceiling (≤3 concurrent, ≥500 ms between starts), twice a day in season:
-  `.github/workflows/update-data.yml` runs `pnpm fetch-player-stats` right after the core sweep
+  `.github/workflows/update-data-sport.yml` runs `pnpm fetch-player-stats` right after the core sweep
   (non-fatal) and commits `data/field-hockey/player-stats.json` with the snapshot when its content changed; the
   script leaves the file untouched when only its `fetchedAt` stamps would move.
   Each team a game note credits costs one more call, the per-game totals (above): one on 2026-10-06.

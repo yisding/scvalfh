@@ -154,7 +154,7 @@ take out what only the prerender or another sport needs. [deployment.md](deploym
 | `scripts/checks/assert-prerender.ts` | every route prerendered, in exactly the number the data gives |
 | `scripts/checks/assert-budgets.ts` | page weight, first-load JavaScript, Worker size and start-up |
 | `scripts/checks/assert-copy.ts` | the built HTML makes no claim the data does not support |
-| `scripts/checks/smoke-server.sh`, `scripts/checks/a11y-axe.mjs` | the response contract; no serious accessibility violation, both themes, phone and desktop. CI does not run them for every sport ([development.md](development.md#ci)) |
+| `scripts/checks/smoke-server.sh`, `scripts/checks/a11y-axe.mjs` | the response contract; no serious accessibility violation, both themes, phone and desktop. CI runs both on every site ([development.md](development.md#ci)) |
 | `tests/architecture/doc-paths.test.ts` | the paths, links and section numbers in these documents |
 
 ## To change X, open Y

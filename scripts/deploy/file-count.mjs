@@ -4,7 +4,7 @@
  *
  *   node scripts/deploy/file-count.mjs     after `pnpm build:cloudflare`
  *
- * Prints the count, and gives deploy.yml the thousand it has passed (`passed`: 18000 or 19000, empty below that).
+ * Prints the count and the thousand it has passed (18000 or 19000, nothing below that) for warn-of-file-limit.sh.
  * scripts/checks/assert-vinext-prerender.ts --cloudflare counts with it too, on every pull request.
  */
 import fs from 'node:fs';
@@ -43,7 +43,6 @@ export const say = (count) => `${count.toLocaleString('en-US')} of the ${FILE_LI
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const count = countFiles(ASSETS);
-  console.log(say(count));
-  const { GITHUB_OUTPUT } = process.env;
-  if (GITHUB_OUTPUT) fs.appendFileSync(GITHUB_OUTPUT, `count=${count}\npassed=${passed(count) ?? ''}\n`);
+  console.error(say(count));
+  console.log(`${count} ${passed(count) ?? ''}`);
 }

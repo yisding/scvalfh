@@ -23,7 +23,7 @@ const READS = [/process\.env\.([A-Z]\w*)/g, /readOverride\([^)]*?'(SCVAL_\w+)'/g
 const SHELL_READS = [/\$\{?(SCVAL_\w+)/g];
 
 /** Set by the machine a script runs on, and nobody's to choose. */
-const SET_BY_THE_SYSTEM = new Set(['TMPDIR', 'GITHUB_ACTIONS']);
+const SET_BY_THE_SYSTEM = new Set(['TMPDIR', 'RUNNER_TEMP', 'GITHUB_ACTIONS', 'GITHUB_OUTPUT', 'GITHUB_REPOSITORY_OWNER']);
 
 const read = new Set<string>();
 for (const file of FILES) {

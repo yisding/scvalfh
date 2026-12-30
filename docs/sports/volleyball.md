@@ -6,10 +6,10 @@
 ```bash
 SCVAL_SPORT=volleyball pnpm build-scval-volleyball-fixtures     # data/volleyball/official/scval-2026.json, from the two schedule texts
 SCVAL_SPORT=volleyball pnpm build-bval-winter-fixtures          # data/volleyball/official/bval-2026.json, from the four division texts
-SCVAL_SPORT=volleyball pnpm fetch-data --no-sblive --no-vnn --no-cifss   # data/volleyball/snapshot.json
+SCVAL_SPORT=volleyball pnpm fetch-data                           # data/volleyball/snapshot.json
 SCVAL_SPORT=volleyball pnpm fetch-rosters                        # data/volleyball/rosters.json
 SCVAL_SPORT=volleyball pnpm fetch-rosters --level jv             # data/volleyball/jv-rosters.json
-SCVAL_SPORT=volleyball pnpm fetch-jv --no-sblive                 # data/volleyball/jv.json
+SCVAL_SPORT=volleyball pnpm fetch-jv                             # data/volleyball/jv.json
 SCVAL_SPORT=volleyball pnpm fetch-player-stats                   # data/volleyball/player-stats.json
 SCVAL_SPORT=volleyball pnpm fetch-prior-season                   # data/volleyball/prior-season.json (2025, seeds the ratings)
 SCVAL_SPORT=volleyball pnpm fetch-prior-players                  # data/volleyball/prior-players.json
@@ -75,7 +75,8 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **A forfeit entered 0-0 with the winner marked** is that side's win, in every sport (`sideOutcome` in
   `src/domain/games/score.ts`): Andrew Hill v KIPP San Jose Collegiate, Oct 16, was the first one any build held.
 - **No cifsshome.org cross-check**: a girls volleyball season is past the listing's 60-page cap in every
-  Section it reads, so the refresh runs with `--no-cifss` and /about says no comparison has been made.
+  Section it reads, so no refresh reads it (`secondary` in `src/catalog/sports/volleyball.ts`) and /about says no
+  comparison has been made.
 - **Last season**: /history/2025-26 has SCVAL's 2025-26 final standings and all-league teams from scval.com's
   PDFs (`data/volleyball/official/scval-all-league-2025-26.json`; the De Anza documents print a graduating class
   for a grade, and one El Camino JV row prints "7", stored with no grade), and the WCAL's and the WBAL's from
@@ -144,10 +145,9 @@ no data file: they read the loader at build time, so the event file stays out of
 (`assert-vinext-prerender.ts --cloudflare` scans the bundle for the file's strings). To build and check them:
 
 ```bash
-SCVAL_SPORT=volleyball pnpm build && SCVAL_SPORT=volleyball pnpm assert:prerender && SCVAL_SPORT=volleyball pnpm assert:budgets
-SCVAL_SPORT=volleyball pnpm exec tsx scripts/checks/lib/club-season-samples.ts     # the pages smoke and axe sample
-SCVAL_SPORT=volleyball bash scripts/checks/smoke-server.sh http://127.0.0.1:3000 next
-SCVAL_SPORT=volleyball SCVAL_A11Y_SCORE_VIEW=/schedule node scripts/checks/a11y-axe.mjs
+export SCVAL_SPORT=volleyball
+for step in build read serve smoke axe; do scripts/checks/site.sh $step workers; done
+pnpm exec tsx scripts/checks/lib/club-season-samples.ts     # the pages smoke and axe sample
 ```
 **Following club teams** (2026-12-12; DESIGN §41.8; item 5b). A team page's "Follow" button stores the team in its season, `<season>/<slug>` (`2025-26/g16aaa1nc`; the slug is its code in lower case, or `<event key>-<row id>` for a team with no code), in this browser's `localStorage` under `scvalfh.clubTeams`, space-separated, at most 40, the festival's pattern with a list of its own: a head script stamps `<html data-club-follow="…">` before first paint and a generated stylesheet reveals the hub's link to `/club-season/your-teams` (hiding the hub's sentence on how to follow), the cards on that page and the day pages' "Teams you follow" block, and stars the team on every day page, so no page waits for JavaScript and nothing shifts. The season is part of the entry because a club gives a code to another group of players the next season: last season's follow finds last season's team only. An entry of any other form (a bare slug) is dropped where it is read. A slug the team had earlier in its season (`formerSlugs`, in any of the season's events) finds the team too, on every page. With 40 stored, the button is disabled and links "Your teams". The feature ships two small scripts and the head script: the button on team pages and a piece on `/club-season/your-teams` that prunes the stored list (a team the build no longer has stops counting toward the 40; a former slug becomes the current one); a list that holds only teams with no page here shows a line saying so on that page until it is pruned. Both scripts are imported inside a branch folded on `SCVAL_SPORT`, so the other builds carry neither.
 
@@ -289,9 +289,8 @@ school pages and 116 JV rows on 23 pages carry a team link (502 of the 828 rows 
 summary. The other builds' pages are unchanged.
 
 Not done yet: the hosting project and its domain, and the CCS Volleyball Bylaws' allocation of the field. The smoke
-and axe passes run on this build in ci's sport job (volleyball), against the Worker under `workerd` (2026-12-12, item
-5a). Both scripts follow the home switch (`scripts/checks/smoke-server.sh` reads it from `src/catalog/sports/home.ts`); axe's score-view
-probes are aimed at the score view here with `SCVAL_A11Y_SCORE_VIEW=/schedule`.
+and axe passes run on this build in ci (`volleyball (workers)`), against the Worker under `workerd` (2026-12-12, item
+5a). Both follow the home switch, read from `src/catalog/sports/home.ts`.
 
 ## Girls volleyball: SCVAL and BVAL (2026-11-14)
 
@@ -414,7 +413,6 @@ PAL's own volleyball documents (its site refuses scripts) are not done ([The res
 `scripts/checks/assert-budgets.ts` moved from baseline + 1700 KB to + 2500 KB (92 % used), by the rule of every earlier move.
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
-BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
-smoke and axe passes on the volleyball build; the volleyball programs' own Instagram
+BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the volleyball programs' own Instagram
 accounts. The club season has a plan, and its league half is built (items 1 to 8 under [Ready to build](../design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06); item 8b, the
 tournaments and the Premier League are not): the next section.

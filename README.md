@@ -122,8 +122,8 @@ On every pull request (`.github/workflows/ci.yml`):
 - limits on page weight, first-load JavaScript, Worker size and Worker start-up;
 - the built HTML scanned for claims the data does not support
   ([`scripts/checks/lib/copy/`](scripts/checks/lib/copy/));
-- the response contract over HTTP (field hockey and volleyball), and an accessibility pass in both themes at phone and
-  desktop width (those two and the VAL). Soccer's and basketball's builds are checked on their prerendered files only.
+- each site's Worker served as it ships, held to the response contract over HTTP and to an accessibility pass in both
+  themes at phone and desktop width.
 
 A sport's refresh runs the checks in `tests/refresh` on the files it fetched. When they refuse the scores, nothing is
 committed. When they refuse a file the scores can do without, such as the statistics, it is put back to its last good

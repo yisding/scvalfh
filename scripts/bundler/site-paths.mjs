@@ -1,6 +1,6 @@
 /**
  * What each site is built from: which changed files leave a sport's Worker as it was, and so need no deploy of it
- * (docs/deployment.md, "How the sites deploy"). scripts/deploy/deploy-gate.mjs asks before each deploy.
+ * (docs/deployment.md, "How the sites deploy"). scripts/deploy/plan.mjs asks before each deploy.
  *
  * A site is built from every path but:
  * - what no build reads (NOT_READ_BY_ANY_BUILD);
@@ -11,7 +11,7 @@
  * It is a list of what to leave out, so a new folder rebuilds every site until someone adds it here.
  * tests/operations/site-paths.test.ts walks the build's imports and fails if one reaches a path left out.
  *
- * Plain JavaScript, importing nothing: the gate runs before anything is installed.
+ * Plain JavaScript, importing nothing: the plan is made before anything is installed.
  */
 
 /** Each sport's Worker (cloudflare.config.ts WORKER_NAMES, which the test holds this to). */
@@ -24,6 +24,15 @@ export const WORKER_NAMES = {
 };
 
 /** @typedef {keyof typeof WORKER_NAMES} SiteSport */
+
+/** Where each is served (src/catalog/sports/sites.ts SPORT_SITE_ORIGINS, which the test holds this to). */
+export const SITE_ORIGINS = {
+  'field-hockey': 'https://ncfh.net',
+  soccer: 'https://soccer.ncfh.net',
+  basketball: 'https://basketball.ncfh.net',
+  volleyball: 'https://volleyball.ncfh.net',
+  'val-soccer': 'https://mssoccer.ncfh.net',
+};
 
 export const SITE_SPORTS = /** @type {SiteSport[]} */ (Object.keys(WORKER_NAMES));
 

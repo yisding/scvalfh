@@ -138,8 +138,7 @@ const FIELD_HOCKEY_SECTIONS = [
     shootout: null,
     // The end is OUR choice, as for the San Diego Section: two weeks after the Nov 14 final, so a late score or box
     // score still lands on the one weekly refresh after the daily ones stopped (the Nov 28 run). It is also the latest
-    // end, so it is where the data refresh stops (seasonWindowBounds; .github/workflows/update-data.yml's SEASON_END is
-    // held to it).
+    // end, so it is where the data refresh stops (seasonWindowBounds).
     seasonWindow: { start: '2026-08-01', end: '2026-11-28' },
     noChampionshipNote: null,
     outsideTournament: null,

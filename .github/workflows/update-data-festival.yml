@@ -1,14 +1,11 @@
-# The 2026 National Hockey Festival (USA Field Hockey, Nov 26-28, Paradise Coast Sports Complex, Naples, Fla.;
-# /tournaments/festival/2026): refreshes data/field-hockey/festival.json from TourneyMachine's feed while the event is
-# on, and the push deploys the field hockey Worker. The job is update-data-tournament.yml's.
+# The National Hockey Festival (Nov 26-28, 2026, Naples, Fla.), every ten minutes while games are on. The job is
+# update-data-tournament.yml's.
 #
-# The cron lines are exactly what `pnpm festival-crons` derives from the slots as first published: six runs after each
-# slot's end and one late each day, in UTC (Naples is on EST). A run warns when TourneyMachine has moved a slot: paste
-# the lines it prints here. The reasoning, and what a red run leaves: docs/operations/refreshes.md, "The TourneyMachine
-# events".
+# The lines are what `pnpm festival-crons` derives from the slots. A run warns when TourneyMachine moves one, and prints the
+# lines to paste.
 
 name: update-data-festival
-# watch-tournaments.yml knows a run it started for a change by this title: a run's inputs are not in GitHub's list of runs.
+# watch-tournaments.yml knows a run it started by this title: GitHub's list of runs does not give their inputs.
 run-name: update-data-festival${{ inputs.change && format(' ({0})', inputs.change) || '' }}
 
 on:
@@ -21,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside Nov 26-28 (Eastern), and read the whole feed even when its version is the committed one'
+        description: 'Read it on any day, and even when TourneyMachine says nothing changed'
         type: boolean
         default: false
       change:
@@ -30,24 +27,12 @@ on:
         default: ''
 
 permissions:
-  contents: write
-  # update-data-tournament.yml starts deploy.yml.
-  actions: write
-
-# Its own group, not the other refreshes' `update-data`: GitHub keeps one pending run a group, and that one is busy in
-# the event's hours. One festival refresh at a time, never cancelled.
-concurrency:
-  group: update-data-festival
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
 
 jobs:
   refresh:
     uses: ./.github/workflows/update-data-tournament.yml
     with:
       event: festival
-      label: the festival
-      tournament_id: h20260601141424398b290c0851f3e4c
-      first_day: '2026-11-26'
-      last_day: '2026-11-28'
-      test_files: tests/data/festival-file.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts tests/store/tournaments/festival-clubs.test.ts
-      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      fetch: fetch-festival --event festival ${{ inputs.force && '--force' || '--playing' }}

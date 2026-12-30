@@ -1,195 +1,27 @@
-# The Valley Athletic League's middle school girls soccer site's data refresh (SCVAL_SPORT=val-soccer): the league's own
-# TeamSideline site, one page for the 7th/8th grade snapshot and one for the 6th/7th grade JV file. No other source
-# carries these schools and the build lists no players, so the job is its own: no stats, roster or registry step. It
-# commits data/val-soccer/snapshot.json, its meta and claims files and jv.json only where the content changed.
-#
-# Twice a day, an hour after soccer, in the months of the window (src/catalog/leagues/config/val-soccer/sections.ts: Nov
-# 21 to Feb 11, Pacific), which the scripts themselves hold. The reasoning, and what a red run leaves:
-# docs/operations/refreshes.md, "The sport refreshes".
+# The Valley Athletic League's middle school girls soccer, twice a day in the months of its season. The league's own site
+# has the games of both grades, and no players. The scripts hold the season's days, and update-data-sport.yml the job.
 
 name: update-data-val-soccer
 
 on:
   schedule:
-    - cron: '30 15 * 1-2,11-12 *'
     - cron: '30 6 * 1-2,11-12 *'
+    - cron: '30 15 * 1-2,11-12 *'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside the Nov 21 - Feb 11 season window'
+        description: 'Read even outside the season window'
         type: boolean
         default: false
 
 permissions:
-  contents: write
-  # One issue per file group a run held back (see "Held-back issues").
-  issues: write
-
-# Shared with the other refreshes: one refresh at a time on main, whichever build.
-concurrency:
-  group: update-data
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
+  issues: write # opens an issue for what it held back
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
-    # Two pages of the league's own site.
-    timeout-minutes: 15
-
-    env:
-      SCVAL_SPORT: val-soccer
-      # Where the Test step says why it held a file back (scripts/refresh/held-back-issues.sh files it).
-      HELD_BACK_DIR: /tmp/held-back
-
-    steps:
-      - name: Check out
-        uses: actions/checkout@v7
-        with:
-          # The branch's tip, not the commit the run was queued at: a run queued behind another refresh must start from
-          # that run's commit, or its own would conflict with it on the rebase.
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-
-      - name: Install dependencies
-        uses: ./.github/actions/setup
-
-      # Exit 1 only on a run abort (nothing written, the previous snapshot stays): a page that cannot be read, or is
-      # not the configured program and level, freezes the league, and with one league that aborts the run.
-      - name: Fetch data
-        timeout-minutes: 5
-        env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
-        run: |
-          set -euo pipefail
-          args=()
-          [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-data "${args[@]}"
-
-      # Never fatal: the 6th/7th grade page (scripts/refresh/fetch-jv.ts); a failure keeps the previous file's games.
-      - name: Fetch JV games
-        id: jv
-        continue-on-error: true
-        timeout-minutes: 5
-        env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
-        run: |
-          set -euo pipefail
-          args=()
-          [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-jv "${args[@]}"
-
-      # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every data file of the
-      # build loads through its validating loader, its joins hold and its pages render, whatever the league posted.
-      # Nothing else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them.
-      # When the gate fails and the JV file changed in this run, it goes back to the committed one and the gate runs
-      # again, so only a bad snapshot blocks the commit.
-      - name: Test
-        id: test
-        run: |
-          set -uo pipefail
-          run() { pnpm exec vitest run tests/refresh; }
-          if run; then exit 0; fi
-          if git diff --quiet -- data/val-soccer/jv.json; then
-            echo "::error::the refresh tests (tests/refresh) failed and the JV file did not change in this run"
-            exit 1
-          fi
-          echo "::warning::the refresh tests (tests/refresh) failed; testing again with the committed JV file"
-          git checkout -- data/val-soccer/jv.json
-          echo "restored=true" >> "$GITHUB_OUTPUT"
-          mkdir -p "$HELD_BACK_DIR"
-          echo "the refresh tests (tests/refresh) failed with this run's data/val-soccer/jv.json (see the run's Test step)" > "$HELD_BACK_DIR/jv.txt"
-          run
-
-      - name: Commit the data that changed
-        id: commit
-        run: |
-          set -euo pipefail
-          # The snapshot changed when its contentHash did (update-data.yml explains why a plain diff never is quiet).
-          PREV="${RUNNER_TEMP:-/tmp}/previous-val-soccer-meta.json"
-          git show HEAD:data/val-soccer/snapshot.meta.json > "$PREV" 2>/dev/null || true
-          SNAPSHOT=$(node -e '
-            const fs = require("node:fs");
-            const read = (p) => {
-              try { return JSON.parse(fs.readFileSync(p, "utf8")); }
-              catch { return null; }
-            };
-            const next = read("data/val-soccer/snapshot.meta.json");
-            const prev = read(process.argv[1]);
-            // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
-            // "today" is the day of the snapshot (src/store/season/snapshot.ts getToday), so dropping it would leave the home page on
-            // yesterday until some score changed. At most one such commit a day.
-            const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
-              || next.today !== prev.today;
-            process.stdout.write(changed ? "true" : "false");
-          ' "$PREV")
-          if [ "$SNAPSHOT" != "true" ]; then
-            echo "no snapshot change — only the run timestamp moved, on the same Pacific day"
-            git checkout -- data/val-soccer/snapshot.json data/val-soccer/snapshot.meta.json
-            # The claims file rides with the snapshot; it may be new and untracked, so remove it then.
-            git checkout -- data/val-soccer/claims.json 2>/dev/null || rm -f data/val-soccer/claims.json
-          fi
-          if git diff --quiet -- data/val-soccer/jv.json; then JV=false; else JV=true; fi
-          echo "snapshot=$SNAPSHOT" >> "$GITHUB_OUTPUT"
-          echo "jv=$JV" >> "$GITHUB_OUTPUT"
-          if [ "$SNAPSHOT" != "true" ] && [ "$JV" != "true" ]; then
-            echo "nothing to commit"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          DAY=$(node -e 'process.stdout.write(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()))')
-          SUMMARY=$(node -e '
-            const meta = require("./data/val-soccer/snapshot.meta.json");
-            const j = require("./data/val-soccer/jv.json").counts;
-            const c = meta.counts;
-            process.stdout.write(`7th/8th ${c.games} games, ${c.finals} finals · 6th/7th ${j.games} games, ${j.finals} final`);
-          ')
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$SNAPSHOT" = "true" ]; then
-            git add data/val-soccer/snapshot.json data/val-soccer/snapshot.meta.json
-            if [ -e data/val-soccer/claims.json ]; then
-              git add data/val-soccer/claims.json
-            fi
-          fi
-          if [ "$JV" = "true" ]; then
-            git add data/val-soccer/jv.json
-          fi
-          git commit -m "data: refresh val-soccer ${DAY} · ${SUMMARY}"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      # Rebase-then-push so a commit landed in between (another refresh, a human) is not clobbered.
-      - name: Push
-        id: push
-        if: steps.commit.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-      # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
-      # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/refresh/held-back-issues.sh). A refresh that keeps serving an old copy
-      # is never silent.
-      - name: Held-back issues
-        if: always() && steps.commit.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 5
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          HELD_JV: ${{ steps.test.outputs.restored == 'true' }}
-          COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
-          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
-        run: scripts/refresh/held-back-issues.sh val-soccer jv
-
-      - name: Summary
-        if: always()
-        run: |
-          {
-            echo "### update-data-val-soccer"
-            echo ""
-            echo "- snapshot changed: \`${{ steps.commit.outputs.snapshot || 'false' }}\`"
-            echo "- 6th/7th games changed: \`${{ steps.commit.outputs.jv || 'false' }}\`"
-            echo "- 6th/7th games fetch: \`${{ steps.jv.outcome || 'skipped' }}\`"
-            echo "- 6th/7th file restored after failing the tests: \`${{ steps.test.outputs.restored || 'false' }}\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+    uses: ./.github/workflows/update-data-sport.yml
+    with:
+      sport: val-soccer
+      force: ${{ inputs.force || false }}

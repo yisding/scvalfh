@@ -1,94 +1,50 @@
 # Runbook: the scheduled refreshes
 
-## The cron
+## "Failing on main: …"
 
-`.github/workflows/update-data.yml` runs `pnpm fetch-data` on a schedule, **only in season**: twice
-a day through the season (cron `0 14 * 8-11 *` and `0 5 * 8-11 *` — 7:00 AM and 10:00 PM Pacific
-during PDT), and **once a week** since 2026-11-21, with the season over (cron `0 14 * 8-11 6`, Saturday
-6:00 AM Pacific; owner decision: one more run, Nov 28, then the window closes). The crons are restricted
-to Aug-Nov so they rarely fire out of season; the cron's months are UTC, and the last in-window run,
-Nov 28 6:00 AM Pacific, is still November in UTC. A new season restores the two daily crons. A fire
-outside the window stops at the workflow's own `window` job, before the checkout, the install and the
-tests; its `SEASON_START` and `SEASON_END` are held to the sections' windows by
-`tests/operations/workflows/`. The season itself is bounded by the scripts' own Aug 1 - Nov 28 Pacific window guard
-(`inSeasonWindow` in `src/ingest/pipeline/steps/window-step.ts`, over the sections' season windows in
-`src/catalog/leagues/config/sections.ts`; `fetch-player-stats` imports the same function): a run outside it exits without
-writing anything. Right after `fetch-data` it runs `pnpm fetch-player-stats` (all 102 teams; see
-[Player stats](../people/player-stats.md#player-stats)) and then `pnpm fetch-jv` (see [JV games](../jv-and-freshman.md#jv-games)), each allowed to fail without
-stopping the run. It runs the refresh tests (`tests/refresh`; see [Tests](../development.md#tests)) against what it just wrote; if they fail, it tests
-again without this run's `data/field-hockey/jv.json`, then (keeping the new JV file) without this run's
-`data/field-hockey/player-stats.json`, and only then without either, so a JV or stats file the tests refuse never
-blocks the snapshot commit and never costs the other file's refresh (the job Summary says when a file
-was restored). It then commits `data/field-hockey/snapshot.json` +
-`data/field-hockey/snapshot.meta.json`, `data/field-hockey/player-stats.json` and `data/field-hockey/jv.json` **only where they changed**,
-in one commit; `data/field-hockey/claims.json` goes with the snapshot, and when only the run's timestamp moved it is
-reverted with it. The commit is what triggers
-your hosting provider's rebuild — that's the entire point of the job, so it deliberately does not
-carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the refresh tests still
-fails after this run's JV and stats files are restored; a frozen or partial
-league still publishes (with its reasons on the site). After a successful run it opens or updates
-one issue per official schedule revised upstream and one per league frozen in this run and the
-previous one, never more than one open issue per title.
+An issue of this title, assigned to you, says that a workflow has had no good run for half an hour or longer
+([who opens it](refreshes.md#when-one-fails)). It names the step the last run failed at and links the run; the sections
+below say what that workflow's failures mean. Fix it, then start the workflow by hand, or wait for its next run: a good
+one closes the issue. `ci` or `deploy` in the title means a merge broke `main` or a site is not being updated.
 
-A manual **Run workflow** (`workflow_dispatch`) takes the same switches as inputs: `force` (run
-outside the season window), `skip_sblive` (`--no-sblive`), `leagues` (`--leagues`) and
-`accept_regression` (`--accept-regression`, for a finals drop you have checked is real).
+## A sport's refresh
 
-For this to work on a deployed copy of this repo:
-1. **Push the repo to GitHub** with Actions enabled.
-2. Under **Settings → Actions → General → Workflow permissions**, select **"Read and write
-   permissions"** (the job needs `contents: write` to commit the refreshed snapshot back to the
-   branch — already declared in the workflow, but the repo-level default must allow it).
-3. Connect your host (see [Deploy notes](../deployment.md#building-and-deploying)) to redeploy automatically on push to `main` — most
-   static hosts do this without any extra configuration once the repo is linked.
+What it does, when, and what a failure leaves: [the sport refreshes](refreshes.md#the-sport-refreshes).
 
-## The festival refresh
+**Run workflow** starts one by hand, and reads the rosters too. `force` reads outside the season window. Field hockey's
+takes three more: `leagues` reads only those and carries the others forward, `skip_sblive` leaves si.com out, and
+`accept_regression` lets a league have fewer finals than before, for a drop you have checked is real. The same are flags of
+`pnpm fetch-data` ([below](#self-hosting-the-cron)).
 
-`.github/workflows/update-data-festival.yml` keeps `/tournaments/festival/2026` (the 2026 National Hockey Festival, Nov 26-28, Naples,
-Fla.) current while games are on: `pnpm fetch-festival` reads TourneyMachine into `data/field-hockey/festival.json`,
-`tests/data/festival-file.test.ts`, `tests/ingest/sources/tourneymachine/` and `tests/store/tournaments/festival-clubs.test.ts` run on it, and the
-file is committed (`data: refresh festival <day> · <finals> of <games> games final`) only when its content changed.
-Games start on the hour and last 55 minutes, so it runs every 10 minutes from 12 to 62 minutes after each slot ends
-(:07, :17, :27, :37, :47 and :57 past the next hour, UTC crons; each run stops after a ~30-byte version check when
-nothing changed upstream) and once more 2 h 15 min after each day's last slot. The crons are derived from the
-festival's slots: `pnpm festival-crons` prints them for the committed file (`src/domain/tournaments/event-crons.ts`).
-`tests/operations/workflows/` holds the workflow's lines to the derivation over a frozen copy of the slots as first
-published (`tests/fixtures/festival/slots-2026.json`), so a slot TourneyMachine moves never fails the suite (which
-also gates field hockey's Saturday refresh, ci and the deploy); instead the job's "Schedule drift check" step warns
-on the run, with the lines to paste, when the fetched file's crons differ from the workflow's.
+**Red** means nothing was committed, and the next scheduled run reads it all again. The log's last step says why: the
+results could not be read, they break a test with everything else put back, or three pushes lost a race. A test that fails
+without them too stops nothing: the run's page has a warning that `main` was broken before.
 
-Each run first checks, with nothing checked out, that the Eastern date is Nov 26-28 and that TourneyMachine's
-~30-byte version stamp differs from the committed file's `sourceVersion`; when they are equal the refresh job is
-skipped, so a quiet run costs one tiny request. Any error in that check refreshes anyway. The job has its own
-concurrency group, `update-data-festival`, so it never waits behind the other refreshes. A manual **Run workflow**
-with `force` runs outside the dates and reads the whole feed whatever its version. Schedules run only from the
-default branch.
+**Green with an issue, "Data refresh held back: \<sport\> \<group\>"**: the tests or the player registry refused those files.
+The issue has the failing lines. Correct the data or the test, then start the workflow by hand; the run that commits them
+closes it.
 
+## A tournament's refresh
 
-## The Shooting Star refresh
+What it does, when, and what a failure leaves: [the TourneyMachine events](refreshes.md#the-tourneymachine-events) and
+[the indoor qualifiers](refreshes.md#the-indoor-qualifiers-nitq).
 
-`.github/workflows/update-data-shootingstar.yml` does the same for `/tournaments/shootingstar/2026` (Shooting Star Thanksgiving 2026,
-Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootingstar` writes
-`data/field-hockey/shootingstar.json`, the festival's tests plus `tests/data/shootingstar-file.test.ts` run on it, and it
-commits `data: refresh shootingstar <day> · <finals> of <games> games final` only on a content change, in its own
-concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
-(`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
+| Workflow | Event | Its file, in `data/field-hockey/` |
+| --- | --- | --- |
+| update-data-festival | National Hockey Festival, Nov 26-28, 2026 | `festival.json` |
+| update-data-shootingstar | Shooting Star Thanksgiving, Nov 27-29, 2026 | `shootingstar.json` |
+| update-data-winterescape | NFHCA Winter Escape Showcase, Jan 15-17, 2027 | `winterescape.json` |
+| update-data-nitq | the indoor qualifiers, Dec 12, 2026 to Jan 18, 2027 | `nitq.json`, `nitq-qualified.json` |
 
-`.github/workflows/update-data-nitq.yml` keeps `/tournaments/nitq/2026-27` and its sites current through the qualifier season (DESIGN §49.8):
-`pnpm fetch-nitq` reads each site playing within a fortnight from TourneyMachine's HTML pages, since the JSON feed is
-closed for these tournaments (DATA-SOURCES §1.16d), into its entry in `data/field-hockey/nitq.json`, finding a site new
-to the file in TourneyMachine's search; `--official` also reads USA Field Hockey's qualified-teams page into
-`data/field-hockey/nitq-qualified.json` (DATA-SOURCES §1.16j). It runs every 10 minutes through each game day, reading only when a
-playing site's version stamp moved, and daily through December and January to find newly posted sites and lists.
-`tests/data/nitq-file.test.ts` runs on what it read, and it commits `data: refresh nitq …` only on a content change.
+**Run workflow** starts one by hand, which reads the event only while it is played. `force` reads it on any day, and when
+TourneyMachine says nothing changed. The qualifiers' run reads every site near its days and USA Field Hockey's lists, or with
+`daily` off the sites being played; its `force` does not reach past those days.
 
-`.github/workflows/update-data-winterescape.yml` does the same for `/tournaments/winter-escape/2027` (the NFHCA Winter Escape Showcase,
-Jan 15-17, 2027, Sanford, Fla.): `pnpm fetch-festival --event winterescape` reads TourneyMachine's HTML pages (the
-tournament page and the four divisions shown; the showcase divisions are skipped; DATA-SOURCES §1.16i) into
-`data/field-hockey/winterescape.json`; `tests/data/winterescape-file.test.ts` runs on it, and it commits `data: refresh
-winterescape …` only on a content change. Its crons are `pnpm festival-crons --event winterescape` over the slots as
-first published (`tests/fixtures/winterescape/slots-2027.json`): every 10 minutes from the first game's end to about an
-hour after the day's last (DESIGN §54.5).
+**Red** at "Fail when not everything could be read" means the fetch gave up on something: the event, or one of the qualifiers'
+sites. What it did read is on the site, and the next run tries again. Red at the tests means nothing was pushed.
+
+**A warning that TourneyMachine moved a slot** comes with the workflow's new schedule. Paste it into the workflow and into
+`workers/refresh-timer/schedule.ts`, and deploy [the timer](#the-refresh-timer) again.
 
 ## The refresh timer
 
@@ -143,66 +99,20 @@ delete the Worker in the dashboard, or take the crons out of `wrangler.jsonc` an
 
 ## The weekly volleyball roster check
 
-`.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; [the plan](../design/club-season-plan.md), item 2b) re-reads
-the NCVA Girls Power League's rosters while the 2027 league's fill, and tells a person what the new copy turned up. It runs
-Tuesdays at 10:23 UTC (2:23 AM Pacific): December 15, 22 and 29 and every Tuesday of January and February, 11 runs from
-Dec 15 2026 to Feb 23 2027, and no other month in any year (the lines carry no year, so a later winter fires the same
-dates until the fetch's league list is rolled, and finds nothing new). Its steps:
+What it does, when, and what a failure leaves: [the volleyball club rosters](refreshes.md#the-volleyball-club-rosters). It
+commits the rosters and changes no tie: a person adds or moves each one in `data/volleyball/clubs.json`.
 
-- `pnpm fetch-club-rosters:volleyball` (about 1,190 requests, a second apart: 20 to 25 minutes) rewrites
-  `data/volleyball/club-rosters.json`;
-- `pnpm moved-club-ties:volleyball --write` stores in the copy, as `staleCitations`, every problem that
-  `src/ingest/club-rosters/moved-ties.ts` `checkCitations` (the one rule for "the copy backs this citation") finds with a citation of
-  one of its rosters, by a tie of any status, kind for kind (the key is left out when there are none, so today's file is
-  unchanged). The fetch writes no such list, so **run `--write` after a fetch you run by hand too**. It is for after a
-  fetch (and for the pull-request skew below), never after a hand edit of `clubs.json`: it prints each entry it adds under
-  a warning, and `ci` fails a pull request that stores an entry for a tie it adds or edits (below);
-- `pnpm club-rosters-changed <committed> <refetched>` decides whether the copy changed. The fetch dates the read, so a
-  week with no roster change still writes different bytes: the copy is judged by its content key (everything but
-  `fetchedAt` and the dates in the notes, so the stored list and each team's `carriedForward` are in it: a team newly
-  carried is a change, the same team carried the next week with the same `lastListed` and `since` is not,
-  `src/ingest/club-rosters/club-rosters-change.ts`, as the festival fetch's key leaves out its read's time), and when only the dates
-  differ the committed bytes are put back and nothing is committed. A league the source answered short for is refused:
-  more than a tenth of the teams it listed in the committed copy (not counting those already carried there) are not
-  listed now, absent or carried forward as `gone` (the fetch carries a dropped team that had players, so the count of
-  teams would hardly move). A wave of rosters the source lists with nobody on them is not refused: that is clubs emptying
-  their rosters for a new season, which the carry rule is for (owner decision, 2026-12-12); the commit line says how many
-  were newly carried and why;
-- **the gate is the whole suite**, `pnpm test`, on exactly the tree to be committed (the branch's tip and the new copy;
-  3 to 5 minutes). Only a copy that passes is committed, so a commit by this workflow cannot turn `pnpm test` red on
-  `main`. `tests/data/club-rosters-file.test.ts` asks the copy for every problem `checkCitations` finds to be stored, so a player
-  who moved, a roster that spells her name otherwise, a team renamed or now another club's are recorded and committed,
-  never refused; a tie a person adds that the copy does not back still fails, a stored citation excuses only its own kind
-  (a stored `not-listed` never excuses a wrong club) and never the tie's own quote and fields, and a person who moves a tie
-  runs nothing (a stored entry that is no longer a finding is allowed; the next weekly run drops it). Every test that reads
-  the live copy asks only what holds of any copy the run can commit (`tests/support/club-rosters-expectations.ts`, which
-  `tests/scripts/moved-club-ties.test.ts` also runs on copies built the way the run builds them). A red suite holds the copy, and
-  the issue names the tests that failed;
-- the two reports: `pnpm compare-club-rosters:volleyball` (a high school player a league roster lists who has no tie
-  to that club yet) and `pnpm moved-club-ties:volleyball` (below), both written to the run's summary;
-- the copy is committed (`data: refresh volleyball club rosters <day> · <teams and players, rosters changed>`) and
-  pushed with the festival's retried push (pull with rebase, three tries) only when it changed and passed. A person or a
-  merged pull request can change the ties during the half hour a run takes, so after a rebase that moved the base the
-  run writes the stored list again (amending its commit when it changed), compares the copy with the new base's again (a
-  refusal, or no change left, holds it: nothing to push) and runs the whole suite again: what is pushed has passed on
-  exactly the tree pushed, and if the suite fails there nothing is pushed and the copy is held. Both reports then run
-  again on that tree, for the summary and the issue. If the rebase dropped the run's commit because the branch already
-  held the same change, the refresh counts as pushed and the summary and the issue say so (a stored list that then
-  changed is a commit of its own, never an amend of the branch's commit);
-- one issue, "Club roster check: volleyball" (`scripts/refresh/roster-check-issue.sh`, after `scripts/refresh/held-back-issues.sh`),
-  found by its exact title in any state, is opened when a current tie's citation is not backed or a match waits for a tie
-  (not for the ties resting on carried rosters, nor for past ties' stored citations), or when the copy was not refreshed,
-  committed or pushed; only a run on the default branch writes it (a manual run on another branch reports in its summary
-  alone); it is edited in place by every later run, closed with a comment by the first run that finds both reports
-  empty, and reopened, never opened a second time, by the next run that finds something. The reports carry names from a
-  public site, so the issue and the summary fence them with `scripts/refresh/fenced-block.sh` (a fence longer than any run of
-  backticks in the text, control characters stripped, a long report cut on a line boundary, saying so).
+**The issue, "Club roster check: volleyball",** has what is for a person:
 
-When the fetch fails, the list cannot be written, the copy is refused as short, or the whole suite fails on it, the
-committed copy is put back, nothing is committed, and the summary and the issue say why; the run stays green, as the
-held-back refreshes do. It ends red only for a push that fails three times (the issue then says the refresh was committed
-in the run but not pushed, shows the unpushed copy's reports, and does not close), a `git commit` that fails (said in the
-issue the same way; it never closes it), a report that crashed, or an issue that could not be written. One skew this workflow cannot close: a pull request whose checks ran before the weekly commit and
+- *Ties whose roster no longer backs them.* The player left the roster, or it spells her name otherwise, or the team is
+  another club's now. Move the tie, or correct its quote. Until then it stays stored in the copy, so the tests pass.
+- *Players on a roster with no tie to its club.* Read the page again, and add the tie.
+- *The rosters were not refreshed*, or not pushed, and why. What to do about each: "When a refresh is refused", below.
+
+**`pnpm moved-club-ties:volleyball --write`** stores in the copy every citation it does not back. Run it after a fetch by
+hand, which stores none, and never after a hand edit of `clubs.json`.
+
+**A pull request can still turn `main` red.** One whose checks ran before the weekly commit and
 that merges after it is a tree nobody tested. If it adds or edits a tie on a roster the commit changed, `ci` on `main`
 goes red on `tests/data/club-rosters-file.test.ts` ("… not in staleCitations"); a person runs `pnpm moved-club-ties:volleyball
 --write` and commits the copy (or fixes the tie), or waits for the next weekly run, which stores the citation.
@@ -219,7 +129,7 @@ commit, so a tie edited on `main` meanwhile is not put on the pull request. An e
 was is allowed: that is the skew above, the copy moved under the tie; so is an entry that excuses nothing now. After a
 hand edit, fix the tie until the suite passes; never store its citation.
 
-**When a refresh is refused, or fails every week.** The issue's first block says why and what to do:
+**When a refresh is refused, or fails every week.** The issue says why:
 
 - *Refused as short* ("… not listed now"). A short answer from the source, a list cut off for a week: do nothing; the
   next weekly run reads again. If it repeats because the league's event is really gone, or because the fetch's `LEAGUES`
@@ -247,16 +157,6 @@ the league: …; M new club names with no record mapped: …". The ties on the r
 or a new club) or to another record. The remedy is a hand edit: add the new name (`"tm2-<club name>": "<slug>"`) to
 `clubSlugs` in `data/volleyball/club-rosters.json` and commit it; the copy then holds a team of that name, so the suite
 passes, the next fetch keeps the entry, and the next `--write` drops the stored `club-differs` entries the map now backs.
-
-**The first weekly run commits once** even if no roster changed: the 2026 league's note in the committed copy was edited
-by hand (its count of second rows), and the fetch writes the note again. The content key keeps the notes' words (only
-their read dates are left out), so that one week reads as a change; every week after that with no roster change commits
-nothing.
-
-The workflow writes no tie: a person adds or moves each one in `data/volleyball/clubs.json`. It has its own concurrency
-group (`update-club-rosters-volleyball`), `contents: write` and `issues: write`, and needs no secret but the default token.
-The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
-reads it, so the site it builds is the one already live.
 
 ## The NCVA league refresh
 
@@ -317,7 +217,7 @@ the branch may be red until a person fixes it. A failed, empty or cut answer, a 
 (the flag is read as a strict boolean), so it is never taken for a withdrawal. If the volleyball build itself fails, the
 deploy fails and the site keeps the old pages until that is fixed.
 
-**What is not gated.** The typecheck and the lint (ci's gates job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
+**What is not gated.** The typecheck and the lint (ci's `check` job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
 a failed `deploy` run in the Actions tab; nothing else reports it.
 
 | The run finds | It writes | The run ends | The issue |

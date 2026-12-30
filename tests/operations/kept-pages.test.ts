@@ -14,7 +14,7 @@ import { FESTIVAL_EVENTS, nitqSiteEvent } from '../../src/domain/tournaments/liv
 import { nitqSites } from '../../src/store/tournaments/live-event-files';
 import { REPO } from '../support/helpers';
 import { bannedChain, modulesUnder, repoPath, resolveFile, runtimeImports, specifierBase, SRC_ROOTS, type Target } from '../support/import-graph';
-import { commitAll, gitInit, put, scratchDir } from '../support/shell';
+import { commitAll, gitInit, put, scratchDir, textOf } from '../support/shell';
 
 const isResults = (file: string) => RESULTS.some(([pattern]) => pattern.test(file));
 
@@ -61,15 +61,16 @@ describe('scripts/deploy/kept-pages-key.ts', () => {
     vi.stubEnv('SITE_URL', 'https://ncfh.net');
     vi.stubEnv('GITHUB_OUTPUT', output);
     vi.stubEnv('GITHUB_ENV', env);
+    vi.stubEnv('RUNNER_TEMP', '/runner');
     vi.spyOn(console, 'log').mockImplementation(() => {});
     // A second before midnight, Pacific.
     const at = '2027-01-03T07:59:59.000Z';
     vi.useFakeTimers({ now: new Date(at), toFake: ['Date'] });
     expect(nameThePages()).toBe(0);
-    expect(readFileSync(env, 'utf8')).toBe(`SCVAL_BUILD_AT=${at}\n`);
-    // No ID, and an empty name, where something here is not committed.
+    // No ID, and an empty name, where something here is not committed: the build then draws every page and leaves none.
     const id = buildId(REPO, 'field-hockey', 'https://ncfh.net', at);
     expect(readFileSync(output, 'utf8')).toBe(`key=${id === null ? '' : keptPagesKey(REPO, id, at)}\n`);
+    expect(textOf(env)).toBe(id === null ? null : `SCVAL_BUILD_AT=${at}\nSCVAL_PAGE_CACHE=/runner/pages\n`);
   });
 });
 

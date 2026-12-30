@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * Whether a refetched kept copy of the club rosters says anything the committed one does not (the weekly roster check,
- * .github/workflows/update-club-rosters-volleyball.yml; src/ingest/club-rosters/club-rosters-change.ts):
+ * Whether a refetched kept copy of the club rosters says anything the committed one does not, for a refresh by hand: the
+ * weekly one asks the same rule (scripts/refresh/club-rosters/judge.ts; src/ingest/club-rosters/club-rosters-change.ts).
  *
  *   pnpm club-rosters-changed <committed copy> <refetched copy>
  *
@@ -12,15 +12,14 @@
  *                    carried forward as no longer in the league's list): a feed that answered short, not committed. A team
  *                    the source lists with nobody on it (carried as emptied) is not counted: that is a club emptying its
  *                    roster before a new season, which is committed and counted in the line
- * A file that is not the kept copy's shape fails (exit 1). Reads and reports only: the workflow puts the committed
- * bytes back on `unchanged` and `refused`.
+ * A file that is not the kept copy's shape fails (exit 1). Reads and reports only.
  */
 
 import { readFileSync } from 'node:fs';
 
 import { validateData } from '../../src/core/schema-primitives';
 import { ClubRostersFileSchema } from '../../src/ingest/club-rosters/club-rosters';
-import { changeLine, describeChange, oneLine } from '../../src/ingest/club-rosters/club-rosters-change';
+import { verdictOn } from '../../src/ingest/club-rosters/club-rosters-change';
 import { runCliIfMain } from '../lib/cli';
 
 const USAGE = 'Usage: pnpm club-rosters-changed <committed copy> <refetched copy>';
@@ -32,11 +31,8 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
     console.error(USAGE);
     return 2;
   }
-  const change = describeChange(load(argv[0]), load(argv[1]));
-  // One line, whatever the source's names hold (oneLine): the workflow reads it into its outputs.
-  if (change.shrunk.length > 0) console.log(oneLine(`refused: ${change.shrunk.join('; ')} (more than a tenth of a league's listed teams not listed now: a short answer; ${changeLine(change)})`));
-  else if (change.changed) console.log(oneLine(`changed: ${changeLine(change)}`));
-  else console.log('unchanged: only the read\'s time and the notes\' dates differ');
+  const { kind, line } = verdictOn(load(argv[0]), load(argv[1]));
+  console.log(`${kind}: ${line}`);
   return 0;
 }
 

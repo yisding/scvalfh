@@ -1,18 +1,8 @@
 # Brings each site's Cloudflare Worker up to main (docs/deployment.md, "How the sites deploy").
 #
-# Every job does the same thing whatever started it: check out main's tip, ask Cloudflare which commit its site is
-# serving, and build and upload only if a file the site is built from has changed since (scripts/deploy/deploy-gate.mjs).
-# So no trigger has to be right about what changed, a run started twice does nothing the second time, and a deploy that
-# failed is made up by the next run.
-#
-# What starts it:
-#   push          a person's push or merge
-#   workflow_run  a data refresh ending. Its push is made with the workflow's own token, and GitHub starts no `push`
-#                 workflow for those. A refresh that pushed nothing starts this too, and it finds nothing to do. Every
-#                 workflow that pushes is in the list (tests/operations/workflows/deploy.test.ts).
-#   by hand       a tournament's refresh, as soon as it has pushed: it does not wait for its own end ("Start the deploy")
-#   schedule      once a day, for what goes by the build's date (the home page's event notice, a club league's "today")
-#                 and for any run GitHub dropped
+# `plan` asks Cloudflare which commit each site is serving, and names the sites that a file they are built from has
+# changed for since. Each of those then has a job that builds and uploads it. So whatever starts a deploy need not know
+# what changed, one started for nothing does nothing, and one that failed is made up by the next.
 #
 # It does not wait for ci: what keeps a broken commit off main is the pull request's own run, and a refresh tests its
 # data before it pushes. A build that fails leaves the site as it was.
@@ -20,63 +10,75 @@
 name: deploy
 
 on:
+  # A person's push or merge.
   push:
     branches: [main]
-  workflow_run:
-    workflows:
-      - update-club-rosters-volleyball
-      - update-data
-      - update-data-basketball
-      - update-data-festival
-      - update-data-ncva
-      - update-data-nitq
-      - update-data-shootingstar
-      - update-data-soccer
-      - update-data-val-soccer
-      - update-data-volleyball
-      - update-data-winterescape
-    types: [completed]
-    branches: [main]
-  schedule:
-    # 1:40 AM Pacific (2:40 in summer), in an hour no refresh uses.
-    - cron: '40 9 * * *'
+  # A refresh, as soon as it has pushed ("Start the deploy"): GitHub starts no workflow for a push made with a workflow's
+  # own token. Or a person, from the Actions tab.
   workflow_dispatch:
     inputs:
       force:
         description: 'Deploy every site, changed or not'
         type: boolean
         default: false
+  # Once a day, 1:40 AM Pacific (2:40 in summer): for what goes by the day a site is built, such as the home page's notice
+  # of an event, and for a start that was lost.
+  schedule:
+    - cron: '40 9 * * *'
 
-permissions:
-  contents: read
-  # "Say that the files run out" opens one.
-  issues: write
+permissions: {}
 
 jobs:
-  # Five jobs that each decide for themselves, not one that decides and hands out the rest: a job that waits for another
-  # starts about 13 seconds later, and every deploy would pay it.
-  site:
-    name: ${{ matrix.sport }}
+  plan:
     # A fork has no Worker to deploy.
     if: github.repository == 'yisding/scvalfh'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    # Holds the Cloudflare token, for main alone.
+    environment:
+      name: cloudflare
+      deployment: false
+    outputs:
+      sites: ${{ steps.plan.outputs.sites }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          # Two seconds, not fifteen: it compares the files' names and opens none.
+          filter: blob:none
+          sparse-checkout: scripts
+
+      - name: Compare each site with main
+        id: plan
+        run: node scripts/deploy/plan.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          FORCE: ${{ inputs.force }}
+          MAX_AGE_HOURS: ${{ github.event_name == 'schedule' && '20' || '' }}
+
+  site:
+    name: ${{ matrix.sport }}
+    needs: plan
+    if: needs.plan.outputs.sites != '[]'
+    runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write # "Warn of the file limit" opens one.
+    environment:
+      name: cloudflare
+      deployment: false
 
     strategy:
       fail-fast: false
       matrix:
-        # The origins are src/catalog/sports/sites.ts's.
-        include:
-          - sport: field-hockey
-            origin: https://ncfh.net
-          - sport: soccer
-            origin: https://soccer.ncfh.net
-          - sport: basketball
-            origin: https://basketball.ncfh.net
-          - sport: volleyball
-            origin: https://volleyball.ncfh.net
-          - sport: val-soccer
-            origin: https://mssoccer.ncfh.net
+        include: ${{ fromJSON(needs.plan.outputs.sites) }}
 
     # One deploy of a site at a time, never stopped halfway. GitHub keeps one more waiting, the newest, and it builds
     # main as it is when its turn comes: of three pushes in a minute, the second is never built alone.
@@ -84,60 +86,37 @@ jobs:
       group: deploy-${{ matrix.sport }}
       cancel-in-progress: false
 
-    # Holds the one Cloudflare token, and gives it to main alone.
-    environment:
-      name: cloudflare
-      deployment: false
-
     env:
       SCVAL_SPORT: ${{ matrix.sport }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: ${{ matrix.origin }}
 
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          # All but the largest of what no build reads (scripts/bundler/site-paths.mjs), about a third of the bytes.
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/docs/
-            !/tests/
-            !/data/players.json
-            !/data/player-accounts.json
-
-      # Before the install, so a site with nothing to do is done in seconds.
-      - name: Compare with the live site
-        id: gate
-        run: node scripts/deploy/deploy-gate.mjs
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          FORCE: ${{ inputs.force }}
-          MAX_AGE_HOURS: ${{ github.event_name == 'schedule' && '20' || '' }}
+          persist-credentials: false
 
       - name: Install dependencies
         uses: ./.github/actions/setup
-        if: steps.gate.outputs.deploy == 'true'
 
       # The cards and icons this site's last builds drew, nearly half of a build's rendering (src/site/metadata/
-      # draw-image.ts). They are kept by what draws them, so a new version of the renderer starts over.
+      # draw-image.ts). A new version of the renderer starts over.
       - name: Fetch the images already drawn
-        if: steps.gate.outputs.deploy == 'true'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/images
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
           restore-keys: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-
 
       # The pages field hockey's last full build drew: a tournament's new score is on a few of them, and the build takes
-      # the rest from here (scripts/bundler/kept-pages.ts). They are kept by all that has to be the same, so there is
-      # nothing to fetch unless they can be used. A deploy asked for by hand draws everything, and so does every deploy
-      # from the time check-kept-pages.yml finds a page that would have been wrong until the rules are changed.
+      # the rest from here (scripts/bundler/kept-pages.ts). They are kept under a name made of all that has to be the
+      # same, so what is found can be used. A deploy asked for by hand draws everything, and so does every deploy from the
+      # time check-kept-pages.yml finds a page that would have been wrong until the rules are changed.
       - name: See whether kept pages are turned off
         id: off
-        if: steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey'
-        uses: actions/cache/restore@v6
+        if: matrix.sport == 'field-hockey'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages-off
           key: pages-off-${{ hashFiles('scripts/bundler/kept-pages.ts') }}
@@ -145,88 +124,54 @@ jobs:
 
       - name: Name the pages this build can use
         id: pages
-        if: steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey' && steps.off.outputs.cache-hit != 'true' && !inputs.force
+        if: matrix.sport == 'field-hockey' && steps.off.outputs.cache-hit != 'true' && !inputs.force
         run: pnpm exec tsx scripts/deploy/kept-pages-key.ts
-        env:
-          SITE_URL: ${{ matrix.origin }}
 
       - name: Fetch the pages already drawn
         id: kept
-        if: steps.pages.outputs.key != ''
-        uses: actions/cache/restore@v6
+        if: steps.pages.outputs.key
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages
           key: pages-field-hockey-${{ steps.pages.outputs.key }}
 
-      # The build ci checks on every pull request. SCVAL_BUILD_AT is not pinned as it is there: the pages measure their
-      # data's age against the moment they were really built, or against the one their name was made from, seconds before
-      # (scripts/deploy/kept-pages-key.ts).
+      # The build ci checks on every pull request, but for its time: the pages measure their data's age from now.
       - name: Build the Worker
-        if: steps.gate.outputs.deploy == 'true'
         run: |
-          mkdir -p "$SCVAL_IMAGE_CACHE"
-          ls "$SCVAL_IMAGE_CACHE" > "$RUNNER_TEMP/images-before"
+          scripts/deploy/sort-images.sh list "$SCVAL_IMAGE_CACHE" > "$RUNNER_TEMP/images-before"
           pnpm build:cloudflare
         env:
-          SITE_URL: ${{ matrix.origin }}
           SCVAL_IMAGE_CACHE: ${{ runner.temp }}/images
-          SCVAL_PAGE_CACHE: ${{ steps.pages.outputs.key != '' && format('{0}/pages', runner.temp) || '' }}
 
-      # Uploads the files Cloudflare does not have yet, then moves all traffic to the new version. The tag is what the
-      # next run's gate reads. Eight batches of files go up at once, not cf's own three (patches/cf@1.0.0-beta.6.patch); if
-      # that fails, once more at three, which sends only the files still missing.
       - name: Deploy
-        if: steps.gate.outputs.deploy == 'true'
-        run: |
-          deploy() { pnpm exec cf deploy --prebuilt --mode cloudflare --tag "$COMMIT"; }
-          SCVAL_UPLOADS_AT_ONCE=8 deploy || deploy
+        run: scripts/deploy/deploy.sh
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          COMMIT: ${{ steps.gate.outputs.commit }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
 
-      # Cloudflare takes 20,000 files a site and refuses an upload over that. A refresh adds games, and no pull request
-      # counts those, so each thousand passed from 18,000 on opens an issue (scripts/deploy/file-count.mjs): once, unless
-      # the last one was closed over a month ago.
-      - name: Say that the files run out
-        if: steps.gate.outputs.deploy == 'true'
+      # From here on the site is live.
+      - name: Warn of the file limit
         continue-on-error: true
-        run: |
-          node scripts/deploy/file-count.mjs
-          passed=$(sed -n 's/^passed=//p' "$GITHUB_OUTPUT")
-          [ -n "$passed" ] || exit 0
-          title="The $SCVAL_SPORT site has over $passed of its 20000 files"
-          since=$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          told=$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json title,state,closedAt \
-            --jq "map(select(.title == \"$title\" and (.state == \"OPEN\" or .closedAt > \"$since\"))) | length")
-          [ "$told" = 0 ] || exit 0
-          gh issue create --title "$title" --body "This deploy shipped $(sed -n 's/^count=//p' "$GITHUB_OUTPUT") files. At 20,000 Cloudflare refuses the upload, and the site stops updating. What the files are, and how to have fewer: docs/deployment.md, \"The file limit\"."
+        run: scripts/deploy/warn-of-file-limit.sh
         env:
           GH_TOKEN: ${{ github.token }}
 
-      # From here on the site is live. A build touches every image it uses, so one older than the checkout is no longer
-      # on the site. A few new ones are not worth keeping: the next build draws them again.
       - name: Sort out the images
         id: images
-        if: steps.gate.outputs.deploy == 'true'
-        run: |
-          cd "$RUNNER_TEMP/images"
-          find . -type f ! -newer "$GITHUB_WORKSPACE/package.json" -delete
-          drawn=$(ls | comm -13 "$RUNNER_TEMP/images-before" - | wc -l)
-          echo "$(ls | wc -l) images, $drawn of them drawn by this build"
-          echo "keep=$([ "$drawn" -ge 25 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        run: scripts/deploy/sort-images.sh keep "$RUNNER_TEMP/images" "$RUNNER_TEMP/images-before"
 
       - name: Keep the images
         if: steps.images.outputs.keep == 'true'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/images
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
 
-      # Once for a key: the build that found none left its own. The later ones take from these, however much has changed
-      # by then, since what they draw is judged against them.
+      # Once for a name: later builds take from these, however much has changed by then, since what they draw is judged
+      # against them.
       - name: Keep the pages
-        if: steps.pages.outputs.key != '' && steps.kept.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+        if: steps.pages.outputs.key && steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/pages
           key: pages-field-hockey-${{ steps.pages.outputs.key }}

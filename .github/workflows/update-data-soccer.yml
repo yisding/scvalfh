@@ -1,43 +1,29 @@
-# The girls soccer site's data refresh (SCVAL_SPORT=soccer): twice a day, half an hour after field hockey's in-season
-# hours, in the months of the soccer window (src/catalog/leagues/config/soccer/sections.ts: Nov 1 to Mar 10, Pacific),
-# which the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its
-# crons, its manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
-# docs/operations/refreshes.md, "The sport refreshes".
+# Girls soccer, twice a day in the months of its season. The scripts hold the season's days, and update-data-sport.yml the
+# job. The roster pages are read once a week, on Monday morning.
 
 name: update-data-soccer
 
 on:
   schedule:
-    - cron: '30 14 * 1-3,11-12 *'
     - cron: '30 5 * 1-3,11-12 *'
+    - cron: '30 14 * 1-3,11-12 0,2-6'
+    - cron: '30 14 * 1-3,11-12 1' # Mondays, with the rosters
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside the Nov 1 - Mar 10 soccer season window'
+        description: 'Read even outside the season window'
         type: boolean
         default: false
 
-# What the called job may do: it can be given no more than this (a called workflow's token is its caller's).
 permissions:
-  contents: write
-  # One issue per file group a run held back (update-data-sport.yml "Held-back issues").
-  issues: write
-
-# Shared with update-data.yml: one refresh at a time on main, whichever sport.
-concurrency:
-  group: update-data
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
+  issues: write # opens an issue for what it held back
 
 jobs:
   refresh:
-    # 82 schedule feeds and eleven league tables, the official revision checks, the CCS calendar and the
-    # cifsshome.org listings; then 82 stats rollups and 82 JV feeds. Less than field hockey's run.
     uses: ./.github/workflows/update-data-sport.yml
     with:
       sport: soccer
-      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
-      # si.com (scores and JV team pages) is read; no school calendar is, the VNN calendars being field hockey's.
-      fetch_args: --no-vnn
-      freshman: true
-      # The Monday morning run reads the roster pages (owner decision, 2026-11-13): the first cron above.
-      rosters_cron: '30 14 * 1-3,11-12 *'
+      rosters: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '30 14 * 1-3,11-12 1' }}
+      force: ${{ inputs.force || false }}

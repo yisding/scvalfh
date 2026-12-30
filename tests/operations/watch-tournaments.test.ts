@@ -170,8 +170,8 @@ describe('watch-tournaments.yml', () => {
 
   it('runs the watch, one at a time, with the workflow’s own token, which can start a workflow and write nothing', () => {
     expect(stepBody(text, 'Watch the tournaments')).toContain('run: pnpm exec tsx scripts/refresh/watch-tournaments.ts\n        env:\n          GH_TOKEN: ${{ github.token }}');
-    expect(text).toMatch(/^permissions:\n {2}contents: read\n(?: {2}#.*\n)* {2}actions: write\n\n/m);
-    expect(text).toContain('concurrency:\n  group: watch-tournaments\n  cancel-in-progress: false\n');
+    expect(text).toMatch(/^ {4}permissions:\n {6}contents: read\n {6}actions: write .*\n\n/m);
+    expect(text).toContain('concurrency:\n  group: watch-tournaments\n\n');
   });
 
   it('is started by the timer alone: GitHub’s own schedule drops runs', () => {
@@ -182,8 +182,8 @@ describe('watch-tournaments.yml', () => {
 describe('the versions a look compares', () => {
   it('are found in the committed file of every tournament the timer knows', () => {
     const watched = TIMED_REFRESHES.flatMap((r) => r.watch ?? []);
-    // All but the NCVA league's refresh, which TourneyMachine has no part in.
-    expect(watched).toHaveLength(new Set(TIMED_REFRESHES.map((r) => r.workflow)).size - 1);
+    // All but the NCVA league's refresh, which TourneyMachine has no part in, and the hourly check.
+    expect(watched).toHaveLength(new Set(TIMED_REFRESHES.map((r) => r.workflow)).size - 2);
     for (const file of watched) {
       const found = committedTournaments(readFileSync(path.join(REPO, file), 'utf8'));
       expect(found.length, file).toBeGreaterThan(0);

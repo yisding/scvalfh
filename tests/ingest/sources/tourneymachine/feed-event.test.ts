@@ -489,6 +489,19 @@ describe('scripts/refresh/fetch-festival.ts', () => {
     expect(lines.join('\n')).toContain('3 divisions, 28 teams, 10 of 69 games final');
   });
 
+  it('with --playing, asks nothing before the event or once the day after it is over', async () => {
+    commit(normalize(capture('1518'), VERSION_1518));
+    const asked = async (at: string) => {
+      const { fetchImpl, calls } = upstream({ feed: body('1518') });
+      expect(await main(['--out', out, '--playing', '--dry-run', '--fetched-at', at], fetchImpl)).toBe(0);
+      return calls.length;
+    };
+    // Midnight Eastern is 05:00 UTC; the event is Nov 26 to 28.
+    expect([await asked('2026-11-26T04:59:00.000Z'), await asked('2026-11-30T05:00:00.000Z')]).toEqual([0, 0]);
+    expect(lines.join('\n')).toContain('not being played (2026-11-26 to 2026-11-28)');
+    expect([await asked('2026-11-26T05:00:00.000Z'), await asked('2026-11-30T04:59:00.000Z')]).toEqual([2, 2]);
+  });
+
   it('writes nothing on --dry-run', async () => {
     const { fetchImpl, calls } = upstream({ feed: body('1535') });
     expect(await main(['--out', out, '--dry-run'], fetchImpl)).toBe(0);

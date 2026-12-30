@@ -1,9 +1,5 @@
-# The girls volleyball site's data refresh (SCVAL_SPORT=volleyball): Saturdays, 20 minutes after field hockey's, now
-# that the season is over; in season, twice a day. The months are the volleyball window's
-# (src/catalog/leagues/config/volleyball/sections.ts: Aug 1 to Dec 1, Pacific; no Saturday of December is in it), which
-# the scripts themselves hold. The job is update-data-sport.yml's; this file holds what is this sport's own: its cron,
-# its manual input, the group and what it tells the job. The reasoning, and what a red run leaves:
-# docs/operations/refreshes.md, "The sport refreshes".
+# Girls volleyball, on Saturdays now that the season is over; twice a day in season. The scripts hold the season's days,
+# and update-data-sport.yml the job.
 
 name: update-data-volleyball
 
@@ -13,34 +9,19 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside the Aug 1 - Dec 1 volleyball season window'
+        description: 'Read even outside the season window'
         type: boolean
         default: false
 
-# What the called job may do: it can be given no more than this (a called workflow's token is its caller's).
 permissions:
-  contents: write
-  # One issue per file group a run held back (update-data-sport.yml "Held-back issues").
-  issues: write
-
-# Shared with update-data.yml: one refresh at a time on main, whichever sport.
-concurrency:
-  group: update-data
-  cancel-in-progress: false
+  contents: write # pushes the refresh
+  actions: write # starts the deploy
+  issues: write # opens an issue for what it held back
 
 jobs:
   refresh:
-    # 160 schedule feeds and 21 league tables, the official revision checks, the CCS calendar and bracket
-    # page; then 160 stats rollups (and a box score per new final) and 160 JV feeds.
     uses: ./.github/workflows/update-data-sport.yml
     with:
       sport: volleyball
-      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
-      # No si.com page and no school calendar (both field hockey's sources). --no-cifss: a season of girls
-      # volleyball is more than cifsshome.org's 60-page cap in both Sections the cross-check would read (a
-      # report that is never complete), so the listing is not read.
-      fetch_args: --no-sblive --no-vnn --no-cifss
-      # MaxPreps' JV feeds only: the volleyball build reads no si.com page.
-      jv_args: --no-sblive
-      # No freshman level, and no rosters_cron: the refresh is weekly itself (2026-11-21), so every run, the
-      # scheduled Saturday one and a manual one, reads the roster pages.
+      rosters: true
+      force: ${{ inputs.force || false }}

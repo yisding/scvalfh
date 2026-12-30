@@ -177,12 +177,24 @@ export interface Sport {
  */
 export type PrimarySourceId = 'maxpreps' | 'teamsideline';
 
+/**
+ * What a season can be read from beside its primary source and the leagues' and Sections' own pages, each a check on the
+ * scores or their second source:
+ *
+ *  - 'sblive': si.com's scores, and its JV team pages.
+ *  - 'vnn': the schools' own calendars.
+ *  - 'cifss': cifsshome.org's listing, by Section.
+ */
+export type SecondarySourceId = 'sblive' | 'vnn' | 'cifss';
+
 /** What every program's season has, whatever it is read from. */
 interface SportSeasonBase {
   readonly sport: Sport;
   readonly gender: SportGender;
   /** The source the season's games are read from first (PrimarySourceId). */
   readonly primary: PrimarySourceId;
+  /** The others that cover it. A refresh reads no source left out here (src/ingest/pipeline/cli.ts). */
+  readonly secondary: readonly SecondarySourceId[];
   /**
    * The program as MaxPreps' `genderSport` names it ('girls,fieldhockey'); a season read elsewhere names its program
    * the same way ('girls,soccer'), so the snapshot's season record reads alike in every build.

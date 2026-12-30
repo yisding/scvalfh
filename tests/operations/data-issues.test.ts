@@ -1,15 +1,14 @@
 /**
- * scripts/refresh/data-issues.ts: the cron's bookkeeping issues. One per official schedule revised upstream
+ * scripts/refresh/data-issues.ts: the issues for what a refresh read that needs a person. One per official schedule revised upstream
  * (a stale official-revision-check row, titled by the league and, in a split league only, the
  * division) and one per league frozen in this run AND the previous one, never for a league frozen
  * only now.
  */
 
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { afterAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { buildDataIssues, readPreviousMeta, type PreviousMeta } from '../../scripts/refresh/data-issues';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
@@ -87,20 +86,8 @@ describe('buildDataIssues', () => {
 });
 
 describe('readPreviousMeta', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'data-issues-'));
-  afterAll(() => rmSync(dir, { recursive: true, force: true }));
-  const file = (name: string, text: string) => {
-    const p = path.join(dir, name);
-    writeFileSync(p, text);
-    return p;
-  };
-
-  it('reads the league states, and treats a missing, empty or broken file as none', () => {
-    expect(readPreviousMeta(file('meta.json', JSON.stringify({ leagues: [{ id: 'mcal', state: 'frozen' }] })))).toEqual({
-      leagues: [{ id: 'mcal', state: 'frozen' }],
-    });
-    expect(readPreviousMeta(file('empty.json', '{}'))).toBeNull();
-    expect(readPreviousMeta(file('broken.json', '{'))).toBeNull();
-    expect(readPreviousMeta(path.join(dir, 'missing.json'))).toBeNull();
+  it('reads the league states, and takes no file, an empty one or a broken one for none', () => {
+    expect(readPreviousMeta(JSON.stringify({ leagues: [{ id: 'mcal', state: 'frozen' }] }))).toEqual({ leagues: [{ id: 'mcal', state: 'frozen' }] });
+    for (const text of ['', '{}', '{']) expect(readPreviousMeta(text)).toBeNull();
   });
 });

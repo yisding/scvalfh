@@ -9,34 +9,62 @@
  *
  *   pnpm festival-crons
  *   pnpm festival-crons --event shootingstar
+ *   pnpm festival-crons --event shootingstar --check   compare them with the workflow's, and exit 1 when they differ
  *
- * update-data-festival.yml's "Schedule drift check" step compares these lines with the workflow's after each refresh
- * and warns when they differ (TourneyMachine moved or added a slot); pasting them is the fix. Another sport's build has
- * no festival, so there is nothing to print (exit 0).
+ * A refresh runs the check on what it just read: TourneyMachine moved or added a slot when the lines differ, and pasting
+ * them is the fix. Another sport's build has no festival, so there is nothing to print (exit 0).
  */
 
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { festivalCrons } from '../../src/domain/tournaments/event-crons';
-import { getFestival } from '../../src/store/tournaments/live-event-files';
 import { festivalSlots } from '../../src/domain/tournaments/event-slots';
 import { FESTIVAL_EVENTS } from '../../src/domain/tournaments/live-events';
+import { getFestival } from '../../src/store/tournaments/live-event-files';
+import { runCliIfMain } from '../lib/cli';
+import { readFlags, type FlagTable } from '../lib/flags';
 
 const EVENTS = ['festival', 'shootingstar', 'winterescape'] as const;
-import { runCliIfMain } from '../lib/cli';
+type Event = (typeof EVENTS)[number];
+
+const USAGE = `Usage: pnpm festival-crons [--event ${EVENTS.join('|')}] [--check]`;
+
+interface Args {
+  event: Event;
+  check: boolean;
+}
+
+const FLAGS: FlagTable<Args> = {
+  '--event': { to: 'event', read: asEvent },
+  '--check': { to: 'check', is: true },
+};
+
+function asEvent(id: string): Event {
+  const event = EVENTS.find((e) => e === id);
+  if (!event) throw new Error(`unknown event ${id}\n${USAGE}`);
+  return event;
+}
+
+/** Whether a workflow runs on these lines and no other. */
+export const runsOn = (workflow: string, lines: string): boolean => workflow.includes(`  schedule:\n${lines}  workflow_dispatch:`);
 
 export function main(argv: readonly string[]): number {
-  const event = argv.length === 2 && argv[0] === '--event' ? argv[1] : argv.length === 0 ? 'festival' : null;
-  if (event === null || !(EVENTS as readonly string[]).includes(event)) {
-    console.error(`Usage: pnpm festival-crons [--event ${EVENTS.join('|')}]`);
-    return argv.includes('--help') ? 0 : 1;
-  }
-  const id = event as (typeof EVENTS)[number];
-  const lines = festivalCrons(festivalSlots(getFestival(id), FESTIVAL_EVENTS[id].scheduleGameMinutes), FESTIVAL_EVENTS[id].cronClearHoursUtc);
-  if (lines.length === 0) {
+  const { event, check } = readFlags<Args>(argv, { event: 'festival', check: false }, FLAGS, USAGE);
+  const info = FESTIVAL_EVENTS[event];
+  const crons = festivalCrons(festivalSlots(getFestival(event), info.scheduleGameMinutes), info.cronClearHoursUtc);
+  if (crons.length === 0) {
     console.log('festival-crons: this build has no festival games (field hockey only); nothing to schedule.');
     return 0;
   }
-  for (const line of lines) console.log(`    - cron: '${line}'`);
-  return 0;
+  const lines = crons.map((cron) => `    - cron: '${cron}'\n`).join('');
+  if (check && runsOn(readFileSync(path.resolve(import.meta.dirname, '../../.github/workflows', info.workflow), 'utf8'), lines)) {
+    console.log(`${info.workflow} has the lines the slots give`);
+    return 0;
+  }
+  if (check) console.log(`${info.title}: TourneyMachine moved a slot. The schedule of ${info.workflow} becomes:\n`);
+  console.log(lines);
+  return check ? 1 : 0;
 }
 
 runCliIfMain(import.meta.url, main);

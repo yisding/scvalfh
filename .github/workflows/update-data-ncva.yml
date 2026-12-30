@@ -16,13 +16,10 @@ on:
     - cron: '20 7 * 1-5,12 *'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: update-data-ncva
-  cancel-in-progress: false
 
 jobs:
   # Inside the league's window, and on the default branch? Nothing is checked out or installed (about 5 seconds).
@@ -30,8 +27,6 @@ jobs:
     if: github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    # It reads the clock and nothing else: no token.
-    permissions: {}
     outputs:
       in_window: ${{ steps.check.outputs.in_window }}
       # The instant it judged, which also dates the commit (the commit step's clock can be past the date line).
@@ -74,6 +69,10 @@ jobs:
     # checks, 25), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a
     # rebase that moved the base, in "Push"; the reports.
     timeout-minutes: 210
+    permissions:
+      contents: write # pushes the refresh
+      actions: write # starts the deploy
+      issues: write # keeps the issue "NCVA league refresh"
     # ONE bound for every run of the gate (scripts/refresh/ncva-gate.sh), before the commit and after a rebase. ci's
     # gates job gives the suite, the typecheck and the lint 20 minutes together, and the suite took 11 to 13 minutes on
     # a shared machine (2026-12-12); its sport job gives the Worker build and the four checks 30.
@@ -83,11 +82,10 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The branch's tip, not the commit the run was queued at (as the festival's refresh does).
+          # The branch as it is now, not as it was when the run was queued.
           ref: ${{ github.ref_name }}
-          fetch-depth: 1
 
       - name: Install dependencies
         uses: ./.github/actions/setup
@@ -145,6 +143,13 @@ jobs:
           WCHANGE: ${{ steps.refresh.outputs.wchange }}
           INSTALL_TIMEOUT: 10m
         run: bash scripts/refresh/ncva-push.sh "${GITHUB_REF_NAME}"
+
+      - name: Start the deploy
+        if: steps.refresh.outputs.commit == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Summary
         if: always()

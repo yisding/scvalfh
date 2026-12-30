@@ -1,6 +1,6 @@
 /**
- * The refresh timer: a Cloudflare Worker that sees to it that the tournament refreshes and the NCVA league's run, for two
- * reasons.
+ * The refresh timer: a Cloudflare Worker that sees to it that the tournament refreshes, the NCVA league's and the hourly
+ * check of all the workflows run, for two reasons.
  *
  * - **GitHub drops scheduled runs.** On the qualifiers' game days of December 2026 it started 3, 2 and 29 of the 72 due.
  *   Every ten minutes the timer asks which were due in the last half hour (schedule.ts), and starts one that has not
