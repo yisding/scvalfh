@@ -198,9 +198,6 @@ jobs:
           echo "::error::could not push the ${LABEL#the } commit after three tries"
           exit 1
 
-      # deploy.yml follows this workflow, but only once it has ended: after the checks below, the job's clean-up and
-      # GitHub's handing over. So the deploy is started here, by hand as it were, which is the one start GitHub allows a
-      # workflow's own token. The run that follows at the end finds the site up to date. A deploy builds main alone.
       - name: Start the deploy
         if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
         continue-on-error: true

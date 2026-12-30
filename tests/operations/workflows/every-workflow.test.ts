@@ -1,19 +1,15 @@
 /**
  * What holds for every workflow: a job installs in one way (.github/actions/setup), after a checkout of its own; an
- * action is pinned to one commit wherever it is used; only a job that pushes keeps the checkout's credentials; and a
- * local action a step names is there.
+ * action is pinned to one commit wherever it is used; only a job that pushes keeps the checkout's credentials, and it
+ * starts the deploy; and a local action a step names is there.
  */
 import { describe, expect, it } from 'vitest';
 
-import { inlineActions, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { ifOf, inlineActions, jobsOf, localActions, otherWorkflows, pinnedActions, readAction, readWorkflow, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const WORKFLOWS = otherWorkflows();
-/** A workflow's jobs, each its own text. */
-const jobsOf = (file: string) =>
-  readWorkflow(file)
-    .split(/^jobs:$/m)[1]!
-    .split(/^ {2}(?=[\w-]+:$)/m)
-    .slice(1);
+/** Every job that pushes, with the file it is in. */
+const PUSHING = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
 
 describe('every workflow', () => {
   it.each(WORKFLOWS)('%s installs only through the setup action, once a job, after its own checkout', (file) => {
@@ -61,9 +57,26 @@ describe('every workflow', () => {
 
   it('a job that pushes checks out the branch’s tip, not the commit its run was queued at', () => {
     // A run that waited behind another would commit over that one's files, and conflict with it on the rebase.
-    const pushing = WORKFLOWS.flatMap((file) => jobsOf(file).map((job) => ({ file, job }))).filter(({ job }) => stepNames(job).includes('Push'));
-    expect(pushing.length).toBeGreaterThanOrEqual(7);
-    for (const { file, job } of pushing) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
+    expect(PUSHING.length).toBeGreaterThanOrEqual(7);
+    for (const { file, job } of PUSHING) expect(stepBody(job, 'Check out'), file).toContain('ref: ${{ github.ref_name }}');
+  });
+
+  it('a job that pushes to main starts the deploy at once, which its push does not, and a start that fails costs nothing', () => {
+    for (const { file, job } of PUSHING) {
+      const steps = stepNames(job);
+      expect(steps.indexOf('Start the deploy'), file).toBe(steps.indexOf('Push') + 1);
+      expect(ifOf(job, 'Start the deploy'), file).toBe(`${ifOf(job, 'Push')} && github.ref_name == 'main'`);
+      const start = stepBody(job, 'Start the deploy');
+      expect(start, file).toContain('continue-on-error: true\n');
+      expect(start, file).toMatch(/^ {8}run: gh workflow run deploy\.yml --ref main$/m);
+      expect(readWorkflow(file), file).toMatch(/^ +actions: write$/m);
+    }
+    // No other step pushes, and a workflow that calls one of these grants it what it asks for.
+    for (const file of WORKFLOWS) {
+      const text = uncommented(readWorkflow(file));
+      if (/\bgit push\b/.test(text)) expect(PUSHING.map((p) => p.file)).toContain(file);
+      if (PUSHING.some((p) => text.includes(`uses: ./.github/workflows/${p.file}`))) expect(text, file).toMatch(/^ {2}actions: write$/m);
+    }
   });
 
   it('a job that does not push leaves no credentials behind its checkout', () => {

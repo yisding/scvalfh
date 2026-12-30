@@ -75,10 +75,10 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
   });
 
   it('holds the least permissions it needs, and needs no secret but the default token', () => {
-    expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
+    expect(code).toMatch(/^permissions:\n {2}contents: write\n {2}actions: write\n {2}issues: write\n\n/m);
     expect(code).not.toMatch(/\bsecrets\./);
     expect(code).not.toMatch(/\$\{\{\s*inputs\./);
-    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
+    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token', 'github.token']);
   });
 
   it('fetches, writes the stale citations, decides (with the whole suite as its gate), reports, commits, pushes, then summarises and files the issue', () => {

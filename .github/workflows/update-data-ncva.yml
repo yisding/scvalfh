@@ -18,6 +18,8 @@ on:
 
 permissions:
   contents: write
+  # Starts deploy.yml.
+  actions: write
   issues: write
 
 concurrency:
@@ -145,6 +147,13 @@ jobs:
           WCHANGE: ${{ steps.refresh.outputs.wchange }}
           INSTALL_TIMEOUT: 10m
         run: bash scripts/refresh/ncva-push.sh "${GITHUB_REF_NAME}"
+
+      - name: Start the deploy
+        if: steps.refresh.outputs.commit == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Summary
         if: always()

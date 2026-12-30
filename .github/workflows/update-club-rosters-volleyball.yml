@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  # Starts deploy.yml.
+  actions: write
   issues: write
 
 concurrency:
@@ -305,6 +307,13 @@ jobs:
           echo "state=failed" >> "$GITHUB_OUTPUT"
           echo "::error::could not push the club roster commit after three tries"
           exit 1
+
+      - name: Start the deploy
+        if: steps.keep.outputs.changed == 'true' && github.ref_name == 'main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
 
       - name: Summary
         if: always()

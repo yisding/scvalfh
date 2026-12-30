@@ -21,7 +21,8 @@ import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { dataFolder, isBuiltFrom, names, NOT_READ_BY_ANY_BUILD, SITE_SPORTS, WORKER_NAMES, type SiteSport } from '../../scripts/bundler/site-paths.mjs';
+import { dataFolder, isBuiltFrom, names, NOT_READ_BY_ANY_BUILD, SITE_ORIGINS, SITE_SPORTS, WORKER_NAMES, type SiteSport } from '../../scripts/bundler/site-paths.mjs';
+import { SPORT_SITE_ORIGINS } from '../../src/catalog/sports/sites';
 import { REPO as ROOT } from '../support/helpers';
 import { bannedChain, repoPath, resolveFile, runtimeImports, SITE_ROOTS, modulesUnder, specifierBase, type Target } from '../support/import-graph';
 
@@ -179,6 +180,10 @@ describe('what each site is built from (scripts/bundler/site-paths.mjs)', () => 
     const block = /const WORKER_NAMES[^{]*\{([^}]*)\}/.exec(config)?.[1] ?? '';
     const declared = Object.fromEntries([...block.matchAll(/'?([\w-]+)'?:\s*'([\w-]+)'/g)].map((m) => [m[1], m[2]]));
     expect(declared).toEqual(WORKER_NAMES);
+  });
+
+  it('serves each site where the other sites link to', () => {
+    expect(SITE_ORIGINS).toEqual(SPORT_SITE_ORIGINS);
   });
 
   it('a site is built from its own data and what the sites share, and from no other sport’s data', () => {
