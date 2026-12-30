@@ -19,7 +19,7 @@ export default function UpdatedTime({ long = false, href }: { long?: boolean; hr
   const stamp = useSyncExternalStore(onUpdated, updatedNow, notYet);
   // For every page, not once: the footer's stamp stays while the page above it changes, perhaps to a newer build's.
   const page = usePathname();
-  useEffect(askUpdated, [page]);
+  useEffect(() => askUpdated(page), [page]);
   const words = (
     <>
       Updated <time dateTime={stamp?.at}>{stamp ? (long ? stamp.long : stamp.short) : null}</time>

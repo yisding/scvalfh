@@ -18,7 +18,7 @@ export interface Updated {
 export const UPDATED_URL = '/updated.json';
 
 let known: Updated | null = null;
-let asking = false;
+let asked: string | null = null;
 const listeners = new Set<() => void>();
 
 export const updatedNow = (): Updated | null => known;
@@ -29,19 +29,22 @@ export function onUpdated(listener: () => void): () => void {
   return () => void listeners.delete(listener);
 }
 
-/** The stamps of one page ask together, once. When there is no answer they stay as they are. */
-export function askUpdated(): void {
-  if (asking) return;
-  asking = true;
+/**
+ * Asks for `page`, a path: once for all of its stamps. An answer that comes when the reader is on the next page is left,
+ * since that page has asked for its own. With no answer the stamps stay as they are, and may ask again.
+ */
+export function askUpdated(page: string): void {
+  if (page === asked) return;
+  asked = page;
   void fetch(UPDATED_URL)
     .then(async (res) => {
-      const next = res.ok ? ((await res.json()) as Updated) : known;
-      if (next?.at === known?.at && next?.short === known?.short) return;
+      if (!res.ok) throw new Error();
+      const next = (await res.json()) as Updated;
+      if (page !== asked || (next.at === known?.at && next.short === known.short)) return;
       known = next;
       for (const listener of listeners) listener();
     })
-    .catch(() => {})
-    .finally(() => {
-      asking = false;
+    .catch(() => {
+      if (page === asked) asked = null;
     });
 }

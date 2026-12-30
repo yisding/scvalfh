@@ -63,8 +63,11 @@ describe('the store', () => {
     const told = vi.fn();
     store.onUpdated(told);
     expect(store.updatedNow()).toBeNull();
-    store.askUpdated();
-    store.askUpdated();
+    store.askUpdated('/');
+    store.askUpdated('/');
+    await settled();
+    // One that appears later on the page, in the More sheet: the scores under it are still those.
+    store.askUpdated('/');
     await settled();
     expect(asked).toEqual([UPDATED_URL]);
     expect(told).toHaveBeenCalledTimes(1);
@@ -72,29 +75,41 @@ describe('the store', () => {
   });
 
   it('asks again for the next page, and tells only of a new time', async () => {
-    store.askUpdated();
+    store.askUpdated('/');
     await settled();
     const told = vi.fn();
     const leave = store.onUpdated(told);
-    store.askUpdated();
+    store.askUpdated('/teams');
     await settled();
     expect([asked.length, told.mock.calls.length]).toEqual([2, 0]);
     answer = async () => Response.json(second);
-    store.askUpdated();
+    store.askUpdated('/');
     await settled();
     expect([told.mock.calls.length, store.updatedNow()]).toEqual([1, second]);
     leave();
   });
 
-  it('leaves the stamp as it was when there is no answer', async () => {
-    for (const none of [async () => new Response('no', { status: 404 }), async () => new Response('<html>'), () => Promise.reject(new Error('offline'))]) {
+  it('asks for the next page while the last one still waits, and leaves the last one’s answer', async () => {
+    let late: (r: Response) => void = () => {};
+    answer = () => new Promise((resolve) => (late = resolve));
+    store.askUpdated('/');
+    answer = async () => Response.json(second);
+    store.askUpdated('/teams');
+    await settled();
+    late(Response.json(first));
+    await settled();
+    expect([asked.length, store.updatedNow()]).toEqual([2, second]);
+  });
+
+  it('leaves the stamp as it was when there is no answer, and may ask again', async () => {
+    for (const none of [async () => Response.json({ error: 'none' }, { status: 503 }), async () => new Response('<html>'), () => Promise.reject(new Error('offline'))]) {
       answer = none;
-      store.askUpdated();
+      store.askUpdated('/');
       await settled();
       expect(store.updatedNow()).toBeNull();
     }
     answer = async () => Response.json(first);
-    store.askUpdated();
+    store.askUpdated('/');
     await settled();
     expect(store.updatedNow()).toEqual(first);
   });
