@@ -1,0 +1,41 @@
+# Whether every workflow does its work on main (scripts/refresh/check-refreshes.ts). One that keeps failing gets an issue,
+# assigned to the owner, and one that GitHub never started is started. The reasoning: docs/operations/refreshes.md, "When
+# one fails".
+#
+# The refresh timer starts it when GitHub does not (workers/refresh-timer/).
+
+name: check-refreshes
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: check-refreshes
+
+jobs:
+  check:
+    if: github.repository == 'yisding/scvalfh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # starts a run that never came, and repeats one that failed before it read anything
+      issues: write # opens and closes the issues
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        uses: ./.github/actions/setup
+
+      - name: Look at every workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm exec tsx scripts/refresh/check-refreshes.ts

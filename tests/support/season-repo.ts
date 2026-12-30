@@ -8,9 +8,10 @@
  */
 import path from 'node:path';
 
-import { commitAll, fakeCommands, gitInit, put, scratchDir, textOf } from './shell';
+import { commitAll, fakeCommands, fakeVitest, gitInit, put, scratchDir, textOf } from './shell';
 
 export const SOCCER = {
+  results: 'data/soccer/snapshot.json',
   jv: 'data/soccer/jv.json',
   freshman: 'data/soccer/freshman.json',
   stats: 'data/soccer/player-stats.json',
@@ -21,6 +22,9 @@ export const SOCCER = {
   commitments: 'data/commitments.json',
 } as const;
 
+/** The one test of the gate. */
+const GATE_TEST = 'tests/refresh/pages.test.ts';
+
 const PNPM = `echo "$*" >> "$CALLS"
 has() { cat data/soccer/*.json data/players.json | grep -q "$1"; }
 case "$*" in
@@ -30,7 +34,7 @@ case "$*" in
     echo "built from $built" > data/players.json
     case "$built" in *re-keys*) echo re-keyed > data/commitments.json ;; esac ;;
   *players-registry.test.ts) if grep -q breaks-registry data/players.json; then echo 'AssertionError: expected one player'; exit 1; fi ;;
-  *tests/refresh) if has breaks-gate; then echo ' FAIL  tests/refresh/pages.test.ts > renders'; exit 1; fi ;;
+  *tests/refresh*) ${fakeVitest(GATE_TEST, 'has breaks-gate')} ;;
 esac`;
 
 /** The repository and its stand-ins. Every file says `committed`. */
@@ -39,6 +43,7 @@ export function seasonRepo(): { dir: string; bin: string; runnerTemp: string } {
   const dir = path.join(root, 'repo');
   gitInit(dir);
   for (const file of Object.values(SOCCER)) put(dir, file, 'committed\n');
+  put(dir, GATE_TEST, 'a test\n');
   commitAll(dir, 'base');
   return { dir, bin: fakeCommands(path.join(root, 'bin'), { pnpm: PNPM }), runnerTemp: path.join(root, 'temp') };
 }

@@ -41,6 +41,16 @@ export function failingGitRestore(file: string): string {
   return `for a in "$@"; do if [ "$a" = "${file}" ] || [ "$a" = "HEAD:${file}" ]; then case "$1" in checkout | show) exit 1 ;; esac; fi; done\nexec ${realCommand('git')} "$@"`;
 }
 
+/**
+ * A stand-in for vitest, with the report scripts/refresh/blame.ts reads: one test of `file`, which fails while the
+ * command `fails` does not.
+ */
+export const fakeVitest = (file: string, fails: string): string => `
+  results=
+  if ${fails}; then results='{"name":"'"$PWD"'/${file}","status":"failed","message":"","assertionResults":[{"fullName":"holds","status":"failed","failureMessages":["AssertionError: it does not\\n    at line 1"]}]}'; fi
+  for a in "$@"; do case "$a" in --outputFile.json=*) echo '{"testResults":['"$results"']}' > "\${a#*=}" ;; esac; done
+  [ -z "$results" ] || exit 1`;
+
 /** Runs git in `cwd` and returns what it printed, trimmed. A git that fails is a broken test, so it throws. */
 export function git(cwd: string, ...args: string[]): string {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8' });

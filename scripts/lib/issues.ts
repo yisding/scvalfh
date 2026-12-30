@@ -24,11 +24,18 @@ export function openIssue(title: string): number | null {
   return found.find((issue) => issue.title === title)?.number ?? null;
 }
 
+/** The titles of the open issues a workflow keeps. */
+export const openTitles = (): ReadonlySet<string> =>
+  new Set((JSON.parse(gh(['issue', 'list', '--state', 'open', '--author', 'app/github-actions', '--limit', '100', '--json', 'title'])) as { title: string }[]).map(({ title }) => title));
+
+/** To the owner: GitHub mails a new issue to whoever watches the repository, which nobody does, and to whoever it is assigned. */
+const assigned = () => (process.env.GITHUB_REPOSITORY_OWNER ? ['--assignee', process.env.GITHUB_REPOSITORY_OWNER] : []);
+
 /** Opens the issue, or gives the open one this body. */
 export function writeIssue(title: string, body: string): void {
   if (!onMain()) return console.log(`not on main, so not written: ${title}`);
   const number = openIssue(title);
-  if (number === null) gh(['issue', 'create', '--title', title, '--body-file', '-'], body);
+  if (number === null) gh(['issue', 'create', '--title', title, ...assigned(), '--body-file', '-'], body);
   else gh(['issue', 'edit', String(number), '--body-file', '-'], body);
   console.log(`${number === null ? 'opened' : `updated #${number}`}: ${title}`);
 }

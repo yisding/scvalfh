@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { SPORT_ID } from '../../../src/catalog/sports/current';
+import { annotate } from '../../lib/annotate';
 import { changedGroups, filesOf, keep, putBack, WORDS, type Group } from './files';
 
 /** Checks the files as they are on disk: null when they pass, or why not. */
@@ -56,10 +57,4 @@ export function hold(group: Group, why: string): void {
 export function heldBack(group: Group): string | null {
   const file = note(group);
   return file !== null && existsSync(file) ? readFileSync(file, 'utf8').trim() : null;
-}
-
-/** A line on the run's page. */
-export function annotate(level: 'warning' | 'error', title: string, text: string): void {
-  const line = text.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
-  console.log(`::${level} title=${title}::${line}`);
 }

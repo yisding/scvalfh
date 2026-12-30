@@ -31,7 +31,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     const off = (extra: Record<string, unknown> = {}) => ev('written', { flagsTurnedOff: 1, hidden: ['event 2585'], scored: 0, withdrawal: { matches: 390, scored: 300 }, ...extra });
     const status = (completed: boolean, ...events: unknown[]) => JSON.stringify({ completed, events });
 
-    function refresh(opts: { committedCurrent?: string; committedOther?: string; suiteFailOn?: string; fetchDo?: string; status?: string | null; exit?: number; log?: string; suite?: number; suiteSleep?: number; suiteTimeout?: string; fetchSleep?: number; fetchTimeout?: string; buildFailAt?: string; buildLog?: string; suiteLog?: string; cpFail?: string; gitFail?: string }) {
+    function refresh(opts: { committedCurrent?: string; committedOther?: string; suiteFailOn?: string; brokenBefore?: boolean; fetchDo?: string; status?: string | null; exit?: number; log?: string; suite?: number; suiteSleep?: number; suiteTimeout?: string; fetchSleep?: number; fetchTimeout?: string; buildFailAt?: string; buildLog?: string; suiteLog?: string; cpFail?: string; gitFail?: string }) {
       const dir = scratchDir();
       const repo = path.join(dir, 'repo');
       const temp = path.join(dir, 'temp');
@@ -60,6 +60,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
           '  printf "%s\\n" "$FETCH_LOG"',
           '  exit "$FETCH_EXIT"',
           'fi',
+          // SUITE_BROKEN_BEFORE: the tests that failed fail without the read too.
+          'if [ "$3" = scripts/refresh/blame.ts ]; then exit "$([ -n "$SUITE_BROKEN_BEFORE" ] && echo 0 || echo 1)"; fi',
           'echo "unexpected: pnpm $*" >&2; exit 99',
         ].join('\n'),
       };
@@ -82,6 +84,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
           FETCH_SLEEP: String(opts.fetchSleep ?? 0),
           SUITE_STATUS: String(opts.suite ?? 0),
           SUITE_FAIL_ON: opts.suiteFailOn ?? '',
+          SUITE_BROKEN_BEFORE: opts.brokenBefore ? '1' : '',
           SUITE_SLEEP: String(opts.suiteSleep ?? 0),
           SUITE_LOG: opts.suiteLog ?? (opts.suite ? ' FAIL  tests/domain/clubs/club-teams.test.ts > the join\n      Tests  1 failed | 9 passed (10)\n' : ' Test Files  1 passed (1)\n'),
           BUILD_FAIL_AT: opts.buildFailAt ?? '',
@@ -329,6 +332,13 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(first.outputs).toMatchObject({ state: 'held', commit: 'false' });
       expect(first.current).toBeNull();
       expect(first.dirty).toBe('');
+    });
+
+    it('commits the file when the tests that failed fail without it too, and builds the Worker first', () => {
+      const run = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1, brokenBefore: true });
+      expect(run.outputs).toMatchObject({ commit: 'true', gate: 'passed' });
+      expect(run.calls).toContain('pnpm exec tsx scripts/refresh/blame.ts HEAD tests/domain/clubs/club-teams.test.ts');
+      expect(run.calls).toContain('pnpm build:cloudflare');
     });
 
     it('a suite that does not finish in time holds the file, with a reason, never a step cut off', () => {

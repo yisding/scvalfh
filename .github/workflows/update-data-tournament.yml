@@ -63,7 +63,7 @@ jobs:
 
       - name: Test what was committed
         if: steps.commit.outputs.changed == 'true'
-        run: pnpm exec vitest run "tests/data/$EVENT-file.test.ts" tests/data/festival-file.test.ts tests/store/tournaments/festival-clubs.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts
+        run: pnpm exec tsx scripts/refresh/blame.ts HEAD~1 "tests/data/$EVENT-file.test.ts" tests/data/festival-file.test.ts tests/store/tournaments/festival-clubs.test.ts tests/ingest/sources/tourneymachine/feed-event.test.ts tests/ingest/sources/tourneymachine/feed-version.test.ts
 
       - name: Push
         if: steps.commit.outputs.changed == 'true'
