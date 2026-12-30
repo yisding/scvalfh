@@ -5,7 +5,7 @@
 # so what CI would have caught must be caught here:
 #
 #   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's test job runs it in two halves, each a 20-minute
-#      job; its gates job runs the typecheck and lint);
+#      job; its check job runs the typecheck and lint);
 #   2. the volleyball Worker, the build deploy.yml uploads, and the four checks ci's volleyball job runs on it, with
 #      ci's env (SCVAL_SPORT=volleyball, SCVAL_BUILD_AT): `pnpm build:cloudflare`, `pnpm assert:vinext --cloudflare`
 #      (every route prerendered and packaged), then `pnpm assert:budgets --vinext`, `pnpm assert:copy --vinext` and

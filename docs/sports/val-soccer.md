@@ -74,5 +74,4 @@ and the first whose games are not MaxPreps': none of the VAL's eleven middle sch
   (`SITE_URL_VAL_SOCCER`), `scripts/vercel-ignore-build.sh` and the Worker name `scvalfh-val-soccer`, served at
   https://mssoccer.ncfh.net since 2026-11-21.
 
-Not done yet: comparing the league's own table with the computed one; the boys' season (Season #4); a smoke and axe pass
-on this build.
+Not done yet: comparing the league's own table with the computed one; the boys' season (Season #4).

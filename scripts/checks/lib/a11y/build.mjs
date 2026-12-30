@@ -1,9 +1,10 @@
 /**
  * The build and the server the accessibility check runs against. The league ids and the pinned team's league come from
- * the snapshot of this tree, which the server was built from. This runs on plain node, which reads no TypeScript: what
- * the site's own modules know is written out here, and the test that holds each copy is named beside it.
+ * the snapshot of this tree, which the server was built from.
  */
 import { existsSync, readFileSync } from 'node:fs';
+
+import { TODAY_SCORES_PATH } from '../../../../src/catalog/sports/home';
 
 /**
  * The build being checked (src/catalog/sports/current.ts SPORT_ID's rule): field hockey unless SCVAL_SPORT names
@@ -14,11 +15,8 @@ export const FIELD_HOCKEY = SPORT === 'field-hockey';
 
 export const BASE = process.env.SCVAL_BASE_URL ?? 'http://127.0.0.1:3117';
 
-/**
- * Where today's scores are (DESIGN §40): `/`, or `/schedule` in a build whose home is the club season
- * (src/catalog/sports/home.ts TODAY_SCORES_PATH), so the volleyball build's run sets SCVAL_A11Y_SCORE_VIEW=/schedule.
- */
-export const SCORE_VIEW = process.env.SCVAL_A11Y_SCORE_VIEW ?? '/';
+/** Where today's scores are (DESIGN §40): `/`, or `/schedule` in a build whose home is the club season. */
+export const SCORE_VIEW = TODAY_SCORES_PATH;
 
 function readSnapshot() {
   // An empty SCVAL_SNAPSHOT means the bundled file, as src/store/season/snapshot.ts load() (the canonical rule) reads
