@@ -1,9 +1,7 @@
-import { BUILD_INSTANT } from '../../layout/build-instant';
-import LastUpdated from '../../layout/LastUpdated';
+import UpdatedTime from '../../layout/UpdatedTime';
 import PageHeader from '../../layout/PageHeader';
 import PinControl from '../../prefs/PinControl';
 import TeamMonogram from '../../ui/TeamMonogram';
-import { getFetchedAt } from '../../../store/season/snapshot';
 import { placeMark } from '../../words/place-words';
 import { recordString } from '../../../domain/games/record-words';
 import type { TeamPageView } from './team-view';
@@ -78,7 +76,7 @@ export function TeamIdentity({ view, knownSlugs }: TeamIdentityProps) {
         end={
           <>
             <PinControl slug={team.slug} leagueId={team.league} label={view.pinLabel} knownSlugs={knownSlugs} />
-            <LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />
+            <UpdatedTime />
           </>
         }
       />

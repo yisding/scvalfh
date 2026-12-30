@@ -5,9 +5,7 @@ import { LEAGUES, LEAGUES_PROPER, regionOf } from '../../../../catalog/leagues/l
 import { GENDER_NAME, HAS_MAXPREPS, SPORT } from '../../../../catalog/sports/current';
 import { listWords } from '../../../../core/words';
 import { hasFreshmanLevel } from '../../../../store/levels/freshman';
-import { getFetchedAt } from '../../../../store/season/snapshot';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
@@ -46,7 +44,7 @@ export function JvHubPage() {
           section is region-scoped (DESIGN §24.3). */}
       <ScopeBar
         league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs: leagueHrefs(null) }}
-        stamp={<LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />}
+        stamp={<UpdatedTime />}
       />
       {/* The freshman level's hub (girls soccer and boys basketball): linked from here, not from the top
           navigation. */}

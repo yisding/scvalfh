@@ -25,7 +25,6 @@ import { LEAGUE_IDS } from '../../../src/catalog/leagues/leagues';
 import { BottomTabBar as DefaultBottomTabBar } from '../../../src/site/shell/BottomTabBar';
 import { MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE, TOP_LINKS as DEFAULT_TOP } from '../../../src/site/shell/nav-links';
 import { moreIsCurrent as defaultMoreIsCurrent } from '../../../src/site/shell/MoreMenu';
-import { getScoresLandingDate } from '../../../src/store/season/games';
 import { REPO } from '../../support/helpers';
 import { restoreBuild, stubBuild } from '../../support/home-build';
 import { stripTags } from '../../support/html-text';
@@ -178,7 +177,7 @@ describe('the volleyball build with the club season its home', () => {
   });
 
   it('keeps the footer index as it was, without "Club season"', () => {
-    const html = renderToStaticMarkup(createElement(b.attribution.Attribution, { snapshotAt: b.data.getFetchedAt() }));
+    const html = renderToStaticMarkup(createElement(b.attribution.Attribution));
     expect(footerIndex(html)).toEqual([
       ...b.links.TOP_LINKS.slice(0, -1).map(({ href, label }) => ({ href, label })),
       { href: b.season.ARCHIVE_PATH, label: 'History' },
@@ -252,10 +251,8 @@ describe('the phone bar’s Scores tab', () => {
   it('opens a league’s season list on the league’s latest results', () => {
     const { leagueHrefs } = scoresTab();
     expect(Object.keys(leagueHrefs)).toEqual(LEAGUE_IDS);
-    for (const id of LEAGUE_IDS) {
-      const date = getScoresLandingDate({ league: id });
-      expect(leagueHrefs[id]).toBe(date ? `/schedule/${id}#${date}` : `/schedule/${id}`);
-    }
+    // Not by its date: the bar is on every page. ScheduleList.tsx marks the place (schedule-view.test.ts).
+    for (const id of LEAGUE_IDS) expect(leagueHrefs[id]).toBe(`/schedule/${id}#latest`);
   });
 });
 

@@ -1,8 +1,6 @@
-import { getFetchedAt } from '../../store/season/snapshot';
-import { getScoresLandingDate } from '../../store/season/games';
-import { formatStamp } from '../../core/dates';
 import { homeExact } from '../../catalog/sports/home';
 import { LEAGUE_IDS } from '../../catalog/leagues/leagues';
+import { LATEST_ID } from '../features/schedule/latest';
 import type { LeagueId, TeamSlug } from '../../model/ids';
 import MoreMenu from './MoreMenu';
 import NavLink from './NavLink';
@@ -10,21 +8,17 @@ import { navLeagueHrefs } from './nav-league-hrefs';
 import { MORE_LEAD, MORE_LINKS, TABS } from './nav-links';
 
 /**
- * The Scores tab's per-league targets, `/schedule/<id>#<date>`: the league's whole season, opened at the date of its
- * latest results (`getScoresLandingDate`, whose date groups src/site/features/schedule/ScheduleList.tsx lays out).
- * The tab's own `/schedule` is one day's page and carries no date: a date there names that day's link in the closed
- * Calendar (src/site/features/schedule/SeasonCalendar.tsx), and a router that is given a target it cannot scroll to
- * leaves the reader at the last page's scroll position.
+ * The Scores tab's per-league targets, `/schedule/<id>#latest`: the league's whole season, opened at the date of its
+ * latest results, which that page marks (src/site/features/schedule/ScheduleList.tsx). The date itself is not here: the
+ * bar is on every page, and it would make each a new file on every game day. The tab's own `/schedule` is one day's page
+ * and has no such mark, and a router that is given a target it cannot scroll to leaves the reader at the last page's
+ * scroll position.
  *
- * Computed at build time like every other page fact, so it costs no client JavaScript. NavLink compares only the path
- * part, so the tab is still current on /schedule/<id>.
+ * NavLink compares only the path part, so the tab is still current on /schedule/<id>.
  */
 function scoresLeagueHrefs(): Readonly<Record<LeagueId, string>> {
   return Object.fromEntries(
-    LEAGUE_IDS.map((id) => {
-      const date = getScoresLandingDate({ league: id });
-      return [id, date ? `/schedule/${id}#${date}` : `/schedule/${id}`];
-    }),
+    LEAGUE_IDS.map((id) => [id, `/schedule/${id}#${LATEST_ID}`]),
   );
 }
 
@@ -46,10 +40,9 @@ export interface BottomTabBarProps {
  * truncates at any supported width or text size. The current tab carries `aria-current` (NavLink.tsx), a 3px accent bar
  * on the cell's top edge AND a 700 label, never colour alone.
  *
- * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#<date>`,
+ * After hydration the four tabs follow the page's league, else the remembered one (`/schedule/<id>#latest`,
  * `/standings/<id>`, `/playoffs#<id>` or `/playoffs/mcal`, `/teams#<id>`; DESIGN §15.3); the static HTML keeps the
- * index hrefs. A league's Scores opens on its latest results, not on the top of a season-long list: that target carries
- * the date as a fragment (scoresLeagueHrefs). The header's Scores link goes to plain `/schedule/<id>`.
+ * index hrefs. A league's Scores opens on its latest results, not on the top of a season-long list (scoresLeagueHrefs). The header's Scores link goes to plain `/schedule/<id>`.
  */
 export function BottomTabBar({ slugLeague, teamNames }: BottomTabBarProps) {
   const hrefs = navLeagueHrefs();
@@ -74,7 +67,6 @@ export function BottomTabBar({ slugLeague, teamNames }: BottomTabBarProps) {
           <MoreMenu
             lead={MORE_LEAD}
             links={MORE_LINKS}
-            stamp={`Updated ${formatStamp(getFetchedAt())}`}
             teamNames={teamNames}
             mascotBase="/mascots/"
           />

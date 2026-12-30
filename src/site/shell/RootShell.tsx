@@ -5,7 +5,7 @@ import BottomTabBar from './BottomTabBar';
 import SiteHeader from './SiteHeader';
 import { BUILD_INSTANT } from '../layout/build-instant';
 import { DISCLOSURE_SCRIPT } from './disclosure-script';
-import { aheadMidnights, aheadTargets, dayAheadScript } from '../features/schedule/day-behind';
+import { dayAheadScript } from '../features/schedule/day-behind';
 import { clubFollowHeadScript } from '../features/club-season/follow/follow-script';
 import { eventFollowHeadScript } from '../features/tournaments/event/event-follow-script';
 import { eventNoticeCloses } from '../features/home/EventNotice';
@@ -16,9 +16,7 @@ import { PINNED_TEAM_SCRIPT } from '../prefs/pinned-team-script';
 import { THEME_SCRIPT } from '../prefs/theme-script';
 import PinnedTeamMarks from '../prefs/PinnedTeamMarks';
 import TwinMarks from './TwinMarks';
-import { getFetchedAt, getToday } from '../../store/season/snapshot';
-import { getGameDates } from '../../store/season/games';
-import { getSitePhase } from '../../store/season/phase';
+import { getFetchedAt } from '../../store/season/snapshot';
 import { getTeams } from '../../store/season/teams';
 import { getFestival } from '../../store/tournaments/live-event-files';
 import { HOME_IS_SCORES } from '../../catalog/sports/home';
@@ -73,20 +71,19 @@ if (HAS_FESTIVAL && HAS_CLUB_LEAGUE) throw new Error('src/site/shell/RootShell.t
 /**
  * The day-ahead head script (src/site/features/schedule/day-behind.ts): once the reader's Pacific date is past the
  * snapshot's, the date bar's "Today" moves to the reader's day and today's score view (src/catalog/sports/home.ts)
- * opens on the latest game day up to it, so a build a failed refresh left up stops calling yesterday "Today". Not once
- * every league's season is over: the updates stop on purpose then, as the stale strip's do (LastUpdated.tsx).
+ * opens on the latest game day up to it, so a build a failed refresh left up stops calling yesterday "Today". The days
+ * themselves are on the pages that show one (DayAhead.tsx).
  */
-const DAY_AHEAD_SCRIPT =
-  getSitePhase() === 'complete'
-    ? ''
-    : dayAheadScript(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()), HOME_IS_SCORES);
+const DAY_AHEAD_SCRIPT = dayAheadScript(HOME_IS_SCORES);
 
 /**
  * The document every page is rendered in: the head scripts, the header, `<main>`, the footer and the phone tab bar.
  * app/layout.tsx renders it and holds the fonts, whose class names it passes in.
  *
- * What it shows of the data is in the build ID (scripts/bundler/build-id.ts): the snapshot, and the events' dates. A page
- * left open across a deploy with the same ID keeps this document, so anything more it reads of an event's file goes there.
+ * It is on every page, so what it shows of the data makes every page a new file when it changes, and is in the build ID
+ * (scripts/bundler/build-id.ts): the teams, the events' dates, and the snapshot's time in the notice that it is old. A page
+ * left open across a deploy with the same ID keeps this document, so anything more it comes to read of a file a refresh
+ * writes goes there, or better on the pages that need it.
  */
 export default function RootShell({ children, fontVariables }: { children: ReactNode; fontVariables: string }) {
   const snapshotAt = getFetchedAt();
@@ -125,7 +122,7 @@ export default function RootShell({ children, fontVariables }: { children: React
         {/* ~1 KB, blocking: once the reader's Pacific day is past the snapshot's (no refresh has landed since),
             stamps data-day-behind and data-day-ahead, moves "Today" to the reader's day and sends today's
             score view there (src/site/features/schedule/day-behind.ts). */}
-        {DAY_AHEAD_SCRIPT ? <script dangerouslySetInnerHTML={{ __html: DAY_AHEAD_SCRIPT }} /> : null}
+        <script dangerouslySetInnerHTML={{ __html: DAY_AHEAD_SCRIPT }} />
         {/* Unlayered on purpose: it must outrank every @layer, utilities included. Tailwind
             cannot generate one selector per league id (src/site/prefs/league-scope-css.ts);
             the region rules ride in the same sheet. */}
@@ -156,7 +153,7 @@ export default function RootShell({ children, fontVariables }: { children: React
         >
           {children}
         </main>
-        <Attribution snapshotAt={snapshotAt} now={BUILD_INSTANT} />
+        <Attribution />
         <BottomTabBar slugLeague={SLUG_LEAGUE} teamNames={TEAM_NAMES} />
       </body>
     </html>

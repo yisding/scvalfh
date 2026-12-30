@@ -7,6 +7,7 @@ import { gameKind } from '../../shared/games/game-kind';
 
 import DateHeader from '../../shared/games/DateHeader';
 import GameList from '../../shared/game-list/GameList';
+import { LATEST_ID } from './latest';
 
 /**
  * The whole season, date-grouped, server-rendered (DESIGN §3.3).
@@ -59,8 +60,12 @@ export function ScheduleList({ groups, scopeLeague = null, id }: ScheduleListPro
   // The date BottomTabBar's Scores tab aims at on this league's list: one helper for both.
   const landing = getScoresLandingDate(scopeLeague ? { league: scopeLeague } : {});
   const landingDay = landing ? dayNumber(landing) : null;
+  // The mark is always there, at the top of a list with no such date: a router leaves the reader where they were when it
+  // cannot find its target.
+  const latest = <span id={LATEST_ID} className="sx-latest" />;
   return (
     <div id={id} className="mt-4">
+      {groups.some((group) => group.date === landing) ? null : latest}
       {groups.map((group) => (
         <section
           key={group.date}
@@ -89,6 +94,7 @@ export function ScheduleList({ groups, scopeLeague = null, id }: ScheduleListPro
             } as React.CSSProperties
           }
         >
+          {group.date === landing ? latest : null}
           <DateHeader
             date={group.date}
             count={group.games.length}

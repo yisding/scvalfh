@@ -3,8 +3,7 @@ import { SECOND_LEVEL } from '../../../words/level-words';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
 import { OG_BASE } from '../../../metadata/site';
@@ -204,7 +203,7 @@ export function LeagueStandingsPage({ league }: { league: string }) {
           current: summary.id,
           hrefs: leagueHrefs('/standings', summary.region),
         }}
-        stamp={<LastUpdated at={data.asOf} now={BUILD_INSTANT} variant="time" />}
+        stamp={<UpdatedTime />}
       />
 
       {multi ? <DivisionTabs variant="bar" tabs={tabs} /> : null}

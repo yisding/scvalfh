@@ -6,8 +6,7 @@ import { LEAGUE_IDS, getLeague } from '../../../../catalog/leagues/leagues';
 import { GENDER_NAME, SPORT } from '../../../../catalog/sports/current';
 import type { LeagueId } from '../../../../model/ids';
 import { getFreshmanFetchedAt, hasFreshmanLevel } from '../../../../store/levels/freshman';
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../metadata/site';
 import EmptyState from '../../../ui/EmptyState';
@@ -55,7 +54,7 @@ export function FreshmanHubPage() {
         </ul>
         {fetchedAt ? (
           <p className="sx-note">
-            <LastUpdated at={fetchedAt} now={BUILD_INSTANT} variant="time" />
+            <UpdatedTime />
           </p>
         ) : null}
       </section>

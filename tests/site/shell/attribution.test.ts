@@ -17,8 +17,6 @@ import Attribution from '../../../src/site/shell/Attribution';
 import { DisclaimerProse, ScopeProse, SourcesProse } from '../../../src/site/features/about/site-prose';
 import { DATA_CORRECTIONS_URL, SITE_SCOPE_NOTE } from '../../../src/site/metadata/site';
 import { TOP_LINKS } from '../../../src/site/shell/nav-links';
-import { getFetchedAt } from '../../../src/store/season/snapshot';
-import { formatStamp } from '../../../src/core/dates';
 import { SECTIONS } from '../../../src/catalog/leagues/config/sections';
 import { LEAGUES_PROPER } from '../../../src/catalog/leagues/leagues';
 import { textOf } from '../../support/html-text';
@@ -32,7 +30,7 @@ const clean = (html: string) =>
     .trim();
 
 describe('the footer', () => {
-  const html = renderToStaticMarkup(createElement(Attribution, { snapshotAt: getFetchedAt() }));
+  const html = renderToStaticMarkup(createElement(Attribution));
   const text = clean(html);
 
   it('says where the scores come from and that the site is unofficial, on every page', () => {
@@ -40,9 +38,9 @@ describe('the footer', () => {
     for (const word of ['MaxPreps', 'SI.com', 'unofficial', 'not affiliated']) expect(text, word).toContain(word);
   });
 
-  it('carries the long stamp, linked to how updates work, and the time zone', () => {
-    expect(text).toContain(`Updated ${formatStamp(getFetchedAt())}. All times Pacific.`);
-    expect(html).toContain(`<span class="sx-stamp"><a href="/about#updates">Updated <time dateTime="${getFetchedAt()}">`);
+  it('carries the time zone, and the place of the long stamp, linked to how updates work', () => {
+    expect(text).toContain('All times Pacific. Updated');
+    expect(html).toContain('<span class="sx-stamp" data-wait="long"><a href="/about#updates">Updated <time></time></a></span>');
   });
 
   it('indexes the site in the header’s own words, then the clubs, their rankings, History, About and the corrections thread', () => {

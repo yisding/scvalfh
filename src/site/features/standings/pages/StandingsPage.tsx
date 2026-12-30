@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { BUILD_INSTANT } from '../../../layout/build-instant';
-import LastUpdated from '../../../layout/LastUpdated';
+import UpdatedTime from '../../../layout/UpdatedTime';
 import PageHeader from '../../../layout/PageHeader';
 import { leagueChips, leagueHrefs } from '../../../prefs/league-chips';
 import { OG_BASE } from '../../../metadata/site';
@@ -51,7 +50,7 @@ export function standingsMetadata(): Metadata {
 }
 
 export function StandingsPage() {
-  const { asOf, regions } = buildStandingsOverviewView();
+  const { regions } = buildStandingsOverviewView();
 
   return (
     <div className="pb-section-lg">
@@ -60,7 +59,7 @@ export function StandingsPage() {
       {/* Anchor tabs: each section's list is region-scoped by the switcher itself. */}
       <ScopeBar
         league={{ mode: 'anchor', label: 'Leagues', leagues: leagueChips(), hrefs: leagueHrefs(null) }}
-        stamp={<LastUpdated at={asOf} now={BUILD_INSTANT} variant="time" />}
+        stamp={<UpdatedTime />}
       />
 
       {/* One BLOCK wrapper per region (`#norcal`, `#socal`): the scope stylesheet shows the reader's
