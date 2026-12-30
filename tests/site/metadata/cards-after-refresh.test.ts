@@ -76,7 +76,7 @@ describe('the preview images after a refresh', () => {
     expect(differing(morning.cards, evening.cards)).toEqual([]);
   }, 120_000);
 
-  it('are new for the teams a new result is about, and give its day', async () => {
+  it('are new for the teams of the division a new result counts in, and give its day', async () => {
     const teams = ['app/teams/[slug]/opengraph-image.tsx'];
     const known = upTo('2026-10-06');
     const played = snapshot.games.find((g) => g.dateKey === '2026-10-07' && g.status === 'final' && g.countsFor !== null && g.home.slug && g.away.slug)!;
@@ -86,11 +86,12 @@ describe('the preview images after a refresh', () => {
     const changed = differing(before.cards, after.cards);
     const { getTeams } = await import('../../../src/store/season/teams');
     const division = getTeams(played.countsFor!).map((t) => `app/teams/${t.slug}`);
-    expect(changed).toEqual(expect.arrayContaining([`app/teams/${played.home.slug}`, `app/teams/${played.away.slug}`]));
-    expect(changed.filter((k) => !division.includes(k))).toEqual([]);
-    for (const slug of [played.home.slug, played.away.slug]) {
-      expect(after.cards.get(`app/teams/${slug}`)).toContain('"Results through ","Wed Oct 7"');
-      expect(before.cards.get(`app/teams/${slug}`)).not.toContain('Wed Oct 7"]');
+    // The teams that did not play too: their place is among the others'.
+    expect(division.length).toBeGreaterThan(2);
+    expect(changed).toEqual([...division].sort());
+    for (const card of division) {
+      expect(after.cards.get(card), card).toContain('"Results through ","Wed Oct 7"');
+      expect(before.cards.get(card), card).not.toContain('"Results through ","Wed Oct 7"');
     }
   }, 120_000);
 
