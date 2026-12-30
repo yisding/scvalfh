@@ -56,7 +56,7 @@ describe('scripts/deploy/kept-pages-key.ts', () => {
   });
 
   it('hands the build the moment its name was made from, so a deploy over midnight files its pages under their own day', () => {
-    const dir = scratchDir('pages-key-');
+    const dir = scratchDir();
     const [output, env] = [path.join(dir, 'output'), path.join(dir, 'env')];
     vi.stubEnv('SITE_URL', 'https://ncfh.net');
     vi.stubEnv('GITHUB_OUTPUT', output);
