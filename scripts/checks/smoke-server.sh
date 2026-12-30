@@ -146,7 +146,7 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # scripts/checks/lib/smoke-facts.ts names the fields and says what each line is.
 facts=$(node_modules/.bin/tsx scripts/checks/lib/smoke-facts.ts)
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_tournament_pages live_edition nitq_edition \
-  home_page has_hub n_national has_rankings <<< "$(sed -n 1p <<< "$facts")"
+  home_page has_hub n_national has_rankings has_recruiting <<< "$(sed -n 1p <<< "$facts")"
 league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
@@ -165,7 +165,10 @@ from_build /sitemap.xml
 locs=$(grep -oE '<loc>[^<]+</loc>' "$tmp/b" | sed -E 's#</?loc>##g' || true)
 paths=$(grep -F "$origin/" <<< "$locs" | sed "s#^$origin##" || true)
 [ "$(grep -c . <<< "$locs")" = "$(grep -c . <<< "$paths")" ] || fail /sitemap.xml "a <loc> is not on $origin"
-for path in / /about /standings /schedule /playoffs /teams /leaders /history/2025-26 /clubs /commits /recruiting; do
+fixed='/ /about /standings /schedule /playoffs /teams /leaders /history/2025-26'
+# The recruiting pages: every high school build's, and never the VAL's, whose players are children.
+if [ "$has_recruiting" = 1 ]; then fixed+=' /clubs /commits /recruiting'; fi
+for path in $fixed; do
   grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
 done
 # A few per-league pages by name: field hockey's own leagues; in another build, each league's standings and schedule.
