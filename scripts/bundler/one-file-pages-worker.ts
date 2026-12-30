@@ -30,7 +30,7 @@ export async function assetId(key: string): Promise<string> {
 export class OneFilePages extends StaticAssetsCacheAdapter {
   override async get(key: string): Promise<Stored> {
     // A key ends with what it is of: `…:html` and `…:rsc` are a page's, and both are filed under the first.
-    const [, page, kind] = /^(.*):(html|rsc)$/s.exec(key) ?? [];
+    const [, page, kind] = /^(.+):(html|rsc)$/.exec(key) ?? [];
     if (!page) return super.get(key);
     const id = await assetId(`${page}:html`);
     // vinext reads the index once an instance; its type calls that private.
