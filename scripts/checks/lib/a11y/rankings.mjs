@@ -95,6 +95,15 @@ const strays = (page) => page.evaluate(async () => {
   await until(300);
   choose('');
   await until(900);
+  // And after a long one, whose last drawings are made without any (§78.14): the land and the dots must both move again.
+  for (let n = 0; n < 6; n++) {
+    scrollBy({ top: 300, behavior: 'instant' });
+    await until(60);
+  }
+  choose('PA');
+  await until(300);
+  choose('');
+  await until(900);
   scrollTo({ top: 0, behavior: 'instant' });
   await until(300);
   return { worst, frames };

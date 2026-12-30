@@ -2335,7 +2335,7 @@ to a championship.
   (`#3d4f75` in both themes), the state chosen or pointed at. Only white text is put on it, at 7 to 1 or more.
 - **Three things move**, all under `prefers-reduced-motion: no-preference`: the map glides between the country and a state (620 ms), rows slide when
   the view changes (460 ms), and the marks and their names change place or size as the list scrolls (200 ms). The names and the counts are out of sight
-  for the length of a glide. The states' borders keep their width on the way. Each
+  for the length of a glide. The states' borders keep their width on the way. *Since 2026-12-30 the marks do not move through a fast scroll (78.14).* Each
   shows where something went; without them a reader has to find a club again after each press.
 - **The states' buttons are 25 pixels high**, under this site's 44. It is above WCAG 2.2's 24; twelve at 44 would be taller than the coast they stand
   beside; and the State select beside the search does the same at 44 (40 from 1024 pixels, where the page is laid out for a mouse).
@@ -2362,7 +2362,7 @@ to a championship.
   script, and `rankings-map.ts`, loaded after the page is drawn, follows the scroll and reads which rows are on the screen.
 - **Tests**: `tests/ingest/club-rating/overall.test.ts` (the formula), `tests/data/club-rankings-file.test.ts` (the file against the seasons' files),
   `tests/data/club-places-file.test.ts`, `tests/domain/club-rating/us-projection.test.ts`, `tests/site/features/tournaments/rankings-page.test.ts`
-  with `rankings-view.test.ts`, `rankings-list.test.ts`, `map-words.test.ts` and `map-layout.test.ts` beside it,
+  with `rankings-view.test.ts`, `rankings-list.test.ts`, `map-words.test.ts`, `map-layout.test.ts` and `paced.test.ts` beside it,
   `tests/ingest/club-rating/rankings.test.ts` (the file's builder, on made-up clubs),
   `tests/store/tournaments/club-rankings.test.ts` and `tests/site/features/about/club-rankings-section.test.ts`.
 - **In a browser**: `scripts/checks/lib/a11y/rankings.mjs`, run by the axe check, works the page by keyboard and watches the map glide (78.12).
@@ -2436,6 +2436,36 @@ Left out:
   opening another.
 - **Going back when an age group is pressed that was shown just before**, as out of a state. The rows slide to their new places round the open club
   when the age group changes (78.8), which the browser's own return to a place on the page would cut short.
+
+### 78.14 White over the map in Firefox (2026-12-30)
+
+Owner ask, 2026-12-30: "When I scroll on the rankings page in Firefox on desktop, I often get white blocks covering the map when I'm scrolling quickly."
+
+**Nothing lay over the map.** Firefox moves a page that is scrolled apart from the page's own work, over the part it has already painted: a few screens
+above and below. When the scroll comes to the end of that part before the page has painted more, the rest of the window is the page's ground, white, and
+what is `sticky` goes with it: the header and the map as well as the list. The list is white already, so it is seen on the map. `will-change` on the two drawings changed
+nothing; the page has to be ready sooner.
+
+**The map kept it busy.** It was drawn again at each row that went by, and each drawing began some thirty movements of 200 ms, which the next one cut short,
+so that Firefox styled and painted the map in every frame between two drawings as well. With the drawing left out, no white came at all.
+
+**Now a scroll draws at once, then every 200 ms at the most, and once more when it ends** (`paced.ts`). A drawing that had to wait its turn is made without
+the movements. So the map still fills in as the list goes by, five times a second in a fast scroll, and a scroll of a row or two moves the marks as before. A
+row that goes by under the pointer waits for the scroll's own drawing.
+
+Measured in Firefox 162 at 1600 by 1000, without a graphics card, over six scrolls of the wheel, down the list and up again (some 480 frames), the
+fastest of them fourteen screens in 0.8 seconds:
+
+| | Frames with white over the map, before | Now |
+|---|---|---|
+| Two processor cores, the pointer over the list (two runs) | 155 and 169 | 11 and 16 |
+| Two, the pointer over the map | 120 | 13 |
+| Four, the pointer over the list (two runs) | 37 and 57 | 3 and 6 |
+
+- **Not none**: at the greatest speeds a single drawing can still be late. Drawing nothing until the scroll ends would mend that, and the map would no
+  longer fill in.
+- **No check holds it**: the browser check runs in Chromium. `paced.test.ts` holds when the map is drawn, and the check that the dots stay on the land now
+  also begins from a fast scroll.
 
 ## 79. Canada's clubs in the club rankings (2026-12-25)
 
