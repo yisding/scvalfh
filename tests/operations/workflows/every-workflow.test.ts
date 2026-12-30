@@ -69,8 +69,8 @@ describe('every workflow', () => {
   it('a job that does not push leaves no credentials behind its checkout', () => {
     for (const file of WORKFLOWS) {
       for (const job of jobsOf(file)) {
-        const checkout = stepBody(job, 'Check out');
-        if (checkout) expect(checkout.includes('persist-credentials: false'), file).toBe(!stepNames(job).includes('Push'));
+        const checkout = stepBody(uncommented(job), 'Check out');
+        if (checkout) expect(/^ {10}persist-credentials: false$/m.test(checkout), file).toBe(!stepNames(job).includes('Push'));
       }
     }
   });
