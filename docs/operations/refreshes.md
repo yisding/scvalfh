@@ -145,9 +145,9 @@ update-data-tournament.test.ts holds them to that copy, never to the live file: 
 `ci`, and a slot TourneyMachine moves must fail none of them. When one moves, the "Schedule drift check" step leaves a
 warning on the run with the lines to paste.
 
-**The load.** The `window` job checks nothing out. Inside the event's Eastern dates it asks TourneyMachine for a version
+**The load.** The job looks before it checks anything out. Inside the event's Eastern dates it asks TourneyMachine for a version
 stamp of some 30 bytes (`TournamentResultsLastUpdated`, which its own web app polls), and compares it with the committed
-file's `sourceVersion`. Equal, and the rest is skipped: no install, no download, no commit. So the source sees about 36
+file's `sourceVersion`. Equal, and the rest of its steps are skipped: no install, no download, no commit. So the source sees about 36
 tiny requests an hour for a tournament being played, six of them these runs' and thirty the timer's, and the whole feed
 only when its stamp has moved. When the check itself fails the refresh runs: a
 missed score costs more than one read. The fetch script checks again against its checkout, which is what a manual run

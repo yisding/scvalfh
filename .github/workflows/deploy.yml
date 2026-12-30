@@ -128,8 +128,37 @@ jobs:
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
           restore-keys: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-
 
+      # The pages field hockey's last full build drew: a tournament's new score is on a few of them, and the build takes
+      # the rest from here (scripts/bundler/kept-pages.ts). They are kept by all that has to be the same, so there is
+      # nothing to fetch unless they can be used. A deploy asked for by hand draws everything, and so does every deploy
+      # from the time check-kept-pages.yml finds a page that would have been wrong until the rules are changed.
+      - name: See whether kept pages are turned off
+        id: off
+        if: steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/pages-off
+          key: pages-off-${{ hashFiles('scripts/bundler/kept-pages.ts') }}
+          lookup-only: true
+
+      - name: Name the pages this build can use
+        id: pages
+        if: steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey' && steps.off.outputs.cache-hit != 'true' && !inputs.force
+        run: pnpm exec tsx scripts/deploy/kept-pages-key.ts
+        env:
+          SITE_URL: ${{ matrix.origin }}
+
+      - name: Fetch the pages already drawn
+        id: kept
+        if: steps.pages.outputs.key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/pages
+          key: pages-field-hockey-${{ steps.pages.outputs.key }}
+
       # The build ci checks on every pull request. SCVAL_BUILD_AT is not pinned as it is there: the pages measure their
-      # data's age against the moment they were really built.
+      # data's age against the moment they were really built, or against the one their name was made from, seconds before
+      # (scripts/deploy/kept-pages-key.ts).
       - name: Build the Worker
         if: steps.gate.outputs.deploy == 'true'
         run: |
@@ -139,6 +168,7 @@ jobs:
         env:
           SITE_URL: ${{ matrix.origin }}
           SCVAL_IMAGE_CACHE: ${{ runner.temp }}/images
+          SCVAL_PAGE_CACHE: ${{ steps.pages.outputs.key != '' && format('{0}/pages', runner.temp) || '' }}
 
       # Uploads the files Cloudflare does not have yet, then moves all traffic to the new version. The tag is what the
       # next run's gate reads. Eight batches of files go up at once, not cf's own three (patches/cf@1.0.0-beta.6.patch); if
@@ -170,3 +200,12 @@ jobs:
         with:
           path: ${{ runner.temp }}/images
           key: images-${{ matrix.sport }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/metadata/draw-image.ts') }}-${{ github.run_id }}
+
+      # Once for a key: the build that found none left its own. The later ones take from these, however much has changed
+      # by then, since what they draw is judged against them.
+      - name: Keep the pages
+        if: steps.pages.outputs.key != '' && steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/pages
+          key: pages-field-hockey-${{ steps.pages.outputs.key }}

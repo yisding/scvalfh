@@ -11,7 +11,7 @@ import { names, NOT_READ_BY_ANY_BUILD, SITE_SPORTS } from '../../../scripts/bund
 import { SPORT_SITE_ORIGINS } from '../../../src/catalog/sports/sites';
 import { REPO } from '../../support/helpers';
 import { fakeCommands, put, runShell, scratchDir } from '../../support/shell';
-import { otherWorkflows, readWorkflow, runBlock, stepBody, stepNames, uncommented } from '../../support/workflow';
+import { ifOf, otherWorkflows, readWorkflow, runBlock, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const deploy = uncommented(readWorkflow('deploy.yml'));
 
@@ -48,14 +48,19 @@ describe('deploy.yml', () => {
       'Compare with the live site',
       'Install dependencies',
       'Fetch the images already drawn',
+      'See whether kept pages are turned off',
+      'Name the pages this build can use',
+      'Fetch the pages already drawn',
       'Build the Worker',
       'Deploy',
       'Sort out the images',
       'Keep the images',
+      'Keep the pages',
     ]);
-    for (const step of steps.slice(2, -1)) expect(stepBody(deploy, step), step).toContain("if: steps.gate.outputs.deploy == 'true'");
     // Set only by a step that a site up to date skips.
-    expect(stepBody(deploy, 'Keep the images')).toContain("if: steps.images.outputs.keep == 'true'");
+    const later = { 'Fetch the pages already drawn': "steps.pages.outputs.key != ''", 'Keep the images': "steps.images.outputs.keep == 'true'", 'Keep the pages': "steps.pages.outputs.key != '' && steps.kept.outputs.cache-hit != 'true'" };
+    for (const [step, condition] of Object.entries(later)) expect(ifOf(deploy, step), step).toBe(condition);
+    for (const step of steps.slice(2).filter((s) => !Object.hasOwn(later, s))) expect(ifOf(deploy, step), step).toMatch(/^steps\.gate\.outputs\.deploy == 'true'/);
   });
 
   it('gives the token to the gate and the upload alone, from the environment only main can use', () => {
@@ -127,6 +132,21 @@ describe('deploy.yml', () => {
       expect(restore).toContain(`'${file}'`);
       expect(existsSync(path.join(REPO, file)), file).toBe(true);
     }
+  });
+
+  it('lets field hockey alone take pages from an earlier build, unless they are turned off or everything was asked for', () => {
+    expect(ifOf(deploy, 'Name the pages this build can use')).toBe("steps.gate.outputs.deploy == 'true' && matrix.sport == 'field-hockey' && steps.off.outputs.cache-hit != 'true' && !inputs.force");
+    expect(stepBody(deploy, 'See whether kept pages are turned off')).toContain('lookup-only: true');
+    // An empty one where there is no key: the build then draws every page and leaves none.
+    expect(stepBody(deploy, 'Build the Worker')).toContain("SCVAL_PAGE_CACHE: ${{ steps.pages.outputs.key != '' && format('{0}/pages', runner.temp) || '' }}");
+    // The step that names them hands the build its time (kept-pages-key.ts). Set here it would be empty for the other sites,
+    // and an empty one counts.
+    expect(deploy).not.toMatch(/^ +SCVAL_BUILD_AT:/m);
+    const key = (step: string) => /^ +key: (.+)$/m.exec(stepBody(deploy, step))![1]!;
+    expect(key('Fetch the pages already drawn')).toBe('pages-field-hockey-${{ steps.pages.outputs.key }}');
+    expect(key('Keep the pages')).toBe(key('Fetch the pages already drawn'));
+    // Only the very pages: near ones would be another build's.
+    expect(stepBody(deploy, 'Fetch the pages already drawn')).not.toContain('restore-keys');
   });
 
   it('is started by a tournament’s refresh as soon as it has pushed, on main, and a start that fails costs nothing', () => {

@@ -15,7 +15,7 @@ import { lastUpdatedUrl } from '../../../src/ingest/sources/tourneymachine/reque
 import { hoursOf } from '../../support/cron';
 import { REPO } from '../../support/helpers';
 import { fakeCommands, runShell, scratchDir } from '../../support/shell';
-import { cronLines, readWorkflow, runBlock, stepBody } from '../../support/workflow';
+import { cronLines, ifOf, readWorkflow, runBlock, stepBody, stepNames, uncommented } from '../../support/workflow';
 
 const yml = readWorkflow('update-data-nitq.yml');
 
@@ -157,10 +157,16 @@ describe('the NITQ season refresh (update-data-nitq.yml)', () => {
     expect(check).toContain("if: steps.check.outputs.in_window == 'true' && steps.check.outputs.daily != 'true'");
   });
 
-  it('checks nothing out in the window job, and refreshes only in the season with a changed (or unknown) site', () => {
-    const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'));
-    expect(windowJob).not.toMatch(/uses: |pnpm/);
-    expect(yml).toMatch(/\n {2}refresh:\n {4}needs: window\n {4}if: needs\.window\.outputs\.in_window == 'true' && needs\.window\.outputs\.changed != 'false'\n/);
+  it('looks before it checks anything out, and refreshes only in the season with a changed (or unknown) site', () => {
+    const [first, second, ...rest] = stepNames(yml);
+    expect([first, second]).toEqual(['Season window', 'Upstream change check']);
+    for (const step of [gate, check]) expect(step).not.toMatch(/uses: |pnpm/);
+    const go = "steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'";
+    // What follows the commit or the read asks how that one went, and both are among the others.
+    const later = rest.filter((name) => /^steps\.(commit\.outputs\.changed == 'true'|fetch\.outcome == 'failure')/.test(ifOf(yml, name)));
+    expect(later).toEqual(['Push', 'Start the deploy', 'Fail on a site that could not be read']);
+    for (const name of rest.filter((n) => !later.includes(n))) expect(ifOf(yml, name), name).toContain(go);
+    expect(uncommented(yml).match(/^ {4}runs-on: /gm)).toHaveLength(1);
     expect(stepBody(yml, 'Check out')).toContain('ref: ${{ github.ref_name }}');
   });
 

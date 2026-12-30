@@ -20,7 +20,7 @@ import { lastUpdatedUrl } from '../../../src/ingest/sources/tourneymachine/reque
 import { getFestival } from '../../../src/store/tournaments/live-event-files';
 import { REPO } from '../../support/helpers';
 import { commitAll, fakeCommands, git, gitInit, put, runShell, scratchDir } from '../../support/shell';
-import { cronLines, expandCalledJob, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented, withOf } from '../../support/workflow';
+import { cronLines, expandCalledJob, ifOf, readWorkflow, runBlock, runScripts, stepBody, stepNames, uncommented, withOf } from '../../support/workflow';
 
 const EVENTS = ['festival', 'shootingstar', 'winterescape'] as const;
 const CALLED = readWorkflow('update-data-tournament.yml');
@@ -103,7 +103,7 @@ describe('the shared tournament refresh job (update-data-tournament.yml)', () =>
   });
 
   it('checks the pages’ copy where the event has a test of it, and only warns', () => {
-    expect(stepBody(CALLED, 'Copy check')).toContain("if: inputs.copy_test != ''");
+    expect(ifOf(CALLED, 'Copy check')).toMatch(/ && inputs\.copy_test != ''$/);
     expect(stepBody(CALLED, 'Copy check')).toContain('continue-on-error: true');
     const env = { COPY_TEST: 'tests/site/x.test.ts', LABEL: 'Shooting Star' };
     const held = run('Copy check', env);
@@ -206,8 +206,6 @@ const REFRESH_SUITES: RefreshSuite[] = [
 
 describe.each(REFRESH_SUITES)('$label', (suite) => {
   const { yml, frozen } = suite;
-  // The last `refresh:` is the shared job's: the caller's own job, before it, has the same name.
-  const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.lastIndexOf('\n  refresh:\n'));
   const gate = stepBody(yml, 'Tournament window');
   const check = stepBody(yml, 'Upstream change check');
 
@@ -357,18 +355,22 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     expect(r.calls).toEqual([]);
   });
 
-  it('checks nothing out in the window job, and refreshes only on a festival day with a changed (or unknown) stamp', () => {
-    expect(windowJob).not.toMatch(/uses: |pnpm/);
-    expect(windowJob).toContain('in_window: ${{ steps.check.outputs.in_window }}');
-    expect(windowJob).toContain('changed: ${{ steps.upstream.outputs.changed }}');
-    expect(yml).toMatch(
-      /\n {2}refresh:\n {4}needs: window\n {4}if: needs\.window\.outputs\.in_window == 'true' && needs\.window\.outputs\.changed != 'false'\n/,
-    );
+  it('looks before it checks anything out, and refreshes only on a festival day with a changed (or unknown) stamp', () => {
+    const [first, second, ...rest] = stepNames(yml);
+    expect([first, second]).toEqual(['Tournament window', 'Upstream change check']);
+    for (const step of [gate, check]) expect(step).not.toMatch(/uses: |pnpm/);
+    const go = "steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'";
+    // What follows the commit asks whether there was one, and the commit is one of the others.
+    const committed = rest.filter((name) => ifOf(yml, name).startsWith("steps.commit.outputs.changed == 'true'"));
+    expect(committed).toEqual(['Push', 'Start the deploy']);
+    for (const name of rest.filter((n) => !committed.includes(n))) expect(ifOf(yml, name), name).toContain(go);
+    // One job: a second would start 11 to 29 seconds after it.
+    expect(uncommented(CALLED).match(/^ {4}runs-on: /gm)).toHaveLength(1);
   });
 
   it('starts from the branch’s tip, so a run queued behind another builds on its commit', () => {
     expect(stepBody(yml, 'Check out')).toContain('ref: ${{ github.ref_name }}');
-    expect(yml).toMatch(/\n {2}refresh:\n[\s\S]*?\n {4}timeout-minutes: 10\n/);
+    expect(yml).toMatch(/\n {2}refresh:\n[\s\S]*?\n {4}timeout-minutes: 12\n/);
   });
 
   it('fetches with the manual force passed through env, never interpolated', () => {

@@ -52,17 +52,18 @@ permissions:
   actions: write
 
 jobs:
-  # In the event's dates, and did TourneyMachine's version stamp move? Nothing is checked out or installed.
-  window:
+  # One job, not one that looks and one that refreshes: a second job starts 11 to 29 seconds after the first ends.
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
-    outputs:
-      in_window: ${{ steps.check.outputs.in_window }}
-      changed: ${{ steps.upstream.outputs.changed }}
+    # The read (one feed, or a page a division), the install and the test files: a few minutes on a slow day.
+    timeout-minutes: 12
     env:
       EVENT: ${{ inputs.event }}
       LABEL: ${{ inputs.label }}
+
     steps:
+      # In the event's dates, and did TourneyMachine's version stamp move? Until both are known, nothing is checked out or
+      # installed; when either is not so, every step below is skipped.
       - name: Tournament window
         id: check
         env:
@@ -86,7 +87,7 @@ jobs:
           echo "### update-data-${EVENT}: ${today} Eastern, tournament day: \`${in_window}\`" >> "$GITHUB_STEP_SUMMARY"
 
       # changed=false only when both stamps were read and are equal; anything else refreshes. The step cannot fail
-      # the job (continue-on-error), and an empty output also refreshes (`refresh` tests != 'false').
+      # the job (continue-on-error), and an empty output also refreshes (the steps below test != 'false').
       - name: Upstream change check
         id: upstream
         if: steps.check.outputs.in_window == 'true'
@@ -123,18 +124,8 @@ jobs:
           echo "- changed upstream: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
           exit 0
 
-  refresh:
-    needs: window
-    if: needs.window.outputs.in_window == 'true' && needs.window.outputs.changed != 'false'
-    runs-on: ubuntu-latest
-    # The read (one feed, or a page a division), the install and the test files: a few minutes on a slow day.
-    timeout-minutes: 10
-    env:
-      EVENT: ${{ inputs.event }}
-      LABEL: ${{ inputs.label }}
-
-    steps:
       - name: Check out
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         uses: actions/checkout@v7
         with:
           # The branch's tip, not the commit the run was queued at: a run queued behind another of the same event must
@@ -143,10 +134,12 @@ jobs:
           fetch-depth: 1
 
       - name: Install dependencies
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         uses: ./.github/actions/setup
 
       # Exit 1 only when the feed cannot be read or normalized faithfully; the committed file stays as it was.
       - name: Fetch the tournament
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         timeout-minutes: 3
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
@@ -158,6 +151,7 @@ jobs:
 
       # The event files through their validating loader and the clubs maps against them; not the whole suite.
       - name: Test
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         env:
           TEST_FILES: ${{ inputs.test_files }}
         run: |
@@ -165,6 +159,7 @@ jobs:
           pnpm exec vitest run $TEST_FILES
 
       - name: Commit the data that changed
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         id: commit
         run: |
           set -euo pipefail
@@ -217,7 +212,7 @@ jobs:
       # named here are the ones ci alone would otherwise check, and a data commit runs no ci. A warning on the run,
       # never a failure: the scores still commit, and the fix is to the copy.
       - name: Copy check
-        if: inputs.copy_test != ''
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false' && inputs.copy_test != ''
         continue-on-error: true
         env:
           COPY_TEST: ${{ inputs.copy_test }}
@@ -236,6 +231,7 @@ jobs:
       # caller's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines it
       # prints under the caller's `schedule:`. The suite checks the derivation on frozen slots only.
       - name: Schedule drift check
+        if: steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         continue-on-error: true
         run: |
           # Not -e: a failed derivation is a warning like the rest, not a failed step.
@@ -252,7 +248,7 @@ jobs:
           exit 0
 
       - name: Summary
-        if: always()
+        if: always() && steps.check.outputs.in_window == 'true' && steps.upstream.outputs.changed != 'false'
         run: |
           {
             echo "### update-data-${EVENT}"
