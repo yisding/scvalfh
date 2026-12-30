@@ -7,6 +7,7 @@ import { type SportId } from './src/catalog/sports/current';
 import { SPORT_HOMES } from './src/catalog/sports/home-switch';
 import { foldBySportPlugin } from './scripts/bundler/fold-by-sport';
 import { withKeptPages } from './scripts/bundler/kept-pages';
+import { withOneFilePages } from './scripts/bundler/one-file-pages';
 import { ownSportDataPlugin } from './scripts/bundler/own-sport-data';
 import { withPlainFiles } from './scripts/bundler/plain-files';
 import { logosInPreview, withoutLogos } from './scripts/bundler/shared-logos';
@@ -96,6 +97,8 @@ export default defineConfig(({ mode }) => {
                * Once it has packaged them, every OG image and icon is in that cache, and next/og's runtime (satori
                * and its resvg, harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker:
                * stripAfterPrerender() swaps it for a stub that throws (scripts/bundler/worker-prerender-only.ts).
+               * withOneFilePages() makes the two files of a page, its HTML and its RSC payload, one
+               * (scripts/bundler/one-file-pages.ts): Cloudflare counts files.
                * withPlainFiles() puts the one route polled every minute where the Worker is not asked for it.
                * withoutLogos() leaves the logos to the one Worker that serves them for every site
                * (scripts/bundler/shared-logos.ts).
@@ -103,7 +106,7 @@ export default defineConfig(({ mode }) => {
                * SCVAL_PAGE_CACHE says that one left them (scripts/bundler/kept-pages.ts).
                */
               cache: {
-                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(withoutLogos(staticAssetsAdapter()))), {
+                cdn: withKeptPages(stripAfterPrerender(withPlainFiles(withoutLogos(withOneFilePages(staticAssetsAdapter())))), {
                   folder: sport === 'field-hockey' ? process.env.SCVAL_PAGE_CACHE : undefined,
                   root: import.meta.dirname,
                   builtAt: buildAt,

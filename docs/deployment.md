@@ -145,6 +145,12 @@ A Worker has no filesystem, so the prerendered pages are packed into the static 
 is served without touching the Worker. A page's address always reaches the Worker, which looks it up in the index and
 answers with the stored bytes. The raw stored files cannot be fetched directly.
 
+A page is stored as one file: its HTML, then the data for moving to it inside the site, which vinext itself would pack as
+two. Cloudflare counts files, 20,000 a Worker on the free plan. `scripts/bundler/one-file-pages.ts` puts the halves together
+once vinext has packed them, and `one-file-pages-worker.ts` takes them apart when a page is asked for. With a new vinext that
+packs or names its files another way the build stops, or `tests/scripts/one-file-pages.test.ts` fails: it holds the two to
+vinext's own answers.
+
 Two routes are files at their own addresses, which the Worker never sees (`scripts/bundler/plain-files.ts`):
 `/tournaments/stamps.json`, which every open tournament page asks for once a minute, and `/updated.json`, which every page asks
 for once. A request that reaches a Worker counts against the free plan's 100,000 a day, which the five sites share.
@@ -226,26 +232,26 @@ out would need vinext to read a route's settings without importing the route.
 ### The file limit
 
 Cloudflare's free plan takes 20,000 files a Worker, so 20,000 a site, and refuses an upload with more: the site would go on
-serving its last version. A page is two files, its HTML and the data for moving to it inside the site, and a game, a team
-and a day of scores have a preview image as well. The 3,552 logos are on [a Worker of their own](#the-logos). Files in each
+serving its last version. A page is [one file](#cloudflare-workers), and a game, a team and a day of scores have a preview
+image as well. The 3,552 logos are on [a Worker of their own](#the-logos). Files in each
 build, 2026-12-30:
 
 | | Files |
 |---|---:|
-| volleyball | 11,981 |
-| basketball | 11,316 |
-| field hockey | 9,120 |
-| soccer | 6,826 |
-| VAL girls soccer | 538 |
+| volleyball | 7,785 |
+| basketball | 7,326 |
+| field hockey | 5,464 |
+| soccer | 4,525 |
+| VAL girls soccer | 378 |
 
 Two things watch the number (`scripts/deploy/file-count.mjs`):
 
 - `pnpm assert:vinext --cloudflare` counts every build in CI. It warns from 18,000 and fails from 19,500.
-- **A deploy opens an issue** when it passes 18,000, and one more at 19,000. A refresh adds games, three files each, and no
+- **A deploy opens an issue** when it passes 18,000, and one more at 19,000. A refresh adds games, two files each, and no
   pull request counts those.
 
 When one is near: a season or a level that is over can leave out its games' preview images; a club season kept from an
-earlier year is about 1,000 files; the paid plan ($5 a month for the account) takes 100,000 files a Worker.
+earlier year is about 500 files; the paid plan ($5 a month for the account) takes 100,000 files a Worker.
 
 ## The vinext patch
 

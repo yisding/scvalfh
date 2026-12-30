@@ -44,6 +44,8 @@ interface PrerenderRoute {
 }
 interface CacheEntry {
   kind: string;
+  /** On a page's line: where its RSC payload starts in the one file of both (scripts/bundler/one-file-pages.ts). */
+  dataAt?: number;
 }
 
 const cloudflare = process.argv.includes('--cloudflare');
@@ -170,15 +172,15 @@ function checkCloudflare(): void {
   const indexed = JSON.parse(fs.readFileSync(path.join(assets, index), 'utf8')) as Record<string, CacheEntry>;
   const listed = Object.values(indexed);
   const kinds = ['html', 'rsc', 'route'];
-  const packaged = Object.fromEntries(kinds.map((k) => [k, listed.filter((e) => e.kind === k).length]));
+  const packaged = Object.fromEntries(kinds.map((k) => [k, listed.filter((e) => e.kind === k || (k === 'rsc' && e.dataAt !== undefined)).length]));
   const staged = Object.fromEntries(kinds.map((k) => [k, files.filter((f) => f.endsWith(`.${k}`)).length]));
   console.log(`static cache: ${listed.length} entries (${kinds.map((k) => `${k} ${packaged[k]}`).join(', ')}); ` +
     `staged: ${kinds.map((k) => `${k} ${staged[k]}`).join(', ')}`);
   const short = kinds.filter((k) => packaged[k] !== staged[k]);
   if (short.length) fail('static cache does not match the prerender: ' + short.map((k) => `${k} ${packaged[k]} of ${staged[k]}`).join(', '));
-  // Each index entry is the file <key>.<kind> beside index.json (static-assets-adapter.build.js).
+  // Each index entry is the file <key>.<kind> beside index.json (static-assets-adapter.build.js), or a page's <key>.page.
   const cacheDir = path.join(assets, path.dirname(index));
-  const listedFiles = new Set(Object.entries(indexed).map(([key, entry]) => `${key}.${entry.kind}`));
+  const listedFiles = new Set(Object.entries(indexed).map(([key, entry]) => `${key}.${entry.dataAt === undefined ? entry.kind : 'page'}`));
   const absent = [...listedFiles].filter((f) => !fs.existsSync(path.join(cacheDir, f)));
   if (absent.length) fail(`${absent.length} files listed in ${index} are missing: ${absent.slice(0, 5).join(', ')}`);
   const strays = fs.readdirSync(cacheDir).filter((f) => f !== 'index.json' && !listedFiles.has(f));
