@@ -53,13 +53,13 @@ const TOLD_OF: readonly Group[] = ['jv', 'freshman', 'stats'];
 
 const unreadTitleOf = (group: Group) => `Data refresh could not read: ${SPORT_ID} ${WORDS[group]}`;
 
-function unreadIssue(group: Group, teams: readonly string[] | null, run: string): string {
+function unreadIssue(group: Group, teams: readonly string[] | null, wrote: boolean, run: string): string {
   const what =
     teams === null
       ? `The ${SPORT_ID} refresh ended its read of the ${WORDS[group]} before it had written any. The site keeps showing the last ones committed.`
       : `The ${SPORT_ID} refresh could not read the ${WORDS[group]} of these teams, at two runs in a row. The site keeps showing what was last read of them.
 
-${codeBlock(teams.join('\n'), 20_000)}`;
+${codeBlock(teams.join('\n'), 20_000)}${wrote ? '' : '\n\nThe last run changed nothing in the file, so these are the errors of the one before: either they came again, or the read ended before it wrote any. The log of its step says which.'}`;
   return `${what}
 
 **The last run:** ${run}
@@ -69,9 +69,9 @@ What to do: docs/operations/runbook.md, “A sport's refresh”. The first refre
 }
 
 /** Opens, keeps or closes the issue of a group this run read. */
-function tellOfUnread(group: Group, outcome: string, base: string, run: string): void {
+function tellOfUnread(group: Group, outcome: string, { base, wrote, run }: { base: string; wrote: boolean; run: string }): void {
   const teams = outcome === 'failure' ? unreadTwice(group, base) : [];
-  if (teams === null || teams.length > 0) writeIssue(unreadTitleOf(group), unreadIssue(group, teams, run));
+  if (teams === null || teams.length > 0) writeIssue(unreadTitleOf(group), unreadIssue(group, teams, wrote, run));
   else closeIssue(unreadTitleOf(group), `Read again: ${run}.`);
 }
 
@@ -97,7 +97,7 @@ export function main(): number {
     // The files of a group held back are the last run's, and a run of some leagues says nothing of the others' teams.
     const outcome = steps[group]?.outcome;
     const read = inSeason && why === null && !FLAGS.includes('--leagues') && (outcome === 'success' || outcome === 'failure');
-    if (read && TOLD_OF.includes(group)) tellOfUnread(group, outcome, committedAny ? 'HEAD~1' : 'HEAD', RUN_URL);
+    if (read && TOLD_OF.includes(group)) tellOfUnread(group, outcome, { base: committedAny ? 'HEAD~1' : 'HEAD', wrote: committed.includes(group), run: RUN_URL });
   }
   return 0;
 }

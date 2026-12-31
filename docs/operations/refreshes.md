@@ -131,7 +131,7 @@ script knows what its sport has: the VAL's build lists no players, so its `fetch
 | `season/check.ts` | holds them to the tests, and puts back what the tests refuse |
 | `season/commit.ts` | commits what changed |
 | `push.sh`, with `season/recheck.ts` | pushes it, over whatever was pushed meanwhile |
-| `season/report.ts` | the table on the run's page, and an issue for each group held back or not read |
+| `season/report.ts` | the table on the run's page, and the issues for a person (below) |
 
 `fetch-data` writes the snapshot. A league that cannot be read is frozen or degraded inside it, with its reasons on the
 site, and the run still commits (DATA-SOURCES §5.1). The job fails, and commits nothing, only when the run aborts: season

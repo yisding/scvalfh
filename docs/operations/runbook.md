@@ -28,7 +28,8 @@ closes it.
 runs in a row, and the site shows what was last read of them. The issue has each team, the source and its error. The same
 error for many teams is the source being down, or its pages having changed, which the reader in `src/ingest/sources/` then
 has to follow; one team's is most often a page that moved. An issue that names no team is of a read that ended before it
-wrote anything: the step's log says why. The first run that reads them closes it.
+wrote anything: the step's log says why. The first run that reads them closes it, if it reads every league: one started by
+hand with `leagues` leaves the issue as it is.
 
 ## A tournament's refresh
 

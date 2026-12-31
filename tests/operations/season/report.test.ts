@@ -118,11 +118,12 @@ describe('a group a source gives nothing for', () => {
     const run = report({ steps: FAILED, before: { jv: jv(lost) }, now: { jv: jv(lost, none) } });
     expect(run.calls[0]).toBe(`issue create --title ${UNREAD} --assignee owner --body-file -`);
     expect(run.calls).toEqual(expect.arrayContaining(['Gunn, si.com: HTTP 503 (last read 2026-12-28 05:40 UTC)', expect.stringContaining('https://github.example/runs/1')]));
-    expect(run.calls.join('\n')).not.toContain('Palo Alto');
+    expect(run.calls.join('\n')).not.toMatch(/Palo Alto|changed nothing/);
   });
 
-  it('opens it as well when the file is the one of the run before: nothing new was read', () => {
-    expect(report({ steps: { ...FAILED, commit: step('success', { changed: 'false' }) }, before: { jv: jv(none) } }).calls).toContain('Gunn, si.com: HTTP 404 (last read never)');
+  it('opens it as well when the file is the one of the run before, and says that its errors are too', () => {
+    const { calls } = report({ steps: { ...FAILED, commit: step('success', { changed: 'false' }) }, before: { jv: jv(none) } });
+    expect(calls).toEqual(expect.arrayContaining(['Gunn, si.com: HTTP 404 (last read never)', expect.stringContaining('The last run changed nothing in the file')]));
   });
 
   it('knows a stats file, which has one read a team, and a league’s own page', () => {
