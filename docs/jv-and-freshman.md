@@ -201,8 +201,9 @@ each said:
   (`src/domain/levels/jv-box-names.ts`), as the varsity pages do: a short form ("A. Smith") gets its full name, and MaxPreps'
   spelling gives way to the official one (on 2026-12-24, 117 short forms and 97 other lines). One more
   call per school a run, plus one per new or edited game (about 120 field hockey box scores on a first read). A
-  failure never fails the school or the run: a table that cannot be read keeps the previous box scores (`stats`
-  `carried-forward`), and a final whose box score could not be read and has none kept is in `unreadBoxScores`,
+  failure never fails the school or the run: a table that cannot be read, or that lists no game any more, keeps the
+  previous box scores of the games the school still has (`stats` `carried-forward`; one MaxPreps moved to another level
+  loses its own), and a final whose box score could not be read and has none kept is in `unreadBoxScores`,
   so the page says its stats could not be read rather than that none were entered. The freshman level reads none.
 
 What the pages show is `mergeJv` (`src/domain/levels/jv-merge.ts`) over the two, decided again on every build
