@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "9e8516fc089b9ede27e07dbf8b0befc8359345d3652e7bf024a9f12684c3e496",
+  "contentHash": "cfa6e64225294adc1faaf7b1bbb95c2a805925b130367c428d11f912ead77569",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -91,11 +91,11 @@
   "crossCheck": {
     "agreements": 19,
     "backfilled": 3,
-    "compared": 59,
+    "compared": 60,
     "conflicts": 1,
     "sbliveOnlyScored": 1
   },
-  "fetchedAt": "2026-12-31T05:37:09.021Z",
+  "fetchedAt": "2026-12-31T14:37:40.846Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1312,11 +1312,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-16",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-17",
       "rowCount": 24,
       "status": "ok"
@@ -1352,6 +1347,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive scoreboard 2026-12-31",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
       "label": "sblive cindy-avitia games",
       "rowCount": 0,
       "status": "ok"
@@ -1383,7 +1383,7 @@
     },
     {
       "label": "cifsshome.org Central Coast Section soccer",
-      "rowCount": 112,
+      "rowCount": 113,
       "status": "ok"
     },
     {
@@ -1402,8 +1402,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-30",
-  "warnings": 61,
+  "today": "2026-12-31",
+  "warnings": 60,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
