@@ -34,7 +34,8 @@
     "Round of 2026-12-22 (README, the 2026-12-22 round): three new ties for two players and three changed. New: Sydney Elliott (Harbor) at Sand City (high, status unknown: the player's NCSA page dates it 2027); Holly Hamman (Harbor) at Sand Santa Cruz and, earlier, Main Beach (medium, from the league rosters, which spell the name Hamann). Changed: Cecile Novembre (Harbor) at Vision is high and dated 2026-12-18 (the Santa Cruz Sentinel names the school and the club); Evie Malone (Willow Glen) at Fusion is medium, since MaxPreps changed the roster grade and the page's class is now one year off; Chloe Schantz's (Santa Cruz) class at Main Beach now agrees. Not tied: Main Beach 15 Elite's live roster was empty that day.",
     "2026-12-24, a check of every club person against the school rosters: 23 club people are players of this season's school lists, most on the JV lists the schools' own sites gave after the round of 2026-12-14. The name and the school are the same and the class year agrees or is not given; one (X Team) rests on the name and class alone. Their league-roster rows are ties of the school players now (24, 2 high and 22 medium), and their records in club-people.json are gone. Four more such pairs are left as club people, since the school player has no volleyball row this season and a tie would show nowhere: Homestead (class of 2026), Valley Christian and Los Gatos (field hockey) and Terra Nova (soccer). The same day 13 ties of 2025-26 were set to past, because a tie of the same player to another club is current for 2026-27 (the rule of 2026-11-28).",
     "Second round of 2026-12-24 (docs/research/club-rosters.md, the 2026-12-24 round): the 2026-27 season on the clubs' own pages, the players' Hudl, SportsRecruits and Passport pages and TM2Sign, each read that day. 46 new ties (23 high, 23 medium), 39 ties moved to the player's 2026-27 team, and 36 ties of 2025-26 set to past, because a tie of the same player to another club is current for 2026-27 (the rule of 2026-11-28). Eleven of the new ties are of players a club person was a second record of (St. Ignatius, San Mateo and Riordan); those records are gone. pbeebd39a49 (St. Ignatius) is not the Red Rock player of a like name (notSame) and is on SF Elite's list. Not tied, since the page gives no class year and no school: p7b5a0ab3a5 at Academy, pc4e2c94801 at SF Elite and p3e458726fc at Academy. p8fca92c337 at Academy waits for the owner: the page shows the name, the club and the team alone.",
-    "2026-12-24, club people who are players of the school lists under another form of the name: 24 more joined, beside the 23 above. 17 of the school players had a tie to the club already, which now cites the league-roster row as well; seven have a new tie, medium (Leland, Monterey, Los Altos, Riordan, Sacred Heart Cathedral, Santa Teresa and Silver Creek JV). Each pair rests on a recruiting page or a school list that gives both names or the team's own number, or on a club row the tie already cited; the pairs the name rules read as two names are in ONE_PLAYER_NAMES (src/ingest/player-registry/name-forms.ts). Two of the rows (Branham, Sobrato) were left out by the earlier rounds as common names: the player's Hudl page has the row's team and number. Not joined, for the owner: p7882c19c62 (Lowell) and p63bdbadd34, whose class, positions and number agree but whose first names no source equates; p06ab7f4f1e and p48958f9b1d, and p8c1b8891bd and p1c2d16d848 (Soledad), class of 2029 on an 18s team, which its age group does not admit."
+    "2026-12-24, club people who are players of the school lists under another form of the name: 24 more joined, beside the 23 above. 17 of the school players had a tie to the club already, which now cites the league-roster row as well; seven have a new tie, medium (Leland, Monterey, Los Altos, Riordan, Sacred Heart Cathedral, Santa Teresa and Silver Creek JV). Each pair rests on a recruiting page or a school list that gives both names or the team's own number, or on a club row the tie already cited; the pairs the name rules read as two names are in ONE_PLAYER_NAMES (src/ingest/player-registry/name-forms.ts). Two of the rows (Branham, Sobrato) were left out by the earlier rounds as common names: the player's Hudl page has the row's team and number. Not joined, for the owner: p7882c19c62 (Lowell) and p63bdbadd34, whose class, positions and number agree but whose first names no source equates; p06ab7f4f1e and p48958f9b1d, and p8c1b8891bd and p1c2d16d848 (Soledad), class of 2029 on an 18s team, which its age group does not admit.",
+    "Round of 2026-12-30 (owner's request: settle the ties the weekly roster check, issue #371, still listed, by best judgment, and close it). pnpm compare-club-rosters:volleyball over the copy read 2026-12-29 listed 62 exact-name matches and 4 under another form of the name that clubs.json did not cite: BRX, Wink and other 2026-27 rosters posted since the round of 2026-12-24, and players of the JV lists that round's schools added. Each cited roster was re-read live the same day (37 rosters, a second apart), and every name is still on it. 64 of the 66 are tied: 60 new ties, all medium on a roster alone and current (34 on a 2026-27 roster, 26 on a 2025-26 one), and four ties that had other sources and cite the 2026-27 roster now (Angela Deng, Alyssa Mahadew, Annette Arutyunov, Sloane McFadden). Where the 2026-27 roster is another club's than a 2025-26 tie, that tie reads past (19 ties; the rule of 2026-11-28), and three JV players have a past tie to the 2025-26 club as well (Madison Morelli, Hanna Alsalte, Nyla Lani Pascua). Main Beach 15 Elite Gino and High Tide 15-1, carried forward in the copy, list their players again, so Chloë Singer-Smith, Lylah South, Madison Song and Kaitlyn Hagen, left out three times while the roster was empty, are tied. Two were weighed most: Kennedy Peterson (Riordan JV) is read as the Lincoln player of 2025-26, whose club person record is gone, and Ahaana Kandadai (Valley Christian JV) is tied to Absolute, a long way off, on a rare name, an agreeing class and a Hudl page that lists Vision, in San Jose, before it. Two are not tied and are in notSame, each until a page says otherwise: Serena Wu (Valley Christian JV), since Saratoga's Serena Wu fits Panda 14-1 as well, and Branham's Olivia Garcia, a common name on a Burlingame team."
   ],
   "clubs": [
     {
@@ -9848,7 +9849,7 @@
       "name": "Thais Ross",
       "club": "academy-volleyball",
       "clubTeam": "Academy West 15 National-Lukasz",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -9869,7 +9870,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her Hudl profile is on Mountain View High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 16 National (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season)."
+      "basis": "Her Hudl profile is on Mountain View High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 16 National (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season). 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "pc8fb1f28d3",
@@ -13588,7 +13589,7 @@
       "name": "Tyina Canales",
       "club": "sf-tremors",
       "clubTeam": "SF Tremors 16 Wolverines ",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -13609,7 +13610,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list. Found in the 2026-11-14 round and read twice; the latest entry ends in 2024, so past. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 PALKONS (17s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season)."
+      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list. Found in the 2026-11-14 round and read twice; the latest entry ends in 2024, so past. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 PALKONS (17s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season). 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p708eb288a0",
@@ -15240,7 +15241,7 @@
       "name": "Georgia Pimentel",
       "club": "academy-volleyball",
       "clubTeam": "15 National North",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -15269,7 +15270,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; her own SportsRecruits profile lists the club in its TEAMS block (script-drawn, read in separate fetches that agree). Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season)."
+      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; her own SportsRecruits profile lists the club in its TEAMS block (script-drawn, read in separate fetches that agree). Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season). 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p886657fe8e",
@@ -15565,7 +15566,7 @@
       "name": "Genevie Kwon",
       "club": "academy-volleyball",
       "clubTeam": "15-1",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -15610,7 +15611,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; her own NCSA profile lists the club in its dated Club Information; Prep Dig or PrepVolleyball names her school and her club; her own SportsRecruits profile lists the club in its TEAMS block (script-drawn, read in separate fetches that agree). Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season)."
+      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; her own NCSA profile lists the club in its dated Club Information; Prep Dig or PrepVolleyball names her school and her club; her own SportsRecruits profile lists the club in its TEAMS block (script-drawn, read in separate fetches that agree). Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The tie is current on that roster (2025-26 club season). 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p38d360eaf5",
@@ -19276,7 +19277,7 @@
       "name": "Orion Chang",
       "club": "sf-tremors",
       "clubTeam": "SF TREMORS 17 PALKONS",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -19289,7 +19290,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 PALKONS (17s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 PALKONS (17s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p6a953d9299",
@@ -20596,7 +20597,7 @@
       "name": "Iman Bayyari Ali",
       "club": "academy-volleyball",
       "clubTeam": "Academy West 15 National",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -20609,7 +20610,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p891b5e3fe3",
@@ -21248,7 +21249,7 @@
       "name": "Briar Griffith",
       "club": "academy-volleyball",
       "clubTeam": "Academy West 14 HP-1",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -21261,7 +21262,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 14 HP-1 (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Academy West 14 HP-1 (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p2096077c3d",
@@ -23228,7 +23229,7 @@
       "name": "Natalie Gardner",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock 14 Cristine/Robin - Redwood City",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -23241,7 +23242,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 14 Cristine/Robin - Redwood City (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-11-27 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 14 Cristine/Robin - Redwood City (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "pfe2038e1ce",
@@ -24017,7 +24018,7 @@
       "name": "Tayla Yip",
       "club": "sf-tremors",
       "clubTeam": "SF TREMORS 17 WOLVERINES",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -24030,7 +24031,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found 2026-11-28 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), where the rule had left it for its class year: 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 WOLVERINES (17s; the classes 2027 its age group admits) lists a player of this name. The row's class of 2028 is a year younger than those: she plays up a year, which club volleyball allows. No other tracked school has a player of the name, and no other club's roster that season lists one (the league-roster rule's rules 3-5, lib/players/club-rosters.ts, checked with the class year moved by one). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy and again on the live roster the same day. Linked on the owner's decision of 2026-11-28: a class year one off the roster's is accepted when the player is very likely the same, here a distinctive name (the owner asked for the distinctive volleyball names)."
+      "basis": "Found 2026-11-28 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), where the rule had left it for its class year: 2026 NCVA Girls Power League (the 2025-26 club season): SF TREMORS 17 WOLVERINES (17s; the classes 2027 its age group admits) lists a player of this name. The row's class of 2028 is a year younger than those: she plays up a year, which club volleyball allows. No other tracked school has a player of the name, and no other club's roster that season lists one (the league-roster rule's rules 3-5, lib/players/club-rosters.ts, checked with the class year moved by one). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy and again on the live roster the same day. Linked on the owner's decision of 2026-11-28: a class year one off the roster's is accepted when the player is very likely the same, here a distinctive name (the owner asked for the distinctive volleyball names). 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p27c1ab20f8",
@@ -27014,7 +27015,7 @@
       "name": "Lexi Christal",
       "club": "academy-volleyball",
       "clubTeam": "Academy North 15 National",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -27044,7 +27045,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. Her own Hudl profile names the club and Burlingame High School, and the club's league roster lists her (2025-26 Academy North 15 National) as Alexis Christal, another form of her name. Her school's list names her under another form of her name. The page was already linked as hers. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. Her own Hudl profile names the club and Burlingame High School, and the club's league roster lists her (2025-26 Academy North 15 National) as Alexis Christal, another form of her name. Her school's list names her under another form of her name. The page was already linked as hers. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p5f6c89a0ec",
@@ -27171,7 +27172,7 @@
       "name": "Hallie Unruh",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock 16 Christian - Redwood City",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -27192,7 +27193,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 16 Christian - Redwood City (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 16 Christian - Redwood City (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p242f26ff10",
@@ -27439,7 +27440,7 @@
       "name": "Kayla Tam",
       "club": "legend-volleyball-club",
       "clubTeam": "Legend 16",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -27460,7 +27461,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Legend 16 (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Legend 16 (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "pcf4598625c",
@@ -27971,7 +27972,7 @@
       "name": "Lake Herberts",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock 15 Harley - Redwood City",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -27992,7 +27993,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 15 Harley - Redwood City (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 15 Harley - Redwood City (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "pc0e82fdc37",
@@ -30670,9 +30671,17 @@
           "statedSchool": "San Mateo (CA)",
           "statedClassYear": null,
           "sourceDate": "2026-09-24"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273128/roster",
+          "kind": "league-roster",
+          "quote": "BRX 15 Purple (15s) | Mahadew, Alyssa",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her NCSA profile, which names her school, lists the club in its dated Club Information; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her NCSA profile, which names her school, lists the club in its dated Club Information; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. 2026-12-30: 2027 NCVA Girls Power League (the 2026-27 club season): BRX 15 Purple (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. Re-read on the live roster the same day; the source is added (issue #371)."
     },
     {
       "playerId": "p8060f45751",
@@ -31383,9 +31392,17 @@
           "statedSchool": "Pacific Bay Christian (Pacifica, CA)",
           "statedClassYear": null,
           "sourceDate": "2026-10-26"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272965/roster",
+          "kind": "league-roster",
+          "quote": "WINKVB 16-MONIKA (16s) | Arutyunov, Annette",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. 2026-12-30: 2027 NCVA Girls Power League (the 2026-27 club season): WINKVB 16-MONIKA (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. Re-read on the live roster the same day; the source is added (issue #371)."
     },
     {
       "playerId": "p3f61e71352",
@@ -31420,7 +31437,7 @@
       "name": "Andrea Amaral",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock 16 Christian - Redwood City",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -31441,7 +31458,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 16 Christian - Redwood City (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 16 Christian - Redwood City (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2028; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p444579d4bb",
@@ -33077,7 +33094,7 @@
       "name": "Riley Kim",
       "club": "encore-volleyball-club",
       "clubTeam": "ENCORE 14 Navy Kimmy",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -33090,7 +33107,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 14 Navy Kimmy (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 14 Navy Kimmy (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p1427802aeb",
@@ -34909,7 +34926,7 @@
       "name": "Madilyn Yue",
       "club": "sf-juniors-volleyball-club",
       "clubTeam": "SF Juniors 14 Black",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -34922,7 +34939,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): SF Juniors 14 Black (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): SF Juniors 14 Black (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to Wink is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p1ccc1fc0d1",
@@ -36089,7 +36106,7 @@
       "name": "Natcha Khachondechakul",
       "club": "kamikaze-volleyball-club",
       "clubTeam": "Kamikaze 15 Andoni",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -36102,7 +36119,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Kamikaze 15 Andoni (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Kamikaze 15 Andoni (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to X TEAM is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p8213a30516",
@@ -36389,7 +36406,7 @@
       "name": "Isabella Tay",
       "club": "academy-volleyball",
       "clubTeam": "Academy North 14 HP-2",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
@@ -36402,7 +36419,7 @@
           "sourceDate": "2025-26"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 14 HP-2 (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 14 HP-2 (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2029; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to Wink is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p5fa7aca40a",
@@ -41259,7 +41276,7 @@
       "name": "Catarina Brione",
       "club": "academy-volleyball",
       "clubTeam": "Academy North 16 National",
-      "status": "current",
+      "status": "past",
       "asOf": "2025-26",
       "confidence": "high",
       "sources": [
@@ -41289,7 +41306,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Academy Volleyball's 2025-26 league roster lists her as Catarina Brione de Oliveira (Academy North 16 National, 16s), her name on Burlingame's list (Catarina Brione) with the rest of her surname; her own pages, filed under that row's club person by the 2026-12-14 club round, name Burlingame High School and the class of 2028, as her school's list does: high confidence. Tied 2026-12-14, in the owner's request to link players like Luella Larochelle-Tran. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). Her own pages, filed under that row's club person by the 2026-12-14 club round before this tie made the row hers, name Burlingame High School and the class of 2028, as her school's list does; they are kept here as sources."
+      "basis": "Academy Volleyball's 2025-26 league roster lists her as Catarina Brione de Oliveira (Academy North 16 National, 16s), her name on Burlingame's list (Catarina Brione) with the rest of her surname; her own pages, filed under that row's club person by the 2026-12-14 club round, name Burlingame High School and the class of 2028, as her school's list does: high confidence. Tied 2026-12-14, in the owner's request to link players like Luella Larochelle-Tran. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). Her own pages, filed under that row's club person by the 2026-12-14 club round before this tie made the row hers, name Burlingame High School and the class of 2028, as her school's list does; they are kept here as sources. 2026-12-30: reads past, 2025-26, because the 2026-27 tie to BRX is current (the rule of 2026-11-28)."
     },
     {
       "playerId": "p83a1d1499b",
@@ -43116,9 +43133,17 @@
           "statedSchool": "Los Altos High School",
           "statedClassYear": 2029,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Deng, Angela",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "The club-teams block of the player's own claimed MaxPreps career page, the one the Los Altos row links, gives this team, joined in 2026 and last changed 2026-11-08; the player's own SportsRecruits page names Los Altos High School, the class of 2029 and the same team. High; current for 2026-27. Both read 2026-12-24."
+      "basis": "The club-teams block of the player's own claimed MaxPreps career page, the one the Los Altos row links, gives this team, joined in 2026 and last changed 2026-11-08; the player's own SportsRecruits page names Los Altos High School, the class of 2029 and the same team. High; current for 2026-27. Both read 2026-12-24. 2026-12-30: 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. Re-read on the live roster the same day; the source is added (issue #371)."
     },
     {
       "playerId": "p7896154812",
@@ -43880,9 +43905,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272873/roster",
+          "kind": "league-roster",
+          "quote": "MARIN 15 Black (15s) | McFadden, Sloane",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "The club's own SportsRecruits list has the player on this team, and the player's page gives the class of 2030, the row's class; the club's 2025-26 league roster (MARIN 14 Black, 14s, one age group down; the classes of 2029 and 2030 its age group admits) has the name too. It names no school. No other tracked school has a player of the name: medium confidence. The list is undated, but its age groups date it: its 16s are mostly the class of 2029 and its 15s the class of 2030, as in the 2026-27 club season (USA Volleyball's age definition), where in 2025-26 those classes were 15s and 14s, so it is read as the club's 2026-27 roster. Until this tie that league row was a club person. Both read 2026-12-24."
+      "basis": "The club's own SportsRecruits list has the player on this team, and the player's page gives the class of 2030, the row's class; the club's 2025-26 league roster (MARIN 14 Black, 14s, one age group down; the classes of 2029 and 2030 its age group admits) has the name too. It names no school. No other tracked school has a player of the name: medium confidence. The list is undated, but its age groups date it: its 16s are mostly the class of 2029 and its 15s the class of 2030, as in the 2026-27 club season (USA Volleyball's age definition), where in 2025-26 those classes were 15s and 14s, so it is read as the club's 2026-27 roster. Until this tie that league row was a club person. Both read 2026-12-24. 2026-12-30: 2027 NCVA Girls Power League (the 2026-27 club season): MARIN 15 Black (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. Re-read on the live roster the same day; the source is added (issue #371)."
     },
     {
       "playerId": "p74ae0b2710",
@@ -44334,6 +44367,1303 @@
         }
       ],
       "basis": "Until this tie the player was two people here: this one (26-27 JV volleyball) and a club person (data/volleyball/club-people.json, p841c75516c, from the 2026-12-14 club round), whom the 2027 NCVA Girls Power League (the 2026-27 club season) lists on MORGAN HILL 18 ELITE. MaxPreps has her last name alone on Silver Creek's JV (#1, grade 11); her Hudl profile, which gives the whole name, names that JV, #1 and the class of 2028 (data/player-identity.json). Status current, 2026-27: the 2026-27 league roster is this season's. That record is now this one's (its id a former id). Medium confidence: no page names the club beside the school. Tied 2026-12-24."
+    },
+    {
+      "playerId": "p44eea0a49c",
+      "name": "Tayla Yip",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Yip, Tayla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2028 is one of them. The club is in South San Francisco, the school Homestead in Cupertino. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pc68ed525f8",
+      "name": "Thais Ross",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Ross, Thais",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2028 is one of them. The club is in South San Francisco, the school Mountain View. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pd9a2a22311",
+      "name": "Orion Chang",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 18 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273178/roster",
+          "kind": "league-roster",
+          "quote": "BRX 18 Purple (18s) | Chang, Orion",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 18 Purple (18s; the class of 2027 its age group admits) lists a player of this name; the row's class of 2027 is the same. The club is in South San Francisco, the school Westmont in Campbell. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pe1c687279f",
+      "name": "Adrian Yong",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 18 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273178/roster",
+          "kind": "league-roster",
+          "quote": "BRX 18 Purple (18s) | Yong, Adrian",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 18 Purple (18s; the class of 2027 its age group admits) lists a player of this name; the row's class of 2027 is the same. The club is in South San Francisco, the school Prospect in Saratoga. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p5c7652717c",
+      "name": "Tyina Canales",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 18 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273178/roster",
+          "kind": "league-roster",
+          "quote": "BRX 18 Purple (18s) | Canales, Tyina",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 18 Purple (18s; the class of 2027 its age group admits) lists a player of this name; the row's class of 2027 is the same. The club is in South San Francisco, the school Archbishop Riordan in San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p794beaeda5",
+      "name": "Georgia Pimentel",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Pimentel, Georgia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in South San Francisco, the school Menlo School in Atherton. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p09701fe6c0",
+      "name": "Iman Bayyari Ali",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Bayyari Ali, Iman",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in South San Francisco, the school Notre Dame Belmont. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p38d360eaf5",
+      "name": "Genevie Kwon",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Kwon, Genevie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in South San Francisco, the school Sacred Heart Prep in Atherton. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pcdd2c37bb2",
+      "name": "Briar Griffith",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 15 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273128/roster",
+          "kind": "league-roster",
+          "quote": "BRX 15 Purple (15s) | Griffith, Briar",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 15 Purple (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in South San Francisco, the school Priory in Portola Valley. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pfe482feb80",
+      "name": "Catarina Brione",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Brione de Oliveira, Catarina",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Catarina Brione de Oliveira"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists 'Catarina Brione de Oliveira', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); the row's class of 2028 is one of them. The club is in South San Francisco, the school Burlingame. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p3feb29288b",
+      "name": "Lexi Christal",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Christal, Alexis",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Alexis Christal"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists 'Alexis Christal', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); the row's class of 2029 is one of them. The club is in South San Francisco, the school Burlingame. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p1bddbc3b53",
+      "name": "Hallie Unruh",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Unruh, Hallie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2028 is one of them. The club is in South San Francisco, the school Half Moon Bay. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p1c8e4ae5ae",
+      "name": "Kayla Tam",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Tam, Kayla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2028 is one of them. The club is in South San Francisco, the school Hillsdale in San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pc0e82fdc37",
+      "name": "Lake Herberts",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Herberts, Lake",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in South San Francisco, the school Menlo-Atherton. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pe4f68ce90e",
+      "name": "Riley Kim",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 15 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273128/roster",
+          "kind": "league-roster",
+          "quote": "BRX 15 Purple (15s) | Kim, Riley",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 15 Purple (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in South San Francisco, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p4309254a18",
+      "name": "Andrea Amaral",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Amaral, Andrea",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2028 is one of them. The club is in South San Francisco, the school South San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p1f6f1b8295",
+      "name": "Chloë Singer-Smith",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Elite Gino",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276293/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Elite Gino (15s) | Singer-Smith, Chloë",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Elite Gino (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Aptos, the school Soquel. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p340490a470",
+      "name": "Julissa Vigil",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 15 Felipe",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 15 Felipe (15s) | Vigil, Julissa",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): IMUA 15 Felipe (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Marina, the school Everett Alvarez in Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pdabf73c2f0",
+      "name": "Seleen Amador",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 18 Carlos",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273751/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 18 Carlos (18s) | Amador, Seleen",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248755/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 16 Sonia (16s) | Amador, Seleen",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 18 Carlos (18s; the class of 2027 its age group admits) lists a player of this name; the row's class of 2028 is 1 year younger, a player playing up (the comparison's playing-up rule). The club's 2025-26 roster has the player too (IMUA 16 Sonia). The club is in Marina, the school Everett Alvarez in Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live rosters the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p6874868e12",
+      "name": "Madilyn Yue",
+      "club": "wink-volleyball",
+      "clubTeam": "WINKVB 15-MONIKA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272964/roster",
+          "kind": "league-roster",
+          "quote": "WINKVB 15-MONIKA (15s) | Yue, Madilyn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): WINKVB 15-MONIKA (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Burlingame, the school Summit Shasta in Daly City. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p92660a558d",
+      "name": "Brooklyn O'Leary",
+      "club": "academy-volleyball",
+      "clubTeam": "Academy North 15 National",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249694/roster",
+          "kind": "league-roster",
+          "quote": "Academy North 15 National (15s) | OLeary, Brooklyn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Brooklyn OLeary"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 15 National (15s; the classes of 2028 and 2029 its age group admits) lists 'Brooklyn OLeary', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); the row's class of 2030 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in Redwood City, the school Archbishop Riordan in San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p9aba3c2946",
+      "name": "Kennedy Peterson",
+      "club": "slainte-volleyball-club",
+      "clubTeam": "Slainte 15-NATIONAL",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248740/roster",
+          "kind": "league-roster",
+          "quote": "Slainte 15-NATIONAL (15s) | Peterson, Kennedy",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Slainte 15-NATIONAL (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in San Francisco, the school Archbishop Riordan in San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Until this tie the league row was a club person (data/volleyball/club-people.json, pa164110587), whom MaxPreps had on Lincoln's (San Francisco) 2025-26 varsity as a freshman, #7, the number of the league roster. Lincoln's lists of this season do not name her, and Riordan's JV has a sophomore of the same name, class and city: read as one player who changed schools, though no page says so. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pb69e9097df",
+      "name": "Madison Morelli",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 16 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273180/roster",
+          "kind": "league-roster",
+          "quote": "BRX 16 Purple (16s) | Morelli, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 16 Purple (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in South San Francisco, the school St. Ignatius in San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pb69e9097df",
+      "name": "Madison Morelli",
+      "club": "academy-volleyball",
+      "clubTeam": "Academy North 15 National",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249694/roster",
+          "kind": "league-roster",
+          "quote": "Academy North 15 National (15s) | Morelli, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Academy North 15 National (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status past, 2025-26: the 2026-27 tie to BRX is current (the rule of 2026-11-28). Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p6ce46be714",
+      "name": "Brianna Lew",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 14 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246365/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 14 Red (14s) | Lew, Brianna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): MVVC G 14 Red (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Sunnyvale, the school St. Ignatius in San Francisco. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p937a6dc1f0",
+      "name": "Greta Kullolli",
+      "club": "vision-volleyball-club",
+      "clubTeam": "Vision 13 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248392/roster",
+          "kind": "league-roster",
+          "quote": "Vision 13 White (13s) | Kullolli, Greta",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Vision 13 White (13s; the class of 2030 its age group admits) lists a player of this name; the row's class of 2030 is the same. The club is in San Jose, the school Valley Christian in San Jose. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p569321b300",
+      "name": "Aislynn Hembree",
+      "club": "red-rock-volleyball",
+      "clubTeam": "Red Rock 14 Natahlee - Campbell",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247516/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 14 Natahlee - Campbell (14s) | Hembree, Aislynn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 14 Natahlee - Campbell (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Redwood City, the school Valley Christian in San Jose. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pa387f7f5f1",
+      "name": "Kalena Roman",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 15 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246371/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 15 White (15s) | Roman, Kalena",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): MVVC G 15 White (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Sunnyvale, the school Valley Christian in San Jose. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p5331e44b64",
+      "name": "Annaia Redmond",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 15 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246370/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 15 Red (15s) | Redmond, Annaia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): MVVC G 15 Red (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Sunnyvale, the school Valley Christian in San Jose. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p2f6798f081",
+      "name": "Ahaana Kandadai",
+      "club": "absolute-volleyball-club",
+      "clubTeam": "Absolute 14 Pink",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247467/roster",
+          "kind": "league-roster",
+          "quote": "Absolute 14 Pink (14s) | Kandadai, Ahaana",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Absolute 14 Pink (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in San Rafael, the school Valley Christian in San Jose. No other tracked school has a player of the name this season and no other club's roster that season lists one. The club is far from the school, about 65 miles, but the name is a rare one, the class agrees, and the Hudl page of the club person this row was until now (hudl.com/profile/25432308, class of 2030) lists Vision 13 Blue, a San Jose club's team, before the club's own. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p402c1b3e6c",
+      "name": "Nicolette Navarrete",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 17 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273179/roster",
+          "kind": "league-roster",
+          "quote": "BRX 17 Purple (17s) | Navarrete, Nicolette",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 17 Purple (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2029 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in South San Francisco, the school Notre Dame Belmont. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pc604ea5617",
+      "name": "Natalie Gardner",
+      "club": "brx-volleyball-club",
+      "clubTeam": "BRX 15 Purple",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273128/roster",
+          "kind": "league-roster",
+          "quote": "BRX 15 Purple (15s) | Gardner, Natalie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): BRX 15 Purple (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in South San Francisco, the school Notre Dame Belmont. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p085a6bcec5",
+      "name": "Natcha Khachondechakul",
+      "club": "x-team-volleyball",
+      "clubTeam": "X TEAM 16 - Centurions",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/275786/roster",
+          "kind": "league-roster",
+          "quote": "X TEAM 16 - Centurions (16s) | Khachondechakul, Natcha",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): X TEAM 16 - Centurions (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in San Francisco, the school Aragon in San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p11ca82464d",
+      "name": "Isabella Tay",
+      "club": "wink-volleyball",
+      "clubTeam": "WINKVB 16-MONIKA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272965/roster",
+          "kind": "league-roster",
+          "quote": "WINKVB 16-MONIKA (16s) | Tay, Isabella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): WINKVB 16-MONIKA (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Burlingame, the school Burlingame. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p3d546e9a73",
+      "name": "Abigail Sullivan",
+      "club": "high-tide-volleyball-club",
+      "clubTeam": "High Tide 15 Ava",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247872/roster",
+          "kind": "league-roster",
+          "quote": "High Tide 15 Ava (15s) | Sullivan, Abigail",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): High Tide 15 Ava (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Half Moon Bay, the school Half Moon Bay. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p4db9e92f8b",
+      "name": "Sophia Ortega",
+      "club": "high-tide-volleyball-club",
+      "clubTeam": "High Tide 15-1",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/275528/roster",
+          "kind": "league-roster",
+          "quote": "High Tide 15-1 (15s) | Ortega, Sophia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): High Tide 15-1 (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Half Moon Bay, the school Half Moon Bay. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pc91486002c",
+      "name": "Hanna Alsalte",
+      "club": "wink-volleyball",
+      "clubTeam": "WINKVB 16-MONIKA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/272965/roster",
+          "kind": "league-roster",
+          "quote": "WINKVB 16-MONIKA (16s) | Alsalte, Hanna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): WINKVB 16-MONIKA (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2030 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in Burlingame, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pc91486002c",
+      "name": "Hanna Alsalte",
+      "club": "red-rock-volleyball",
+      "clubTeam": "Red Rock 14 Eric - Redwood City",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247223/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 14 Eric - Redwood City (14s) | Alsalte, Hanna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 14 Eric - Redwood City (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status past, 2025-26: the 2026-27 tie to Wink is current (the rule of 2026-11-28). Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p34a1b0c3ec",
+      "name": "Zoe Fanourgiakis",
+      "club": "blue-banner-volleyball",
+      "clubTeam": "Blue Banner BBV 15 - Lucky",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248788/roster",
+          "kind": "league-roster",
+          "quote": "Blue Banner BBV 15 - Lucky (15s) | Fanourgiakis, Zoe",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Blue Banner BBV 15 - Lucky (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2030 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in San Mateo, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p9bab409264",
+      "name": "Lucia Finau Taualo",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 14 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249033/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 14 White (14s) | Taualo, Lucia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Lucia Taualo"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 14 White (14s; the classes of 2029 and 2030 its age group admits) lists 'Lucia Taualo', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); the row's class of 2030 is one of them. The club is in Redwood City, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pe12b165f42",
+      "name": "Ella Nekota",
+      "club": "tyrants-volleyball-club",
+      "clubTeam": "Tyrants 14 Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247873/roster",
+          "kind": "league-roster",
+          "quote": "Tyrants 14 Black (14s) | Nekota, Ella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Tyrants 14 Black (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Palo Alto, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pa14dee0066",
+      "name": "Lorelai Shub",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 15 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249036/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 15 White (15s) | Shub, Lorelai",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 15 White (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Redwood City, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p4283fe5734",
+      "name": "Chloe Van Valkenburg",
+      "club": "blue-banner-volleyball",
+      "clubTeam": "Blue Banner BBV 15 - Lucky",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248788/roster",
+          "kind": "league-roster",
+          "quote": "Blue Banner BBV 15 - Lucky (15s) | Van Valkenburg, Chloe",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Blue Banner BBV 15 - Lucky (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2030 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in San Mateo, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pd0dc208a31",
+      "name": "Allison Yoshioka",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 14 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249033/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 14 White (14s) | Yoshioka, Allison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 14 White (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Redwood City, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pe6b3baa9f0",
+      "name": "Courtney Yu",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 14 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249033/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 14 White (14s) | Yu, Courtney",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 14 White (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Redwood City, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pf25dfda1e0",
+      "name": "Kai Yuen",
+      "club": "kamikaze-volleyball-club",
+      "clubTeam": "Kamikaze 15 Andoni",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247848/roster",
+          "kind": "league-roster",
+          "quote": "Kamikaze 15 Andoni (15s) | Yuen, Kai",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Kamikaze 15 Andoni (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in San Mateo, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p9f7bbf88e3",
+      "name": "Bella Zamora",
+      "club": "red-rock-volleyball",
+      "clubTeam": "Red Rock 15 Joey - Redwood City",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/245930/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 15 Joey - Redwood City (15s) | Zamora, Isabella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Isabella Zamora"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Red Rock 15 Joey - Redwood City (15s; the classes of 2028 and 2029 its age group admits) lists 'Isabella Zamora', another form of the row's name (the owner's rule of 2026-11-28 on other forms of a name); the row's class of 2029 is one of them. The club is in Redwood City, the school San Mateo. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pa4672ca9e1",
+      "name": "Dayanna Olaya",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 14-Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/257043/roster",
+          "kind": "league-roster",
+          "quote": "SAND 14-Gold (14s) | Olaya, Dayanna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 14-Gold (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Castroville, the school Aptos. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p2a14f5d4db",
+      "name": "Emiko Pozzi",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Power Marc",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276292/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Power Marc (15s) | Pozzi, Emiko",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Power Marc (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Aptos, the school Aptos. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p8732909e2c",
+      "name": "Shayla Healy",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Power Marc",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276292/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Power Marc (15s) | Healy, Shayla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Power Marc (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Aptos, the school Aptos. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p4d692fe85f",
+      "name": "Raven Harrah",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 14 Power",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247276/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 14 Power (14s) | Harrah, Raven",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 14 Power (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Aptos, the school Aptos. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pd4897f72ee",
+      "name": "Lylah South",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Elite Gino",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276293/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Elite Gino (15s) | South, Lylah",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Elite Gino (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club is in Aptos, the school Soquel. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p22166037d9",
+      "name": "Madison Song",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Elite Gino",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276293/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Elite Gino (15s) | Song, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Elite Gino (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Aptos, the school Monte Vista Christian in Watsonville. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pdab04e1273",
+      "name": "Kaitlyn Hagen",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 15 Elite Gino",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276293/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 15 Elite Gino (15s) | Hagen, Kaitlyn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247276/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 14 Power (14s) | Hagen, Kaitlyn",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 15 Elite Gino (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2030 is one of them. The club's 2025-26 roster has the player too (Main Beach 14 Power). The club is in Aptos, the school Monte Vista Christian in Watsonville. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live rosters the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p70111ff992",
+      "name": "Sophia Fernandez",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 14-Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/257043/roster",
+          "kind": "league-roster",
+          "quote": "SAND 14-Gold (14s) | Fernandez, Sophia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 14-Gold (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Castroville, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p41bcee5641",
+      "name": "Kylee Johnson",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 16-Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246348/roster",
+          "kind": "league-roster",
+          "quote": "SAND 16-Black (16s) | Johnson, Kylee",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 16-Black (16s; the classes of 2027 and 2028 its age group admits) lists a player of this name; the row's class of 2029 is 1 year younger, a player playing up (the comparison's playing-up rule). The club is in Castroville, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "pe952c90bde",
+      "name": "Adelheid Larick",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 15 Felipe",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 15 Felipe (15s) | Larick, Adelheid",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): IMUA 15 Felipe (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Marina, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p8a1e972fce",
+      "name": "Saylor Lyon",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 15-Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246346/roster",
+          "kind": "league-roster",
+          "quote": "SAND 15-Black (15s) | Lyon, Saylor",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 15-Black (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Castroville, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p27d1b45c64",
+      "name": "Lauren Miller",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 16 National Carlos",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 16 National Carlos (16s) | Miller, Lauren",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 15 Felipe (15s) | Miller, Lauren",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Carlos (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club's 2025-26 roster has the player too (IMUA 15 Felipe). The club is in Marina, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live rosters the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p8e435c3b9b",
+      "name": "Madison Odello",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 18 Carlos",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273751/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 18 Carlos (18s) | Odello, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248750/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 15 Felipe (15s) | Odello, Madison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 18 Carlos (18s; the class of 2027 its age group admits) lists a player of this name; the row's class of 2029 is 2 years younger, a player playing up (the comparison's playing-up rule). The club's 2025-26 roster has the player too (IMUA 15 Felipe). The club is in Marina, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live rosters the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p67cd8f75f9",
+      "name": "Nyla Lani Pascua",
+      "club": "imua-volleyball-club",
+      "clubTeam": "IMUA 16 National Veronica",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/273749/roster",
+          "kind": "league-roster",
+          "quote": "IMUA 16 National Veronica (16s) | Pascua, Nyla Lani",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Veronica (16s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Marina, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p67cd8f75f9",
+      "name": "Nyla Lani Pascua",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 15-Black",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246346/roster",
+          "kind": "league-roster",
+          "quote": "SAND 15-Black (15s) | Pascua, Nyla Lani",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 15-Black (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status past, 2025-26: the 2026-27 tie to IMUA is current (the rule of 2026-11-28). Added in the owner-requested round of 2026-12-30 (issue #371)."
+    },
+    {
+      "playerId": "p321b63b58d",
+      "name": "Isabella Rios",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 15-Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246346/roster",
+          "kind": "league-roster",
+          "quote": "SAND 15-Black (15s) | Rios, Isabella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-30 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-29): 2026 NCVA Girls Power League (the 2025-26 club season): SAND 15-Black (15s; the classes of 2028 and 2029 its age group admits) lists a player of this name; the row's class of 2029 is one of them. The club is in Castroville, the school Salinas. No other tracked school has a player of the name this season and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2025-26: the 2025-26 league roster is the latest that lists the player. Added in the owner-requested round of 2026-12-30 (issue #371)."
     }
   ],
   "notSame": [
@@ -44392,6 +45722,20 @@
       "rosterName": "Chloe Morris",
       "url": "https://tm2sign.com/api/public/scheduler-teams/247516/roster",
       "basis": "Another surname: the roster (2025-26, Red Rock 14 Natahlee - Campbell) lists a Morris, the row is a Torres. SF Elite's own SportsRecruits list has the row's own name on 16 Navy, class of 2029, the row's class. Read 2026-12-24."
+    },
+    {
+      "playerId": "peb1c123699",
+      "name": "Serena Wu",
+      "rosterName": "Serena Wu",
+      "url": "https://tm2sign.com/api/public/scheduler-teams/248742/roster",
+      "basis": "Not shown to be this player's, so not tied (2026-12-30, issue #371, which the owner asked to be settled by best judgment). Two school players have the name: this one (Valley Christian JV, class of 2030) and Saratoga's, JV in 2025-26, class of 2029 (p968202f2a9). Panda 14-1 (2025-26, 14s) admits both classes, and Saratoga is the nearer school to the club, in Los Altos. No page found names the club beside either school. Take this entry out if one does."
+    },
+    {
+      "playerId": "peae8ddf933",
+      "name": "Olivia Garcia",
+      "rosterName": "Olivia Garcia",
+      "url": "https://tm2sign.com/api/public/scheduler-teams/272964/roster",
+      "basis": "Read as another player of a common name (2026-12-30, issue #371, which the owner asked to be settled by best judgment): Wink is in Burlingame, about 35 miles from Branham (San Jose), and the number differs (#6 there; #12 at Branham and on Vision 14 White, the San Jose club's 2025-26 roster, which the player's tie cites). No page found names Wink beside the school. Take this entry out if one does."
     }
   ]
 }

@@ -16475,27 +16475,6 @@
       ]
     },
     {
-      "playerId": "p169bc4b881",
-      "name": "Ella Nekota",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29466831",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (Tyrants 14-Girls Black; Tyrants Volleyball Club); class of 2030. On Tyrants Volleyball Club's league roster (2025-26 Tyrants 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p169fbe316c",
       "name": "Lucia Somaini",
       "accounts": [
@@ -27968,27 +27947,6 @@
       ]
     },
     {
-      "playerId": "p25b5380cd3",
-      "name": "Nyla Lani Pascua",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29391949",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p25b8e16a3c",
       "name": "Martha Meredith",
       "accounts": [
@@ -34822,6 +34780,27 @@
       ]
     },
     {
+      "playerId": "p2f6798f081",
+      "name": "Ahaana Kandadai",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25432308",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club ('27 15 Pink; 14 Pink; Absolute Volleyball Club; Vision 13 Blue; Vision Volleyball Club); class of 2030. On Absolute Volleyball Club's league roster (2025-26 Absolute 14 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p2f882e04df",
       "name": "Tessa Matthews",
       "accounts": [
@@ -36679,6 +36658,27 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p321b63b58d",
+      "name": "Isabella Rios",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30016190",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); no class year. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -48495,27 +48495,6 @@
       ]
     },
     {
-      "playerId": "p423f8e3805",
-      "name": "Annaia Redmond",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/21663369",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (G13 Red; G14 Red; Girls 15 Red; Girls 16 Red; Mountain View Volleyball Club); class of 2029. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 15 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p4243af53b6",
       "name": "Anna Romanovsky",
       "accounts": [
@@ -49253,27 +49232,6 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
-      "playerId": "p43128eeec3",
-      "name": "Saylor Lyon",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29388127",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -54673,27 +54631,6 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
-        }
-      ]
-    },
-    {
-      "playerId": "p4a0ef90063",
-      "name": "Brianna Lew",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29691979",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (14 Red; Mountain View Volleyball Club); class of 2030. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 14 Red). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -60449,6 +60386,27 @@
       ]
     },
     {
+      "playerId": "p5331e44b64",
+      "name": "Annaia Redmond",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21663369",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (G13 Red; G14 Red; Girls 15 Red; Girls 16 Red; Mountain View Volleyball Club); class of 2029. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 15 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p534939a106",
       "name": "Kardae Pettway",
       "accounts": [
@@ -62761,6 +62719,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p569321b300",
+      "name": "Aislynn Hembree",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29446703",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (Red Rock Girls Campbell 14-1; Red Rock Volleyball); no class year. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 14 Natahlee - Campbell). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -74577,6 +74556,27 @@
       ]
     },
     {
+      "playerId": "p67cd8f75f9",
+      "name": "Nyla Lani Pascua",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29391949",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p67cef68a87",
       "name": "Rowan Matson",
       "accounts": [
@@ -75761,27 +75761,6 @@
           ],
           "classOf": 2027,
           "note": "On Palo Alto High School's own volleyball team on Hudl (Palo Alto High School - Girls Volleyball - Varsity); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
-        }
-      ]
-    },
-    {
-      "playerId": "p6984f5e0d6",
-      "name": "Isabella Rios",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/30016190",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); no class year. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -77565,27 +77544,6 @@
       ]
     },
     {
-      "playerId": "p6bf15d4386",
-      "name": "Courtney Yu",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29554827",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p6bf216b1a5",
       "name": "Kaelyn Aquino",
       "accounts": [
@@ -78222,6 +78180,27 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p6ce46be714",
+      "name": "Brianna Lew",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29691979",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (14 Red; Mountain View Volleyball Club); class of 2030. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 14 Red). Found by the 2026-12-14 follow-up (Hudl athlete search, keeping a name with a middle name or one letter off) and read twice, 2026-12-14."
         }
       ]
     },
@@ -80369,6 +80348,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (Red Rock Girls RWC 13-1; Red Rock Volleyball); no class year. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 13 Steph - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p70111ff992",
+      "name": "Sophia Fernandez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29615525",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (SAND 14 Gold; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 14-Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -96454,27 +96454,6 @@
       ]
     },
     {
-      "playerId": "p869d791ae1",
-      "name": "Allison Yoshioka",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29536898",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p86b32e73d4",
       "name": "Olivia Tan",
       "accounts": [
@@ -99068,6 +99047,27 @@
       ]
     },
     {
+      "playerId": "p8a1e972fce",
+      "name": "Saylor Lyon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29388127",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Monterey Girls 15 Black; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 15-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p8a233b8b0b",
       "name": "Jayla Williamson",
       "accounts": [
@@ -100859,27 +100859,6 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
-      "playerId": "p8ca14214c0",
-      "name": "Madison Morelli",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29550907",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (15 National North; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -102766,27 +102745,6 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (14 Navy Wolfpack; Encore 12 Premier Red; Encore 13 Navy; Encore Volleyball); class of 2031. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 Navy Wolfpack). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p8fad713b46",
-      "name": "Ahaana Kandadai",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25432308",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club ('27 15 Pink; 14 Pink; Absolute Volleyball Club; Vision 13 Blue; Vision Volleyball Club); class of 2030. On Absolute Volleyball Club's league roster (2025-26 Absolute 14 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -104702,6 +104660,42 @@
       ]
     },
     {
+      "playerId": "p92660a558d",
+      "name": "Brooklyn O'Leary",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/brooklyn_oleary5",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her SportsRecruits volleyball profile names no club; its class of 2030 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2030. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29498747",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (15 National North; Academy Volleyball); class of 2030. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p926795f629",
       "name": "Corrine Li",
       "accounts": [
@@ -105460,6 +105454,27 @@
           ],
           "classOf": 2028,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Red Rock Volleyball Club); class of 2028. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 17 Michelle - Walnut Creek). Found by the 2026-12-14 follow-up (Prep Dig's school team pages, read for the players they list) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p937a6dc1f0",
+      "name": "Greta Kullolli",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26787369",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (13 White 25-26; Mountain View Volleyball Club; Vision Volleyball Club; YL Girls 14 Vic); class of 2030. On Vision Volleyball Club's league roster (2025-26 Vision 13 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -111088,6 +111103,27 @@
       ]
     },
     {
+      "playerId": "p9bab409264",
+      "name": "Lucia Finau Taualo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29554822",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p9bc55544d6",
       "name": "Avery Hui-Bytof",
       "accounts": [
@@ -112945,27 +112981,6 @@
       ]
     },
     {
-      "playerId": "p9dcdbced53",
-      "name": "Lucia Taualo",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29554822",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p9dd84023ec",
       "name": "Samantha Ippolito",
       "accounts": [
@@ -114234,27 +114249,6 @@
       ]
     },
     {
-      "playerId": "p9f45e0b785",
-      "name": "Sophia Fernandez",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29615525",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (SAND 14 Gold; Sand City Volleyball Club); class of 2029. On Sand City Volleyball Club's league roster (2025-26 SAND 14-Gold). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p9f49353670",
       "name": "Rhys Miller",
       "accounts": [
@@ -114335,6 +114329,27 @@
           ],
           "classOf": null,
           "note": "On Menlo-Atherton's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Menlo-Atherton High School Boys JV Basketball (2026 - Present). Name on the page: Matias larallabres. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p9f7bbf88e3",
+      "name": "Bella Zamora",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19033121",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (Encore 13 Navy; Encore Volleyball; Red Rock 12-1 Gil; Red Rock Girls RWC 15-2; Red Rock Volleyball); class of 2029. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 15 Joey - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -115567,6 +115582,27 @@
           ],
           "classOf": 2027,
           "note": "On Seaside High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa14dee0066",
+      "name": "Lorelai Shub",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29469480",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (15 White; Encore Volleyball); class of 2029. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 15 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -123165,27 +123201,6 @@
       ]
     },
     {
-      "playerId": "pac326f9c95",
-      "name": "Isabella Zamora",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/19033121",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (Encore 13 Navy; Encore Volleyball; Red Rock 12-1 Gil; Red Rock Girls RWC 15-2; Red Rock Volleyball); class of 2029. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 15 Joey - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pac3ce0560c",
       "name": "Emerson Kjellesvig",
       "accounts": [
@@ -124094,42 +124109,6 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (16 Green; Marin Volleyball Club); class of 2029. On Marin Volleyball Club's league roster (2025-26 MARIN 16 Green`). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "pad5cf962cc",
-      "name": "Brooklyn OLeary",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/brooklyn_oleary5",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her SportsRecruits volleyball profile names no club; its class of 2030 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2030. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29498747",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (15 National North; Academy Volleyball); class of 2030. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -129372,6 +129351,27 @@
           ],
           "classOf": null,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "pb69e9097df",
+      "name": "Madison Morelli",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29550907",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her Hudl profile names her club (15 National North; Academy Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -138957,27 +138957,6 @@
       ]
     },
     {
-      "playerId": "pc3e8855787",
-      "name": "Aislynn Hembree",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29446703",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (Red Rock Girls Campbell 14-1; Red Rock Volleyball); no class year. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 14 Natahlee - Campbell). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pc3eb6e4228",
       "name": "Santana Vegas",
       "accounts": [
@@ -141069,27 +141048,6 @@
       ]
     },
     {
-      "playerId": "pc71cf6bbee",
-      "name": "Lorelai Shub",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29469480",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Her Hudl profile names her club (15 White; Encore Volleyball); class of 2029. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 15 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pc72ca17c3a",
       "name": "Miles Ingram",
       "accounts": [
@@ -142857,27 +142815,6 @@
           ],
           "classOf": 2028,
           "note": "On Tamalpais High School's own girls lacrosse team on Hudl (Girls' Varsity Lacrosse, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pc9fab3c157",
-      "name": "Greta Kullolli",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/26787369",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (13 White 25-26; Mountain View Volleyball Club; Vision Volleyball Club; YL Girls 14 Vic); class of 2030. On Vision Volleyball Club's league roster (2025-26 Vision 13 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -147404,6 +147341,27 @@
           ],
           "classOf": null,
           "note": "On Fremont High School Varsity's own girls soccer team on Hudl (Fremont High School Varsity Girls Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pd0dc208a31",
+      "name": "Allison Yoshioka",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29536898",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -158644,6 +158602,27 @@
       ]
     },
     {
+      "playerId": "pe12b165f42",
+      "name": "Ella Nekota",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29466831",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (Tyrants 14-Girls Black; Tyrants Volleyball Club); class of 2030. On Tyrants Volleyball Club's league roster (2025-26 Tyrants 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "pe139db560f",
       "name": "Sydney King",
       "accounts": [
@@ -162435,6 +162414,27 @@
           ],
           "classOf": 2029,
           "note": "On Los Gatos High School's own boys basketball team on Hudl (LGHS Boys JV Basketball, 2026); class of 2029 agrees with the roster. Found by the 2026-12-22 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pe6b3baa9f0",
+      "name": "Courtney Yu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29554827",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
