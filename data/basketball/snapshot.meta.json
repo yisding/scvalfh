@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 113,
+    "agreements": 114,
     "cifssOnlyScored": 0,
-    "compared": 116,
+    "compared": 117,
     "conflicts": 3,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "7f0ca2d351a7411288919405870983b3260dfbeb0434cace51a86f4af36687a6",
+  "contentHash": "c01b1f3000b75102ed79eef1069da8755c0ff09122ac707f08d350a313b529ec",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,7 +19,7 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 215,
+        "finals": 216,
         "games": 383,
         "leagueGames": 142,
         "teams": 26
@@ -40,7 +40,7 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 176,
+        "finals": 178,
         "games": 357,
         "leagueGames": 163,
         "teams": 31
@@ -54,14 +54,14 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 62,
+        "finals": 63,
         "games": 105,
         "leagueGames": 30,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 132,
+        "finals": 134,
         "games": 246,
         "leagueGames": 98,
         "teams": 15
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 802,
+    "finals": 806,
     "games": 1794,
     "leagueGames": 853,
     "mismatches": 7,
-    "pending": 19,
+    "pending": 15,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 72,
+    "agreements": 76,
     "backfilled": 0,
-    "compared": 104,
+    "compared": 105,
     "conflicts": 0,
-    "sbliveOnlyScored": 9
+    "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-31T06:21:40.508Z",
+  "fetchedAt": "2026-12-31T15:14:02.905Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1293,7 +1293,7 @@
     },
     {
       "label": "sblive 2259-pcal-cypress scoreboard 2026-12-30",
-      "rowCount": 3,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1313,7 +1313,7 @@
     },
     {
       "label": "sblive 2261-pcal-mission scoreboard 2026-12-30",
-      "rowCount": 6,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1368,7 +1368,7 @@
     },
     {
       "label": "sblive 2284-sccal scoreboard 2026-12-30",
-      "rowCount": 2,
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1409,11 +1409,6 @@
     {
       "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-30",
       "rowCount": 4,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-12-16",
-      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1467,6 +1462,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive scoreboard 2026-12-31",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
       "label": "sblive cindy-avitia games",
       "rowCount": 6,
       "status": "ok"
@@ -1507,7 +1507,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-30",
+  "today": "2026-12-31",
   "warnings": 20,
   "window": {
     "firstGame": "2026-11-13T18:00:00",

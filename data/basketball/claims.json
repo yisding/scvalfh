@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T06:21:40.508Z",
+  "fetchedAt": "2026-12-31T15:14:02.905Z",
   "fixtures": [
     {
       "claims": {
@@ -26514,7 +26514,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2026-12-31T06:21:40.508Z",
+          "builtAt": "2026-12-31T15:14:02.905Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37635,7 +37635,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-31T06:21:40.508Z",
+          "builtAt": "2026-12-31T15:14:02.905Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -50366,7 +50366,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T23:23:57",
+              "maxprepsModifiedOn": "2026-12-31T07:46:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -53024,26 +53024,7 @@
             }
           },
           "ref": "a8bb3dcf-223e-4456-8660-5703239afb2e"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "a8bb3dcf-223e-4456-8660-5703239afb2e",
-              "published": {
-                "away": null,
-                "home": null
-              },
-              "scoreConflict": {
-                "note": "si.com reports Gonzales 43, Marina 57; MaxPreps has not published a score, so this game stays unreported. si.com has not marked it final.",
-                "sblive": {
-                  "away": 43,
-                  "home": 57
-                }
-              }
-            },
-            "ref": "contest:a8bb3dcf-223e-4456-8660-5703239afb2e"
-          }
-        ]
+        }
       },
       "id": "2026-12-30-gonzales-at-marina-mariners",
       "published": [
@@ -53059,8 +53040,8 @@
             "away": {
               "city": "San Jose",
               "name": "Independence",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 45,
               "slug": "independence",
               "teamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6"
             },
@@ -53073,13 +53054,13 @@
             "dateKey": "2026-12-30",
             "dateLocal": "2026-12-30T18:00:00",
             "dateUtc": "2026-12-31T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Salinas",
               "name": "Salinas",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 77,
               "slug": "salinas",
               "teamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4"
             },
@@ -53092,13 +53073,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T16:52:00",
+              "maxprepsModifiedOn": "2026-12-31T06:22:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/independence-san-jose-vs-salinas/12-30-2026/?c=e0cdc1b6-4779-48af-b24a-f7cb5208a2d8",
@@ -53257,8 +53238,8 @@
             "away": {
               "city": "Los Altos",
               "name": "Los Altos",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 58,
               "slug": "los-altos",
               "teamId": "0279f2de-d5ce-484d-b210-2286ded42058"
             },
@@ -53271,13 +53252,13 @@
             "dateKey": "2026-12-30",
             "dateLocal": "2026-12-30T13:30:00",
             "dateUtc": "2026-12-30T21:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Fremont",
               "name": "Kennedy",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 72,
               "slug": null,
               "teamId": "48672f46-ef76-4522-ad3d-e61de89fb4c4"
             },
@@ -53290,13 +53271,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T01:16:28",
+              "maxprepsModifiedOn": "2026-12-31T06:26:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7172648?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/kennedy-fremont-vs-los-altos/12-30-2026/?c=f1f7abc9-ab8b-4b4c-bf65-5042e4fb3637",
@@ -53637,26 +53618,7 @@
             }
           },
           "ref": "e6018dcd-e31b-4c8e-858f-449e11e2af32"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "e6018dcd-e31b-4c8e-858f-449e11e2af32",
-              "published": {
-                "away": null,
-                "home": null
-              },
-              "scoreConflict": {
-                "note": "si.com reports Monterey 72, Rancho San Juan 30; MaxPreps has not published a score, so this game stays unreported. si.com has not marked it final.",
-                "sblive": {
-                  "away": 72,
-                  "home": 30
-                }
-              }
-            },
-            "ref": "contest:e6018dcd-e31b-4c8e-858f-449e11e2af32"
-          }
-        ]
+        }
       },
       "id": "2026-12-30-monterey-at-rancho-san-juan",
       "published": [
@@ -53903,7 +53865,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T04:48:04",
+              "maxprepsModifiedOn": "2026-12-31T13:02:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -54022,7 +53984,7 @@
               "city": "Mountain View",
               "name": "Mountain View",
               "result": "L",
-              "score": 37,
+              "score": 36,
               "slug": "mountain-view",
               "teamId": "09beba1b-240a-45b8-aa6e-281decefa275"
             },
@@ -54035,7 +53997,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T06:06:09",
+              "maxprepsModifiedOn": "2026-12-31T14:08:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -54448,26 +54410,7 @@
             }
           },
           "ref": "1955d2f2-3303-4160-a349-5d65b2def091"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "1955d2f2-3303-4160-a349-5d65b2def091",
-              "published": {
-                "away": null,
-                "home": null
-              },
-              "scoreConflict": {
-                "note": "si.com reports North Salinas 41, Soledad 67; MaxPreps has not published a score, so this game stays unreported. si.com has not marked it final.",
-                "sblive": {
-                  "away": 41,
-                  "home": 67
-                }
-              }
-            },
-            "ref": "contest:1955d2f2-3303-4160-a349-5d65b2def091"
-          }
-        ]
+        }
       },
       "id": "2026-12-30-north-salinas-at-soledad",
       "published": [
@@ -54483,8 +54426,8 @@
             "away": {
               "city": "Palo Alto",
               "name": "Palo Alto",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 46,
               "slug": "palo-alto",
               "teamId": "a38a628c-c65f-487f-a65e-7264b6804ce0"
             },
@@ -54497,13 +54440,13 @@
             "dateKey": "2026-12-30",
             "dateLocal": "2026-12-30T20:00:00",
             "dateUtc": "2026-12-31T04:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Los Gatos",
               "name": "Los Gatos",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 31,
               "slug": "los-gatos",
               "teamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7"
             },
@@ -54516,13 +54459,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T02:24:15",
+              "maxprepsModifiedOn": "2026-12-31T08:03:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-gatos-vs-palo-alto/12-30-2026/?c=a5a2322f-6353-4826-84f2-74ded913eadd",
@@ -55011,8 +54954,8 @@
             "away": {
               "city": "Watsonville",
               "name": "Watsonville",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 33,
               "slug": "watsonville",
               "teamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4"
             },
@@ -55025,13 +54968,13 @@
             "dateKey": "2026-12-30",
             "dateLocal": "2026-12-30T19:00:00",
             "dateUtc": "2026-12-31T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Soquel",
               "name": "Soquel",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 77,
               "slug": "soquel",
               "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a"
             },
@@ -55044,13 +54987,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T14:48:05",
+              "maxprepsModifiedOn": "2026-12-31T12:50:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7067472?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/soquel-vs-watsonville/12-30-2026/?c=fb72fcbb-cd2a-48a6-be10-f143d53811bb",
@@ -58836,7 +58779,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T16:10:28",
+              "maxprepsModifiedOn": "2026-12-31T08:30:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -76227,7 +76170,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T10:27:59",
+              "maxprepsModifiedOn": "2026-12-31T08:30:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -76704,7 +76647,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-31T06:21:40.508Z",
+          "builtAt": "2026-12-31T15:14:02.905Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -76735,7 +76678,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2026-12-31T06:21:40.508Z",
+          "builtAt": "2026-12-31T15:14:02.905Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -78496,7 +78439,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-09T10:23:34",
+              "maxprepsModifiedOn": "2026-12-31T08:30:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -78509,7 +78452,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/aptos-high-school-aptos-ca/gam0e0e7d8059?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Aptos High School"
             }
           },
           "ref": "69e3e1a9-a170-4aad-b3fe-4272e35a4352"
@@ -112501,7 +112444,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2026-12-31T06:21:40.508Z",
+          "builtAt": "2026-12-31T15:14:02.905Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -112777,7 +112720,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:23:58",
+              "maxprepsModifiedOn": "2026-12-31T08:31:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -112790,7 +112733,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/independence-high-school-san-jose-ca/game4ec63d8e3?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Independence High School-San Jose"
             }
           },
           "ref": "57cab052-2aa7-40f6-a0d8-3a17dfa59970"
