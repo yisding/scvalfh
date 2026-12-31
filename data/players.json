@@ -40,7 +40,7 @@
     "multiSeason": 1898,
     "multiSport": 240,
     "nameOnly": 1798,
-    "observations": 37697,
+    "observations": 37695,
     "players": 18286,
     "review": 109,
     "stintConflicts": 252,
@@ -390926,11 +390926,6 @@
                 "F"
               ],
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "24",
-              "name": "C. Artiga",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -564260,11 +564255,6 @@
                 "G"
               ],
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "45",
-              "name": "A. Baston",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -1093007,7 +1092997,7 @@
             },
             {
               "jersey": "23",
-              "name": "A. Vasuvaden",
+              "name": "A. Vasudevan",
               "src": "maxpreps-stats"
             },
             {
