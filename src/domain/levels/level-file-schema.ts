@@ -44,7 +44,7 @@ const teamSlug = slugId.refine((slug) => JV_SLUGS.has(slug), 'not a registry tea
 
 /**
  * One source's outcome for one team in the latest run:
- *   ok              read this run (an empty JV schedule is ok with rowCount 0)
+ *   ok              read this run (an empty JV schedule is ok with rowCount 0, as is a team si.com has no page for)
  *   carried-forward this run failed for the team; its rows are the previous file's
  *   error           this run failed and there was nothing to carry forward
  *   pending         no run has covered the team yet (outside a `--leagues` run)
