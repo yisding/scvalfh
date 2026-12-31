@@ -86,6 +86,38 @@ describe('scripts/refresh/fetch-jv.ts JV box scores, offline over Monta Vista’
     expect(after.stats?.fetchedAt).toBe(first.stats?.fetchedAt);
     expect(after.boxScores).toEqual(first.boxScores);
   });
+
+  it('takes a table that lists no game for a blip only while the school still has a game with a box score', async () => {
+    const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-box-')), 'jv.json');
+    writeFileSync(out, builtText);
+    const [moved, kept] = team(built).boxScores!.map((b) => b.contestId);
+
+    // What MaxPreps answers when it has no JV stats for the school, over a schedule it took the contests in `gone` off.
+    const noStats = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-box-fx-'));
+    writeFileSync(path.join(noStats, 'jv-game-stats-monta-vista.json'), '{"status":400,"message":"No data was found","data":null}');
+    const runWithout = async (gone: string[]) => {
+      const schedule = JSON.parse(readFileSync(path.join(FIXTURES, 'jv-sched-monta-vista.json'), 'utf8')) as {
+        data: { contest: { contestId: string }; calculatedFields: { contestState: number } }[];
+      };
+      for (const row of schedule.data) if (gone.includes(row.contest.contestId)) row.calculatedFields.contestState = 1; // deleted
+      writeFileSync(path.join(noStats, 'jv-sched-monta-vista.json'), JSON.stringify(schedule));
+      await run(noStats, out);
+      return team(read(out));
+    };
+
+    const blip = await runWithout([]);
+    expect(blip.stats?.status).toBe('carried-forward');
+    expect(blip.boxScores).toEqual(team(built).boxScores);
+
+    // MaxPreps moved a game to another level: its box score goes, and the other one is still not wiped.
+    const one = await runWithout([moved]);
+    expect(one.stats?.status).toBe('carried-forward');
+    expect(one.boxScores?.map((b) => b.contestId)).toEqual([kept]);
+
+    const none = await runWithout([moved, kept]);
+    expect(none.stats).toEqual({ status: 'ok', rowCount: 0, fetchedAt, error: null });
+    expect(none.boxScores).toBeUndefined();
+  });
 });
 
 describe('the JV file’s box scores', () => {
