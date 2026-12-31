@@ -735,3 +735,17 @@ are mostly the class of 2029, who were 15s in 2025-26.
 - **Open, for the owner:** `p8fca92c337` at Academy, `p9b4c2a92c3`, `p3bb78d108a`, `pcea4ff97b6` and `p14d5fbd551` at
   Burlingame SC (each page shows the name, the club and a team of the right age, and nothing else), and `p18ea64f43c` at
   San Francisco Elite Academy (class of 2030, on a team two years older).
+
+**2026-12-30: the ties the weekly volleyball check still listed (issue #371).** The check listed 66 players on a league
+roster with no tie to its club: BRX, Wink and others had posted their 2026-27 rosters, and the JV lists read from the
+schools' own sites on 2026-12-23 brought new names. The owner asked for best judgment. Each cited roster was read again
+that day, and every name is still on it.
+
+- **Tied: 64.** 60 are new ties, all medium, 34 of them for 2026-27; four older ones cite this season's roster now. 19 ties
+  of 2025-26 read past, since the player is on another club's roster this season, and three players have a past tie as well.
+- **67 club people were second records** of these players. The build has joined them, with 18 pages of theirs; each page
+  that gives a class year gives the school row's.
+- **Kennedy Peterson** (Riordan JV) is read as the player MaxPreps had on Lincoln's varsity in 2025-26: one name, class and
+  city, and Lincoln no longer lists the name. No page says so.
+- **Not tied: two**, in `notSame` until a page says otherwise. Panda 14-1's Serena Wu may be Saratoga's (class of 2029) as
+  well as Valley Christian's. Wink's Olivia Garcia has a common name, and plays 35 miles from Branham.
