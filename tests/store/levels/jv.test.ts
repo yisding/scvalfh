@@ -8,7 +8,7 @@
  * (live-data.test.ts, jv-hub.test.ts).
  */
 
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -794,6 +794,23 @@ describe('scripts/refresh/fetch-jv.ts, offline over the PCAL captures', () => {
     expect(carmel.maxpreps.fetchedAt).toBe(BUILT_AT);
     const ids = (f: JvFile) => f.games.filter((g) => g.home.slug === 'carmel' || g.away.slug === 'carmel').map((g) => g.contestId).sort();
     expect(ids(file)).toEqual(ids(built));
+  });
+
+  it('reads a team si.com has no page for as one with no games, unless it had some', async () => {
+    const pages = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-fx-'));
+    cpSync(FIXTURES, pages, { recursive: true });
+    // What si.com sends for such a team: its front page.
+    writeFileSync(path.join(pages, 'jv-sblive-carmel.html'), '<link rel="canonical" href="https://www.si.com/high-school/stats/"><div data-react-class="content/Index" data-react-props="{}"></div>');
+    const carmel = (out: string) => JvFileSchema.parse(JSON.parse(readFileSync(out, 'utf8'))).teams.find((t) => t.slug === 'carmel')!.sblive;
+
+    const never = tmpOut();
+    expect((await fetchJv(never, BUILT_AT, { fixtures: pages })).status).toBe(0);
+    expect(carmel(never)).toEqual({ status: 'ok', rowCount: 0, fetchedAt: BUILT_AT, error: null });
+
+    const before = tmpOut();
+    writeFileSync(before, builtText);
+    expect((await fetchJv(before, '2026-10-06T05:00:00.000Z', { fixtures: pages })).status).toBe(1);
+    expect(carmel(before)).toMatchObject({ status: 'carried-forward', fetchedAt: BUILT_AT });
   });
 
   // The whole-file schema wants one row per registry team, in registry order, so it fails whenever the

@@ -35,6 +35,12 @@ function toScore(text: string | null | undefined): number | null {
 }
 
 /**
+ * Whether si.com answered with its front page, as it does for a team it has no page for: the address the page gives as its
+ * own is the front page's, whichever was asked for. (Read 2026-12-31 for eight soccer and basketball JV teams.)
+ */
+export const isSbliveFrontPage = (html: string): boolean => html.includes('<link rel="canonical" href="https://www.si.com/high-school/stats/">');
+
+/**
  * Parse one JV team's si.com games page. `expectedTeamId` is that JV team's si.com id; `page` is
  * the registry school it belongs to. Throws SbliveError when the payload is missing or names
  * another team.

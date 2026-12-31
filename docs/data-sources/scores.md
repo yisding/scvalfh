@@ -911,7 +911,9 @@ tables of their own are computed (`src/domain/levels/jv-standings.ts`, last bull
   finals on `/california/field-hockey/games/` pages; the page must be the JV team asked for. On
   2026-10-05: 68 scored JV finals; no EAL JV page has a score. Matched against MaxPreps by pair and
   date, si.com agreed on 38 of 41 finals; the 3 disagreements include a reversed result
-  (Los Altos–Homestead, Sep 14).
+  (Los Altos–Homestead, Sep 14). A JV team si.com has a path but no page for is sent on to its front page, which gives
+  its own address as canonical (read 2026-12-31 for eight soccer and basketball teams). That is read as a team with no
+  games (`isSbliveFrontPage`), unless the file has some from the page: then the page went missing, and the read failed.
 - **The merge** (`src/domain/levels/jv-merge.ts`, run at build time from the file): MaxPreps first. A si.com final
   of the same registry pair within ±1 day fills a MaxPreps game dated today or earlier that has no
   score (`provenance.scores: 'sblive'`, backfill rule `score-pending`, the †), and is recorded beside

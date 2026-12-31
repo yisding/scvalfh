@@ -57,8 +57,10 @@ Every hour check-refreshes looks at the last runs of every workflow on `main`, a
 - **One that never ran**, twelve hours after a line of its schedule, is started. GitHub drops runs, and from December 14 to
   22, 2026, it began the season refreshes hours late, so a sooner start could read a source twice for one line.
 
-It is GitHub's schedule that starts it, and [the timer](#the-timer) when that does not. What no issue tells of is a page
-or two that a green run could not read: the table on the run's page has it, and the next run asks again.
+It is GitHub's schedule that starts it, and [the timer](#the-timer) when that does not.
+
+A green run can have read only part of what it asked for. A sport's refresh tells of that itself, once the same team has
+failed twice running ([below](#the-sport-refreshes)).
 
 ### The hours, and who waits for whom
 
@@ -129,7 +131,7 @@ script knows what its sport has: the VAL's build lists no players, so its `fetch
 | `season/check.ts` | holds them to the tests, and puts back what the tests refuse |
 | `season/commit.ts` | commits what changed |
 | `push.sh`, with `season/recheck.ts` | pushes it, over whatever was pushed meanwhile |
-| `season/report.ts` | the table on the run's page, and an issue for each group held back |
+| `season/report.ts` | the table on the run's page, and an issue for each group held back or not read |
 
 `fetch-data` writes the snapshot. A league that cannot be read is frozen or degraded inside it, with its reasons on the
 site, and the run still commits (DATA-SOURCES §5.1). The job fails, and commits nothing, only when the run aborts: season
@@ -146,6 +148,13 @@ When a person corrected who is who while the refresh ran, `recheck.ts` does the 
 
 **An issue is how a person hears of it**, "Data refresh held back: \<sport\> \<group\>", since the run is green: a red one
 would push nothing. The first run that commits the group again, or reads it and finds nothing new, closes it.
+
+**A team that cannot be read twice running gets one too**, "Data refresh could not read: \<sport\> \<group\>", for the stats
+and the JV and freshman games (scripts/refresh/season/unread.ts). One failure is most often the source's bad hour: on
+December 29, 2026 si.com failed for 125 schools, and for none of them at the next run. But from December 19 to 22 the
+stats of 11 schools failed at every run, and nobody was told. The files record how each team's read went, so the one
+before this run's says who failed last time. A read that ends before it writes anything leaves no such record, and gets
+its issue at once. The rosters are left out: a school with no JV list on MaxPreps answers 404 for it every time.
 
 **A better reader reads the old box scores again.** When the code that reads a box score changes, its version does, and
 each run then reads up to 300 stored ones of an older version again, varsity and JV each

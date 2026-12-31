@@ -24,6 +24,12 @@ without them too stops nothing: the run's page has a warning that `main` was bro
 The issue has the failing lines. Correct the data or the test, then start the workflow by hand; the run that commits them
 closes it.
 
+**Green with an issue, "Data refresh could not read: \<sport\> \<group\>"**: a source gave nothing for the same teams at two
+runs in a row, and the site shows what was last read of them. The issue has each team, the source and its error. The same
+error for many teams is the source being down, or its pages having changed, which the reader in `src/ingest/sources/` then
+has to follow; one team's is most often a page that moved. An issue that names no team is of a read that ended before it
+wrote anything: the step's log says why. The first run that reads them closes it.
+
 ## A tournament's refresh
 
 What it does, when, and what a failure leaves: [the TourneyMachine events](refreshes.md#the-tourneymachine-events) and
