@@ -69,7 +69,30 @@ Berkeley" still undated. The weekends are at different venues in different towns
 `nexus-norcal-2027-weekend-2` (Davis), and `nexus-norcal-2027` keeps its id as weekend 1 (Stanford, Feb 27 and 28),
 re-read the same day. Both now give the age groups as the page's session times do ("U-14 & U16: 9:00 a.m. - 12:30
 p.m. U-18 & U21: 1:00 p.m. - 4:30 p.m.", listed under weekend 1): U-14, U-16, U-18 and U-21, where the entry had
-U-14, U-16 and U-18. The file's `capturedAt` stays 2026-12-12, the day of its last full re-check.
+U-14, U-16 and U-18.
+
+**Re-check of 2026-12-31 (owner: "update the Nexus dates now that they're all published", and every other event).**
+Every source of the events still to come and of those with no dates posted was read again and its quote matched, with
+the six resources. Two sites answered with a Cloudflare challenge, in curl and in Chromium: NorCal Impact's
+(`norcalimpactfh.weebly.com`) and Cal's camps (`californiafieldhockeycamp.com`). Their quotes are those of 2026-12-21
+and 2026-12-12, and `lions-championship-2027` and `cal-tiny-tourney`, which rest on them, keep their `checkedOn`.
+
+- **Nexus**: the Region 11 schedule now has "Weekend 3 : April 10 & 11 Location: Cal Berkeley", so the third weekend is
+  its own entry, `nexus-norcal-2027-weekend-3`. Weekends 1 and 2 and the selection camp (May 8 and 9) have not moved.
+- **`stanford-6s-2027` is `confirmed`**: Stanford's TotalCamps shop lists "4/3/27 - 4/4/27", with its divisions and
+  registration from Jan 31. It shows "SOLD OUT" only because the page is, in its words, "for information only".
+- **`cal-6s-2027` stays `tentative`, Mar 5–7**: Stick Together's December post and NorCal Impact's page give the three
+  days; SF Hawks, D-City, Fly FHC and now HTC California ("Friday, March 5 (Arrive in Berkeley)") give Mar 6–7.
+- **Clubs**: Fly FHC's programs page has its 2027 spring list (Cal 6s, Stanford 6s, UC Davis, Infinity, the regional
+  championship, "Cal Cup or other"), and the Rippers' spring page is headed 2027 (Cal, Stanford, UC Davis, the Spring
+  Fling), so each joins the 2027 entries its page lists. The 2026 entries keep the quotes of Fly's 2026 list.
+- **Indoor**: USA Field Hockey's qualified list (`/events/2027/february/12/nit/qualified`) has SF Hawks among Brighton's
+  U-19 teams and not among its U-16 teams, so the club is off `nit-u16-2027`, which stays for the event itself.
+- **Still undated**: the UC Davis 7s, the Spring Fling (three clubs name three towns), the Region 11 championship, the
+  Bay Area Hawks Cup, Queens of the Turf, Thunderstruck. Cal Cup is still on hold.
+- **Seen, not added**: Roseville FHC's schedule has the Grand Canyon Field Hockey Tournament (Glendale, Ariz.,
+  Jan 15–17, 2027; U12, U15 and adults). Phoenix Hockey Club runs it, and the only out-of-state events in the
+  calendar's scope (`notes[0]`) are national ones; the owner decides on any other, as with the Winter Escape.
 
 - **Stick Together community calendar** (`sticktogetherfh.com/calendar/`): an embedded Google
   Calendar whose public feed (`calendar.google.com/calendar/ical/c_c464…%40group.calendar.google.com/public/basic.ics`)
@@ -359,12 +382,19 @@ which settled the bullets marked "2026-12-12".
   (2583, Dec 12–13, 2026, Capital Sports Center, McClellan). The Power League's listed venues include the San Jose
   and Santa Clara convention centers and San Mateo Event Center; the Premier League's, Sporthouse and LEMO U in
   Redwood City. The Girls Far Western National Qualifier (Reno-Sparks Convention Center, Apr 9–11, 16–18 and 23–25,
-  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/special-events`, `ncva.com/events/1173` for its first weekend) and was
+  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/national-qualifiers`, `ncva.com/girls-far-western`) and was
   not found in the TM2Sign list. The NCVA says dates and sites can change. 2026-12-06: last season's qualifiers were
   TM2Sign events (the Girls Far Western's three weeks, 2169, 2170 and 2171, Apr 10 – 26, 2026; the Sierra National
   Qualifier, 2149), as were its one-off tournaments (California Kickstart 2146, California Kickoff 2139, Presidents
   Day 2147, March Madness 2150, Golden State Classic 2148, Sunset Cup 2533) and its Premier League (2164, Jan 11 –
   May 17, 2026), so the 2027 Far Western will probably be listed nearer its date.
+  2026-12-31, read again for the calendar file: ncva.com has new addresses. Each event's page is at its name
+  (`/golden-state-challenge`, `/presidents-day`, `/sierra-national-qualifier`, `/march-madness`, `/girls-far-western`,
+  `/ncva-bid-tournament`, `/sunset-cup`), the leagues' at `/girls-power-league` and `/girls-premier-league`, and the
+  lists at `/special-events` and `/national-qualifiers`. The numbered addresses (`/events/1169` and the like) and
+  `/events` still answer 200, with a page that has no event on it, so a status check does not catch them. No date had
+  moved. The Power League's sites are posted; the Premier League's are not, and its page and TM2Sign still differ on
+  its days from late March.
   2026-12-06, read again for the calendar file (the two list pages, events 2580 to 2582 and 2584, and ncva.com's
   calendar and each event's page, one request at a time; `data/volleyball/club-events.json`):
   - The Girls Far Western is on TM2Sign already, as three events the company list leaves out (2580, 2581 and 2582,
