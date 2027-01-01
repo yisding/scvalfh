@@ -186,7 +186,7 @@ export interface LadderRow {
   status: PlayoffStatus;
   /** Every status still open, best first; >1 only when a level place straddles a rung boundary. */
   statuses: PlayoffStatus[];
-  /** Written words from the league's ladder; 'No results reported' for a team without results. */
+  /** Written words from the league's ladder; 'No league results yet' for a team without any. */
   label: string;
   shared: boolean;
 }

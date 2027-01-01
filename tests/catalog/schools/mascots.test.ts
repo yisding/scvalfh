@@ -5,6 +5,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
@@ -36,6 +38,7 @@ import { SCVAL_VOLLEYBALL_SEEDS } from '../../../src/catalog/teams/registry/voll
 import { VAL_SOCCER_SEEDS } from '../../../src/catalog/teams/registry/val-soccer/val';
 import { MASCOT_FILE_SIZES, MASCOT_TILE_SIZES, mascotFile } from '../../../src/catalog/schools/mascots';
 import { TEAMS } from '../../../src/catalog/teams/teams';
+import { TeamMonogram } from '../../../src/site/ui/TeamMonogram';
 
 /**
  * Every tile stem: this build's registry slugs, the two winter registries' (one public/mascots/ serves every
@@ -105,5 +108,11 @@ describe('mascot tiles', () => {
   it('names a file by slug and pixel size', () => {
     expect(mascotFile('los-altos', 24)).toBe('/mascots/los-altos-24.webp');
     expect(mascotFile('los-altos', 128)).toBe('/mascots/los-altos-128.webp');
+  });
+
+  it('a hero’s preload, which React makes of its srcset, offers the 1× file too', () => {
+    const html = renderToString(createElement(TeamMonogram, { team: TEAMS[0], size: 64 }));
+    const { slug } = TEAMS[0];
+    expect(html).toContain(`<link rel="preload" as="image" imageSrcSet="${mascotFile(slug, 64)}, ${mascotFile(slug, 128)} 2x"/>`);
   });
 });

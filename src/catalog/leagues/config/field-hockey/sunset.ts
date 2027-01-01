@@ -57,7 +57,7 @@ export const SUNSET: LeagueConfig = {
       maxprepsLeagueId: 'aa46adc4-c188-4e3b-b5fd-857064176297',
       maxprepsName: 'Sunset', maxprepsSlug: 'sunset',
       // No published schedule, so no "of N" (null): the seven league games a team are this site's reading of the
-      // schools' own tags (rules.nonLeagueGames), and a set count here means a double round robin (assertLeagues).
+      // schools' own tags (rules.nonLeagueGames).
       expectedTeams: 8, gamesPerTeam: null,
       // First: Chaparral at Edison, Tue Sep 15, the first league game (the seven earlier games between two of the
       // eight, Aug 25 to Sep 11, are six of the non-league meetings and a tournament game).
@@ -78,7 +78,6 @@ export const SUNSET: LeagueConfig = {
       },
       reportedTrust: 'informational',
       knownCause: 'MaxPreps’ Sunset table lists three of the eight teams, with Bonita and Chaminade, counts only the games its scorekeepers flagged as league games, and orders them by winning percentage. This site counts one league game for each pair of the eight (the later meeting where a pair met twice), orders all eight by 3-1-0 points, and lists Bonita and Chaminade with the LA independents, so Great Oak’s Aug 27 win over Bonita, which MaxPreps counts, is not counted here. si.com uses its own league labels, so its Sunset records differ from both.',
-      home: { miniRows: 8, lineAfter: null, lineLabel: null },
       // No postseason, so no line to draw.
       ladderLine: null,
     },

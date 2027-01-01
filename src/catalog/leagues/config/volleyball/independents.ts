@@ -69,7 +69,6 @@ export const CCS_INDEPENDENTS_VOLLEYBALL: LeagueConfig = {
       maxprepsExtraRows: {},
       reportedTrust: 'informational',
       knownCause: null,
-      home: { miniRows: 5, lineAfter: null, lineLabel: null },
       ladderLine: null,
     },
   ],

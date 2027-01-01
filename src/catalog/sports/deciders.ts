@@ -43,4 +43,4 @@ export const SPORT_OVERTIME_IS_SUDDEN_VICTORY =
  * soccer: its overtime is one stage of two halves, which MaxPreps may record as 1 or 2 periods, so every soccer
  * overtime reads 'OT' / 'in overtime'.
  */
-export const SPORT_COUNTS_OVERTIMES = process.env.SCVAL_SPORT !== 'soccer';
+export const SPORT_COUNTS_OVERTIMES = !IS_SOCCER_BUILD;

@@ -70,7 +70,6 @@ export const VAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsTeamCount: 0,
       maxprepsMissing: ['blach', 'columbia', 'crittenden', 'cupertino-ms', 'egan', 'graham', 'hyde', 'kennedy', 'lawson', 'miller', 'sunnyvale-ms'],
       maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 7, lineAfter: 6, lineLabel: 'Playoff line' },
       ladderLine: { after: 6, label: 'Playoff line' },
     },
   ],

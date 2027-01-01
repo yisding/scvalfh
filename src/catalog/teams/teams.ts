@@ -32,11 +32,6 @@ export function getTeamBySlug(slug: string): Team | undefined {
   return BY_SLUG.get(slug);
 }
 
-/** True for a MaxPreps GUID of any registry team. */
-export function isRegistryTeamId(id: string | null | undefined): boolean {
-  return !!id && BY_ID.has(id);
-}
-
 /** The registry team on one side of a game: by MaxPreps GUID first, then by slug. */
 export function teamOfSide(side: Pick<GameSide, 'teamId' | 'slug'>): Team | undefined {
   return (side.teamId ? BY_ID.get(side.teamId) : undefined) ?? (side.slug ? BY_SLUG.get(side.slug) : undefined);

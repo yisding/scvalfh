@@ -25,6 +25,7 @@ import {
   localDateKey,
   longDate,
   monthDay,
+  pacificToUtc,
   partialDate,
   partialDateKind,
   shiftDateKey,
@@ -73,6 +74,12 @@ describe('format: dates and times are America/Los_Angeles', () => {
     expect(toLocalTimestamp('2026-09-29T15:00:00.000Z')).toBe('2026-09-29T08:00:00');
     // And across the PST boundary in November.
     expect(localDateKey('2026-11-14T07:30:00.000Z')).toBe('2026-11-13');
+  });
+
+  it('reads a Pacific timestamp in summer and winter time, and refuses one the clock skips', () => {
+    expect(pacificToUtc('2026-10-31T16:00:00')).toBe('2026-10-31T23:00:00Z');
+    expect(pacificToUtc('2026-11-02T16:30:00')).toBe('2026-11-03T00:30:00Z');
+    expect(() => pacificToUtc('2027-03-14T02:30:00')).toThrow('no Pacific instant for 2027-03-14T02:30:00');
   });
 
   it('measures hours between two instants', () => {
@@ -214,6 +221,11 @@ describe('format: renderScore is the only place scores are read (DESIGN §5.2)',
     const g = game({ home: 'cupertino', away: 'fremont', hs: 1, as: 0 });
     expect(matchupJoiner(g)).toBe('at');
     expect(matchupJoiner({ ...g, site: 'neutral' })).toBe('vs');
+    for (const status of ['score-pending', 'postponed', 'scheduled'] as const) {
+      const unplayed = game({ home: 'cupertino', away: 'fremont', status });
+      expect(scoreSentence(unplayed)).toMatch(/^Fremont at Cupertino: /);
+      expect(scoreSentence({ ...unplayed, site: 'neutral' })).toMatch(/^Fremont vs Cupertino: /);
+    }
   });
 });
 

@@ -62,7 +62,6 @@ export const SCCAL_SOCCER_LEAGUE: LeagueConfig = {
         note: 'The SCCAL publishes its girls soccer schedule as a PDF on sccal.org, and this site does not copy it. A league game here is a game between two SCCAL teams from January 12 to February 11, 2027, the dates of the schedule’s double round robin.',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

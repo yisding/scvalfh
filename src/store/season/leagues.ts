@@ -2,8 +2,8 @@
  * The leagues and regions this build covers, with what its own teams add to the config.
  */
 
-import { REGIONS, SECTIONS } from '../../catalog/leagues/config/sections';
-import type { LeagueConfig, RegionConfig, SectionConfig } from '../../catalog/leagues/config/shape';
+import { SECTIONS } from '../../catalog/leagues/config/sections';
+import type { LeagueConfig, SectionConfig } from '../../catalog/leagues/config/shape';
 import { LEAGUES, TOURNAMENT_LEAGUE_IDS, getSection } from '../../catalog/leagues/leagues';
 import { divisionHeading } from '../../catalog/leagues/league-names';
 import type { DivisionId, LeagueId, RegionId, SectionId } from '../../model/ids';
@@ -63,33 +63,6 @@ export function getSections(): readonly SectionConfig[] {
  */
 export function getLeagueSummaries(region?: RegionId): LeagueSummary[] {
   return region ? SUMMARIES.filter((s) => s.region === region) : SUMMARIES;
-}
-
-/** One region of the site (DESIGN §24.3): its sections, each with its leagues' summaries, config order. */
-export interface RegionSummary {
-  region: RegionConfig;
-  sections: Array<{ section: SectionConfig; leagues: LeagueSummary[] }>;
-  /** The region's registry teams (NorCal 49, SoCal 50). */
-  teamCount: number;
-}
-
-/**
- * Regions → sections → leagues, config order (NorCal, then SoCal): what a page that renders each region in
- * its own wrapper (the region switcher's two halves) iterates. Every region has a section and every section a
- * league (src/catalog/leagues/leagues.ts asserts both), so nothing here is empty.
- */
-export function getRegionSummaries(): RegionSummary[] {
-  return REGIONS.map((region) => {
-    const sections = SECTIONS.filter((s) => s.region === region.id).map((section) => ({
-      section: section as SectionConfig,
-      leagues: SUMMARIES.filter((l) => l.section.id === section.id),
-    }));
-    return {
-      region,
-      sections,
-      teamCount: sections.reduce((n, s) => n + s.leagues.reduce((m, l) => m + l.teamCount, 0), 0),
-    };
-  });
 }
 
 export function getLeagueSummary(id: string): LeagueSummary | undefined {

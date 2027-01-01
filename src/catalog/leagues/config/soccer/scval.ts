@@ -62,7 +62,6 @@ export const SCVAL_SOCCER: LeagueConfig = {
         revisedOn: null,
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -80,7 +79,6 @@ export const SCVAL_SOCCER: LeagueConfig = {
       // MaxPreps keeps Fremont's girls soccer team in no league (read 2026-11-06), so its table has seven rows.
       maxprepsTeamCount: 7, maxprepsMissing: ['fremont'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: 'MaxPreps lists Fremont in no league, so its El Camino table has seven teams and leaves Fremont’s games out of the others’ league records. This table is computed from SCVAL’s official schedule.',
-      home: { miniRows: 4, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

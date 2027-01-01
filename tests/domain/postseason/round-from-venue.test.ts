@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 
 import UnbracketedResults from '../../../src/site/features/playoffs/UnbracketedResults';
 import { NO_UNBRACKETED_GAME, buildUnbracketedResults } from '../../../src/site/features/playoffs/unbracketed-view';
+import { FIELD_HOCKEY_LEDGER } from '../../../src/domain/corrections/field-hockey';
 import { roundFromLocation, withLocationRound } from '../../../src/domain/postseason/round-from-venue';
 import type { Game, PostseasonTag } from '../../../src/model/game';
 import { game as built } from '../../support/game-builder';
@@ -31,6 +32,14 @@ describe('roundFromLocation', () => {
     expect(roundFromLocation('Final'), LIB).toBe('final');
     expect(roundFromLocation('Third Place'), LIB).toBe('third-place');
     expect(roundFromLocation('Consolation Final'), LIB).toBe('third-place');
+  });
+
+  it('reads a correction’s note on a first-round game as the first round, not the round its winner went on to', () => {
+    const notes = FIELD_HOCKEY_LEDGER.fixtures.flatMap((f) => (f.listing?.note?.includes('first round') ? [f.listing.note] : []));
+    expect(notes.length, 'src/domain/corrections/field-hockey.ts').toBeGreaterThan(0);
+    for (const note of notes) {
+      expect(withLocationRound('EAL Super Regional', note), LIB).toBe('EAL Super Regional first-round game');
+    }
   });
 
   it('adds the round to a tournament’s label, as the game page’s kicker and the "This week" strip print it', () => {

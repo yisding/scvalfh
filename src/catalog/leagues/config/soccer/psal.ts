@@ -56,7 +56,6 @@ export const PSAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-06', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: PSAL_SOCCER_SCHEDULE, note: note('Bay') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -67,7 +66,6 @@ export const PSAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-06', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: PSAL_SOCCER_SCHEDULE, note: note('Central') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in line' },
       ladderLine: { after: 1, label: 'Play-in line' },
     },
   ],

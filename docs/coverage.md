@@ -239,7 +239,7 @@ between two members of one division inside its league play (`classification: 'me
   document counts the automatic berths: the champion is the league's #1 seed (§12.A).
 - **WBAL basketball** (`src/catalog/leagues/config/basketball/wbal.ts`, `src/catalog/teams/registry/basketball/wbal.ts`): one division of
   eight, from hs.wbalsports.org/bbstb.html and its schedule page: ten games each, Jan 12 to Feb 16, not a double
-  round robin (every team meets the other seven and three of them twice), so `gamesPerTeam` is `null`. First and
+  round robin (every team meets the other seven and three of them twice: `meetings: null`). First and
   second place are automatic (By-Laws Article I §108.2).
 - **Seeds**: a basketball seed for a school the soccer registry holds is that school's soccer seed on its basketball
   page and its si.com boys basketball team (`src/catalog/schools/table` holds the school, `src/catalog/teams/registry/basketball/` its team: si.com team ids are per sport,
@@ -335,7 +335,7 @@ its aliases never collide with San Jose's Lincoln.
   "AAA/CIF San Francisco City Section Bylaws". It is read by membership, as the PAL is: a league game is a game
   between two members of one division inside its league play.
   - Boys basketball: Division 1 has 10 teams, in Blue and Gold groups of five, 13 games a team (twice against its
-    own group, once against the other's), so `gamesPerTeam` is null. Division 2 has 7 teams in a double round robin
+    own group, once against the other's: `meetings: null`). Division 2 has 7 teams in a double round robin
     of 12 games. Both run Dec 7 to Feb 11-12. The schedule as edited Dec 22 has June Jordan forfeiting its first two
     Division 2 games and playing none of the other ten, so each other team of the division has one or two fewer games
     left than the table counts. Two Division 1 rows on MaxPreps are second games the schedule does not have (Galileo at

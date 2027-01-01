@@ -1,7 +1,7 @@
 # Boys basketball
 
-`SCVAL_SPORT=basketball` builds the boys basketball site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from
-`data/basketball/`. Every command takes it:
+`SCVAL_SPORT=basketball` builds the boys basketball site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL, PSAL, the CCS
+independents and San Francisco's AAA) from `data/basketball/`. Every command takes it:
 
 ```bash
 SCVAL_SPORT=basketball pnpm build-scval-basketball-fixtures     # data/basketball/official/scval-2026.json, from the two schedule texts

@@ -69,7 +69,6 @@ export const CCS_INDEPENDENTS_SOCCER: LeagueConfig = {
       maxprepsExtraRows: {},
       reportedTrust: 'informational',
       knownCause: null,
-      home: { miniRows: 2, lineAfter: null, lineLabel: null },
       ladderLine: null,
     },
   ],

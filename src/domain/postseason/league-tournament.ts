@@ -9,6 +9,7 @@
  */
 
 import { EN_DASH, numberWord } from '../../core/words';
+import { teamsidelinePlayoffNumber } from '../games/game-id';
 import { byDateThenId } from '../games/game-order';
 import { leagueClockPT, shortDate } from '../../core/dates';
 import { sideOutcome } from '../games/score';
@@ -40,14 +41,14 @@ import type { TeamId, TeamSlug } from '../../model/ids';
  * The sheet's "(lowest seed (3-6) left in the tournament) at (1st)" means lowest-RANKED: in 2025 #5 University
  * upset #4 Lick-Wilmerding and the semifinals were #5 University at #1 Redwood, #3 Marin Catholic at #2 Tamalpais.
  *
- * Only a 'league-tournament' league (MCAL) reaches this module. Of the nine leagues, SCVAL, BVAL and PCAL go
- * to CCS ('ccs-ladder'), and the EAL's Super Regional ('unbracketed-tournament') publishes no format or
- * bracket, so none is drawn for it. The two Southern California kinds get no projection either, and their
- * standings statuses come from their ladders alone (src/domain/standings/ladder.ts playoffStatusFor): the Sunset
- * ('no-postseason': the CIF Southern Section holds no field hockey playoffs, Blue Book 2026-27 Bylaws
- * 2011.1 and 3500.2) has one rung, 'no-postseason', for every place; the San Diego leagues
- * ('section-playoffs': the Section places Open 8, Division I 12 and Division II 12 from its power
- * rankings, Green Book 2026-27 Bylaw 2000.1) have 'tournament' for 1st (a designated champion's
+ * Only a 'league-tournament' league (the MCAL, and the VAL in its own build) reaches this module. Of the nine
+ * leagues, SCVAL, BVAL and PCAL go to CCS ('ccs-ladder'), and the EAL's Super Regional
+ * ('unbracketed-tournament') publishes no format or bracket, so none is drawn for it. The two Southern
+ * California kinds get no projection either, and their standings statuses come from their ladders alone
+ * (src/domain/standings/ladder.ts playoffStatusFor): the Sunset ('no-postseason': the CIF Southern Section holds
+ * no field hockey playoffs, Blue Book 2026-27 Bylaws 2011.1 and 3500.2) has one rung, 'no-postseason', for every
+ * place; the San Diego leagues ('section-playoffs': the Section places Open 8, Division I 12 and Division II 12
+ * from its power rankings, Green Book 2026-27 Bylaw 2000.1) have 'tournament' for 1st (a designated champion's
  * guaranteed play-in) and 'selection' below, and no bracket is drawn before the Section publishes one.
  */
 
@@ -295,6 +296,30 @@ export function finalGame(sfWinners: ReadonlyArray<{ seed: number; slug: TeamSlu
   );
 }
 
+/**
+ * The seeds as the league's own schedule page has filled them. The VAL's numbers its playoff games in the order of the
+ * config's `rounds` (G1 is qf-1) and prints the better seed at home, so a published game says who holds its two seats:
+ * it settles a tie the league's rules leave level, and stands where the league seeded in another order than the table.
+ * A team so placed leaves every other seat. A tournament whose games carry no number (the MCAL's) keeps the table's.
+ */
+function publishedSeeds(
+  seeds: Array<{ seed: number; seat: CrossoverSeat }>, games: readonly Game[], league: LeagueConfig,
+): Array<{ seed: number; seat: CrossoverSeat }> {
+  const { rounds } = tournamentOf(league);
+  const placed = new Map<number, TeamSlug>();
+  for (const tg of [...quarterfinals(seeds, league), ...semifinals(seeds, null, league)]) {
+    const number = rounds.findIndex((r) => r.id === tg.id) + 1;
+    const game = games.find((g) => g.postseason?.kind === 'mcal-tournament' && teamsidelinePlayoffNumber(g.contestId) === number);
+    if (tg.home.kind === 'seed' && game?.home.slug) placed.set(tg.home.seed, game.home.slug);
+    if (tg.away.kind === 'seed' && game?.away.slug) placed.set(tg.away.seed, game.away.slug);
+  }
+  const placedSlugs = new Set(placed.values());
+  return seeds.map(({ seed, seat }) => {
+    const slug = placed.get(seed);
+    return { seed, seat: slug ? [refOf(slug, seeds)] : seat.filter((s) => !placedSlugs.has(s.slug)) };
+  });
+}
+
 /** The single slug of a resolved slot, else null. */
 function slugOfSlot(slot: TournamentSlot): TeamSlug | null {
   return slot.kind === 'seed' && slot.seat.length === 1 ? slot.seat[0].slug : null;
@@ -388,7 +413,7 @@ export function buildLeagueTournament(
   const own = rows.filter((r) => divisionIds.has(r.division));
   const decision = sixthPlaceRule(own, games, league);
 
-  const seeds = seedsFromStandings(own, league);
+  const seeds = publishedSeeds(seedsFromStandings(own, league), games, league);
   if (decision.playInNeeded !== 'no') {
     const idx = seeds.findIndex((s) => s.seed === L);
     if (idx >= 0) seeds[idx] = { seed: L, seat: decision.contenders.map((slug) => refOf(slug, seeds)) };
@@ -455,7 +480,8 @@ export function buildLeagueTournament(
 /**
  * Where one team stands in the tournament, read from the matched results: the champion or the runner-up once
  * the final has a winner; in the final, or alive before a next game, while it has not lost; the round it lost
- * in; below the line when it holds no seed; 'projected' while the whole picture is still read from the table.
+ * in; below the line when it holds no seed; 'projected' while the whole picture is still read from the table, or
+ * while this team is level with another for its seed and no game of its own is set.
  * A game MaxPreps posts level with no winner flag (a shootout before the flag arrives) decides nothing: it names
  * no loser, and it is still the team's next game (2026-10-30; buildLeagueTournament names no champion from it).
  */
@@ -495,9 +521,11 @@ export function tournamentOutcome(p: LeagueTournamentProjection, slug: TeamSlug)
     if (last.round === 'final') return won ? { kind: 'champion', game: g, opponent } : { kind: 'runner-up', game: g, opponent };
     if (!won) return { kind: 'lost', round: last.round, game: g, opponent };
   }
-  if (!p.seeds.some((s) => s.seat.some((x) => x.slug === slug))) return { kind: 'below-line', over: p.status === 'complete' };
-  // Not out: the next game whose slot names this team and has no winner yet (unplayed, or posted level).
-  const next = all.find((tg) => tournamentGameWinner(tg) === null && (inSlot(tg.home, slug) || inSlot(tg.away, slug))) ?? null;
+  const seats = p.seeds.filter((s) => s.seat.some((x) => x.slug === slug));
+  if (seats.length === 0) return { kind: 'below-line', over: p.status === 'complete' };
+  // Not out: the next game whose slot is this team's alone and has no winner yet (unplayed, or posted level).
+  const next = all.find((tg) => tournamentGameWinner(tg) === null && (slugOfSlot(tg.home) === slug || slugOfSlot(tg.away) === slug)) ?? null;
+  if (next === null && seats.every((s) => s.seat.length > 1)) return { kind: 'projected' };
   if (next && next.round === 'final') return { kind: 'in-final', next, opponent: opponentIn(next, slug) };
   return { kind: 'alive', next };
 }
@@ -526,6 +554,13 @@ function whenWhere(tg: TournamentGame, slug: TeamSlug): string {
   return host ? `${shortDate(tg.date)}, ${time} at ${nameOfSlug(host)}` : `${shortDate(tg.date)}, ${time}`;
 }
 
+/** 'the MCAL tournament was played', 'the VAL playoffs were played'. */
+function belowLineVerb(name: string, over: boolean): string {
+  const plural = name.endsWith('s');
+  if (over) return plural ? 'were played' : 'was played';
+  return plural ? 'are under way' : 'is under way';
+}
+
 /**
  * The outcome in words for a team's postseason line and pinned card: a written label (never
  * "eliminat…") and one sentence that reads the results. `ladderLabel` and `ladderSentence` are the table-based
@@ -544,7 +579,7 @@ export function tournamentOutcomeCopy(
       // after Redwood won it).
       return {
         label: ladder.label,
-        sentence: `The ${numberWord(ps.qualifiers)}-team ${ps.name} ${outcome.over ? 'was played' : 'is under way'} without ${team}; its season ended with its last league game.`,
+        sentence: `The ${numberWord(ps.qualifiers)}-team ${ps.name} ${belowLineVerb(ps.name, outcome.over)} without ${team}; its season ended with its last league game.`,
       };
     case 'champion':
       return {
@@ -570,10 +605,8 @@ export function tournamentOutcomeCopy(
       };
     case 'alive': {
       const next = outcome.next;
-      if (!next) return { label: `In the ${ps.name}`, sentence: `${team} is in the ${ps.name}; its next game is listed as MaxPreps posts it.` };
-      const opponent = opponentIn(next, slug);
-      const vs = opponent ? nameOfSlug(opponent) : `the ${slotText(next, slug)}`;
-      return { label: `In the ${ps.name}`, sentence: `${team} plays ${vs} in the ${ps.name} ${ROUND_WORDS[next.round]}, ${whenWhere(next, slug)}.` };
+      if (!next) return { label: `In the ${ps.name}`, sentence: `${team} is in the ${ps.name}; its next opponent is not decided yet.` };
+      return { label: `In the ${ps.name}`, sentence: `${team} plays ${opponentText(next, slug)} in the ${ps.name} ${ROUND_WORDS[next.round]}, ${whenWhere(next, slug)}.` };
     }
   }
 }
@@ -595,7 +628,7 @@ export function fixedSiteHost(tg: TournamentGame, siteSlug: TeamSlug | null | un
 }
 
 /**
- * '3 Redwood at 1 Tamalpais' (visitor at host: the higher seed's field, or a fixed site whose own team is in the
+ * '1 Tamalpais at 3 Redwood' (visitor at host: the higher seed's field, or a fixed site whose own team is in the
  * game, `fixedSiteHost`) / '1 Archie Williams vs 2 Redwood' (a fixed site neither team calls home lists the better
  * seed first); TBD for an empty seat. The same words as the bracket row (league-tournament-view.ts tournamentGameView).
  */
@@ -615,7 +648,7 @@ export function tournamentGameLine(tg: TournamentGame, siteSlug: TeamSlug | null
 /**
  * What the home lead, the home card, the page header and the OG card lead with: the champion's
  * sentence once the final has a winner, else the next round with an unplayed game ('Final Fri Oct 30, 4 PM PT at
- * Tamalpais: 3 Redwood at 1 Tamalpais', `tournamentGameLine` with the site team's slug), else null (every game played
+ * Redwood: 1 Tamalpais at 3 Redwood', `tournamentGameLine` with the site team's slug), else null (every game played
  * but the final undecided, or no round left). Null too while the picture is only projected: the static round list
  * serves then.
  */
@@ -639,12 +672,10 @@ export function tournamentHeadline(p: LeagueTournamentProjection, league: League
   return { champion: null, next: `${title} ${shortDate(nextGame.date)}, ${leagueClockPT(nextGame.time)}${where}: ${round.map((tg) => tournamentGameLine(tg, ps.finalSite?.slug ?? null)).join('; ')}` };
 }
 
-/** The other slot's written rule or contenders ('winner of the play-in', 'lowest-ranked remaining seed'). */
-function slotText(tg: TournamentGame, slug: TeamSlug): string {
+/** The other side in words: 'Redwood', 'Blach or Kennedy' (level for the seat), 'the lowest-ranked remaining seed'. */
+function opponentText(tg: TournamentGame, slug: TeamSlug): string {
   const other = inSlot(tg.home, slug) ? tg.away : tg.home;
-  if (other.kind === 'rule') return other.text.toLowerCase();
-  if (other.kind === 'winner-of') return other.label.toLowerCase();
-  const names = other.seat.map((s) => nameOfSlug(s.slug));
-  return names.length ? `winner between ${names.join(' and ')}` : 'team to be decided';
+  if (other.kind === 'rule') return `the ${other.text.toLowerCase()}`;
+  if (other.kind === 'winner-of') return `the ${other.label.toLowerCase()}`;
+  return other.seat.length ? other.seat.map((s) => nameOfSlug(s.slug)).join(' or ') : 'a team to be decided';
 }
-

@@ -24,7 +24,7 @@ import { tiebreakChainFor } from '../../catalog/leagues/league-rules';
 import { LEAGUES } from '../../catalog/leagues/leagues';
 import { PLACE_VS_STAGES, UNCOMPUTABLE_STAGES } from '../../catalog/leagues/stages';
 import { TEAMS, getTeamById, teamsInDivision } from '../../catalog/teams/teams';
-import { plural, winPct as pctString } from '../../core/words';
+import { listWords, plural, winPct as pctString } from '../../core/words';
 import type { Game } from '../../model/game';
 import type { DivisionId, TeamId } from '../../model/ids';
 import type { ComputedRecord, ReportedRecord, Standing, TiebreakInfo, TiebreakStage } from '../../model/standings';
@@ -262,7 +262,7 @@ function tiebreakNote(
     return `${plural(record.pts, 'point')} (${points.win} per win, ${points.tie} per tie) — placed on points alone, ${citations.order}.`;
   }
   const others = cluster.filter((id) => id !== team.id).map(nameOf);
-  const tiedWith = others.length ? ` with ${others.join(', ')}` : '';
+  const tiedWith = others.length ? ` with ${listWords(others)}` : '';
   if (stage === 'play-in') {
     return `${level}${tiedWith} for the last tournament place — ${citations.stages['play-in'] ?? ''}. We show them level.`;
   }
@@ -274,7 +274,7 @@ function tiebreakNote(
     return `${level}${tiedWith}; not separable, because they fared differently against teams level with each other on ${orderWords} — ${citations.stages[stage] ?? ''}. We show them level.`;
   }
   if (UNCOMPUTABLE_STAGES.has(stage)) {
-    return `${level}${tiedWith} and unresolved by every criterion — ${citations.stages[stage] ?? ''}. We show them level.`;
+    return `${level}${tiedWith}${others.length > 1 ? ',' : ''} and unresolved by every criterion — ${citations.stages[stage] ?? ''}. We show them level.`;
   }
   return `${level}; separated by ${citations.stages[stage] ?? stage}.`;
 }

@@ -56,7 +56,6 @@ export const WBAL_SOCCER_LEAGUE: LeagueConfig = {
       // MaxPreps keeps Presentation's girls soccer team in no league (read 2026-11-14).
       maxprepsTeamCount: 6, maxprepsMissing: ['presentation'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: 'MaxPreps lists Presentation in no league, so its West Bay Foothill table has six teams and leaves Presentation’s games out of the others’ league records. Presentation is in the WBAL’s own Foothill table and schedule.',
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -67,7 +66,6 @@ export const WBAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-07', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: SKYLINE_SCHEDULE, note: note('Skyline', 'from January 7 to February 12, 2027') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Berth-playoff line' },
       ladderLine: { after: 1, label: 'Berth-playoff line' },
     },
   ],

@@ -5,7 +5,6 @@ import {
   TEAMS,
   getTeamById,
   getTeamBySlug,
-  isRegistryTeamId,
   teamOfSide,
   teamsInLeague,
 } from '../../../src/catalog/teams/teams';
@@ -82,9 +81,8 @@ describe('teams: the registry is the leagues of the config', () => {
     expect(resolveTeam('Ann Sobrato')?.slug).toBe('sobrato');
     expect(resolveTeam('San Benito')?.slug).toBe('hollister');
     expect(resolveTeam('Tamalpais High School')?.slug).toBe('tamalpais');
-    expect(isRegistryTeamId('bd6662e8-a2ee-45ca-b0e8-dd03dec005c9')).toBe(true);
-    expect(isRegistryTeamId('8396a0d3-8021-458d-b592-a5cb2c4a366d')).toBe(false);
-    expect(isRegistryTeamId(null)).toBe(false);
+    expect(getTeamById('bd6662e8-a2ee-45ca-b0e8-dd03dec005c9')).toBeDefined();
+    expect(getTeamById('8396a0d3-8021-458d-b592-a5cb2c4a366d')).toBeUndefined();
   });
 
   it('resolves the EAL teams, including MaxPreps’ "Davis Sr." spelling', () => {
@@ -146,8 +144,8 @@ describe('teams: the registry is the leagues of the config', () => {
     expect(resolveTeam('Bella Vista')?.slug).toBe('bella-vista');
     expect(resolveTeam('Monta Vista')?.slug).toBe('monta-vista');
     // The San Diego Del Norte is a member; the Crescent City ghost is not.
-    expect(isRegistryTeamId(getTeamBySlug('del-norte')!.id)).toBe(true);
-    expect(isRegistryTeamId('8396a0d3-8021-458d-b592-a5cb2c4a366d')).toBe(false);
+    expect(getTeamBySlug('del-norte')).toBeDefined();
+    expect(getTeamById('8396a0d3-8021-458d-b592-a5cb2c4a366d')).toBeUndefined();
     // Partial words shared by several teams, and statewide namesakes, are never keys.
     for (const name of ['Cathedral', 'Mission', 'Canyon', 'Country Day', 'Serra', 'University', 'HB', 'SD']) {
       expect(resolveTeam(name), name).toBeUndefined();
@@ -190,7 +188,7 @@ describe('teams: the registry is the leagues of the config', () => {
     expect(isWithdrawnSchool('Red Bluff')).toBe(true);
     expect(isWithdrawnSchool('Red Bluff Union High School', 'eal')).toBe(true);
     expect(isWithdrawnSchool('Red Bluff', 'mcal')).toBe(false);
-    expect(isRegistryTeamId('4d3da788-bbe2-4ab9-b854-d95aa9786cda')).toBe(false);
+    expect(getTeamById('4d3da788-bbe2-4ab9-b854-d95aa9786cda')).toBeUndefined();
     expect(isWithdrawnSchool('Fremont')).toBe(false);
     expect(isWithdrawnSchool(null)).toBe(false);
     // MaxPreps lists Madison (City Eastern) and Santana (its "Grossmont" table) with no 2026 varsity game.

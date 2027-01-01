@@ -263,6 +263,8 @@ describe('SCVAL girls soccer', () => {
     });
     expect(ccsRoundDays(requireCcs().keyDates, 'semifinals', (d) => d)).toBe('2027-02-23 to 2027-02-24');
     expect(ccsLastDay(requireCcs().keyDates)).toBe('2027-02-27');
+    // /playoffs draws the state finals too (Mar 13-14 in 2026), so the refreshes go on past them.
+    expect(m.leagues.getSection('ccs').seasonWindow.end > '2027-03-14').toBe(true);
     expect(requireCcs().highSeedHostsThrough).toBeNull();
     expect(requireCcs().tournament).toBeNull();
   });

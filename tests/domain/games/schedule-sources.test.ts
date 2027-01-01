@@ -10,7 +10,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { classifyGame } from '../../../src/domain/games/classify';
-import { gameHref, gameIdToParam, isOfficialContestId, officialContestId, paramToGameId } from '../../../src/domain/games/game-id';
+import { gameHref, gameIdToParam, isOfficialContestId, officialContestId } from '../../../src/domain/games/game-id';
 import { LEDGER_VIEW } from '../../../src/domain/corrections/ledger';
 import { getLeague } from '../../../src/catalog/leagues/leagues';
 import { roundSiteOf, withRoundSite } from '../../../src/domain/postseason/round-site';
@@ -63,7 +63,7 @@ describe('an official fixture no source lists is a game on the schedule', () => 
 
   it('has a URL of its own, and leaves a fixture with a school outside the registry a fixture', () => {
     expect(isOfficialContestId(officialContestId('2026-10-06', 'santa-catalina', 'greenfield'))).toBe(true);
-    expect(paramToGameId(gameIdToParam('official:2026-10-06-santa-catalina-at-greenfield'))).toBe('official:2026-10-06-santa-catalina-at-greenfield');
+    expect(gameIdToParam('official:2026-10-06-santa-catalina-at-greenfield')).toBe('official-2026-10-06-santa-catalina-at-greenfield');
     const outside = { ...fixture, id: 'x', awaySlug: null } as OfficialFixture;
     const out = withFixtureGames([], [fixture, outside], '2026-11-14', FETCHED);
     expect(out.listed.map((g) => g.contestId)).toEqual(['official:2026-10-06-santa-catalina-at-greenfield']);

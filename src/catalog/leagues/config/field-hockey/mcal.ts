@@ -42,7 +42,6 @@ export const MCAL: LeagueConfig = {
       },
       maxprepsTeamCount: 9, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: 'MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.',
-      home: { miniRows: 7, lineAfter: 6, lineLabel: 'Tournament line' },
       ladderLine: { after: 6, label: 'Tournament line' },
     },
   ],
@@ -148,7 +147,7 @@ export const MCAL: LeagueConfig = {
     { id: 'play-in', date: '2026-10-23', label: 'MCAL play-in (only if needed)' },
     { id: 'quarterfinals', date: '2026-10-26', label: 'MCAL quarterfinals' },
     { id: 'semifinals', date: '2026-10-28', label: 'MCAL semifinals' },
-    { id: 'final', date: '2026-10-30', label: 'MCAL final at Tamalpais' },
+    { id: 'final', date: '2026-10-30', label: 'MCAL final at Redwood' },
   ],
   // Approved changes are posted here, not in the schedule PDF (DOSSIER-NCS). Hash of the 2026-10-02 cell text:
   // "Girls Field Hockey: Oct 12: Marin Catholic vs Lick Wilmerding moved to Oct 15 (Varsity at 4:30pm and JV at 5:15pm)

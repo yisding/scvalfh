@@ -496,7 +496,7 @@ round, or is the champion or runner-up (`tournamentOutcome`, src/domain/postseas
 page lead with the next round's matchups or the champion, and after the final the title rule is applied in words
 (the seed-1 points leader is the regular-season MCAL Champion; a different tournament winner also receives a
 pennant). A level final MaxPreps does not flag W for one side decides nothing: the tournament stays in progress and
-no champion is named until a winner is recorded. The final reads "3 Redwood at 1 Tamalpais", the game page's words:
+no champion is named until a winner is recorded. The final reads "1 Tamalpais at 3 Redwood", the game page's words:
 the connector is "at" when the fixed site's own team is a finalist (2026-10-29).
 Games dated **Oct 23 or later** between MCAL teams are tournament play
 and never count in the league table, unless a maintainer lists a rescheduled league game as an
@@ -653,8 +653,8 @@ three league games each. From 2026-10-06 to 2026-11-14 the site counted every ga
 which gave Edison ten games (first on 27 points) and Huntington Beach, unbeaten and the winner of their one
 meeting, seven (second on 21). With one game a pair every team has seven: Huntington Beach 7-0, Edison 6-1,
 Newport Harbor 5-2, Great Oak 4-3, Temecula Valley 3-4, Fountain Valley 2-5, Marina 1-6, Chaparral 0-7.
-`gamesPerTeam` stays null, since no schedule is published and a set count means a double round robin, so the
-site prints games played without "of N". MaxPreps also flags Great Oak's Aug 27 home win over Bonita; Bonita
+`gamesPerTeam` stays null, since no schedule is published, so the site prints games played without
+"of N". MaxPreps also flags Great Oak's Aug 27 home win over Bonita; Bonita
 is an independent here, so it counts for neither table [V].
 
 **Points and order.** No league document awards points or orders the table, so the order is this site's
@@ -931,7 +931,7 @@ it was published.
 | Multi-team ties | partition, restart | one place at a time | partition, restart | one place at a time | — |
 | League evidence | MaxPreps league flag + PDF grid | official schedule | official schedule | official schedule | MaxPreps league flag |
 | Last resort | coin flip | coin flip | CCS points, coin flip or blind draw | draw number; 6th place by play-in | teams share a place |
-| Postseason | CCS: 7 berths (top 3 per division + the #4 v #4 play-in, Fri Oct 30; crossovers #1-#3, Oct 29–30, for CCS seeding, not qualification); CCS QF Nov 7, SF Nov 11, F Nov 14 | CCS: 4 berths (Mt. Hamilton 1-3 + the play-in at the Santa Teresa champion, Sat Oct 31) | CCS: 2 berths (top 2) | MCAL tournament: top 6, byes 1-2; final Fri Oct 30, 4 PM at Tamalpais; results read as posted | Super Regional: top 6, Oct 30-31; games listed Sat Oct 31 at Pleasant Valley, Chico (NFHS Network); no pairings published; results listed by day |
+| Postseason | CCS: 7 berths (top 3 per division + the #4 v #4 play-in, Fri Oct 30; crossovers #1-#3, Oct 29–30, for CCS seeding, not qualification); CCS QF Nov 7, SF Nov 11, F Nov 14 | CCS: 4 berths (Mt. Hamilton 1-3 + the play-in at the Santa Teresa champion, Sat Oct 31) | CCS: 2 berths (top 2) | MCAL tournament: top 6, byes 1-2; final Fri Oct 30, 4 PM at Redwood; results read as posted | Super Regional: top 6, Oct 30-31; games listed Sat Oct 31 at Pleasant Valley, Chico (NFHS Network); no pairings published; results listed by day |
 | MaxPreps' table is trusted for | everything | everything (Santa Teresa: records only) | league record only | records and goals only | records and goals only |
 
 | | Sunset | City | North County | Metro | Independents |
@@ -1020,7 +1020,7 @@ students $5, pre-sale on GoFan, from the league's play-off sheet). Once it is un
 results: who is in the final, who lost where (a team "lost", never "was eliminated"), and the champion, with the
 regular-season points leader named MCAL Champion and a different tournament winner also receiving a pennant; a
 level final with no W flag names no champion. The bracket marks each decided game's winner and reads the final
-"3 Redwood at 1 Tamalpais", as the game page does, because the final's site is a finalist's field. The North Coast Section holds no field hockey
+"1 Tamalpais at 3 Redwood", as the game page does, because the final's site is a finalist's field. The North Coast Section holds no field hockey
 championship, so this is not a section playoff and no MCAL page describes CCS berths. With an
 incomplete schedule MCAL's General Rules rank by winning percentage instead of points; the
 standings page notes that.

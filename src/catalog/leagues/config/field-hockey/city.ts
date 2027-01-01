@@ -34,7 +34,6 @@ export const CITY: LeagueConfig = {
       official: sdsOfficial(),
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'informational',
       knownCause: 'MaxPreps counts Mission Bay’s five games against City Eastern teams as league games; the alignment puts Mission Bay in City Western, so they count in neither table here.',
-      home: { miniRows: 6, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
     {
@@ -52,7 +51,6 @@ export const CITY: LeagueConfig = {
       },
       reportedTrust: 'informational',
       knownCause: 'MaxPreps’ table leaves out Patrick Henry and lists Madison, which has no varsity game; MaxPreps marks none of Patrick Henry’s league games as league games. MaxPreps also counts the City Eastern teams’ games against Mission Bay as league games; the alignment puts Mission Bay in City Western, so they count in neither table here.',
-      home: { miniRows: 6, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
   ],

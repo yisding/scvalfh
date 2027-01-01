@@ -35,7 +35,6 @@ export const METRO: LeagueConfig = {
       official: sdsOfficial(),
       maxprepsTeamCount: 5, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'informational',
       knownCause: 'MaxPreps files these five teams under ‘Metro- South Bay’. On Oct 5 MaxPreps listed Bonita Vista and Helix meeting once (Oct 23), so unless a second meeting is added each ends a game short of the eight.',
-      home: { miniRows: 5, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
     {
@@ -54,7 +53,6 @@ export const METRO: LeagueConfig = {
       },
       reportedTrust: 'informational',
       knownCause: 'MaxPreps files El Capitan and Granite Hills under ‘Grossmont’ with Santana, which has no varsity game, and lists no league for Hilltop or Southwest.',
-      home: { miniRows: 4, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
   ],

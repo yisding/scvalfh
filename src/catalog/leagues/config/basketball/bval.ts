@@ -63,7 +63,6 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
         revisedOn: '10/12/26',
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -82,7 +81,6 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
       maxprepsExtraRows: { 'fa72c6cc-34dc-4bb4-a184-9c4efaa643d3': 'Gilroy, an Almaden Valley team in BVAL’s alignment (MaxPreps’ “Santa Teresa - South”, read 2026-12-24)' },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ table for this division also lists Gilroy, which plays in Almaden Valley, so its league records here can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -99,7 +97,6 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
       },
       maxprepsTeamCount: 5, maxprepsMissing: ['gilroy'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: `MaxPreps has no Almaden Valley table: its “Santa Teresa - North” holds five of the division’s six teams and lists Gilroy in another division, so its league records here can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -115,7 +112,6 @@ export const BVAL_BASKETBALL_LEAGUE: LeagueConfig = {
         revisedOn: '11/16/26',
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

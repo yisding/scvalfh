@@ -49,7 +49,7 @@ export function assertLeagues(): void {
     for (const d of l.divisions) {
       assertGamesAndDates(l, d);
       assertOfficialSource(l, d);
-      assertHomeTable(l, d);
+      assertLadderLine(l, d);
       assertMaxprepsTable(d);
       if (l.independents) assertIndependents(l, d);
       assertMaxprepsRows(d);
@@ -291,7 +291,7 @@ function assertNoPostseason(l: LeagueConfig, ps: Postseason<'no-postseason'>): v
   if (!ps.sourceUrl.startsWith('https://')) fail(`${l.id}: postseason sourceUrl must start with https://`);
   if (l.rules.postseasonFrom !== null) fail(`${l.id}: a no-postseason league has no postseasonFrom`);
   for (const d of l.divisions) {
-    if (d.ladderLine !== null || d.home.lineAfter !== null) fail(`${d.id}: a no-postseason league draws no ladder or home line`);
+    if (d.ladderLine !== null) fail(`${d.id}: a no-postseason league draws no ladder line`);
   }
 }
 
@@ -465,12 +465,17 @@ function assertInSeason(l: LeagueConfig, date: string, what: string): void {
 /** 9. The games per team follow from the size of the division, and league play ends before the postseason starts. */
 function assertGamesAndDates(l: LeagueConfig, d: DivisionConfig): void {
   const { rules } = l;
-  // A double round robin, or (null) no fixed schedule at all: only where MaxPreps' flag alone says what counts.
+  // A round robin, one where only some pairs meet twice (`meetings` null), or (null) no fixed schedule at all: only where
+  // no schedule is read.
   if (d.gamesPerTeam === null) {
     if (!((rules.classification === 'contest-type' || rules.classification === 'membership') && d.official.mode === 'none')) {
       fail(`${d.id}: gamesPerTeam null needs classification 'contest-type' or 'membership' and official mode 'none'`);
     }
-  } else if (d.gamesPerTeam !== (d.expectedTeams - 1) * (d.meetings ?? 2)) fail(`${d.id}: gamesPerTeam ${d.gamesPerTeam}`);
+  } else {
+    const once = d.expectedTeams - 1;
+    const fits = d.meetings === null ? d.gamesPerTeam > once && d.gamesPerTeam < once * 2 : d.gamesPerTeam === once * (d.meetings ?? 2);
+    if (!fits) fail(`${d.id}: gamesPerTeam ${d.gamesPerTeam}`);
+  }
   if (d.leaguePlay.first > d.leaguePlay.last) fail(`${d.id}: leaguePlay first after last`);
   if (rules.postseasonFrom !== null && !(d.leaguePlay.last < rules.postseasonFrom)) {
     fail(`${d.id}: leaguePlay.last is not before postseasonFrom`);
@@ -498,15 +503,8 @@ function assertOfficialSource({ rules }: LeagueConfig, d: DivisionConfig): void 
   }
 }
 
-/** 12. The home page's mini table and the ladder line fit the division. */
-function assertHomeTable({ postseason: ps }: LeagueConfig, d: DivisionConfig): void {
-  if (d.home.miniRows > d.expectedTeams) fail(`${d.id}: home.miniRows > expectedTeams`);
-  if (d.home.lineAfter !== null && !(d.home.lineAfter < d.home.miniRows)) {
-    fail(`${d.id}: home.lineAfter must be < home.miniRows`);
-  }
-  if ((d.home.lineAfter === null) !== (d.home.lineLabel === null)) {
-    fail(`${d.id}: home.lineAfter and home.lineLabel must both be set or both be null`);
-  }
+/** 12. The ladder line fits the division. */
+function assertLadderLine({ postseason: ps }: LeagueConfig, d: DivisionConfig): void {
   if (d.ladderLine === null) {
     if (!((ps.kind === 'unbracketed-tournament' && unbracketedQualifiersOf(ps, d.id) >= d.expectedTeams) || ps.kind === 'no-postseason')) {
       fail(`${d.id}: ladderLine may be null only for an unbracketed tournament whose qualifiers >= expectedTeams, or a league with no postseason`);
@@ -542,7 +540,6 @@ function assertIndependents({ rules, postseason: ps, standaloneName }: LeagueCon
   if (d.reportedTrust !== 'informational') fail(`${d.id}: a group of independents needs reportedTrust 'informational'`);
   if (d.knownCause !== null) fail(`${d.id}: a group of independents needs knownCause null`);
   if (d.ladderLine !== null) fail(`${d.id}: a group of independents needs ladderLine null`);
-  if (d.home.lineAfter !== null || d.home.lineLabel !== null) fail(`${d.id}: a group of independents needs no home line`);
   if (!standaloneName) fail(`${d.id}: a group of independents needs a standaloneName (its short name alone names no group)`);
 }
 

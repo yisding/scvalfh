@@ -464,10 +464,8 @@ describe('leagues: assertLeagues invariants', () => {
     }, /record-vs-lower-placed/);
   });
 
-  it('12. home mini tables and ladder lines fit the division', () => {
+  it('12. ladder lines fit the division', () => {
     for (const d of ALL_DIVISIONS) {
-      expect(d.home.miniRows).toBeLessThanOrEqual(d.expectedTeams);
-      if (d.home.lineAfter !== null) expect(d.home.lineAfter).toBeLessThan(d.home.miniRows);
       if (d.ladderLine !== null) expect(d.ladderLine.after).toBeLessThan(d.expectedTeams);
       else {
         const ps = leagueOfDivision(d.id).postseason;
@@ -488,12 +486,7 @@ describe('leagues: assertLeagues invariants', () => {
       const d = getDivision('sunset') as { ladderLine: { after: number; label: string } | null };
       d.ladderLine = { after: 1, label: 'Line' };
       return () => { d.ladderLine = null; };
-    }, /sunset: a no-postseason league draws no ladder or home line/);
-    expectViolation(() => {
-      const h = getDivision('santa-teresa').home as { miniRows: number };
-      h.miniRows = 7;
-      return () => { h.miniRows = 3; };
-    }, /miniRows/);
+    }, /sunset: a no-postseason league draws no ladder line/);
   });
 });
 

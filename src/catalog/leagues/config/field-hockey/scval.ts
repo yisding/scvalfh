@@ -32,7 +32,6 @@ export const SCVAL: LeagueConfig = {
         scheduleUrl: 'https://scval.com/fallSports/26-27%20SCVAL%20FH%20DA%20Final.pdf',
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: null, lineLabel: null },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -46,7 +45,6 @@ export const SCVAL: LeagueConfig = {
         scheduleUrl: 'https://scval.com/fallSports/26-27%20SCVAL%20FH%20EC%20Final.pdf',
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: null, lineLabel: null },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
   ],

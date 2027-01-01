@@ -51,7 +51,6 @@ export const WCAL_SOCCER_LEAGUE: LeagueConfig = {
         note: 'The WCAL publishes a composite girls soccer schedule on wcalsports.org and says its schedules are constantly changing, so this site does not copy it. A league game here is a game between two WCAL teams from January 6 to February 17, 2027, the dates of the schedule’s double round robin.',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 4, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
   ],

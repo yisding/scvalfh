@@ -29,7 +29,7 @@ function renderedStrings(l: LeagueConfig): string[] {
     l.name, l.shortName, l.cities, l.alignmentSource, ...l.links.map((x) => x.label), l.membershipNote ?? '',
   ];
   for (const d of l.divisions) {
-    out.push(d.label, ...d.searchAliases, d.knownCause ?? '', d.home.lineLabel ?? '', d.ladderLine?.label ?? '');
+    out.push(d.label, ...d.searchAliases, d.knownCause ?? '', d.ladderLine?.label ?? '');
     if (d.official.mode === 'none') out.push(d.official.note);
   }
   const r = l.rules;
