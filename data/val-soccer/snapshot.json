@@ -18,7 +18,7 @@
   },
   "crossCheck": [],
   "dropped": [],
-  "fetchedAt": "2026-12-31T15:33:32.895Z",
+  "fetchedAt": "2027-01-01T06:39:28.871Z",
   "games": [
     {
       "away": {
@@ -58,7 +58,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-15T02:19:05.526Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -125,7 +125,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T07:40:20.053Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -192,7 +192,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T02:29:51.752Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -259,7 +259,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T07:40:20.053Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -326,7 +326,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T17:26:30.742Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -393,7 +393,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-21T22:51:36.988Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -460,7 +460,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-19T12:36:33.144Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -527,7 +527,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-19T12:36:33.144Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -594,7 +594,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-19T12:36:33.144Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -660,8 +660,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "contentChangedAt": "2026-12-18T13:06:19.711Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "contentChangedAt": "2027-01-01T06:39:28.871Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -686,7 +686,7 @@
           "region": "CA",
           "street": "1701 Rock Street"
         },
-        "name": "Critt.. Field",
+        "name": "Crittenden Field",
         "text": null
       }
     },
@@ -728,7 +728,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-18T13:06:19.711Z",
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -794,7 +794,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -855,7 +855,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -916,7 +916,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -977,7 +977,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1038,7 +1038,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1099,7 +1099,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "contentChangedAt": "2027-01-01T06:39:28.871Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1119,7 +1120,7 @@
           "region": "CA",
           "street": "1701 Rock Street"
         },
-        "name": "Critt.. Field",
+        "name": "Crittenden Field",
         "text": null
       }
     },
@@ -1160,7 +1161,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1221,7 +1222,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1282,7 +1283,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1343,7 +1344,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1404,7 +1405,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "contentChangedAt": "2027-01-01T06:39:28.871Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1424,7 +1426,7 @@
           "region": "CA",
           "street": "1701 Rock Street"
         },
-        "name": "Critt.. Field",
+        "name": "Crittenden Field",
         "text": null
       }
     },
@@ -1465,7 +1467,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1526,7 +1528,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1587,7 +1589,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1648,7 +1650,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1709,7 +1711,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1770,7 +1772,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1831,7 +1833,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1892,7 +1894,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1953,7 +1955,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2014,7 +2016,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2075,7 +2077,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2136,7 +2138,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2197,7 +2199,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2258,7 +2260,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2319,7 +2321,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2380,7 +2382,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2441,7 +2443,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2502,7 +2504,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2563,7 +2565,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2624,7 +2626,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2685,7 +2687,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2746,7 +2748,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2807,7 +2809,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "contentChangedAt": "2027-01-01T06:39:28.871Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2827,7 +2830,7 @@
           "region": "CA",
           "street": "1701 Rock Street"
         },
-        "name": "Critt.. Field",
+        "name": "Crittenden Field",
         "text": null
       }
     },
@@ -2868,7 +2871,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2929,7 +2932,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2990,7 +2993,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3051,7 +3054,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3112,7 +3115,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3173,7 +3176,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3234,7 +3237,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3295,7 +3298,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "contentChangedAt": "2027-01-01T06:39:28.871Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3315,7 +3319,7 @@
           "region": "CA",
           "street": "1701 Rock Street"
         },
-        "name": "Critt.. Field",
+        "name": "Crittenden Field",
         "text": null
       }
     },
@@ -3356,7 +3360,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3417,7 +3421,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-31T15:33:32.895Z",
+        "fetchedAt": "2027-01-01T06:39:28.871Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3458,7 +3462,7 @@
           "reportedTable": "skipped"
         }
       ],
-      "lastFreshAt": "2026-12-31T15:33:32.895Z",
+      "lastFreshAt": "2027-01-01T06:39:28.871Z",
       "leagueId": "val",
       "reasons": [],
       "state": "fresh",
@@ -3516,7 +3520,7 @@
   },
   "sources": [
     {
-      "fetchedAt": "2026-12-31T15:33:32.895Z",
+      "fetchedAt": "2027-01-01T06:39:28.871Z",
       "httpStatus": 200,
       "id": "teamsideline",
       "kind": "league-schedule",
@@ -3694,7 +3698,7 @@
       "slug": "blach",
       "teamId": "val-blach",
       "tiebreak": {
-        "note": "Tied on 4 points with Graham, Kennedy and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 4 points with Graham and Kennedy, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -3782,7 +3786,7 @@
       "slug": "graham",
       "teamId": "val-graham",
       "tiebreak": {
-        "note": "Tied on 4 points with Blach, Kennedy and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 4 points with Blach and Kennedy, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -3870,7 +3874,7 @@
       "slug": "kennedy",
       "teamId": "val-kennedy",
       "tiebreak": {
-        "note": "Tied on 4 points with Blach, Graham and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 4 points with Blach and Graham, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -3958,7 +3962,7 @@
       "slug": "columbia",
       "teamId": "val-columbia",
       "tiebreak": {
-        "note": "Tied on 3 points with Lawson, Miller, Sunnyvale and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 3 points with Lawson, Miller and Sunnyvale, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -4049,7 +4053,7 @@
       "slug": "lawson",
       "teamId": "val-lawson",
       "tiebreak": {
-        "note": "Tied on 3 points with Columbia, Miller, Sunnyvale and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 3 points with Columbia, Miller and Sunnyvale, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -4138,7 +4142,7 @@
       "slug": "miller",
       "teamId": "val-miller",
       "tiebreak": {
-        "note": "Tied on 3 points with Columbia, Lawson, Sunnyvale and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 3 points with Columbia, Lawson and Sunnyvale, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
@@ -4227,7 +4231,7 @@
       "slug": "sunnyvale-ms",
       "teamId": "val-sunnyvale-ms",
       "tiebreak": {
-        "note": "Tied on 3 points with Columbia, Lawson, Miller and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 3 points with Columbia, Lawson and Miller, and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
