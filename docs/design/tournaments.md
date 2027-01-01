@@ -677,7 +677,7 @@ name by name against the captures in `data/field-hockey/ranking-results/`. So `s
 reads the crossovers that way, for an event with `qualifying` (src/domain/tournaments/live-events.ts; the NITQ alone):
 
 - a side of a 1st v 1st crossover is in as soon as it plays (named, or alone at 1st of a finished pool);
-- a 2nd v 3rd crossover's winner is in and its loser out; a level one went to a shoot-out TourneyMachine does not post,
+- a 2nd v 3rd crossover's winner is in and its loser out; one left level went to a shoot-out whose winner is not posted,
   so both stay open;
 - a side of a 4th v 4th crossover is out; and once a division's 12 places are taken, so is every team left (U-19's one
   pool of four has no 4th v 4th crossover).
@@ -715,7 +715,10 @@ gone on to the NIT so far", across sites. So:
   results and schedule; "Qualified for the NIT", per age group (with the NIT's own dates) per site, every team that has
   gone on, linked to its team page at its site, the site marked "Official" once USA Field Hockey lists it; the
   California teams under the site they played; all fourteen sites in date order, those with no posted schedule
-  unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
+  unlinked; About. What has started and finished is the files' game statuses, never the clock (§35). Since 2026-12-31 a
+  past last day also ends a site or any live event, judged by the day the data was read (`isOver`,
+  src/domain/tournaments/event-slots.ts): "Final results · 1 game with no score posted", nothing next, and a site that
+  never posted a schedule says "No schedule was posted".
 - **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/` (gone): hub, schedule, divisions,
   clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `src/domain/tournaments/event-keys.ts`). Its facts are the
   NITQ's with its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`,
@@ -726,12 +729,15 @@ gone on to the NIT so far", across sites. So:
   redirect permanently to Brighton's (`nitqLegacyRedirects`, src/domain/tournaments/redirects.ts).
 
 **Data.** `data/field-hockey/nitq.json` is now `{ sites: { <slug>: FestivalFile } }` (`NitqSeasonFileSchema`,
-`src/domain/tournaments/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
+`src/domain/tournaments/nitq-schema.ts`: each key a registry site, its days and age groups the registry's, every division
+indoor, every crossover between two pool places, no tournament twice).
 `scripts/refresh/fetch-nitq.ts` (`pnpm fetch-nitq`) reads each site playing within a fortnight of today: a site new to the file
-is found in TourneyMachine's search (customer USA Field Hockey, the site's first day and town), then read from its
+is found in TourneyMachine's search (customer USA Field Hockey, the site's first day and one of its towns), then read from its
 HTML pages as §49.1, the venue named by the registry or else by the tournament's title ("2026 Ithaca College NITQ").
-A site that cannot be read keeps its committed entry and fails the run after the rest are written. `fetch-festival`
-refuses `--event nitq`. Team slugs are made unique across the season at load (a later site's colliding slug takes
+A site that cannot be read, or that the schema refuses, keeps its committed entry and fails the run after the rest are
+written. `fetch-festival` refuses `--event nitq`. A game's `settledBy` is its scorer's note of a shoot-out or a forfeit, which the pages print beside
+the score in the archive's words ("Won on a shoot-out", "Forfeit"). A team TourneyMachine renames keeps its slug, so its
+page's address and its followers hold; five renamed before 2026-12-31 redirect (`renamedTeamRedirects`). Team slugs are made unique across the season at load (a later site's colliding slug takes
 `-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file (since 2026-12-20 the
 `nitq` event of `data/field-hockey/national-clubs.json`, §56).
 
@@ -742,7 +748,8 @@ by that tournament and to teams by their words (`nitqNameWords`: lower case, no 
 a name no team has is read as a misspelling when exactly one team the list has not otherwise named is one letter
 from it (Ithaca's U-19 list of 2026-12-21 printed "Sure Orange" for Surge Orange; never a digit); when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
 `src/site/features/tournaments/event/qualify-view.ts`) and the marks say "Official". `tests/site/features/tournaments/nitq-qualify.test.ts` holds the rule to
-every list committed, so a site played to another format shows in the refresh's copy check.
+every list committed, so a site played to another format shows in the refresh's copy check. A list from a site with no
+results here (one that posts sheets) is on the season page under its own heading, its names as printed, and in the count.
 
 **Following.** One list for the season (`scvalfh.nitqTeams`, `<html data-nitq-follow>`). Each site's layout ships its
 own teams' marks; the season hub ships marks for the teams it names. A site hub's "Your teams" empty state is hidden
@@ -872,7 +879,7 @@ Next Level is the Maryland club and is not carried: USA Field Hockey lists "Next
 ### 54.5 Refresh
 
 `.github/workflows/update-data-winterescape.yml`, §49.5's job with `--event winterescape`, the event's tests
-(`tests/data/winterescape-file.test.ts`) and copy check (`tests/site/features/tournaments/winterescape-pages.test.ts`), window Jan 15–17 Eastern.
+(`tests/data/winterescape-file.test.ts`) and copy check (`tests/site/features/tournaments/winterescape-copy.test.ts`), window Jan 15–17 Eastern.
 Games start on the hour and are scheduled as 55 minutes, so the derived runs are every 10 minutes (:07 to :57) from
 the first slot's end until about an hour after the day's last, with one catch-up a day. The earliest run is 14:07
 UTC, so UTC hour 13 (the NCVA refresh's) is untouched and `cronClearHoursUtc` is empty. Five page reads a refresh,
@@ -950,7 +957,7 @@ app/tournaments/[series]/[edition]/layout.tsx            the edition's layout, w
 app/tournaments/[series]/[edition]/page.tsx              the hub: an event's, the season's or an announced event's
 app/tournaments/[series]/[edition]/schedule/page.tsx
 app/tournaments/[series]/[edition]/clubs/page.tsx
-app/tournaments/[series]/[edition]/clubs/[club]/page.tsx
+app/tournaments/[series]/[edition]/clubs/[club]/page.tsx (gone; see §74.1)
 app/tournaments/[series]/[edition]/teams/[team]/page.tsx
 app/tournaments/[series]/[edition]/[division]/page.tsx
 ```
@@ -1081,7 +1088,7 @@ they are. An "On this page" row links each section and the club calendar. The Mo
 
 §57.4 is simpler now. A live or announced edition finds last year's results through its own series
 (`lastArchiveEdition` in `src/store/tournaments/tournaments.ts`: the newest archived edition of the series), so every NITQ
-site's hub links its 2026 qualifier too. The archive's "This year's event page" link still resolves `next.href`
+site's hub links its 2026 qualifier too, and one that had none that season its last one, as "The last results here". The archive's "This year's event page" link still resolves `next.href`
 through `editionOfShortPath`, as §57.4 says.
 
 ### 58.5 The redirects
@@ -1375,7 +1382,8 @@ page says only what its source states.
   result not posted", the one phrase for it at every live event (`SHOOTOUT_WORDS`,
   `src/site/features/tournaments/event/model/sides.ts`).
 - **A team's page has no section on where its place could send it once that is settled**: its games say where it went.
-- **"This weekend"** is a weekend with a site whose schedule is posted, through its last day.
+- **"This weekend"** is a weekend with a site whose schedule is posted, through its last day. "Next" is the one after the
+  last weekend begun, which a weekend is once its first day is past, posted or not.
 
 ### 74.5 One rule for a record
 

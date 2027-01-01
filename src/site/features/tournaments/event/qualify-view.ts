@@ -20,8 +20,8 @@ import { poolWinnerGames, secondsGames, wonCrossover, type CrossoverResultModel 
  *
  * - a side of a 1st v 1st crossover has qualified as soon as it plays (TourneyMachine named it, or its finished pool
  *   put it alone at 1st): the crossover's result changes nothing;
- * - a 2nd v 3rd crossover's winner has qualified and its loser has not; one level at the end went to a shoot-out
- *   TourneyMachine does not post, so both stay undecided;
+ * - a 2nd v 3rd crossover's winner has qualified and its loser has not; one left level went to a shoot-out
+ *   whose winner is not posted, so both stay undecided;
  * - a side of a 4th v 4th crossover has not qualified;
  * - every other team is still to be decided until the division's 12 places are taken, and then has not qualified.
  *
@@ -41,6 +41,9 @@ import { poolWinnerGames, secondsGames, wonCrossover, type CrossoverResultModel 
 const OPEN: QualifyModel = { state: 'open', official: false, how: null };
 
 const UNPOSTED: QualifyModel = { ...OPEN, how: 'How many teams go on from this site is not posted' };
+
+/** After a crossover's score: 'Won the 2nd v 3rd crossover, 2–1 v FDL U19 White on a shoot-out'. */
+const SETTLED_BY = { 'shoot-out': ' on a shoot-out', forfeit: ' by forfeit' } as const;
 
 const memo = new WeakMap<EventModel, ReadonlyMap<string, QualifyModel>>();
 
@@ -166,7 +169,7 @@ export function resultStates(m: EventModel): Map<string, QualifyModel> {
           const result = sides[i].result;
           if (game.status !== 'final' || isShootoutTie(m, game) || !result) continue;
           // 'Won the 2nd v 3rd crossover, 4–1 v FDL U19 White': the places in the game's own order, as its row prints them.
-          const words = `the ${ordinal(places[0]!)} v ${ordinal(places[1]!)} crossover, ${game.score![i]}${EN_DASH}${game.score![1 - i]} v ${sides[1 - i].name}`;
+          const words = `the ${ordinal(places[0]!)} v ${ordinal(places[1]!)} crossover, ${game.score![i]}${EN_DASH}${game.score![1 - i]} v ${sides[1 - i].name}${game.settledBy ? SETTLED_BY[game.settledBy] : ''}`;
           out.set(id, result === 'won' ? { state: 'qualified', official: false, how: `Won ${words}` } : { state: 'out', official: false, how: `Lost ${words}` });
         }
       }

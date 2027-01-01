@@ -1,7 +1,8 @@
 /**
  * The two sides of a game: who plays, who holds the place now, or the slot alone, by how far the source pool has got. A
  * placement game level at the end is "Shoot-out, result not posted" with no winner where the event's rules send it to one (regs
- * D.4): the feed has no shoot-out field. Held by tests/site/features/tournaments/event-model.test.ts.
+ * D.4): the feed has no shoot-out field. An event read from TourneyMachine's pages may say how a game was settled
+ * (`settledBy`). Held by tests/site/features/tournaments/event-model.test.ts.
  */
 import { ordinal } from '../../../../../core/words';
 import type { FestivalGame } from '../../../../../domain/tournaments/event-file-schema';
@@ -87,22 +88,33 @@ export function sidesOf(m: EventModel, game: FestivalGame): [SideModel, SideMode
 }
 
 /**
- * A placement game level at the end goes to a shoot-out (regs D.4), which the feed does not report: only at an event
- * whose rules say so (`placementTie`). The Winter Escape's packet says nothing of a level placement game, so its row
- * shows the level score, no winner, and no word of how it is settled.
+ * A game level at the end whose shoot-out's winner is not posted: one whose scorer noted the shoot-out alone, or a
+ * placement game at an event whose rules send it to one (`placementTie`, regs D.4).
+ * The Winter Escape's packet says nothing of a level placement game, so its row shows the level score, no winner, and no
+ * word of how it is settled.
  */
 export function isShootoutTie(m: EventModel, game: FestivalGame): boolean {
   return (
-    m.event.placementTie === 'shoot-out' &&
-    game.kind === 'placement' &&
     game.status === 'final' &&
     game.score !== null &&
-    game.score[0] === game.score[1]
+    game.score[0] === game.score[1] &&
+    (game.settledBy === 'shoot-out' || (m.event.placementTie === 'shoot-out' && game.kind === 'placement'))
   );
 }
 
-/** What a game after the pools that ended level says (regs D.4): TourneyMachine posts no shoot-out's result. */
+/** What a game that ended level and went to a shoot-out says. */
 export const SHOOTOUT_WORDS = 'Shoot-out, result not posted';
+
+/**
+ * What a game's line adds to its score, in the archive's words (archive/result-line.ts): how the game was settled, or that
+ * an event now over never posted it; null for any other.
+ */
+export function resultNote(m: EventModel, game: FestivalGame): string | null {
+  if (m.over && game.status === 'scheduled') return 'No score posted';
+  if (game.settledBy === 'forfeit') return 'Forfeit';
+  if (isShootoutTie(m, game)) return SHOOTOUT_WORDS;
+  return game.settledBy === 'shoot-out' ? 'Won on a shoot-out' : null;
+}
 
 /** The side is the team that plays: TourneyMachine named it, or a final pool table put it alone at the place. */
 export function sidePlays(side: SideModel): boolean {

@@ -8,7 +8,7 @@
  * search, USA Field Hockey's lists, and `pnpm fetch-nitq` end to end through its fetchImpl seam, written to temporary
  * files.
  */
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -27,7 +27,7 @@ import { parseTmBracketBoxes } from '../../../src/ingest/sources/tourneymachine/
 import { normalizeFestivalPages, tmPageDates } from '../../../src/ingest/sources/tourneymachine/pages-event';
 import { parseNitQualified } from '../../../src/ingest/sources/usafh-nit-qualified';
 import { main as fetchFestival } from '../../../scripts/refresh/fetch-festival';
-import { findSiteTournament, main, TM_SEARCH_URL, type TmSearchHit } from '../../../scripts/refresh/fetch-nitq';
+import { findSiteTournament, main, TM_SEARCH_URL, tournamentsOfNoSite, type TmSearchHit, type Unlisted } from '../../../scripts/refresh/fetch-nitq';
 import { REPO } from '../../support/helpers';
 
 /** Brighton, the site the fixtures are. */
@@ -121,6 +121,42 @@ describe('normalizeFestivalPages on the NITQ’s pages', () => {
   });
 });
 
+describe('a game its scorer noted as settled by a shoot-out or a forfeit', () => {
+  /** U16's P21 played 3-0, with `note` typed under it as TourneyMachine prints one. */
+  const noted = (note: string) => {
+    const [row] = /<tr class='schedule_row[^>]*>\s*<td>\s*P21\s[\s\S]*?<\/tr>/.exec(DIVISIONS[U16])!;
+    const played = row.replace(/(_1' class=''>)\s*/, '$13').replace(/(_2' class=''>)\s*/, '$10');
+    const under = `<tr><td><div class="tournamentResultsGameNote"><button type="button">&times;</button>${note}</div></td></tr>`;
+    const file = normalizeFestivalPages(input({ ...DIVISIONS, [U16]: DIVISIONS[U16].replace(row, played + under) }), options);
+    return FestivalFileSchema.parse(file).games.find((g) => g.divisionKey === 1 && g.number === 'P21')!;
+  };
+
+  it('keeps the note beside the printed score, and no other', () => {
+    expect(noted('Forfeit')).toMatchObject({ status: 'final', score: [3, 0], settledBy: 'forfeit' });
+    expect(noted('2-2 Regular Play. Shoot-Out Win')).toMatchObject({ settledBy: 'shoot-out' });
+    expect(noted('No. 99 twice')).not.toHaveProperty('settledBy');
+  });
+});
+
+describe('a team renamed since the committed file', () => {
+  const before = normalizeFestivalPages(input(), options);
+  const pages = { ...DIVISIONS, [U16]: DIVISIONS[U16].replaceAll('Pinnacle Indigo', 'Texas Pride Blue') };
+  const pinnacle = before.teams.find((t) => t.name === 'Pinnacle Indigo')!;
+  const teamIn = (f: FestivalFile, id: string) => f.teams.find((t) => t.id === id)!;
+
+  it('keeps its address under its new name', () => {
+    const after = normalizeFestivalPages(input(pages), { ...options, previous: before });
+    expect(teamIn(after, pinnacle.id)).toMatchObject({ name: 'Texas Pride Blue', slug: 'u16-pinnacle-indigo' });
+  });
+
+  it('keeps it from a new team of the old name', () => {
+    const others = { ...before, teams: before.teams.map((t) => (t.id === pinnacle.id ? { ...t, slug: 'u16-fhl-white' } : t)).filter((t) => t.name !== 'FHL White') };
+    const after = normalizeFestivalPages(input(), { ...options, previous: others });
+    expect(teamIn(after, pinnacle.id).slug).toBe('u16-fhl-white');
+    expect(after.teams.find((t) => t.name === 'FHL White')!.slug).toBe('u16-fhl-white-2');
+  });
+});
+
 describe('a crossover side once the staff fill it with a team', () => {
   const plain = normalizeFestivalPages(input(), options);
   const poolA = plain.divisions[0].pools[0];
@@ -178,11 +214,26 @@ describe('findSiteTournament', () => {
     expect(findSiteTournament(BRIGHTON, [hit({ customer: 'Someone Else' }), hit()])).toEqual({ id: EVENT.tournamentId, title: '2026 Legacy Center Sports Complex NITQ' });
   });
 
+  it('finds Meadowbrook’s in Ellicott City, where its complex is', () => {
+    const meadowbrook = { orderByDate: '20270102', cityStates: ['Ellicott City, MD'] };
+    expect(findSiteTournament(nitqSite('meadowbrook')!, [hit(meadowbrook)])).toMatchObject({ id: EVENT.tournamentId });
+    expect(findSiteTournament(nitqSite('fitchburg')!, [hit(meadowbrook)])).toBeNull();
+  });
+
   it('finds none on another day, in another town, with no link, or when two hits fit', () => {
     expect(findSiteTournament(BRIGHTON, [hit({ orderByDate: '20261220' })])).toBeNull();
     expect(findSiteTournament(BRIGHTON, [hit({ cityStates: ['Ithaca, NY'] })])).toBeNull();
     expect(findSiteTournament(BRIGHTON, [hit({ link: 'https://tourneymachine.com/' })])).toBeNull();
     expect(findSiteTournament(BRIGHTON, [hit(), hit({ link: `${hit().link}x` })])).toBeNull();
+  });
+});
+
+describe('tournamentsOfNoSite', () => {
+  it('lists USA Field Hockey’s that are no site’s: another town or day, or two that could be one site’s', () => {
+    const elsewhere = hit({ title: '2026 Novi NITQ', cityStates: ['Novi, MI'], link: 'https://tourneymachine.com/?IDTournament=h2' });
+    expect(tournamentsOfNoSite([hit(), hit({ customer: 'Someone Else' }), elsewhere])).toEqual(['2026 Novi NITQ · Novi, MI · 20261219 · https://tourneymachine.com/?IDTournament=h2']);
+    expect(tournamentsOfNoSite([hit(), hit({ link: `${hit().link}x` })])).toHaveLength(2);
+    expect(tournamentsOfNoSite([])).toEqual([]);
   });
 });
 
@@ -198,6 +249,12 @@ describe('parseNitQualified on USA Field Hockey’s page', () => {
     expect(lists[0]!.teams).toContain('Next Level (PA) Maize');
   });
 
+  it('leaves out of a heading what the link says to a screen reader', () => {
+    const spoken = page.replaceAll('<strong>Results</strong>', '<strong>Results</strong><span class="sr-only">, opens in a new tab</span>');
+    expect(spoken).not.toBe(page);
+    expect(parseNitQualified(spoken)).toEqual(parseNitQualified(page));
+  });
+
   it('unescapes each entity once: an escaped entity in a name comes out as written', () => {
     const page = `<h4 id="U_16_Girls_NIT_Qualified_Teams_">U-16</h4><table><thead><tr><th>A &amp; B | December 12</th></tr></thead><tbody><tr><td>Tom&amp;quot;s &amp; Co&#39;</td></tr></tbody></table>`;
     expect(parseNitQualified(page)).toEqual([{ age: 'U16', heading: 'A & B | December 12', tournamentId: null, teams: ['Tom&quot;s & Co’'] }]);
@@ -209,8 +266,8 @@ describe('parseNitQualified on USA Field Hockey’s page', () => {
   });
 });
 
-/** A fetch that serves the fixtures: the search, Brighton's version and pages, and USA Field Hockey's page. */
-function fixtureFetch(asked: string[], hits: TmSearchHit[] = [hit()]): typeof fetch {
+/** A fetch that serves the fixtures: the search, Brighton's version and pages (whatever the tournament), and USA Field Hockey's page. */
+function fixtureFetch(asked: string[], hits: TmSearchHit[] = [hit()], tournament: (url: string) => string = () => TOURNAMENT): typeof fetch {
   return (async (url: unknown) => {
     const u = String(url);
     asked.push(u);
@@ -220,21 +277,23 @@ function fixtureFetch(asked: string[], hits: TmSearchHit[] = [hit()]): typeof fe
     if (u.includes('LastUpdated')) return json(read('last-updated.json'));
     if (u === NITQ_SEASON.qualifiedUrl) return html(read('usafh-qualified.html'));
     const hex = /IDDivision=([^&]+)/.exec(u)?.[1];
-    return html(hex ? DIVISIONS[hex]! : TOURNAMENT);
+    return html(hex ? DIVISIONS[hex]! : tournament(u));
   }) as typeof fetch;
 }
 
 describe('pnpm fetch-nitq', () => {
-  async function run(argv: string[], setup?: (dir: string) => void) {
+  async function run(argv: string[], setup?: (dir: string) => void, hits?: TmSearchHit[], tournament?: (url: string) => string) {
     const dir = mkdtempSync(path.join(tmpdir(), 'nitq-fetch-'));
     const out = path.join(dir, 'nitq.json');
     const officialOut = path.join(dir, 'nitq-qualified.json');
+    const output = path.join(dir, 'output');
     setup?.(dir);
+    vi.stubEnv('GITHUB_OUTPUT', output);
     const asked: string[] = [];
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
-      const code = await main([...argv, '--out', out, '--official-out', officialOut, '--fetched-at', '2026-12-18T05:00:00Z'], fixtureFetch(asked));
+      const code = await main([...argv, '--out', out, '--official-out', officialOut, '--fetched-at', '2026-12-18T05:00:00Z'], fixtureFetch(asked, hits, tournament));
       const readOut = (p: string) => {
         try {
           return JSON.parse(readFileSync(p, 'utf8')) as unknown;
@@ -242,8 +301,11 @@ describe('pnpm fetch-nitq', () => {
           return null;
         }
       };
-      return { code, asked, season: readOut(out), official: readOut(officialOut), dir };
+      const unlisted = existsSync(output) ? (JSON.parse(readFileSync(output, 'utf8').replace(/^unlisted=/, '')) as Unlisted) : null;
+      const warned = log.mock.calls.map(([line]) => String(line)).filter((line) => line.startsWith('::warning::') && line.includes('not on TourneyMachine'));
+      return { code, asked, season: readOut(out), official: readOut(officialOut), dir, unlisted, warned };
     } finally {
+      vi.unstubAllEnvs();
       log.mockRestore();
       error.mockRestore();
       rmSync(dir, { recursive: true, force: true });
@@ -275,6 +337,27 @@ describe('pnpm fetch-nitq', () => {
     expect(code).toBe(0);
     expect(asked.filter((u) => u === TM_SEARCH_URL)).toHaveLength(1);
     expect(Object.keys(NitqSeasonFileSchema.parse(season).sites)).toEqual(['brighton']);
+  });
+
+  it('holds back a site whose days are not the host table’s, writes the others, and exits 1', async () => {
+    const ithaca = hit({ cityStates: ['Ithaca, NY'], link: 'https://tourneymachine.com/?IDTournament=hIthaca' });
+    const aDayLonger = (url: string) => (url.includes('hIthaca') ? TOURNAMENT.replace('Dec 19 - 20, 2026', 'Dec 19 - 21, 2026') : TOURNAMENT);
+    const { code, season } = await run(['--today', '2026-12-18'], undefined, [ithaca, hit()], aDayLonger);
+    expect(code).toBe(1);
+    expect(Object.keys(NitqSeasonFileSchema.parse(season).sites)).toEqual(['brighton']);
+    const both = await run(['--today', '2026-12-18'], undefined, [ithaca, hit()]);
+    expect(both.code).toBe(0);
+    expect(Object.keys(NitqSeasonFileSchema.parse(both.season).sites)).toEqual(['brighton', 'ithaca']);
+  });
+
+  it('warns of a site that is not listed from two days before it plays, and names it to the workflow once it does', async () => {
+    // Ithaca plays Dec 19 and 20, and has no hit in this search.
+    const early = await run(['--today', '2026-12-16']);
+    expect([early.warned, early.unlisted]).toEqual([[], { sites: [], others: [] }]);
+    const near = await run(['--today', '2026-12-17']);
+    expect([near.warned, near.unlisted?.sites]).toEqual([[expect.stringContaining('ithaca')], []]);
+    const playing = await run(['--today', '2026-12-19', '--playing']);
+    expect([playing.code, playing.warned, playing.unlisted?.sites]).toEqual([0, [expect.stringContaining('ithaca')], ['ithaca']]);
   });
 
   it('with --official, also reads USA Field Hockey’s lists into their own file', async () => {

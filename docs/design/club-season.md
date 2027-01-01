@@ -416,8 +416,8 @@ count."
   season's on the day pages and showed "Following" on its page (the second review of item 5b decided the season is part
   of the entry). Nothing had shipped, so a stored bare slug is not migrated: it is dropped where it is read, which
   throws nothing and leaves the page unmarked. /about's Privacy section counts four things in a build with neither the festival
-  nor the club league, five in volleyball's, six in field hockey's (`PrivacySection`; field hockey's text is
-  unchanged). §10.12 notes the key.
+  nor the club league, five in volleyball's, eight in field hockey's (`src/site/features/about/stored-things.ts`).
+  §10.12 notes the key.
 - **The festival's pattern, with a list of its own.** A head script in the root layout (only when `HAS_CLUB_LEAGUE`)
   stamps `<html data-club-follow="2025-26/slug …">` before first paint; generated CSS in `@layer base` keys every mark
   off that attribute, with every value quoted (`[data-club-follow~="2025-26/g16aaa1nc"] [data-club-card="2025-26/g16aaa1nc"]`:
@@ -660,6 +660,10 @@ UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and wa
   Vision 17 Gold, Absolute 17 Black, VVA 17-Wiechmann. In both, the places run 1 to the last with no gap or tie
   (tests/data/ncva-club-season-data.test.ts).
 
+- **Before the first league round** (2026-12-31). An age group that has league rounds gives no points until the first is
+  played, weeks after its qualifiers. Its lines are ordered the same way, and the note says that the points have not
+  started and which round they start with (`pointsFrom`); a team's line adds "(no league points yet)".
+
 ## 42. Launch: the NCVA league's refresh and the club season's scope text (2026-12-12)
 
 [Club volleyball on the volleyball build](club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06), item 8. The 2027 Power League (TM2Sign event 2585) in the
@@ -735,7 +739,8 @@ operator's page.
 - **The gate** (`scripts/refresh/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball Worker with ci's four
   checks, under ci's commands and env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
   `assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`), on exactly the tree to be committed,
-  and nothing more: it does not run the typecheck, the lint, smoke or axe, so it is not all that ci would have caught (the gate's build was `next build` until 2026-12-14). A failure or a timeout holds the file. After a rebase that moved the base, the push runs the same gate
+  and nothing more: it does not run the typecheck, the lint, smoke or axe, so it is not all that ci would have caught (the gate's build was `next build` until 2026-12-14). A failure or a timeout holds the file, but for
+  `assert:budgets`, which only warns: a size never holds the results back. After a rebase that moved the base, the push runs the same gate
   again, once a run (decided in the second review: at most one re-gate), after `pnpm install --frozen-lockfile` when the
   rebase changed `package.json` or `pnpm-lock.yaml` (a failed install holds like a failed gate); a failure, or a base
   that moves again after that gate, pushes nothing (`held`) but a withdrawal (below). One bound each, set once in the
@@ -1189,7 +1194,7 @@ and replaces [Players on club rosters alone are not people here](../people/regis
   aside in the file's `toMove`, with a warning, for a person to move what it holds (a commitment to
   `data/commitments.json`, the sources to the tie's in `clubs.json`) and delete: research is never dropped on its own,
   and the build never fails on it, which would hold back a refresh's rosters (the owner's rule of 2026-12-01 and
-  2026-12-14 that refreshes are never blocked; `scripts/refresh/refresh-player-registry.sh` commits the file with them).
+  2026-12-14 that refreshes are never blocked; `scripts/refresh/season/commit.ts` commits the file with them).
 - **What the pages read**: `data/volleyball/club-player-index.json`, written by `pnpm build-players`
   (`src/ingest/player-registry/club-player-index-build.ts`), read at build time by `src/store/clubs/club-player-index.ts` (never imported,
   nothing of it on the Worker): a roster's address and a name key → the person; per person with something to show,

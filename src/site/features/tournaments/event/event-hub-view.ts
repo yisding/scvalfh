@@ -74,9 +74,12 @@ export interface HubViewModel {
   venue: string;
   /** 'Nov 26–28, 2026'. */
   dates: string;
-  /** 'Day 2 of 3 · 143 of 295 games final' / 'Final results' / 'Starts Thu Nov 26, 8:00 AM ET'. */
+  /**
+   * 'Day 2 of 3 · 143 of 295 games final' / 'Final results' / 'Final results · 1 game with no score posted' /
+   * 'Starts Thu Nov 26, 8:00 AM ET'.
+   */
   status: string;
-  /** Every game is final. */
+  /** No game is to come (EventModel.over). */
   complete: boolean;
   resultsUrl: string;
   infoUrl: string;
@@ -105,7 +108,10 @@ export function eventHeading(m: Pick<EventModel, 'base' | 'event'>): string {
 export function statusLine(m: EventModel): { text: string; complete: boolean } {
   const { games, tournament } = m.file;
   const finals = finalsOf(games);
-  if (games.length > 0 && finals === games.length) return { text: 'Final results', complete: true };
+  if (m.over) {
+    const unposted = games.length - finals;
+    return { text: finals === 0 ? 'No scores posted' : ['Final results', unposted > 0 ? `${plural(unposted, 'game')} with no score posted` : null].filter(Boolean).join(' · '), complete: true };
+  }
   const started = games.filter((g) => g.status !== 'scheduled');
   if (started.length === 0) {
     const first = games[0];
@@ -202,7 +208,7 @@ export function buildHubView(m: EventModel, site: SiteClubLookup = siteClubInfo)
     cards: teams.map((t) => cardOf(m, t.id)),
     california: californiaGroups(m, site),
     latest: slotOf(latest),
-    next: slotOf(next),
+    next: m.over ? null : slotOf(next),
     divisions: divisionRows(m),
     teams: teams.length,
     games: games.length,

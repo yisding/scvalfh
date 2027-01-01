@@ -466,7 +466,7 @@ describe('one season with two events holding the same teams', () => {
     const keys = params.map((p) => `${p.slug}/${p.season}/${p.team}`);
     expect(new Set(keys).size).toBe(keys.length);
     // A coded team is in both events: one page, both events on it, each an h2 with its own h3 Standing and Matches.
-    const coded = list[0].file.teams.find((t) => t.clubSlug !== null && !t.byRow && view.teamPlayers(list[0], t).length > 0)!;
+    const coded = list[0].file.teams.find((t) => t.clubSlug !== null && !t.byRow && view.seasonPlayers([{ entry: list[0], team: t }]).length > 0)!;
     const html = await renderAsync(createElement(team.TeamSeasonPage, { slug: coded.clubSlug!, season: '2025-26', team: coded.slug }));
     const h2 = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]).trim());
     expect(h2).toEqual(expect.arrayContaining(['NCVA Girls Power League 2025-26', 'NCVA Girls Premier League 2025-26']));
@@ -475,7 +475,7 @@ describe('one season with two events holding the same teams', () => {
     for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
     // The players: the union over the events, each once (the two events cite the same rows, so the one event's list).
     const both = view.teamSeasonPlayers(coded.clubSlug!, '2025-26', coded.slug).map((p) => p.key);
-    expect(both).toEqual(view.teamPlayers(list[0], coded).map((p) => p.key));
+    expect(both).toEqual(view.seasonPlayers([{ entry: list[0], team: coded }]).map((p) => p.key));
     expect(new Set(both).size).toBe(both.length);
   }, 120_000);
 });

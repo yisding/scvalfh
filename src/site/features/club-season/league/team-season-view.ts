@@ -205,7 +205,7 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
           : [
               standing.place === null
                 ? 'No place given'
-                : `Place ${standing.place} of ${total}${ag.order.kind === 'last-finish' ? ', by finish in the last round played' : ''}`,
+                : `Place ${standing.place} of ${total}${ag.order.kind === 'last-finish' ? `, by finish in the last round played${ag.order.pointsFrom ? ' (no league points yet)' : ''}` : ''}`,
               standing.score !== null && (standing.score !== 0 || standing.rounds.some((x) => x.score !== null)) ? `${scoreWords(standing.score)} points` : null,
             ]
               .filter((x): x is string => x !== null)

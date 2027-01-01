@@ -11,9 +11,10 @@ import type { NcvaRound, NcvaStanding } from './ncva-event-schema';
 /**
  * How an age group's standings are ordered. `points`: the NCVA's order and places, by league points, as given.
  * `last-finish`: no line carries a league point, so by each team's finish in the last round it played, `round` being
- * the latest round any team finished in (null when no line has a finish).
+ * the latest round any team finished in (null when no line has a finish), and `pointsFrom` the round the points start
+ * with, in an age group that has still to play one (null in a Championship, which has none).
  */
-export type StandingsOrder = { kind: 'points' } | { kind: 'last-finish'; round: NcvaRound | null };
+export type StandingsOrder = { kind: 'points' } | { kind: 'last-finish'; round: NcvaRound | null; pointsFrom: NcvaRound | null };
 
 /** Whether any of an age group's standings lines carries a league point: a non-zero total, or a round's score. */
 export function standingsHavePoints(lines: readonly NcvaStanding[]): boolean {
@@ -57,5 +58,8 @@ export function orderStandings(lines: readonly NcvaStanding[], rounds: readonly 
     standings.push({ ...x.line, place });
   });
   const latest = Math.max(-Infinity, ...keyed.flatMap((x) => x.k.map((f) => f.order)));
-  return { standings, order: { kind: 'last-finish', round: rounds.find((r) => r.order === latest) ?? null } };
+  return {
+    standings,
+    order: { kind: 'last-finish', round: rounds.find((r) => r.order === latest) ?? null, pointsFrom: rounds.find((r) => r.standingsRound) ?? null },
+  };
 }

@@ -37,13 +37,16 @@ export const NitqSeasonFileSchema = z
         ctx.addIssue({ code: 'custom', path: ['sites', slug], message: `${slug} is not a site of src/domain/tournaments/nitq-season.ts` });
         continue;
       }
-      if (site.tournament.startDate !== known.startDate) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['sites', slug, 'tournament', 'startDate'],
-          message: `${slug} starts ${site.tournament.startDate}, not ${known.startDate} as the host table says`,
-        });
-      }
+      const wrong = (at: Array<string | number>, message: string) => ctx.addIssue({ code: 'custom', path: ['sites', slug, ...at], message: `${slug} ${message}` });
+      const { startDate, endDate } = site.tournament;
+      const ages = [...new Set(site.divisions.map((d) => d.short.slice(0, 3)))].sort();
+      if (startDate !== known.startDate) wrong(['tournament', 'startDate'], `starts ${startDate}, not ${known.startDate} as the host table says`);
+      if (endDate !== known.endDate) wrong(['tournament', 'endDate'], `ends ${endDate}, not ${known.endDate} as the host table says`);
+      if (ages.join() !== [...known.ages].sort().join()) wrong(['divisions'], `hosts ${ages.join(' and ')}, not ${known.ages.join(' and ')} as the host table says`);
+      if (site.divisions.some((d) => d.format !== 'Indoor')) wrong(['divisions'], 'has a division that is not played indoors');
+      site.games.forEach((g, i) => {
+        if (g.kind === 'placement' && g.sides.some((s) => s.source === null)) wrong(['games', i], `${g.number} is not between two pool places, which say who qualifies`);
+      });
       const other = ids.get(site.tournament.id);
       if (other) ctx.addIssue({ code: 'custom', path: ['sites', slug], message: `${slug} and ${other} are the same tournament` });
       ids.set(site.tournament.id, slug);

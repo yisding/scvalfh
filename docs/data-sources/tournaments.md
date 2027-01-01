@@ -87,7 +87,8 @@ What the feed holds, and how `normalizeFestival` reads it:
 
 Slugs are made, never read: divisions from their names (`u14-11v11`, `u14-coed`, `adult`; never `schedule`, `clubs`
 or `teams`, the static routes beside `/festival/[division]`), teams as the division's slug and the name without age
-tokens (`u16-san-francisco-hawks`; a collision takes `-2` in team id order). The file is held to
+tokens (`u16-san-francisco-hawks`; a collision takes `-2` in team id order). At an event read from pages (§1.16d) a team
+renamed later keeps its first slug. The file is held to
 `src/domain/tournaments/event-file-schema.ts`, and its content key ignores only `fetchedAt`: `sourceVersion` is content, so a
 version bump commits and the next run's check stops at the 30-byte read.
 
@@ -382,7 +383,7 @@ Kept in `data/field-hockey/nitq.json`, `data/field-hockey/national-clubs.json`.
 Locations" table on its season page (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, read 2026-12-20),
 kept in `src/domain/tournaments/nitq-season.ts`. A site's tournament is found in the search below: the hit whose `customer` is
 "USA Field Hockey", whose `orderByDate` is the site's first day (YYYYMMDD) and whose `cityStates` holds the site's
-"City, ST"; its id is in its `link`. The venue is the tournament's title less the year and "NITQ" ("2026 Ithaca
+"City, ST" (Meadowbrook's may be Ellicott City's, where its complex is: `towns`); its id is in its `link`. The venue is the tournament's title less the year and "NITQ" ("2026 Ithaca
 College NITQ"), unless the host table's source names it (Brighton's Legacy Center). On 2026-12-20 the search listed
 Collegeville (`h2026120222322767611717e9ef87146`; 36 teams, 54 games, six pools of three per division), Brighton,
 Ithaca (`h20261211142502628f95a89b0a09743`; 48 teams, 96 games, six pools of four) and Downingtown
@@ -730,7 +731,8 @@ and tables as read are `tests/fixtures/nitq/usafh-qualified.html`.
 - **Shape.** One rich-text block: `<h4 id="U_16_Girls_NIT_Qualified_Teams_">`, then one `<table>` per site whose head
   reads "Ursinus College | December 12 | Results" (the link opens the division on TourneyMachine,
   `IDTournament=h2026120222322767611717e9ef87146&IDDivision=…`), its body cells the team names three to a row; then the
-  same under `U_19_Girls_NIT_Qualified_Teams_`. On 2026-12-20 it listed Collegeville alone, 12 per age group.
+  same under `U_19_Girls_NIT_Qualified_Teams_`. The link's words, and the ", opens in a new tab" the page says after them
+  to a screen reader, are left out of the kept heading. On 2026-12-20 it listed Collegeville alone, 12 per age group.
 - **Names.** As USA Field Hockey prints them, often shortened from TourneyMachine's: "Next Level (PA) Maize" for "Next
   Level (PA) U16 Maize", "Hymax Lions" for "Hymax U16 Lions". A name is tied to the one team of its site and age group
   with the same words, leaving out "U16"/"U19", punctuation and letter case (`nitqNameWords`); a list with a name that

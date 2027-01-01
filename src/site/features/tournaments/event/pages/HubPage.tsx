@@ -16,7 +16,7 @@ import { plural } from '../../../../../core/words';
 import { FESTIVAL_EVENTS, placementNouns } from '../../../../../domain/tournaments/live-events';
 import { festivalInfo, festivalTeamSlugs } from '../../../../../store/tournaments/live-event-files';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
-import { editionOfFestivalKey } from '../../../../../domain/tournaments/editions';
+import { editionOfFestivalKey, type TournamentEdition } from '../../../../../domain/tournaments/editions';
 import { editionHeading, lastArchiveEdition } from '../../../../../store/tournaments/tournaments';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
 import { qualifiedByDivision } from '../qualify-view';
@@ -57,12 +57,17 @@ export function hubMetadata(event: FestivalKey): Metadata {
   };
 }
 
+/** What the newest edition before this one is called: an NITQ site may have sat a season out, State College 2025–26. */
+export function lastResultsWords(edition: Pick<TournamentEdition, 'edition'>, last: Pick<TournamentEdition, 'edition'>): string {
+  return Number(last.edition) === Number(edition.edition) - 1 ? 'Last year’s results' : 'The last results here';
+}
+
 export function HubPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const m = eventModel(event);
   const base = m.base;
-  // Last year's edition, through the series (DESIGN §58.4): the festival's 2025, an NITQ site's last qualifier there.
-  const lastYear = lastArchiveEdition(editionOfFestivalKey(event));
+  const edition = editionOfFestivalKey(event);
+  const last = lastArchiveEdition(edition);
   const view = buildHubView(m);
   const cardsCss = buildEventFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event: m.event.id, emptyBySlug: m.event.site !== undefined });
   const hasFinals = view.divisions.some((d) => d.hasBracket);
@@ -198,11 +203,11 @@ export function HubPage({ event }: { event: FestivalKey }) {
       <section aria-labelledby="about" className="sx-section">
         <SectionHeader id="about" kicker="About these results" />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
-          {lastYear ? (
+          {last ? (
             <p className="m-0">
-              Last year’s results, every division’s pool tables and scores:{' '}
-              <Link href={lastYear.path} prefetch={false}>
-                {editionHeading(lastYear)}
+              {lastResultsWords(edition, last)}, every division’s pool tables and scores:{' '}
+              <Link href={last.path} prefetch={false}>
+                {editionHeading(last)}
               </Link>
               .
             </p>

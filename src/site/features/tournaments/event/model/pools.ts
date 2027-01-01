@@ -58,7 +58,7 @@ export interface PoolTableModel {
   hasResults: boolean;
   /** Pool games without a final score yet. */
   toPlay: number;
-  /** 'Pool complete' or '4 games to play'. */
+  /** 'Pool complete', '4 games to play', or '1 game with no score posted' once the event is over. */
   status: string;
   /**
    * What makes two neighbours share a rank, for the table's caption: 'every figure', or 'points' where the event states
@@ -106,7 +106,7 @@ export function poolTable(m: EventModel, poolId: string, selfIds: readonly strin
     complete,
     hasResults,
     toPlay,
-    status: complete ? 'Pool complete' : `${plural(toPlay, 'game')} to play`,
+    status: complete ? 'Pool complete' : `${plural(toPlay, 'game')} ${m.over ? 'with no score posted' : 'to play'}`,
     levelOn: m.event.tiebreak === 'points' ? 'points' : 'every figure',
   };
 }

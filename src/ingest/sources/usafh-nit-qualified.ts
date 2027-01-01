@@ -43,7 +43,8 @@ export function parseNitQualified(html: string): NitqOfficialList[] {
       const head = /<thead\b[\s\S]*?<\/thead>/.exec(table)?.[0];
       if (!head) throw new Error(`usafh-nit-qualified: a ${s.age} table has no head`);
       const heading = decode(head)
-        .replace(/\|?\s*Results\s*$/i, '')
+        // The link's own words, and a screen reader's after them: "| Results , opens in a new tab".
+        .replace(/\|?\s*Results(\s*,\s*opens in a new tab)?\s*$/i, '')
         .replace(/\s*\|\s*$/, '')
         .trim();
       if (!heading) throw new Error(`usafh-nit-qualified: a ${s.age} table’s head is empty`);

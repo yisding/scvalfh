@@ -82,6 +82,9 @@ function Others({ heading, teams, scores, fold }: { heading: string; teams: Qual
 
 export const ROW = 'min-w-0 border-t border-hairline py-1.5 text-body';
 
+/** A list of teams by name, in two columns where there is room. */
+export const NAMES = 'm-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2';
+
 /** A game as its result, the winner first and in bold: '**Pinnacle Sky** 5–3 Texas Pride Red'. */
 export function ResultLine({ game }: { game: CrossoverResultModel }) {
   const [a, b] = game.sides;
@@ -118,7 +121,7 @@ export function TeamLink({ team }: { team: TeamRef }) {
 
 function TeamNames({ teams }: { teams: readonly TeamRef[] }) {
   return (
-    <ul className="m-0 grid list-none grid-cols-1 gap-x-4 p-0 sm:grid-cols-2">
+    <ul className={NAMES}>
       {teams.map((t) => (
         <li key={t.id} className={ROW}>
           <TeamLink team={t} />

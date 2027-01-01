@@ -98,9 +98,10 @@ export function builtArchiveEdition(series: string, edition: string): ArchiveEdi
 }
 
 /**
- * The newest archive edition of an edition's series (DESIGN §58.4): what a live hub and an announced event's page
- * call last year's results. Through the series, not the archive file's `next.href`: an NITQ site's hub finds its
- * site's last qualifier the same way the festival's finds last year's festival.
+ * The newest archive edition of an edition's series (DESIGN §58.4): what a live hub and an announced event's page link
+ * as last year's results, though an NITQ site's may be older.
+ * Through the series, not the archive file's `next.href`: an NITQ site's hub finds its site's last qualifier the same
+ * way the festival's finds last year's festival.
  */
 export function lastArchiveEdition(e: Pick<TournamentEdition, 'series' | 'path'>): ArchiveEdition | undefined {
   return archiveEditions()

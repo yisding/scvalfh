@@ -86,7 +86,15 @@ describe('the rule, on Brighton’s committed results', () => {
     expect(qualifyOf(before, teamOf(before, 'SF Hawks U19', 2).id)).toEqual({ state: 'open', official: false, how: null });
   });
 
-  it('leaves both sides of a level 2nd v 3rd crossover undecided: TourneyMachine posts no shoot-out', () => {
+  it('says a 2nd v 3rd crossover was won on a shoot-out where the scorer noted it', () => {
+    const shootout = ruleModelWith((f) => {
+      const b8 = f.games.find((g) => g.divisionKey === 2 && g.number === 'B8')!;
+      b8.settledBy = 'shoot-out';
+    });
+    expect(qualifyOf(shootout, teamOf(shootout, 'SF Hawks U19', 2).id).how).toMatch(/ v FDL U19 White on a shoot-out$/);
+  });
+
+  it('leaves both sides of a level 2nd v 3rd crossover undecided: no shoot-out’s winner is posted', () => {
     const level = ruleModelWith((f) => {
       const b8 = f.games.find((g) => g.divisionKey === 2 && g.number === 'B8')!;
       b8.score = [2, 2];

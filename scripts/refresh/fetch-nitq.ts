@@ -17,20 +17,24 @@
  *
  * A site's TourneyMachine tournament is the committed file's once read. Until then the run looks it up in
  * TourneyMachine's search (one request: `Tournaments/Search?query=NITQ`), as the tournament whose customer is USA
- * Field Hockey, whose first day is the site's and whose town is the site's (DATA-SOURCES §1.16d). A site not posted
- * yet is skipped and said so. For each site with a tournament, the run is scripts/refresh/fetch-festival.ts's for a pages
- * event: the ~30-byte version stamp first, and only when it moved (or with --force) the tournament page and one page
- * per division, normalized by src/ingest/sources/tourneymachine/pages-event.ts. The venue is the host table's when it names one,
- * else the tournament title's ("2026 Ithaca College NITQ" → Ithaca College, in the site's town).
+ * Field Hockey, whose first day is the site's and whose town is one of the site's (DATA-SOURCES §1.16d). A site not posted
+ * yet is skipped and said so, in a warning from two days before it plays. From its first day on the workflow is given its
+ * name too (`unlisted`), and unlisted-qualifiers.ts opens an issue.
  *
- * A site that cannot be read or normalized keeps its committed entry and makes the run exit 1, after the others are
- * written: one qualifier's bad page must not stop a weekend's other sites. Each file is written only when its
- * content (everything but `fetchedAt`) changed, so a quiet run leaves nothing to commit.
+ * For each site with a tournament, the run is scripts/refresh/fetch-festival.ts's for a pages event: the ~30-byte version
+ * stamp first, and only when it moved (or with --force) the tournament page and one page per division, normalized by
+ * src/ingest/sources/tourneymachine/pages-event.ts. The venue is the host table's when it names one, else the tournament
+ * title's ("2026 Ithaca College NITQ" → Ithaca College, in the site's town).
+ *
+ * A site that cannot be read or normalized, or whose days or age groups are not the host table's, keeps its committed
+ * entry and makes the run exit 1, after the others are written: one qualifier must not stop a weekend's other sites.
+ * Each file is written only when its content (everything but `fetchedAt`) changed, so a quiet run leaves nothing to
+ * commit.
  *
  * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../../src/ingest/pipeline/cli-flags';
@@ -41,6 +45,8 @@ import { NITQ_SEASON, nitqSite, nitqSiteActive, nitqVenueFromTitle } from '../..
 import type { NitqSite } from '../../src/domain/tournaments/nitq-season';
 import { NitqOfficialFileSchema, NitqSeasonFileSchema } from '../../src/domain/tournaments/nitq-schema';
 import type { NitqOfficialFile, NitqSeasonFile } from '../../src/domain/tournaments/nitq-schema';
+import { dayDiff } from '../../src/core/dates';
+import { validateData } from '../../src/core/schema-primitives';
 import { contentKey } from '../../src/core/stable-json';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../../src/catalog/sports/current';
@@ -69,6 +75,17 @@ const DATA = path.resolve(import.meta.dirname, '..', '..', 'data', 'field-hockey
 
 /** TourneyMachine's tournament search, as its own site calls it: the NITQ sites are the hits for "NITQ". */
 export const TM_SEARCH_URL = 'https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ&per_page=100';
+
+/** How many days before a site plays a run warns that TourneyMachine does not list it. */
+const WARN_DAYS = 2;
+
+/** What the workflow is told of the sites being played that TourneyMachine does not list. */
+export interface Unlisted {
+  /** Their slugs. */
+  sites: readonly string[];
+  /** USA Field Hockey's tournaments in the search that are no site's: one may be theirs, in another town or on another day. */
+  others: readonly string[];
+}
 
 interface Args {
   playing: boolean;
@@ -142,19 +159,23 @@ export interface TmSearchHit {
   link?: string;
 }
 
-/** The site's tournament among the search hits: USA Field Hockey's, on the site's first day, in the site's town. */
+const idOf = ({ link }: TmSearchHit): string | undefined => /IDTournament=([A-Za-z0-9]+)/.exec(link ?? '')?.[1];
+
+/** The site's tournament among the search hits: USA Field Hockey's, on the site's first day, in one of its towns. */
 export function findSiteTournament(site: NitqSite, hits: readonly TmSearchHit[]): { id: string; title: string } | null {
   const day = site.startDate.replace(/-/g, '');
-  const town = `${site.city}, ${site.state}`.toLowerCase();
-  const found = hits.filter(
-    (h) =>
-      h.customer === 'USA Field Hockey' &&
-      h.orderByDate === day &&
-      (h.cityStates ?? []).some((c) => c.toLowerCase() === town) &&
-      /IDTournament=([A-Za-z0-9]+)/.test(h.link ?? ''),
-  );
+  const towns = site.towns.map((t) => t.toLowerCase());
+  const found = hits.filter((h) => h.customer === 'USA Field Hockey' && h.orderByDate === day && (h.cityStates ?? []).some((c) => towns.includes(c.toLowerCase())) && idOf(h));
   if (found.length !== 1) return null;
-  return { id: /IDTournament=([A-Za-z0-9]+)/.exec(found[0]!.link!)![1]!, title: found[0]!.title ?? '' };
+  return { id: idOf(found[0]!)!, title: found[0]!.title ?? '' };
+}
+
+/** USA Field Hockey's tournaments among the hits that `findSiteTournament` gives no site, in a line each. */
+export function tournamentsOfNoSite(hits: readonly TmSearchHit[]): string[] {
+  const ofSites = new Set(NITQ_SEASON.sites.flatMap((site) => findSiteTournament(site, hits)?.id ?? []));
+  return hits
+    .filter((h) => h.customer === 'USA Field Hockey' && !ofSites.has(idOf(h) ?? ''))
+    .map(({ title, cityStates = [], orderByDate, link }) => [title, ...cityStates, orderByDate, link].filter(Boolean).join(' · '));
 }
 
 /** The committed file at `out`, validated; null when there is none. A file that does not validate stops the run. */
@@ -187,6 +208,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   let failed = 0;
   const next: Record<string, FestivalFile> = { ...(previous?.sites ?? {}) };
   let hits: TmSearchHit[] | null = null;
+  const unlisted: string[] = [];
   for (const site of sites) {
     try {
       const before = previous?.sites[site.slug] ?? null;
@@ -196,7 +218,9 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
         hits ??= ((JSON.parse((await http.text(TM_SEARCH_URL, 'application/json')).body) as { result?: TmSearchHit[] }).result ?? []);
         const found = findSiteTournament(site, hits);
         if (!found) {
-          console.log(`fetch-nitq: ${site.slug}: not on TourneyMachine yet (no USA Field Hockey NITQ in ${site.city} on ${site.startDate})`);
+          const said = `fetch-nitq: ${site.slug}: not on TourneyMachine yet (no USA Field Hockey NITQ in ${site.towns.join(' or ')} on ${site.startDate})`;
+          console.log(dayDiff(today, site.startDate) <= WARN_DAYS ? `::warning::${said}` : said);
+          if (today >= site.startDate) unlisted.push(site.slug);
           continue;
         }
         ({ id, title } = found);
@@ -225,6 +249,8 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
           previous: before,
         },
       );
+      // Alone, so that what is wrong with one site is that site's failure and not the whole file's.
+      validateData(site.slug, NitqSeasonFileSchema, { sites: { [site.slug]: file } });
       // The previous entry stays whole (its fetchedAt too) when nothing but the read time moved.
       next[site.slug] = before !== null && festivalContentKey(before) === festivalContentKey(file) ? before : file;
       const { games, finals } = festivalCounts(file);
@@ -237,6 +263,11 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
       failed++;
       console.error(`FAILED: ${site.slug}: ${(err as Error).message}; its committed entry is kept`);
     }
+  }
+
+  if (process.env.GITHUB_OUTPUT) {
+    const told: Unlisted = { sites: unlisted, others: tournamentsOfNoSite(hits ?? []) };
+    appendFileSync(process.env.GITHUB_OUTPUT, `unlisted=${JSON.stringify(told)}\n`);
   }
 
   // Sites in the host table's order, so the file reads like the season.

@@ -14,8 +14,8 @@
  *
  * Cron fields are UTC and the slots are Eastern, so a run is grouped by its UTC day: Friday's 6 PM ET slot ends at
  * 23:55 UTC and its runs fall on the next UTC day (hour 0), as do the evening catch-ups. Day-of-week stays '*' (with
- * both day fields restricted, cron matches either). The month and day carry no year: the workflow's window job
- * stops a fire outside the festival's dates.
+ * both day fields restricted, cron matches either). The month and day carry no year: a run outside the festival's dates
+ * reads nothing (scripts/refresh/fetch-festival.ts `--playing`).
  *
  * Pure: slots in, strings out, no data import.
  */

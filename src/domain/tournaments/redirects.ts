@@ -7,6 +7,7 @@
  * - a club's page at one event, wherever the event's pages have been, to the club's one page opened at the event
  *   ('/tournaments/festival/2026/clubs/wc-eagles' to '/national-clubs/wc-eagles#festival-2026'): the clubs whose page has
  *   another address first, then every other;
+ * - a team's page at an event under a name TourneyMachine has changed, to its page;
  * - a club of this site's old page at /national-clubs, to its one page at /clubs (DESIGN §75.1);
  * - an archived edition's only division, to the edition's page that has it;
  * - Brighton's single-site /nitq pages of December 18-20, 2026 ('/nitq/schedule', '/nitq/u16'), to Brighton's now;
@@ -120,6 +121,25 @@ export function nitqLegacyRedirects(): TournamentRedirect[] {
   ];
 }
 
+/**
+ * The teams TourneyMachine renamed in December 2026, while a team's address still followed its name: each old address and
+ * the team's now. It keeps its first one since (src/ingest/sources/tourneymachine/pages-event.ts).
+ */
+const RENAMED_TEAMS: ReadonlyArray<readonly [festivalKey: string, from: string, to: string]> = [
+  ['nitq/downingtown', 'u16-delaware-sharks-u-6', 'u16-delaware-sharks'],
+  ['nitq/downingtown', 'u19-ppa-heat', 'u19-ppa-1'],
+  ['nitq/downingtown', 'u19-ppa-fire', 'u19-ppa-2'],
+  ['nitq/downingtown', 'u19-purple', 'u19-uprise-purple'],
+  ['nitq/fitchburg', 'u19-cape-ann-fhc-white', 'u19-cape-ann-fhc-silver'],
+];
+
+export function renamedTeamRedirects(): TournamentRedirect[] {
+  return RENAMED_TEAMS.flatMap(([festivalKey, from, to]) => {
+    const e = editionOfFestivalKey(festivalKey);
+    return [e.path, ...olderBases(e)].map((base) => ({ source: `${base}/teams/${from}`, destination: `${e.path}/teams/${to}`, permanent: true }));
+  });
+}
+
 /** The segments under /nitq the single-site rules take, which no NITQ site slug may be (tests check). */
 export const NITQ_SINGLE_SITE_SEGMENTS: readonly string[] = ['schedule', 'clubs', 'teams', ...NITQ_SINGLE_SITE_DIVISIONS];
 
@@ -191,5 +211,5 @@ export function tournamentRedirects(
       ...(e.legacyPath !== e.shortPath ? [{ source: e.legacyPath!, destination: e.path, permanent: true }] : []),
       { source: `${e.legacyPath}/:path+`, destination: `${e.path}/:path+`, permanent: true },
     ]);
-  return [...clubPageRedirects(clubMoves), ...siteClubRedirects(siteClubs), ...onlyDivisionRedirects([...past, ...ranking]), ...nitqLegacyRedirects(), ...short, ...deep, ...clubResultsRedirects(past)];
+  return [...clubPageRedirects(clubMoves), ...siteClubRedirects(siteClubs), ...onlyDivisionRedirects([...past, ...ranking]), ...renamedTeamRedirects(), ...nitqLegacyRedirects(), ...short, ...deep, ...clubResultsRedirects(past)];
 }

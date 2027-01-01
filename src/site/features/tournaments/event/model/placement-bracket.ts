@@ -11,7 +11,7 @@ import { whenET } from '../event-time';
 import type { EventModel } from './event-model';
 import { fieldName, gameAnchor } from './event-model';
 import { push } from './push';
-import { SHOOTOUT_WORDS, fedLabel, isShootoutTie, sidesOf } from './sides';
+import { fedLabel, resultNote, sidesOf } from './sides';
 import type { SideModel } from './sides';
 
 /**
@@ -54,7 +54,7 @@ export interface PlacementGameModel {
   sides: [SideModel, SideModel];
   /** '1st-place final', 'Final: 1st v 2nd' (finalLabel). */
   label: string;
-  /** 'Shoot-out, result not posted' for a level final. Never "Live": the box says that from `status`. */
+  /** How it was settled ('Shoot-out, result not posted' for a level final). Never "Live": the box says that from `status`. */
   note: string | null;
 }
 
@@ -68,7 +68,7 @@ export function placementGame(m: EventModel, game: FestivalGame): PlacementGameM
     field: fieldName(m, game.fieldId),
     sides: sidesOf(m, game),
     label: finalLabel(game, m.event.placementWord),
-    note: isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
+    note: resultNote(m, game),
   };
 }
 

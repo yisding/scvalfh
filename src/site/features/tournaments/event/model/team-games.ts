@@ -8,7 +8,7 @@ import { divisionHref, fieldName, gameAnchor, teamRef } from './event-model';
 import { crossoverLabel } from './game-rows';
 import { finalLabel } from './placement-bracket';
 import type { SideModel } from './sides';
-import { SHOOTOUT_WORDS, isShootoutTie, sidePlays, sidesOf } from './sides';
+import { resultNote, sidePlays, sidesOf } from './sides';
 
 export type ChipLetter = 'W' | 'L' | 'T';
 
@@ -31,7 +31,7 @@ export interface TeamGameModel {
   chip: ChipLetter | null;
   /** '2–1', own goals first, for a live or final game. */
   score: string | null;
-  /** 'Shoot-out, result not posted', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
+  /** 'Shoot-out, result not posted', 'Forfeit', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
   note: string | null;
   bracketHref: string | null;
   /** The link's word: 'Finals', or the NITQ's 'Crossovers' (src/domain/tournaments/live-events.ts placementNouns). */
@@ -51,7 +51,7 @@ export function teamGame(m: EventModel, game: FestivalGame, teamId: string): Tea
   const note = [
     game.kind === 'placement' ? `${finalLabel(game, m.event.placementWord)} · ${game.number}` : null,
     game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
-    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
+    resultNote(m, game),
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)

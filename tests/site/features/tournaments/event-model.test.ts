@@ -309,6 +309,22 @@ describe('a placement game’s sides', () => {
     expect(sidesOf(won, won.file.games.find((x) => x.key === P.key)!).map((s) => s.result)).toEqual(['won', 'lost']);
   });
 
+  it('says a shoot-out or a forfeit the scorer noted, on every row of the game', () => {
+    const noted = (settledBy: 'shoot-out' | 'forfeit', score: [number, number]) => {
+      const pool = FILE.games.find((g) => g.kind === 'pool')!;
+      const m = edited((f) => {
+        const g = f.games.find((x) => x.key === pool.key)!;
+        finalize(g, score);
+        g.settledBy = settledBy;
+      });
+      const g = m.file.games.find((x) => x.key === pool.key)!;
+      return [gameRow(m, g).note, teamGame(m, g, g.sides[0].teamId!).note];
+    };
+    for (const note of noted('forfeit', [3, 0])) expect(note).toMatch(/Forfeit$/);
+    for (const note of noted('shoot-out', [2, 1])) expect(note).toMatch(/Won on a shoot-out$/);
+    for (const note of noted('shoot-out', [1, 1])) expect(note).toContain(SHOOTOUT_WORDS);
+  });
+
   it('a level POOL game is a plain tie', () => {
     const pg = FILE.games.find((g) => g.kind === 'pool')!;
     const m = edited((f) => finalize(f.games.find((g) => g.key === pg.key)!, [0, 0]));
@@ -320,10 +336,41 @@ describe('a placement game’s sides', () => {
   });
 
   it('never prints a score for a game not started', () => {
-    for (const g of FILE.games.filter((x) => x.status === 'scheduled')) {
-      expect(sidesOf(M, g).map((s) => s.score)).toEqual([undefined, undefined]);
-      for (const s of g.sides) if (s.teamId) expect(teamGame(M, g, s.teamId).score).toBeNull();
+    const before = edited(unplayed);
+    expect(before.file.games.length).toBeGreaterThan(0);
+    for (const g of before.file.games) {
+      expect(sidesOf(before, g).map((s) => s.score)).toEqual([undefined, undefined]);
+      for (const s of g.sides) if (s.teamId) expect(teamGame(before, g, s.teamId).score).toBeNull();
     }
+  });
+});
+
+describe('an event whose last day is past, with a game never scored', () => {
+  const at = (day: string) => {
+    const file = structuredClone(FILE) as FestivalFile;
+    for (const g of file.games) if (g.status !== 'final') finalize(g);
+    const g = file.games.find((x) => x.key === P.key)!;
+    Object.assign(g, { status: 'scheduled', score: null });
+    g.sides[0].teamId = SOURCE_POOL.teamIds[0]!;
+    return buildEventModel(file, resolveFestivalClubs(file, getFestivalClubsFile()), undefined, day);
+  };
+  const unscored = (m: EventModel) => m.file.games.find((g) => g.key === P.key)!;
+  const played = at('2026-11-28');
+  const over = at('2026-11-29');
+  const team = SOURCE_POOL.teamIds[0]!;
+
+  it('is over from the day after: the results are final but for the one, and nothing is next', () => {
+    expect(statusLine(played)).toEqual({ text: `Day 3 of 3 · ${FILE.games.length - 1} of ${FILE.games.length} games final`, complete: false });
+    expect(statusLine(over)).toEqual({ text: 'Final results · 1 game with no score posted', complete: true });
+    expect(teamCard(played, team).next?.key).toBe(P.key);
+    expect(teamCard(over, team).next).toBeNull();
+    expect(buildHubView(over).next).toBeNull();
+  });
+
+  it('says on the game’s rows that no score was posted, and not before', () => {
+    expect(gameRow(over, unscored(over)).note).toMatch(/No score posted$/);
+    expect(teamGame(over, unscored(over), team).note).toContain('No score posted');
+    expect(gameRow(played, unscored(played)).note).not.toContain('No score posted');
   });
 });
 

@@ -296,7 +296,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
     const row = rosterTeamId(first.sources.find((s) => s.kind === 'league-roster' && rosterTeamId(s.url) !== null)!.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
     const t = entry.file.teams.find((x) => x.rows.some((r) => r.id === row))!;
-    const rows = view.teamPlayers(entry, t).filter((p) => p.key.endsWith(`${first.teamSlug}-${first.playerId}`));
+    const rows = view.seasonPlayers([{ entry, team: t }]).filter((p) => p.key.endsWith(`${first.teamSlug}-${first.playerId}`));
     expect(rows).toHaveLength(1);
     expect(rows[0].sources.map((s) => s.url)).toEqual(expect.arrayContaining([...first.sources.map((s) => s.url), extraUrl]));
     expect(rows[0].status).toBe(statusWords(first, actual.getClub(first.club)!));
@@ -329,7 +329,7 @@ describe('a player whose ties at two clubs both cite the team', () => {
     const row = rosterTeamId(cited.url)!;
     const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
     const t = entry.file.teams.find((x) => x.rows.some((r) => r.id === row))!;
-    const rows = view.teamPlayers(entry, t).filter((p) => p.key.endsWith(`${first.teamSlug}-${first.playerId}`));
+    const rows = view.seasonPlayers([{ entry, team: t }]).filter((p) => p.key.endsWith(`${first.teamSlug}-${first.playerId}`));
     expect(rows).toHaveLength(1);
     expect(rows[0].sources.map((s) => s.url)).not.toContain(extraUrl);
     expect(rows[0].status).toBe(statusWords(first, actual.getClub(first.club)!));

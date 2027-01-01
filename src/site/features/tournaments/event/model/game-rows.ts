@@ -10,7 +10,7 @@ import type { EventModel } from './event-model';
 import { divisionHref, fieldName, gameAnchor } from './event-model';
 import { finalLabel } from './placement-bracket';
 import type { SideModel } from './sides';
-import { SHOOTOUT_WORDS, gameTeamSlugs, isShootoutTie, sidesOf } from './sides';
+import { gameTeamSlugs, resultNote, sidesOf } from './sides';
 
 export interface GameRowModel {
   key: number;
@@ -22,7 +22,7 @@ export interface GameRowModel {
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
   statusWords: string;
-  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Shoot-out, result not posted' or 'Exhibition' appended. */
+  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with how it was settled ('Forfeit': resultNote) or 'Exhibition' appended. */
   note: string;
   /** The teams in it, for `data-fest-game`. */
   teamSlugs: string[];
@@ -58,7 +58,7 @@ export function gameRow(m: EventModel, game: FestivalGame): GameRowModel {
     // The site rides on the note line: the status slot is 4.25rem (3.25rem on a 320px phone) and does not wrap, so
     // "River City Field 12" there ran into the team names on a phone. "Field 12" alone fits.
     field?.site ?? null,
-    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
+    resultNote(m, game),
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)

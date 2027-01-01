@@ -32,7 +32,7 @@ describe('the square', () => {
     const list = render(createElement(ClubLogo, { logo: 'omega', name: 'Omega' }));
     expect(list).toContain('src="/club-logos/omega-32.webp" srcSet="/club-logos/omega-64.webp 2x" width="32" height="32" alt="" loading="lazy"');
     const header = render(createElement(ClubLogo, { logo: 'omega', name: 'Omega', size: 64 }));
-    expect(header).toContain('src="/club-logos/omega-64.webp" srcSet="/club-logos/omega-128.webp 2x"');
+    expect(header).toContain('src="/club-logos/omega-64.webp" srcSet="/club-logos/omega-64.webp, /club-logos/omega-128.webp 2x"');
     expect(header).not.toContain('loading');
   });
 
