@@ -1,6 +1,6 @@
 {
-  "builtBy": "By hand on 2026-12-06: TM2Sign’s public list of the NCVA’s events (api/public/events, company 11, two pages) and its entries for events 2580 to 2582 and 2584, and ncva.com’s calendar of events and each event’s own page, each read that day.",
-  "capturedAt": "2026-12-06",
+  "builtBy": "By hand on 2026-12-06: TM2Sign’s public list of the NCVA’s events (api/public/events, company 11, two pages) and its entries for events 2580 to 2582 and 2584, and ncva.com’s calendar of events and each event’s own page, each read that day. Re-checked by hand on 2026-12-31 against the same TM2Sign entries and ncva.com, whose pages have moved: each event has an address of its own name, the old numbered ones (events/1169 and the like) and the calendar page open empty, and every link and quote here is from the new pages.",
+  "capturedAt": "2026-12-31",
   "notes": [
     "Scope: the NCVA’s girls’ events of the 2026-27 club season that the plan of 2026-12-06 lists (docs/MULTI-SPORT.md, “Club volleyball on the volleyball build”, “Events”): the Power League, the Premier League, the five one-off tournaments (Golden State Challenge, Presidents Day, March Madness, the Bid Tournament, the Sunset Cup), the Girls 18s Sierra National Qualifier (added on the owner’s decision of 2026-12-06) and the Girls Far Western National Qualifier. The NCVA’s boys’ events are out: the build is the girls’ season.",
     "No club is named on an event (`hostClub` null, `clubs` empty): the NCVA runs them all, and which clubs enter is the league’s own list, not a club page’s claim.",
@@ -11,39 +11,48 @@
   "resources": [
     {
       "id": "ncva-events",
-      "name": "NCVA calendar of events",
+      "name": "NCVA special events",
       "organizer": "Northern California Volleyball Association (NCVA)",
-      "what": "The 2026-2027 calendar of the NCVA’s tournaments and qualifiers, with each one’s dates, sites and own page, and links to its leagues.",
-      "url": "https://ncva.com/events/",
+      "what": "The NCVA’s 2027 tournaments outside its leagues, with each one’s dates, sites and own page.",
+      "url": "https://ncva.com/special-events",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-31"
+    },
+    {
+      "id": "ncva-national-qualifiers",
+      "name": "NCVA national qualifiers",
+      "organizer": "Northern California Volleyball Association (NCVA)",
+      "what": "The national qualifiers the NCVA hosts, the Sierra 18s and the Girls’ Far Western among them, with each one’s dates, site and own page.",
+      "url": "https://ncva.com/national-qualifiers",
+      "calendarFeedUrl": null,
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "ncva-power-league",
       "name": "NCVA Girls’ Power League schedule",
       "organizer": "Northern California Volleyball Association (NCVA)",
-      "what": "The league’s days by age group (a qualifier, three league days and Region Championships), each with its site once assigned. On Dec 6, 2026 every site was still to be announced.",
-      "url": "https://ncva.com/girls/powerleague/",
+      "what": "The league’s days by age group (a qualifier, three league days and Region Championships), each with its sites by division.",
+      "url": "https://ncva.com/girls-power-league",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "ncva-premier-league",
       "name": "NCVA Girls’ Premier League schedule",
       "organizer": "Northern California Volleyball Association (NCVA)",
-      "what": "The league’s days by age group and its four districts and their host cities. On Dec 6, 2026 every site was still to be announced.",
-      "url": "https://ncva.com/girls-division/premierleague/",
+      "what": "The league’s days by age group and its four districts and their host cities. On Dec 31, 2026 every site was still to be announced.",
+      "url": "https://ncva.com/girls-premier-league",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "ncva-venues",
       "name": "NCVA venue addresses and site rules",
       "organizer": "Northern California Volleyball Association (NCVA)",
       "what": "The address of each site the NCVA plays at, and the rules for every site.",
-      "url": "https://ncva.com/venues/",
+      "url": "https://ncva.com/venues",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-31"
     }
   ],
   "events": [
@@ -85,28 +94,28 @@
       ],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "San Mateo Event Center (Jan 9–10 qualifier for 17s/18s); see the NCVA schedule for other dates and divisions",
+      "venue": "San Mateo Event Center for the 17s’ and 18s’ qualifier, Jan 9–10; the NCVA’s page gives each division’s site for the other days",
       "place": "Northern California",
       "inNorCal": true,
       "summary": "Each age group plays only some of the listed days: a two-day qualifier, three league days and a two-day Region Championships, which are Mar 20–21 for the 17s, the 18s and the top 36 seeds of the 15s and 16s, May 1–2 for the 11s to 14s and May 22–23 for the other 15s and 16s. The NCVA says the schedule and the sites are subject to change.",
-      "url": "https://ncva.com/girls/powerleague/",
+      "url": "https://ncva.com/girls-power-league",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/girls/powerleague/",
-          "what": "NCVA Power League qualifier table",
-          "quote": "17/18s | San Mateo Event Center | Jan 9 – 10"
+          "url": "https://ncva.com/girls-power-league",
+          "what": "NCVA Power League page, the first qualifier’s site",
+          "quote": "17s · Jan 9–10 San Mateo Event Center"
         },
         {
-          "url": "https://ncva.com/girls/powerleague/",
-          "what": "NCVA 2026-27 schedule by age group (read 2026-12-24): 22 days. TM2Sign event 2585 also lists Mar 27-28, Apr 3-4 and May 15-16, on which no age group plays",
-          "quote": "11s | Jan 23–24 | Feb 6 | Feb 27 | Mar 20 | May 1–2"
+          "url": "https://ncva.com/girls-power-league",
+          "what": "NCVA 2026-27 schedule by age group: 22 days. TM2Sign event 2585 also lists Mar 27-28, Apr 3-4 and May 15-16, on which no age group plays",
+          "quote": "11s Jan 23–24 Feb 6 Feb 27 Mar 20 May 1–2"
         },
         {
-          "url": "https://ncva.com/events/",
-          "what": "NCVA calendar of events",
-          "quote": "Girls Power League 2026-2027 Available Now!"
+          "url": "https://ncva.com/girls-power-league",
+          "what": "NCVA Power League page, sites by league day",
+          "quote": "Dates, locations and waves are subject to change. Open your age group to see where each division plays."
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -114,7 +123,7 @@
           "quote": "\"name\":\"2027 NCVA Girls Power League\",\"stripe_description\":\"27GPL\",\"state\":\"CA\",\"event_dates\":[\"2027-01-09\",\"2027-01-10\",\"2027-01-23\",\"2027-01-24\",\"2027-01-30\",\"2027-01-31\",\"2027-02-06\",\"2027-02-07\",\"2027-02-20\",\"2027-02-21\",\"2027-02-27\",\"2027-02-28\""
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "golden-state-challenge-2027",
@@ -124,30 +133,30 @@
       "clubs": [],
       "kind": "tournament",
       "level": "youth",
-      "divisions": "12 Open, 11/12 Club, 13 to 16 Open and Club, 18/17 Open and Club",
+      "divisions": "11s; 12s to 16s and 18/17, Open and Club",
       "dateStatus": "confirmed",
       "start": "2027-01-16",
       "end": "2027-01-18",
       "sessions": [],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "San Mateo Event Center, Red Rock Shadelands (Walnut Creek), Absolute Facility (Petaluma), Capital Sports Center (McClellan) and Courtside Sports (Manteca)",
+      "venue": "San Mateo Event Center, Shadelands (Walnut Creek), Absolute Facility (Petaluma), Capital Sports Center (McClellan) and Courtside Sports (Manteca)",
       "place": "Northern California",
       "inNorCal": true,
-      "summary": "All divisions play all three days. The NCVA lists 12 Club at Red Rock Shadelands, 13 Club at Absolute Facility, 15 and 16 Club at Capital Sports Center, and 17/18 Club at Courtside Sports. The 11s, all Open divisions and 14 Club are listed at San Mateo Event Center. Check the NCVA event page before traveling; venues may change.",
-      "url": "https://ncva.com/events/1169",
+      "summary": "All divisions play all three days. The NCVA lists 12 Club at Shadelands, 13 Club at Absolute Facility, 15 and 16 Club at Capital Sports Center, and 17/18 Club at Courtside Sports. The 11s, all Open divisions and 14 Club are listed at San Mateo Event Center. Check the NCVA event page before traveling; venues may change.",
+      "url": "https://ncva.com/golden-state-challenge",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1169",
-          "what": "NCVA Golden State Challenge division and venue table",
-          "quote": "12 Club: Red Rock Shadelands, Walnut Creek — AM or PM"
+          "url": "https://ncva.com/golden-state-challenge",
+          "what": "NCVA Golden State Challenge page",
+          "quote": "January 16–18, 2027 at San Mateo Event Center, Capital Sports Center, Courtside Sports (Manteca), Shadelands (Walnut Creek) and Absolute Facility (Petaluma). All divisions play all three days."
         },
         {
           "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "Golden State Challenge | Girls | Jan 16–18, 2027 | San Mateo Event Center (SMEC) + additional sites"
+          "what": "NCVA 2027 special events",
+          "quote": "January 16–18, 2027 | Multiple sites: San Mateo, McClellan Park, Manteca, Walnut Creek and Petaluma"
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -155,7 +164,7 @@
           "quote": "\"name\":\"2027 NCVA Golden State Challenge\",\"stripe_description\":\"27GOLDENSTATECHALL\",\"state\":\"CA\",\"event_dates\":[\"2027-01-16\",\"2027-01-17\",\"2027-01-18\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "ncva-premier-league-2027",
@@ -176,19 +185,19 @@
       "place": "Northern California",
       "inNorCal": true,
       "summary": "From late March the NCVA’s page and its TM2Sign listing give different days: the page has the third league day on Apr 10, 17 or 18 for three of the four age groups and Region Championships on May 15–16 in Sacramento, the listing has days on Mar 21, 27 and 28 and May 22–23 instead. Teams play within one of four districts until Region Championships, and the page says dates are subject to change.",
-      "url": "https://ncva.com/girls-division/premierleague/",
+      "url": "https://ncva.com/girls-premier-league",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/girls-division/premierleague/",
+          "url": "https://ncva.com/girls-premier-league",
           "what": "NCVA Premier League page",
-          "quote": "Dates are subject to change due to size of each divisions. Locations TBA."
+          "quote": "Dates are subject to change based on division sizes, and more sites may be added if registration grows."
         },
         {
-          "url": "https://ncva.com/events/",
-          "what": "NCVA calendar of events",
-          "quote": "Girls Premier League 2026-2027 Available Now!"
+          "url": "https://ncva.com/girls-premier-league",
+          "what": "NCVA Premier League page, Region Championships",
+          "quote": "All districts come together for the Region Championships in Sacramento, May 15–16, 2027."
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -196,7 +205,7 @@
           "quote": "\"name\":\"2027 NCVA Premier League\",\"stripe_description\":\"27PremierLeague\",\"state\":\"CA\""
         }
       ],
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "presidents-day-2027",
@@ -217,19 +226,19 @@
       "place": "Northern California",
       "inNorCal": true,
       "summary": "Each age group plays at its own site: the 11s to 14s at the Roebbelen Center or Capital Sports Center, the 15s and 16s at San Mateo Event Center, the 17s and 18s at RallyHouse.",
-      "url": "https://ncva.com/events/1170",
+      "url": "https://ncva.com/presidents-day",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1170",
+          "url": "https://ncva.com/presidents-day",
           "what": "NCVA Presidents Day page",
-          "quote": "11s, 12s, 13s & 14s | @the Grounds | 700 Event Center Drive, Roseville, CA 95678 | OR | Capital Sports Center"
+          "quote": "February 13–15, 2027, for girls 11s through 18s at San Mateo Event Center, Capital Sports Center, @the Grounds (Roseville) and RallyHouse (Rohnert Park)."
         },
         {
           "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "Presidents Day | Girls | Feb 13–15, 2027 | San Mateo Event Center (SMEC); The Grounds, Roseville + additional sites"
+          "what": "NCVA 2027 special events",
+          "quote": "February 13–15, 2027 | Multiple sites: San Mateo, McClellan Park, Roseville and Rohnert Park"
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -237,7 +246,7 @@
           "quote": "\"name\":\"2027 NCVA Presidents Day\",\"stripe_description\":\"27PresidentsDay\",\"state\":\"CA\",\"event_dates\":[\"2027-02-13\",\"2027-02-14\",\"2027-02-15\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "sierra-qualifier-2027",
@@ -258,29 +267,24 @@
       "place": "Sacramento, CA",
       "inNorCal": true,
       "summary": "A national qualifier for the 18s only: every division plays all three days, and each but No Dinx plays for bids to USA Volleyball’s championships.",
-      "url": "https://ncva.com/events/1171",
+      "url": "https://ncva.com/sierra-national-qualifier",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1171",
+          "url": "https://ncva.com/sierra-national-qualifier",
           "what": "NCVA Sierra National Qualifier page",
-          "quote": "February 26–28, 2027 | SAFE Credit Union Convention Center"
+          "quote": "for girls 18s, February 26–28, 2027 at SAFE Credit Union Convention Center, Sacramento. All divisions play all three days."
         },
         {
-          "url": "https://ncva.com/events/1171",
+          "url": "https://ncva.com/sierra-national-qualifier",
           "what": "NCVA Sierra National Qualifier page, its divisions",
-          "quote": "Divisions: 18 Open, 18 USA, 18 Liberty, 18 American and 18 No Dinx."
+          "quote": "Divisions in order of strength: Open, USA, Liberty, American and No Dinx (non-bid)."
         },
         {
-          "url": "https://ncva.com/events/1171",
-          "what": "NCVA Sierra National Qualifier page, its days of play",
-          "quote": "All divisions play Friday, Saturday, and Sunday."
-        },
-        {
-          "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "Sierra 18s National Qualifier | Girls | Feb 26–28, 2027 | SAFE Credit Union Convention Center, Sacramento"
+          "url": "https://ncva.com/national-qualifiers",
+          "what": "NCVA national qualifiers",
+          "quote": "February 26–28, 2027 | SAFE Credit Union Convention Center, Sacramento"
         },
         {
           "url": "https://tm2sign.com/api/public/events/2584",
@@ -288,7 +292,7 @@
           "quote": "\"name\":\"2027 NCVA Girls 18s Sierra National Qualifier\""
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "march-madness-2027",
@@ -305,23 +309,28 @@
       "sessions": [],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "Capital Sports Center (McClellan), RallyHouse (Rohnert Park) or Absolute Facility",
+      "venue": "Capital Sports Center (McClellan), UC Davis, RallyHouse (Rohnert Park) and Absolute Facility (Petaluma)",
       "place": "Northern California",
       "inNorCal": true,
-      "summary": "One day of play for each team: the 14/13s and 16/15s on Mar 6, the 12/11s and 18/17s on Mar 7 at Capital Sports Center.",
-      "url": "https://ncva.com/events/1172",
+      "summary": "One day of play for each team. On Mar 6 the Sacramento 14/13s and 16/15s are at Capital Sports Center or UC Davis, the North Bay 14/13s at RallyHouse and the North Bay 16/15s at Absolute Facility; on Mar 7 the 12/11s and 18/17s are at Capital Sports Center. Registration closes Jan 11, 2027.",
+      "url": "https://ncva.com/march-madness",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1172",
+          "url": "https://ncva.com/march-madness",
           "what": "NCVA March Madness page",
-          "quote": "Sunday, March 7, 2027 – AM Wave | 12/11 Girls | Capital Sports Center | 18/17 Girls | Capital Sports Center"
+          "quote": "March 6 or 7, 2027. Each age group plays one day at Capital Sports Center, UC Davis, RallyHouse (Rohnert Park) or Absolute Facility (Petaluma)."
+        },
+        {
+          "url": "https://ncva.com/march-madness",
+          "what": "NCVA March Madness page, its second day",
+          "quote": "Mar 7 | 18/17 Girls | Capital Sports Center | AM | TBA | Mar 7 | 12/11 Girls | Capital Sports Center"
         },
         {
           "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "March Madness | Girls | Mar 6–7, 2027 (one day of play) | Capital Sports Center (CSC) + additional sites"
+          "what": "NCVA 2027 special events",
+          "quote": "March 6–7, 2027 | Multiple sites: McClellan Park, Davis, Rohnert Park and Petaluma"
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -329,7 +338,7 @@
           "quote": "\"name\":\"2027 NCVA March Madness\",\"stripe_description\":\"27MarchMadness\",\"state\":\"CA\",\"event_dates\":[\"2027-03-06\",\"2027-03-07\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "far-western-2027",
@@ -356,23 +365,28 @@
       ],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "Reno-Sparks Convention Center",
+      "venue": "Reno-Sparks Convention Center and Reno Events Center",
       "place": "Reno, NV",
       "inNorCal": false,
       "summary": "Three weekends, each for its own age groups and divisions: Apr 9–11 the 11s, 12s and 14s and the 13s’ Open, USA and Liberty divisions; Apr 16–18 the 15s to 17s’ Open, USA and Liberty divisions, the 13s’ American and No Dinx divisions and the 18s; Apr 23–25 the 15s to 17s’ American and No Dinx divisions. Registration closes Feb 1, 2027.",
-      "url": "https://ncva.com/events/1173",
+      "url": "https://ncva.com/girls-far-western",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1173",
-          "what": "NCVA Far Western page, its first weekend (the second is events/1175, the third events/1176)",
-          "quote": "2027 No Dinx/NCVA Girls Far Western National Qualifier – Week 1 | April 9–11, 2027 | Reno-Sparks Convention Center"
+          "url": "https://ncva.com/girls-far-western",
+          "what": "NCVA Far Western page",
+          "quote": "three weekends in April 2027 at the Reno-Sparks Convention Center and Reno Events Center in Reno, Nevada."
         },
         {
-          "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "Girls Far Western National Qualifier, Week 1 | Girls | Apr 9–11, 2027 | Reno-Sparks Convention Center"
+          "url": "https://ncva.com/girls-far-western",
+          "what": "NCVA Far Western page, its second weekend",
+          "quote": "15s, 16s, 17s (Open, USA, Liberty); 13s (American, No Dinx); 18s (Prime, Select)"
+        },
+        {
+          "url": "https://ncva.com/national-qualifiers",
+          "what": "NCVA national qualifiers",
+          "quote": "April 9–11, 16–18 and 23–25, 2027 | Reno-Sparks Convention Center, Reno, Nevada"
         },
         {
           "url": "https://tm2sign.com/api/public/events/2580",
@@ -390,7 +404,7 @@
           "quote": "\"name\":\"2027 NCVA Girls Far Western National Qualifier - Wk 3\",\"state\":\"CA\",\"event_dates\":[\"2027-04-23\",\"2027-04-24\",\"2027-04-25\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "ncva-bid-tournament-2027",
@@ -410,20 +424,20 @@
       "venue": "SAFE Credit Union Convention Center (the NCVA’s page also names The Grounds, Roseville)",
       "place": "Sacramento, CA",
       "inNorCal": true,
-      "summary": "For Power League teams only.",
-      "url": "https://ncva.com/events/1993",
+      "summary": "For Power League teams only, with a cap on the teams in each age group. Registration closes Mar 8, 2027.",
+      "url": "https://ncva.com/ncva-bid-tournament",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1993",
+          "url": "https://ncva.com/ncva-bid-tournament",
           "what": "NCVA Bid Tournament page",
-          "quote": "POWER LEAGUE TEAMS ONLY | May 8–9, 2027 | Sacramento & Roseville, CA"
+          "quote": "May 8–9, 2027 at SAFE Credit Union Convention Center, Sacramento, and @the Grounds, Roseville. Another chance for Power League teams in 13s through 17s to earn bids"
         },
         {
           "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "NCVA Bid Tournament (Power League teams only) | Girls | May 8–9, 2027 | SAFE Credit Union Convention Center, Sacramento; The Grounds, Roseville"
+          "what": "NCVA 2027 special events",
+          "quote": "May 8–9, 2027 | SAFE Credit Union Convention Center, Sacramento, and @the Grounds, Roseville"
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -431,7 +445,7 @@
           "quote": "\"name\":\"2027 NCVA Bid Tournament\",\"stripe_description\":\"27BidTourney\",\"state\":\"CA\",\"event_dates\":[\"2027-05-08\",\"2027-05-09\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     },
     {
       "id": "sunset-cup-2027",
@@ -448,23 +462,23 @@
       "sessions": [],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "The Roebbelen Center @ the Grounds (the NCVA’s listing also names Capital Sports Center)",
-      "place": "Roseville, CA",
+      "venue": "The Roebbelen Center @ the Grounds (Roseville) and Capital Sports Center (McClellan)",
+      "place": "Northern California",
       "inNorCal": true,
-      "summary": "All divisions play all three days.",
-      "url": "https://ncva.com/events/1174",
+      "summary": "All divisions play all three days; each one’s site is still to be announced. Registration closes Mar 31, 2027.",
+      "url": "https://ncva.com/sunset-cup",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
-          "url": "https://ncva.com/events/1174",
+          "url": "https://ncva.com/sunset-cup",
           "what": "NCVA Sunset Cup page",
-          "quote": "All divisions will compete all three days."
+          "quote": "May 29–31, 2027 at @the Grounds in Roseville and Capital Sports Center in McClellan Park. Girls 11s through 18s in Open and Club divisions, and every division plays all three days."
         },
         {
           "url": "https://ncva.com/special-events",
-          "what": "NCVA 2026–27 special events table",
-          "quote": "Sunset Cup | Girls | May 29–31, 2027 | The Grounds, Roseville"
+          "what": "NCVA 2027 special events",
+          "quote": "May 29–31, 2027 | @the Grounds, Roseville"
         },
         {
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
@@ -472,7 +486,7 @@
           "quote": "\"name\":\"2027 NCVA Sunset Cup\",\"stripe_description\":\"2027SUNSETCUP\",\"state\":\"CA\",\"event_dates\":[\"2027-05-29\",\"2027-05-30\",\"2027-05-31\"]"
         }
       ],
-      "checkedOn": "2026-12-24"
+      "checkedOn": "2026-12-31"
     }
   ]
 }
