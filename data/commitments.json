@@ -168,13 +168,13 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d3",
-          "conference": "NESCAC",
+          "conference": "New England Small College Athletic Conference",
           "url": "https://gobatesbobcats.com/sports/field-hockey"
         },
         {
           "sport": "volleyball",
           "division": "ncaa-d3",
-          "conference": "NESCAC",
+          "conference": "New England Small College Athletic Conference",
           "url": "https://gobatesbobcats.com/sports/womens-volleyball"
         }
       ],
@@ -262,7 +262,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d1",
-          "conference": "The Ivy League",
+          "conference": "Ivy League",
           "url": "https://brownbears.com/sports/womens-soccer"
         }
       ],
@@ -358,13 +358,13 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "ACC",
+          "conference": "Atlantic Coast Conference",
           "url": "https://calbears.com/sports/field-hockey"
         },
         {
           "sport": "lacrosse",
           "division": "ncaa-d1",
-          "conference": "ACC",
+          "conference": "Atlantic Coast Conference",
           "url": "https://calbears.com/sports/womens-lacrosse"
         },
         {
@@ -424,7 +424,7 @@
         {
           "sport": "softball",
           "division": "ncaa-d1",
-          "conference": "Big West",
+          "conference": "Big West Conference",
           "url": "https://cbulancers.com/sports/softball"
         }
       ],
@@ -738,7 +738,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d1",
-          "conference": "The Ivy League",
+          "conference": "Ivy League",
           "url": "https://gocolumbialions.com/sports/womens-soccer"
         }
       ],
@@ -780,7 +780,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d1",
-          "conference": "The Ivy League",
+          "conference": "Ivy League",
           "url": "https://cornellbigred.com/sports/womens-soccer"
         }
       ],
@@ -946,7 +946,7 @@
         {
           "sport": "volleyball",
           "division": "ncaa-d3",
-          "conference": "NESCAC",
+          "conference": "New England Small College Athletic Conference",
           "url": "https://athletics.hamilton.edu/sports/womens-volleyball"
         }
       ],
@@ -1070,7 +1070,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "Big Ten",
+          "conference": "Big Ten Conference",
           "url": "https://hawkeyesports.com/sports/fhockey"
         }
       ],
@@ -1186,7 +1186,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "Atlantic 10",
+          "conference": "Atlantic 10 Conference",
           "url": "https://golhu.com/sports/field-hockey"
         }
       ],
@@ -1270,7 +1270,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d3",
-          "conference": "MIAC",
+          "conference": "Minnesota Intercollegiate Athletic Conference",
           "url": "https://athletics.macalester.edu/sports/womens-soccer"
         }
       ],
@@ -1292,7 +1292,7 @@
         {
           "sport": "lacrosse",
           "division": "ncaa-d1",
-          "conference": "MAAC",
+          "conference": "Metro Atlantic Athletic Conference",
           "url": "https://goredfoxes.com/sports/womens-lacrosse"
         }
       ],
@@ -1404,7 +1404,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "Big Ten",
+          "conference": "Big Ten Conference",
           "url": "https://mgoblue.com/sports/field-hockey"
         }
       ],
@@ -1434,7 +1434,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "Big Ten",
+          "conference": "Big Ten Conference",
           "url": "https://msuspartans.com/sports/field-hockey"
         }
       ],
@@ -1596,13 +1596,13 @@
         {
           "sport": "lacrosse",
           "division": "ncaa-d1",
-          "conference": "Big Ten",
+          "conference": "Big Ten Conference",
           "url": "https://goducks.com/sports/womens-lacrosse"
         },
         {
           "sport": "soccer",
           "division": "ncaa-d1",
-          "conference": "Big Ten",
+          "conference": "Big Ten Conference",
           "url": "https://goducks.com/sports/womens-soccer"
         }
       ],
@@ -1754,7 +1754,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d1",
-          "conference": "The Ivy League",
+          "conference": "Ivy League",
           "url": "https://goprincetontigers.com/sports/womens-soccer"
         }
       ],
@@ -1776,7 +1776,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "Atlantic 10",
+          "conference": "Atlantic 10 Conference",
           "url": "https://richmondspiders.com/sports/field-hockey"
         }
       ],
@@ -1828,7 +1828,7 @@
         {
           "sport": "lacrosse",
           "division": "ncaa-d1",
-          "conference": "Big 12",
+          "conference": "Big 12 Conference",
           "url": "https://goaztecs.com/sports/womens-lacrosse"
         }
       ],
@@ -1980,7 +1980,7 @@
         {
           "sport": "lacrosse",
           "division": "ncaa-d3",
-          "conference": "NESCAC",
+          "conference": "New England Small College Athletic Conference",
           "url": "https://bantamsports.com/sports/womens-lacrosse"
         }
       ],
@@ -2036,13 +2036,13 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d1",
-          "conference": "MPSF",
+          "conference": "Mountain Pacific Sports Federation",
           "url": "https://ucdavisaggies.com/sports/field-hockey"
         },
         {
           "sport": "lacrosse",
           "division": "ncaa-d1",
-          "conference": "Big 12",
+          "conference": "Big 12 Conference",
           "url": "https://ucdavisaggies.com/sports/womens-lacrosse"
         },
         {
@@ -2332,7 +2332,7 @@
         {
           "sport": "field-hockey",
           "division": "ncaa-d3",
-          "conference": "NEWMAC",
+          "conference": "New England Women’s and Men’s Athletic Conference",
           "url": "https://wellesleyblue.com/sports/field-hockey"
         }
       ],
@@ -2406,7 +2406,7 @@
         {
           "sport": "soccer",
           "division": "ncaa-d3",
-          "conference": "NEWMAC",
+          "conference": "New England Women’s and Men’s Athletic Conference",
           "url": "https://babsonathletics.com/sports/womens-soccer"
         }
       ],

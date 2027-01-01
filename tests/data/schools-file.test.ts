@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { getLeagueTournament } from '../../src/store/season/postseason';
-import { SCHOOL_ADDRESSES, schoolAddress } from '../../src/catalog/schools/schools';
+import { schoolAddress } from '../../src/catalog/schools/schools';
 import { SCHOOLS, schoolTableProblems } from '../../src/catalog/schools/table';
 import { TEAMS } from '../../src/catalog/teams/teams';
 import type { Game } from '../../src/model/game';
@@ -16,8 +16,8 @@ import { game } from '../support/game-builder';
 
 describe('a school’s address', () => {
   it('is there for every registry team, and for every school of the table', () => {
-    for (const t of TEAMS) expect(schoolAddress(t.slug), t.slug).toBe(SCHOOL_ADDRESSES[t.slug]);
-    expect(Object.keys(SCHOOL_ADDRESSES).sort()).toEqual(SCHOOLS.map((s) => s.slug).sort());
+    for (const t of TEAMS) expect(() => schoolAddress(t.slug), t.slug).not.toThrow();
+    for (const s of SCHOOLS) expect(schoolAddress(s.slug), s.slug).toBe(s.address);
     expect(SCHOOLS.length).toBeGreaterThan(TEAMS.length);
   });
 

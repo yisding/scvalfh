@@ -5632,7 +5632,7 @@
         }
       ],
       "notes": [
-        "MaxPreps publishes no athletes for Sobrato (status empty). The school's own roster page (roster.php?sport=582) still shows the 2024-25 names, none of them current, so it was not used; there are no players to enrich."
+        "The school's own roster page (roster.php?sport=582) still shows the 2024-25 names, none of them current, so it was not used."
       ],
       "otherRosters": {
         "checkedOn": "2026-10-03",
@@ -5824,7 +5824,7 @@
         }
       ],
       "notes": [
-        "The school publishes no field hockey roster (hhs.sanbenitohsd.gov/athletics lists the schedule and an athletic-director contact only). BenitoLink says the program has 41 players this season; MaxPreps lists 16 and its JV page is empty, so 25 names have no public source and none were added.",
+        "The school publishes no field hockey roster (hhs.sanbenitohsd.gov/athletics lists the schedule and an athletic-director contact only). BenitoLink says the program has 41 players this season.",
         "Positions: three captains' positions come from the BenitoLink story (medium). MaxPreps' 2025-26 roster (same career ids) lists a position for three more returning players; it is a different season, so none was filled. Grade and number were already complete on MaxPreps. MaxPreps' team page names the head coach as S. Moran and the statistician as T. Pierson.",
         "No SportsRecruits or Hudl field hockey profile was found for any current player; the only NCSA field hockey profile under San Benito/Hollister High that matches the roster is Kayla Reames (the others are class of 2023 and earlier)."
       ],
@@ -8488,7 +8488,7 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-10-04 by the rule in docs/DATA-SOURCES.md: none linked, because MaxPreps lists no players for Corning, so there is no one to match a page to. Hudl has a Corning High School field hockey varsity team (seasons 2024-26) with empty rosters; NCSA search surfaced no Corning field hockey school page.",
+        "Recruiting pages swept 2026-10-04 by the rule in docs/DATA-SOURCES.md: none linked, as MaxPreps listed no players for Corning that day. Hudl has a Corning High School field hockey varsity team (seasons 2024-26) with empty rosters; NCSA search surfaced no Corning field hockey school page.",
         "The school-athletics roster sweep (grade, height, number, position, coaches) has still not been done, so nothing else is filled."
       ],
       "players": [],
@@ -9318,9 +9318,9 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: MaxPreps lists no players for this team, so there is no row to link a page to.",
-        "MaxPreps lists no varsity players, so there is nobody to link. Hudl has a Marina High School (Huntington Beach) Girls Varsity Field Hockey team (644367, 2021 season) with an empty roster; FieldLevel's Marina team page lists one athlete (HS 2025) and 3 alumni.",
-        "2026-11-26, a search for a current roster outside MaxPreps (MaxPreps answered 403 that day): the school’s athletics site (marinavikingsathletics.org, its Varsity roster with the year selector on 2026-27) lists 20 players by first and last name, no number, grade or position, read twice the same; its 2025-26 view is empty and its 2026-27 JV view lists one other player. Hudl’s team 644367 still has only its empty 2021 season. Recorded as otherRosters `listed`, shown on the team page while MaxPreps lists nobody.",
+        "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: none linked, as MaxPreps listed no players for this team that day.",
+        "Hudl has a Marina High School (Huntington Beach) Girls Varsity Field Hockey team (644367, 2021 season) with an empty roster; FieldLevel's Marina team page lists one athlete (HS 2025) and 3 alumni.",
+        "2026-11-26, a search for a current roster outside MaxPreps (MaxPreps answered 403 that day): the school’s athletics site (marinavikingsathletics.org, its Varsity roster with the year selector on 2026-27) lists 20 players by first and last name, no number, grade or position, read twice the same; its 2025-26 view is empty and its 2026-27 JV view lists one other player. Hudl’s team 644367 still has only its empty 2021 season. Recorded as otherRosters `listed`.",
         "2026-11-26, recruiting pages and club ties for the 20 listed players: one page, Anna Schwab’s SportsRecruits field hockey profile (Marina High School, class of 2028), linked on her listed row. No Marina player is on any of the school’s 21 Hudl teams. Club: her own SportsRecruits CLUB block reads “VCRD, VCRD” (Ventura County Red Devils, club vcrd, current, high; clubTeam none, as for Eleanor Levy’s); in data/field-hockey/clubs.json listedAffiliations, shown on her listed row and on VCRD’s club page.",
         "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 20 names, and each player’s profile page; read twice) fills 20 grades: Ravyn Arazi (grade 9); Leyna Bui Le (grade 11); Sharaya Dunsford (grade 10); Ellene Elgindi (grade 11); Nina Endl (grade 10); Grace Fernandez (grade 12); Madian Fernandez (grade 11); Jonier Gebraeel (grade 12); Claira Ko (grade 9); Lillian Le (grade 9); Hannah Ly (grade 11); Alina Martin (grade 9); Kaila Martin (grade 12); Lily McEwen (grade 9); Reagan McEwen (grade 11); Tanith Quesada (grade 12); Aurelia Sawyer (grade 9); Anna Schwab (grade 11); Kailyn Scott-Schubert (grade 9); Bailey Uriarte (grade 9). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],

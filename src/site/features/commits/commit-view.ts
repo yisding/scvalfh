@@ -214,7 +214,7 @@ export interface CommitClassGroup {
 /** One of a college's teams on /commits: the sport, its level and conference, and its page. */
 export interface CollegeProgramRow {
   sport: CommitSport;
-  /** The sport, the division and the conference when known: ["Field hockey", "NCAA Division I", "ACC"]. */
+  /** The sport, the division and the conference when known: ["Field hockey", "NCAA Division I", "Atlantic Coast Conference"]. */
   facts: string[];
   /** This sport's page on the college's own site ("Stanford field hockey"), when the record has one. */
   link: CommitSourceLink | null;

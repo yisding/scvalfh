@@ -203,6 +203,13 @@ describe('the committed data/commitments.json', () => {
     }
   });
 
+  it('spells each conference one way, by its full name', () => {
+    const conferences = new Set(disk.colleges.flatMap((c) => c.programs.flatMap((p) => p.conference ?? [])));
+    const bare = [...conferences].map((name) => name.replace(/^The | Conference$/g, ''));
+    expect(bare.filter((name, i) => bare.indexOf(name) !== i), 'one conference, two spellings').toEqual([]);
+    expect([...conferences].filter((name) => /^[A-Z]+$/.test(name)), 'initials').toEqual([]);
+  });
+
   it('serves each commitment’s program: its college’s team in its sport', () => {
     for (const c of raw.commitments) {
       const { college, program } = commitProgram(c);

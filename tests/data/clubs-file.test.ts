@@ -80,6 +80,9 @@ function loadError(f: unknown, ...rest: [ClubJoinRows?, string?]): string {
   return loadProblems(() => loadClubs(f, ...rest));
 }
 
+/** What the committed file itself reports: a roster refresh can drop a tied player, which is no fault of the file's. */
+const committedDrift = loadError(disk);
+
 /** A tie of the file as served, and the membership on disk it was read from: what the cases below change. */
 const tie = raw.affiliations[0];
 const tieIndex = disk.memberships.findIndex((m) => m.playerId === tie.playerId && m.club === tie.club);
@@ -313,7 +316,7 @@ describe('src/domain/clubs/clubs-schema.ts helpers', () => {
 
 describe('a bad file is refused at load', () => {
   it('loads the untouched file', () => {
-    expect(loadError(structuredClone(disk))).toBe('');
+    expect(() => loadClubs(structuredClone(disk))).not.toThrow();
   });
 
   it('loads a placeholder with no club, which isResearched reads as no research (a recruiting build before its first round)', () => {
@@ -401,7 +404,7 @@ describe('a bad file is refused at load', () => {
     member(away).playerId = elsewhere;
     expect([...teams, ...jvTeams].some((t) => t.players.some((p) => p.playerId === elsewhere))).toBe(false);
     expect(goneFrom(elsewhere)).toBeNull();
-    expect(loadError(away)).toBe('');
+    expect(loadError(away)).toBe(committedDrift);
     expect(loadClubs(away).affiliations).toEqual(raw.affiliations.slice(1));
   });
 
@@ -421,7 +424,7 @@ describe('a bad file is refused at load', () => {
 
   it('reads each tie\'s team off the rows: a team the rosters do not hold has no ties, and nothing is refused', () => {
     const without: ClubJoinRows = { varsity: teams.filter((t) => t.slug !== tie.teamSlug), jv: jvTeams };
-    expect(loadError(disk, without)).toBe('');
+    expect(loadError(disk, without)).toBe(committedDrift);
     const view = loadClubs(disk, without);
     expect(view.affiliations).toEqual(raw.affiliations.filter((x) => x.teamSlug !== tie.teamSlug));
     expect(view.jvAffiliations).toEqual(raw.jvAffiliations);

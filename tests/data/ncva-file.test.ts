@@ -23,7 +23,7 @@ import { formatNcvaEventFile, isScored, setPointsLegible } from '../../src/domai
 import { SLUG_PATTERN } from '../../src/core/schema-primitives';
 import { REPO } from '../support/helpers';
 import { ALL_ROOTS, modulesUnder } from '../support/import-graph';
-import { indexNcvaEvent } from '../../src/domain/club-season/ncva-event-index';
+import { indexNcvaEvent } from '../support/ncva-event-index';
 
 const entries = readNcvaEvents(REPO);
 
