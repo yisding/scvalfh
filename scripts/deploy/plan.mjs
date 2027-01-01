@@ -2,7 +2,8 @@
 /**
  * Which sites to deploy: the first job of .github/workflows/deploy.yml. For each one it asks Cloudflare which commit the
  * site's Worker was built from (the version's tag, which deploy.sh sets) and whether any file the site is built from has
- * changed since (scripts/bundler/site-paths.mjs).
+ * changed since (scripts/bundler/site-paths.mjs). Some pages go by the day they are built, so a site built on an earlier day,
+ * Pacific, is deployed again too.
  *
  * It compares with what is LIVE, not with the push before, so a deploy that failed, was replaced in the queue or never
  * started is made up by the next one, whatever that one's own commit changed.
@@ -13,8 +14,8 @@
  *
  *   CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… node scripts/deploy/plan.mjs
  *
- * FORCE=true deploys every site. MAX_AGE_HOURS=20 also deploys a version older than that. Writes the sites to deploy to
- * GITHUB_OUTPUT as `sites`, the rows of the next job's matrix, and why for each site to the run's summary.
+ * FORCE=true deploys every site. Writes the sites to deploy to GITHUB_OUTPUT as `sites`, the rows of the next job's matrix,
+ * and why for each site to the run's summary.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -73,15 +74,18 @@ export function changedSince(commit) {
   }
 }
 
+/** @param {string | number} at */
+const pacificDay = (at) => new Date(at).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+
 /**
  * Whether to deploy, and why, in words for the run's summary.
  * @param {import('../bundler/site-paths.mjs').SiteSport} sport
  * @param {{ commit: string | null, builtAt: string } | null} live
  * @param {string[] | null} changed since the live commit
- * @param {{ force?: boolean, maxAgeHours?: number, now?: number }} [options]
+ * @param {{ force?: boolean, now?: number }} [options]
  * @returns {{ deploy: boolean, why: string }}
  */
-export function decide(sport, live, changed, { force = false, maxAgeHours = Infinity, now = Date.now() } = {}) {
+export function decide(sport, live, changed, { force = false, now = Date.now() } = {}) {
   if (force) return { deploy: true, why: 'asked for by hand' };
   if (live === null) return { deploy: true, why: 'no one version is known to be live' };
   if (changed === null) return { deploy: true, why: `the live version names no commit to compare with (${live.commit ?? 'no tag'})` };
@@ -91,8 +95,8 @@ export function decide(sport, live, changed, { force = false, maxAgeHours = Infi
     const more = files.length > 3 ? ` and ${files.length - 3} more` : '';
     return { deploy: true, why: `changed since ${since}: ${files.slice(0, 3).join(', ')}${more}` };
   }
-  const age = (now - Date.parse(live.builtAt)) / 3_600_000;
-  if (age > maxAgeHours) return { deploy: true, why: `built ${Math.floor(age)} hours ago, and its pages go by the day they are built` };
+  const builtOn = pacificDay(live.builtAt);
+  if (builtOn !== pacificDay(now)) return { deploy: true, why: `built on ${builtOn}, and its pages go by the day they are built` };
   return { deploy: false, why: `nothing it is built from has changed since ${since}` };
 }
 
@@ -100,7 +104,7 @@ export function decide(sport, live, changed, { force = false, maxAgeHours = Infi
 const row = (/** @type {string} */ sport, /** @type {{ deploy: boolean, why: string }} */ { deploy, why }) => `| ${sport} | ${deploy ? '**deploy**' : 'up to date'} | ${why} |\n`;
 
 async function main() {
-  const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, FORCE, MAX_AGE_HOURS, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY } = process.env;
+  const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, FORCE, GITHUB_OUTPUT, GITHUB_STEP_SUMMARY } = process.env;
   if (!token || !account) throw new Error(`${token ? 'CLOUDFLARE_ACCOUNT_ID' : 'CLOUDFLARE_API_TOKEN'} is not set (docs/deployment.md, "The token")`);
 
   const answers = await Promise.allSettled(SITE_SPORTS.map((sport) => liveVersion(WORKER_NAMES[sport], { account, token })));
@@ -108,7 +112,7 @@ async function main() {
   if (failures.length === SITE_SPORTS.length && failures.every((err) => err instanceof Refused)) throw failures[0];
   for (const err of failures) console.warn(`::warning::${err.message}`);
 
-  const options = { force: FORCE === 'true', maxAgeHours: MAX_AGE_HOURS ? Number(MAX_AGE_HOURS) : undefined };
+  const options = { force: FORCE === 'true' };
   const plan = SITE_SPORTS.map((sport, i) => {
     const answer = answers[i];
     const live = answer?.status === 'fulfilled' ? answer.value : null;

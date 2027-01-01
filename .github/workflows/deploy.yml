@@ -1,8 +1,9 @@
 # Brings each site's Cloudflare Worker up to main (docs/deployment.md, "How the sites deploy").
 #
 # `plan` asks Cloudflare which commit each site is serving, and names the sites that a file they are built from has
-# changed for since. Each of those then has a job that builds and uploads it. So whatever starts a deploy need not know
-# what changed, one started for nothing does nothing, and one that failed is made up by the next.
+# changed for since, or that were built on an earlier day. Each of those then has a job that builds and uploads it. So
+# whatever starts a deploy need not know what changed, one started for nothing does nothing, and one that failed is made up
+# by the next.
 #
 # It does not wait for ci: what keeps a broken commit off main is the pull request's own run, and a refresh tests its
 # data before it pushes. A build that fails leaves the site as it was.
@@ -60,7 +61,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           FORCE: ${{ inputs.force }}
-          MAX_AGE_HOURS: ${{ github.event_name == 'schedule' && '20' || '' }}
 
   site:
     name: ${{ matrix.sport }}

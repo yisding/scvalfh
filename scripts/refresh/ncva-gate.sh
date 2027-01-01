@@ -10,9 +10,10 @@
 #   2. the volleyball Worker, the build deploy.yml uploads, and the four checks ci's volleyball job runs on it, with
 #      ci's env (SCVAL_SPORT=volleyball, SCVAL_BUILD_AT): `pnpm build:cloudflare`, `pnpm assert:vinext --cloudflare`
 #      (every route prerendered and packaged), then `pnpm assert:budgets --vinext`, `pnpm assert:copy --vinext` and
-#      `pnpm assert:text-runs --vinext` on the Worker's prerender, together bounded by BUILD_TIMEOUT. SCVAL_BUILD_AT is
-#      the run's own start when the caller gives none (ci pins the repository's last update; the deploy builds at its
-#      own time).
+#      `pnpm assert:text-runs --vinext` on the Worker's prerender, together bounded by BUILD_TIMEOUT. The budgets only
+#      warn: a build grows with the season, and a size never holds the league's results back. SCVAL_BUILD_AT is the
+#      run's own start when the caller gives none (ci pins the repository's last update; the deploy builds at its own
+#      time).
 #   Not gated: the smoke and axe passes (docs/operations/runbook.md, "The NCVA league refresh", says where a failed
 #   deploy shows).
 #
@@ -69,16 +70,24 @@ fi
 
 # The volleyball Worker and its four checks, each command announced in the log so a failure names its step.
 status=0
+over="$tmp/ncva-over-budget"
+rm -f "$over"
 # shellcheck disable=SC2016 # the chain is expanded by the inner bash, step by step
-SCVAL_SPORT=volleyball SCVAL_BUILD_AT="$build_at" timeout -k 30s "$build_timeout" bash -c '
+SCVAL_SPORT=volleyball SCVAL_BUILD_AT="$build_at" OVER="$over" timeout -k 30s "$build_timeout" bash -c '
   set -euo pipefail
   for step in build:cloudflare "assert:vinext --cloudflare" "assert:budgets --vinext" "assert:copy --vinext" "assert:text-runs --vinext"; do
     echo "== pnpm ${step}"
     # shellcheck disable=SC2086 # a step is a script and its flag, split on the space
-    pnpm $step
+    if ! pnpm $step; then
+      [ "$step" = "assert:budgets --vinext" ] || exit 1
+      touch "$OVER"
+    fi
   done
 ' > "$tmp/ncva-build.log" 2>&1 || status=$?
 show "$tmp/ncva-build.log"
+if [ -e "$over" ]; then
+  echo "::warning title=NCVA gate::The volleyball Worker is over a budget (pnpm assert:budgets --vinext, in the log above). The results are not held for it."
+fi
 if [ "$status" != 0 ]; then
   step="$(grep -E '^== pnpm ' "$tmp/ncva-build.log" | tail -n 1 | sed 's/^== //')"
   {

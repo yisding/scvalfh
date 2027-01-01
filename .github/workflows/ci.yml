@@ -132,8 +132,10 @@ jobs:
           - name: Build
             run: scripts/checks/site.sh build ${{ matrix.server }}
             env:
-              # The instant the pages measure their data's age against: the same in every build of a run, and in a rerun.
-              SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+              # The instant some pages go by, such as the home page's notice of an event: when the commit was made, or the
+              # pull request last changed, so that it is the same in every build of a run, and in a rerun. A run started by
+              # hand has the last push's.
+              SCVAL_BUILD_AT: ${{ github.event.head_commit.timestamp || github.event.pull_request.updated_at || github.event.repository.pushed_at }}
 
           # What the sport's next refresh will hold its files to. Were the committed ones to fail it, every refresh would.
           - name: Test the data as a refresh does

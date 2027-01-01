@@ -29,6 +29,7 @@ on:
 permissions:
   contents: write # pushes the refresh
   actions: write # starts the deploy
+  issues: write # the shared job's, for the qualifiers
 
 jobs:
   refresh:

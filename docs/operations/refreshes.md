@@ -17,7 +17,7 @@ Times are UTC, as cron fields are. "Held" means the committed file stays and an 
 | update-data-volleyball | Saturdays 14:20, Aug to Nov | the same, with the rosters every time | snapshot, player-stats, jv, the roster files, the registry | the same | the same |
 | update-data-val-soccer | 6:30 and 15:30, Nov to Feb | the same | snapshot, jv | the same | the same |
 | update-data-festival, -shootingstar, -winterescape | every 10 minutes while games are on | update-data-tournament: `fetch-festival --event …` | that event's file | the event's data tests | Red, nothing committed; the next run reads it all again |
-| update-data-nitq | every 10 minutes on game days, and 11:17 daily, Dec and Jan | `fetch-nitq`, with `--official` once a day | nitq.json, nitq-qualified.json | the event's data tests | A site not read keeps its entry, the others are committed, then red |
+| update-data-nitq | every 10 minutes on game days, and 11:17 daily, Dec and Jan | `fetch-nitq`, with `--official` once a day; `force` reads every site again | nitq.json, nitq-qualified.json | the event's data tests | A site not read keeps its entry, the others are committed, then red |
 | watch-tournaments | while games are on, started by [the timer](#the-timer) | `scripts/refresh/watch-tournaments.ts`, for up to five hours | nothing: it starts the tournament refreshes | none | The next one starts within two minutes; the refreshes' own lines go on |
 | update-data-ncva | 7:20 and 13:20, Dec to May, up to the league's last day | `fetch-ncva` through scripts/refresh/ncva-refresh.sh | ncva-\<event\>-\<season\>.json | the whole suite and a Worker build with its checks | Held, with the issue "NCVA league refresh" |
 | check-refreshes | hourly, at :47 | [scripts/refresh/check-refreshes.ts](#when-one-fails) | nothing: it keeps the issues, and starts what never ran | none | The next one looks again |
@@ -69,7 +69,7 @@ wait in line there (`queue: max`); without it GitHub keeps one waiting run a gro
 tournament's scores cannot wait behind a season's refresh, so each tournament, the NCVA league and the club rosters have a
 group of their own.
 
-UTC hours 7 and 13 are the NCVA refresh's, and no other workflow may have a cron in them
+UTC hours 7 and 13 are the NCVA refresh's, and no other workflow that reads a source may have a cron in them
 (tests/operations/workflows/update-data-ncva.test.ts). An event whose runs would fall there leaves the hour out
 (src/domain/tournaments/live-events.ts `cronClearHoursUtc`; the NITQ's do). A new cron keeps off :00, GitHub's busiest
 minute, and GitHub starts a scheduled run 5 to 15 minutes late as it is.
@@ -129,6 +129,7 @@ script knows what its sport has: the VAL's build lists no players, so its `fetch
 | `fetch-data` | the results, into the snapshot |
 | `fetch-player-stats`, `fetch-jv`, `fetch-jv --level freshman`, `fetch-rosters --level all` | a group of files each |
 | `season/check.ts` | holds them to the tests, and puts back what the tests refuse |
+| `data-issues.ts` | the issues for what the results say that needs a person (below) |
 | `season/commit.ts` | commits what changed |
 | `push.sh`, with `season/recheck.ts` | pushes it, over whatever was pushed meanwhile |
 | `season/report.ts` | the table on the run's page, and the issues for a person (below) |
@@ -156,6 +157,10 @@ stats of 11 schools failed at every run, and nobody was told. The files record h
 before this run's says who failed last time. A read that ends before it writes anything leaves no such record, and gets
 its issue at once. The rosters are left out: a school with no JV list on MaxPreps answers 404 for it every time.
 
+**The results have the same issue, and two of their own** (scripts/refresh/data-issues.ts): "League frozen: \<sport\>
+\<league\>", when it is at two runs in a row, and "Official schedule revised: \<sport\> \<league\>", when a league changed its
+document and the new one could not be read. Each is edited while it lasts and closed by the first run that finds it over.
+
 **A better reader reads the old box scores again.** When the code that reads a box score changes, its version does, and
 each run then reads up to 300 stored ones of an older version again, varsity and JV each
 ([Player stats](../people/player-stats.md)). That adds about two and a half minutes to each of the two steps, inside their
@@ -174,8 +179,7 @@ seasons over, both have the Saturday run alone; a new season restores the two da
 (a quad day's varsity game tips at 7:45 PM), the VAL an hour after soccer.
 
 **What differs** is each sport's own `secondary` in src/catalog/sports/\<sport\>.ts, the sources it is read from beside its
-first, with the reasons there. Two steps are field hockey's alone: poppler, for the schedules it reads as PDFs, and an
-issue per official schedule revised upstream and per league frozen twice running (scripts/refresh/data-issues.ts).
+first, with the reasons there. One step is field hockey's alone: poppler, for the schedules it reads as PDFs.
 
 ## The TourneyMachine events
 
@@ -203,8 +207,8 @@ tournament-refreshes.test.ts holds them to that copy, never to the live file: th
 paste (`pnpm festival-crons --event <event> --check`).
 
 **The load.** The fetch first asks TourneyMachine for a version stamp of some 30 bytes (`TournamentResultsLastUpdated`, which
-its own web app polls), and reads nothing more when it is the committed file's `sourceVersion`. So the source sees about 36
-tiny requests an hour for a tournament being played, six of them these runs' and thirty the timer's, and the whole feed
+its own web app polls), and reads nothing more when it is the committed file's `sourceVersion`. So the source sees about 66
+tiny requests an hour for a tournament being played, six of them these runs' and sixty the watch's, and the whole feed
 only when its stamp has moved. The event's days carry the year the crons cannot, so the lines do nothing in a later year.
 `force` reads the event on any day, whatever its stamp.
 
@@ -222,7 +226,8 @@ site in its window the run reads nothing. On a game day the runs ask only after 
 before.
 
 A site that cannot be read keeps its committed entry. The others are committed first, and the job then ends red, so the
-run says which.
+run says which. One that the search does not give is no failure, as it may be posted late: the runs warn of it from two days
+before it plays, and from its first day it has an issue until it is read (scripts/refresh/unlisted-qualifiers.ts).
 
 ## The NCVA league
 
@@ -239,7 +244,7 @@ the fetch makes one request and writes nothing. When a flag that was on is turne
 committed file with just those taken out is committed, whatever the gate says, and the rest of the read waits.
 
 **The gate is `ci`'s part for the file**: the whole suite, then the volleyball Worker's build and four of the checks `ci`
-runs on it (scripts/refresh/ncva-gate.sh). Not the typecheck, the lint, the smoke test or axe. It runs on exactly the tree
+runs on it, one of which, the budgets, only warns (scripts/refresh/ncva-gate.sh). Not the typecheck, the lint, the smoke test or axe. It runs on exactly the tree
 to be committed, and once more if a rebase moved the base. A base that moves again after that pushes nothing but a
 withdrawal. A failed deploy shows as a failed `deploy` run.
 

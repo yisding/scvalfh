@@ -1,103 +1,86 @@
 /**
- * What a refresh read that needs a person, one issue each: an official schedule revised upstream (a stale
- * `official-revision-check` source row), and a league frozen in this run AND the previous one, with the published reasons.
+ * What the results say that needs a person, an issue for each as long as it lasts: an official schedule revised upstream,
+ * a league frozen at two runs in a row, and the teams whose results could not be read at two runs in a row. A single bad
+ * run opens neither of the last two: it is most often the source's bad hour.
  *
- *   GH_TOKEN=… pnpm exec tsx scripts/refresh/data-issues.ts     after the fetch, before the commit
+ *   SCVAL_SPORT=soccer tsx scripts/refresh/data-issues.ts     after the fetch, before the commit
  *
- * Compares the results just read with the committed ones. No committed ones count as no league frozen before.
+ * Compares the results just read with the committed ones.
  */
-
 import { readFileSync } from 'node:fs';
 
-import { plural } from '../../src/core/words';
-import type { SnapshotMeta } from '../../src/ingest/pipeline/contract';
-import { TIME_ZONE } from '../../src/core/time-zone';
+import { DATA_DIR, SPORT_ID } from '../../src/catalog/sports/current';
+import { formatStamp } from '../../src/core/dates';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
 import type { Snapshot } from '../../src/model/snapshot';
 import { runCliIfMain } from '../lib/cli';
 import { git } from '../lib/git';
-import { writeIssue } from '../lib/issues';
-import { DATA_DIR } from '../../src/catalog/sports/current';
+import { closeIssue, openTitles, writeIssue } from '../lib/issues';
+import { differs } from './season/files';
+import { resultsUnreadTwice, unreadIssue, unreadTitleOf } from './season/unread';
 
-export interface DataIssue {
+/** One thing looked at: what its issue says, or null when it is as it should be and has none. */
+export interface DataState {
   title: string;
-  body: string;
+  body: string | null;
 }
 
-/** What is read of the previous run's meta: its league states. */
-export type PreviousMeta = { leagues: ReadonlyArray<Pick<SnapshotMeta['leagues'][number], 'id' | 'state'>> };
+const issueOf = (said: string, run: string) => `${said}
 
-export function buildDataIssues(
-  snapshot: Snapshot,
-  meta: Pick<SnapshotMeta, 'fetchedAt'>,
-  prevMeta: PreviousMeta | null,
-): DataIssue[] {
-  const leagues = new Map(snapshot.season.leagues.map((l) => [l.id, l]));
-  const out: DataIssue[] = [];
+**The last run:** ${run}
 
-  for (const row of snapshot.sources) {
-    if (row.kind !== 'official-revision-check' || row.status !== 'stale') continue;
-    const league = row.scope?.league === undefined ? undefined : leagues.get(row.scope.league);
-    if (!league) continue;
+What to do: docs/operations/runbook.md, “A sport's refresh”. The first refresh that finds it over closes this issue.
+`;
+
+function revisedSchedules({ sources, season }: Snapshot, run: string): DataState[] {
+  // A league can have two checks under one title: of its schedule, and of the page where it posts changes.
+  const checks = Map.groupBy(sources.filter(({ kind }) => kind === 'official-revision-check'), ({ scope }) => {
+    const league = season.leagues.find(({ id }) => id === scope?.league);
     // A one-division league's schedule is the league's; only a split league names the division.
-    const division = league.divisions.length > 1
-      ? league.divisions.find((d) => d.id === row.scope?.division)
-      : undefined;
-    out.push({
-      title: `Official schedule revised: ${league.shortName}${division ? ` ${division.label}` : ''}`,
-      body: `${row.error ?? 'The upstream document changed after our bundled copy.'}\n\nChecked: ${row.url}\nRun: ${meta.fetchedAt}`,
-    });
-  }
-
-  const prevFrozen = new Set((prevMeta?.leagues ?? []).filter((l) => l.state === 'frozen').map((l) => l.id));
-  for (const h of snapshot.leagueHealth) {
-    if (h.state !== 'frozen' || !prevFrozen.has(h.leagueId)) continue;
-    const name = leagues.get(h.leagueId)?.shortName ?? h.leagueId;
-    const since = h.lastFreshAt ? frozenSince(h.lastFreshAt) : 'the start of the season';
-    out.push({
-      title: `${name} frozen since ${since}`,
-      body: `${h.reasons.join('\n\n') || 'Frozen.'}\n\nRun: ${meta.fetchedAt}`,
-    });
-  }
-  return out;
-}
-
-/**
- * The frozen-league title's stamp, e.g. "Oct 1, 8:00 PM" in Pacific time. The title is the key an
- * open issue is found by, so it keeps the exact format the issues have always
- * been opened with, not src/core/dates's formatStamp: a new format would miss every issue already open
- * and open a duplicate beside it.
- */
-function frozenSince(lastFreshAt: string): string {
-  return new Date(lastFreshAt).toLocaleString('en-US', {
-    timeZone: TIME_ZONE,
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
+    const division = league && league.divisions.length > 1 ? league.divisions.find(({ id }) => id === scope?.division) : undefined;
+    return `Official schedule revised: ${[SPORT_ID, league?.shortName, division?.label].filter(Boolean).join(' ')}`;
+  });
+  return [...checks].flatMap(([title, rows]): DataState[] => {
+    const revised = rows.filter(({ status }) => status === 'stale').map(({ error, url }) => `${error ?? 'The upstream document changed after our copy.'}\n\nChecked: ${url}`);
+    if (revised.length > 0) return [{ title, body: issueOf(revised.join('\n\n'), run) }];
+    // One that failed or was not made cannot say that it is over.
+    return rows.every(({ status }) => status === 'ok') ? [{ title, body: null }] : [];
   });
 }
 
-/** The league states of a meta file's text, or null when it is unreadable or has none. */
-export function readPreviousMeta(text: string): PreviousMeta | null {
-  let raw: unknown;
-  try {
-    raw = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  const leagues = (raw as { leagues?: unknown } | null)?.leagues;
-  return Array.isArray(leagues) ? { leagues: leagues as PreviousMeta['leagues'] } : null;
+function frozenLeagues(now: Snapshot, before: Snapshot, run: string): DataState[] {
+  const frozenBefore = new Set(before.leagueHealth.filter(({ state }) => state === 'frozen').map(({ leagueId }) => leagueId));
+  return now.leagueHealth.map(({ leagueId, state, lastFreshAt, reasons }) => {
+    const name = now.season.leagues.find(({ id }) => id === leagueId)?.shortName ?? leagueId;
+    const shown = lastFreshAt ? `The site shows ${name} as of ${formatStamp(lastFreshAt)}.` : `The site has shown nothing of ${name} this season.`;
+    return {
+      title: `League frozen: ${SPORT_ID} ${name}`,
+      body: state === 'frozen' && frozenBefore.has(leagueId) ? issueOf([shown, ...reasons].join('\n\n'), run) : null,
+    };
+  });
+}
+
+export function dataStates(now: Snapshot, before: Snapshot, run: string): DataState[] {
+  const unread = resultsUnreadTwice(now, before);
+  return [
+    ...revisedSchedules(now, run),
+    ...frozenLeagues(now, before, run),
+    { title: unreadTitleOf('results'), body: unread.length > 0 ? unreadIssue('results', unread, true, run) : null },
+  ];
 }
 
 export function main(): number {
-  const metaFile = `${DATA_DIR}/snapshot.meta.json`;
-  const committed = git('ls-files', '--', metaFile) ? git('show', `HEAD:${metaFile}`) : '';
-  const snapshot = loadSnapshot(JSON.parse(readFileSync(`${DATA_DIR}/snapshot.json`, 'utf8')));
-  const meta = JSON.parse(readFileSync(metaFile, 'utf8')) as SnapshotMeta;
-  const issues = buildDataIssues(snapshot, meta, readPreviousMeta(committed));
-  for (const { title, body } of issues) writeIssue(title, body);
-  console.log(`${plural(issues.length, 'issue')} opened or updated`);
+  const { FLAGS = '', RUN_URL = 'this run' } = process.env;
+  const file = `${DATA_DIR}/snapshot.json`;
+  // A run of some leagues carries the others frozen, and one out of season reads nothing.
+  if (FLAGS.includes('--leagues') || !differs('HEAD', [file])) return 0;
+
+  const states = dataStates(loadSnapshot(JSON.parse(readFileSync(file, 'utf8'))), loadSnapshot(JSON.parse(git('show', `HEAD:${file}`))), RUN_URL);
+  const open = openTitles();
+  for (const { title, body } of states) {
+    if (body !== null) writeIssue(title, body);
+    else if (open.has(title)) closeIssue(title, `No longer so: ${RUN_URL}.`);
+  }
   return 0;
 }
 

@@ -115,7 +115,7 @@ describe('the SEASON files', () => {
       ['RootShell.tsx', 'getFestival'],
       ['RootShell.tsx', 'getFetchedAt'],
       ['RootShell.tsx', 'getTeams'],
-      ['SiteHeader.tsx', 'getSitePhase'],
+      ['SiteHeader.tsx', 'isSeasonOver'],
     ]);
   });
 

@@ -13,14 +13,15 @@ import { REPO } from '../support/helpers';
 import { commitAll, git, gitInit, put, scratchDir, textOf } from '../support/shell';
 
 const COMMIT = 'a'.repeat(40);
-const NOW = Date.parse('2026-12-28T12:00:00Z');
-const live = { commit: COMMIT, builtAt: '2026-12-28T02:00:00Z' };
+/** Both on December 28, Pacific. */
+const now = Date.parse('2026-12-28T20:00:00Z');
+const live = { commit: COMMIT, builtAt: '2026-12-28T08:30:00Z' };
 
 describe('decide', () => {
   it('deploys the site whose data changed, and leaves the other four', () => {
     const changed = ['data/soccer/snapshot.json', 'data/players.json', 'docs/x.md'];
-    expect(decide('soccer', live, changed)).toEqual({ deploy: true, why: 'changed since aaaaaaaa: data/soccer/snapshot.json' });
-    for (const other of ['field-hockey', 'basketball', 'volleyball', 'val-soccer'] as const) expect(decide(other, live, changed).deploy, other).toBe(false);
+    expect(decide('soccer', live, changed, { now })).toEqual({ deploy: true, why: 'changed since aaaaaaaa: data/soccer/snapshot.json' });
+    for (const other of ['field-hockey', 'basketball', 'volleyball', 'val-soccer'] as const) expect(decide(other, live, changed, { now }).deploy, other).toBe(false);
   });
 
   it('deploys on shared code, naming a few of the files', () => {
@@ -31,13 +32,13 @@ describe('decide', () => {
   it('deploys what it cannot tell, and what it is told to', () => {
     expect(decide('soccer', null, null).deploy).toBe(true);
     expect(decide('soccer', { ...live, commit: null }, null).deploy).toBe(true);
-    expect(decide('soccer', live, [], { force: true }).deploy).toBe(true);
+    expect(decide('soccer', live, [], { now, force: true }).deploy).toBe(true);
   });
 
-  it('deploys a version older than the age it is given, and never by age without one', () => {
-    expect(decide('soccer', live, [], { now: NOW, maxAgeHours: 9 })).toEqual({ deploy: true, why: 'built 10 hours ago, and its pages go by the day they are built' });
-    expect(decide('soccer', live, [], { now: NOW, maxAgeHours: 11 }).deploy).toBe(false);
-    expect(decide('soccer', live, [], { now: NOW + 1e12, maxAgeHours: undefined }).deploy).toBe(false);
+  it('deploys a version built on an earlier day, Pacific, however few hours ago', () => {
+    const builtAt = '2026-12-28T07:30:00Z';
+    expect(decide('soccer', { ...live, builtAt }, [], { now: Date.parse('2026-12-28T07:59:00Z') }).deploy).toBe(false);
+    expect(decide('soccer', { ...live, builtAt }, [], { now: Date.parse('2026-12-28T08:01:00Z') })).toEqual({ deploy: true, why: 'built on 2026-12-27, and its pages go by the day they are built' });
   });
 });
 
@@ -64,10 +65,10 @@ describe('the script', () => {
     result?: unknown;
   }
 
-  /** Cloudflare's answers for one site: the version serving it, built from the commit `tag` names. */
-  const serving = (sport: keyof typeof WORKER_NAMES, tag?: string): Record<string, Answer> => ({
+  /** Cloudflare's answers for one site: the version serving it, built today unless told, from the commit `tag` names. */
+  const serving = (sport: keyof typeof WORKER_NAMES, tag?: string, builtAt = new Date().toISOString()): Record<string, Answer> => ({
     [`/scripts/${WORKER_NAMES[sport]}/deployments`]: { result: { deployments: [{ versions: [{ version_id: 'v2', percentage: 100 }] }, { versions: [{ version_id: 'v1', percentage: 100 }] }] } },
-    [`/workers/${WORKER_NAMES[sport]}/versions/v2`]: { result: { created_on: '2026-12-28T02:00:00Z', annotations: { 'workers/triggered_by': 'version_upload', ...(tag ? { 'workers/tag': tag } : {}) } } },
+    [`/workers/${WORKER_NAMES[sport]}/versions/v2`]: { result: { created_on: builtAt, annotations: { 'workers/triggered_by': 'version_upload', ...(tag ? { 'workers/tag': tag } : {}) } } },
   });
   const allServing = (tag?: string) => Object.assign({}, ...SITE_SPORTS.map((sport) => serving(sport, tag))) as Record<string, Answer>;
 
@@ -110,6 +111,11 @@ describe('the script', () => {
   it('compares each site with its own live commit', () => {
     const at = checkout('src/a.ts');
     expect(plan(at, { ...allServing(at.second), ...serving('basketball', at.first) }).sports).toEqual(['basketball']);
+  });
+
+  it('names a site built on an earlier day, with nothing changed since', () => {
+    const at = checkout('docs/a.md');
+    expect(plan(at, { ...allServing(at.second), ...serving('volleyball', at.second, '2026-12-28T02:00:00Z') }).sports).toEqual(['volleyball']);
   });
 
   it('names a site whose live version has no tag, or one that is no commit there', () => {

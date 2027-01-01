@@ -11,6 +11,11 @@ describe('ci.yml', () => {
     expect(ci).toContain(`sport: [${SITE_SPORTS.join(', ')}]\n        server: [workers]\n`);
   });
 
+  it('builds the pages of the day of the change, and the same ones in a rerun', () => {
+    // Each is in the event, which a rerun is given again. The repository's own `updated_at` is when its settings last changed.
+    expect(stepBody(ci, 'Build')).toContain('SCVAL_BUILD_AT: ${{ github.event.head_commit.timestamp || github.event.pull_request.updated_at || github.event.repository.pushed_at }}\n');
+  });
+
   it('compares a pull request with the commit it was merged onto, and needs both commits for it', () => {
     // GitHub checks out the merge of the two, so its first parent is main as it was then: a record edited on main since
     // is never put on the pull request.

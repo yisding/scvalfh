@@ -26,10 +26,6 @@ describe('deploy.yml', () => {
     for (const [name, key] of [['SCVAL_SPORT', 'sport'], ['SITE_URL', 'origin']]) expect(site).toContain(`${name}: \${{ matrix.${key} }}\n`);
   });
 
-  it('gives only the daily run an age at which a site is built again', () => {
-    expect(stepBody(plan, 'Compare each site with main')).toContain("MAX_AGE_HOURS: ${{ github.event_name == 'schedule' && '20' || '' }}");
-  });
-
   it('builds main’s tip, one deploy of a site at a time, and never stops one halfway', () => {
     for (const job of [plan, site]) expect(stepBody(job, 'Check out')).toContain('ref: main\n');
     expect(site).toMatch(/concurrency:\n {6}group: deploy-\$\{\{ matrix\.sport \}\}\n {6}cancel-in-progress: false\n/);

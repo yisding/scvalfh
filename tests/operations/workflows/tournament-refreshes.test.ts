@@ -130,6 +130,13 @@ describe('the job they share', () => {
     expect([last, ifOf(JOB, last)]).toEqual(['Fail when not everything could be read', "steps.fetch.outcome == 'failure'"]);
   });
 
+  it('tells of a site that is not listed whether or not there is anything to commit, where the fetch names any', () => {
+    const name = 'Tell of a site that is not listed';
+    expect(ifOf(JOB, name)).toBe('steps.fetch.outputs.unlisted');
+    expect(stepBody(JOB, name)).toContain('UNLISTED: ${{ steps.fetch.outputs.unlisted }}');
+    expect(steps.indexOf(name)).toBeLessThan(steps.indexOf('Commit'));
+  });
+
   it('tests each event with its own file’s test and the tests of what the events share', () => {
     const step = stepBody(JOB, 'Test what was committed');
     expect(step).toContain('"tests/data/$EVENT-file.test.ts"');

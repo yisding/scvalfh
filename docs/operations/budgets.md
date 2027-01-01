@@ -26,7 +26,8 @@ file a subject, each beside its current number. This page says how a limit is se
   **Its start-up JS** has one line for every sport, 1600 KB.
 - **Warning or failure.** A page's weight and the snapshot's grow with the season's data, so since 2026-12-01 one over its
   line is a warning on the run: a busy week of games never turns ci red (the soccer and basketball `/schedule` pages did,
-  that day). First-load JS and the Worker's lines fail, as does a page that is not there.
+  that day). First-load JS and the Worker's lines fail, as does a page that is not there. In the NCVA refresh's gate
+  (scripts/refresh/ncva-gate.sh) none fails: a size never holds a league's results back.
 
 After filling a bracket file (data/field-hockey/ccs-bracket-*.json, sds-brackets-*.json), measure `/playoffs` again in the
 same change: the drawn brackets add about 8 KB.
@@ -35,31 +36,31 @@ same change: the drawn brackets add about 8 KB.
 
 | Measure | Limit |
 |---|---|
-| the sport's snapshot.json, raw | SNAPSHOT_MAX_BYTES, 3.2 MB; a note over SNAPSHOT_WARN_BYTES, 2.4 MB (src/ingest/pipeline/steps/assemble-step.ts) |
+| the sport's snapshot.json, raw | SNAPSHOT_MAX_BYTES, 6.5 MB; a note over SNAPSHOT_WARN_BYTES, 5.5 MB (src/ingest/pipeline/steps/assemble-step.ts) |
 | `/` HTML and RSC | each 4.4 × `index` |
 | `/standings` | 1.5 × `standings` (volleyball 1.8 ×) |
 | each `/standings/<league>` | 1.8 × `standings` |
 | `/schedule` | 0.8 × `schedule` (volleyball 0.9 ×) |
 | each `/schedule/<league>` | 2.0 × `schedule` |
-| `/teams`; largest `/teams/<slug>` | 5.6 ×, 6.0 × `teams` |
+| `/teams`; largest `/teams/<slug>` | 5.6 ×, 7.2 × `teams` |
 | `/playoffs` | 5.1 × `playoffs` |
 | `/leaders` | 2.7 × `standings` |
 | the festival's hub, schedule, clubs; largest division, team (field hockey) | 0.5, 0.6, 0.4; 0.4, 0.3 × `schedule` |
 | Shooting Star's, the same five | 0.8, 1.2, 0.5; 0.7, 0.3 × `schedule` |
 | the Winter Escape's, the same five (DESIGN §54) | 0.5, 0.7, 0.4; 0.7, 0.3 × `schedule` |
-| the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.2 × `schedule` |
+| the NITQ's season hub; the largest of a site's five (DESIGN §49) | 0.4; 0.4, 0.4, 0.3, 0.4, 0.3 × `schedule` |
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
 | `/national-clubs`; largest club page (DESIGN §59, §74) | 0.4, 0.4 × `schedule` |
 | `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.3, 0.4 × `schedule` |
 | `/rankings` (field hockey, DESIGN §78) | 1.1 × `schedule` |
-| largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 0.9 × `schedule` |
-| `/club-season/your-teams`; largest club team season | 0.5, 0.3 × `schedule` |
-| `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 2.8 × `schedule` |
+| largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 1.1 × `schedule` |
+| `/club-season/your-teams`; largest club team season | 0.7, 0.3 × `schedule` |
+| `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 3.2 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 25 KB |
 | first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 25 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 25 KB where home is Scores, `index` + 25 KB where it is the club season |
 | the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 16 KB |
-| Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1000, + 1100, + 1500, + 1600, − 100 KB |
+| Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1300, + 1100, + 1500, + 1900, − 100 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
 
 The rows of a live event name its pages by the event (`/festival/clubs`), wherever they are under `/tournaments`.
@@ -108,6 +109,12 @@ switcher added no client module; the deltas are under "First-load JS"). The snap
 
 The design review's estimates (`/` 3.3–3.5 ×, `/teams` 6.5 ×, `/standings` 1.5 ×, `/schedule` 0.75 ×, `/leaders` 2.4
 ×) were estimates; the multipliers above are from the measurement.
+
+### The snapshot
+
+6.5 and 5.5 MB since 2026-12-31 (3.2 and 2.4 before), one pair for every sport, above a whole season of the largest.
+That day's files: volleyball, its season over, 5,150,372 B; basketball 4,277,008; soccer 2,889,759; field hockey, its
+season over, 2,490,738; the VAL 116,177.
 
 ### `/`
 
@@ -161,6 +168,8 @@ baseline) with both the Roster and the Player stats section; 6.0 × leaves room 
 table per player. On 2026-10-04 Tamalpais was still the largest (41,605 B, 4.3 ×) and the largest EAL page was Davis
 (37,276 B). Unchanged on 2026-10-06 (DESIGN §24.6): all 99, the largest still Tamalpais (49,311 B, 5.1 ×, 85 % of the
 line; 45,893 B on the five-league tree); the SoCal pages run from 27,900 (Southwest) to 45,382 B (Canyon Hills).
+7.2 × since 2026-12-31 (it was 6.0 ×): volleyball's St. Ignatius, its season over, 61,779 B, and basketball's Saint
+Francis were over the old line, 58,086 B; 89 % of 69,703 B.
 
 ### `/playoffs`
 
@@ -263,6 +272,10 @@ Since DESIGN §49.8 each line holds the largest page of its kind across every po
 (0.4), schedule 27.7 (0.3), clubs 22.5 (0.21 → 0.3), division 31.9 (ithaca/u16: 0.30 → 0.4), club 28.8 (0.3), team
 18.8 (0.2).
 
+The team line, 2026-12-31: Fitchburg's schedule is posted, none of its 192 games played, and its largest team page
+(u16-nee-red) is 25,831 B on the Worker, over 0.2 × (24,089 B), so 0.3 (71 % of 36,133 B), which leaves room for its
+scores.
+
 The season hub, /nitq (DESIGN §49.8), which grows with every team qualified. Built 2026-12-20 with 68 of 324 NIT
 places decided: 25.9 KB. The same page rendered over a full season (Brighton's results copied to all fourteen sites,
 every place decided) adds 5.8 KB of gzip to the page's own markup, so about 31.7 KB built: 31.7 × 1.12 / 117.6 = 0.30,
@@ -334,12 +347,13 @@ The largest day page (Sat May 9, 2026: 535 of the day's 593 matches, those of lo
 card hidden in the markup) is 95,594 B at level 9 (1,856,027 B before compression), 0.9 × `schedule`'s 120,444 B =
 108,400 B: it is 88 % of its line (§24.6: 95,594 × 1.12 / 120,444 = 0.889, rounded up), so the headroom is 12 %, thin:
 a heavier season's day (more local teams, or a second event the same day) will need the line looked at, and the day
-page cannot be cut without dropping matches a family looks for (DESIGN §41.7).
+page cannot be cut without dropping matches a family looks for (DESIGN §41.7). 1.1 × since 2026-12-31: the same day is
+113,428 B on the Worker, over that line; 86 % of 132,488 B.
 
 The followed teams' page: a hidden card for each of the 422 teams, 46,052 B at level 9 (626,454 B raw) → 0.5 × (46,052
 × 1.12 / 120,444 = 0.43, rounded up to a tenth), 58.8 KB; the hub that carried the cards weighed 56.8 KB (DESIGN
 §41.9). The season in every follow value and the stale line's rules (DESIGN §41.8) came after: about 49,300 B expected,
-not yet built.
+not yet built. 0.7 × since 2026-12-31: 66,361 B on the Worker, over 60,222 B; 79 % of 84,311 B.
 
 A team's season page: 0.3 × since 2026-12-14 (it was 0.2 ×), by the rule: the largest, academy-volleyball's 2025-26
 g17acdvp1nc, 28,432 B on the Worker (26.0 KB on Next), over the old 24,089 B line.
@@ -359,7 +373,8 @@ line.
 /recruiting, which has a row per tied player and, since item 7 (DESIGN §17.4), a team link on 502 of its 828 rows: it
 had no line. §24.6's rule on 2026-12-12 at level 9: 151,595 B before item 7, 172,265 B after (1.43 × schedule's
 120,444 B); measured × 1.12 / baseline, rounded up to one decimal, is 1.7 × (204,755 B; 84%). 2.8 × since 2026-12-14
-(it was 1.7 ×), by the rule: 298,831 B on the Worker (285.4 KB on Next): the ties grew.
+(it was 1.7 ×), by the rule: 298,831 B on the Worker (285.4 KB on Next): the ties grew. 3.2 × since 2026-12-31: they
+grew again, to 339,761 B; 88 % of 385,421 B.
 
 ### First-load JS
 
@@ -413,11 +428,14 @@ a line added to one of them counts here first. On 2026-12-28 it is 494,426 B on 
 
 ### The Worker
 
-Field hockey's measured 2,383,230 B on 2026-12-25, 97 % of its line (baseline + 1000 KB, 2,449,651 B), and its
-start-up JS 1,296.6 of 1600 KB. `/rankings` adds its code and none of its data, which is read when the site is built.
-The line is due to be measured again and moved by the rule above.
+Newest first. Two lines moved on 2026-12-31, from ci's own builds of that day, by the rule above: field hockey, 2,370.8 KB
+and 99.1 % of its line, + 1000 → + 1300 KB (88.1 % used); volleyball, 2,915.3 KB and 97.4 %, + 1600 → + 1900 KB (88.6 %).
+What the other three used: basketball 92.6 %, soccer 91.5 %, the VAL 86.2 %.
 
-Newest first. The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
+Field hockey measured 2,383,230 B on 2026-12-25, 97 % of the line it then had, and its start-up JS 1,296.6 of 1600 KB.
+`/rankings` adds its code and none of its data, which is read when the site is built.
+
+The older notes that say a cut "is not done yet" mean the one of 2026-12-15.
 
 vinext 1.4.9 (2026-12-28) added 22.1 KB to the VAL's Worker, 1,088.8 → 1,110.9 KB, over a line it had filled to 99.7 %.
 By the rule of every move below its line goes from - 300 to - 100 KB (86 % used). The other four had the room.
