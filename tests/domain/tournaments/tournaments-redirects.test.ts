@@ -141,6 +141,7 @@ describe('a club’s old page at one event (DESIGN §74.1): permanent, one hop, 
       // A page a club had by its teams' name, before the registry said whose they are.
       ['/tournaments/nitq-fitchburg/2027/clubs/aim-fh', '/national-clubs/aim-athletes#nitq-fitchburg-2027'],
       ['/tournaments/nitq-fitchburg/2027/clubs/omega-blue', '/national-clubs/omega#nitq-fitchburg-2027'],
+      ['/tournaments/nitq-fitchburg/2027/clubs/kearsarge', '/national-clubs/summit#nitq-fitchburg-2027'],
     ] as const) {
       expectOneHop(from, to, 308);
     }

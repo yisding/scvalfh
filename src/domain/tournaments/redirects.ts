@@ -63,7 +63,7 @@ const FITCHBURG_CLUBS: Readonly<Record<string, readonly string[]>> = {
   patriot: ['patriot-1', 'patriot-2', 'patriot-3', 'patriot-4', 'patriot-5'],
   'rye-fha': ['rye-fh-academy'],
   'seacoast-united': ['seacoast'],
-  summit: ['monroe'],
+  summit: ['kearsarge', 'monroe'],
 };
 
 const FITCHBURG_MOVES: readonly ClubPageMove[] = Object.entries(FITCHBURG_CLUBS).flatMap(([to, slugs]) => slugs.map((from) => ({ festivalKey: 'nitq/fitchburg', from, to: `${CLUB_PAGES}/${to}` })));

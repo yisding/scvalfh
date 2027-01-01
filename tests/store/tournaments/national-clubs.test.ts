@@ -140,6 +140,7 @@ describe('tieTeam: one rule for the events and the rating', () => {
     expect(tieTeam(raw, 'MAYHEM Blaze', 'nitq')).toEqual({ club: 'mayhem', via: 'prefix' });
     expect(tieTeam(raw, 'SI Huskies', 'nitq')).toEqual({ club: 'strong-island', via: 'team' });
     expect(tieTeam(raw, 'Surge Orange', 'nitq')).toEqual({ club: 'electric-surge', via: 'team' });
+    expect(tieTeam(raw, 'U19 kearsarge', 'nitq')).toEqual({ club: 'summit', via: 'team' });
     // Two New York clubs are Stampedes; USA Field Hockey's assignments send only Williamsville's to these qualifiers
     // (§64.1). Many clubs name a team Storm: these are MetroWest's, by the owner's word and by LIFT's own page (§76.11).
     expect(tieTeam(raw, 'Stampede U19 Black', 'nitq')).toEqual({ club: 'williamsville-stampede', via: 'team' });

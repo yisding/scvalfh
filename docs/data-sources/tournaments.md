@@ -459,6 +459,13 @@ name: 109 such clubs. The `nitq` event now lists 50 clubs, every one a club the 
   Ithaca too and no page names either team. "U19 Purple" (Downingtown): TourneyMachine prints no club, and UPRISE,
   Alpha, Shore Byrds, Marojoka and Maryland Monarchs have all named a team Purple.
 
+- **"U19 kearsarge" (Fitchburg) is Summit's**, 2027-01-01, by the owner. A "Summit Kearsarge" ("Summit Kersarge" at one) has played
+  the Hampton qualifiers of 2025 and 2026, two Winter Bashes and the 2024 Arctic Bash, and no other club has used the name. It is an entry of the event's
+  `teams`, as "U16 Monroe" is. Once Fitchburg's games are rated, the registry's own `teams` needs it too. The site has five more
+  names that Summit has used and no team called Summit: "U16 Liberty", "U16 major", "U16 monadnock", "U19 Monadnock" and "U19
+  Washington". They are tied to no club until the owner says: Monadnock Moose (§1.16q) could be the two Monadnocks. USA Field Hockey
+  had posted no site assignments for 2026-27 by that day, which would give the number of Summit's teams.
+
 Profiles the research added or changed, each with its quotes in the club's `evidence`: PPA (Nazareth, Pa., and a
 description), Viper (Royersford, Pa.), Total Dutch and Empower (descriptions), Electric Surge (Kingston, Pa., which its
 entry already quoted), Strong Island (Medford, N.Y., its practice fields; site and description), CNY (Binghamton,
