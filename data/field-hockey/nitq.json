@@ -16759,7 +16759,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-21T02:45:36.539Z",
+      "fetchedAt": "2027-01-01T04:34:45.153Z",
       "fields": [
         {
           "id": "field-1",
@@ -17713,6 +17713,7 @@
             1,
             2
           ],
+          "settledBy": "shoot-out",
           "sides": [
             {
               "label": "Hudson Valley I",
@@ -17873,6 +17874,7 @@
             0,
             3
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "Spirit of USA 2",
@@ -17960,6 +17962,7 @@
             3,
             0
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "SI Huskies",
@@ -18076,6 +18079,7 @@
             3,
             0
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "Centercourt FHC I",
@@ -18137,6 +18141,7 @@
             3,
             0
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "New Heights U16 Pink",
@@ -19312,9 +19317,10 @@
           "number": "P9",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "score": [
-            1,
-            1
+            3,
+            0
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "PPA Fury",
@@ -19429,8 +19435,9 @@
           "poolId": "h20261211142502629823b5f301e9441-c",
           "score": [
             0,
-            4
+            3
           ],
+          "settledBy": "forfeit",
           "sides": [
             {
               "label": "New Heights U19 Black",
@@ -19774,7 +19781,7 @@
           "status": "final"
         }
       ],
-      "sourceVersion": "v6_12/21/2026 1:01:18 AM",
+      "sourceVersion": "v6_12/28/2026 1:26:09 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -20342,12 +20349,12 @@
           "name": "New Heights U19 Black",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 6,
-            "gd": 0,
-            "gf": 6,
-            "l": 1,
-            "pts": 4,
-            "t": 1,
+            "ga": 7,
+            "gd": -2,
+            "gf": 5,
+            "l": 2,
+            "pts": 3,
+            "t": 0,
             "w": 1
           },
           "slug": "u19-new-heights-black"
@@ -20375,8 +20382,8 @@
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
             "ga": 1,
-            "gd": 11,
-            "gf": 12,
+            "gd": 10,
+            "gf": 11,
             "l": 0,
             "pts": 9,
             "t": 0,
@@ -20406,13 +20413,13 @@
           "name": "PPA Fury",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 6,
-            "gd": -2,
-            "gf": 4,
+            "ga": 5,
+            "gd": 1,
+            "gf": 6,
             "l": 1,
-            "pts": 4,
-            "t": 1,
-            "w": 1
+            "pts": 6,
+            "t": 0,
+            "w": 2
           },
           "slug": "u19-ppa-fury"
         },
